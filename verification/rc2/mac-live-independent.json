@@ -1,0 +1,750 @@
+{
+  "schema_version": 1,
+  "mode": "direct_https",
+  "panel": "independent",
+  "panel_sha256": "6d614223a358f8cdc7ac858363c9eba8e3e59d68c3584beb8b38d39a810db678",
+  "git_commit": "0c9a6a15eb250beec8d815efc9e9e1ddac21fd3b",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.14.7",
+  "started_at": "2026-11-28T17:16:03.475129+00:00",
+  "finished_at": "2026-11-28T17:16:03.520787+00:00",
+  "status": "BLOCKED",
+  "metrics": {
+    "home_reached": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "home_board": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "home_rule": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "home_usable": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "home_full_pipeline": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "home_both_fields_through_mcp": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "seeded_published_link_both_fields_through_mcp": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "seeded_list_reach": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "seeded_pagination": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "fixed_list_sentinel_recall": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "fixed_published_sentinel_recall": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "known_detail_reach": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "known_detail_identity": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "seeded_sqlite_and_mcp": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "home_net_failure_codes": {
+      "DNS_ERROR": 5
+    },
+    "failure_reported_empty": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null
+    },
+    "unavailable_home_reported_empty": {
+      "numerator": 0,
+      "denominator": 5,
+      "ratio": 0.0
+    },
+    "deadline": {
+      "provision": {
+        "numerator": 0,
+        "denominator": 4,
+        "ratio": 0.0
+      },
+      "accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "absent_but_returned": 0,
+      "ungraded_returns": 0
+    },
+    "eligibility": {
+      "provision": {
+        "numerator": 0,
+        "denominator": 4,
+        "ratio": 0.0
+      },
+      "accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "absent_but_returned": 0,
+      "ungraded_returns": 0
+    }
+  },
+  "named_regression_targets_met": {},
+  "schools": [
+    {
+      "school": "동아대학교",
+      "homepage": {
+        "status": "UNVERIFIED",
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "www.donga.ac.kr",
+            "resource_sha256": "bbbb196507c34ec153bb5fec351a7709cc469ab82497975286680e00a2ec6393",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 1.21
+          }
+        ],
+        "homepage_decoded": false,
+        "candidates_observed": 0,
+        "validated_rule": false,
+        "usable_collector": false,
+        "followup_reached": false,
+        "detail_titles_matched": 0,
+        "reason": "ROBOTS_UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "elapsed_ms": 10,
+        "board_discovered": false,
+        "failures": [
+          {
+            "host": "www.donga.ac.kr",
+            "code": "ROBOTS_UNVERIFIED",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "detail_witnesses": [],
+        "sentinel_on_observed_page": false
+      },
+      "seeded": {
+        "started_at": "2026-11-28T17:16:03.487343+00:00",
+        "list_received": false,
+        "sentinel_on_list": false,
+        "has_reference": true,
+        "has_fixed_detail_url": true,
+        "detail_received": false,
+        "detail_identity": false,
+        "fields": {
+          "deadline": {
+            "reference": "absent_from_visible_html",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          },
+          "eligibility": {
+            "reference": "absent_from_visible_html",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          }
+        },
+        "pagination": {
+          "status": "NOT_ATTEMPTED"
+        },
+        "readback": {
+          "sqlite": "NOT_ATTEMPTED",
+          "mcp": {
+            "status": "NOT_ATTEMPTED"
+          }
+        },
+        "listing_failure": {
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        },
+        "detail_route": "fixed_reference_only",
+        "detail_failure": {
+          "code": "PRIOR_HOST_FAILURE"
+        },
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "research.donga.ac.kr",
+            "resource_sha256": "4ba3d601e8a167cfce7d0b8792b465cd0681bcd0533ed5802430f466e481f7c6",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.48
+          }
+        ],
+        "requests": 1,
+        "finished_at": "2026-11-28T17:16:03.493405+00:00"
+      }
+    },
+    {
+      "school": "세종대학교",
+      "homepage": {
+        "status": "UNVERIFIED",
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "www.sejong.ac.kr",
+            "resource_sha256": "3b845d89ece6ef4ff8a7c515a86081d4b8532b2a19554cd829df043ad72e8176",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 1.24
+          }
+        ],
+        "homepage_decoded": false,
+        "candidates_observed": 0,
+        "validated_rule": false,
+        "usable_collector": false,
+        "followup_reached": false,
+        "detail_titles_matched": 0,
+        "reason": "ROBOTS_UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "elapsed_ms": 11,
+        "board_discovered": false,
+        "failures": [
+          {
+            "host": "www.sejong.ac.kr",
+            "code": "ROBOTS_UNVERIFIED",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "detail_witnesses": [],
+        "sentinel_on_observed_page": false
+      },
+      "seeded": {
+        "started_at": "2026-11-28T17:16:03.487531+00:00",
+        "list_received": false,
+        "sentinel_on_list": false,
+        "has_reference": true,
+        "has_fixed_detail_url": true,
+        "detail_received": false,
+        "detail_identity": false,
+        "fields": {
+          "deadline": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          },
+          "eligibility": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          }
+        },
+        "pagination": {
+          "status": "NOT_ATTEMPTED"
+        },
+        "readback": {
+          "sqlite": "NOT_ATTEMPTED",
+          "mcp": {
+            "status": "NOT_ATTEMPTED"
+          }
+        },
+        "listing_failure": {
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        },
+        "detail_route": "fixed_reference_only",
+        "detail_failure": {
+          "code": "PRIOR_HOST_FAILURE"
+        },
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "dept.sejong.ac.kr",
+            "resource_sha256": "89e187b242093c6581bf227dba1d6c2991e3fd7ba88a2a23bd09b2fc833ca8be",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.54
+          }
+        ],
+        "requests": 1,
+        "finished_at": "2026-11-28T17:16:03.493779+00:00"
+      }
+    },
+    {
+      "school": "우송대학교",
+      "homepage": {
+        "status": "UNVERIFIED",
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "www.wsu.ac.kr",
+            "resource_sha256": "1b85c9ae4c9923565b6747f0f7d2e37dcbc0fcb2df3a9877cc522b30711cfb79",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.55
+          }
+        ],
+        "homepage_decoded": false,
+        "candidates_observed": 0,
+        "validated_rule": false,
+        "usable_collector": false,
+        "followup_reached": false,
+        "detail_titles_matched": 0,
+        "reason": "ROBOTS_UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "elapsed_ms": 7,
+        "board_discovered": false,
+        "failures": [
+          {
+            "host": "www.wsu.ac.kr",
+            "code": "ROBOTS_UNVERIFIED",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "detail_witnesses": [],
+        "sentinel_on_observed_page": false
+      },
+      "seeded": {
+        "started_at": "2026-11-28T17:16:03.502150+00:00",
+        "list_received": false,
+        "sentinel_on_list": false,
+        "has_reference": true,
+        "has_fixed_detail_url": true,
+        "detail_received": false,
+        "detail_identity": false,
+        "fields": {
+          "deadline": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          },
+          "eligibility": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          }
+        },
+        "pagination": {
+          "status": "NOT_ATTEMPTED"
+        },
+        "readback": {
+          "sqlite": "NOT_ATTEMPTED",
+          "mcp": {
+            "status": "NOT_ATTEMPTED"
+          }
+        },
+        "listing_failure": {
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        },
+        "detail_route": "fixed_reference_only",
+        "detail_failure": {
+          "code": "PRIOR_HOST_FAILURE"
+        },
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "slas.wsu.ac.kr",
+            "resource_sha256": "9c566ad07896458cbf3fbb9043d59b7ce459be249a31747408a21e44b858f814",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.59
+          }
+        ],
+        "requests": 1,
+        "finished_at": "2026-11-28T17:16:03.508498+00:00"
+      }
+    },
+    {
+      "school": "포항공과대학교",
+      "homepage": {
+        "status": "UNVERIFIED",
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "www.postech.ac.kr",
+            "resource_sha256": "f175f5918352b705cd565513747510a316734e84ceab1a875737a805f3db3fe1",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.8
+          }
+        ],
+        "homepage_decoded": false,
+        "candidates_observed": 0,
+        "validated_rule": false,
+        "usable_collector": false,
+        "followup_reached": false,
+        "detail_titles_matched": 0,
+        "reason": "ROBOTS_UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "elapsed_ms": 7,
+        "board_discovered": false,
+        "failures": [
+          {
+            "host": "www.postech.ac.kr",
+            "code": "ROBOTS_UNVERIFIED",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "detail_witnesses": [],
+        "sentinel_on_observed_page": false
+      },
+      "seeded": {
+        "started_at": "2026-11-28T17:16:03.502266+00:00",
+        "list_received": false,
+        "sentinel_on_list": false,
+        "has_reference": true,
+        "has_fixed_detail_url": true,
+        "detail_received": false,
+        "detail_identity": false,
+        "fields": {
+          "deadline": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          },
+          "eligibility": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          }
+        },
+        "pagination": {
+          "status": "NOT_ATTEMPTED"
+        },
+        "readback": {
+          "sqlite": "NOT_ATTEMPTED",
+          "mcp": {
+            "status": "NOT_ATTEMPTED"
+          }
+        },
+        "listing_failure": {
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        },
+        "detail_route": "fixed_reference_only",
+        "detail_failure": {
+          "code": "PRIOR_HOST_FAILURE"
+        },
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "gift.postech.ac.kr",
+            "resource_sha256": "20510bf4847b7e9c08615a5637f94013bb41cadcb3139c06dc458d65a7c22972",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.67
+          }
+        ],
+        "requests": 1,
+        "finished_at": "2026-11-28T17:16:03.508980+00:00"
+      }
+    },
+    {
+      "school": "영산대학교",
+      "homepage": {
+        "status": "UNVERIFIED",
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "www.ysu.ac.kr",
+            "resource_sha256": "01d7cb255f6097c14731ecad4887349bbbeed2125ddf2cf8555ba654e86e422c",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.32
+          }
+        ],
+        "homepage_decoded": false,
+        "candidates_observed": 0,
+        "validated_rule": false,
+        "usable_collector": false,
+        "followup_reached": false,
+        "detail_titles_matched": 0,
+        "reason": "ROBOTS_UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "elapsed_ms": 5,
+        "board_discovered": false,
+        "failures": [
+          {
+            "host": "www.ysu.ac.kr",
+            "code": "ROBOTS_UNVERIFIED",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "detail_witnesses": [],
+        "sentinel_on_observed_page": false
+      },
+      "seeded": {
+        "started_at": "2026-11-28T17:16:03.515128+00:00",
+        "list_received": false,
+        "sentinel_on_list": false,
+        "has_reference": true,
+        "has_fixed_detail_url": true,
+        "detail_received": false,
+        "detail_identity": false,
+        "fields": {
+          "deadline": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          },
+          "eligibility": {
+            "reference": "present",
+            "provided": false,
+            "correct": null,
+            "outcome": "SOURCE_UNVERIFIED"
+          }
+        },
+        "pagination": {
+          "status": "NOT_ATTEMPTED"
+        },
+        "readback": {
+          "sqlite": "NOT_ATTEMPTED",
+          "mcp": {
+            "status": "NOT_ATTEMPTED"
+          }
+        },
+        "listing_failure": {
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        },
+        "detail_route": "fixed_reference_only",
+        "detail_failure": {
+          "code": "PRIOR_HOST_FAILURE"
+        },
+        "transport": {
+          "dns": {
+            "status": "FAILED"
+          },
+          "tls": {
+            "status": "NOT_VERIFIED"
+          },
+          "robots": {
+            "status": "ROBOTS_UNVERIFIED",
+            "resource_decisions": [
+              {
+                "stage": "listing",
+                "code": "ROBOTS_UNVERIFIED",
+                "cause": "DNS_ERROR"
+              }
+            ]
+          }
+        },
+        "transport_events": [
+          {
+            "stage": "robots",
+            "host": "www.ysu.ac.kr",
+            "resource_sha256": "01d7cb255f6097c14731ecad4887349bbbeed2125ddf2cf8555ba654e86e422c",
+            "code": "DNS_ERROR",
+            "elapsed_ms": 0.33
+          }
+        ],
+        "requests": 1,
+        "finished_at": "2026-11-28T17:16:03.520196+00:00"
+      }
+    }
+  ],
+  "scope": {
+    "home": "official homepage only, first discovered board, two novel detail headings",
+    "seeded": "separately fixed source board, first and published follow-up page, then known detail",
+    "requests_including_robots_per_school": {
+      "home": 10,
+      "seeded": 10
+    },
+    "seconds_per_transport": 45,
+    "concurrent_schools": 2,
+    "score_denominator": "all frozen schools, including denied and unavailable sources"
+  }
+}

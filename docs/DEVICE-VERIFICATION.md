@@ -2,6 +2,8 @@
 
 개발과 실기 검증은 비공개 소스의 같은 커밋에서 진행합니다. Mac에서 만든 검증 키트와 공개 평가 자료를 각 장비에 전달합니다. GitHub 접속, PC 간 원격 접속, 계정 또는 DB 복사 없이 실행할 수 있습니다.
 
+키트의 `START-HERE.md`로 처음 복제했다면 아래에서 만든 `checkout/docs/DEVICE-VERIFICATION.md`를 여세요. 클라이언트별 절차는 같은 폴더의 `CLIENT-VERIFICATION.md`에 있습니다.
+
 | 실행 위치 | 역할 인수 | 필수 측정 |
 | --- | --- | --- |
 | MacBook Air M1, macOS arm64 | `mac` | 엔진 전체 회귀, 새 설치, 표본 218쌍, stdio, REST, Streamable HTTP |

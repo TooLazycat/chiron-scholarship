@@ -1,0 +1,94 @@
+{
+  "rest_loopback": {
+    "status": "PASSED",
+    "requests": {
+      "health": {
+        "http_status": 200,
+        "matched": true
+      },
+      "search": {
+        "http_status": 200,
+        "matched": true
+      }
+    },
+    "checked_at_utc": "2026-11-28T17:16:04+00:00"
+  },
+  "direct_https": {
+    "status": "UNVERIFIED",
+    "source_id": "snu-sees-notices",
+    "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+    "mode": "live",
+    "requests": 1,
+    "listing_http_200_received": false,
+    "rule_version": "e011a79cc2fa4befc660",
+    "stages": {
+      "listing": {
+        "status": "UNVERIFIED",
+        "pages": 0,
+        "rows": 0
+      },
+      "detail": {
+        "status": "UNVERIFIED",
+        "attempted": 0,
+        "parsed": 0
+      },
+      "attachment": {
+        "status": "NOT_ATTEMPTED",
+        "discovered": 0,
+        "attempted": 0,
+        "parsed": 0
+      },
+      "sqlite": {
+        "status": "NO_LIVE_DETAIL_ROW",
+        "stored_list_rows": 0,
+        "detail_row_id": null,
+        "scan_status": "UNVERIFIED"
+      },
+      "collection": {
+        "mode": "live",
+        "scope": "html source listing (feed document when applicable), up to 1 pages",
+        "failures": [
+          {
+            "stage": "listing",
+            "code": "ROBOTS_UNVERIFIED",
+            "resource": "513cb7690185618edf5d6a75",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "end_reason": "ROBOTS_UNVERIFIED"
+      },
+      "dns": {
+        "status": "FAILED"
+      },
+      "tls": {
+        "status": "NOT_VERIFIED"
+      },
+      "robots": {
+        "status": "ROBOTS_UNVERIFIED",
+        "resource_decisions": [
+          {
+            "stage": "listing",
+            "code": "ROBOTS_UNVERIFIED",
+            "cause": "DNS_ERROR"
+          }
+        ]
+      },
+      "mcp_stdio": {
+        "status": "NOT_ATTEMPTED",
+        "reason": "NO_LIVE_DETAIL_ROW"
+      }
+    },
+    "events": [
+      {
+        "stage": "robots",
+        "host": "sees.snu.ac.kr",
+        "resource_sha256": "59eac668a460f0289e977f46b4b6345b6304ea773f4b82cf151c871fd5da88bc",
+        "code": "DNS_ERROR",
+        "elapsed_ms": 0.99
+      }
+    ],
+    "failure": "ROBOTS_UNVERIFIED",
+    "cause": "DNS_ERROR",
+    "checked_at_utc": "2026-11-28T17:16:04+00:00"
+  }
+}
