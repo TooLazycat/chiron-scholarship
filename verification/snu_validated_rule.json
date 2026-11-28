@@ -1,0 +1,115 @@
+{
+  "source": {
+    "id": "snu-sees-notices",
+    "name": "서울대학교 지구환경과학부 공지",
+    "kind": "university",
+    "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+    "adapter": "board-rule",
+    "institution_id": "snu",
+    "official": true
+  },
+  "validation_mode": "live_snapshot",
+  "source_material": "Official listing links reconstructed into HTML. Separate source-page observations supplied the expected URLs and titles.",
+  "rule": {
+    "source_id": "snu-sees-notices",
+    "version": "e011a79cc2fa4befc660",
+    "config": {
+      "format": "html",
+      "rule": {
+        "host": "sees.snu.ac.kr",
+        "prefix": "/community/notice",
+        "query_key": "bbsidx",
+        "suffix": null
+      }
+    },
+    "report": {
+      "checked_at": "2026-11-28T07:06:15.610978+00:00",
+      "expected": 25,
+      "holdout_sha256": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1",
+      "holdout_url": "https://sees.snu.ac.kr/community/notice?page=2",
+      "labels_sha256": "038b3477226dba1f1ebef78e37e66134f62f961a780cf06922bb65fbebb750f5",
+      "mode": "live_snapshot",
+      "novel_holdout_rows": 25,
+      "passed": true,
+      "precision_hits": 25,
+      "returned": 25,
+      "scope": {
+        "approved_hosts": [],
+        "institution_id": "snu",
+        "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+        "navigation_query_keys": [],
+        "official": true
+      },
+      "training_sha256": "2ae3a4888f8db467f259c4a81d2ebeea7fee434b3ba32491db4b31e2527c3629",
+      "training_url": "https://sees.snu.ac.kr/community/notice?page=0"
+    },
+    "parent": null,
+    "state": "validated",
+    "lifecycle_state": "ACTIVE"
+  },
+  "history": {
+    "source_id": "snu-sees-notices",
+    "truncated": false,
+    "events": [
+      {
+        "version": "e011a79cc2fa4befc660",
+        "state": "ACTIVE",
+        "recorded_at": "2026-11-28T07:06:15.969415+00:00",
+        "detail": {
+          "previous": "953d2a1e21d178b85b4d"
+        }
+      },
+      {
+        "version": "953d2a1e21d178b85b4d",
+        "state": "DEPRECATED",
+        "recorded_at": "2026-11-28T07:06:15.968731+00:00",
+        "detail": {}
+      },
+      {
+        "version": "e011a79cc2fa4befc660",
+        "state": "VALIDATED",
+        "recorded_at": "2026-11-28T07:06:15.619652+00:00",
+        "detail": {}
+      },
+      {
+        "version": "e011a79cc2fa4befc660",
+        "state": "TESTING",
+        "recorded_at": "2026-11-28T07:06:15.610197+00:00",
+        "detail": {}
+      },
+      {
+        "version": "e011a79cc2fa4befc660",
+        "state": "DRAFT",
+        "recorded_at": "2026-11-28T07:06:15.609662+00:00",
+        "detail": {
+          "config": {
+            "format": "html",
+            "rule": {
+              "host": "sees.snu.ac.kr",
+              "prefix": "/community/notice",
+              "query_key": "bbsidx",
+              "suffix": null
+            }
+          },
+          "parent": null
+        }
+      },
+      {
+        "version": "953d2a1e21d178b85b4d",
+        "state": "ACTIVE",
+        "recorded_at": null,
+        "detail": {
+          "origin": "v0.1 active pointer"
+        }
+      },
+      {
+        "version": "953d2a1e21d178b85b4d",
+        "state": "VALIDATED",
+        "recorded_at": "2026-11-28T05:59:20.241911+00:00",
+        "detail": {
+          "origin": "v0.1 migration"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "release_commit": "205b84e64686ad143557c576ce41c15b857a3474",
+  "wheel": "project_chiron-0.2.2rc1-py3-none-any.whl",
+  "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779",
+  "files": {
+    "scripts/install.py": "b513f7b84c50fde93e27ab18409a6ec7d93d58097ed5cb38ac6138402045182f",
+    "scripts/install_source.py": "24f558bb391b2b51448cf926738f3d13279c4858babd1cf61b7a838c9319d7fb",
+    "scripts/install_data.py": "7edae92566427478c4ac4d78f723f13320d7e180b4ce8c011da72a8a9f9034fb",
+    "scripts/verify_environment.py": "e5cf525f3cde9e621399a6fec6ccffbde7c0e2ee6006c95277e29c00fc06d0d1",
+    "scripts/verify_remote_mcp.py": "5401d4dba2c817fd3c5ac289f0dc42f74e8c830e8c85eb71c6ec08fe881f8419",
+    "run_chiron.py": "10048df7a68319e679e17d774011bc742def95e34f99119d440c00b172e67bf2",
+    "configs/distribution-constraints.txt": "e625c6bb6aa1e69945d8c5c9feeeff315b65ff6744a19273ad7e5885a732f0c0",
+    "benchmarks/operational/measure_universities.py": "449961c56d11164a8f03c73be69d3d7f549da6c49c0c91b20eb8fdbcd2baa9b7",
+    "benchmarks/operational/university_holdout.json": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+    "benchmarks/fieldwork/snu/source.json": "15e31f33955a78d83f66ed52a46966fee7f4a0f40ab7af61d10cf71a268ad26f",
+    "benchmarks/fieldwork/snu_validated_rule.json": "4620ae487659d10088f9880290776330fcee34beff2154c2e90c4f2a8e70cc17"
+  }
+}
