@@ -521,7 +521,7 @@
     }
   },
   "records": 134,
-  "bundle_sha256": "db00de7b4cd0a6dbe71fcf39f08da6e3af8df45f0c543d11bf412b27072668cb",
+  "bundle_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
   "prior_nonpermanent_probe": {
     "url": "https://www.kwater.or.kr/recr/sub01/recruitPage.do?s_mid=2123",
     "checked_at": "2026-11-28T12:23:44.765809+00:00",
@@ -529,5 +529,6 @@
     "budget_seconds": 7,
     "method": "chiron.collectors.network.PublicHTTPS",
     "outcome": "ROBOTS_UNVERIFIED"
-  }
+  },
+  "taxonomy_review_note": "Entrepreneurship housing is classified by purpose as startup support."
 }

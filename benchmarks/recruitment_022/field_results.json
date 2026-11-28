@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-11-28T12:31:01.832283+00:00",
+  "measured_at": "2026-11-28T12:35:06.709833+00:00",
   "mode": "offline_replay_of_dated_live_observations",
-  "bundle_sha256": "db00de7b4cd0a6dbe71fcf39f08da6e3af8df45f0c543d11bf412b27072668cb",
+  "bundle_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
   "field_panel_sha256": "34c4ab687a1a7f52418aee765fa01969cf0d4345d1c822f81e274fb21bf7ceab",
   "field_reference_sha256": "783ef34dae30e9c847652bc6af4b661efc1667d2d1259859e6ea66825d3b164c",
   "projection_js_sha256": "364e251ed0433447fce92e42ec70467a9c2e57c6c55cbfb0c13d775159dc4fbe",
-  "importer_sha256": "fbf8c6462c3d4d86a1df42de910c5b92c58feef08d8adee27508742df106fab3",
+  "importer_sha256": "4930185a58e31fd088fe59f1cd711822d328c66a04a37303381cd0928c31e7d3",
   "core_extraction_sha256": "b16ad6323c0db4c5cf5c66dcd782bfd25109d1487643a1795017a9772b21a883",
   "public_sources": 21,
   "new_recruitment_records": 134,
@@ -23,8 +23,8 @@
     "external_activity": 9,
     "internship": 15,
     "job": 89,
-    "scholarship": 2,
-    "startup": 1,
+    "scholarship": 1,
+    "startup": 2,
     "supporter": 1
   },
   "field_status_counts": {
@@ -46,7 +46,7 @@
   "original_sample_records": 218,
   "first_import": {
     "mode": "live_snapshot",
-    "input_sha256": "db00de7b4cd0a6dbe71fcf39f08da6e3af8df45f0c543d11bf412b27072668cb",
+    "input_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
     "bundle_records": 134,
     "existing_preserved": 0,
     "inserted": 134,
@@ -56,7 +56,7 @@
   },
   "repeat_import": {
     "mode": "live_snapshot",
-    "input_sha256": "db00de7b4cd0a6dbe71fcf39f08da6e3af8df45f0c543d11bf412b27072668cb",
+    "input_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
     "bundle_records": 134,
     "existing_preserved": 134,
     "inserted": 0,

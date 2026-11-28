@@ -38,7 +38,7 @@ def snapshot_file():
 
 
 # Updated only after the version's frozen bundle has passed the independent replay.
-BUNDLE_SHA256 = "db00de7b4cd0a6dbe71fcf39f08da6e3af8df45f0c543d11bf412b27072668cb"
+BUNDLE_SHA256 = "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e"
 ELIGIBILITY_HEADER = re.compile(
     r"^(?:응시\s*(?:자격|요건)|지원\s*(?:자격|요건|대상)|자격\s*(?:요건|기준)|학력\s*(?:요건|정보)|신청\s*(?:자격|대상)|참가\s*(?:자격|대상)|교육\s*대상|모집\s*대상)\s*[:：>\]\-]*\s*"
 )
