@@ -1,0 +1,413 @@
+{
+  "checked_at": "2026-11-28T12:09:15.491763+00:00",
+  "mode": "native_chiron_https",
+  "panel_sha256": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+  "engine_sha256": {
+    "factory.py": "869f5108d85bf40b41be037df7b136ec9ea302fc735191a32ae1fca19c4b1c15",
+    "network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+    "runtime.py": "3a95f7bf3e79fa0c5d5c5f5d05aed4aa0734d742da517946b2645950ecd382ce",
+    "formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+    "discovery.py": "b57e0e3ef6661e1c21a8526e1112c9d2320cb8d0012497d2f22c637f7054ad80",
+    "extraction.py": "b16ad6323c0db4c5cf5c66dcd782bfd25109d1487643a1795017a9772b21a883"
+  },
+  "active_transport_limits": {
+    "requests": 10,
+    "seconds": 45,
+    "concurrent_schools": 2
+  },
+  "predeclared_max_requests": 16,
+  "source_documentation": "CHIRON native transport enforces its existing lower per-instance ceiling of 10 requests including robots and redirects. Raw public pages, when available, stay only in the supplied scratch capture directory.",
+  "nominated": 10,
+  "homepage_decoded": 0,
+  "board_candidates": 0,
+  "validated_rules": 0,
+  "paginated": 0,
+  "corroborated_two_details": 0,
+  "usable_collectors": 0,
+  "transport_requests": 10,
+  "reason_counts": {
+    "ROBOTS_UNVERIFIED": 10
+  },
+  "universities": [
+    {
+      "university": "국립순천대학교",
+      "homepage": "https://www.scnu.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.483419+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.scnu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.scnu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "9e13489d40cfc34f2d07e1af26a26a1815c58c635a8a1ae7cff394e399733ebe",
+      "transport_requests": 1,
+      "elapsed_ms": 5
+    },
+    {
+      "university": "남서울대학교",
+      "homepage": "https://www.nsu.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.483630+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.nsu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.nsu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "7de3cb36c04fc37c18e9aca8a8d057c57324a909a534f79fc30bc55413ce75d0",
+      "transport_requests": 1,
+      "elapsed_ms": 5
+    },
+    {
+      "university": "중부대학교",
+      "homepage": "https://www.joongbu.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.488763+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.joongbu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.joongbu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "19b4dfaf25717a006cdcf83a71e740d3aa1d4dee0647567927f6283112d52385",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "경동대학교",
+      "homepage": "https://kduniv.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.488810+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://kduniv.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://kduniv.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "4c354f4b1d40455f895c2ce0b758e27e94161702cc73463bb26de697fbf4e864",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "세명대학교",
+      "homepage": "https://www.semyung.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.489561+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.semyung.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.semyung.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "061117cd31dff6f0d2aa5dd71a006bef301c1bef293a1b97914fca170d72a6c9",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "동신대학교",
+      "homepage": "https://www.dsu.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.489632+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.dsu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.dsu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "61e574342920896673c389f048104aa7edcb5af014a5701404963e21de6b783f",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "평택대학교",
+      "homepage": "https://www.ptu.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.490263+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.ptu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.ptu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "2c5f9bea1623000312ab9f2cc8e3754a697832e5dfce8a66f11c5fa68e4e0ae3",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "국민대학교",
+      "homepage": "https://www.kookmin.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.490332+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.kookmin.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.kookmin.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "3e6fb057d5f69de28cce0cbad62aad2eb7b7c442d80ad06a2cb97879018c4961",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "한국공학대학교",
+      "homepage": "https://www.tukorea.ac.kr",
+      "started_at": "2026-11-28T12:09:15.490947+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.tukorea.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.tukorea.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "81dc19e945bb0bc6b2d8c8248f1037062a4018d84e6e201232cfbb100351db38",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    },
+    {
+      "university": "강서대학교",
+      "homepage": "https://www.kcu.ac.kr/",
+      "started_at": "2026-11-28T12:09:15.491041+00:00",
+      "homepage_decoded": false,
+      "board_candidate": null,
+      "validated_rule": false,
+      "usable_collector": false,
+      "followup_reached": false,
+      "detail_titles_matched": 0,
+      "status": "UNVERIFIED",
+      "captures": [],
+      "failures": [
+        {
+          "url": "https://www.kcu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "optional_fields": {
+        "independent_gold": 0,
+        "deadline_accuracy": null,
+        "eligibility_accuracy": null
+      },
+      "scope": "one public board per institution",
+      "discovery_failures": [
+        {
+          "url": "https://www.kcu.ac.kr/",
+          "code": "ROBOTS_UNVERIFIED"
+        }
+      ],
+      "candidates_observed": 0,
+      "stopped_at": "homepage",
+      "reason": "ROBOTS_UNVERIFIED",
+      "capture_file_sha256": "2cb62599e1c6de91ebac6b8ff457977ea8fb9e60dc9ff0270a6754fd464e2911",
+      "transport_requests": 1,
+      "elapsed_ms": 1
+    }
+  ]
+}
