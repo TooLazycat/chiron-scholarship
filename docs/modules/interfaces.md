@@ -4,7 +4,8 @@
 | --- | --- | --- | --- |
 | `core.py` | 공통 출처, 응답, 공고, 근거, 문항, 조건 데이터 | 표준 라이브러리. 새 역할은 증거 타입과 시간 정밀도를 함께 정의 | `test_store`에서 잘못된 빈 결과, 충돌, 검증 URL 검사 |
 | `collectors/legacy.py`, `legacy_client.py` | 기존 registry, 목록, 선택 상세 → 출처별 표준 `Scan` | 읽기 전용 MCP. 기존 공개 명칭과 SDK 런타임 유지 | 잘못된 레코드 격리, `LEGACY_SCOPE`. `tests.test_legacy` |
-| `collectors/factory.py`, `network.py` | HTML 페이지, 허용 호스트, 독립 레이블 → 규칙과 커버리지 | 선언형 URL 구분자. 새 입력 형식은 공통 `Scan` 계약 구현 | `PARSER_BROKEN`, `ROBOTS_UNVERIFIED`, `RATE_LIMITED`. `tests.test_factory` |
+| `collectors/factory.py`, `network.py` | 공식 HTML, 허용 호스트, 독립 페이지의 정답 → 수집 규칙과 조회 범위 | 선언형 URL 규칙. 새 입력 형식은 공통 `Scan` 계약을 따름 | `PARSER_BROKEN`, `ROBOTS_UNVERIFIED`, `RATE_LIMITED`. `tests.test_factory` |
+| `collectors/discovery.py`, `extraction.py`, `runtime.py` | 상세 제목, 본문, 후속 목록, 게시물 ID → 확인한 동일성, 필드 근거와 조회 범위 | 공식 HTML 및 허용한 문서 파서 | `HOLDOUT_TITLE_COLUMN_UNCONFIRMED`, `FOLLOWUP_NOVEL_ROWS_UNCONFIRMED`. `tests.test_notice_details`, `tests.test_pagination_rc2` |
 | `collectors/university.py` | 공식 형식 CSV → 중복을 제거한 본교 후보와 미확인 URL | 후보 등록과 실제 게시판 시도를 독립적으로 집계 | 헤더, URL 검증. `tests.test_admin` |
 | `opportunities.py` | 공고 스캔 → 공통 DB 및 조회 범위, 원문 증거와 관측 이력 | 공개 DB, 트랜잭션, 중복 조건 통제 | 동시 재생, SQLite 재시작, 정정과 충돌. `tests.test_store` |
 | `career_memory.py` | 로컬 인증 토큰 및 프로필, 경험 → 소유자 범위 값과 버전 | 개인 DB. 새 개인 엔터티의 조회, 수정, 삭제에 인증된 주체 적용 | `UNAUTHORIZED`, `VERSION_CONFLICT`. `tests.test_personal` |

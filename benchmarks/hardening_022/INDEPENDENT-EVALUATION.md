@@ -1,5 +1,7 @@
 # 신규 대학 5곳의 독립 평가
 
+최종 장비 커밋 `0c9a6a1`에서도 같은 발췌와 채점표를 적용해 마감과 지원 자격의 결과가 일치하는 것을 확인했다. [최종 원본](../../verification/rc2/mac-fields.json), [직접 HTTPS 결과](../../verification/rc2/mac-live-independent.json)
+
 2026년 11월 29일 KST에 v0.2.2rc1과 rc2 후보를 같은 공고 5건으로 비교했다. 사람이 제목과 본문을 확인한 상태에서도 두 버전 모두 공통 접수 마감 4건 중 3건, 신청 대상 4건 중 2건을 반환했다. 이 평가로는 필드 추출의 일반화 성능 향상을 확인하지 못했다. Apple Silicon Mac의 Python 3.14.7에서 기준 소스 `205b84e`와 장비 검증 후보 커밋 `b84a1d2`의 깨끗한 체크아웃을 사용했다. [rc1 측정값](independent-replay-rc1.json), [rc2 측정값](independent-replay-rc2.json)
 
 | 독립 원문 발췌 재생 | v0.2.2rc1 | v0.2.2rc2 후보 |

@@ -4,6 +4,8 @@
 
 키트의 `START-HERE.md`로 처음 복제했다면 아래에서 만든 `checkout/docs/DEVICE-VERIFICATION.md`를 여세요. 클라이언트별 절차는 같은 폴더의 `CLIENT-VERIFICATION.md`에 있습니다.
 
+공통 제품 커밋은 `0c9a6a1`입니다. GitHub에 올라간 최신 문서의 커밋과 장비에서 사용하는 제품 커밋은 각각 기록됩니다. 첫 실행에 사용할 ZIP 해시와 M1에서 확인한 항목은 [실장비 결과](../verification/rc2/README.md)에서 찾을 수 있습니다.
+
 | 실행 위치 | 역할 인수 | 필수 측정 |
 | --- | --- | --- |
 | MacBook Air M1, macOS arm64 | `mac` | 엔진 전체 회귀, 새 설치, 표본 218쌍, stdio, REST, Streamable HTTP |

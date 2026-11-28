@@ -5,15 +5,17 @@
 - 공개 상세 표를 읽을 때 표 제목과 캡션으로 공고를 확인합니다. 게시판 분류와 사이트명이 붙은 제목, 별도의 영역에 표시된 제목도 원문과 대조합니다.
 - 공식 페이지 번호 링크와 독립적인 제목 열을 검증하고, 같은 공지만 반복되면 수집을 멈춥니다. [상세 검증](docs/DETAIL-HARDENING.md) / [페이지 이동과 복구](docs/PAGINATION-HARDENING.md)
 - 소스 커밋과 평가 자료를 고정한 장비별 검사와 JSON 보고서를 추가했습니다. [장비 절차](docs/DEVICE-VERIFICATION.md) / [클라이언트 실측](docs/CLIENT-VERIFICATION.md)
+- M1에서 오프라인 새 설치, 공개 공고 218건, REST와 MCP 소켓을 확인했습니다. 전체 시험은 339개를 실행했습니다. [실측과 남은 검증](verification/rc2/README.md)
+- 설치, 수집, 원격 접근과 실기 안내의 기준을 rc2에 맞췄습니다. 이후 한국어 문서에도 [세 가지 작성 기준](docs/DOCUMENTATION.md)을 적용합니다.
 
-## v0.2.2rc1, 2026-11-28 — Remote MCP & Operational Readiness
+## v0.2.2rc1, 2026-11-28 (Remote MCP & Operational Readiness)
 
 - 기존 공개 MCP 도구 7개를 Streamable HTTP에 연결했습니다. 공개 조회에 읽기 전용 DB를 사용하고 보호 경로에 요청별 신원과 도구별 동의를 적용했습니다.
 - 검색에서 최근 출처 실패와 미확인 필드를 볼 수 있습니다. 1,000건을 초과할 때 개인 추천은 키워드 관련도가 높은 공고를 우선합니다.
 - 수집기 복구에 공식 후속 페이지, 상세 본문과 필드 근거의 확인을 추가했습니다. 과거 기본 표본과 별도로 모집 공고 134건을 제공합니다.
 - 운영 진단, 백업, 권한 분리 시험, 세 Mac용 설치 키트에 대한 공급망 점검을 추가했습니다. [전체 실측과 미달 항목](docs/RELEASE-0.2.2.md)
 
-## v0.2.1rc1, 2026-11-28 — Universal MCP Integration & Distribution
+## v0.2.1rc1, 2026-11-28 (Universal MCP Integration & Distribution)
 
 - 하나의 MCP 서버를 Codex, Claude Code, Claude Desktop, Gemini CLI에서 연결할 수 있도록 클라이언트 설정과 플러그인을 추가했습니다. 기본 연결에는 공개 도구 7개가 있고 개인 모드는 따로 켭니다.
 - 범용 설치기와 PowerShell, POSIX 진입점을 추가했습니다. 격리된 설치, 데이터 보존 업데이트, 복구, 롤백과 제거를 제공하며 기존 클라이언트 설정을 백업합니다.

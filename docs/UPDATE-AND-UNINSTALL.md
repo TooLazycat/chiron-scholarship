@@ -2,6 +2,8 @@
 
 설치에 사용한 `scripts/install.py`와 같은 `--prefix`를 사용하세요. Windows에서는 아래 `python`을 `py -3`으로 바꿀 수 있습니다. 새 릴리스는 팀에서 승인한 배포 경로나 기존 권한이 있는 Git 저장소에서 받습니다.
 
+장비 검증에서는 rc2 키트의 격리된 설치 경로를 사용하세요. 기존 설치를 업데이트했다면 `doctor`를 실행하고 등록한 클라이언트에서 샘플 공고를 다시 검색합니다. [배포 ZIP과 검증 키트](INSTALLATION.md), [실측 범위](TESTING-MATRIX.md)
+
 | 작업 | 명령 | 확인할 결과 |
 | --- | --- | --- |
 | 상태 | `python scripts/install.py status` | 현재 버전, 설치 프로필, 데이터 위치와 등록 대상 |

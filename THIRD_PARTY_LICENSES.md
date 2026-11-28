@@ -1,5 +1,7 @@
 # 외부 구성 요소 및 권리
 
+rc2는 아래에서 검토한 구성 요소를 사용합니다. 공고 회귀 자료에는 확인에 필요한 공개 구조와 짧은 근거를 담았습니다. 팀 내부 검증에 필요한 소스와 평가 자료의 범위는 [rc2 결과](verification/rc2/README.md)에 있습니다. 문서 작성에 참고한 스킬 파일은 배포물에 포함하지 않습니다. [문서 작성 기준](docs/DOCUMENTATION.md)
+
 ## v0.2.2rc1
 
 PyJWT는 MIT, cryptography는 Apache-2.0 또는 BSD-3-Clause, certifi는 MPL-2.0입니다. 세 설치 키트의 원본 wheel 해시와 라이선스는 [CycloneDX 목록](configs/release-sbom.cdx.json)에 있습니다. 모집 자료는 제목, URL, 구조화된 사실과 짧은 근거를 보관합니다. [공고 수집과 권리 범위](docs/LIVE-COLLECTION.md)

@@ -4,7 +4,7 @@
 
 2026년 11월 29일 KST에 대조한 비공개 실행 `46162002022`의 중부대 측정값은 홈페이지 경로와 지정 게시판 경로로 나뉜다. 홈페이지 경로는 요청 5회 뒤 게시판 후보를 찾았고 `two_listing_pages`에서 `HOLDOUT_REQUIRED`로 멈췄다. 후보 주소와 HTML은 실행 결과에 보존되지 않았다. 별도로 일반공지 주소를 지정한 시험은 요청 3회로 목록과 상세를 수신했고 상세 제목과 본문을 확인했다. 그 시험의 `target_on_list`는 `false`였다. [기존 실행 원본 JSON](https://github.com/jhchoi0309/Project-CHIRON/blob/13e3f452fc58aa3629402f4288aee03774b4283c/verification/run-46162002022.json)
 
-같은 날 중부대 일반공지에서 관측한 2쪽 링크의 `href`는 같은 `board.es`, `mid`, `bid`에 `nPage=2`를 붙였다. 숫자 링크의 `onclick`과 별개로 HTML에 이 주소가 있었다. 각 쪽에서 고정 공지 1건과 일반 공지 10건의 게시물 ID를 확인했다. 공통 고정 공지는 `355956`이고, 일반 공지의 ID는 두 쪽 사이에 겹치지 않았다. 목록 표시는 헤더 `div.dhead`와 본문 `div.dbody` 안의 `ul` 행 및 `li` 열로 구성됐다. 중부대 홈페이지에서 그때 선택했던 후보의 상세한 실패 원인은 재확인이 필요하다. [일반공지 첫 쪽](https://ipsi.joongbu.ac.kr/board.es?bid=0023&mid=a10504010000) · [두 번째 쪽](https://ipsi.joongbu.ac.kr/board.es?bid=0023&mid=a10504010000&nPage=2)
+같은 날 중부대 일반공지에서 관측한 2쪽 링크의 `href`는 같은 `board.es`, `mid`, `bid`에 `nPage=2`를 붙였다. 숫자 링크의 `onclick`과 별개로 HTML에 이 주소가 있었다. 각 쪽에서 고정 공지 1건과 일반 공지 10건의 게시물 ID를 확인했다. 공통 고정 공지는 `355956`이고, 일반 공지의 ID는 두 쪽 사이에 겹치지 않았다. 목록 표시는 헤더 `div.dhead`와 본문 `div.dbody` 안의 `ul` 행 및 `li` 열로 구성됐다. 중부대 홈페이지에서 그때 선택했던 후보의 상세한 실패 원인은 재확인이 필요하다. [일반공지 첫 쪽](https://ipsi.joongbu.ac.kr/board.es?bid=0023&mid=a10504010000), [두 번째 쪽](https://ipsi.joongbu.ac.kr/board.es?bid=0023&mid=a10504010000&nPage=2)
 
 ## 재현 결과
 

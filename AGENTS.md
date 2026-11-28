@@ -1,5 +1,7 @@
 # PROJECT CHIRON 개발 규칙
 
+저장소의 한국어 문서를 새로 쓰거나 고칠 때마다 `im-poet`, `k-humanizer`, `humanize-korean`을 적용합니다. 사용자가 선택해 설치한 스킬에서 지침을 읽고, 스킬을 불러올 수 없는 환경에서도 [저장소의 문서 작성 기준](docs/DOCUMENTATION.md)을 사용합니다. 기술 글에서는 사실과 검증 범위, 명령과 원문 인용을 먼저 지킵니다.
+
 HTTP 변경은 `tests.test_remote_mcp`와 `tests.test_remote_auth`에서 공개 DB 생성 여부, 도구 계약, 스코프와 계정 간 격리를 확인합니다. 외부 접속 검증에는 네이티브 TCP 결과와 직접 HTTPS 단계 기록을 남깁니다. 독립 평가용 대학과 정답은 개발 입력에서 제외합니다. [검증 게이트](docs/RELEASE-0.2.2.md)
 
 설치 요청은 [자연어 설치 절차](docs/AGENT-INSTALL.md)와 [설치 안내](docs/INSTALLATION.md)를 따릅니다. 사용자가 선택한 클라이언트에만 공개 모드로 연결합니다. 소스 또는 ZIP, 패키지 해시, 설치 범위와 실제 도구 호출 결과를 구분해 보고합니다.

@@ -2,10 +2,11 @@
 
 ## 공고 한 건을 읽는 경로
 
+rc2는 공식 HTML의 표제와 상세 본문을 대조하고, 공식 숫자 페이지 링크로 다음 목록을 읽습니다. 두 번째 페이지에 새 ID가 없으면 `PAGINATION_LOOP` 또는 `FOLLOWUP_NOVEL_ROWS_UNCONFIRMED`로 범위를 남깁니다. [상세 식별](../DETAIL-HARDENING.md), [페이지 검증](../PAGINATION-HARDENING.md)
+
 `collectors/network.py`의 `PublicHTTPS`가 공식 호스트와 robots 허용 여부를 검사하고 HTTPS 응답을 가져옵니다. `collectors/factory.py`는 목록 HTML에서 상세 URL과 다음 페이지를 찾고, `collectors/extraction.py`는 상세 HTML과 허용한 첨부에서 원문 근거를 만듭니다. `collectors/runtime.py`가 수집 범위, 실패 상태와 필드를 공개 SQLite 저장소에 보냅니다. 공식 JSON 및 RSS/Atom 출처에는 해당 파서가 쓰입니다. 설치 후 에이전트가 호출하는 공개 MCP 검색은 이 DB를 읽습니다.
 
-평가용 웹 열람은 대학 원문을 별도 대조할 때 사용합니다. 배포 표본의 재생, 기존 수집 MCP가 반환한 신규 응답, CHIRON이 직접 HTML 응답을 받은 실적은 [측정표](../../BENCHMARK.md)에서 각기 확인하세요.
-
+공식 화면에서 확인한 대학 원문과 CHIRON의 직접 요청은 [수집 측정표](../../BENCHMARK.md)에서 확인하세요. 배포 표본의 재생과 기존 MCP가 반환한 상세는 해당 자료에 수집 방식이 표시됩니다.
 
 공개 디렉터리와 수집 작업은 사용자 토큰을 받지 않습니다. 개인 추천은 공고가 공개 DB에 반영된 뒤 기존 `Chiron.recommendations`를 통해 연결합니다. 아래 명령은 프로젝트 루트에서 실행합니다.
 

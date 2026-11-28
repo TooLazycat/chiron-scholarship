@@ -1,5 +1,7 @@
 # 운영체제별 호환성 CI
 
+rc1의 1회 검증은 [실행 46162002022](../../verification/run-46162002022.md)에 보관했습니다. rc2는 [보유 장비 시험](../DEVICE-VERIFICATION.md)을 먼저 진행합니다. 추가 수집 CI를 승인받으면 `rc2-collection.yml`의 지정 브랜치에서 요청 파일을 넣어 기존 10곳과 신규 5곳을 확인합니다. [실행 조건](../../.github/workflows/README.md)
+
 워크플로 파일이 기본 브랜치에 반영된 뒤 저장소 쓰기 권한이 있는 사람이 GitHub Actions의 **CHIRON native compatibility**에서 `Run workflow`를 선택하면 세 운영체제에서 Python 3.12, 3.13, 3.14, 3.15를 각각 시험합니다. 커밋과 PR은 실행을 시작하지 않습니다. 수동 실행자는 선택한 리비전과 GitHub Actions 사용량을 확인합니다. 이 문서는 실행 방법이며, 원격 통과 기록은 각 작업의 결과 파일에서 확인합니다. [GitHub 수동 워크플로 실행](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 
 | GitHub 러너 | CPU | 해석할 수 있는 결과 |

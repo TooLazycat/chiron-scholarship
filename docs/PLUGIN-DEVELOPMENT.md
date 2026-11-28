@@ -4,7 +4,7 @@
 
 ## 배포본 선택
 
-공식 샘플을 따라 만들었으며 배포본은 소스 ZIP의 `dist/plugins/`에 들어 있습니다. 파일명의 버전은 프로젝트 버전이며 manifest의 RC 표기는 SemVer를 따릅니다.
+배포본은 소스 ZIP의 `dist/plugins/`에 들어 있습니다. 파일명은 프로젝트 버전을, manifest는 SemVer를 사용합니다. 예를 들어 `0.2.2rc2` 플러그인의 manifest에는 `0.2.2-rc.2`가 들어갑니다. [실제 클라이언트 검증 범위](TESTING-MATRIX.md)
 
 | 대상 | 파일 형식 | 사용 방법 |
 | --- | --- | --- |

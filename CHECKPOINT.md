@@ -1,6 +1,6 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
-현재 실장비에 전달할 소스는 `0c9a6a15eb250beec8d815efc9e9e1ddac21fd3b`입니다. [키트 지문과 같은 커밋의 Mac 측정](verification/rc2/README.md)을 확인하고, 다음 직접 수집 검증은 [Windows 데스크톱 절차](docs/DEVICE-VERIFICATION.md)로 이어갑니다.
+실장비 검증에 사용할 소스는 `0c9a6a15eb250beec8d815efc9e9e1ddac21fd3b`입니다. GitHub의 개발 이력에는 이 커밋과 그 뒤의 문서 및 시험 기록이 함께 있습니다. 장비 결과를 비교할 때는 이 커밋과 ZIP의 SHA-256을 맞추세요. [키트 해시와 M1 측정](verification/rc2/README.md), [Windows 데스크톱의 다음 시험](docs/DEVICE-VERIFICATION.md)
 
 현재 재개 지점은 [v0.2.2rc2 검증 보고서](docs/RELEASE-0.2.2rc2.md)와 [재현 명령](ONBOARDING.md)입니다. v0.2.1rc1의 기준 커밋은 `1540673`입니다. 아래 내용은 v0.2.0의 개발 이력입니다. [이전 기준 실측](benchmarks/operational/BASELINE.md)
 

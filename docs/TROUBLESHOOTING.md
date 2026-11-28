@@ -14,6 +14,7 @@
 | `VERSION_CONFLICT` | 최신 프로필이나 경험 버전을 다시 읽고 변경 내용을 확인한 뒤 새 버전으로 재시도합니다. |
 | `FROZEN`, `SCHEMA_VERSION` | 동결용 DB를 별도로 준비한 뒤 읽기 전용으로 여세요. 운영 데이터는 백업과 스키마 확인 후 승인된 업데이트 절차를 사용합니다. |
 | DNS, TLS, robots 실패 또는 REST 포트 점유 | 네트워크가 허용되는 호스트에서 공식 URL 및 이용 제한, loopback 포트 가용성을 확인합니다. 같은 소스의 실패 상태와 실제 0건은 별개입니다. 로컬 검증 절차는 `python scripts/verify_environment.py --help`에 있습니다. |
+| 장비 JSON을 비교할 때 소스가 다르다고 표시 | `DEVICE-KIT.json`의 커밋과 wheel 해시로 복제했는지 확인합니다. GitHub `main`의 문서가 추가된 커밋과 키트의 제품 커밋은 서로 다른 값입니다. 같은 키트로 다시 검사한 뒤 새 JSON 이름을 지정합니다. [재현 명령](DEVICE-VERIFICATION.md) |
 | PDF 텍스트가 없음 | 텍스트층, 암호화, 크기 한도와 선택 파서 설치를 확인합니다. 이미지 스캔의 OCR과 구형 HWP 상태는 따로 반환합니다. |
 
 [클라이언트별 진단](platforms/client-registration.md), [업데이트와 복구](UPDATE-AND-UNINSTALL.md), [실제 검증 수준](TESTING-MATRIX.md)

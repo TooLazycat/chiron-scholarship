@@ -1,5 +1,7 @@
 # 설치와 MCP 모듈 계약
 
+`scripts/verify_device.py`는 지정한 제품 커밋과 배포 wheel, 평가 자료의 해시를 대조하고 단계별 JSON을 씁니다. `scripts/verify_client_session.py`는 실제 클라이언트가 호출한 기록을 모아 운영체제별로 집계합니다. [실행 명령과 출력](../DEVICE-VERIFICATION.md)
+
 | 모듈 | 책임 및 공개 입력/출력 | 의존과 확장 |
 | --- | --- | --- |
 | `scripts/install.py`, `install_source.py` | install, status, doctor, update, repair, rollback, uninstall. 입력은 로컬 체크아웃/ZIP/wheel, 프로필과 클라이언트 범위, 선택적 잠금 해시. 종료 코드와 JSON 결과를 반환합니다. | 표준 라이브러리, 격리 venv, pip, 로컬 어댑터. 새 설치 경로는 해시/버전과 실패시 기존 상태를 유지하는 테스트를 추가합니다. |

@@ -1,16 +1,20 @@
 # 플랫폼별 연결 범위
 
-## v0.2.2 자연어 검증
+## v0.2.2rc2 실기
 
-2026년 11월 28일 공개 사양을 다시 확인했습니다. OpenAI의 로컬 마켓플레이스, Claude Code의 `.mcp.json`, Claude Desktop의 확장 설치, Gemini CLI의 확장 manifest는 아래 표에 명시한 연결 방식입니다. ChatGPT 웹의 원격 연결이나 터널, Gemini 웹의 계정·지역 자격은 로컬 등록과 별도로 확인해야 합니다. [OpenAI 패키징](https://developers.openai.com/plugins/build/plugins) · [ChatGPT 웹](https://developers.openai.com/plugins/deploy/connect-chatgpt) · [Claude manifest](https://code.claude.com/docs/en/plugins/manifest-reference) · [Gemini 확장](https://geminicli.com/docs/extensions/reference/)
+M1에서 Codex CLI 0.171.0이 실제 공개 MCP 도구를 호출했습니다. 같은 장비의 Claude Code와 Gemini CLI는 실행 파일을 찾지 못했고, Windows와 Ubuntu 클라이언트 및 실제 자연어 모델은 시험을 기다립니다. 현재의 9개 조합은 [실기 검증표](TESTING-MATRIX.md)에 있습니다.
+
+## v0.2.2rc1 플랫폼 조사
+
+2026년 11월 28일 공개 사양을 다시 확인했습니다. OpenAI의 로컬 마켓플레이스, Claude Code의 `.mcp.json`, Claude Desktop의 확장 설치, Gemini CLI의 확장 manifest는 아래 표에 명시한 연결 방식입니다. ChatGPT 웹의 원격 연결이나 터널, Gemini 웹의 계정, 지역 자격은 로컬 등록과 별도로 확인해야 합니다. [OpenAI 패키징](https://developers.openai.com/plugins/build/plugins), [ChatGPT 웹](https://developers.openai.com/plugins/deploy/connect-chatgpt), [Claude manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [Gemini 확장](https://geminicli.com/docs/extensions/reference/)
 
 | 환경 | 실제 측정 | 자연어 도구 선택(L4) |
 | --- | --- | --- |
-| Codex CLI 0.171.0, macOS | 기존 릴리스와 이번 후보에서 실제 app-server가 공개·개인 MCP 도구를 호출했습니다. 0.2.1rc1→0.2.2rc1 업데이트 시나리오 16개 통과. [실기 기록](../benchmarks/operational/codex_update_022/installed-lifecycle.json) | 이 평가에서는 모델 계정 세션을 호출하지 않아 미측정 |
+| Codex CLI 0.171.0, macOS | 기존 릴리스와 이번 후보에서 실제 app-server가 공개, 개인 MCP 도구를 호출했습니다. 0.2.1rc1→0.2.2rc1 업데이트 시나리오 16개 통과. [실기 기록](../benchmarks/operational/codex_update_022/installed-lifecycle.json) | 이 평가에서는 모델 계정 세션을 호출하지 않아 미측정 |
 | Claude Code 및 Gemini CLI | 패키지 manifest와 stdio 서버를 검증했습니다. 이 Mac의 PATH에는 해당 CLI가 없었습니다. | 네이티브 모델 세션 미측정 |
-| Apple Foundation Models, macOS 27.2.1 arm64 | 온디바이스 `SystemLanguageModel.default`가 `available`을 반환했습니다. 합성 질문 A–G로 실제 생성을 각각 요청했습니다. | 7건 모두 응답 생성 전 `FoundationModels.LanguageModelError` 코드 `-1`. 도구를 선택한 모델 턴 0건, 품질 미측정 |
+| Apple Foundation Models, macOS 27.2.1 arm64 | 온디바이스 `SystemLanguageModel.default`가 `available`을 반환했습니다. 합성 질문 A~G로 실제 생성을 각각 요청했습니다. | 7건 모두 응답 생성 전 `FoundationModels.LanguageModelError` 코드 `-1`. 도구를 선택한 모델 턴 0건, 품질 미측정 |
 
-Apple의 기기 내 모델과 CHIRON MCP의 로컬 평가를 연결하는 경로는 독립된 시험용 클라이언트입니다. 공급업체 앱별 자연어 사용성은 실제 앱의 대화를 별도로 측정해야 합니다. [Apple 공식 모델 설명](https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel) · [질문과 판정 방법](NATURAL-LANGUAGE-EVALUATION.md)
+Apple의 기기 내 모델과 CHIRON MCP의 로컬 평가를 연결하는 경로는 독립된 시험용 클라이언트입니다. 공급업체 앱별 자연어 사용성은 실제 앱의 대화를 별도로 측정해야 합니다. [Apple 공식 모델 설명](https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel), [질문과 판정 방법](NATURAL-LANGUAGE-EVALUATION.md)
 
 **2026년 11월 28일 한국시간 기준**입니다. 이 RC는 같은 컴퓨터에 설치한 CHIRON MCP 런타임과 공개 공고 DB를 로컬 표준 입출력으로 연결합니다. macOS에서 배포본 다섯 개를 각각 풀어 실제 MCP SDK로 초기화하고, 각 배포본이 같은 표본 공고를 읽는 것을 확인했습니다. 각 제품에 로그인해 대화한 결과와 운영체제별 실기 검증은 별도 열에 표시합니다.
 

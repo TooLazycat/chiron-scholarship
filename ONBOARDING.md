@@ -1,6 +1,6 @@
 # 온보딩
 
-보유 장비로 개발과 테스트를 시작할 때는 [장비별 설치와 재현 명령](docs/DEVICE-VERIFICATION.md), 실제 모델과 CLI를 시험할 때는 [클라이언트 판정 절차](docs/CLIENT-VERIFICATION.md)를 사용합니다. Mac 개발 체크아웃에 준비한 가상환경은 `.venv`입니다. 여기서는 `.venv/bin/python -m unittest discover -s tests -t .`로 단위 및 통합 테스트를 실행합니다.
+코드를 개발할 때는 비공개 저장소의 `main`에서 브랜치를 시작합니다. 이미 실행한 실기 결과와 비교하려면 장비 키트의 `0c9a6a1`을 사용하세요. Mac의 개발 가상환경은 `.venv`입니다. 아래 단계로 준비한 뒤 `.venv/bin/python -m unittest discover -s tests -t .`를 실행합니다. [장비별 재현](docs/DEVICE-VERIFICATION.md), [실제 클라이언트 시험](docs/CLIENT-VERIFICATION.md)
 
 운영 담당자는 [로컬 HTTP 기동](docs/REMOTE-MCP.md), 계정 담당자는 [인증과 동의](docs/AUTHENTICATION.md), 수집 담당자는 [원문과 재생](docs/LIVE-COLLECTION.md)과 [대학 평가 재현](docs/collector-evaluation-022.md)부터 시작합니다. 빈 데이터 폴더에서 `chiron-core init-sample`을 실행하면 218개 기본 공고가 준비됩니다. `chiron-core ops-status`로 공개 DB와 워커 상태를 확인할 수 있습니다.
 
@@ -8,7 +8,7 @@
 
 1. `python --version`에서 3.12 이상인지 확인합니다. `python -c "import sqlite3; print(sqlite3.sqlite_version)"`로 SQLite 버전을 확인합니다.
 2. `python run_chiron.py demo`와 `python -m unittest discover -s tests -t .`를 실행합니다. MCP 계약 시험은 SDK가 없으면 건너뜁니다.
-3. MCP를 쓸 때는 `python -m venv .venv`로 환경을 분리하고 가상환경의 Python으로 `python -m pip install -c configs/distribution-constraints.txt -e ".[dev]"`를 실행합니다. Python 3.12, 3.14, 3.15의 macOS ARM64 실측 잠금 파일은 `configs/wheelhouses/`에 있습니다.
+3. MCP를 쓸 때는 `python -m venv .venv`로 환경을 분리하고 가상환경의 Python으로 `python -m pip install -c configs/distribution-constraints.txt -e ".[dev]"`를 실행합니다. M1의 rc2 재현은 CPython 3.14를 사용했습니다. 지난 후보의 Python 3.12, 3.14, 3.15용 Mac ARM64 잠금 파일도 `configs/wheelhouses/`에 있습니다.
 4. 공개 공고를 다룰 때는 [기존 MCP 연결](docs/platforms/legacy.md)과 `sync-legacy --help`, 검증에 사용한 자료를 재생할 때는 `import-legacy --help`를 확인합니다. 동작을 이해하려면 [벤치마크](BENCHMARK.md)의 범위와 실패 코드부터 읽습니다.
 5. 테스트 DB는 `--data-dir`로 작업 DB와 분리합니다. 별도 지정이 없으면 운영체제 계정의 CHIRON 데이터 폴더를 사용합니다. 기존 데이터는 `--data-dir`로 선택하세요. `.env.example`의 변수는 셸에서 명시적으로 설정합니다.
 
@@ -48,21 +48,30 @@ python run_chiron.py application OPPORTUNITY_ID
 4. 검증이 통과한 규칙을 로컬 운영자가 `board-activate SOURCE VERSION --approve`로 적용합니다. `board-collect`로 재사용하고 액티브 버전의 구조가 바뀌면 `board-repair`를 실행합니다.
 5. 오작동하면 이전 검증 버전을 다시 지정합니다. 테스트 자료의 `mode=fixture` 규칙은 실제 네트워크 수집에 사용할 수 없습니다.
 
-## v0.2 설치와 첫 수집
+## 첫 수집과 평가 재현
 
-1. ZIP을 새 폴더에 풀고 Python 3.12 이상에서 `python scripts/install.py --venv .chiron-venv`를 실행합니다. Windows에서는 `py -3.12`로 시작할 수 있습니다. macOS와 Linux에서는 `.chiron-venv/bin/chiron-core`, Windows에서는 `.chiron-venv\Scripts\chiron-core.exe`가 설치됩니다. 패키지 설치 없이도 `python run_chiron.py`로 실행할 수 있습니다.
+1. 일반 설치와 MCP 등록은 [설치 안내](docs/INSTALLATION.md)를 따릅니다. 개발 checkout에서 설치 전 코어 시연을 해 보려면 Python 3.12 이상으로 `python run_chiron.py demo`를 실행합니다. Windows에서는 `py -3.12`를 사용해도 됩니다.
 2. `python run_chiron.py demo-collection`에서 `deadline.quote`, `failed_scan.code`, `repair.reused_records`, `rollback_restored`를 확인합니다. 시연용 데이터는 임시 폴더에서 실행됩니다.
 3. `python run_chiron.py --data-dir rcdata inventory-import`와 `python run_chiron.py --data-dir rcdata university-import`를 실행합니다. 메뉴, 별도 페이지의 제목, 상세 본문을 확인하는 절차는 [수집 엔진 가이드](docs/modules/collection-engine.md)에 있습니다.
-4. `python benchmarks/fieldwork/verify.py`, `python benchmarks/evaluation/run.py --panel fieldwork`, `python benchmarks/evaluation/faults.py`를 실행합니다. MCP를 설치한 환경에서는 `python -m unittest discover -s tests -t .`로 실제 stdio 계약도 함께 확인합니다.
+4. `python benchmarks/fieldwork/verify.py`, `python benchmarks/evaluation/run.py --panel fieldwork`, `python benchmarks/evaluation/faults.py`로 이전 고정 자료를 재현합니다. rc2의 상세와 페이지 이동은 `python -m unittest tests.test_notice_details tests.test_pagination_rc2 -v`로 확인합니다. 공식 게시판 직접 요청은 [장비별 평가](docs/DEVICE-VERIFICATION.md)를 따릅니다.
 5. 로컬 공개 REST의 추가 경로는 `/v1/sources`, `/v1/sources/{source_id}`, `/v1/opportunities/{id}/evidence`와 `/v1/opportunities/{id}/history`입니다. 기존 MCP 목록에 이 조회를 더하려면 `chiron-mcp --collection`을 사용합니다. 운영자 변경은 로컬 CLI에서 실행합니다.
 
 ## 소스에서 릴리스 재현
 
-릴리스 ZIP의 모든 파일을 검사하려면 저장소나 압축을 푼 프로젝트에서 아래 명령을 실행합니다. 정확한 Git 커밋, 확인한 파일 수, ZIP 전체의 SHA-256을 출력합니다. 전달받은 전체 해시가 있으면 두 번째 인수로 지정할 수 있습니다.
+릴리스 ZIP을 검사하면 Git 커밋, 확인한 파일 수와 ZIP 전체의 SHA-256이 출력됩니다. `EXPECTED_SHA256`은 배포자가 따로 전달한 값으로 바꿉니다. 장비 검증 ZIP의 해시 확인 방법은 [장비 안내](docs/DEVICE-VERIFICATION.md)에 있습니다.
 
 ```sh
-python scripts/verify_release.py /path/to/project-chiron-v0.2.1rc1.zip
-python scripts/verify_release.py /path/to/project-chiron-v0.2.1rc1.zip --sha256 EXPECTED_SHA256
+python scripts/verify_release.py /path/to/project-chiron-v0.2.2rc2.zip
+python scripts/verify_release.py /path/to/project-chiron-v0.2.2rc2.zip --sha256 EXPECTED_SHA256
 ```
 
-버전관리된 소스의 정확한 커밋에서 Python 빌드 환경에 `setuptools==84.2.1`을 준비합니다. `SOURCE_DATE_EPOCH=1795846221`, `PYTHONHASHSEED=0`, `TZ=UTC`를 설정하고 깨끗한 소스 디렉터리에서 `python -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir /path/to/wheels .`을 실행합니다. 고정된 setuptools wheel을 갖고 있으면 `--no-build-isolation` 대신 `--find-links /path/to/tool-wheels`로 격리 빌드를 할 수 있습니다. 저장소에서 `python scripts/package_release.py --wheel /path/to/wheels/project_chiron-0.2.1rc1-py3-none-any.whl --output /path/to/new-release.zip`를 실행합니다. 세 Mac 오프라인 키트를 포함한 릴리스는 패키징 명령에 `--wheelhouse macos-arm64-cp312=/path/to/312 --wheelhouse macos-arm64-cp314=/path/to/314 --wheelhouse macos-arm64-cp315=/path/to/315`를 추가합니다. 각 폴더의 원본 wheel과 lock을 커밋의 검토 목록과 비교합니다. 출력 파일명은 새 이름이어야 합니다. ZIP의 `RELEASE-MANIFEST.json`에는 커밋과 파일별 SHA-256이 있습니다. 새 경로에 압축을 풀고 테스트, 두 데모, 오프라인 설치를 반복합니다.
+Python 빌드 환경에 `pyproject.toml`이 고정한 `setuptools==84.2.1`을 준비합니다. 아래 명령의 출력 폴더는 아직 존재하지 않아야 하며, `/path/to/314`에는 검토한 Mac ARM64 CPython 3.14 wheelhouse를 지정합니다. 빌드 도구가 타임스탬프, 해시 시드와 UTC 환경을 고정하고 wheel 목록과 lock을 대조합니다.
+
+```sh
+python scripts/build_distribution.py --revision 0c9a6a15eb250beec8d815efc9e9e1ddac21fd3b \
+  --output /path/to/new-build --wheelhouse macos-arm64-cp314=/path/to/314
+python scripts/package_device_kit.py --release /path/to/new-build/project-chiron-v0.2.2rc2.zip \
+  --sha256 RELEASE_SHA256 --output /path/to/CHIRON-v0.2.2rc2-device-kit.zip
+```
+
+`RELEASE_SHA256`은 첫 명령이 출력한 릴리스 ZIP의 해시입니다. 두 번 빌드할 때는 다른 출력 경로를 사용합니다. ZIP을 새 경로에 풀어 오프라인 설치와 통신을 검사합니다. [검증한 패키지의 해시](verification/rc2/kit-reproduction.json)

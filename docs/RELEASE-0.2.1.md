@@ -1,5 +1,7 @@
 # PROJECT CHIRON v0.2.1rc1 검증 보고서
 
+아래 수치는 v0.2.1rc1 당시 기록입니다. 현재 사용자가 설치할 버전과 최신 실기 결과는 [설치 안내](INSTALLATION.md)와 [검증표](TESTING-MATRIX.md)에서 확인하세요.
+
 **Universal MCP Integration & Distribution | 2026년 11월 28일 | 팀 테스트용 릴리스 후보**
 
 Apple Silicon Mac에서는 하나의 CHIRON Core와 MCP 서버를 세 Python 버전에 오프라인 설치했습니다. 실제 Codex CLI에서 필수 시나리오 16개를 통과했습니다. 필수 운영체제의 실기 설치는 1/3, 실제 클라이언트 종단 검증은 1/9입니다. 이 결과로 배포 버전을 `0.2.1rc1`로 정했습니다.
@@ -16,7 +18,7 @@ Apple Silicon Mac에서는 하나의 CHIRON Core와 MCP 서버를 세 Python 버
 
 ## Roadmap Status
 
-전체 로드맵의 데이터 모델, 저장, 개인화, 지원 준비와 수집기 검증 기반을 유지하면서 Phase 7의 MCP 연결과 Phase 8–9의 배포 검증 및 온보딩을 진행했습니다. 이번 릴리스의 Phase 1–4는 구현 및 Mac 실기를 확인했고, Phase 5의 직접 수집과 Phase 6의 다른 운영체제 및 클라이언트는 부분 완료입니다. Phase 7–8의 Mac 수명주기, 보안 회귀 및 재현 패키지를 준비했습니다. 전국 대학 확장, 독립 평가, 실제 빌더 연동은 진행 중입니다. [전체 로드맵](../ROADMAP.md), [변경 이력](../CHANGELOG.md)
+전체 로드맵의 데이터 모델, 저장, 개인화, 지원 준비와 수집기 검증 기반을 유지하면서 Phase 7의 MCP 연결과 Phase 8~9의 배포 검증 및 온보딩을 진행했습니다. 이번 릴리스의 Phase 1~4는 구현 및 Mac 실기를 확인했고, Phase 5의 직접 수집과 Phase 6의 다른 운영체제 및 클라이언트는 부분 완료입니다. Phase 7~8의 Mac 수명주기, 보안 회귀 및 재현 패키지를 준비했습니다. 전국 대학 확장, 독립 평가, 실제 빌더 연동은 진행 중입니다. [전체 로드맵](../ROADMAP.md), [변경 이력](../CHANGELOG.md)
 
 ## Compatibility Matrix
 
