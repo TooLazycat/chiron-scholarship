@@ -1,0 +1,365 @@
+import argparse
+import asyncio
+import json
+import logging
+import os
+import sqlite3
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from . import __version__
+from .collectors.factory import Rule, board_hosts, collect, develop, discover, repair
+from .collectors.network import Page, PublicHTTPS
+from .collectors.university import candidates
+from .core import ChironError, Source
+from .service import Chiron
+from .skill_registry import read_registry
+
+
+def _read_json(path: Path, limit: int = 4_000_000):
+    if path.stat().st_size > limit:
+        raise ChironError("INPUT_TOO_LARGE", "Input file exceeds the local size allowance")
+    with path.open("r", encoding="utf-8-sig") as handle:
+        return json.load(handle)
+
+
+def _page(url: str, path: Path | None, fetcher: PublicHTTPS | None = None) -> Page:
+    if path is None:
+        return fetcher.get(url)
+    if path.stat().st_size > 1_000_000:
+        raise ChironError("INPUT_TOO_LARGE", "HTML snapshot exceeds the local size allowance")
+    return Page(url, path.read_text(encoding="utf-8"))
+
+
+def _source(path: Path) -> Source:
+    return Source(**_read_json(path, 32_768))
+
+
+def _token() -> str:
+    token_file = os.environ.get("CHIRON_TOKEN_FILE")
+    return (
+        Path(token_file).read_text(encoding="utf-8").strip()
+        if token_file
+        else (os.environ.get("CHIRON_TOKEN", ""))
+    )
+
+
+def _frozen() -> bool:
+    return os.environ.get("CHIRON_FREEZE") == "1"
+
+
+def _ensure_mutable() -> None:
+    if _frozen():
+        raise ChironError("FROZEN", "Public collection changes are disabled in freeze mode")
+
+
+class SnapshotFetcher:
+    def __init__(self, target: Page):
+        self.target = target
+
+    def get(self, url: str) -> Page:
+        if url != self.target.url:
+            raise ChironError("MISSING_SNAPSHOT", "No captured page is available for this URL")
+        return self.target
+
+
+def parser() -> argparse.ArgumentParser:
+    root = argparse.ArgumentParser(prog="chiron-core", description="PROJECT CHIRON")
+    root.add_argument("--version", action="version", version=__version__)
+    root.add_argument("--data-dir", type=Path, default=Path(os.getenv("CHIRON_DATA_DIR", "data")))
+    commands = root.add_subparsers(dest="command", required=True)
+
+    for command in (
+        "demo",
+        "coverage",
+        "account-new",
+        "profile",
+        "export",
+        "rest",
+        "mcp",
+        "recommend",
+        "delete-account",
+    ):
+        item = commands.add_parser(command)
+        if command == "rest":
+            item.add_argument(
+                "--port", type=int, choices=range(1024, 65536), metavar="PORT", default=8787
+            )
+        elif command == "mcp":
+            item.add_argument("--personal", action="store_true")
+        elif command == "recommend":
+            item.add_argument("--limit", type=int, default=15)
+        elif command == "delete-account":
+            item.add_argument("--confirm", required=True, action="store_true")
+
+    search = commands.add_parser("search")
+    search.add_argument("--keyword", default="")
+    search.add_argument("--category", default="")
+    search.add_argument("--source-id", default="")
+    search.add_argument("--limit", type=int, default=25)
+    search.add_argument("--offset", type=int, default=0)
+    detail = commands.add_parser("opportunity")
+    detail.add_argument("opportunity_id")
+    detail.add_argument("--history", action="store_true")
+
+    for command in ("put-profile", "put-experience", "put-event", "prepare"):
+        item = commands.add_parser(command)
+        item.add_argument("input", type=Path)
+        if command in {"put-profile", "put-experience"}:
+            item.add_argument("--expected-version", type=int)
+        if command == "put-experience":
+            item.add_argument("--experience-id")
+        if command in {"put-event", "prepare"}:
+            item.add_argument("opportunity_id")
+
+    deletion = commands.add_parser("delete-experience")
+    deletion.add_argument("experience_id")
+    deletion.add_argument("--confirm", required=True, action="store_true")
+    commands.add_parser("application").add_argument("opportunity_id")
+    mark = commands.add_parser("mark")
+    mark.add_argument("opportunity_id")
+    mark.add_argument("status")
+    mark.add_argument("--confirm", action="store_true")
+    approval = commands.add_parser("approve-draft")
+    approval.add_argument("opportunity_id")
+    approval.add_argument("draft_id")
+    approval.add_argument("--confirm", required=True, action="store_true")
+
+    intake = commands.add_parser("import-legacy")
+    intake.add_argument("provider", choices=("inha", "radar"))
+    intake.add_argument("snapshot", type=Path)
+    intake.add_argument("--live-snapshot", action="store_true")
+    bridge = commands.add_parser("sync-legacy")
+    bridge.add_argument("provider", choices=("inha", "radar"))
+    bridge.add_argument("--checkout", type=Path, required=True)
+    bridge.add_argument("--python", type=Path, required=True)
+    bridge.add_argument("--source", action="append", default=[])
+    bridge.add_argument("--limit", type=int, default=50)
+    bridge.add_argument("--details", type=int, default=0)
+    bridge.add_argument("--registry-only", action="store_true")
+
+    discovery = commands.add_parser("board-discover")
+    discovery.add_argument("source", type=Path)
+    discovery.add_argument("homepage")
+    paths = discovery.add_mutually_exclusive_group(required=True)
+    paths.add_argument("--html", type=Path)
+    paths.add_argument("--live", action="store_true")
+    for command in ("board-develop", "board-repair"):
+        board = commands.add_parser(command)
+        board.add_argument("source", type=Path)
+        board.add_argument("--holdout-url", required=True)
+        board.add_argument("--labels", type=Path, required=True)
+        variants = board.add_mutually_exclusive_group(required=True)
+        variants.add_argument("--training-html", type=Path)
+        variants.add_argument("--live", action="store_true")
+        board.add_argument("--holdout-html", type=Path)
+        board.add_argument("--from-live-capture", action="store_true")
+    activation = commands.add_parser("board-activate")
+    activation.add_argument("source_id")
+    activation.add_argument("rule_version")
+    activation.add_argument("--approve", required=True, action="store_true")
+    board_collect = commands.add_parser("board-collect")
+    board_collect.add_argument("source_id")
+    variant = board_collect.add_mutually_exclusive_group(required=True)
+    variant.add_argument("--html", type=Path)
+    variant.add_argument("--live", action="store_true")
+    board_collect.add_argument("--from-live-capture", action="store_true")
+    board_collect.add_argument("--pages", type=int, default=1)
+
+    registry = commands.add_parser("skills")
+    registry.add_argument("registry", type=Path)
+    registry.add_argument("--module")
+    university = commands.add_parser("universities")
+    university.add_argument("csv", type=Path)
+    university.add_argument("--encoding", choices=("utf-8-sig", "cp949"), default="utf-8-sig")
+    return root
+
+
+def _public(chiron: Chiron, options) -> dict | None:
+    command = options.command
+    if command == "coverage":
+        return chiron.public.coverage()
+    if command == "search":
+        return chiron.public.search(
+            keyword=options.keyword,
+            source_id=options.source_id,
+            category=options.category,
+            limit=options.limit,
+            offset=options.offset,
+        )
+    if command == "opportunity":
+        return chiron.public.get(options.opportunity_id, history=options.history)
+    if command in {"import-legacy", "sync-legacy"}:
+        _ensure_mutable()
+        if command == "sync-legacy":
+            from .integrations.legacy_client import snapshot
+
+            payload = asyncio.run(
+                snapshot(
+                    options.provider,
+                    options.checkout,
+                    options.python,
+                    options.source,
+                    limit=options.limit,
+                    details=options.details,
+                    registry_only=options.registry_only,
+                )
+            )
+            mode = "live"
+        else:
+            payload = _read_json(options.snapshot)
+            mode = "live_snapshot" if options.live_snapshot else "fixture"
+        return chiron.ingest(options.provider, payload, mode=mode)
+    if command in {"board-develop", "board-repair"}:
+        source = _source(options.source)
+        expected = _read_json(options.labels, 65536)
+        if options.live == bool(options.holdout_html) or (
+            options.live and options.from_live_capture
+        ):
+            raise ValueError("Use either live HTML or two captured input files")
+        fetcher = PublicHTTPS(board_hosts(source)) if options.live else None
+        training = _page(source.listing_url, options.training_html, fetcher)
+        holdout = _page(options.holdout_url, options.holdout_html, fetcher)
+        mode = (
+            "live"
+            if options.live
+            else ("live_snapshot" if options.from_live_capture else "fixture")
+        )
+        operation = repair if command == "board-repair" else develop
+        return operation(
+            chiron.public, source, training, holdout, expected, mode=mode, frozen=_frozen()
+        )
+    if command == "board-activate":
+        return chiron.public.activate_rule(
+            options.source_id, options.rule_version, frozen=_frozen()
+        )
+    if command == "board-collect":
+        _ensure_mutable()
+        source = chiron.public.source(options.source_id)
+        active = chiron.public.rule(source.id)
+        if options.live and active["report"]["mode"] == "fixture":
+            raise ChironError(
+                "RULE_UNVALIDATED", "Live collection requires a rule checked on real pages"
+            )
+        config = active["config"]
+        mode = (
+            "live"
+            if options.live
+            else ("live_snapshot" if options.from_live_capture else "fixture")
+        )
+        fetcher = (
+            PublicHTTPS(board_hosts(source))
+            if options.live
+            else SnapshotFetcher(_page(source.listing_url, options.html))
+        )
+        scan = collect(source, Rule(**config), fetcher, max_pages=options.pages, mode=mode)
+        return {"scans": chiron.public.apply([scan])}
+    return None
+
+
+def _personal(chiron: Chiron, options) -> dict:
+    memory, token = chiron.memory, _token()
+    command = options.command
+    if command == "account-new":
+        return memory.create_account()
+    if command == "profile":
+        return memory.read(token)
+    if command == "export":
+        return memory.export(token)
+    if command == "delete-account":
+        return memory.delete_account(token)
+    if command == "put-profile":
+        return memory.put_profile(token, _read_json(options.input, 32768), options.expected_version)
+    if command == "put-experience":
+        return memory.put_experience(
+            token,
+            _read_json(options.input, 32768),
+            key=options.experience_id,
+            expected_version=options.expected_version,
+        )
+    if command == "delete-experience":
+        return memory.delete_experience(token, options.experience_id)
+    if command == "recommend":
+        return chiron.recommendations(token, options.limit)
+    if command == "application":
+        return chiron.application(token, options.opportunity_id)
+    if command == "mark":
+        return chiron.mark_application(
+            token, options.opportunity_id, options.status, confirmed=options.confirm
+        )
+    if command == "put-event":
+        return chiron.put_event(token, options.opportunity_id, _read_json(options.input, 32768))
+    if command == "prepare":
+        return chiron.prepare(token, options.opportunity_id, **_read_json(options.input, 32768))
+    if command == "approve-draft":
+        return chiron.approve_draft(token, options.opportunity_id, options.draft_id)
+    raise ValueError("Unknown command")
+
+
+def execute(options) -> dict | list | None:
+    command = options.command
+    if command == "demo":
+        from .demo import run
+
+        with TemporaryDirectory(prefix="chiron-demo-") as location:
+            return run(Path(location))
+    if command == "skills":
+        return read_registry(options.registry, options.module)
+    if command == "universities":
+        return candidates(options.csv, encoding=options.encoding)
+    if command == "board-discover":
+        source = _source(options.source)
+        hosts = board_hosts(source)
+        fetcher = PublicHTTPS(hosts) if options.live else None
+        return discover(_page(options.homepage, options.html, fetcher), hosts)
+    chiron = Chiron(options.data_dir)
+    if command == "rest":
+        from .integrations.rest import serve
+
+        serve(chiron, options.port)
+        return None
+    if command == "mcp":
+        from .integrations.mcp_server import create_mcp
+
+        create_mcp(chiron, _token() if options.personal else None).run(transport="stdio")
+        return None
+    result = _public(chiron, options)
+    return _personal(chiron, options) if result is None else result
+
+
+def main(argv: list[str] | None = None) -> int:
+    options = parser().parse_args(argv)
+    if os.environ.get("CHIRON_LOG_SCANS") == "1":
+        logging.basicConfig(level=logging.INFO, format="%(name)s %(message)s")
+    try:
+        result = execute(options)
+    except ChironError as error:
+        print(json.dumps({"error": error.code, "message": str(error)}), file=sys.stderr)
+        return 1
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+        print(
+            '{"error":"INPUT_OR_ENVIRONMENT","message":"Check parameters, input files and runtime access"}',
+            file=sys.stderr,
+        )
+        return 1
+    except KeyboardInterrupt:
+        return 130
+    if result is not None:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+def mcp_main() -> int:
+    args = argparse.ArgumentParser(prog="chiron-mcp")
+    args.add_argument("--version", action="version", version=__version__)
+    args.add_argument("--data-dir", default=os.getenv("CHIRON_DATA_DIR", "data"))
+    args.add_argument("--personal", action="store_true")
+    options = args.parse_args()
+    return main(
+        ["--data-dir", options.data_dir, "mcp", *(["--personal"] if options.personal else [])]
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

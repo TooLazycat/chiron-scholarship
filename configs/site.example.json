@@ -1,0 +1,12 @@
+{
+  "id": "demo-university-notices",
+  "name": "합성대학교 공지",
+  "kind": "university",
+  "listing_url": "https://university.example.org/notices",
+  "adapter": "board-rule",
+  "institution_id": "demo-university",
+  "official": true,
+  "enabled": true,
+  "approved_hosts": [],
+  "navigation_query_keys": []
+}

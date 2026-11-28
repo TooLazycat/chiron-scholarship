@@ -1,0 +1,21 @@
+{
+  "mode": "fixture",
+  "external_api_calls": 0,
+  "measurements": {
+    "public_search_including_coverage": {
+      "n": 40,
+      "p50_ms": 0.464,
+      "p95_ms": 0.586
+    },
+    "recommendation_including_coverage": {
+      "n": 40,
+      "p50_ms": 0.753,
+      "p95_ms": 0.852
+    },
+    "idempotent_draft_with_evidence_check": {
+      "n": 40,
+      "p50_ms": 0.662,
+      "p95_ms": 0.819
+    }
+  }
+}

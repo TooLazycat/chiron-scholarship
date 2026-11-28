@@ -1,0 +1,12 @@
+# 외부 기술 및 스킬 레지스트리
+
+`configs/skill_registry.json`이 기술, 스킬의 기록입니다. 아래 명령은 모듈별 후보와 통합 근거를 조회합니다.
+
+```sh
+python run_chiron.py skills configs/skill_registry.json
+python run_chiron.py skills configs/skill_registry.json --module collector-factory
+```
+
+ 새 도구는 내부 해결 범위, 공식 소스와 테스트, 라이선스, 의존성, 데이터 접근과 비용, 교체 경로를 확인한 뒤 후보로 등록합니다. 연동을 시작할 때 버전 또는 커밋을 고정하고 회귀 테스트를 기록합니다. 레지스트리는 저장소 파일이나 지시문을 실행하지 않습니다. 파일의 지침과 실행 코드는 각각 검토합니다.
+
+[의존성](DEPENDENCIES.md), [권리](THIRD_PARTY_LICENSES.md), [ADR](docs/decisions/0001-modular-core.md), [Agent Skills 사양](https://agentskills.io/specification)

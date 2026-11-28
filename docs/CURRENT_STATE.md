@@ -1,0 +1,26 @@
+# 기존 기술 및 착수 조사
+
+## 기존 시스템
+
+| 자산 | 소스와 구현 | 검증과 재사용 |
+| --- | --- | --- |
+| Inha Public Notice | 별도 체크아웃 `inha-public-notice-reader`, `3b8a35b`. Python 3.12+, MCP SDK 2 계열, `app/service.py`, K2Web, Job Inha, 일정, 도서관 JSON, 별도 DB 없이 읽기 | 오프라인 68 통과. 기존 공개 도구로 공지 및 원문의 날짜 근거를 가져옵니다. |
+| Opportunity Radar | 별도 체크아웃 `opportunity-radar`, `4121fd3`. Python 3.12+, MCP SDK 1 계열, `service.py`와 CSV 레지스트리, HTML, RSS/Atom, JSON, 기업별 어댑터 | 기존 238 통과. 도구의 `source_results`, `source_failures`, 페이지 상한을 읽습니다. |
+| 인프라 | 두 기존 프로젝트의 Cloud Run 문서와 운영 MCP 표본을 확인했습니다. | CHIRON은 릴리스에서 로컬 실행을 우선합니다. [비용과 선택 의존성](../DEPENDENCIES.md) |
+| im-poet | 사용자 GitHub에서 공개 저장소 이름을 확인했습니다. | 윤문 후보입니다. 별도 저장소의 버전, 사실 보존 성능, 권리를 확인한 뒤 채택을 검토합니다. |
+
+기존 수집기와 테스트는 제자리에서 읽고 검증했습니다. 기존 Git 상태에서 인하대 체크아웃은 origin보다 커밋 1개 앞섰고 추적되지 않은 시스템 파일이 있었습니다. Opportunity Radar는 변경 없는 main이었습니다.
+
+## 시장과 기술
+
+| 후보 | 공개적으로 확인한 기능 | v0.1.0의 판단 |
+| --- | --- | --- |
+| 유니뷰 | 대학 공지 확인과 알림 | 대학 수집이 이미 성립하는 수요라는 근거로 활용. 내부 수집 방식이나 정확도는 자료 없음. [서비스 소개](https://play.google.com/store/apps/details?hl=ko&id=com.uniview.allconnect) |
+| 링커리어 | 대외활동, 공모전, 채용, 동아리 공고 | 기존 레지스트리의 교외 탐색 범위 비교. [등록 안내](https://linkareer.com/manage/guide/1) |
+| 자소설닷컴 | 기업 채용 탐색과 자기소개서 지원 | 국내 지원 준비 기능의 비교 후보. [서비스 소개](https://jasoseol.com/) |
+| Handshake | 학생 구직과 직무 추천 | 해외 개인화 비교 후보. [서비스 소개](https://joinhandshake.com/students/) |
+| Simplify Copilot | 지원서 자동 입력, 트래커 추가, 조건부 초안 생성 | 지원 준비와 근거 검증 흐름을 비교할 후보. [공식 문서](https://help.simplify.jobs/help/articles/2415391-use-copilot-to-autofill-applications) |
+| Scrapy / Scrapling | 범용 크롤러, 파서와 구조 변화 대응 기능 | 기존 프로젝트의 수집 모듈 재사용과 제한적 규칙 실행으로 시작. 규모, 구조 변동에서 우위가 측정되면 검토. [Scrapy](https://github.com/scrapy/scrapy), [Scrapling](https://github.com/D4Vinci/Scrapling) |
+| Firecrawl | 웹 연구, 추출 및 사용량 기반 요금 | 유료 API 없이 현재 범위의 검증을 진행했습니다. [Agent 문서](https://docs.firecrawl.dev/features/agent), [요금](https://www.firecrawl.dev/pricing) |
+
+차별화 가설은 사이트를 몇 개 등록했는지가 아니라 새 출처의 수집 규칙이 독립 검증을 통과하고, 실제 공고를 사용자 경험과 연결하여 근거를 재현할 수 있다는 점에 둡니다. 상용 서비스와 동일 조건의 성능 실험은 [후속 로드맵](../ROADMAP.md)에 있습니다.
