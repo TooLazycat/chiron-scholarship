@@ -1,0 +1,1018 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T06:55:09Z",
+  "method": "public_web_reader",
+  "selection": "Board rows with linked items or exact-title official-domain detail lookup. Non-random evidence sample. Title must occur in a detail heading or standalone detail text with corroborating publication date; no result snippet accepted.",
+  "human_reviewed": false,
+  "direct_chiron_https": false,
+  "records": [
+    {
+      "school": "가천대학교",
+      "board_url": "https://www.gachon.ac.kr/kor/1175/subview.do",
+      "detail_url": "https://www.gachon.ac.kr/kor/1147/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc5JTJGMTI1MTc4JTJGYXJ0Y2xWaWV3LmRvJTNG",
+      "title": "[공통] 제28회 가천효행대상 전국 공모 후보자 접수 안내",
+      "listed_on": "2026-09-11",
+      "method": "official_title_lookup",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "강원대학교",
+      "board_url": "https://www.kangwon.ac.kr/ko/bbs/504/list.do",
+      "detail_url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageIndex=12&pageItm=10&pstSn=11698&searchGbn=0&searchMulti=10&searchOrderSort=0",
+      "title": "[창업지원본부]2026년도 스타트업 AtoZ 아카데미 참가자 모집(~12/2 18:00까지)",
+      "listed_on": "2026-11-26",
+      "method": "official_title_lookup",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29533",
+      "title": "[융합전공] [대구앵커사업] AI로봇 융합전공 참여 학생 모집 안내",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29534",
+      "title": "2026학년도 SW교육원 창업 성과 경진대회 안내",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29535",
+      "title": "[융합전공] 자율시스템 융합전공 이수자 선발 안내",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29536",
+      "title": "2026-2학기 산학협력프로젝트 경진대회 및 기업설명회(취업박람회) 안내(참석자 조사)",
+      "listed_on": "2026-11-25",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29537",
+      "title": "2027학년도 1학기 농어촌희망재단 청년창업농장학생 선발 안내",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29538",
+      "title": "[인공지능혁신융합대학사업단] 2026 겨울 계절학기 서울과학기술대학교 학점교류 신청(~12/2 13시 까지)",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경북대학교",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "detail_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29539",
+      "title": "2026년 하반기 안전교육 미이수자 확인 및 안전교육 이수 방법 안내 (2026.11.27. 기준)",
+      "listed_on": "2026-11-27",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "경상국립대학교",
+      "board_url": "https://www.gnu.ac.kr/main/na/ntt/selectNttList.do?bbsId=1029&mi=1127",
+      "detail_url": "https://www.gnu.ac.kr/main/na/ntt/selectNttInfo.do?mi=1127&nttSn=9167683",
+      "title": "2027학년도 1학기 재입학 모집 공고",
+      "listed_on": "2026-11-04",
+      "method": "official_title_lookup",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "광운대학교",
+      "board_url": "https://www.kw.ac.kr/ko/life/notice.jsp?MaxRows=10&searchKey=1&searchVal=&srCategoryId=2&tpage=1",
+      "detail_url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53416&searchKey=1&searchVal=&srCategoryId=2&tpage=1",
+      "title": "[학생] 2027학년도 일학습병행 신청 안내",
+      "listed_on": "2026-10-02",
+      "method": "official_title_lookup",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=685&page=1",
+      "title": "2025-2학기 기말고사 기간 중 다목적홀 개방 안내",
+      "listed_on": "2025-12-04",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=686&page=1",
+      "title": "제17대 공과대학장 임용 선호도조사 일정 공고",
+      "listed_on": "2025-12-08",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=688&page=1",
+      "title": "2026-1학기 중간고사 기간 중 다목적홀 개방 안내",
+      "listed_on": "2026-04-13",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=689&page=1",
+      "title": "[공과대학 자유전공학부] 자유전공학부 한끼토크",
+      "listed_on": "2026-04-13",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=690&page=1",
+      "title": "2026-1학기 기말고사 기간 중 다목적홀 개방 안내",
+      "listed_on": "2026-06-11",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=691&page=1",
+      "title": "[채용공고] 국립부경대학교 공학연구원 직원(기간제계약직) 채용 공고",
+      "listed_on": "2026-07-20",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "국립부경대학교",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "detail_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=692&page=1",
+      "title": "2026-2학기 중간고사 기간 중 다목적홀 개방 안내",
+      "listed_on": "2026-10-14",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "동국대학교",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "detail_url": "https://gs.dongguk.edu/article/general/detail/15218840?pageIndex=1",
+      "title": "2026학년도 대학원 프로젝트 지원사업 시행",
+      "listed_on": "2026-08-18",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "동국대학교",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "detail_url": "https://gs.dongguk.edu/article/general/detail/15218866?pageIndex=1",
+      "title": "국가장학금 등 학자금 지원을 위한 지원 구간 체계 개편 안내",
+      "listed_on": "2026-08-27",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "동국대학교",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "detail_url": "https://gs.dongguk.edu/article/general/detail/15218880?pageIndex=1",
+      "title": "2026년 후기 자연계 대학원 전문연구요원 편입대상자 선발 공고 안내",
+      "listed_on": "2026-09-07",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "동국대학교",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "detail_url": "https://gs.dongguk.edu/article/general/detail/15218902?pageIndex=1",
+      "title": "대학원 전용 AI챗봇 「동국 엘리(ELI)」도입 안내",
+      "listed_on": "2026-09-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "동국대학교",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "detail_url": "https://gs.dongguk.edu/article/general/detail/15218941?pageIndex=1",
+      "title": "2026학년도 2학기 『동국미래인재장학Ⅱ』 신청 안내",
+      "listed_on": "2026-09-27",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "동국대학교",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "detail_url": "https://gs.dongguk.edu/article/general/detail/15219101?pageIndex=1",
+      "title": "[동국대학교 인권센터] 2026학년도 인권실태조사 참여 안내 (~11.24)",
+      "listed_on": "2026-11-19",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1471454/artclView.do",
+      "title": "[AI융합교육원] Microsoft 「청년 취·창업을 위한 AI실전 프로젝트 과정」 안내",
+      "listed_on": "2026-11-04",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1471723/artclView.do",
+      "title": "2027년도 관정재단 장학생 추천 안내",
+      "listed_on": "2026-11-06",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1472540/artclView.do",
+      "title": "2026 부산대학교 교육수요자 만족도조사(PCSI) 참여 안내",
+      "listed_on": "2026-11-10",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1472770/artclView.do",
+      "title": "2026년 한국남부발전 취약계층 아동 대학생 멘토링 참여 멘토 모집 안내",
+      "listed_on": "2026-11-12",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1473800/artclView.do",
+      "title": "기록이 스펙이 되는 순간: AI 활용 커리어 아카이빙 프로그램 참여 안내",
+      "listed_on": "2026-11-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1474341/artclView.do",
+      "title": "2027년 1학기 국가장학금 1차 신청 안내",
+      "listed_on": "2026-11-19",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "부산대학교",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "detail_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1475223/artclView.do",
+      "title": "2027학년도 1학기 국가근로장학금 1차 신청 안내",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767508&mode=view",
+      "title": "2026학년도 생명윤리심의위원회 정규심의 시행(9월) 안내",
+      "listed_on": "2026-08-03",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767525&mode=view",
+      "title": "2026학년도 2학기 학부 및 대학원 재학생 등록 안내",
+      "listed_on": "2026-08-04",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767624&mode=view",
+      "title": "[국제언어문화교육원] 2026학년도 여름학기 위탁 단기과정 버디 학생 모집 공고(마감)",
+      "listed_on": "2026-08-07",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767705&mode=view",
+      "title": "[국제언어문화교육원] 2026학년도 여름학기 위탁 단기과정 버디 학생 모집 공고(마감)",
+      "listed_on": "2026-08-12",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767797&mode=view",
+      "title": "2026년 상명대학교-단국대학교-해외대학교 학부생 온라인 언어문화교류회 모집 요강",
+      "listed_on": "2026-08-14",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767798&mode=view",
+      "title": "상명대학교 2025학년도 후기 학위수여식 안내",
+      "listed_on": "2026-08-14",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "상명대학교",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "detail_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767833&mode=view",
+      "title": "2026 도봉 청년창업 아이디어 경진대회 참가자 모집",
+      "listed_on": "2026-08-18",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/1",
+      "title": "2026학년도 2학기 연구활동종사자 신규교육 안내 (9.28 또는 9.29)",
+      "listed_on": "2026-09-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/20",
+      "title": "[중요] 리치과학관 택배 관리 방안",
+      "listed_on": "2026-09-14",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/3",
+      "title": "기계공학과 「ME Design Space(기계제작실)」 개소식 개최, 창의적 제작 교육의 새로운 시작",
+      "listed_on": "2026-07-09",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/315",
+      "title": "[인성교육센터] 『성찰과성장 (COR1007)』 2026학년 2학기 수업 일정 안내",
+      "listed_on": "2026-08-28",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/318",
+      "title": "2026학년도 하계 학석연계과정 학생 선발 안내 (~7/16)",
+      "listed_on": "2026-06-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/319",
+      "title": "[강연] 과학기술정보통신부 박인규 혁신본부장님 특별 강연 (5/21 목)",
+      "listed_on": "2026-05-19",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서강대학교",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "detail_url": "https://eng.sogang.ac.kr/board/notice/723",
+      "title": "2026학년도 2학기 연구활동종사자 추가 신규교육 안내 (10/23)",
+      "listed_on": "2026-10-12",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897977&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "2026 동계 인공지능 SCI 부트캠프 참가자 모집 안내",
+      "listed_on": "2026-11-19",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898037&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "[국제교류처] 2026년 12월 IEP(영어집중프로그램) 영어회화 강좌 운영 안내",
+      "listed_on": "2026-11-20",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898101&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "[앵커사업단] 카카오톡 채널 추가 이벤트(2026년 12월 11까지, 테크뇽 텀블러 추첨 증정)",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898171&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "인공지능혁신융합대학사업단 제주 RE:Local 참가 수요조사 안내",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898219&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "[국제교류처] 국립국제교육원/ 2027-2028 중국 정부초청 장학생 선발 안내",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898236&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "[생활협동조합] '테크뇽 텀블러' 출시 안내(구매 시 커피 쿠폰 증정)",
+      "listed_on": "2026-11-27",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울과학기술대학교",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "detail_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898238&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "title": "(서비스 중단 안내) 통합정보시스템, 스마트캠퍼스앱, 홈페이지",
+      "listed_on": "2026-11-27",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울시립대학교",
+      "board_url": "https://www.uos.ac.kr/admissionNew/main.do",
+      "detail_url": "https://www.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&menuid=2002004001000000000&seq=1313&sort=1",
+      "title": "2027학년도 북한이탈주민 특별전형 신입생 모집요강",
+      "listed_on": "2026-11-03",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "서울시립대학교",
+      "board_url": "https://www.uos.ac.kr/admissionNew/main.do",
+      "detail_url": "https://www.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&menuid=2002004001000000000&seq=1316&sort=1",
+      "title": "2027학년도 학생부종합전형 면접평가 유의사항",
+      "listed_on": "2026-11-20",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=1052C30B4D7D695E0232639E3E0F3FF1JETURL&link=null&mode=view&viewBoardId=138885",
+      "title": "인문과학계열(인문,어문) 학부생 진로/직무 로드맵 특강 프로그램 안내",
+      "listed_on": "2026-10-28",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=32C1BC0AD7324EFCCBEAC7AEBF39424BXDBEKG&link=null&mode=view&viewBoardId=138883",
+      "title": "[인공지능혁신융합대학사업단] 산학교수 채용 공고 (~8/28)",
+      "listed_on": "2026-08-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=381D7FDD151E5BD78410C724F7747C26EJLGFG&link=null&mode=view&viewBoardId=138880",
+      "title": "[자연과학대학] 일반물리학2(GEDB010) 55분반 증원 안내",
+      "listed_on": "2026-09-03",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=7469ABDE5EBF28F3B5A2FAD70C9A7A49UMOFKB&link=null&mode=view&viewBoardId=138882",
+      "title": "[학생인재개발팀/대학일자리플러스센터](자과캠)[주식회사 파네시아] 2026 하반기 상시채용 및 채용행사(11/11)",
+      "listed_on": "2026-11-11",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=A4A823180110B4E5412D5ED8FE75E972STFEFA&link=null&mode=view&viewBoardId=138885",
+      "title": "2026학년도 제16회 성균토론대회 개최 안내(접수마감: 11월 27일)",
+      "listed_on": "2026-11-10",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=D6348F8F20B03141CCC04AAD3297A977TNJIMI&link=null&mode=view&viewBoardId=138879",
+      "title": "2026-2 여름방학 ISC 브릿지 학습프로그램 (자기주도학습) 결과물 제출 안내 (기한연장)",
+      "listed_on": "2026-08-31",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "성균관대학교",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "detail_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=FBF65160E81108543496AC5510E200F4ZOLMDL&link=null&mode=view&viewBoardId=138882",
+      "title": "(자과캠) [동성케미컬] 27 IMPACT 채용설명회 및 직무상담회 (11/24)",
+      "listed_on": "2026-11-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=94905&mode=view",
+      "title": "[졸업] 2026-2 (2027년 2월) 주요 졸업 일정 안내(8학기 이상 재학생 필독)",
+      "listed_on": "2026-09-03",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95490&mode=view",
+      "title": "[본교생_학부] 2026-겨울학기 국내 대학 학점교류 시행 안내",
+      "listed_on": "2026-10-12",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95960&mode=view",
+      "title": "[학부] 2027학년도 1학기 전공선택 (2026.12.02 ~ 2026.12.18)",
+      "listed_on": "2026-11-10",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96066&mode=view",
+      "title": "2027-1 국가장학금 1차 신청 안내 (11. 24. 09:00~2027. 1. 7. 18:00)",
+      "listed_on": "2026-11-18",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96120&mode=view",
+      "title": "[졸업] 2026-2 졸업 인증제(졸업논문제/정보인증제) 제출 안내 (12. 1.~12. 30.)",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96121&mode=view",
+      "title": "[졸업] 수료생 졸업신청(2027년 2월 졸업) 및 졸업 인증제 제출 안내",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "detail_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96152&mode=view",
+      "title": "[학부] 2026-2 기말시험 시행 안내",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232373923&mode=view",
+      "title": "[도서관] dCollection 학위논문 제출 교육자료 안내(dCollection Thesis Submission Guide)_외국인 유학생 대상",
+      "listed_on": "2026-11-04",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232388110&mode=view",
+      "title": "2026학년도 2학기 5년제 학·석사연계과정 예비생 모집 안내",
+      "listed_on": "2026-11-05",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232543398&mode=view",
+      "title": "[국제팀] 2027학년도 전기 대학원 외국인 신입생(1차) 모집전형 합격자 조회 및 등록금 납부 관련 안내",
+      "listed_on": "2026-11-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232557604&mode=view",
+      "title": "2026학년도 2학기 대학원 강의평가 실시 안내",
+      "listed_on": "2026-11-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232586036&mode=view",
+      "title": "[긴급 안내] 포털(LMS) 및 유토피아(YuTopia) 외부 접속 제한 안내",
+      "listed_on": "2026-11-19",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232642523&mode=view",
+      "title": "[국제처] 외국인 유학생 대상 경산경찰서 범죄예방 & AI활용교육 안내(11/24(화) 15:00/인문관 강당)",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "영남대학교",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "detail_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232670932&mode=view",
+      "title": "2027학년도 전기 대학원 신입생 모집전형 면접(실기)고사 대기실 안내",
+      "listed_on": "2026-11-25",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367779&mode=view&no=342",
+      "title": "[글로벌소통교육실] 2026 겨울 고급영어글쓰기, 스피킹 마스터 프로그램 신청 안내",
+      "listed_on": "2026-11-04",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367962&mode=view&no=342",
+      "title": "2027학년도 수시모집 논술고사 시행에 따른 교내 차량 전면 통제 안내 (11.28.(토)~29.(일))",
+      "listed_on": "2026-11-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368061&mode=view&no=342",
+      "title": "[학부] 2026학년도 겨울 계절학기 폐강교과목 안내",
+      "listed_on": "2026-11-19",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368084&mode=view&no=342",
+      "title": "[회계팀] 2026학년도 겨울 계절학기 등록금 납부 안내",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368093&mode=view&no=342",
+      "title": "[학부] 2026학년도 전기(2027년 2월) 졸업/졸업유예/과정수료 예정자 대상 인증제 추가 신청 안내",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368158&mode=view&no=342",
+      "title": "[학부] 마이크로전공 간 중복교과목 선택입력 마감 및 이수 승인결과 조회 안내",
+      "listed_on": "2026-11-25",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "이화여자대학교",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "detail_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368200&mode=view&no=342",
+      "title": "[창업지원단] 2026 이화 창업 페스타 모집: 이화에 찾아온 크리스마스 (~12/7)",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "인천대학교",
+      "board_url": "https://www.inu.ac.kr/bbs/nas/1830/artclList.do",
+      "detail_url": "https://trade.inu.ac.kr/nas/3798/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGbmFzJTJGMTgzMCUyRjQyOTg2MiUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+      "title": "[필독]2026-2학기 학비면제 장학 요건 안내(2027-1학기 등록 및 장학용)",
+      "listed_on": "2026-09-02",
+      "method": "official_title_lookup",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061137/artclView.do",
+      "title": "(11/18,수)지역 내 혈액 확보를 위한 헌혈 행사",
+      "listed_on": "2026-11-18",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061224/artclView.do",
+      "title": "2026 찾아가는 환경산업 채용설명회 안내",
+      "listed_on": "2026-11-18",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061372/artclView.do",
+      "title": "현장 실무형 인재 양성 프로그램 「공정데이터분석교육」 신청 안내",
+      "listed_on": "2026-11-20",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061484/artclView.do",
+      "title": "2027학년도 1학기 국가장학금 1차 신청 안내(지방 국립대학 신입생 등록금 전액 지원 포함)",
+      "listed_on": "2026-11-20",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061659/artclView.do",
+      "title": "(수정)나노소재 전자소자 연구실(NEED Lab, 지도교수 이영환) 반도체 소자 공정·분석 학부연구생 2-3학년 및 대학원 진학 희망자(4학년) 모집",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061686/artclView.do",
+      "title": "「2026년 제3회 전남대학교 용봉포럼(홍익표 前정무수석)」 참여 안내",
+      "listed_on": "2026-11-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전남대학교",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "detail_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061804/artclView.do",
+      "title": "(~11/26,목,12시까지)2026년 하반기 연구활동종사자 출장 건강검진 사전신청 안내",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/351157/artclView.do",
+      "title": "교내 주요 정보시스템 OTP 통합 안내",
+      "listed_on": "2025-02-20",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/360983/artclView.do",
+      "title": "Chrome 웹브라우저 [비밀번호 저장] 기능 해제 방법(한글)",
+      "listed_on": "2025-06-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/360987/artclView.do",
+      "title": "How to turn off Chrome Web browser [Save Password]",
+      "listed_on": "2025-06-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/380697/artclView.do",
+      "title": "전북대학교 멀티 LLM 기반 생성형 AI 서비스 시범 도입 안내",
+      "listed_on": "2026-01-30",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/383186/artclView.do",
+      "title": "전북대학교 멀티 LLM 생성형 AI 서비스 시범 운영 안내",
+      "listed_on": "2026-03-04",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/395423/artclView.do",
+      "title": "[정보혁신처] JUMP 개통 및 포털 계정 등록 안내",
+      "listed_on": "2026-07-06",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "전북대학교",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "detail_url": "https://its.jbnu.ac.kr/bbs/its/1298/395424/artclView.do",
+      "title": "[정보혁신처] JUMP 개통에 따른 교내 무선 WiFi 로그인 방식 변경 안내",
+      "listed_on": "2026-07-06",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1262",
+      "title": "2026학년도 충남대학교 백마봉사단「사회 재환원 장학금」대상자 추천",
+      "listed_on": "2026-11-13",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1263",
+      "title": "2026학년도 동기 계절학기 한국수자원공사 오픈캠퍼스 참여자 모집",
+      "listed_on": "2026-11-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1264",
+      "title": "2027년도 관정재단 국내대학 장학생 선발 공고 안내",
+      "listed_on": "2026-11-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1265",
+      "title": "2026년 국가우수장학금(이공계) 장학금 한 학기 지원 유형 장학생 추천자 선발",
+      "listed_on": "2026-11-17",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1266",
+      "title": "2026학년도 겨울학기 국제언어교육센터 한국어 연수생(외국인) 도우미 모집",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+      "title": "2026학년도 동기방학 학생성공장학금(학부연구생) 추천 안내",
+      "listed_on": "2026-11-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충남대학교",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "detail_url": "https://geo.cnu.ac.kr/notice/?vid=1268",
+      "title": "2026년도 학문후속세대 Research Fair 지원 안내",
+      "listed_on": "2026-11-26",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "충북대학교",
+      "board_url": "https://graduate.chungbuk.ac.kr/home/sub.php?menukey=10850",
+      "detail_url": "https://graduate.chungbuk.ac.kr/home/sub.php?listCnt=20&menukey=10850&mod=view&no=233729&page=1",
+      "title": "대학원 박사 전일제 장학금 신설 안내",
+      "listed_on": "2026-10-12",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/100097/artclView.do",
+      "title": "개인정보 유출 및 피해 구제 안내문",
+      "listed_on": "2026-11-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/97317/artclView.do",
+      "title": "[GCN-RISE] 지산학협력 기술개발과제 신규과제 공모",
+      "listed_on": "2026-07-16",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/97474/artclView.do",
+      "title": "한경국립대학교 산학협력단 반도체 부트캠프사업단 산학협력중점교수 신규 채용 공고",
+      "listed_on": "2026-07-24",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/97969/artclView.do",
+      "title": "2026년 법정수어통역 전문교육 교육생 모집",
+      "listed_on": "2026-08-14",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/98278/artclView.do",
+      "title": "2026년 초등학교 방과후 프로그램 공급 사업(방학 집중형) 공모 안내",
+      "listed_on": "2026-09-01",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/99281/artclView.do",
+      "title": "2026년도 연구노트 작성·관리 실태조사 실시 협조 요청",
+      "listed_on": "2026-10-12",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    },
+    {
+      "school": "한경국립대학교",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "detail_url": "https://www.hknu.ac.kr/bbs/sanhak/350/99591/artclView.do",
+      "title": "안성시 어린이·사회복지급식관리지원센터 직원 채용 공고 [2026. 11. 2.(월)까지]",
+      "listed_on": "2026-10-23",
+      "method": "list_link",
+      "publication_date_corroborated": true
+    }
+  ]
+}

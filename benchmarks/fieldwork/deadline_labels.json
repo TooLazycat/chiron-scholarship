@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-28T06:55:09Z",
+  "human_reviewed": false,
+  "timezone": "Asia/Seoul",
+  "task": "Given a short official detail evidence excerpt and the original publication date, recover the last application/submission date and time for the named local scope, retain date precision, or abstain from inventing a calendar deadline when the excerpt does not define one. Assessment does not measure full-page selection or nationwide accuracy.",
+  "cases": [
+    {
+      "case_id": "field-01",
+      "school": "이화여자대학교",
+      "source_url": "https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368093&mode=view&no=342",
+      "title": "[학부] 2026학년도 전기(2027년 2월) 졸업/졸업유예/과정수료 예정자 대상 인증제 추가 신청 안내",
+      "published_on": "2026-11-23",
+      "evidence": "신청기간: 2026. 12. 02.(수) 09:00 ~ 12. 09.(수) 17:00",
+      "expected_kind": "minute",
+      "expected_value": "2026-12-09T17:00:00+09:00"
+    },
+    {
+      "case_id": "field-02",
+      "school": "성균관대학교",
+      "source_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=A4A823180110B4E5412D5ED8FE75E972STFEFA&link=null&mode=view&viewBoardId=138885",
+      "title": "2026학년도 제16회 성균토론대회 개최 안내(접수마감: 11월 27일)",
+      "published_on": "2026-11-10",
+      "evidence": "접수기간: 2026 년 11 월 4 일(수) ~ 11 월 27 일(금요일)",
+      "expected_kind": "date",
+      "expected_value": "2026-11-27"
+    },
+    {
+      "case_id": "field-03",
+      "school": "성균관대학교",
+      "source_url": "https://skb.skku.edu/hakbu/notice.do?article.offset=0&articleLimit=10&itemId=32C1BC0AD7324EFCCBEAC7AEBF39424BXDBEKG&link=null&mode=view&viewBoardId=138883",
+      "title": "[인공지능혁신융합대학사업단] 산학교수 채용 공고 (~8/28)",
+      "published_on": "2026-08-24",
+      "evidence": "응시원서 접수기간: 2026.8.24.(월) ~ 2026.8.28.(금)",
+      "expected_kind": "date",
+      "expected_value": "2026-08-28"
+    },
+    {
+      "case_id": "field-04",
+      "school": "숙명여자대학교",
+      "source_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96121&mode=view",
+      "title": "[졸업] 수료생 졸업신청(2027년 2월 졸업) 및 졸업 인증제 제출 안내",
+      "published_on": "2026-11-23",
+      "evidence": "졸업신청기간 | 2026. 12. 01.(화) ~ 12. 30.(수)",
+      "expected_kind": "date",
+      "expected_value": "2026-12-30"
+    },
+    {
+      "case_id": "field-05",
+      "school": "숙명여자대학교",
+      "source_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96066&mode=view",
+      "title": "2027-1 국가장학금 1차 신청 안내 (11. 24. 09:00~2027. 1. 7. 18:00)",
+      "published_on": "2026-11-18",
+      "evidence": "(국가장학금 신청) 2026. 11. 24.(화) 09:00 ~ 2027. 1. 7.(목) 18:00",
+      "expected_kind": "minute",
+      "expected_value": "2027-01-07T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-06",
+      "school": "동국대학교",
+      "source_url": "https://gs.dongguk.edu/article/general/detail/15218941?pageIndex=1",
+      "title": "2026학년도 2학기 『동국미래인재장학Ⅱ』 신청 안내",
+      "published_on": "2026-09-27",
+      "evidence": "신청서 접수 : 2026.9.28.(월) ∼ 10.11(일)",
+      "expected_kind": "date",
+      "expected_value": "2026-10-11"
+    },
+    {
+      "case_id": "field-07",
+      "school": "강원대학교",
+      "source_url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageIndex=12&pageItm=10&pstSn=11698&searchGbn=0&searchMulti=10&searchOrderSort=0",
+      "title": "[창업지원본부]2026년도 스타트업 AtoZ 아카데미 참가자 모집(~12/2 18:00까지)",
+      "published_on": "2026-11-26",
+      "evidence": "신청 마감 ~2026. 12. 2.(수) 18:00까지",
+      "expected_kind": "minute",
+      "expected_value": "2026-12-02T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-08",
+      "school": "충남대학교",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1268",
+      "title": "2026년도 학문후속세대 Research Fair 지원 안내",
+      "published_on": "2026-11-26",
+      "evidence": "신청기간: 2026. 12. 17.(목) 까지",
+      "expected_kind": "date",
+      "expected_value": "2026-12-17"
+    },
+    {
+      "case_id": "field-09",
+      "school": "충남대학교",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1266",
+      "title": "2026학년도 겨울학기 국제언어교육센터 한국어 연수생(외국인) 도우미 모집",
+      "published_on": "2026-11-24",
+      "evidence": "신청 기간: 2026. 11. 23.(월) ~ 12. 4.(금)",
+      "expected_kind": "date",
+      "expected_value": "2026-12-04"
+    },
+    {
+      "case_id": "field-10",
+      "school": "충남대학교",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1265",
+      "title": "2026년 국가우수장학금(이공계) 장학금 한 학기 지원 유형 장학생 추천자 선발",
+      "published_on": "2026-11-17",
+      "evidence": "제출기한: 2026. 11. 19.(목) 오전 10시까지, 학과사무실",
+      "expected_kind": "minute",
+      "expected_value": "2026-11-19T10:00:00+09:00"
+    },
+    {
+      "case_id": "field-11",
+      "school": "충남대학교",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1263",
+      "title": "2026학년도 동기 계절학기 한국수자원공사 오픈캠퍼스 참여자 모집",
+      "published_on": "2026-11-16",
+      "evidence": "신청기간: ~ 12. 7.(월)까지",
+      "expected_kind": "date",
+      "expected_value": "2026-12-07"
+    },
+    {
+      "case_id": "field-12",
+      "school": "충남대학교",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1262",
+      "title": "2026학년도 충남대학교 백마봉사단「사회 재환원 장학금」대상자 추천",
+      "published_on": "2026-11-13",
+      "evidence": "11/30(월) 오전 11시까지 신청서를 학과사무실로 제출해주세요.",
+      "expected_kind": "minute",
+      "expected_value": "2026-11-30T11:00:00+09:00"
+    },
+    {
+      "case_id": "field-13",
+      "school": "전남대학교",
+      "source_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061484/artclView.do",
+      "title": "2027학년도 1학기 국가장학금 1차 신청 안내(지방 국립대학 신입생 등록금 전액 지원 포함)",
+      "published_on": "2026-11-20",
+      "evidence": "신청기간: '26. 11. 24.(화) 09:00 ~ '27. 1. 7.(목) 18:00",
+      "expected_kind": "minute",
+      "expected_value": "2027-01-07T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-14",
+      "school": "부산대학교",
+      "source_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1475223/artclView.do",
+      "title": "2027학년도 1학기 국가근로장학금 1차 신청 안내",
+      "published_on": "2026-11-26",
+      "evidence": "신청기간: 2026. 11. 24.(화) 9시 ~ 2027. 1. 7.(목) 18시까지",
+      "expected_kind": "minute",
+      "expected_value": "2027-01-07T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-15",
+      "school": "부산대학교",
+      "source_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1474341/artclView.do",
+      "title": "2027년 1학기 국가장학금 1차 신청 안내",
+      "published_on": "2026-11-19",
+      "evidence": "신청기간: 2026. 11. 24.(화) 9시 - 2027. 1. 7.(목) 18시",
+      "expected_kind": "minute",
+      "expected_value": "2027-01-07T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-16",
+      "school": "부산대학교",
+      "source_url": "https://atmos.pusan.ac.kr/bbs/atmos/498/1471723/artclView.do",
+      "title": "2027년도 관정재단 장학생 추천 안내",
+      "published_on": "2026-11-06",
+      "evidence": "신청기한: 2026. 11. 9.(월) 17시까지",
+      "expected_kind": "minute",
+      "expected_value": "2026-11-09T17:00:00+09:00"
+    },
+    {
+      "case_id": "field-17",
+      "school": "국립부경대학교",
+      "source_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=691&page=1",
+      "title": "[채용공고] 국립부경대학교 공학연구원 직원(기간제계약직) 채용 공고",
+      "published_on": "2026-07-20",
+      "evidence": "접수기간: 2026. 7. 20.(월) ~ 7. 30.(목) 18:00",
+      "expected_kind": "minute",
+      "expected_value": "2026-07-30T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-18",
+      "school": "영남대학교",
+      "source_url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232388110&mode=view",
+      "title": "2026학년도 2학기 5년제 학·석사연계과정 예비생 모집 안내",
+      "published_on": "2026-11-05",
+      "evidence": "신청기간: 2026. 11. 30.(월)~2027. 1. 15.(금)",
+      "expected_kind": "date",
+      "expected_value": "2027-01-15"
+    },
+    {
+      "case_id": "field-19",
+      "school": "한경국립대학교",
+      "source_url": "https://www.hknu.ac.kr/bbs/sanhak/350/99591/artclView.do",
+      "title": "안성시 어린이·사회복지급식관리지원센터 직원 채용 공고 [2026. 11. 2.(월)까지]",
+      "published_on": "2026-10-23",
+      "evidence": "전자우편 및 방문 접수[ 2026년 11월 2일(월) 18:00까지 도착분",
+      "expected_kind": "minute",
+      "expected_value": "2026-11-02T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-20",
+      "school": "한경국립대학교",
+      "source_url": "https://www.hknu.ac.kr/bbs/sanhak/350/98278/artclView.do",
+      "title": "2026년 초등학교 방과후 프로그램 공급 사업(방학 집중형) 공모 안내",
+      "published_on": "2026-09-01",
+      "evidence": "접수기간: 2026. 8. 24.(월) ~ 2026. 9. 28.(월) 18시까지",
+      "expected_kind": "minute",
+      "expected_value": "2026-09-28T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-21",
+      "school": "한경국립대학교",
+      "source_url": "https://www.hknu.ac.kr/bbs/sanhak/350/97474/artclView.do",
+      "title": "한경국립대학교 산학협력단 반도체 부트캠프사업단 산학협력중점교수 신규 채용 공고",
+      "published_on": "2026-07-24",
+      "evidence": "접수 기간: 2026. 7. 27.(월) ~ 7. 30.(목) 18:00",
+      "expected_kind": "minute",
+      "expected_value": "2026-07-30T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-22",
+      "school": "상명대학교",
+      "source_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do?article.offset=0&articleLimit=10&articleNo=767508&mode=view",
+      "title": "2026학년도 생명윤리심의위원회 정규심의 시행(9월) 안내",
+      "published_on": "2026-08-03",
+      "evidence": "심의 서류 접수 기간: 2026. 8. 3.(월) ~ 8. 26.(수) 15:00",
+      "expected_kind": "minute",
+      "expected_value": "2026-08-26T15:00:00+09:00"
+    },
+    {
+      "case_id": "field-23",
+      "school": "경북대학교",
+      "source_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29538",
+      "title": "[인공지능혁신융합대학사업단] 2026 겨울 계절학기 서울과학기술대학교 학점교류 신청(~12/2 13시 까지)",
+      "published_on": "2026-11-26",
+      "evidence": "신청기한: 2026. 12. 2.(수) 13:00 까지",
+      "expected_kind": "minute",
+      "expected_value": "2026-12-02T13:00:00+09:00"
+    },
+    {
+      "case_id": "field-24",
+      "school": "경북대학교",
+      "source_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29537",
+      "title": "2027학년도 1학기 농어촌희망재단 청년창업농장학생 선발 안내",
+      "published_on": "2026-11-26",
+      "evidence": "신청기간: 2026. 12. 1.(화) ~ 2027. 1. 5.(화) 17:00 까지",
+      "expected_kind": "minute",
+      "expected_value": "2027-01-05T17:00:00+09:00"
+    },
+    {
+      "case_id": "field-25",
+      "school": "경북대학교",
+      "source_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29534",
+      "title": "2026학년도 SW교육원 창업 성과 경진대회 안내",
+      "published_on": "2026-11-24",
+      "evidence": "제출기한: 2026. 11. 26.(목), 18:00 까지",
+      "expected_kind": "minute",
+      "expected_value": "2026-11-26T18:00:00+09:00"
+    },
+    {
+      "case_id": "field-26",
+      "school": "전남대학교",
+      "source_url": "https://mse.jnu.ac.kr/bbs/mse/2060/1061372/artclView.do",
+      "title": "현장 실무형 인재 양성 프로그램 「공정데이터분석교육」 신청 안내",
+      "published_on": "2026-11-20",
+      "evidence": "신청기간 : 2026. 11. 20.(금) 15:00 부터 *20 명 선착순 마감",
+      "expected_kind": "until_filled",
+      "expected_value": null
+    },
+    {
+      "case_id": "field-27",
+      "school": "광운대학교",
+      "source_url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53416&searchKey=1&searchVal=&srCategoryId=2&tpage=1",
+      "title": "[학생] 2027학년도 일학습병행 신청 안내",
+      "published_on": "2026-10-02",
+      "evidence": "연계과정(1~2 월)+일학습병행 : 현재~12 월 중순 2. 일학습병행 : 현재~1 월 중순",
+      "expected_kind": "approximate_by_track",
+      "expected_value": null
+    },
+    {
+      "case_id": "field-28",
+      "school": "가천대학교",
+      "source_url": "https://www.gachon.ac.kr/kor/1147/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc5JTJGMTI1MTc4JTJGYXJ0Y2xWaWV3LmRvJTNG",
+      "title": "[공통] 제28회 가천효행대상 전국 공모 후보자 접수 안내",
+      "published_on": "2026-09-11",
+      "evidence": "공모기간 : 개인접수 ~ 9월 17일(목) / 9월 15일 (화) 기관 추천 접수 마감",
+      "expected_kind": "multiple_channels",
+      "expected_value": null
+    },
+    {
+      "case_id": "field-29",
+      "school": "국립부경대학교",
+      "source_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=692&page=1",
+      "title": "2026-2학기 중간고사 기간 중 다목적홀 개방 안내",
+      "published_on": "2026-10-14",
+      "evidence": "개방기간: 2026. 10. 13.(화) 09:00 ~ 10. 26.(월) 22:00",
+      "expected_kind": "not_applicable",
+      "expected_value": null
+    }
+  ]
+}

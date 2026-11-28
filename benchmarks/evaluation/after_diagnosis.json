@@ -1,0 +1,845 @@
+{
+  "panel": "initial",
+  "extractor_sha256": "eba6b1affe529da195c57c7ef0c03beb360aefbff8786a0722aa740938774d10",
+  "observed_date_kst": "2026-11-28",
+  "mode": "offline_reconstructed_field_spans",
+  "human_reviewed": 0,
+  "strata_are_separate": true,
+  "input_digests": {
+    "confirmation_fragments.jsonl": "f6f0af8168cce720caaae38323385dcfe7071ece1b6882b21793cfd5ae1cf71d",
+    "confirmation_labels.jsonl": "36cbac9c87597de4e69ccde9c23325ad76643df2524ee767809d55173d4840b2",
+    "chosun_program_cards.csv": "a9e8f2ccd4c4a188275d28a21e04908719c37658ed98099dd61a5b4879f4070f",
+    "deadline_labels.jsonl": "c453517e57e291a193b34ea79f807d31083e0e57607f58923372e43d68dbf9a1",
+    "notice_fragments.jsonl": "fce76cf6e513fb0fbd2da71cfd6109b12b1ad33724b4d20720f95eac7dfc1a93"
+  },
+  "runtime_network_requests": 0,
+  "runtime_llm_calls": 0,
+  "runtime_paid_api_krw": 0,
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "candidate_latency_ms": {
+    "n": 104,
+    "per_specimen_calls": 1,
+    "p50": 0.2515,
+    "p95": 0.4712
+  },
+  "baseline_latency_ms": {
+    "p50": 1.5465,
+    "p95": 7.9295
+  },
+  "baseline_python": "3.14.7",
+  "strata": {
+    "one_catalog_template": {
+      "reference_kinds": {
+        "date": 84
+      },
+      "v0.1_inha_bridge": {
+        "specimens": 84,
+        "correct_among_supplied_for_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "provided_among_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "correct_among_all_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "incorrect_single_on_nonfixed": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "correct_among_all_single_deadline_claims": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "quote_matched_in_replay_input": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "correct_and_quote_matched_among_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        }
+      },
+      "v0.2_detail": {
+        "specimens": 84,
+        "correct_among_supplied_for_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "provided_among_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "correct_among_all_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "incorrect_single_on_nonfixed": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "correct_among_all_single_deadline_claims": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "quote_matched_in_replay_input": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        },
+        "correct_and_quote_matched_among_applicable": {
+          "numerator": 84,
+          "denominator": 84,
+          "percent": 100.0
+        }
+      }
+    },
+    "varied_source_fragments": {
+      "reference_kinds": {
+        "date": 6,
+        "datetime": 7,
+        "not_applicable": 5,
+        "conditional": 1,
+        "multiple": 1
+      },
+      "v0.1_inha_bridge": {
+        "specimens": 20,
+        "correct_among_supplied_for_applicable": {
+          "numerator": 5,
+          "denominator": 6,
+          "percent": 83.33
+        },
+        "provided_among_applicable": {
+          "numerator": 6,
+          "denominator": 13,
+          "percent": 46.15
+        },
+        "correct_among_all_applicable": {
+          "numerator": 5,
+          "denominator": 13,
+          "percent": 38.46
+        },
+        "incorrect_single_on_nonfixed": {
+          "numerator": 1,
+          "denominator": 7,
+          "percent": 14.29
+        },
+        "correct_among_all_single_deadline_claims": {
+          "numerator": 5,
+          "denominator": 7,
+          "percent": 71.43
+        },
+        "quote_matched_in_replay_input": {
+          "numerator": 7,
+          "denominator": 7,
+          "percent": 100.0
+        },
+        "correct_and_quote_matched_among_applicable": {
+          "numerator": 5,
+          "denominator": 13,
+          "percent": 38.46
+        }
+      },
+      "v0.2_detail": {
+        "specimens": 20,
+        "correct_among_supplied_for_applicable": {
+          "numerator": 11,
+          "denominator": 11,
+          "percent": 100.0
+        },
+        "provided_among_applicable": {
+          "numerator": 11,
+          "denominator": 13,
+          "percent": 84.62
+        },
+        "correct_among_all_applicable": {
+          "numerator": 11,
+          "denominator": 13,
+          "percent": 84.62
+        },
+        "incorrect_single_on_nonfixed": {
+          "numerator": 1,
+          "denominator": 7,
+          "percent": 14.29
+        },
+        "correct_among_all_single_deadline_claims": {
+          "numerator": 11,
+          "denominator": 12,
+          "percent": 91.67
+        },
+        "quote_matched_in_replay_input": {
+          "numerator": 12,
+          "denominator": 12,
+          "percent": 100.0
+        },
+        "correct_and_quote_matched_among_applicable": {
+          "numerator": 11,
+          "denominator": 13,
+          "percent": 84.62
+        }
+      }
+    }
+  },
+  "errors_by_record": {
+    "one_catalog_template/v0.1_inha_bridge": {},
+    "one_catalog_template/v0.2_detail": {},
+    "varied_source_fragments/v0.1_inha_bridge": {
+      "gongmo-nia": "withheld",
+      "transit-extended": "withheld",
+      "smu-scholar": "wrong_value_or_precision",
+      "ewha-grant": "withheld",
+      "city-video": "withheld",
+      "dongguk-seminar": "single_deadline_for_nonfixed",
+      "founder-haman": "withheld",
+      "youth-geoje": "withheld",
+      "builder-contest": "withheld"
+    },
+    "varied_source_fragments/v0.2_detail": {
+      "transit-extended": "withheld",
+      "k-water": "withheld",
+      "application-choice": "single_deadline_for_nonfixed"
+    }
+  },
+  "candidate_predictions": {
+    "gongmo-nia": {
+      "value": "2026-11-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "smart-grid": {
+      "value": "2026-12-24T05:59:59+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "hanbat-course": {
+      "value": "2026-11-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "transit-extended": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "smu-scholar": {
+      "value": "2026-11-25T06:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "ewha-grant": {
+      "value": "2026-11-11T08:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chungnam-tour": {
+      "value": "2026-12-04T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "city-video": {
+      "value": "2026-11-06T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "dongsuh-power": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "aks-repair": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "dongguk-seminar": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "founder-haman": {
+      "value": "2026-12-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "youth-geoje": {
+      "value": "2026-12-10",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "builder-contest": {
+      "value": "2026-12-11T06:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "k-water": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "dongduk-systems": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "paichai-library": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "seoul-jangsin": {
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "research-ethics": {
+      "value": "2026-11-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "application-choice": {
+      "value": "2026-08-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-7": {
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-26": {
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-44": {
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-63": {
+      "value": "2026-12-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-81": {
+      "value": "2026-12-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-100": {
+      "value": "2026-12-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-118": {
+      "value": "2026-12-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-137": {
+      "value": "2026-12-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-155": {
+      "value": "2026-12-05",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-174": {
+      "value": "2026-12-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-193": {
+      "value": "2026-12-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-211": {
+      "value": "2026-12-13",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-230": {
+      "value": "2026-12-13",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-248": {
+      "value": "2026-12-18",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-267": {
+      "value": "2026-12-19",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-285": {
+      "value": "2026-12-20",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-304": {
+      "value": "2026-12-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-322": {
+      "value": "2026-12-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-341": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-359": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-378": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-396": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-415": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-434": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-452": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-471": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-489": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-508": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-526": {
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-545": {
+      "value": "2027-01-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-563": {
+      "value": "2027-01-05",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-582": {
+      "value": "2027-01-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-600": {
+      "value": "2027-02-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-619": {
+      "value": "2026-03-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-638": {
+      "value": "2026-03-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-656": {
+      "value": "2026-06-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-675": {
+      "value": "2026-04-12",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-693": {
+      "value": "2026-04-12",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-712": {
+      "value": "2026-08-14",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-730": {
+      "value": "2026-05-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-749": {
+      "value": "2026-05-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-767": {
+      "value": "2026-05-20",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-786": {
+      "value": "2026-11-17",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-805": {
+      "value": "2026-09-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-823": {
+      "value": "2026-08-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-842": {
+      "value": "2026-10-21",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-860": {
+      "value": "2026-07-20",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-879": {
+      "value": "2026-09-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-897": {
+      "value": "2026-10-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-916": {
+      "value": "2026-06-10",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-934": {
+      "value": "2026-06-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-953": {
+      "value": "2026-07-17",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-971": {
+      "value": "2026-07-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-990": {
+      "value": "2026-09-18",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1008": {
+      "value": "2026-09-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1027": {
+      "value": "2026-09-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1045": {
+      "value": "2026-09-16",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1064": {
+      "value": "2026-09-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1082": {
+      "value": "2026-09-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1101": {
+      "value": "2026-09-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1119": {
+      "value": "2026-09-09",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1138": {
+      "value": "2026-09-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1156": {
+      "value": "2026-09-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1175": {
+      "value": "2026-09-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1193": {
+      "value": "2026-09-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1212": {
+      "value": "2026-09-02",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1230": {
+      "value": "2026-10-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1249": {
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1267": {
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1286": {
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1304": {
+      "value": "2026-10-09",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1323": {
+      "value": "2026-10-16",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1341": {
+      "value": "2026-10-14",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1360": {
+      "value": "2026-10-15",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1378": {
+      "value": "2026-10-12",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1397": {
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1415": {
+      "value": "2026-10-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1434": {
+      "value": "2026-11-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1452": {
+      "value": "2026-10-27",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1471": {
+      "value": "2026-11-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1489": {
+      "value": "2026-11-26",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1508": {
+      "value": "2026-11-16",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1526": {
+      "value": "2026-11-27",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1545": {
+      "value": "2026-11-13",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    }
+  }
+}

@@ -40,3 +40,15 @@ python run_chiron.py application OPPORTUNITY_ID
 3. `board-develop`에 후보 게시판, 별도 페이지, 독립적으로 확인한 전체 URL→제목 JSON을 넣습니다.
 4. 검증이 통과한 규칙을 로컬 운영자가 `board-activate SOURCE VERSION --approve`로 적용합니다. `board-collect`로 재사용하고 액티브 버전의 구조가 바뀌면 `board-repair`를 실행합니다.
 5. 오작동하면 이전 검증 버전을 다시 지정합니다. 테스트 자료의 `mode=fixture` 규칙은 실제 네트워크 수집에 사용할 수 없습니다.
+
+## v0.2 설치와 첫 수집
+
+1. ZIP을 새 폴더에 풀고 Python 3.12 이상에서 `python scripts/install.py --venv .chiron-venv`를 실행합니다. Windows에서는 `py -3.12`로 시작할 수 있습니다. macOS와 Linux에서는 `.chiron-venv/bin/chiron-core`, Windows에서는 `.chiron-venv\Scripts\chiron-core.exe`가 설치됩니다. 패키지 설치 없이도 `python run_chiron.py`로 실행할 수 있습니다.
+2. `python run_chiron.py demo-collection`에서 `deadline.quote`, `failed_scan.code`, `repair.reused_records`, `rollback_restored`를 확인합니다. 시연용 데이터는 임시 폴더에서 실행됩니다.
+3. `python run_chiron.py --data-dir rcdata inventory-import`와 `python run_chiron.py --data-dir rcdata university-import`를 실행합니다. 메뉴, 별도 페이지의 제목, 상세 본문을 확인하는 절차는 [수집 엔진 가이드](docs/modules/collection-engine.md)에 있습니다.
+4. `python benchmarks/fieldwork/verify.py`, `python benchmarks/evaluation/run.py --panel fieldwork`, `python benchmarks/evaluation/faults.py`를 실행합니다. MCP를 설치한 환경에서는 `python -m unittest discover -s tests -t .`로 실제 stdio 계약도 함께 확인합니다.
+5. 로컬 공개 REST의 추가 경로는 `/v1/sources`, `/v1/sources/{source_id}`, `/v1/opportunities/{id}/evidence`와 `/v1/opportunities/{id}/history`입니다. 기존 MCP 목록에 이 조회를 더하려면 `chiron-mcp --collection`을 사용합니다. 운영자 변경은 로컬 CLI에서 실행합니다.
+
+## 소스에서 릴리스 재현
+
+버전관리된 소스의 정확한 커밋에서 Python 빌드 환경에 `setuptools==84.2.1`을 준비합니다. `SOURCE_DATE_EPOCH=1795846221`, `PYTHONHASHSEED=0`, `TZ=UTC`를 설정하고 깨끗한 소스 디렉터리에서 `python -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir /path/to/wheels .`을 실행합니다. 고정된 setuptools wheel을 갖고 있으면 `--no-build-isolation` 대신 `--find-links /path/to/tool-wheels`로 격리 빌드를 할 수 있습니다. 저장소에서 `python scripts/package_release.py --wheel /path/to/wheels/project_chiron-0.2.0rc1-py3-none-any.whl --output /path/to/new-release.zip`를 실행합니다. 출력 파일명은 새 이름이어야 합니다. ZIP의 `RELEASE-MANIFEST.json`에는 커밋과 파일별 SHA-256이 있습니다. 새 경로에 압축을 풀고 테스트, 두 데모, 오프라인 설치를 반복합니다.

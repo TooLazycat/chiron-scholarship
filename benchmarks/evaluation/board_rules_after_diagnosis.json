@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-28T07:03:54Z",
+  "corpus_sha256": "cd6b944719a298230ed896e500885249bff854e647f90d1392c320d3116ee2f6",
+  "assessment_stage": "after_diagnosis",
+  "mode": "ordered_rendered_anchor_projection_with_recorded_nonpost_links",
+  "human_reviewed": false,
+  "activated_rules": 0,
+  "runtime_network_requests": 0,
+  "runtime_llm_calls": 0,
+  "runtime_paid_api_krw": 0,
+  "acquisition": {
+    "observed_board_pairs": 4,
+    "preregistered_universities": null
+  },
+  "inventory": [
+    {
+      "school": "서강대학교",
+      "board_scope": "공과대학 일반공지",
+      "pages": {
+        "train": {
+          "url": "https://eng.sogang.ac.kr/board/notice",
+          "displayed_posts": 14,
+          "other_links": 3,
+          "marked_pinned": 4,
+          "separate_title_corroborations": 14,
+          "projected_sha256": "14de9551bfb5c2250bdf9275d683182439d303b6734b605366b0eafb3756f6f1",
+          "labels_sha256": "2e8f5dbdfabd8ca8575fe44d225085f1aa5e4d5dccb012d391ad5733724a918a"
+        },
+        "holdout": {
+          "url": "https://eng.sogang.ac.kr/board/notice?page=2",
+          "displayed_posts": 10,
+          "other_links": 3,
+          "marked_pinned": 0,
+          "separate_title_corroborations": 10,
+          "projected_sha256": "f3a7795fa60848f75e9e859d049d781e33c6c1cd750543a1dd963de06fbc86e2",
+          "labels_sha256": "350ad1109f2269e1a8bbc057e32bd76dd8d5fcad2dd757d5981663d5893a80a6"
+        }
+      },
+      "holdout_new_publication_ids": 10,
+      "holdout_repeated_publication_ids": 0,
+      "holdout_link_in_training_projection": true
+    },
+    {
+      "school": "숙명여자대학교",
+      "board_scope": "주요공지",
+      "pages": {
+        "train": {
+          "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+          "displayed_posts": 13,
+          "other_links": 3,
+          "marked_pinned": 3,
+          "separate_title_corroborations": 13,
+          "projected_sha256": "dfb9f7f0ac1a0eae2d050d290c1c620dd285c76b9bd7a798affa654e30e30c39",
+          "labels_sha256": "bbc71fb32a29262096ea9ef3e4349341afeee90e887572edeff51317920cd241"
+        },
+        "holdout": {
+          "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&mode=list",
+          "displayed_posts": 13,
+          "other_links": 3,
+          "marked_pinned": 3,
+          "separate_title_corroborations": 13,
+          "projected_sha256": "118e54c7b2f04bf0b699e069c891d05840813eb6407032dd9b41d5aaaf38b0dd",
+          "labels_sha256": "10fd2ac6eff814387647294ba123d049b00d495b319a6418b61a129365959149"
+        }
+      },
+      "holdout_new_publication_ids": 10,
+      "holdout_repeated_publication_ids": 3,
+      "holdout_link_in_training_projection": true
+    },
+    {
+      "school": "충남대학교",
+      "board_scope": "지질환경과학과 공지사항",
+      "pages": {
+        "train": {
+          "url": "https://geo.cnu.ac.kr/notice/",
+          "displayed_posts": 24,
+          "other_links": 4,
+          "marked_pinned": 7,
+          "separate_title_corroborations": 20,
+          "projected_sha256": "5278b69403add8e2748c3bcf02c0178c60dc3d961e635d47904f24765f8ef3ad",
+          "labels_sha256": "323a7169601a75a53896968263342af9f936e7ca478b1d8851a8da9788bb2d7e"
+        },
+        "holdout": {
+          "url": "https://geo.cnu.ac.kr/notice/?board_page=2&mode=list",
+          "displayed_posts": 24,
+          "other_links": 4,
+          "marked_pinned": 0,
+          "separate_title_corroborations": 2,
+          "projected_sha256": "be5741cf9fe13bf4195e3ee6779c3bb9af5c79af5a233e30cfb5e15b2fe6aced",
+          "labels_sha256": "4fa8318cae68d5a3479f1ebec3e61d91c3058634ccacf3cbd29fd8ab830826dc"
+        }
+      },
+      "holdout_new_publication_ids": 24,
+      "holdout_repeated_publication_ids": 0,
+      "holdout_link_in_training_projection": true
+    },
+    {
+      "school": "경북대학교",
+      "board_scope": "컴퓨터학부 학부 공지사항",
+      "pages": {
+        "train": {
+          "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+          "displayed_posts": 15,
+          "other_links": 3,
+          "marked_pinned": 0,
+          "separate_title_corroborations": 15,
+          "projected_sha256": "36ab29db0e9897d3b8b746dcca8d4e74852bb6c97ee5aad9a0c9c07b244c6e4c",
+          "labels_sha256": "5597ff0b6ad82829ae6365601628e61b3ed8acc340bbd97b46f2224acf110550"
+        },
+        "holdout": {
+          "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2",
+          "displayed_posts": 15,
+          "other_links": 3,
+          "marked_pinned": 0,
+          "separate_title_corroborations": 15,
+          "projected_sha256": "c66e90a59e85a261009f744f4f74233ad6baee35f2595ba3076e09ac9c3ff314",
+          "labels_sha256": "11291e0dba44d14fdabcbc1e4be38393694f8ecdecbb65ec91f8868f970e98a8"
+        }
+      },
+      "holdout_new_publication_ids": 15,
+      "holdout_repeated_publication_ids": 0,
+      "holdout_link_in_training_projection": true
+    }
+  ],
+  "engines": {
+    "v010": {
+      "package_version": "0.1.0",
+      "pinned_commit": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "engine_module_sha256": {
+        "core.py": "17cbfc396f7e30eef305a9846b6933f4bbb55cdd3cc764eafd8ed0b6ad847ef6",
+        "collectors/network.py": "b3f3e631441cb31723f316285fa49f55a1c77c5c8b4a3fea98b6edecc7b24f3b",
+        "collectors/factory.py": "584d880e0c109791183b0d14b78574384bfb90c922cccaaf7e3edf2e5947c2c5"
+      },
+      "schools": [
+        {
+          "training_first_proposal": {
+            "hits": 11,
+            "returned": 11,
+            "expected": 14,
+            "precision": 1.0,
+            "recall": 0.785714
+          },
+          "holdout_first_proposal": {
+            "hits": 10,
+            "returned": 10,
+            "expected": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "host": "eng.sogang.ac.kr",
+            "prefix": "/board/notice/",
+            "suffix": "",
+            "query_key": null
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 10,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [
+            "https://eng.sogang.ac.kr/board/notice/1",
+            "https://eng.sogang.ac.kr/board/notice/2",
+            "https://eng.sogang.ac.kr/board/notice/3"
+          ],
+          "proposal_misses_on_holdout": [],
+          "validated": true,
+          "diagnosis": "VALIDATED",
+          "validation_attempts": [
+            {
+              "version": "f92ed2fa7048a1e3b51e",
+              "rule": {
+                "host": "eng.sogang.ac.kr",
+                "prefix": "/board/notice/",
+                "suffix": "",
+                "query_key": null
+              },
+              "passed": true,
+              "expected": 10,
+              "returned": 10,
+              "precision_hits": 10
+            }
+          ],
+          "validated_candidate": {
+            "activated": false,
+            "version": "f92ed2fa7048a1e3b51e",
+            "rule": {
+              "host": "eng.sogang.ac.kr",
+              "prefix": "/board/notice/",
+              "suffix": "",
+              "query_key": null
+            },
+            "training_sha256": "14de9551bfb5c2250bdf9275d683182439d303b6734b605366b0eafb3756f6f1",
+            "holdout_sha256": "f3a7795fa60848f75e9e859d049d781e33c6c1cd750543a1dd963de06fbc86e2"
+          },
+          "walk": {
+            "attempted": true,
+            "requests": [
+              "https://eng.sogang.ac.kr/board/notice"
+            ],
+            "pages_parsed": 1,
+            "reached_holdout": false,
+            "status": "PARTIAL",
+            "end_reason": "STOPPED_WITHOUT_MORE_PAGES",
+            "novel_hits": 0
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 13,
+            "precision": null,
+            "recall": 0.0
+          },
+          "holdout_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 13,
+            "precision": null,
+            "recall": 0.0
+          },
+          "first_proposal_rule": null,
+          "holdout_first_proposal_error": "NO_RULE_CANDIDATE",
+          "novel_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 3
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": false,
+          "diagnosis": "NO_RULE_CANDIDATE",
+          "validation_attempts": [],
+          "validated_candidate": null,
+          "walk": {
+            "attempted": false,
+            "reason": "NO_VALIDATED_RULE",
+            "novel_hits": 0
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 24,
+            "precision": null,
+            "recall": 0.0
+          },
+          "holdout_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 24,
+            "precision": null,
+            "recall": 0.0
+          },
+          "first_proposal_rule": null,
+          "holdout_first_proposal_error": "NO_RULE_CANDIDATE",
+          "novel_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 24
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": false,
+          "diagnosis": "NO_RULE_CANDIDATE",
+          "validation_attempts": [],
+          "validated_candidate": null,
+          "walk": {
+            "attempted": false,
+            "reason": "NO_VALIDATED_RULE",
+            "novel_hits": 0
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 15,
+            "returned": 15,
+            "expected": 15,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_first_proposal": {
+            "hits": 15,
+            "returned": 15,
+            "expected": 15,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "host": "cse.knu.ac.kr",
+            "prefix": "/bbs/board.php",
+            "suffix": null,
+            "query_key": "wr_id"
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 15,
+            "expected": 15
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": true,
+          "diagnosis": "VALIDATED",
+          "validation_attempts": [
+            {
+              "version": "88a5f4c9a4d10354882e",
+              "rule": {
+                "host": "cse.knu.ac.kr",
+                "prefix": "/bbs/board.php",
+                "suffix": null,
+                "query_key": "wr_id"
+              },
+              "passed": true,
+              "expected": 15,
+              "returned": 15,
+              "precision_hits": 15
+            }
+          ],
+          "validated_candidate": {
+            "activated": false,
+            "version": "88a5f4c9a4d10354882e",
+            "rule": {
+              "host": "cse.knu.ac.kr",
+              "prefix": "/bbs/board.php",
+              "suffix": null,
+              "query_key": "wr_id"
+            },
+            "training_sha256": "36ab29db0e9897d3b8b746dcca8d4e74852bb6c97ee5aad9a0c9c07b244c6e4c",
+            "holdout_sha256": "c66e90a59e85a261009f744f4f74233ad6baee35f2595ba3076e09ac9c3ff314"
+          },
+          "walk": {
+            "attempted": true,
+            "requests": [
+              "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor"
+            ],
+            "pages_parsed": 1,
+            "reached_holdout": false,
+            "status": "PARTIAL",
+            "end_reason": "STOPPED_WITHOUT_MORE_PAGES",
+            "novel_hits": 0
+          }
+        }
+      ],
+      "summary": {
+        "universities": 4,
+        "universities_passing_holdout": 2,
+        "first_proposal_micro": {
+          "hits": 25,
+          "returned": 25,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.403226
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 25,
+          "returned": 25,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.403226
+        },
+        "holdout_rows_on_validated_boards": 25,
+        "novel_publications_on_holdouts": 59,
+        "walk_attempted": 2,
+        "walk_reached_holdout": 0,
+        "walk_reached_correct_novel_publications": 0
+      }
+    },
+    "v020": {
+      "package_version": "0.2.0rc1",
+      "pinned_commit": null,
+      "engine_module_sha256": {
+        "core.py": "3cb5db8cf99b6df2c6e30ba8a96c5256b44afd2f8954ba5dde5e761eaaee1ca2",
+        "collectors/network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+        "collectors/factory.py": "ff4ce30decbe07d5bba404052b9ae255fefb3601e79753266b7c1a707d7c9a8e",
+        "collectors/formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+        "collectors/runtime.py": "19857e2398f7198d5ab85754e9b8c11c031efbc830a906346e14853d8b95839b"
+      },
+      "schools": [
+        {
+          "training_first_proposal": {
+            "hits": 14,
+            "returned": 14,
+            "expected": 14,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_first_proposal": {
+            "hits": 10,
+            "returned": 10,
+            "expected": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "format": "html",
+            "rule": {
+              "host": "eng.sogang.ac.kr",
+              "prefix": "/board/notice/",
+              "suffix": "",
+              "query_key": null
+            }
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 10,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": true,
+          "diagnosis": "VALIDATED",
+          "validation_attempts": [
+            {
+              "version": "4ee10849cb9129f97512",
+              "rule": {
+                "format": "html",
+                "rule": {
+                  "host": "eng.sogang.ac.kr",
+                  "prefix": "/board/notice/",
+                  "suffix": "",
+                  "query_key": null
+                }
+              },
+              "passed": true,
+              "expected": 10,
+              "returned": 10,
+              "precision_hits": 10,
+              "novel_holdout_rows": 10
+            }
+          ],
+          "validated_candidate": {
+            "activated": false,
+            "version": "4ee10849cb9129f97512",
+            "rule": {
+              "format": "html",
+              "rule": {
+                "host": "eng.sogang.ac.kr",
+                "prefix": "/board/notice/",
+                "suffix": "",
+                "query_key": null
+              }
+            },
+            "training_sha256": "14de9551bfb5c2250bdf9275d683182439d303b6734b605366b0eafb3756f6f1",
+            "holdout_sha256": "f3a7795fa60848f75e9e859d049d781e33c6c1cd750543a1dd963de06fbc86e2",
+            "labels_sha256": "350ad1109f2269e1a8bbc057e32bd76dd8d5fcad2dd757d5981663d5893a80a6"
+          },
+          "walk": {
+            "attempted": true,
+            "requests": [
+              "https://eng.sogang.ac.kr/board/notice",
+              "https://eng.sogang.ac.kr/board/notice?page=2"
+            ],
+            "pages_parsed": 2,
+            "reached_holdout": true,
+            "status": "PARTIAL",
+            "end_reason": "page_limit",
+            "novel_hits": 10
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 13,
+            "returned": 13,
+            "expected": 13,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_first_proposal": {
+            "hits": 13,
+            "returned": 13,
+            "expected": 13,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "format": "html",
+            "rule": {
+              "host": "www.sookmyung.ac.kr",
+              "prefix": "/kr/news/important-notice.do",
+              "suffix": null,
+              "query_key": "articleNo"
+            }
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 10,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 3,
+            "expected": 3
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": true,
+          "diagnosis": "VALIDATED",
+          "validation_attempts": [
+            {
+              "version": "5793b1387f9123c86f55",
+              "rule": {
+                "format": "html",
+                "rule": {
+                  "host": "www.sookmyung.ac.kr",
+                  "prefix": "/kr/news/important-notice.do",
+                  "suffix": null,
+                  "query_key": "articleNo"
+                }
+              },
+              "passed": true,
+              "expected": 13,
+              "returned": 13,
+              "precision_hits": 13,
+              "novel_holdout_rows": 10
+            }
+          ],
+          "validated_candidate": {
+            "activated": false,
+            "version": "5793b1387f9123c86f55",
+            "rule": {
+              "format": "html",
+              "rule": {
+                "host": "www.sookmyung.ac.kr",
+                "prefix": "/kr/news/important-notice.do",
+                "suffix": null,
+                "query_key": "articleNo"
+              }
+            },
+            "training_sha256": "dfb9f7f0ac1a0eae2d050d290c1c620dd285c76b9bd7a798affa654e30e30c39",
+            "holdout_sha256": "118e54c7b2f04bf0b699e069c891d05840813eb6407032dd9b41d5aaaf38b0dd",
+            "labels_sha256": "10fd2ac6eff814387647294ba123d049b00d495b319a6418b61a129365959149"
+          },
+          "walk": {
+            "attempted": true,
+            "requests": [
+              "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+              "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&mode=list"
+            ],
+            "pages_parsed": 2,
+            "reached_holdout": true,
+            "status": "PARTIAL",
+            "end_reason": "page_limit",
+            "novel_hits": 10
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 24,
+            "precision": null,
+            "recall": 0.0
+          },
+          "holdout_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 24,
+            "precision": null,
+            "recall": 0.0
+          },
+          "first_proposal_rule": null,
+          "holdout_first_proposal_error": "NO_RULE_CANDIDATE",
+          "novel_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 24
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": false,
+          "diagnosis": "HOLDOUT_REQUIRED",
+          "validation_attempts": [],
+          "validated_candidate": null,
+          "walk": {
+            "attempted": false,
+            "reason": "NO_VALIDATED_RULE",
+            "novel_hits": 0
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 15,
+            "returned": 15,
+            "expected": 15,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_first_proposal": {
+            "hits": 15,
+            "returned": 15,
+            "expected": 15,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "format": "html",
+            "rule": {
+              "host": "cse.knu.ac.kr",
+              "prefix": "/bbs/board.php",
+              "suffix": null,
+              "query_key": "wr_id"
+            }
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 15,
+            "expected": 15
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": true,
+          "diagnosis": "VALIDATED",
+          "validation_attempts": [
+            {
+              "version": "1a7867efa2479816bc78",
+              "rule": {
+                "format": "html",
+                "rule": {
+                  "host": "cse.knu.ac.kr",
+                  "prefix": "/bbs/board.php",
+                  "suffix": null,
+                  "query_key": "wr_id"
+                }
+              },
+              "passed": true,
+              "expected": 15,
+              "returned": 15,
+              "precision_hits": 15,
+              "novel_holdout_rows": 15
+            }
+          ],
+          "validated_candidate": {
+            "activated": false,
+            "version": "1a7867efa2479816bc78",
+            "rule": {
+              "format": "html",
+              "rule": {
+                "host": "cse.knu.ac.kr",
+                "prefix": "/bbs/board.php",
+                "suffix": null,
+                "query_key": "wr_id"
+              }
+            },
+            "training_sha256": "36ab29db0e9897d3b8b746dcca8d4e74852bb6c97ee5aad9a0c9c07b244c6e4c",
+            "holdout_sha256": "c66e90a59e85a261009f744f4f74233ad6baee35f2595ba3076e09ac9c3ff314",
+            "labels_sha256": "11291e0dba44d14fdabcbc1e4be38393694f8ecdecbb65ec91f8868f970e98a8"
+          },
+          "walk": {
+            "attempted": true,
+            "requests": [
+              "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+              "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2"
+            ],
+            "pages_parsed": 2,
+            "reached_holdout": true,
+            "status": "PARTIAL",
+            "end_reason": "PAGINATION_CONTEXT_CHANGED",
+            "novel_hits": 15
+          }
+        }
+      ],
+      "summary": {
+        "universities": 4,
+        "universities_passing_holdout": 3,
+        "first_proposal_micro": {
+          "hits": 38,
+          "returned": 38,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.612903
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 38,
+          "returned": 38,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.612903
+        },
+        "holdout_rows_on_validated_boards": 38,
+        "novel_publications_on_holdouts": 59,
+        "walk_attempted": 3,
+        "walk_reached_holdout": 3,
+        "walk_reached_correct_novel_publications": 35
+      }
+    }
+  }
+}

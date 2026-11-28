@@ -11,12 +11,38 @@ from dataclasses import dataclass
 from queue import Empty, Queue
 from threading import Lock, Thread, Timer
 from time import monotonic, sleep
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import parse_qsl, quote, urljoin, urlsplit
 
 from ..core import ChironError, public_address, public_url
 
 AGENT = "ProjectChiron"
-MEDIA = {"text/html", "application/xhtml+xml"}
+MEDIA = {
+    "text/html",
+    "application/xhtml+xml",
+    "application/json",
+    "application/feed+json",
+    "application/ld+json",
+    "application/rss+xml",
+    "application/atom+xml",
+    "application/xml",
+    "text/xml",
+}
+DOCUMENT_MEDIA = {
+    "application/pdf",
+    "application/haansofthwp",
+    "application/x-hwp",
+    "application/hwp",
+    "application/haansofthwpx",
+    "application/hwp+zip",
+    "application/vnd.hancom.hwp",
+    "application/vnd.hancom.hwpx",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "image/jpeg",
+    "image/png",
+    "image/tiff",
+    "application/octet-stream",
+}
 REDIRECTS = {301, 302, 303, 307, 308}
 
 
@@ -24,6 +50,57 @@ REDIRECTS = {301, 302, 303, 307, 308}
 class Page:
     url: str
     html: str
+    media_type: str = "text/html"
+
+
+@dataclass(frozen=True, slots=True)
+class Document:
+    url: str
+    data: bytes
+    media_type: str
+
+
+CREDENTIAL_PARAMETERS = {
+    "accesstoken",
+    "refreshtoken",
+    "idtoken",
+    "authtoken",
+    "bearertoken",
+    "token",
+    "apikey",
+    "authorization",
+    "proxyauthorization",
+    "clientsecret",
+    "password",
+    "passwd",
+    "jwt",
+    "signature",
+    "xamzsignature",
+    "xamzcredential",
+    "xamzsecuritytoken",
+    "xgoogsignature",
+    "xgoogcredential",
+    "googleaccessid",
+    "awsaccesskeyid",
+    "keypairid",
+    "oauthsignature",
+    "oauthconsumerkey",
+}
+
+
+def _credential_parameters(query: str) -> bool:
+    try:
+        names = {
+            name.casefold().replace("-", "").replace("_", "")
+            for name, _ in parse_qsl(query, keep_blank_values=True, max_num_fields=120)
+        }
+    except ValueError:
+        return True
+    # Azure SAS uses a short "sig" together with its version, scope or expiry keys.
+    return bool(
+        names & CREDENTIAL_PARAMETERS
+        or ("sig" in names and names & {"sv", "sr", "se", "sp", "srt", "ss"})
+    )
 
 
 def validate_destination(url: str, allowed_hosts: frozenset[str]) -> str:
@@ -31,7 +108,13 @@ def validate_destination(url: str, allowed_hosts: frozenset[str]) -> str:
         safe = public_url(url, https_only=True)
     except (ValueError, UnicodeError) as exc:
         raise ChironError("DESTINATION_DENIED", "URL is outside the HTTPS policy") from exc
-    if urlsplit(safe).hostname not in allowed_hosts:
+    location = urlsplit(safe)
+    fragment = location.fragment.split("?", 1)[-1]
+    if _credential_parameters(location.query) or (fragment and _credential_parameters(fragment)):
+        raise ChironError(
+            "DESTINATION_DENIED", "Credential-bearing destinations are outside public collection"
+        )
+    if location.hostname not in allowed_hosts:
         raise ChironError("DESTINATION_DENIED", "HTTP destination is outside the approved hosts")
     return safe
 
@@ -156,7 +239,9 @@ class PublicHTTPS:
         self.hosts = allowed_hosts
         self.deadline = monotonic() + seconds
         self.remaining = requests
+        self.request_limit = requests
         self._robots: dict[str, Robots] = {}
+        self._sitemaps: dict[str, tuple[str, ...]] = {}
         self._last: dict[str, float] = defaultdict(lambda: -10000.0)
         self._lock = Lock()
         self._context = ssl.create_default_context()
@@ -168,15 +253,18 @@ class PublicHTTPS:
         return min(8.0, seconds)
 
     def _request(self, url: str, delay: float) -> tuple[int, dict, bytes]:
+        if self.remaining <= 0:
+            raise ChironError("BUDGET", "The public read job exhausted its request allowance")
         url = validate_destination(url, self.hosts)
         target = urlsplit(url)
         hostname = target.hostname
         wait = max(2.0, delay) - (monotonic() - self._last[hostname])
         if wait > 0:
-            if wait >= self._time():
+            if wait >= self.deadline - monotonic():
                 raise ChironError("BUDGET", "The source wait time exceeds the remaining job budget")
             sleep(wait)
         self.remaining -= 1
+        self._last[hostname] = monotonic()
         pinned = resolve_public(hostname, self._time())
         connection = PinnedHTTPS(hostname, pinned, self._context, self._time())
 
@@ -198,7 +286,7 @@ class PublicHTTPS:
                 "GET",
                 location,
                 headers={
-                    "User-Agent": f"{AGENT}/0.1",
+                    "User-Agent": f"{AGENT}/0.2",
                     "Accept-Encoding": "identity",
                 },
             )
@@ -221,8 +309,10 @@ class PublicHTTPS:
             return response.status, headers, bytes(data)
         except TimeoutError as exc:
             raise ChironError("TIMEOUT", "Public request timed out") from exc
+        except ssl.SSLError as exc:
+            raise ChironError("TLS_ERROR", "TLS validation or handshake failed") from exc
         except (OSError, http.client.HTTPException) as exc:
-            raise ChironError("HTTP_ERROR", "Public HTTPS connection failed") from exc
+            raise ChironError("CONNECTION_ERROR", "Public HTTPS connection failed") from exc
         finally:
             timer.cancel()
             connection.close()
@@ -246,14 +336,24 @@ class PublicHTTPS:
             ):
                 raise ChironError("ROBOTS_UNVERIFIED", "Could not confirm the source robots policy")
             try:
-                self._robots[hostname] = Robots(content.decode("utf-8-sig"))
+                policy_text = content.decode("utf-8-sig")
+                self._robots[hostname] = Robots(policy_text)
+                maps = []
+                for line in policy_text.splitlines():
+                    prop, _, value = line.partition("#")[0].partition(":")
+                    if prop.strip().casefold() == "sitemap" and len(maps) < 4:
+                        try:
+                            maps.append(validate_destination(value.strip(), self.hosts))
+                        except ChironError:
+                            continue
+                self._sitemaps[hostname] = tuple(dict.fromkeys(maps))
             except UnicodeError as exc:
                 raise ChironError(
                     "ROBOTS_UNVERIFIED", "Robots policy could not be decoded"
                 ) from exc
         return self._robots[hostname].allow(url)
 
-    def get(self, url: str) -> Page:
+    def _response(self, url: str) -> tuple[str, dict, bytes]:
         with self._lock:
             current = url
             for _ in range(4):
@@ -268,24 +368,46 @@ class PublicHTTPS:
                     current = urljoin(current, headers["location"])
                     continue
                 if status == 429:
-                    raise ChironError(
-                        "RATE_LIMITED", "Rate limited; operator review before re-running"
-                    )
+                    raise ChironError("RATE_LIMITED", "Rate limited; review before re-running")
                 if status in {401, 403}:
                     raise ChironError("BLOCKED", "Source returned an access restriction")
                 if status in {404, 410}:
-                    raise ChironError("NOT_FOUND", "Public page was not found")
+                    raise ChironError("NOT_FOUND", "Public resource was not found")
+                if status in {500, 502, 503, 504}:
+                    raise ChironError("SERVER_ERROR", "Temporary server response")
                 if status != 200:
                     raise ChironError("HTTP_ERROR", "Unexpected public HTTP status")
-                mime, _, options = headers.get("content-type", "").partition(";")
-                if mime.lower().strip() not in MEDIA:
-                    raise ChironError("UNSUPPORTED", "Expected a static HTML response")
-                match = re.search(r"charset\s*=\s*['\"]?([\w-]+)", options, re.I)
-                charset = match[1].lower() if match else "utf-8-sig"
-                if charset not in {"utf-8", "utf-8-sig", "euc-kr", "cp949", "us-ascii"}:
-                    raise ChironError("UNSUPPORTED", "Unrecognized HTML character encoding")
-                try:
-                    return Page(current, content.decode(charset))
-                except UnicodeError as exc:
-                    raise ChironError("INVALID_RESPONSE", "HTML could not be decoded") from exc
+                return current, headers, content
             raise ChironError("REDIRECT_LIMIT", "Too many public HTTPS redirects")
+
+    def sitemaps_for(self, url: str) -> tuple[str, ...]:
+        return self._sitemaps.get(urlsplit(validate_destination(url, self.hosts)).netloc, ())
+
+    def host_delays(self) -> dict[str, float]:
+        return {
+            host: max(2.0, policy.allow(f"https://{host}/")[1])
+            for host, policy in self._robots.items()
+        }
+
+    def get(self, url: str) -> Page:
+        current, headers, content = self._response(url)
+        mime, _, options = headers.get("content-type", "").partition(";")
+        media = mime.lower().strip()
+        if media not in MEDIA:
+            raise ChironError("UNSUPPORTED", "Expected public HTML, JSON or a feed")
+        match = re.search(r"charset\s*=\s*['\"]?([\w-]+)", options, re.I)
+        charset = match[1].lower() if match else "utf-8-sig"
+        if charset not in {"utf-8", "utf-8-sig", "euc-kr", "cp949", "us-ascii"}:
+            raise ChironError("UNSUPPORTED", "Unrecognized response character encoding")
+        try:
+            return Page(current, content.decode(charset), media)
+        except UnicodeError as exc:
+            raise ChironError("INVALID_RESPONSE", "Response could not be decoded") from exc
+
+    def get_document(self, url: str) -> Document:
+        """Read a public attachment using exactly the same access and byte limits."""
+        current, headers, data = self._response(url)
+        media = headers.get("content-type", "").partition(";")[0].strip().lower()
+        if media not in DOCUMENT_MEDIA:
+            raise ChironError("UNSUPPORTED", "Unsupported attachment media type")
+        return Document(current, data, media)

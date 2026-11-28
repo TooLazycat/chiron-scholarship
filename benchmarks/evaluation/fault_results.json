@@ -1,0 +1,171 @@
+{
+  "mode": "synthetic_fault_injection",
+  "real_incidents_measured": 0,
+  "scenario_contracts_passed": {
+    "numerator": 15,
+    "denominator": 15,
+    "percent": 100.0
+  },
+  "transient_recovery": {
+    "numerator": 3,
+    "denominator": 3,
+    "percent": 100.0
+  },
+  "false_empty_given_unresolved_incident": {
+    "numerator": 0,
+    "denominator": 11,
+    "percent": 0.0
+  },
+  "scenarios": [
+    {
+      "case": "timeout_then_content",
+      "expected": "recovered",
+      "status": "WORKING",
+      "failure_code": null,
+      "listing_calls": 2,
+      "detail_calls": 1,
+      "retry_attempts": 1,
+      "passed": true
+    },
+    {
+      "case": "two_5xx_then_content",
+      "expected": "recovered",
+      "status": "WORKING",
+      "failure_code": null,
+      "listing_calls": 3,
+      "detail_calls": 1,
+      "retry_attempts": 2,
+      "passed": true
+    },
+    {
+      "case": "detail_temporary_connection",
+      "expected": "recovered",
+      "status": "WORKING",
+      "failure_code": null,
+      "listing_calls": 1,
+      "detail_calls": 2,
+      "retry_attempts": 1,
+      "passed": true
+    },
+    {
+      "case": "timeout_past_budget",
+      "expected": "failed",
+      "status": "UNVERIFIED",
+      "failure_code": "TIMEOUT",
+      "listing_calls": 3,
+      "detail_calls": 0,
+      "retry_attempts": 2,
+      "passed": true
+    },
+    {
+      "case": "robots_prohibits",
+      "expected": "failed",
+      "status": "BLOCKED",
+      "failure_code": "ROBOTS_DISALLOWED",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "robots_unknown",
+      "expected": "failed",
+      "status": "UNVERIFIED",
+      "failure_code": "ROBOTS_UNVERIFIED",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "rate_limit",
+      "expected": "failed",
+      "status": "RATE_LIMITED",
+      "failure_code": "RATE_LIMITED",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "invalid_payload",
+      "expected": "failed",
+      "status": "PARSER_FAILED",
+      "failure_code": "INVALID_RESPONSE",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "rows_key_renamed",
+      "expected": "failed",
+      "status": "PARSER_FAILED",
+      "failure_code": "STRUCTURE_CHANGED",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "unproven_empty",
+      "expected": "failed",
+      "status": "UNVERIFIED",
+      "failure_code": "EMPTY_UNVERIFIED",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "count_disagrees",
+      "expected": "failed",
+      "status": "UNVERIFIED",
+      "failure_code": "COVERAGE_INCOMPLETE",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "repeated_page",
+      "expected": "failed",
+      "status": "UNVERIFIED",
+      "failure_code": "PAGINATION_LOOP",
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "gone_detail",
+      "expected": "partial",
+      "status": "PARTIAL",
+      "failure_code": "HTTP_ERROR",
+      "listing_calls": 1,
+      "detail_calls": 1,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "different_detail",
+      "expected": "partial",
+      "status": "PARTIAL",
+      "failure_code": "DETAIL_PARSE_FAILED",
+      "listing_calls": 1,
+      "detail_calls": 1,
+      "retry_attempts": 0,
+      "passed": true
+    },
+    {
+      "case": "verified_zero_control",
+      "expected": "empty_control",
+      "status": "EMPTY_VERIFIED",
+      "failure_code": null,
+      "listing_calls": 1,
+      "detail_calls": 0,
+      "retry_attempts": 0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "selection_locked_at": "2026-11-28T07:10:29Z",
+  "checked_at": "2026-11-28T07:13:49Z",
+  "requested_universities": 4,
+  "selection": [
+    {
+      "school": "국립부경대학교",
+      "scope": "공과대학 공지사항",
+      "prior_coverage": "single_page_public_fieldwork"
+    },
+    {
+      "school": "영남대학교",
+      "scope": "일반대학원 커뮤니티 공지사항",
+      "prior_coverage": "single_page_public_fieldwork"
+    },
+    {
+      "school": "한림대학교",
+      "scope": "대학교 공지사항",
+      "prior_coverage": "none"
+    },
+    {
+      "school": "한국기술교육대학교",
+      "scope": "대학교 일반공지",
+      "prior_coverage": "none"
+    }
+  ],
+  "selection_protocol": "Four named universities were frozen before confirmation retrieval. Two had been observed once in the original public-source fieldwork and had no prior rule-evaluation page pair; two had not appeared in that study. No substitutions or tuned follow-up sampling. A previously known link or the first official board matching the requested type supplied page one. If the web projection provided no page-two href, a single public normal-pagination candidate could be checked; candidate URLs are retained as attempts only.",
+  "representation": "Complete visible post rows on each of two official listing pages, in displayed order, plus sampled real navigation links. Listing targets were independently followed and titles checked on separate detail pages. The public web reader rendered these observations; original HTML/DOM layout, JavaScript execution and CHIRON direct network behavior are unmeasured.",
+  "evaluation_scope": "Two denominators: rule transfer on observable page pairs (boards.length) and result coverage among all four preselected institutions (boards.length + unobserved.length). Unobserved boards contribute to coverage denominators and cannot be labeled classifier failures or verified empty. Pinned posts that recur on both Yeungnam pages are marked.",
+  "human_reviewed": false,
+  "boards": [
+    {
+      "school": "국립부경대학교",
+      "scope": "공과대학 공지사항",
+      "train": {
+        "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+        "posts": [
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=692&page=1",
+            "title": "2026-2학기 중간고사 기간 중 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=691&page=1",
+            "title": "[채용공고] 국립부경대학교 공학연구원 직원(기간제계약직) 채용 공고",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=690&page=1",
+            "title": "2026-1학기 기말고사 기간 중 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=689&page=1",
+            "title": "[공과대학 자유전공학부] 자유전공학부 한끼토크",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=688&page=1",
+            "title": "2026-1학기 중간고사 기간 중 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=686&page=1",
+            "title": "제17대 공과대학장 임용 선호도조사 일정 공고",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=685&page=1",
+            "title": "2025-2학기 기말고사 기간 중 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=684&page=1",
+            "title": "[채용공고] 국립부경대학교 공학연구원 신규직원(기간제 계약직) 채용 공고",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=682&page=1",
+            "title": "2025학년도 공과대학·공학연구원 워크숍 - AI 시대의 R&D - 개최",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=681&page=1",
+            "title": "2025-2학기 중간고사 기간 중 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "url": "https://coe.pknu.ac.kr/index.Pknu?menucode=0406010000&mode=1&page=2",
+            "title": "2 2 페이지로 이동"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/index.Pknu?menucode=0406010000&mode=1&page=3",
+            "title": "3 3 페이지로 이동"
+          }
+        ]
+      },
+      "holdout": {
+        "url": "https://coe.pknu.ac.kr/index.Pknu?menucode=0406010000&mode=1&page=2",
+        "posts": [
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=679&page=2",
+            "title": "2025-2학기 공과대학자유전공학부 초청강연",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=678&page=2",
+            "title": "[한국전력기술(주)] 온라인 채용설명회 및 1:1 채용상담회 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=677&page=2",
+            "title": "2025년도 2학기 국가근로장학금 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=675&page=2",
+            "title": "2025학년도 공과대학 맞춤형 진로지도 캠프(1차) 홍보 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=674&page=2",
+            "title": "2025학년도 공과대학 맞춤형 취업캠프(1차) 홍보 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=673&page=2",
+            "title": "2025-1학기 기말고사 기간 중 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=672&page=2",
+            "title": "2025학년도 공과대학생의 취업지원을 위한 현대건설㈜ 진로특강 개최 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=671&page=2",
+            "title": "[공과대학 자유전공학부]",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=670&page=2",
+            "title": "2025-1학기 중간고사 기간중 공학1관 3층 다목적홀 개방 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=2&no=669&page=2",
+            "title": "[HD현대중공업] 모의면접 참가자 모집",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "url": "https://coe.pknu.ac.kr/index.Pknu?menucode=0406010000&mode=1&page=1",
+            "title": "1 1 페이지로 이동"
+          },
+          {
+            "url": "https://coe.pknu.ac.kr/index.Pknu?menucode=0406010000&mode=1&page=3",
+            "title": "3 3 페이지로 이동"
+          }
+        ]
+      }
+    },
+    {
+      "school": "영남대학교",
+      "scope": "일반대학원 커뮤니티 공지사항",
+      "train": {
+        "url": "https://www.yu.ac.kr/graduate/community/notice.do",
+        "posts": [
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232289248&mode=view",
+            "title": "[Thesis] 2026-2학기 학위청구논문 발표결과 및 심사요지 보고서 등 자료 제출 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232388042&mode=view",
+            "title": "[법무부] 외국인 유학생 시간제 취업 제한 분야 불법취업 처분 기준 강화 안내/留学生限制就业领域非法打工处罚标准强化通知/Thông báo siết chặt quy định xử phạt làm thêm trái phép tại các lĩnh vực bị cấm",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=231696056&mode=view",
+            "title": "[공통] 교내 전동 킥보드 안전수칙 준수 및 단속 안내 (E-Scooter Campus Regulations & Enforcement / 校内电动滑板车安全守则及管制通知)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=231682006&mode=view",
+            "title": "[국제팀] 2026-2학기 한국어시험(YU TOPIK) 응시 일정 안내 / Notice on Fall 2026 Korean Language Test (YU TOPIK) Schedule",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=1042460&mode=view",
+            "title": "[기타] 학번조회 방법 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=231357498&mode=view",
+            "title": "'연구윤리' 수강방법 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=230499962&mode=view",
+            "title": "'대학원 학위논문 작성 시 AI 활용 윤리 지침' 제정 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232670932&mode=view",
+            "title": "2027학년도 전기 대학원 신입생 모집전형 면접(실기)고사 대기실 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232642523&mode=view",
+            "title": "[국제처] 외국인 유학생 대상 경산경찰서 범죄예방 & AI활용교육 안내(11/24(화) 15:00/인문관 강당)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232586036&mode=view",
+            "title": "[긴급 안내] 포털(LMS) 및 유토피아(YuTopia) 외부 접속 제한 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232557604&mode=view",
+            "title": "2026학년도 2학기 대학원 강의평가 실시 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232543398&mode=view",
+            "title": "[국제팀] 2027학년도 전기 대학원 외국인 신입생(1차) 모집전형 합격자 조회 및 등록금 납부 관련 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232388110&mode=view",
+            "title": "2026학년도 2학기 5년제 학·석사연계과정 예비생 모집 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232373923&mode=view",
+            "title": "[도서관] dCollection 학위논문 제출 교육자료 안내(dCollection Thesis Submission Guide)_외국인 유학생 대상",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232345638&mode=view",
+            "title": "2026학년도 2학기 논문대체과제 심사 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232062807&mode=view",
+            "title": "2026학년도 후기 대학원 종합시험 합격자 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&articleNo=232048679&mode=view",
+            "title": "2027학년도 전기 대학원 신입생 모집 요강",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do",
+            "title": "작성자"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do",
+            "title": "1"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&mode=list",
+            "title": "2"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=20&articleLimit=10&mode=list",
+            "title": "3"
+          }
+        ]
+      },
+      "holdout": {
+        "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&mode=list",
+        "posts": [
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=232289248&mode=view",
+            "title": "[Thesis] 2026-2학기 학위청구논문 발표결과 및 심사요지 보고서 등 자료 제출 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=232388042&mode=view",
+            "title": "[법무부] 외국인 유학생 시간제 취업 제한 분야 불법취업 처분 기준 강화 안내/留学生限制就业领域非法打工处罚标准强化通知/Thông báo siết chặt quy định xử phạt làm thêm trái phép tại các lĩnh vực bị cấm",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231696056&mode=view",
+            "title": "[공통] 교내 전동 킥보드 안전수칙 준수 및 단속 안내 (E-Scooter Campus Regulations & Enforcement / 校内电动滑板车安全守则及管制通知)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231682006&mode=view",
+            "title": "[국제팀] 2026-2학기 한국어시험(YU TOPIK) 응시 일정 안내 / Notice on Fall 2026 Korean Language Test (YU TOPIK) Schedule",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=1042460&mode=view",
+            "title": "[기타] 학번조회 방법 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231357498&mode=view",
+            "title": "'연구윤리' 수강방법 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=230499962&mode=view",
+            "title": "'대학원 학위논문 작성 시 AI 활용 윤리 지침' 제정 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231992343&mode=view",
+            "title": "[국제팀] (베트남 유학생 대상) 주부산 베트남 총영사관 연계 안전교육 시행 안내 / Thông báo về việc tổ chức buổi giáo dục an toàn cho du học sinh Việt Nam phối hợp với Tổng Lãnh sự quán Việt Nam tại Busan",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231977974&mode=view",
+            "title": "2026 YU Global Culture Festival (10월 13일 개최)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231907514&mode=view",
+            "title": "[Thesis] 2026-2학기 석박사학위청구논문신청 및 연구생 등록 안내(10월21일 17시까지)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231893395&mode=view",
+            "title": "2026학년도 2학기 맞춤형 한국어 교육 Ⅱ_4급 대비반(쓰기 연습까지)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231865042&mode=view",
+            "title": "2027학년도 건축설계학과 입학 사전 설명회 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231780535&mode=view",
+            "title": "[KIRD] 이공계 대학원생 경력설계 교육 참가 안내문",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231752318&mode=view",
+            "title": "2026학년도 2학기 대학원 중간강의평가 실시 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231681978&mode=view",
+            "title": "[국제팀] (중국 유학생 대상) 주부산 중국총영사관 안전교육 시행 안내 / 关于举办中国驻釜山总领事馆安全教育讲座的通知",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231667863&mode=view",
+            "title": "[국제팀] (설문) 유학생 범죄예방·안전 교육 수요조사 / [Survey] Safety Needs Survey / [问卷] 留学生安全教育需求调查",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&articleNo=231611473&mode=view",
+            "title": "[Graduation Qualifying Exam] 2026-후기 종합시험 실시 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&mode=list",
+            "title": "작성자"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=0&articleLimit=10&mode=list",
+            "title": "1"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&mode=list",
+            "title": "2"
+          },
+          {
+            "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=20&articleLimit=10&mode=list",
+            "title": "3"
+          }
+        ]
+      }
+    }
+  ],
+  "unobserved": [
+    {
+      "school": "한림대학교",
+      "scope": "산학협력단 공지사항 (대학 공식 도메인 검색 첫 게시판)",
+      "url": "https://data.hallym.ac.kr/sanhak/5063/subview.do",
+      "reason": "The official board showed ten numbered posts and a second-page control, but the public web-reader projection exposed no pagination href. A single bounded public page-two candidate did not return a readable page. Page two and full coverage remain unverified.",
+      "stage": "PAGE_TWO_UNVERIFIED",
+      "primary_rows_seen": 10,
+      "attempted_page_two": "https://data.hallym.ac.kr/bbs/sanhak/673/artclList.do?page=2"
+    },
+    {
+      "school": "한국기술교육대학교",
+      "scope": "대학교 일반공지",
+      "url": "https://www.koreatech.ac.kr/notice/list.es?board_id=14&mid=a10604010000",
+      "reason": "The general notice board displayed twenty official rows. The public web-reader projection exposed neither row target links nor a page-two href. A single bounded public page-two candidate did not return a readable page.",
+      "stage": "ROW_LINKS_AND_PAGE_TWO_UNVERIFIED",
+      "primary_rows_seen": 20,
+      "attempted_page_two": "https://www.koreatech.ac.kr/notice/list.es?board_id=14&mid=a10604010000&nPage=2"
+    }
+  ]
+}

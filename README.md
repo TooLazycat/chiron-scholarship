@@ -1,6 +1,22 @@
 # PROJECT CHIRON
 
-**Autonomous Career Intelligence System, v0.1.0**
+**Autonomous Career Intelligence System — v0.2.0rc1, Intelligent Collection Engine**
+
+처음 보는 대학의 공식 홈페이지에서 게시판을 찾고, 두 번째 페이지에서 수집 규칙을 대조한 뒤, 상세 원문에서 마감 근거를 저장합니다. 게시판 구조가 바뀌거나 접근이 제한되면 읽은 범위와 실패 원인을 남깁니다. 독립 학교 표본에서 마감 제공률과 엔진의 직접 HTTPS 검증이 정식 릴리스 기준에 남아 있습니다. [후보 버전 검증 보고서](docs/RELEASE-0.2.0rc1.md)
+
+```sh
+python run_chiron.py demo-collection
+python -m unittest discover -s tests -t .
+```
+
+공식 목록과 상세에서 대조한 실제 공고 112건을 인터넷 연결 없이 검색하려면 다음 명령을 실행합니다. 검색 결과에는 원문 URL, 게시일과 확인 방식이 들어 있습니다.
+
+```sh
+python benchmarks/fieldwork/replay.py --data-dir data/public-sample
+python run_chiron.py --data-dir data/public-sample search --keyword 장학 --limit 5
+```
+
+ZIP에서 코어를 오프라인으로 설치하려면 압축을 푼 뒤 `python scripts/install.py --venv .chiron-venv`를 실행합니다. 새 가상환경의 `chiron-core` 명령을 사용할 수 있습니다. 새 데이터 폴더에서 `inventory-import`로 기존 출처 정의를, `university-import`로 대학 후보를 등록합니다. 실제 운영 상태는 해당 출처에 수집 작업을 실행한 후 표시됩니다. [새 대학 추가와 수집](docs/modules/collection-engine.md), [워커 실행](docs/collection-jobs.md), [평가 재현](benchmarks/evaluation/README.md)
 
 CHIRON은 교내외 공개 공고를 공통 DB에 저장하고, 개인별 커리어 기록을 바탕으로 지원 자격과 추천 이유를 보여줍니다. 선택한 공고의 지원서 초안에는 사용자가 확인한 경험을 연결합니다. 공고 조회 범위, 원문 근거, 조회 실패도 결과에 표시합니다.
 
@@ -13,7 +29,7 @@ python run_chiron.py demo
 python -m unittest discover -s tests -t .
 ```
 
-`demo`는 임시 DB에서 합성 프로필 두 개를 등록하고, 같은 공고를 검색한 뒤, 서로 다른 추천과 근거가 포함된 초안, 마감 제안을 출력합니다. 실행이 끝나면 임시 DB를 정리합니다. 개발 작업 폴더에는 공개 표본 DB가 초기화돼 있습니다. 배포용 소스 압축에는 운영 데이터 파일을 담지 않습니다.
+`demo`는 임시 DB에서 합성 프로필 두 개를 등록하고, 같은 공고를 검색한 뒤, 서로 다른 추천과 근거가 포함된 초안, 마감 제안을 출력합니다. 실행이 끝나면 임시 DB를 정리합니다. 배포용 ZIP에는 설치 wheel, 공개 후보 명단, 검증 기록과 재현용 평가 자료가 들어 있습니다. 공고 DB는 지정한 데이터 폴더에서 생성합니다.
 
 ## 2. 공개 공고 가져오기
 

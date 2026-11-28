@@ -8,9 +8,10 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import __version__
-from .collectors.factory import Rule, board_hosts, collect, develop, discover, repair
+from . import __version__, collection_admin
+from .collectors.factory import board_hosts, discover
 from .collectors.network import Page, PublicHTTPS
+from .collectors.runtime import develop_rule, repair_rule, run_collection
 from .collectors.university import candidates
 from .core import ChironError, Source
 from .service import Chiron
@@ -18,10 +19,7 @@ from .skill_registry import read_registry
 
 
 def _read_json(path: Path, limit: int = 4_000_000):
-    if path.stat().st_size > limit:
-        raise ChironError("INPUT_TOO_LARGE", "Input file exceeds the local size allowance")
-    with path.open("r", encoding="utf-8-sig") as handle:
-        return json.load(handle)
+    return collection_admin.read_json(path, limit)
 
 
 def _page(url: str, path: Path | None, fetcher: PublicHTTPS | None = None) -> Page:
@@ -72,6 +70,7 @@ def parser() -> argparse.ArgumentParser:
 
     for command in (
         "demo",
+        "demo-collection",
         "coverage",
         "account-new",
         "profile",
@@ -88,6 +87,7 @@ def parser() -> argparse.ArgumentParser:
             )
         elif command == "mcp":
             item.add_argument("--personal", action="store_true")
+            item.add_argument("--collection", action="store_true")
         elif command == "recommend":
             item.add_argument("--limit", type=int, default=15)
         elif command == "delete-account":
@@ -155,6 +155,15 @@ def parser() -> argparse.ArgumentParser:
         variants.add_argument("--live", action="store_true")
         board.add_argument("--holdout-html", type=Path)
         board.add_argument("--from-live-capture", action="store_true")
+    auto = commands.add_parser("board-auto")
+    auto.add_argument("source", type=Path)
+    auto.add_argument("--holdout-url")
+    auto.add_argument("--labels", type=Path)
+    auto.add_argument("--repair", action="store_true")
+    auto_inputs = auto.add_mutually_exclusive_group(required=True)
+    auto_inputs.add_argument("--bundle", type=Path)
+    auto_inputs.add_argument("--live", action="store_true")
+    auto.add_argument("--from-live-capture", action="store_true")
     activation = commands.add_parser("board-activate")
     activation.add_argument("source_id")
     activation.add_argument("rule_version")
@@ -163,9 +172,12 @@ def parser() -> argparse.ArgumentParser:
     board_collect.add_argument("source_id")
     variant = board_collect.add_mutually_exclusive_group(required=True)
     variant.add_argument("--html", type=Path)
+    variant.add_argument("--bundle", type=Path)
     variant.add_argument("--live", action="store_true")
     board_collect.add_argument("--from-live-capture", action="store_true")
     board_collect.add_argument("--pages", type=int, default=1)
+    board_collect.add_argument("--details", type=int)
+    board_collect.add_argument("--attachments", type=int)
 
     registry = commands.add_parser("skills")
     registry.add_argument("registry", type=Path)
@@ -173,6 +185,7 @@ def parser() -> argparse.ArgumentParser:
     university = commands.add_parser("universities")
     university.add_argument("csv", type=Path)
     university.add_argument("--encoding", choices=("utf-8-sig", "cp949"), default="utf-8-sig")
+    collection_admin.add_commands(commands)
     return root
 
 
@@ -226,9 +239,29 @@ def _public(chiron: Chiron, options) -> dict | None:
             if options.live
             else ("live_snapshot" if options.from_live_capture else "fixture")
         )
-        operation = repair if command == "board-repair" else develop
+        operation = repair_rule if command == "board-repair" else develop_rule
         return operation(
             chiron.public, source, training, holdout, expected, mode=mode, frozen=_frozen()
+        )
+    if command == "board-auto":
+        from .collectors.discovery import auto_develop
+
+        source = _source(options.source)
+        mode = collection_admin.input_mode(options)
+        fetcher = (
+            PublicHTTPS(board_hosts(source))
+            if options.live
+            else collection_admin.Capture.open(options.bundle)
+        )
+        return auto_develop(
+            chiron.public,
+            source,
+            fetcher,
+            holdout_url=options.holdout_url,
+            expected=_read_json(options.labels, 65536) if options.labels else None,
+            mode=mode,
+            frozen=_frozen(),
+            repair=options.repair,
         )
     if command == "board-activate":
         return chiron.public.activate_rule(
@@ -238,23 +271,32 @@ def _public(chiron: Chiron, options) -> dict | None:
         _ensure_mutable()
         source = chiron.public.source(options.source_id)
         active = chiron.public.rule(source.id)
-        if options.live and active["report"]["mode"] == "fixture":
+        if active["lifecycle_state"] == "DEGRADED":
+            raise ChironError("RULE_DEGRADED", "Repair the degraded rule before collection")
+        mode = collection_admin.input_mode(options)
+        if mode != "fixture" and active["report"].get("mode") not in {"live", "live_snapshot"}:
             raise ChironError(
-                "RULE_UNVALIDATED", "Live collection requires a rule checked on real pages"
+                "RULE_UNVALIDATED",
+                "Collection from real pages requires a rule checked on real pages",
             )
         config = active["config"]
-        mode = (
-            "live"
-            if options.live
-            else ("live_snapshot" if options.from_live_capture else "fixture")
+        if options.live:
+            fetcher = PublicHTTPS(board_hosts(source))
+        elif options.bundle:
+            fetcher = collection_admin.Capture.open(options.bundle)
+        else:
+            fetcher = SnapshotFetcher(_page(source.listing_url, options.html))
+        details = options.details if options.details is not None else (0 if options.html else 3)
+        scan, report = run_collection(
+            source,
+            config,
+            fetcher,
+            max_pages=options.pages,
+            max_details=details,
+            max_attachments=options.attachments,
+            mode=mode,
         )
-        fetcher = (
-            PublicHTTPS(board_hosts(source))
-            if options.live
-            else SnapshotFetcher(_page(source.listing_url, options.html))
-        )
-        scan = collect(source, Rule(**config), fetcher, max_pages=options.pages, mode=mode)
-        return {"scans": chiron.public.apply([scan])}
+        return {"scans": chiron.public.apply([scan]), "diagnostics": report}
     return None
 
 
@@ -304,6 +346,11 @@ def execute(options) -> dict | list | None:
 
         with TemporaryDirectory(prefix="chiron-demo-") as location:
             return run(Path(location))
+    if command == "demo-collection":
+        from .engine_demo import run
+
+        with TemporaryDirectory(prefix="chiron-collection-demo-") as location:
+            return run(Path(location))
     if command == "skills":
         return read_registry(options.registry, options.module)
     if command == "universities":
@@ -314,6 +361,8 @@ def execute(options) -> dict | list | None:
         fetcher = PublicHTTPS(hosts) if options.live else None
         return discover(_page(options.homepage, options.html, fetcher), hosts)
     chiron = Chiron(options.data_dir)
+    if command in collection_admin.COMMANDS:
+        return collection_admin.execute(chiron.public, options)
     if command == "rest":
         from .integrations.rest import serve
 
@@ -322,7 +371,9 @@ def execute(options) -> dict | list | None:
     if command == "mcp":
         from .integrations.mcp_server import create_mcp
 
-        create_mcp(chiron, _token() if options.personal else None).run(transport="stdio")
+        create_mcp(
+            chiron, _token() if options.personal else None, collection=options.collection
+        ).run(transport="stdio")
         return None
     result = _public(chiron, options)
     return _personal(chiron, options) if result is None else result
@@ -355,9 +406,16 @@ def mcp_main() -> int:
     args.add_argument("--version", action="version", version=__version__)
     args.add_argument("--data-dir", default=os.getenv("CHIRON_DATA_DIR", "data"))
     args.add_argument("--personal", action="store_true")
+    args.add_argument("--collection", action="store_true")
     options = args.parse_args()
     return main(
-        ["--data-dir", options.data_dir, "mcp", *(["--personal"] if options.personal else [])]
+        [
+            "--data-dir",
+            options.data_dir,
+            "mcp",
+            *(["--personal"] if options.personal else []),
+            *(["--collection"] if options.collection else []),
+        ]
     )
 
 

@@ -1,0 +1,744 @@
+{
+  "comparison": "Inha date_context_text + extract_date_roles, then CHIRON v0.1 _inha_date, applied offline to the same reconstructed markup",
+  "chiron_commit": "27aa957",
+  "inha_commit": "3b8a35b",
+  "chiron_legacy_sha256": "4a8c59e71db6e2a260080ce47cf3271358e05758527deaeba323785e8d828d99",
+  "inha_parser_sha256": "c5cb2583d47af0c3c7e1881102cfb4fb332b2d0d7ba3e56007a7ca63ca625e55",
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "per_specimen_calls": 1,
+  "per_specimen_latency_ms": {
+    "p50": 1.5465,
+    "p95": 7.9295
+  },
+  "predictions": {
+    "gongmo-nia": {
+      "input_sha256": "f3c6748ff3fdfcfa8cbd694a18c6b33f7a7d1b8557d754fcd0bd5bfb543d1036",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "smart-grid": {
+      "input_sha256": "9b8fa1b8f736fd9f1cc2d64636af0ef1427cd0a851ae6b61690913763d60debb",
+      "value": "2026-12-24T05:59:59+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "hanbat-course": {
+      "input_sha256": "09fd724a72ee5e54c4555500679d04fa64f5df865077eb175c2903e233e3c07c",
+      "value": "2026-11-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "transit-extended": {
+      "input_sha256": "09794f8b35a7bf18fdabaa0a9e7a295c24eecb02bc94c8538c6419a7aa776592",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "smu-scholar": {
+      "input_sha256": "5db5b1b0de3f23ecf6ef085234a1c5c4e3f0ceb5ab49f4a5c19a054ac69e2680",
+      "value": "2026-12-04T06:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "ewha-grant": {
+      "input_sha256": "d69ffab8904993c57dc677ca54f7fd8ea9634b3985951a4c090cc496efefd0f9",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "chungnam-tour": {
+      "input_sha256": "88282c63293cb73aca6aab2b201b9f1032827085c0eea9ec7ca3adffddc3412c",
+      "value": "2026-12-04T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "city-video": {
+      "input_sha256": "7d2e0c81abbb61706ace3b60c5e5826b1aeb31c7aa4d2bf97e663039578ec5ae",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "dongsuh-power": {
+      "input_sha256": "910a75925c4be2913f2f7f53867e1c47e73a8c4524e3efd0f63dc4a547d49614",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "aks-repair": {
+      "input_sha256": "155511a78b27826af936f796fcb2c73623c430c9314ea60d612dfcd829676d39",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "dongguk-seminar": {
+      "input_sha256": "b2295f78096eb5fd7520c838a3e1b8912aa35d79f57d8d12ccf570dfde64b44c",
+      "value": "2026-05-06T01:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "founder-haman": {
+      "input_sha256": "77751a8d0e0df0e8c0663dcf9892eb092031dc350c71ee45554d347c820081b0",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "youth-geoje": {
+      "input_sha256": "f517506a87cf33804a37036140cc2b91788ae1d0138fabda1890dfdb9b6ab1f9",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "builder-contest": {
+      "input_sha256": "3209922789ea0e93351bb8d1382f6d27e28a2e327a3bfbc7e3234222c1072c91",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "k-water": {
+      "input_sha256": "42fd2fb6cc98f6c202c926a2899dd519562ee3f09fedd078606518047ffe4cd7",
+      "value": "2026-12-04T05:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "dongduk-systems": {
+      "input_sha256": "08c7b03a58135d11b5480fa7a761792f24ba82b55cce47ba0c55188a446aea2e",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "paichai-library": {
+      "input_sha256": "26386d04753d0f7bfbb355a622feead24d96f6d1bd012036cd90b72dac6524ba",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "seoul-jangsin": {
+      "input_sha256": "e3962aaf6c2c719e69e793097c5aba348c1e584eea3de07c0808d6ee9ffa36cf",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "research-ethics": {
+      "input_sha256": "017495cb9bfa7af85de89a160ef440c22d1085b894a6531e93b133f21116ac83",
+      "value": "2026-11-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "application-choice": {
+      "input_sha256": "513b9b462c1f4ba3041e44316abde80335e0fa5f5a8cf1d580a76526b51cb660",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "chosun-7": {
+      "input_sha256": "f09bbe14708fba7200cbbb7292704049e5eda6e7a0b17fa0eb526eb1237eefae",
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-26": {
+      "input_sha256": "a5f8c0ab8e55ac4abfa9127c78c8e4959bb2403be37c5a61dc17c4e0aa6b43f2",
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-44": {
+      "input_sha256": "7bade09acefb3923144e0e41446804abf1645c0e8b7f82bf446e305c290696e0",
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-63": {
+      "input_sha256": "b23812e7113b63549eac069a7db61d92449160bc0185218e48301889cbc5894c",
+      "value": "2026-12-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-81": {
+      "input_sha256": "4ba377ac74b451f0bb46e7a5f9a9d2ae369afe57724caf81a6c16c117c2453d6",
+      "value": "2026-12-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-100": {
+      "input_sha256": "33649443b9439e23ee7208b2fd02af280c820524def71b57254e9a3119b5c9bc",
+      "value": "2026-12-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-118": {
+      "input_sha256": "c4cc35137fb04a6c001cd60f93be580d7b84df44fb6f5bce24c12ef035973be2",
+      "value": "2026-12-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-137": {
+      "input_sha256": "3696522da54e3b16d5533160e13d7aa246c6045025532b45e02fbd917e25384f",
+      "value": "2026-12-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-155": {
+      "input_sha256": "9d29226eb7b9295e46abb6b6909420e1d8adde3f3cfc63f05f9da8205a7a0777",
+      "value": "2026-12-05",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-174": {
+      "input_sha256": "3af6d3643e5a31d094a09a9f5b4141cb504a2749ab2a8b24f3ed98516ffeab3d",
+      "value": "2026-12-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-193": {
+      "input_sha256": "05102188828b8ee97352b41a9f71793448b783b104cf68f03bfabfa8a844cc6d",
+      "value": "2026-12-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-211": {
+      "input_sha256": "f579e4fc2036cea29b995b94bfa0ea944f86910b5bfc0f540a9ecbbab09d54ac",
+      "value": "2026-12-13",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-230": {
+      "input_sha256": "a7b319aa6b34860e2d288dc03628ec00cfa82429dbd07a47d909bbf3c7257e8e",
+      "value": "2026-12-13",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-248": {
+      "input_sha256": "5de6dbd67dcbe4524ddddda1fdbf63f769ff9155b265ea702a5f6e432c0a8f1e",
+      "value": "2026-12-18",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-267": {
+      "input_sha256": "4cfe017b54cfca3193dbefbba09ba42b0f171d514833caa7e9d15904805d7efa",
+      "value": "2026-12-19",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-285": {
+      "input_sha256": "e2dfe8825642f220fedf6e8325a368e94d4791c857d1381e7a86b3446578bf19",
+      "value": "2026-12-20",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-304": {
+      "input_sha256": "376f3634eb0cae231d378a6048effa5696cf14f536b0af07abafca0146bbadce",
+      "value": "2026-12-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-322": {
+      "input_sha256": "8ebfcb3ca1c1ee6cbd6d970de87abc39be8a1d7f40430b08122cfa3ff6a1c68d",
+      "value": "2026-12-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-341": {
+      "input_sha256": "0c2a24851a6a24cb2c9daa6d74e573f6315ecce2a3ffd99cb3184d24fbac0f8c",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-359": {
+      "input_sha256": "3a5ec76787a58d57a4966072364ac075cb0d446c64791914c75cb2d0dcb25117",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-378": {
+      "input_sha256": "1c186fc697dc08e276803ee37fa2b60b7e7a9c60e8d9c8218fe0bddf66958d14",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-396": {
+      "input_sha256": "99c2285b105994cc5e0e8e5fb3d5a8e7babb4d7c7d903f88bc788db690976dfa",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-415": {
+      "input_sha256": "823ea34b4701ccf15e8cd9da1629f3c5501f488392b30792d3985e532a12eb23",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-434": {
+      "input_sha256": "c7bef5a05fb669eb71e856b1ba74441145477bdccdbb30705b0e00d5047d5d56",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-452": {
+      "input_sha256": "6af233d964fe2cfa9bea2c0bf81f9f4d7f30cc72b37f69782981970bd89b06f3",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-471": {
+      "input_sha256": "f6326f42d682bdffe32255cec021c16fb10114341eae6681e17db797167f6bf6",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-489": {
+      "input_sha256": "5f3cc09342dbc06a113517b19c8165642456bdea249a9b5f68d2f5ff0336e1b5",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-508": {
+      "input_sha256": "1601bbf32d50335c9bf3646a5d2f795b4d970e12634c7dbc43ccfa62a388151d",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-526": {
+      "input_sha256": "61a7ac2a4777774709b14daefa7d7449e3c4867aaa1d01ce80478899a279a263",
+      "value": "2026-12-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-545": {
+      "input_sha256": "84566221a76c8fa634e12104342c3756e7a73525e87e7276c02ec986de30817f",
+      "value": "2027-01-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-563": {
+      "input_sha256": "24e75f1cdd8e381a28ee0543a17277e1eca4553c7930fa9f58efcc0bae529102",
+      "value": "2027-01-05",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-582": {
+      "input_sha256": "9348e22c450e57f131a945f86dd3b36339bfd27e22d9b3ed5d16e89051ac6d04",
+      "value": "2027-01-31",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-600": {
+      "input_sha256": "45280eb7f69e430f999afba1a25cd09ee7da0eb59ff641db63a8e69df6447c3a",
+      "value": "2027-02-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-619": {
+      "input_sha256": "5b38475c52cbc49681f775e4ff3b7621232cc6df55f227559895a19d93118149",
+      "value": "2026-03-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-638": {
+      "input_sha256": "2fb1f92cca67e0694ecdbd92e1c3d15a0b3f5d8f25294cbf89fd0024e8853d3f",
+      "value": "2026-03-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-656": {
+      "input_sha256": "3b33d3d98b4b691c39c62b5bdc66b813846f1e534bb9c312a6fa2dfc58c92197",
+      "value": "2026-06-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-675": {
+      "input_sha256": "6eebf8dd8d1c92886276b0d573b7c121bd2e5946375d0b65d0e3c8d5b67a7668",
+      "value": "2026-04-12",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-693": {
+      "input_sha256": "e9d19812bfeb6fa99b70e9973f1b74384aa109a1ee0fe0e3eca31650447780ba",
+      "value": "2026-04-12",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-712": {
+      "input_sha256": "9e5d0b1adb3bc07f679377f9d550ef9d842abe0d80eff3d66e5f19a70d956244",
+      "value": "2026-08-14",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-730": {
+      "input_sha256": "b1ed72165c3b05523b0cfe8586b5e2beedd437817bf04b7e4e766905dbcc55bc",
+      "value": "2026-05-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-749": {
+      "input_sha256": "fb792df747f6ffa93dfb09cd952234e3840242567ba074a8bd29587acc7943b4",
+      "value": "2026-05-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-767": {
+      "input_sha256": "cd06d0b99f6e96a1952c4049dee2024c3a3d5803507e6732d09b703fb84972cb",
+      "value": "2026-05-20",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-786": {
+      "input_sha256": "dcc97488ee9a15604bb0fd836096be18006ad4887c47f68628357897034c2915",
+      "value": "2026-11-17",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-805": {
+      "input_sha256": "427431f30ead53c1ecaf4a7417626be2977168100bb099260f9b46b01a301aed",
+      "value": "2026-09-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-823": {
+      "input_sha256": "a16af55eeac2f728fb5e2e3759b766f636ab0dc321e3f031abb8196bc0415303",
+      "value": "2026-08-01",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-842": {
+      "input_sha256": "532189afd640a5832d5664403724cf96622ad6e3e41e12a0799af84b72d0cb52",
+      "value": "2026-10-21",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-860": {
+      "input_sha256": "269608ae0f1f21e1d13b14aa2ef3aaa12395099b1c45b73043d95a1d0c956564",
+      "value": "2026-07-20",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-879": {
+      "input_sha256": "349603e5fd2d3272af168ca3c74fd423d283d6b78525f79de948a1ddbdff6297",
+      "value": "2026-09-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-897": {
+      "input_sha256": "8940902c0c971c84d993e29f17397f43988aa4df831aba59b76ddae28d8d898a",
+      "value": "2026-10-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-916": {
+      "input_sha256": "fa61d8bb198b019751f69997c6772c916ddc2810f01787169ffe6be4f837f908",
+      "value": "2026-06-10",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-934": {
+      "input_sha256": "203e30b7c4d2d933411a58e0bbc9c3fa896b4d1bc2655cba0954ca1fd45b8006",
+      "value": "2026-06-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-953": {
+      "input_sha256": "2024fd63de14f22fb15c873148232368e59d86d8b7bc17b05c2409b5cb00d0f4",
+      "value": "2026-07-17",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-971": {
+      "input_sha256": "c657cca83f8b53a89ef7bbb2317e4e967af2cf898a2f3b9a9094940aa4d4c4a9",
+      "value": "2026-07-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-990": {
+      "input_sha256": "3ab9e9b7566aaf9957160136bc8dfbaab6256c4d29a491456667235657bd44ae",
+      "value": "2026-09-18",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1008": {
+      "input_sha256": "679822f6e6bcdf8a712f1c77b68c2bd16c78c9095ad0e9a36d86c53bb8702354",
+      "value": "2026-09-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1027": {
+      "input_sha256": "9a0f9ea3032f1b93cbc4a27808f3e4b5981cbd9ec68f69e93d1a0366a99b67ab",
+      "value": "2026-09-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1045": {
+      "input_sha256": "f58d413538e6c96035ed62867343948c81f48509c7d61106c1c4ba97009bda3c",
+      "value": "2026-09-16",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1064": {
+      "input_sha256": "4e1b2dc0b70b8b0a8defe01524369fa065ab0f8d8eb03b5c3bc75b396c56cd79",
+      "value": "2026-09-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1082": {
+      "input_sha256": "1f08acfd8ae9ca83b4f4f8e4bdcb63f928ec8c5a1ff9b41b67c57c3ec346fcd5",
+      "value": "2026-09-06",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1101": {
+      "input_sha256": "3d3de28953f1926ed381087da5402d9a444f67d7fcd5c95358ce1e27db26de08",
+      "value": "2026-09-03",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1119": {
+      "input_sha256": "cab7bf354977224b1ca4a911103f20e23d00ebc88921b6aaff3cd3315eb792af",
+      "value": "2026-09-09",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1138": {
+      "input_sha256": "7bdb48834c8a6de46a2353400a862f4dee278c0673acacffb3698d720cb3415d",
+      "value": "2026-09-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1156": {
+      "input_sha256": "496fd00f466ee6afbab8adfd02d72b8e1ec0781348ec38138727abe9bb0ababc",
+      "value": "2026-09-08",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1175": {
+      "input_sha256": "f75b7fdde21cb8225c618263fd92f5044b621db101d2ccaf551ab25bdcd8ef47",
+      "value": "2026-09-22",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1193": {
+      "input_sha256": "01bd4374701d3522778e33c8f1eea80679101d46421ec0c380d482f7183e842e",
+      "value": "2026-09-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1212": {
+      "input_sha256": "050ba9571a32fce71679d38f49393f26f932cf7d7877f0bdf1d547e4c36e9953",
+      "value": "2026-09-02",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1230": {
+      "input_sha256": "715c6c7f765777194aa26fdfcc34536e177386f5f8ee7392c5b0751a6aaa86c6",
+      "value": "2026-10-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1249": {
+      "input_sha256": "7c98f4a96236f4547654dc4adc4d4a802f0d6ba6a063fe5f663bd3e376f14602",
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1267": {
+      "input_sha256": "e3176f85669e228ea0243132218db2bd9755363d2db5feca63590157fd9077fb",
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1286": {
+      "input_sha256": "8dac5a73203b757e99ca7fde17f351efde94e2f8f12a49f2925b9a34e89ac15a",
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1304": {
+      "input_sha256": "a7684f3de021aaca48d471c88866089dcff83b804ee70ebcb507fe25b3557073",
+      "value": "2026-10-09",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1323": {
+      "input_sha256": "1c33a24605153d1971b90b2edbe538a58745f8f3361fb4eb53936b11fe9841cc",
+      "value": "2026-10-16",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1341": {
+      "input_sha256": "aff13ec7ed1de639994d145f67cb107e61c324d67e2c52a952bc0ccc9cb6a540",
+      "value": "2026-10-14",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1360": {
+      "input_sha256": "ceca64453fb610aa0d0fcc59b044dd8f9c56a2ee46f7c05dfeedaa4359173df6",
+      "value": "2026-10-15",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1378": {
+      "input_sha256": "8cd73a5bc4199717a815c6ea74ea9ac7dbde21855474e11d681c6dabf778c224",
+      "value": "2026-10-12",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1397": {
+      "input_sha256": "7d744d6f8fbf77d47041bd072c2dfb3785f843451b4e18db11f7772cadb1a18e",
+      "value": "2026-10-24",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1415": {
+      "input_sha256": "1b6191f9c72bc7a95cb349e33a203a459c4352a7016130b77c0a47c7146de726",
+      "value": "2026-10-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1434": {
+      "input_sha256": "f5ff218aa15683f4d01be7bc40431eadaa5eefbede40983f97674239858084f5",
+      "value": "2026-11-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1452": {
+      "input_sha256": "ea9946abd9b51bb60a5fbf118c60cb827dab420f5a89409998dfddc2658af439",
+      "value": "2026-10-27",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1471": {
+      "input_sha256": "2c2aa083d235674a4ba0889b6bfc587ae5d5e2dd6e4e6b80c59ce6f94b68c974",
+      "value": "2026-11-25",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1489": {
+      "input_sha256": "599d45778ab8025d73a350e08e5deb530a10f5126ac6bb91626c7f4023f35694",
+      "value": "2026-11-26",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1508": {
+      "input_sha256": "fb396f641a8c838aa461c262219d8452dc9ad87aa025b33799ca87be7a472d07",
+      "value": "2026-11-16",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1526": {
+      "input_sha256": "eb6237383cfef62e935b89663aef34f5e55c093f8ac495f2c26ccb1f2e86f8a7",
+      "value": "2026-11-27",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "chosun-1545": {
+      "input_sha256": "45e59287d454feba8faff022c7f92789c993f9d284f237c79fa55a214be0b53d",
+      "value": "2026-11-13",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    }
+  }
+}

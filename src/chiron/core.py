@@ -167,6 +167,11 @@ class Source:
             identifier(self.institution_id)
         if type(self.enabled) is not bool or type(self.official) is not bool:
             raise ValueError("Source flags must be Boolean")
+        for field in ("approved_hosts", "navigation_query_keys"):
+            values = getattr(self, field)
+            if not isinstance(values, (list, tuple)):
+                raise ValueError(f"{field} must be a list or tuple")
+            object.__setattr__(self, field, tuple(values))
         for key in self.navigation_query_keys:
             identifier(key)
         for host in self.approved_hosts:
@@ -180,6 +185,15 @@ class Source:
             *self.approved_hosts,
         }
 
+    def collection_scope(self) -> dict:
+        return {
+            "listing_url": self.listing_url,
+            "official": self.official,
+            "approved_hosts": sorted(self.approved_hosts),
+            "institution_id": self.institution_id,
+            "navigation_query_keys": sorted(self.navigation_query_keys),
+        }
+
 
 @dataclass(frozen=True, slots=True)
 class Evidence:
@@ -189,6 +203,8 @@ class Evidence:
     method: str
     status: EvidenceStatus = EvidenceStatus.PARTIAL
     precision: str | None = None
+    quote: str | None = None
+    content_sha256: str | None = None
 
     def __post_init__(self) -> None:
         cleaned(self.value, 1000)
@@ -198,9 +214,19 @@ class Evidence:
         EvidenceStatus(self.status)
         if self.precision not in {None, "date", "datetime"}:
             raise ValueError("Invalid date precision")
+        if self.quote is not None:
+            cleaned(self.quote, 1000)
+        if self.content_sha256 is not None and not re.fullmatch(
+            r"[0-9a-f]{64}", self.content_sha256
+        ):
+            raise ValueError("Invalid evidence content digest")
 
     def export(self, observed_at: str) -> dict:
-        return {**asdict(self), "observed_at": observed_at}
+        data = asdict(self)
+        for key in ("quote", "content_sha256"):
+            if data[key] is None:
+                del data[key]
+        return {**data, "observed_at": observed_at}
 
 
 @dataclass(frozen=True, slots=True)
@@ -281,6 +307,15 @@ class Record:
     def key(self) -> str:
         return digest(canonical_url(self.official_url or self.url))[:32]
 
+    def storage(self) -> dict:
+        result = asdict(self)
+        # Keep v0.1 signatures and on-disk records stable on a replay.
+        for fields in result["evidence"].values():
+            for key in ("quote", "content_sha256"):
+                if fields[key] is None:
+                    del fields[key]
+        return result
+
     @classmethod
     def load(cls, row: dict) -> Record:
         return cls(
@@ -316,6 +351,7 @@ class Scan:
     details_checked: int = 0
     warnings: tuple[str, ...] = ()
     mode: str = "live"
+    stages: dict | None = None
 
     def __post_init__(self) -> None:
         Health(self.status)
@@ -324,6 +360,10 @@ class Scan:
             raise ValueError("Scan start cannot follow completion")
         if self.mode not in {"live", "live_snapshot", "fixture"}:
             raise ValueError("Unknown scan mode")
+        if self.stages is not None and (
+            not isinstance(self.stages, dict) or len(json_text(self.stages).encode()) > 160_000
+        ):
+            raise ValueError("Invalid collection stage report")
         if any(
             v is not None and (type(v) is not int or v < 0)
             for v in (self.page_limit, self.pages_scanned, self.items_seen, self.details_checked)
@@ -345,22 +385,26 @@ class Scan:
             raise ValueError("Working requires a parsed, untruncated listing with records")
 
     def coverage(self) -> dict:
-        return {
-            name: getattr(self, name)
-            for name in (
-                "status",
-                "observed_at",
-                "started_at",
-                "window",
-                "page_limit",
-                "pages_scanned",
-                "items_seen",
-                "truncated",
-                "failure_code",
-                "upstream_status",
-                "listing_parsed",
-                "details_checked",
-                "warnings",
-                "mode",
-            )
-        } | {"items_stored": len(self.records)}
+        return (
+            {
+                name: getattr(self, name)
+                for name in (
+                    "status",
+                    "observed_at",
+                    "started_at",
+                    "window",
+                    "page_limit",
+                    "pages_scanned",
+                    "items_seen",
+                    "truncated",
+                    "failure_code",
+                    "upstream_status",
+                    "listing_parsed",
+                    "details_checked",
+                    "warnings",
+                    "mode",
+                )
+            }
+            | {"items_stored": len(self.records)}
+            | ({"stages": self.stages} if self.stages is not None else {})
+        )

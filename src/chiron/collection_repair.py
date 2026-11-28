@@ -1,0 +1,299 @@
+"""Opt-in, single-attempt structural repair inside the collection worker's lease."""
+
+import json
+import sqlite3
+from dataclasses import asdict
+
+from .collectors.discovery import auto_develop
+from .collectors.network import PublicHTTPS
+from .core import ChironError, Health, json_text
+
+POLICIES = {"manual", "propose", "activate_validated"}
+STRUCTURAL = {"PARSER_BROKEN", "STRUCTURE_CHANGED"}
+
+
+class _TwoPages:
+    def __init__(self, fetcher, check):
+        self.fetcher, self.check = fetcher, check
+        self.reads = 0
+        self.remaining = fetcher.remaining if isinstance(fetcher, PublicHTTPS) else None
+
+    def usage(self):
+        if self.remaining is not None:
+            return {
+                "page_reads": self.reads,
+                "requests": self.remaining - self.fetcher.remaining,
+                "request_count_kind": "transport",
+            }
+        return {"page_reads": self.reads, "requests": self.reads, "request_count_kind": "logical"}
+
+    def get(self, url):
+        if self.reads >= 2:
+            raise ChironError("BUDGET_EXHAUSTED", "Repair is limited to training and holdout")
+        self.check()
+        self.reads += 1
+        return self.fetcher.get(url)
+
+
+def _reserve(store, job, source, diagnostic, at):
+    with store.db.transaction(write=True) as c:
+        state = c.execute(
+            """SELECT j.state,j.lease_token,j.lease_until,j.failure_code,s.repair_policy,s.mode,
+                      s.enabled,a.version,src.config
+               FROM collection_jobs j JOIN collection_schedules s USING(source_id)
+               JOIN sources src ON src.id=j.source_id LEFT JOIN active_rules a USING(source_id)
+               WHERE j.id=?""",
+            (job["id"],),
+        ).fetchone()
+        if (
+            not state
+            or state["state"] != "running"
+            or state["lease_token"] != job["lease_token"]
+            or state["lease_until"] <= at
+            or state["failure_code"]
+            or not state["enabled"]
+            or state["mode"] != job["mode"]
+            or state["repair_policy"] != job["repair_policy"]
+            or state["version"] != job["rule_version"]
+            or json.loads(state["config"]) != json.loads(json_text(asdict(source)))
+        ):
+            return False
+        # A repaired rule must collect successfully before opening another automatic incident.
+        pending = c.execute(
+            """SELECT 1 FROM collection_repairs WHERE source_id=? AND mode=? AND
+               candidate_version=? AND state='activated' AND followup_state<>'recollected'""",
+            (source.id, job["mode"], job["rule_version"]),
+        ).fetchone()
+        if pending:
+            return False
+        event = c.execute(
+            "SELECT max(id) FROM rule_events WHERE source_id=? AND version=?",
+            (source.id, job["rule_version"]),
+        ).fetchone()[0]
+        if event is None or event != job["active_event"]:
+            return False
+        return bool(
+            c.execute(
+                """INSERT INTO collection_repairs(job_id,source_id,original_version,original_event,mode,policy,
+                   started_at,state,diagnostic) VALUES(?,?,?,?,?,?,?,'running',?)
+               ON CONFLICT DO NOTHING""",
+                (
+                    job["id"],
+                    source.id,
+                    job["rule_version"],
+                    event,
+                    job["mode"],
+                    job["repair_policy"],
+                    at,
+                    diagnostic,
+                ),
+            ).rowcount
+        )
+
+
+def investigate(store, job, scan, fetcher, source, clock, mutable):
+    if (
+        job["repair_policy"] == "manual"
+        or scan.failure_code not in STRUCTURAL
+        or scan.listing_parsed
+        or scan.records
+    ):
+        return None
+    if any(
+        item.get("code") not in STRUCTURAL or item.get("stage") != "listing"
+        for item in (scan.stages or {}).get("failures", ())
+    ):
+        return None
+    active = store.rule(source.id, job["rule_version"])
+    if job["mode"] != "live" and active["report"].get("mode") != job["mode"]:
+        return None
+    if not _reserve(store, job, source, scan.failure_code, clock()):
+        return None
+
+    def check():
+        mutable()
+        with store.db.transaction() as c:
+            allowed = c.execute(
+                """SELECT 1 FROM collection_repairs r JOIN collection_jobs j ON j.id=r.job_id
+                   JOIN collection_schedules s ON s.source_id=r.source_id
+                   JOIN active_rules a ON a.source_id=r.source_id AND a.version=r.original_version
+                   WHERE r.job_id=? AND r.state='running' AND j.state='running' AND j.failure_code IS NULL
+                   AND j.lease_token=? AND j.lease_until>? AND s.enabled=1 AND s.mode=r.mode
+                   AND s.repair_policy=r.policy AND r.original_event=(SELECT max(id) FROM rule_events
+                       WHERE source_id=r.source_id AND version=r.original_version)""",
+                (job["id"], job["lease_token"], clock()),
+            ).fetchone()
+        if not allowed:
+            raise ChironError(
+                "REPAIR_AUTHORITY_CHANGED", "Repair is no longer authorized for this lease"
+            )
+
+    pages = _TwoPages(fetcher, check)
+    try:
+        result = auto_develop(store, source, pages, mode=job["mode"], repair=True, frozen=True)
+    except sqlite3.DatabaseError:
+        raise
+    except Exception as exc:
+        if isinstance(exc, ChironError) and exc.code == "FROZEN":
+            raise
+        return {
+            "code": exc.code if isinstance(exc, ChironError) else "REPAIR_ERROR",
+            **pages.usage(),
+            "attempts": (),
+        }
+    return {
+        "code": result.get("diagnosis", "REPAIR_UNRESOLVED"),
+        **pages.usage(),
+        "label_basis": result.get("label_basis"),
+        "previous": result.get("previous"),
+        "attempts": result.get("attempts", ())[:3],
+    }
+
+
+def interrupt(c, job_id, at, state, diagnostic):
+    c.execute(
+        """UPDATE collection_repairs SET finished_at=?,state=?,
+           report=json_set(report,'$.trigger',diagnostic,'$.next_action','operator_review',
+                           '$.unconfirmed','replacement_rule_and_recollection'),diagnostic=?
+           WHERE job_id=? AND state='running'""",
+        (at, state, diagnostic, job_id),
+    )
+
+
+def finish(c, store, job, source, result, at):
+    """Caller already owns a current lease and checked source identity in this write transaction."""
+    if result is None:
+        return
+    record = c.execute("SELECT * FROM collection_repairs WHERE job_id=?", (job["id"],)).fetchone()
+    if not record or record["state"] != "running":
+        return
+    policy = c.execute(
+        "SELECT enabled,mode,repair_policy FROM collection_schedules WHERE source_id=?",
+        (source.id,),
+    ).fetchone()
+    if (
+        not policy["enabled"]
+        or policy["mode"] != job["mode"]
+        or policy["repair_policy"] != record["policy"]
+    ):
+        interrupt(c, job["id"], at, "cancelled", "SCHEDULE_CHANGED")
+        return
+    last_event = c.execute(
+        "SELECT max(id) FROM rule_events WHERE source_id=? AND version=?",
+        (source.id, job["rule_version"]),
+    ).fetchone()[0]
+    if last_event != record["original_event"]:
+        interrupt(c, job["id"], at, "cancelled", "VERSION_CONFLICT")
+        return
+    attempts = result["attempts"]
+    evidence = [
+        {
+            key: attempt[key]
+            for key in (
+                "version",
+                "passed",
+                "code",
+                "expected",
+                "returned",
+                "precision_hits",
+                "novel_holdout_rows",
+                "training_sha256",
+                "holdout_sha256",
+                "labels_sha256",
+            )
+            if key in attempt
+        }
+        for attempt in attempts
+    ]
+    validation = {
+        "trigger": record["diagnostic"],
+        "additional_pages": result["page_reads"],
+        "additional_requests": result["requests"],
+        "request_count_kind": result["request_count_kind"],
+        "attempts": evidence,
+        "label_basis": result.get("label_basis"),
+        "next_action": "operator_review",
+        "unconfirmed": "replacement_rule_and_recollection",
+    }
+    candidate = next((entry for entry in attempts if entry.get("passed")), None)
+    state, code, version, followup = "failed", result["code"], None, "none"
+    if (
+        candidate
+        and result.get("previous") == job["rule_version"]
+        and result.get("label_basis") == "semantic_title_column"
+        and candidate.get("mode") == job["mode"]
+    ):
+        activate = record["policy"] == "activate_validated"
+        try:
+            version = store.commit_repair_candidate(
+                c,
+                source,
+                expected_active=job["rule_version"],
+                candidate=candidate,
+                activate=activate,
+            )
+        except ChironError as exc:
+            if exc.code not in {"VERSION_CONFLICT", "RULE_SCOPE_CHANGED", "RULE_UNVALIDATED"}:
+                raise
+            code = exc.code
+        else:
+            state, code = ("activated" if activate else "proposed"), "HOLDOUT_VALIDATED"
+            if activate:
+                # The source's live request interval and host cooldown still apply on the next claim.
+                c.execute(
+                    "UPDATE collection_schedules SET suspended_reason=NULL,next_due_at=? WHERE source_id=?",
+                    (at, source.id),
+                )
+                followup = "pending"
+            validation.update(
+                next_action="scheduled_recollection" if activate else "operator_activation",
+                unconfirmed="recollection",
+            )
+    c.execute(
+        """UPDATE collection_repairs SET state=?,finished_at=?,diagnostic=?,candidate_version=?,
+           report=?,followup_state=? WHERE job_id=? AND state='running'""",
+        (state, at, code, version, json_text(validation), followup, job["id"]),
+    )
+
+
+def followup(c, job, scan, scan_id):
+    """Record the first terminal collection at the activated rule, including a failed smoke run."""
+    pending_retry = c.execute(
+        "SELECT state FROM collection_jobs WHERE id=?", (job["id"],)
+    ).fetchone()
+    if pending_retry["state"] == "retry":
+        return
+    success = (
+        scan.listing_parsed
+        and not scan.failure_code
+        and (scan.records or scan.status == Health.EMPTY_VERIFIED)
+    )
+    c.execute(
+        """UPDATE collection_repairs SET followup_state=?,followup_scan_id=?,
+           report=json_set(report,'$.next_action',?,'$.unconfirmed',?) WHERE
+           source_id=? AND mode=? AND candidate_version=? AND followup_state='pending'""",
+        (
+            "recollected" if success else "failed",
+            scan_id,
+            "resume_schedule" if success else "operator_review",
+            "outside_observed_scope" if success else "recollection",
+            job["source_id"],
+            job["mode"],
+            job["rule_version"],
+        ),
+    )
+
+
+def recent(c, source_id, limit):
+    where = " WHERE source_id=?" if source_id else ""
+    args = (source_id, limit) if source_id else (limit,)
+    rows = c.execute(
+        "SELECT * FROM collection_repairs" + where + " ORDER BY started_at DESC,rowid DESC LIMIT ?",
+        args,
+    )
+    return [dict(row) | {"report": json.loads(row["report"])} for row in rows]
+
+
+def result_for(c, job_id):
+    repair = c.execute("SELECT * FROM collection_repairs WHERE job_id=?", (job_id,)).fetchone()
+    return dict(repair) | {"report": json.loads(repair["report"])} if repair else None

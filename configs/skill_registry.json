@@ -7,8 +7,13 @@
     "commit": null,
     "license": "MIT",
     "purpose": "표준 stdio MCP 프로토콜과 도구 스키마 재사용",
-    "modules": ["gateway", "legacy-bridge"],
-    "dependencies": ["requirements-mcp-macos.txt"],
+    "modules": [
+      "gateway",
+      "legacy-bridge"
+    ],
+    "dependencies": [
+      "requirements-mcp-macos.txt"
+    ],
     "tests": "독립 SDK 클라이언트 초기화, 공개 및 개인 도구 호출, 두 기존 서버의 레지스트리 호출",
     "security_review": "stdio 기본 사용, 관리자 도구 미노출 및 계정 교차 조회 테스트",
     "state": "active",
@@ -23,8 +28,13 @@
     "commit": "3b8a35bef5da3877e4dab17914335cc63b27926f",
     "license": null,
     "purpose": "기존 대학 공지 수집 및 마감 근거 재사용",
-    "modules": ["university-radar", "legacy-bridge"],
-    "dependencies": ["기존 프로젝트 전용 Python 환경"],
+    "modules": [
+      "university-radar",
+      "legacy-bridge"
+    ],
+    "dependencies": [
+      "기존 프로젝트 전용 Python 환경"
+    ],
     "tests": "로컬 회귀 68건과 stdio 레지스트리 및 라이브 응답 재생",
     "security_review": "공개 공지 도구 계약에 한정. 외부 재배포 권리 미확인",
     "state": "active",
@@ -39,8 +49,13 @@
     "commit": "4121fd31a82ff7e66d7cbb53fa81840c0e68b4e6",
     "license": null,
     "purpose": "공개 교외 출처와 수집기 재사용",
-    "modules": ["opportunity-radar", "legacy-bridge"],
-    "dependencies": ["기존 프로젝트 전용 Python 환경"],
+    "modules": [
+      "opportunity-radar",
+      "legacy-bridge"
+    ],
+    "dependencies": [
+      "기존 프로젝트 전용 Python 환경"
+    ],
     "tests": "로컬 회귀 238건과 stdio 레지스트리 및 라이브 응답 재생",
     "security_review": "수집 실패와 범위가 응답에 남음. 외부 재배포 권리 미확인",
     "state": "active",
@@ -51,17 +66,33 @@
     "name": "Scrapy",
     "origin": "https://github.com/scrapy/scrapy",
     "maintainer": "Scrapy contributors",
-    "version": null,
-    "commit": null,
+    "version": "2.20.0",
+    "commit": "4a421e451845ac0b3047402e43dc285a37ca7664",
     "license": "BSD-3-Clause",
     "purpose": "대규모 정기 공개 수집으로 확장 시 비교",
-    "modules": ["collector-factory"],
+    "modules": [
+      "collector-factory"
+    ],
     "dependencies": [],
-    "tests": "미도입, 시험 미실행",
-    "security_review": "후보 비교. 승인된 도메인·레이트·자원 범위를 정량 검증한 후 채택 여부 결정",
+    "tests": "공식 릴리스 메타데이터 검토. CHIRON에서 실행 시험하지 않음.",
+    "security_review": "자체 다운로드 및 middleware의 네트워크 권한을 따로 검토합니다. 현재 CHIRON 연결 권한 없음.",
     "state": "candidate",
     "replacement": "현재 내장 선언형 HTML 실행기",
-    "verified_on": "2026-11-28"
+    "verified_on": "2026-11-28",
+    "capabilities": [
+      "markup-parsing",
+      "pagination"
+    ],
+    "documentation": [
+      "https://docs.scrapy.org/en/latest/topics/spiders.html"
+    ],
+    "permissions": [
+      "허용된 공개 응답 표본 읽기"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/Scrapy/2.20.0/",
+      "https://github.com/scrapy/scrapy/commit/4a421e451845ac0b3047402e43dc285a37ca7664"
+    ]
   },
   {
     "name": "im-poet",
@@ -71,12 +102,212 @@
     "commit": null,
     "license": null,
     "purpose": "근거 보존형 지원서 윤문 후보",
-    "modules": ["application-agent"],
+    "modules": [
+      "application-agent"
+    ],
     "dependencies": [],
     "tests": "미도입, 시험 미실행",
     "security_review": "버전, 외부 전송 경계, 권리와 사실 보존 평가 필요",
     "state": "candidate",
     "replacement": "확정 경험 필드로 초안을 조립하는 현재 모듈",
     "verified_on": null
+  },
+  {
+    "name": "pypdf",
+    "origin": "https://github.com/py-pdf/pypdf",
+    "version": "7.2.0",
+    "commit": "1aa10eccead290884dde46849bead23ed0fdee2a",
+    "capabilities": [
+      "attachment-text",
+      "attachment-format-review"
+    ],
+    "documentation": [
+      "https://pypdf.readthedocs.io/en/stable/user/extract-text.html"
+    ],
+    "permissions": [
+      "허용된 공개 PDF 바이트 읽기"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/pypdf/7.2.0/",
+      "https://github.com/py-pdf/pypdf/commit/1aa10eccead290884dde46849bead23ed0fdee2a"
+    ],
+    "verified_on": "2026-11-28",
+    "maintainer": "py-pdf maintainers",
+    "license": "BSD-3-Clause",
+    "purpose": "텍스트층이 있는 공개 PDF 첨부에서 페이지별 문구 추출",
+    "modules": [
+      "extraction"
+    ],
+    "dependencies": [],
+    "tests": "릴리스와 라이선스 확인. 이 핀의 CHIRON 첨부 시험은 미실행.",
+    "security_review": "압축 해제 및 처리 비용을 제한한 별도 프로세스가 필요합니다. OCR과 실제 PDF 호환성은 별도 평가 대상입니다.",
+    "state": "REVIEWED",
+    "replacement": "내장 첨부 경로의 지원 범위를 사용하고 근거가 부족하면 부분 확인 상태로 반환합니다."
+  },
+  {
+    "name": "defusedxml",
+    "origin": "https://github.com/tiran/defusedxml",
+    "version": "0.7.1",
+    "commit": "ebff1b493751e2f0775314bdd4188d64f07ea184",
+    "capabilities": [
+      "feed-parsing",
+      "markup-parsing"
+    ],
+    "documentation": [
+      "https://github.com/tiran/defusedxml"
+    ],
+    "permissions": [
+      "공개 XML 바이트 읽기"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/defusedxml/0.7.1/",
+      "https://github.com/tiran/defusedxml/commit/ebff1b493751e2f0775314bdd4188d64f07ea184"
+    ],
+    "verified_on": "2026-11-28",
+    "maintainer": "Christian Heimes",
+    "license": "PSF-2.0",
+    "purpose": "공개 피드와 XML 첨부의 제한형 파서 후보",
+    "modules": [
+      "collector-runtime",
+      "extraction"
+    ],
+    "dependencies": [],
+    "tests": "기존 환경의 0.7.1을 합성 Atom 100개 항목으로 stdlib와 비교. 두 구현 모두 100/100을 읽음.",
+    "security_review": "파일 및 네트워크 접근을 부여하지 않는 바이트 입력이 전제입니다. 입력 크기와 파싱 시간 상한도 별도로 필요합니다.",
+    "state": "REVIEWED",
+    "replacement": "런타임 내장 XML 처리기로 되돌리고 새 의존성을 제거합니다."
+  },
+  {
+    "name": "feedparser",
+    "origin": "https://github.com/kurtmckee/feedparser",
+    "version": "6.0.14",
+    "commit": "14425f6851790184fbf7bbd8076de237d5f444f9",
+    "capabilities": [
+      "feed-parsing"
+    ],
+    "documentation": [
+      "https://feedparser.readthedocs.io/en/latest/"
+    ],
+    "permissions": [
+      "공개 피드 바이트 읽기"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/feedparser/6.0.14/",
+      "https://github.com/kurtmckee/feedparser/commit/14425f6851790184fbf7bbd8076de237d5f444f9"
+    ],
+    "verified_on": "2026-11-28",
+    "maintainer": "Kurt McKee",
+    "license": "BSD-2-Clause",
+    "purpose": "내장 파서에서 처리하지 못한 RSS 또는 Atom 변형 검토",
+    "modules": [
+      "collector-runtime"
+    ],
+    "dependencies": [
+      "feedparser-sgmllib"
+    ],
+    "tests": "메타데이터와 변경 기록 검토. CHIRON 실행 시험 미실행.",
+    "security_review": "URL 자동 요청을 허용하지 않고 승인된 네트워크 계층이 내려받은 바이트만 입력하는 구조를 검토합니다.",
+    "state": "REVIEWED",
+    "replacement": "내장 RSS와 Atom 파서로 교체하고 오류를 기록합니다."
+  },
+  {
+    "name": "playwright",
+    "origin": "https://github.com/microsoft/playwright-python",
+    "version": "1.65.2",
+    "commit": "dcc92ee2bf036353e3105891929199b445f7047b",
+    "capabilities": [
+      "permitted-rendering"
+    ],
+    "documentation": [
+      "https://playwright.dev/python/docs/library"
+    ],
+    "permissions": [
+      "별도 승인된 사이트에 한정한 격리 브라우저 실행"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/playwright/1.65.2/",
+      "https://github.com/microsoft/playwright-python/commit/dcc92ee2bf036353e3105891929199b445f7047b"
+    ],
+    "verified_on": "2026-11-28",
+    "maintainer": "Microsoft",
+    "license": "Apache-2.0",
+    "purpose": "공식 API 및 정적 자료로 확인되지 않은 공개 JS 게시판의 렌더링 검토",
+    "modules": [
+      "collector-runtime"
+    ],
+    "dependencies": [
+      "별도 브라우저 바이너리"
+    ],
+    "tests": "릴리스 메타데이터 검토. 브라우저 설치와 실행 시험 미실행.",
+    "security_review": "브라우저 모든 요청에 호스트 및 출처 정책을 적용해야 합니다. 로그인 및 접근 제한 게시판은 대상에서 제외합니다.",
+    "state": "REVIEWED",
+    "replacement": "렌더러를 연결하지 않고 공식 API와 정적 어댑터 결과를 사용합니다."
+  },
+  {
+    "name": "Tesseract",
+    "origin": "https://github.com/tesseract-ocr/tesseract",
+    "maintainer": "Tesseract OCR team",
+    "version": "5.5.5",
+    "commit": "4292f6890aa86ef64eba32090358f40f69dd6d28",
+    "license": "Apache-2.0",
+    "purpose": "텍스트층이 없는 첨부의 한국어 OCR 후보",
+    "modules": [
+      "extraction"
+    ],
+    "dependencies": [
+      "Leptonica",
+      "별도 한국어 언어 데이터"
+    ],
+    "tests": "공식 엔진 릴리스 및 라이선스 확인. 실제 한국어 이미지 정확도 및 성능 미측정.",
+    "security_review": "외부 바이너리와 언어 자료의 권리, 자원 상한 및 격리 여부를 각각 확인합니다.",
+    "state": "REVIEWED",
+    "replacement": "이미지 첨부를 부분 확인으로 표시하고 공식 텍스트 대체 자료를 찾습니다.",
+    "verified_on": "2026-11-28",
+    "capabilities": [
+      "image-ocr"
+    ],
+    "permissions": [
+      "격리된 공개 이미지 바이트 읽기"
+    ],
+    "documentation": [
+      "https://tesseract-ocr.github.io/tessdoc/"
+    ],
+    "verification_sources": [
+      "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5",
+      "https://github.com/tesseract-ocr/tesseract/commit/4292f6890aa86ef64eba32090358f40f69dd6d28",
+      "https://tesseract-ocr.github.io/tessdoc/"
+    ]
+  },
+  {
+    "name": "pyhwp",
+    "origin": "https://github.com/mete0r/pyhwp",
+    "maintainer": "mete0r / pyhwp contributors",
+    "version": "0.1b15",
+    "commit": null,
+    "license": "AGPL-3.0-or-later",
+    "purpose": "구형 HWP 5.x 본문 추출 후보",
+    "modules": [
+      "extraction"
+    ],
+    "dependencies": [],
+    "tests": "PyPI 배포본 메타데이터를 확인했습니다. CHIRON 및 현재 Python과의 호환성, 전체 의존성, 소스 SHA는 미검증입니다.",
+    "security_review": "별도 도입 검토가 필요한 라이선스이고 현재 호환성 검증과 시험이 없어 승인 조건을 충족하지 않습니다.",
+    "state": "DISCOVERED",
+    "replacement": "이 형식의 첨부는 미확인 상태로 표시하고 공식 본문 또는 대체 파일을 찾습니다.",
+    "verified_on": "2026-11-28",
+    "capabilities": [
+      "hwp-parsing",
+      "attachment-format-review"
+    ],
+    "permissions": [
+      "격리된 공개 HWP 바이트 읽기"
+    ],
+    "documentation": [
+      "https://pyhwp.readthedocs.io/en/latest/"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/pyhwp/0.1b15/",
+      "https://github.com/mete0r/pyhwp"
+    ]
   }
 ]
