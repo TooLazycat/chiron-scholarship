@@ -1,0 +1,2616 @@
+{
+  "schema_version": 1,
+  "kind": "public_metadata_projection",
+  "baseline_commit": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+  "origin_sha256": {
+    "inha.json": "f7068c2a448668d3ebe2bf44e8d86e3489498d7480966b5f40b10a61cea6cfe4",
+    "radar.json": "880741403d1b3ce4f5c0383f1912b6d9a2470d5a5d02388b54d21fd368328397",
+    "snu_holdout.html": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1"
+  },
+  "identity_sha256": "25d4c83842d94cd2d7f989ca5723e7d228d8ac673880c4ce566d0d2737fcb440",
+  "evidence_fields": [
+    "title",
+    "published_at",
+    "deadline_at",
+    "starts_at"
+  ],
+  "scans": [
+    {
+      "source_id": "inha:inha-academic",
+      "original_scan_id": "678706356152b1eb933263adbbdf9141",
+      "coverage": {
+        "details_checked": 1,
+        "failure_code": null,
+        "items_seen": null,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:41+00:00",
+        "page_limit": null,
+        "pages_scanned": null,
+        "started_at": null,
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": null,
+        "warnings": [
+          "Upstream response lacks per-source page counts and complete absence proof."
+        ],
+        "window": "5 selected boards; since_hours=168; limit=100"
+      },
+      "records": [
+        {
+          "external_id": "inha-academic:46264",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46264/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46264/artclView.do",
+          "title": "[2027학년도 전과전형] 학과별 면접(실기)고사 세부 일정 안내",
+          "categories": [
+            "other"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46264/artclView.do",
+              "value": "[2027학년도 전과전형] 학과별 면접(실기)고사 세부 일정 안내"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46264/artclView.do",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "inha-academic:46272",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46272/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46272/artclView.do",
+          "title": "[전공디자인센터] ★ 2026-2 학생설계전공 컨설팅 신청 안내 ★ 새글",
+          "categories": [
+            "other"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46272/artclView.do",
+              "value": "[전공디자인센터] ★ 2026-2 학생설계전공 컨설팅 신청 안내 ★ 새글"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46272/artclView.do",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "inha-academic:46247",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46247/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46247/artclView.do",
+          "title": "[학부]시험 부정행위 예방 유의사항 안내",
+          "categories": [
+            "academic"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46247/artclView.do",
+              "value": "[학부]시험 부정행위 예방 유의사항 안내"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46247/artclView.do",
+              "value": "2026-11-25"
+            }
+          }
+        },
+        {
+          "external_id": "inha-academic:46268",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46268/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46268/artclView.do",
+          "title": "[공모전] 유휴공간 활용 아이디어 공모전(11/20-12/11) (접수기간 정정)",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "detail title",
+              "method": "legacy-inha",
+              "status": "VERIFIED",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46268/artclView.do",
+              "value": "[공모전] 유휴공간 활용 아이디어 공모전(11/20-12/11) (접수기간 정정)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "VERIFIED",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46268/artclView.do",
+              "value": "2026-11-27"
+            },
+            "deadline_at": {
+              "locator": "작품 접수 마감일은 2026. 12. 11.(금) 오후 5시까지 입니다.",
+              "method": "legacy-inha",
+              "precision": "datetime",
+              "status": "VERIFIED",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46268/artclView.do",
+              "value": "2026-12-11T08:00:00+00:00"
+            },
+            "starts_at": {
+              "locator": "7. 접수기간: 2026.11.20.(금) ~ 12.11.(금) 오후 5시 마감",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "VERIFIED",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46268/artclView.do",
+              "value": "2026-11-20"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "inha:inha-ee",
+      "original_scan_id": "a83d5ac8a1a7a87c0c072e6ead4ec16c",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": null,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:41+00:00",
+        "page_limit": null,
+        "pages_scanned": null,
+        "started_at": null,
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": null,
+        "warnings": [
+          "Upstream response lacks per-source page counts and complete absence proof."
+        ],
+        "window": "5 selected boards; since_hours=168; limit=100"
+      },
+      "records": [
+        {
+          "external_id": "inha-ee:195629",
+          "url": "https://ee.inha.ac.kr/bbs/eee/3918/195629/artclView.do",
+          "official_url": "https://ee.inha.ac.kr/bbs/eee/3918/195629/artclView.do",
+          "title": "[공과대학] 인현재 및 기술직 공무원 진로 설명회 개최 안내 새글",
+          "categories": [
+            "other"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://ee.inha.ac.kr/bbs/eee/3918/195629/artclView.do",
+              "value": "[공과대학] 인현재 및 기술직 공무원 진로 설명회 개최 안내 새글"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://ee.inha.ac.kr/bbs/eee/3918/195629/artclView.do",
+              "value": "2026-11-23"
+            }
+          }
+        },
+        {
+          "external_id": "inha-ee:195680",
+          "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+          "official_url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+          "title": "2026년 연구실 안전보호구 캠페인 실시 안내 새글",
+          "categories": [
+            "research"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+              "value": "2026년 연구실 안전보호구 캠페인 실시 안내 새글"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+              "value": "2026-11-23"
+            }
+          }
+        },
+        {
+          "external_id": "inha-ee:195632",
+          "url": "https://ee.inha.ac.kr/bbs/eee/3918/195632/artclView.do",
+          "official_url": "https://ee.inha.ac.kr/bbs/eee/3918/195632/artclView.do",
+          "title": "2027년 2월 졸업심사 대상자 영어졸업인증 대체특강 안내 새글",
+          "categories": [
+            "academic"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://ee.inha.ac.kr/bbs/eee/3918/195632/artclView.do",
+              "value": "2027년 2월 졸업심사 대상자 영어졸업인증 대체특강 안내 새글"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://ee.inha.ac.kr/bbs/eee/3918/195632/artclView.do",
+              "value": "2026-11-23"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "inha:inha-scholarship",
+      "original_scan_id": "9ceb3a5eeaf3ecc3bbd19a9771fda6ae",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": null,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:41+00:00",
+        "page_limit": null,
+        "pages_scanned": null,
+        "started_at": null,
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": null,
+        "warnings": [
+          "Upstream response lacks per-source page counts and complete absence proof."
+        ],
+        "window": "5 selected boards; since_hours=168; limit=100"
+      },
+      "records": [
+        {
+          "external_id": "inha-scholarship:46243",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+          "title": "[학부-교외장학] 2027년도 관정재단 국내대학 장학생 선발 안내(기간연장)",
+          "categories": [
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+              "value": "[학부-교외장학] 2027년도 관정재단 국내대학 장학생 선발 안내(기간연장)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+              "value": "2026-11-25"
+            }
+          }
+        },
+        {
+          "external_id": "inha-scholarship:46229",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+          "title": "[학부-교내장학] 2026-2학기 학자금대출이자면제장학금 신청 안내",
+          "categories": [
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+              "value": "[학부-교내장학] 2026-2학기 학자금대출이자면제장학금 신청 안내"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+              "value": "2026-11-24"
+            }
+          }
+        },
+        {
+          "external_id": "inha-scholarship:46231",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46231/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46231/artclView.do",
+          "title": "[한국장학재단] 학자금 지원구간 산정체계 개편 안내",
+          "categories": [
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46231/artclView.do",
+              "value": "[한국장학재단] 학자금 지원구간 산정체계 개편 안내"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46231/artclView.do",
+              "value": "2026-11-24"
+            }
+          }
+        },
+        {
+          "external_id": "inha-scholarship:46213",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46213/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46213/artclView.do",
+          "title": "[학부-국가장학] 2027년 1학기 국가장학금 1차 신청 안내",
+          "categories": [
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46213/artclView.do",
+              "value": "[학부-국가장학] 2027년 1학기 국가장학금 1차 신청 안내"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46213/artclView.do",
+              "value": "2026-11-23"
+            }
+          }
+        },
+        {
+          "external_id": "inha-scholarship:46214",
+          "url": "https://www.inha.ac.kr/bbs/kr/8/46214/artclView.do",
+          "official_url": "https://www.inha.ac.kr/bbs/kr/8/46214/artclView.do",
+          "title": "[학부-국가근로] 2027학년도 1학기 국가근로장학금 신청 안내",
+          "categories": [
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46214/artclView.do",
+              "value": "[학부-국가근로] 2027학년도 1학기 국가근로장학금 신청 안내"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.inha.ac.kr/bbs/kr/8/46214/artclView.do",
+              "value": "2026-11-23"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "inha:inha-sw",
+      "original_scan_id": "2690558720cc521ac21ab9dd77618d22",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": null,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:41+00:00",
+        "page_limit": null,
+        "pages_scanned": null,
+        "started_at": null,
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": null,
+        "warnings": [
+          "Upstream response lacks per-source page counts and complete absence proof."
+        ],
+        "window": "5 selected boards; since_hours=168; limit=100"
+      },
+      "records": [
+        {
+          "external_id": "inha-sw:195823",
+          "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/195823/artclView.do",
+          "official_url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/195823/artclView.do",
+          "title": "[2026 AI SHARK TANK] 최종발표회 청중평가단 모집 안내 (+참여자 경품 추첨 이벤트) 새글",
+          "categories": [
+            "ai_sw"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/195823/artclView.do",
+              "value": "[2026 AI SHARK TANK] 최종발표회 청중평가단 모집 안내 (+참여자 경품 추첨 이벤트) 새글"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://swuniv.inha.ac.kr/bbs/swuniv/3113/195823/artclView.do",
+              "value": "2026-11-24"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "inha:job-inha",
+      "original_scan_id": "e66c881c7187407fa948c61cc8adf716",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": null,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:41+00:00",
+        "page_limit": null,
+        "pages_scanned": null,
+        "started_at": null,
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": null,
+        "warnings": [
+          "Upstream response lacks per-source page counts and complete absence proof."
+        ],
+        "window": "5 selected boards; since_hours=168; limit=100"
+      },
+      "records": [
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQlkUJV3TGRsa5IQwvIbRDYSw",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkUJV3TGRsa5IQwvIbRDYSw&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkUJV3TGRsa5IQwvIbRDYSw&modalChk=Y",
+          "title": "[더인에듀] AI 활용 해외 온라인플랫폼 마케터 양성과정 (~12/22)",
+          "categories": [
+            "ai_sw"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkUJV3TGRsa5IQwvIbRDYSw&modalChk=Y",
+              "value": "[더인에듀] AI 활용 해외 온라인플랫폼 마케터 양성과정 (~12/22)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkUJV3TGRsa5IQwvIbRDYSw&modalChk=Y",
+              "value": "2026-11-25"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQlmA2zpTpmRKkvcCbQjf2bDf",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlmA2zpTpmRKkvcCbQjf2bDf&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlmA2zpTpmRKkvcCbQjf2bDf&modalChk=Y",
+          "title": "[(주)코넵] 환경 공정 엔지니어링 신입 채용 (~12/14)",
+          "categories": [
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlmA2zpTpmRKkvcCbQjf2bDf&modalChk=Y",
+              "value": "[(주)코넵] 환경 공정 엔지니어링 신입 채용 (~12/14)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlmA2zpTpmRKkvcCbQjf2bDf&modalChk=Y",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQlfFj0zRBoQ8574WAcJOMWMR",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfFj0zRBoQ8574WAcJOMWMR&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfFj0zRBoQ8574WAcJOMWMR&modalChk=Y",
+          "title": "[SNOW] 1월 전분야 체험형 인턴 모집 (~12/7)",
+          "categories": [
+            "internship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfFj0zRBoQ8574WAcJOMWMR&modalChk=Y",
+              "value": "[SNOW] 1월 전분야 체험형 인턴 모집 (~12/7)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfFj0zRBoQ8574WAcJOMWMR&modalChk=Y",
+              "value": "2026-11-27"
+            },
+            "deadline_at": {
+              "locator": "upstream deadline_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfFj0zRBoQ8574WAcJOMWMR&modalChk=Y",
+              "value": "2026-12-07"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQlkj8ky9yC1nYbvju9x7xWEL",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkj8ky9yC1nYbvju9x7xWEL&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkj8ky9yC1nYbvju9x7xWEL&modalChk=Y",
+          "title": "[(주)미디어로그] SW개발 채용연계형 인턴 추천채용(~12/7)",
+          "categories": [
+            "internship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkj8ky9yC1nYbvju9x7xWEL&modalChk=Y",
+              "value": "[(주)미디어로그] SW개발 채용연계형 인턴 추천채용(~12/7)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlkj8ky9yC1nYbvju9x7xWEL&modalChk=Y",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQliXHwrukmx99Sm1UUSPvxAb",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQliXHwrukmx99Sm1UUSPvxAb&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQliXHwrukmx99Sm1UUSPvxAb&modalChk=Y",
+          "title": "[쌍용교육센터] 생성형 AI 서비스 체험 (~12/18)",
+          "categories": [
+            "ai_sw"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQliXHwrukmx99Sm1UUSPvxAb&modalChk=Y",
+              "value": "[쌍용교육센터] 생성형 AI 서비스 체험 (~12/18)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQliXHwrukmx99Sm1UUSPvxAb&modalChk=Y",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQlk8TwJlKUxXeLnph8Qu6T3D",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlk8TwJlKUxXeLnph8Qu6T3D&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlk8TwJlKUxXeLnph8Qu6T3D&modalChk=Y",
+          "title": "[(주)현대퓨처넷] 정보보안/ IT/ APP운영 정규직 신입 추천채용(~11/30)",
+          "categories": [
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlk8TwJlKUxXeLnph8Qu6T3D&modalChk=Y",
+              "value": "[(주)현대퓨처넷] 정보보안/ IT/ APP운영 정규직 신입 추천채용(~11/30)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlk8TwJlKUxXeLnph8Qu6T3D&modalChk=Y",
+              "value": "2026-11-26"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQlfbn2ZcQcGQcvwoRv82uGFX",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfbn2ZcQcGQcvwoRv82uGFX&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfbn2ZcQcGQcvwoRv82uGFX&modalChk=Y",
+          "title": "[PMC] 2027년 상반기 인턴 및 경력 채용 (~12/31)",
+          "categories": [
+            "internship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfbn2ZcQcGQcvwoRv82uGFX&modalChk=Y",
+              "value": "[PMC] 2027년 상반기 인턴 및 경력 채용 (~12/31)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQlfbn2ZcQcGQcvwoRv82uGFX&modalChk=Y",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "job-inha:REXzTDUB5490irx17EQllA4vpgxK01k2R693sj0sto",
+          "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQllA4vpgxK01k2R693sj0sto&modalChk=Y",
+          "official_url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQllA4vpgxK01k2R693sj0sto&modalChk=Y",
+          "title": "[한국소프트웨어기술진흥협회] 2027년도 상반기 채용연계형 SW 풀스택 개발자 양성과정 (~2/14)",
+          "categories": [
+            "ai_sw"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-inha",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQllA4vpgxK01k2R693sj0sto&modalChk=Y",
+              "value": "[한국소프트웨어기술진흥협회] 2027년도 상반기 채용연계형 SW 풀스택 개발자 양성과정 (~2/14)"
+            },
+            "published_at": {
+              "locator": "upstream published_at",
+              "method": "legacy-inha",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.inha.ac.kr/Recruit/RecruitView.aspx?rcdx=REXzTDUB5490irx17EQllA4vpgxK01k2R693sj0sto&modalChk=Y",
+              "value": "2026-11-26"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "radar:allcon",
+      "original_scan_id": "d6166b53c43d6926ea18d48d9790a896",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": "HTTP_ERROR",
+        "items_seen": 0,
+        "listing_parsed": false,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 1,
+        "pages_scanned": 0,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "UNVERIFIED",
+        "truncated": true,
+        "upstream_status": "UNVERIFIED",
+        "warnings": [],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": []
+    },
+    {
+      "source_id": "radar:dacon",
+      "original_scan_id": "f84a41bd2ddd229e3b81af30f13f6150",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": "BLOCKED",
+        "items_seen": 0,
+        "listing_parsed": false,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 1,
+        "pages_scanned": 0,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "BLOCKED",
+        "truncated": true,
+        "upstream_status": "BLOCKED",
+        "warnings": [],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": []
+    },
+    {
+      "source_id": "radar:job-alio",
+      "original_scan_id": "eb0923b4bfe874d213fe77cd3d646aa7",
+      "coverage": {
+        "details_checked": 1,
+        "failure_code": null,
+        "items_seen": 20,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 2,
+        "pages_scanned": 2,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": "PARTIAL",
+        "warnings": [],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": [
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTM4",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307538",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307538",
+          "title": "2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307538",
+              "value": "2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307538",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTY2",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307566",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307566",
+          "title": "[지리산경남] 지리산국립공원경남사무소 2027년 국립공원지킴이 채용 공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "detail title",
+              "method": "legacy-radar",
+              "status": "VERIFIED",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307566",
+              "value": "[지리산경남] 지리산국립공원경남사무소 2027년 국립공원지킴이 채용 공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307566",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTQw",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307540",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307540",
+          "title": "한국도로공사 보은지사 기간제근로자(상황관리원) 채용공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307540",
+              "value": "한국도로공사 보은지사 기간제근로자(상황관리원) 채용공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307540",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTM5",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307539",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307539",
+          "title": "[안산병원] 공무직(전기기계통신기사-기계분야) 채용 재공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307539",
+              "value": "[안산병원] 공무직(전기기계통신기사-기계분야) 채용 재공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307539",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTQ0",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307544",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307544",
+          "title": "한국도로공사 산청지사 기간제근로자(상황관리원) 채용공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307544",
+              "value": "한국도로공사 산청지사 기간제근로자(상황관리원) 채용공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307544",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTQy",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307542",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307542",
+          "title": "한국도로공사 서울산지사 기간제근로자(상황관리원) 채용공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307542",
+              "value": "한국도로공사 서울산지사 기간제근로자(상황관리원) 채용공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307542",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTM3",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307537",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307537",
+          "title": "[안산병원] 공무직(조리사) 채용 공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307537",
+              "value": "[안산병원] 공무직(조리사) 채용 공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307537",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NDk3",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307497",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307497",
+          "title": "칠곡경북대학교병원 2026년 11월 5차 임시직원 채용공고(간호사, 업무보조, 보안)",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307497",
+              "value": "칠곡경북대학교병원 2026년 11월 5차 임시직원 채용공고(간호사, 업무보조, 보안)"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307497",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3NTQx",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307541",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307541",
+          "title": "한국도로공사 경남권건설사업단 기간제근로자(사무원) 채용공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307541",
+              "value": "한국도로공사 경남권건설사업단 기간제근로자(사무원) 채용공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307541",
+              "value": "2026-11-27"
+            }
+          }
+        },
+        {
+          "external_id": "or1.job-alio.aHR0cHM6Ly9qb2IuYWxpby5nby5rci9yZWNydWl0dmlldy5kbz9pZHg9MzA3MzI1",
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307325",
+          "official_url": "https://job.alio.go.kr/recruitview.do?idx=307325",
+          "title": "제30기 KOICA 청년인턴(홍보분야) 모집 공고",
+          "categories": [
+            "public-recruitment"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307325",
+              "value": "제30기 KOICA 청년인턴(홍보분야) 모집 공고"
+            },
+            "published_at": {
+              "locator": "upstream posted_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://job.alio.go.kr/recruitview.do?idx=307325",
+              "value": "2026-11-27"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "radar:linkareer",
+      "original_scan_id": "c256dddb7c16bd4a64a2464ccbdad2ca",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": 48,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 2,
+        "pages_scanned": 2,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "DEGRADED",
+        "truncated": true,
+        "upstream_status": "DEGRADED",
+        "warnings": [
+          "Posting dates unavailable; recency uses source listing order"
+        ],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": [
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2MDk2Mw",
+          "url": "https://linkareer.com/activity/360963",
+          "official_url": null,
+          "title": "제 1회 하나증권 청년 금융아이디어 공모전",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/360963",
+              "value": "제 1회 하나증권 청년 금융아이디어 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM1OTk0Ng",
+          "url": "https://linkareer.com/activity/359946",
+          "official_url": null,
+          "title": "제6회 인천공항 여행 공모전 「내가 만드는 한국여행」",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/359946",
+              "value": "제6회 인천공항 여행 공모전 「내가 만드는 한국여행」"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2NTQ3Mg",
+          "url": "https://linkareer.com/activity/365472",
+          "official_url": null,
+          "title": "[보건복지부] 복지급여 신청주의 개선 대국민 정책브랜드 공모전(~12/4)",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/365472",
+              "value": "[보건복지부] 복지급여 신청주의 개선 대국민 정책브랜드 공모전(~12/4)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2MjE4Mw",
+          "url": "https://linkareer.com/activity/362183",
+          "official_url": null,
+          "title": "[한국체육산업개발(주)] 공공데이터 활용 경진대회",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/362183",
+              "value": "[한국체육산업개발(주)] 공공데이터 활용 경진대회"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM1ODg0MA",
+          "url": "https://linkareer.com/activity/358840",
+          "official_url": null,
+          "title": "실손24 영상 공모전",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/358840",
+              "value": "실손24 영상 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2NDgxNw",
+          "url": "https://linkareer.com/activity/364817",
+          "official_url": null,
+          "title": "2026 국가시범도시 AI 아이디어 · 기술 공모전",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/364817",
+              "value": "2026 국가시범도시 AI 아이디어 · 기술 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2NzYxOQ",
+          "url": "https://linkareer.com/activity/367619",
+          "official_url": null,
+          "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/367619",
+              "value": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2NDI1MA",
+          "url": "https://linkareer.com/activity/364250",
+          "official_url": null,
+          "title": "[KPR] 제24회 KPR 대학생 PR 아이디어 공모전",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/364250",
+              "value": "[KPR] 제24회 KPR 대학생 PR 아이디어 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2NDMzOA",
+          "url": "https://linkareer.com/activity/364338",
+          "official_url": null,
+          "title": "건강보험을 RE:BOOM 하라! 공모전",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/364338",
+              "value": "건강보험을 RE:BOOM 하라! 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.linkareer.aHR0cHM6Ly9saW5rYXJlZXIuY29tL2FjdGl2aXR5LzM2NzYyMQ",
+          "url": "https://linkareer.com/activity/367621",
+          "official_url": null,
+          "title": "2026 YUnicorn 지역문제발굴 및 해결사례 공모전 참가자 모집",
+          "categories": [
+            "competition",
+            "job"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://linkareer.com/activity/367621",
+              "value": "2026 YUnicorn 지역문제발굴 및 해결사례 공모전 참가자 모집"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "radar:nia",
+      "original_scan_id": "5bc126256330d211c11859bec852a856",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": 10,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 1,
+        "pages_scanned": 1,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "DEGRADED",
+        "truncated": true,
+        "upstream_status": "DEGRADED",
+        "warnings": [
+          "Posting dates unavailable; recency uses source listing order"
+        ],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": [
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0yODk4NyZwYXJlbnRTZXE9Mjg5ODc",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=28987&parentSeq=28987",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=28987&parentSeq=28987",
+          "title": "AI기본법 시행 및 하위법령 공개(1.22.~)",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=28987&parentSeq=28987",
+              "value": "AI기본법 시행 및 하위법령 공개(1.22.~)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDIzNiZwYXJlbnRTZXE9MzAyMzY",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30236&parentSeq=30236",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30236&parentSeq=30236",
+          "title": "정부시상 공개검증(한국코드페어)",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30236&parentSeq=30236",
+              "value": "정부시상 공개검증(한국코드페어)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDIzMSZwYXJlbnRTZXE9MzAyMzE",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30231&parentSeq=30231",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30231&parentSeq=30231",
+          "title": "Agentic AI Connect 2026 개최 안내",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30231&parentSeq=30231",
+              "value": "Agentic AI Connect 2026 개최 안내"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0yODc3MSZwYXJlbnRTZXE9Mjg3NzE",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=28771&parentSeq=28771",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=28771&parentSeq=28771",
+          "title": "NIA 인공지능 전환(AX) 추진 전략",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=28771&parentSeq=28771",
+              "value": "NIA 인공지능 전환(AX) 추진 전략"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDIwNSZwYXJlbnRTZXE9MzAyMDU",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30205&parentSeq=30205",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30205&parentSeq=30205",
+          "title": "국가데이터통합플랫폼(원-윈도우) 활용 아이디어 공모전 안내",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30205&parentSeq=30205",
+              "value": "국가데이터통합플랫폼(원-윈도우) 활용 아이디어 공모전 안내"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDIyNCZwYXJlbnRTZXE9MzAyMjQ",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30224&parentSeq=30224",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30224&parentSeq=30224",
+          "title": "2027년도 정보문화 유공 정부포상 계획 공고",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30224&parentSeq=30224",
+              "value": "2027년도 정보문화 유공 정부포상 계획 공고"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDIzNSZwYXJlbnRTZXE9MzAyMzU",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30235&parentSeq=30235",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30235&parentSeq=30235",
+          "title": "정부시상 공개검증(대학생프로그래밍경시대회)",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30235&parentSeq=30235",
+              "value": "정부시상 공개검증(대학생프로그래밍경시대회)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDE5OSZwYXJlbnRTZXE9MzAxOTk",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30199&parentSeq=30199",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30199&parentSeq=30199",
+          "title": "2026년 한국지능정보원(NIA) 사업자 선정 평가위원 후보자 모집 안내",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30199&parentSeq=30199",
+              "value": "2026년 한국지능정보원(NIA) 사업자 선정 평가위원 후보자 모집 안내"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0yOTUzOCZwYXJlbnRTZXE9Mjk1Mzg",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=29538&parentSeq=29538",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=29538&parentSeq=29538",
+          "title": "한국지능정보사회진흥원 직원 사칭 및 물품 발주·개인정보 요구 등에 대한 주의 안내",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=29538&parentSeq=29538",
+              "value": "한국지능정보사회진흥원 직원 사칭 및 물품 발주·개인정보 요구 등에 대한 주의 안내"
+            }
+          }
+        },
+        {
+          "external_id": "or1.nia.aHR0cHM6Ly93d3cubmlhLm9yLmtyL3NpdGUvbmlhX2tvci9leC9iYnMvVmlldy5kbz9jYklkeD05OTgzNSZiY0lkeD0zMDIxOSZwYXJlbnRTZXE9MzAyMTk",
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30219&parentSeq=30219",
+          "official_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30219&parentSeq=30219",
+          "title": "\"디지털서비스 개방 BI를 찾아라!\" SNS 인증샷 이벤트 안내",
+          "categories": [
+            "ai-data"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=30219&parentSeq=30219",
+              "value": "\"디지털서비스 개방 BI를 찾아라!\" SNS 인증샷 이벤트 안내"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "radar:specup",
+      "original_scan_id": "1d5291c847dc4a069867b9d542adfda0",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": "ROBOTS_DISALLOWED",
+        "items_seen": 0,
+        "listing_parsed": false,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 1,
+        "pages_scanned": 0,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "BLOCKED",
+        "truncated": true,
+        "upstream_status": "BLOCKED",
+        "warnings": [],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": []
+    },
+    {
+      "source_id": "radar:wevity",
+      "original_scan_id": "689c6ca11257a625ffd90eba9f07589b",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": 44,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 2,
+        "pages_scanned": 2,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "DEGRADED",
+        "truncated": true,
+        "upstream_status": "DEGRADED",
+        "warnings": [
+          "Posting dates unavailable; recency uses source listing order"
+        ],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": [
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMDg4NQ",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110885",
+          "official_url": null,
+          "title": "2026 대한건축사협회 대학(원)생 모듈러건축 공모전",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110885",
+              "value": "2026 대한건축사협회 대학(원)생 모듈러건축 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTEwOTk5Ng",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=109996",
+          "official_url": null,
+          "title": "제4회 현대문학x미래엔 청소년문학상 공모전",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=109996",
+              "value": "제4회 현대문학x미래엔 청소년문학상 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMTg5OQ",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111899",
+          "official_url": null,
+          "title": "농업가치 확산을 위한 농심천심 대학(원)생 논문 공모전",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111899",
+              "value": "농업가치 확산을 위한 농심천심 대학(원)생 논문 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMTgzOA",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111838",
+          "official_url": null,
+          "title": "제1회 중앙일보 어린이 미술대회",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111838",
+              "value": "제1회 중앙일보 어린이 미술대회"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMjM0Mw",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112343",
+          "official_url": null,
+          "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112343",
+              "value": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMDgyNg",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110826",
+          "official_url": null,
+          "title": "2026 제1회 KIBE 융합디자인 공모전",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110826",
+              "value": "2026 제1회 KIBE 융합디자인 공모전"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMjU4OQ",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112589",
+          "official_url": null,
+          "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112589",
+              "value": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMjM3NA",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112374",
+          "official_url": null,
+          "title": "2027 Sunny Scholar 6기 모집 - Deep Dive into Social Problems",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112374",
+              "value": "2027 Sunny Scholar 6기 모집 - Deep Dive into Social Problems"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMTgxMg",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111812",
+          "official_url": null,
+          "title": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=111812",
+              "value": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!"
+            }
+          }
+        },
+        {
+          "external_id": "or1.wevity.aHR0cHM6Ly93d3cud2V2aXR5LmNvbS8_Yz1maW5kJnM9MSZnYm49dmlldyZncD0xJml4PTExMDE3OQ",
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110179",
+          "official_url": null,
+          "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
+          "categories": [
+            "competition"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=110179",
+              "value": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "radar:work24",
+      "original_scan_id": "f1216e1a6e7ba11e240de2ac2f17580c",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": 10,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 1,
+        "pages_scanned": 1,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "DEGRADED",
+        "truncated": true,
+        "upstream_status": "DEGRADED",
+        "warnings": [
+          "Posting dates unavailable; recency uses source listing order"
+        ],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": [
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01NTY5MjI4MCZpbmZvVHlwZUNkPUNTSSZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55692280&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55692280&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "title": "[CS쉐어링] BPO 컨택센터 사업팀장",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55692280&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+              "value": "[CS쉐어링] BPO 컨택센터 사업팀장"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01NTY5MDYzMiZpbmZvVHlwZUNkPUNTSSZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55690632&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55690632&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "title": "[농심태경(주) 안성공장] 생산직 사원 모집 (주/야간 2교대)",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55690632&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+              "value": "[농심태경(주) 안성공장] 생산직 사원 모집 (주/야간 2교대)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz1LRjEwMDYyNjExMjgwMDAxJmluZm9UeXBlQ2Q9VkFMSURBVElPTiZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvd29ya25ldA",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=KF10062611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=KF10062611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+          "title": "[강남구 일원동] 3등급 여자 어르신/08:30~11:30/주6일",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=KF10062611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+              "value": "[강남구 일원동] 3등급 여자 어르신/08:30~11:30/주6일"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01NTY5MTYyNCZpbmZvVHlwZUNkPUNTSSZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55691624&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55691624&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "title": "(주)리골드에서 라이노캐드 기사를 모집해요(귀금속 디자인)",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55691624&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+              "value": "(주)리골드에서 라이노캐드 기사를 모집해요(귀금속 디자인)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz1LMTgwMDEyNjExMjgwMDAxJmluZm9UeXBlQ2Q9VkFMSURBVElPTiZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvd29ya25ldA",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180012611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180012611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+          "title": "요양보호사 구인",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180012611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+              "value": "요양보호사 구인"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01NTY5MTYxNSZpbmZvVHlwZUNkPUNTSSZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55691615&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55691615&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "title": "(주)리골드 영업관리 담당자를 찾고 있어요.(서울영업소)",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55691615&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+              "value": "(주)리골드 영업관리 담당자를 찾고 있어요.(서울영업소)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz0yMDI2MTEyNjA5MTEzOCZpbmZvVHlwZUNkPUNMRSZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvY2xl",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=20261126091138&infoTypeCd=CLE&infoTypeGroup=tb_workinfocle",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=20261126091138&infoTypeCd=CLE&infoTypeGroup=tb_workinfocle",
+          "title": "2027년 달성어린이숲도서관 기간제 근로자 채용 공고(주말)",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=20261126091138&infoTypeCd=CLE&infoTypeGroup=tb_workinfocle",
+              "value": "2027년 달성어린이숲도서관 기간제 근로자 채용 공고(주말)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01NTY3NjcyMSZpbmZvVHlwZUNkPUNTSSZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55676721&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55676721&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+          "title": "달성어린이숲도서관 기간제 근로자 채용 공고(주말)",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55676721&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+              "value": "달성어린이숲도서관 기간제 근로자 채용 공고(주말)"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01MjAxNDc2MiZpbmZvVHlwZUNkPUNKSyZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52014762&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52014762&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
+          "title": "[더케이텍] 자동차 도장 실무·공정관리 경력 채용",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52014762&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
+              "value": "[더케이텍] 자동차 도장 실무·공정관리 경력 채용"
+            }
+          }
+        },
+        {
+          "external_id": "or1.work24.aHR0cHM6Ly93d3cud29yazI0LmdvLmtyL3drL2EvYi8xNTAwL2VtcERldGFpbEF1dGhWaWV3LmRvP3dhbnRlZEF1dGhObz01MjAxNzg1OCZpbmZvVHlwZUNkPUNKSyZpbmZvVHlwZUdyb3VwPXRiX3dvcmtpbmZvZ3VidW4",
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52017858&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
+          "official_url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52017858&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
+          "title": "[클립아트코리아] 콘텐츠 마케터, CRM 마케터 채용",
+          "categories": [
+            "job",
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52017858&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun",
+              "value": "[클립아트코리아] 콘텐츠 마케터, CRM 마케터 채용"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "radar:youthcenter",
+      "original_scan_id": "a63b6039693c84d36193580ca4a79c0d",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": 3997,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T05:35:38.439596+00:00",
+        "page_limit": 1,
+        "pages_scanned": 1,
+        "started_at": "2026-11-28T05:35:34.203361+00:00",
+        "status": "DEGRADED",
+        "truncated": true,
+        "upstream_status": "DEGRADED",
+        "warnings": [
+          "Business operating period and search-index timestamp are not application deadline or publication date"
+        ],
+        "window": "legacy configured listing pages; response limit=90"
+      },
+      "records": [
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5ODc",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212987",
+          "official_url": null,
+          "title": "공주시 전입지원사업",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212987",
+              "value": "공주시 전입지원사업"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5ODk",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212989",
+          "official_url": null,
+          "title": "공주시 청년네트워크 운영",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212989",
+              "value": "공주시 청년네트워크 운영"
+            },
+            "deadline_at": {
+              "locator": "upstream deadline_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212989",
+              "value": "2026-12-31"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5OTM",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212993",
+          "official_url": null,
+          "title": "천안시 일자리종합지원센터 운영",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212993",
+              "value": "천안시 일자리종합지원센터 운영"
+            },
+            "deadline_at": {
+              "locator": "upstream deadline_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212993",
+              "value": "2026-12-31"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5ODQ",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212984",
+          "official_url": null,
+          "title": "청년공유주택 운영",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212984",
+              "value": "청년공유주택 운영"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5ODU",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212985",
+          "official_url": null,
+          "title": "공주시 결혼장려금 지원사업",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212985",
+              "value": "공주시 결혼장려금 지원사업"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5ODg",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212988",
+          "official_url": null,
+          "title": "공주시 청년센터 운영",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212988",
+              "value": "공주시 청년센터 운영"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5ODY",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212986",
+          "official_url": null,
+          "title": "군복무 청년 상해보험",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212986",
+              "value": "군복무 청년 상해보험"
+            },
+            "deadline_at": {
+              "locator": "upstream deadline_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212986",
+              "value": "2027-02-28"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5OTQ",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212994",
+          "official_url": null,
+          "title": "청년정책 서포터즈",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212994",
+              "value": "청년정책 서포터즈"
+            },
+            "deadline_at": {
+              "locator": "upstream deadline_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212994",
+              "value": "2026-12-31"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNDAxMDkwMDU0MDAxMDAwMDE",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20240109005400100001",
+          "official_url": null,
+          "title": "신생아 특례 구입·전세대출",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20240109005400100001",
+              "value": "신생아 특례 구입·전세대출"
+            }
+          }
+        },
+        {
+          "external_id": "or1.youthcenter.aHR0cHM6Ly93d3cueW91dGhjZW50ZXIuZ28ua3IveW91dGhQb2xpY3kveXRoUGxjeVRvdGFsU2VhcmNoL3l0aFBsY3lEZXRhaWwvMjAyNjA0MzAwMDU0MDAyMTI5OTE",
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212991",
+          "official_url": null,
+          "title": "청년정책네트워크 운영",
+          "categories": [
+            "youth-policy"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing title",
+              "method": "legacy-radar",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212991",
+              "value": "청년정책네트워크 운영"
+            },
+            "deadline_at": {
+              "locator": "upstream deadline_at",
+              "method": "legacy-radar",
+              "precision": "date",
+              "status": "PARTIAL",
+              "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20260430005400212991",
+              "value": "2026-12-31"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "snu-sees-notices",
+      "original_scan_id": "6846796be89448156b2fa05c9bf8a069",
+      "coverage": {
+        "details_checked": 0,
+        "failure_code": null,
+        "items_seen": 25,
+        "listing_parsed": true,
+        "mode": "live_snapshot",
+        "observed_at": "2026-11-28T06:01:00.283559+00:00",
+        "page_limit": 1,
+        "pages_scanned": 1,
+        "started_at": "2026-11-28T06:01:00.277827+00:00",
+        "status": "PARTIAL",
+        "truncated": true,
+        "upstream_status": null,
+        "warnings": [
+          "No independent completeness proof."
+        ],
+        "window": "board pages reached by validated rule"
+      },
+      "records": [
+        {
+          "external_id": "2c9344ef21f04e3d196be9bc",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19206&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19206&page=1",
+          "title": "자연과학대학 대학원생 전수 심리검사 실시 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19206&page=1&",
+              "value": "자연과학대학 대학원생 전수 심리검사 실시 안내"
+            }
+          }
+        },
+        {
+          "external_id": "75d322fcd394b946506e92aa",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19208&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19208&page=1",
+          "title": "서울대학교 언어교육원 한국어교육센터 한국어 버디(말레이시아 정부 장학생) 모집 공고",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19208&page=1&",
+              "value": "서울대학교 언어교육원 한국어교육센터 한국어 버디(말레이시아 정부 장학생) 모집 공고"
+            }
+          }
+        },
+        {
+          "external_id": "9c1cb7a78558fc122c32813a",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19139&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19139&page=1",
+          "title": "2026학년도 동계 계절수업 수강신청 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19139&page=1&",
+              "value": "2026학년도 동계 계절수업 수강신청 안내"
+            }
+          }
+        },
+        {
+          "external_id": "c7a6523e79cfa9356d8b511b",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19187&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19187&page=1",
+          "title": "2026년 해양수산 연구인프라 전문운영 협력기관 연구장비 활용 교육생 모집",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19187&page=1&",
+              "value": "2026년 해양수산 연구인프라 전문운영 협력기관 연구장비 활용 교육생 모집"
+            }
+          }
+        },
+        {
+          "external_id": "06278caa0922c0af0f2e08e1",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18713&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18713&page=1",
+          "title": "2027학년도 1학기 교내장학금 신청 안내",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18713&page=1&",
+              "value": "2027학년도 1학기 교내장학금 신청 안내"
+            }
+          }
+        },
+        {
+          "external_id": "9d4e37a5f89e10c43995da93",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19204&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19204&page=1",
+          "title": "각 군 현역병 모집일정('26년 12월) 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19204&page=1&",
+              "value": "각 군 현역병 모집일정('26년 12월) 안내"
+            }
+          }
+        },
+        {
+          "external_id": "34cb985f4b8a01de67afadc5",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19017&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19017&page=1",
+          "title": "교과목 중복인정 신청 메뉴 오픈 알림",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19017&page=1&",
+              "value": "교과목 중복인정 신청 메뉴 오픈 알림"
+            }
+          }
+        },
+        {
+          "external_id": "5046d8b7a8d7f353c4415969",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=16692&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=16692&page=1",
+          "title": "지구환경과학부 전공선택 (불)인정 교과목 리스트_260910",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=16692&page=1&",
+              "value": "지구환경과학부 전공선택 (불)인정 교과목 리스트_260910"
+            }
+          }
+        },
+        {
+          "external_id": "d0feb4e3b0c7346286012398",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19171&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19171&page=1",
+          "title": "「2026 국가기상레이더 활용 국제 워크숍」개최 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19171&page=1&",
+              "value": "「2026 국가기상레이더 활용 국제 워크숍」개최 안내"
+            }
+          }
+        },
+        {
+          "external_id": "30d181f0f7fb15d8e54bdcd3",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18666&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18666&page=1",
+          "title": "2027학년도 자연과학대학 자체 발전기금 장학금(꿈의 사다리, 운초) 신규장학생 신청 안내",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18666&page=1&",
+              "value": "2027학년도 자연과학대학 자체 발전기금 장학금(꿈의 사다리, 운초) 신규장학생 신청 안내"
+            }
+          }
+        },
+        {
+          "external_id": "81883366d83b83ea26c37ace",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19209&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19209&page=1",
+          "title": "2027학년도 관악학생생활관 학부재학생 입주 신청 일정 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19209&page=1&",
+              "value": "2027학년도 관악학생생활관 학부재학생 입주 신청 일정 안내"
+            }
+          }
+        },
+        {
+          "external_id": "f54f29fe40c709b3798d911b",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18961&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18961&page=1",
+          "title": "2026년 수업목적 저작물 이용 실태조사 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18961&page=1&",
+              "value": "2026년 수업목적 저작물 이용 실태조사 안내"
+            }
+          }
+        },
+        {
+          "external_id": "e90910a04928497b05597bc6",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18386&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18386&page=1",
+          "title": "2026학년도 국가근로장학금 동계방학 집중근로 선발 일정 안내",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18386&page=1&",
+              "value": "2026학년도 국가근로장학금 동계방학 집중근로 선발 일정 안내"
+            }
+          }
+        },
+        {
+          "external_id": "29de91d26abc5baf9c368aa4",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18704&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18704&page=1",
+          "title": "2027학년도 1학기 국가장학금 1차 신청 안내",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18704&page=1&",
+              "value": "2027학년도 1학기 국가장학금 1차 신청 안내"
+            }
+          }
+        },
+        {
+          "external_id": "bd823441da031b38470dd5af",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19184&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19184&page=1",
+          "title": "2026학년도 동계 계절수업 1차 폐강 통보",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19184&page=1&",
+              "value": "2026학년도 동계 계절수업 1차 폐강 통보"
+            }
+          }
+        },
+        {
+          "external_id": "0c75565b895b7222755e7807",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18674&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18674&page=1",
+          "title": "2027학년도 관정이종환교육재단 신규 장학생 추천 안내(~11/13)",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18674&page=1&",
+              "value": "2027학년도 관정이종환교육재단 신규 장학생 추천 안내(~11/13)"
+            }
+          }
+        },
+        {
+          "external_id": "3bb72975a9147a7bde604149",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18686&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18686&page=1",
+          "title": "2026학년도 자연과학대학 학부생연구인턴십(동계, 유형1) 모집 안내",
+          "categories": [
+            "university_notice",
+            "internship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=18686&page=1&",
+              "value": "2026학년도 자연과학대학 학부생연구인턴십(동계, 유형1) 모집 안내"
+            }
+          }
+        },
+        {
+          "external_id": "c9621586c1afe566d93149d0",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19138&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19138&page=1",
+          "title": "2026학년도 동계 계절학기 국내 타 대학 학점교류 신청 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19138&page=1&",
+              "value": "2026학년도 동계 계절학기 국내 타 대학 학점교류 신청 안내"
+            }
+          }
+        },
+        {
+          "external_id": "092f3203e2dea764c8d125db",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19079&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19079&page=1",
+          "title": "「자연과학대학 기초수학과학 학습역량 진단평가」면제 교과목의 공과대학 선이수 관련 공지(다전공 관련)",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19079&page=1&",
+              "value": "「자연과학대학 기초수학과학 학습역량 진단평가」면제 교과목의 공과대학 선이수 관련 공지(다전공 관련)"
+            }
+          }
+        },
+        {
+          "external_id": "2748e8678d836fb55590a914",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19165&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19165&page=1",
+          "title": "2026학년도 동계 계절수업 수강료 납부 및 환불 계획 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19165&page=1&",
+              "value": "2026학년도 동계 계절수업 수강료 납부 및 환불 계획 안내"
+            }
+          }
+        },
+        {
+          "external_id": "d8f791bfcf3e7af2ae4f3940",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19201&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19201&page=1",
+          "title": "온라인 인권/성평등 교육(법정의무교육) 이수 협조 요청",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19201&page=1&",
+              "value": "온라인 인권/성평등 교육(법정의무교육) 이수 협조 요청"
+            }
+          }
+        },
+        {
+          "external_id": "fc4c43d8e2649a640c4dce78",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19183&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19183&page=1",
+          "title": "2027학년도 제44기 송원장학생 모집 안내",
+          "categories": [
+            "university_notice",
+            "scholarship"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19183&page=1&",
+              "value": "2027학년도 제44기 송원장학생 모집 안내"
+            }
+          }
+        },
+        {
+          "external_id": "70e5b593a201d1c3836c448e",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19172&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19172&page=1",
+          "title": "2027년 상반기 UNAIDS 펠로우십 프로그램 참가자 모집",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19172&page=1&",
+              "value": "2027년 상반기 UNAIDS 펠로우십 프로그램 참가자 모집"
+            }
+          }
+        },
+        {
+          "external_id": "13e0bbc3655280c9858d2f31",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19205&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19205&page=1",
+          "title": "Java 애플리케이션 보안 취약점 긴급조치 요청",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19205&page=1&",
+              "value": "Java 애플리케이션 보안 취약점 긴급조치 요청"
+            }
+          }
+        },
+        {
+          "external_id": "9c9881575d6de8d7f1dbdc8f",
+          "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19136&page=1&",
+          "official_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19136&page=1",
+          "title": "「SNU 학점교류」 포털 오픈 안내",
+          "categories": [
+            "university_notice"
+          ],
+          "evidence": {
+            "title": {
+              "locator": "listing anchor",
+              "method": "board-rule",
+              "status": "PARTIAL",
+              "url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19136&page=1&",
+              "value": "「SNU 학점교류」 포털 오픈 안내"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

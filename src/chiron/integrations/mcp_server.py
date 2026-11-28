@@ -3,7 +3,7 @@ from typing import Annotated, Any
 from .legacy_client import require_sdk
 
 
-def create_mcp(chiron, personal_token: str | None = None):
+def create_mcp(chiron, personal_token: str | None = None, *, collection: bool = False):
     require_sdk()
     from mcp.server.fastmcp import FastMCP
     from mcp.types import ToolAnnotations
@@ -41,6 +41,30 @@ def create_mcp(chiron, personal_token: str | None = None):
     def get_coverage() -> dict[str, Any]:
         """Read source scan scope and distinguish verified empty, partial, and unavailable."""
         return chiron.public.coverage()
+
+    if collection:
+
+        @server.tool(structured_output=True, annotations=read_only)
+        def list_sources(limit: int = 50, offset: int = 0) -> dict[str, Any]:
+            """List registered sources with pagination."""
+            return chiron.public.list_sources(limit=limit, offset=offset)
+
+        @server.tool(structured_output=True, annotations=read_only)
+        def get_source_status(source_id: str, limit: int = 10) -> dict[str, Any]:
+            """Read the recent collection scope and failures for a registered source."""
+            return chiron.public.source_status(source_id, limit=limit)
+
+        @server.tool(structured_output=True, annotations=read_only)
+        def get_opportunity_evidence(opportunity_id: str) -> dict[str, Any]:
+            """Read field values, their source and verification status."""
+            value = chiron.public.get(opportunity_id)
+            return {"id": value["id"], "evidence": value["evidence"]}
+
+        @server.tool(structured_output=True, annotations=read_only)
+        def get_opportunity_history(opportunity_id: str) -> dict[str, Any]:
+            """Read public observation revisions for one opportunity."""
+            value = chiron.public.get(opportunity_id, history=True)
+            return {"id": value["id"], "versions": value["versions"]}
 
     if personal_token is not None:
         chiron.memory.read(personal_token)

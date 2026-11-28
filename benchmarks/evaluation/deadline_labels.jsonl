@@ -1,0 +1,20 @@
+{"id":"gongmo-nia","kind":"date","expected":"2026-11-08","scope":"primary application"}
+{"id":"smart-grid","kind":"datetime","expected":"2026-12-24T14:59:59+09:00","scope":"primary application"}
+{"id":"hanbat-course","kind":"date","expected":"2026-11-04","scope":"primary application"}
+{"id":"transit-extended","kind":"date","expected":"2026-11-25","scope":"primary application"}
+{"id":"smu-scholar","kind":"datetime","expected":"2026-11-25T15:00:00+09:00","scope":"initial student application; post-selection paperwork is a separate deadline"}
+{"id":"ewha-grant","kind":"datetime","expected":"2026-11-11T17:00:00+09:00","scope":"primary application"}
+{"id":"chungnam-tour","kind":"datetime","expected":"2026-12-04T18:00:00+09:00","scope":"primary application"}
+{"id":"city-video","kind":"datetime","expected":"2026-11-06T18:00:00+09:00","scope":"primary application"}
+{"id":"dongsuh-power","kind":"not_applicable","expected":null,"scope":"facility interruption with no application"}
+{"id":"aks-repair","kind":"not_applicable","expected":null,"scope":"facility works with no application"}
+{"id":"dongguk-seminar","kind":"conditional","expected":null,"scope":"Seoul booking until seats fill; no fixed end"}
+{"id":"founder-haman","kind":"date","expected":"2026-12-22","scope":"published application window on the government program portal"}
+{"id":"youth-geoje","kind":"date","expected":"2026-12-10","scope":"published application window on the government program portal"}
+{"id":"builder-contest","kind":"datetime","expected":"2026-12-11T15:00:00+09:00","scope":"work submission, distinct from competition duration"}
+{"id":"k-water","kind":"datetime","expected":"2026-12-04T14:00:00+09:00","scope":"primary application"}
+{"id":"dongduk-systems","kind":"not_applicable","expected":null,"scope":"system downtime with no application"}
+{"id":"paichai-library","kind":"not_applicable","expected":null,"scope":"service interruption with no application"}
+{"id":"seoul-jangsin","kind":"not_applicable","expected":null,"scope":"maintenance with no application"}
+{"id":"research-ethics","kind":"date","expected":"2026-11-24","scope":"stated last possible application date; early closure also possible"}
+{"id":"application-choice","kind":"multiple","expected":null,"scope":"no single unqualified deadline across distinct admission tracks"}

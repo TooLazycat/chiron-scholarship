@@ -1,0 +1,248 @@
+{
+  "comparison": "Inha date_context_text + extract_date_roles, then CHIRON v0.1 _inha_date, applied offline to the same reconstructed markup",
+  "chiron_commit": "27aa957",
+  "inha_commit": "3b8a35b",
+  "chiron_legacy_sha256": "4a8c59e71db6e2a260080ce47cf3271358e05758527deaeba323785e8d828d99",
+  "inha_parser_sha256": "c5cb2583d47af0c3c7e1881102cfb4fb332b2d0d7ba3e56007a7ca63ca625e55",
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "per_specimen_calls": 1,
+  "per_specimen_latency_ms": {
+    "p50": 2.3412,
+    "p95": 12.6686
+  },
+  "predictions": {
+    "field-01": {
+      "input_sha256": "8aa57d3903a9d5564906eb2d25556e2e0a5ecd8b425ba51fa56b660cd6f8b7da",
+      "published_on": "2026-11-23",
+      "value": "2026-12-09T08:00:00+00:00",
+      "precision": "datetime",
+      "status": "PARTIAL",
+      "quote_matches_input": false
+    },
+    "field-02": {
+      "input_sha256": "ac97a0d04882de9c9cf9ab2e2c4abe7c518282086178ad28b0041ce984a2df7d",
+      "published_on": "2026-11-10",
+      "value": "2026-11-27",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-03": {
+      "input_sha256": "1eea0cf527b23041690483010684657f1eb7c8338279ac164604540fd750a8f2",
+      "published_on": "2026-08-24",
+      "value": "2026-08-28",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-04": {
+      "input_sha256": "70d77d24c8e760118601894b370766156f64b18de4497e3dc11da40839e5c5aa",
+      "published_on": "2026-11-23",
+      "value": "2026-12-30",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-05": {
+      "input_sha256": "6b0e7b42a086338d81bd0d074e1d97e6a2e7e0c5ac800da39cbec82d961ade3e",
+      "published_on": "2026-11-18",
+      "value": "2027-01-07T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-06": {
+      "input_sha256": "4427fbc03cb8840bda674fcbb91be8b624601916bb842fecfd09ddc3a92ba70f",
+      "published_on": "2026-09-27",
+      "value": "2026-10-11",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-07": {
+      "input_sha256": "82754aea2712ebca6a896e55e7969dfe8765dfdce7b6d29d33aadf56ccf6b868",
+      "published_on": "2026-11-26",
+      "value": "2026-12-02T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-08": {
+      "input_sha256": "8e512f42dcfc04c0c373236a7a609f67eebf10048bc29a127e75fbffeb6ece2f",
+      "published_on": "2026-11-26",
+      "value": "2026-12-17",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-09": {
+      "input_sha256": "ea56a3fd7f1ed16be9b2ba071d3704fc8b46d66a0fc36150b9a49ffad0ee189e",
+      "published_on": "2026-11-24",
+      "value": "2026-12-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-10": {
+      "input_sha256": "48bfad34cc57d61cbb6877a925d6b4ac3b55a5feaa9397c6f292fdc16eddcdc5",
+      "published_on": "2026-11-17",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-11": {
+      "input_sha256": "4294c671c6de8312e64e861188ca554b2dd5253fdceddad05c6b2c3a2f4308df",
+      "published_on": "2026-11-16",
+      "value": "2026-12-07",
+      "precision": "date",
+      "status": "PARTIAL",
+      "quote_matches_input": false
+    },
+    "field-12": {
+      "input_sha256": "f9ac8f1e61e6d1f7b6675fefd128d518ac3cb93d3f6b29befde6c8ddc630d5be",
+      "published_on": "2026-11-13",
+      "value": "2026-11-30",
+      "precision": "date",
+      "status": "PARTIAL",
+      "quote_matches_input": false
+    },
+    "field-13": {
+      "input_sha256": "31d1bacfa22ba8813397d321900ec96e9d0afe7d9726e96cee48f6fe7b99ccd0",
+      "published_on": "2026-11-20",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-14": {
+      "input_sha256": "426236dd8be039fc5572d611df7b4fe2bc8dcddaad6a40df07642ea3c7e5be0f",
+      "published_on": "2026-11-26",
+      "value": "2027-01-07T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-15": {
+      "input_sha256": "38eb4df580fb266c82256bcadec775c27c98ea2137aa9aa9758b7a2820d0d3ea",
+      "published_on": "2026-11-19",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-16": {
+      "input_sha256": "10167f7909af72200cee2485fb4c1adcacf15b9a51d717524499fca03b19b5c3",
+      "published_on": "2026-11-06",
+      "value": "2026-11-09T08:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-17": {
+      "input_sha256": "7eda8096d993969b8101956849837d57fb2bc97997b6f3179f0e74f36bcc035b",
+      "published_on": "2026-07-20",
+      "value": "2026-07-30T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-18": {
+      "input_sha256": "3c3f3d672680654f9b6756627a865e2a3af5168603c85102d011551a0c5330bf",
+      "published_on": "2026-11-05",
+      "value": "2027-01-15",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-19": {
+      "input_sha256": "e4b5e826968012207396fe7aa173e4234f7081775b5471cbf197a3ab4f033897",
+      "published_on": "2026-10-23",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-20": {
+      "input_sha256": "3720698e553461fe6d2bf9b77fc2c10c378a6c8a136f18ddfde0d5007ad4950b",
+      "published_on": "2026-09-01",
+      "value": "2026-09-28T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-21": {
+      "input_sha256": "6233e9816d59ab791a9cea6fa570035a2a1aa987c6e1d9ab363559f91736756f",
+      "published_on": "2026-07-24",
+      "value": "2026-07-30T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-22": {
+      "input_sha256": "bc319dc52b4770a7b236f335ccec60b29453e3041022ad2d30f6462ff497e12c",
+      "published_on": "2026-08-03",
+      "value": "2026-08-26T06:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-23": {
+      "input_sha256": "1674c28fda737119f030e2e66dd03b630e427b3545d68c0c2b91433913d6f361",
+      "published_on": "2026-11-26",
+      "value": "2026-12-02T04:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-24": {
+      "input_sha256": "b7ca2964fbfc9b01e6bb1412b9ea2b43745b9f38bb9874b23f751f37f61f391b",
+      "published_on": "2026-11-26",
+      "value": "2027-01-05T08:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "field-25": {
+      "input_sha256": "dc26506d4b52ec63c1ef0f8c9eff0022edcb1c1cf28893c08594b7a104cd7925",
+      "published_on": "2026-11-24",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-26": {
+      "input_sha256": "2f226fe313b01c521e1d2ed3ae22bf8630e11010090d6d6c6b3b87feb10ef2b1",
+      "published_on": "2026-11-20",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-27": {
+      "input_sha256": "ec9654fd8f50bab2421d9adb2134bba44f6b01a51f12764327ef9d469d785b1a",
+      "published_on": "2026-10-02",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "field-28": {
+      "input_sha256": "0f2c0b601c5ee082d4996d00750aef82e13dcd186b39efa73dc6cb1a885b1e0d",
+      "published_on": "2026-09-11",
+      "value": "2026-09-17",
+      "precision": "date",
+      "status": "PARTIAL",
+      "quote_matches_input": false
+    },
+    "field-29": {
+      "input_sha256": "4694cfa50f3fff9102859976020ff30b0af66e5334c1254dcfef3988f5cecca7",
+      "published_on": "2026-10-14",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# 수집 엔진 개발과 검증
+
+공개 디렉터리와 수집 작업은 사용자 토큰을 받지 않습니다. 개인 추천은 공고가 공개 DB에 반영된 뒤 기존 `Chiron.recommendations`를 통해 연결합니다. 아래 명령은 프로젝트 루트에서 실행합니다.
+
+## 구성과 확장
+
+| 파일 | 책임과 공개 인터페이스 | 실패 또는 확장 시 확인할 지점 |
+| --- | --- | --- |
+| `directory.py`, `collectors/university.py` | `UniversityDirectory.import_catalog`, `lookup`, `discover`, `board`. CSV를 학교 후보로 가져오고 학교명 또는 ID로 공식 시작 주소를 찾습니다. 공식 홈페이지에서 발견한 게시판으로 Source를 구성합니다. | `NOT_FOUND`, 동명 학교의 `AMBIGUOUS_SCHOOL`, 허용 호스트 밖 `BOARD_UNCONFIRMED`. 새 협의체 형식은 CSV 경계에서 변환합니다. |
+| `collectors/discovery.py` | `discover_boards`는 공식 메뉴, 사이트맵과 피드를 제한된 페이지 수 안에서 확인하고 후보, 실패, 탐색 한도를 반환합니다. `auto_develop`은 검증에 쓸 다음 페이지를 찾습니다. | 다음 페이지가 없거나 별도 제목 열을 판독할 수 없으면 `HOLDOUT_REQUIRED`입니다. 운영자가 원문에서 확보한 별도 페이지와 정답을 제공할 수 있습니다. |
+| `collectors/formats.py`, `collectors/factory.py` | HTML 링크 식별자, 공개 JSON의 이름 붙은 필드, RSS/Atom, schema.org ItemList 형식을 제한된 규칙으로 파싱합니다. 기존 v0.1 `Rule` 입력도 처리합니다. | 지원할 형식에 작은 파서와 실제 공개 예시, 실패 사례를 추가합니다. HTML의 빈 결과는 게시판 신원을 보여 주는 표지와 명시적 빈 목록 근거가 필요합니다. |
+| `collectors/runtime.py` | `develop_rule`과 `repair_rule`은 생성 및 별도 검증 이력을 저장합니다. `run_collection(Source, config, Fetcher, …)`은 `Scan`과 단계별 수치, 누락 범위를 반환합니다. | `PARSER_BROKEN`, `HOLDOUT_MISMATCH`, `PAGINATION_LOOP` 등은 조회 범위에 남습니다. 여러 후보를 같은 검증 페이지에서 비교한 수치와 별도 대학 결과를 구별합니다. |
+| `collectors/network.py` | `PublicHTTPS`가 robots, 목적지, 고정 IP, TLS, 리디렉션, 속도와 응답량을 검사합니다. HTML/JSON과 첨부 바이트는 같은 정책을 통과합니다. | 정책 확인 불가나 접근 제한이면 작업을 중단합니다. DNS/접속 실패를 정상 빈 목록으로 바꾸지 않습니다. |
+| `collectors/extraction.py`, `collectors/attachments.py` | `extract_detail`이 목록과 상세의 동일성을 확인한 후 필드, 원문 위치, 짧은 인용, SHA-256을 붙입니다. `parse_attachment`와 `extract_attachment`는 파일 형식별 텍스트와 위치를 돌려줍니다. | 출처, 제목 또는 날짜 역할을 확인하지 못하면 부분 확인이나 충돌로 남깁니다. PDF 텍스트 추출은 macOS PDFKit을 사용합니다. 구형 HWP 및 OCR은 기술 후보로 남습니다. |
+| `opportunities.py`, `infrastructure.py` | `apply`와 `apply_in_transaction`이 출처별 관측, 버전과 조회 범위를 저장합니다. `activate_rule`, `rollback_rule`, `rule_history`가 검증된 버전과 전환 기록을 다룹니다. | 수집 주소나 공식 호스트 등 신뢰 범위가 바뀐 규칙은 재검증합니다. 마이그레이션 코드는 기존 SQL을 편집하는 대신 다음 번호를 추가합니다. |
+| `collection_jobs.py` | `CollectionJobs.schedule`, `run_one`, `status`. 워커가 영속 예약을 인수해 결과, 확인 이력, 다음 실행 시각을 저장합니다. | 승인된 범위에서 재시도하고 접근 제한 출처는 일시정지합니다. 중간 종료와 동시 실행 검증은 `tests/test_jobs_v02.py`에 있습니다. |
+| `skill_discovery.py`, `skill_registry.py` | 오류 코드에서 내부 대응과 검토할 패키지를 찾습니다. 공급자는 고정 공개 기술 용어로만 조회합니다. DB는 버전별 검토 상태를 기록합니다. | 차단된 사이트의 접근 제한은 유지합니다. 검토 결과와 운영 패키지 설치는 별개의 절차입니다. |
+
+## 새 대학과 게시판 추가
+
+```sh
+python run_chiron.py --data-dir devdata university-import
+python run_chiron.py --data-dir devdata inventory-import
+python run_chiron.py --data-dir devdata university-discover 학교명 --live
+python run_chiron.py --data-dir devdata university-onboard 학교명 --board-url 게시판주소 --live
+python run_chiron.py --data-dir devdata board-activate 출처ID 규칙버전 --approve
+python run_chiron.py --data-dir devdata board-collect 출처ID --live --pages 2 --details 3 --attachments 1
+python run_chiron.py --data-dir devdata source-status 출처ID
+```
+
+`university-onboard`가 발견 결과와 일치하는 게시판을 선택하고 별도 페이지에서 평가합니다. 명령 출력의 `source_id`, `attempts[].version`을 다음 단계에 사용합니다. 자동으로 판독할 제목 열이 없으면 `--holdout-url 별도페이지 --labels 정답.json`을 사용하세요. 정답은 해당 페이지에서 확인한 절대 상세 URL을 키, 제목을 값으로 둔 JSON 객체입니다. 학교명만으로 연결할 수 없는 별도 공식 도메인은 운영자가 `configs/site.example.json` 형식의 출처 설정에서 확인하고 등록합니다.
+
+새 형식을 점검할 때는 `board-auto 출처설정.json`, 구조 변경 후에는 같은 명령에 `--repair`를 사용합니다. 새 규칙은 검증 성공 후 명시적으로 활성화합니다. 이전 활성 버전을 복원하는 명령은 `board-rollback 출처ID 복원버전 --expected-active 현재버전 --approve`입니다. 출처의 주소나 신뢰 범위가 바뀌면 먼저 원문과 허용 호스트를 검토하세요.
+
+## 같은 입력 재생
+
+`--bundle 파일.json`은 `--live` 대신 쓸 수 있습니다. JSON에는 `pages` 객체를 두고 절대 URL마다 본문 문자열 또는 `body`와 `media_type`을 저장합니다. 첨부는 선택적인 `documents` 객체에서 URL마다 `base64`, `media_type`으로 전달합니다. 공식 원문 관측에서 만든 입력에는 `--from-live-capture`를 붙입니다. 합성 자료의 기본 모드는 `fixture`입니다. 캡처에 없는 URL은 `MISSING_SNAPSHOT`으로 남습니다.
+
+`python run_chiron.py demo-collection`은 별도 설정 없이 합성 학교에서 발견, 검증, 작업 실행, 마감 근거, 추천, 구조 변경과 롤백을 차례로 보여 줍니다. `python scripts/verify_environment.py --source 출처설정.json --strict`는 실제 HTTPS와 loopback REST 서버 수신을 확인합니다. 원문 수집 성공을 판정하려면 허용된 환경에서 별도로 `board-collect --live`까지 실행해 목록과 상세 단계를 확인합니다.
+
+[정기 수집과 재시작](../collection-jobs.md), [외부 기술 검토](../skills-v02.md), [기존 모듈 계약](interfaces.md), [실제 표본과 측정 명령](../../benchmarks/evaluation/README.md)

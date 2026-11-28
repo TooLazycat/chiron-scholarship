@@ -1,0 +1,232 @@
+{
+  "scope": "Existing Opportunity Radar read-only MCP, one requested detail per source. Counts refer to this bounded observation. CHIRON direct HTTPS was assessed separately.",
+  "registry_sources": 151,
+  "detail_samples_requested_per_source": 1,
+  "query_started_at": "2026-11-28T07:21:17.933256+00:00",
+  "query_finished_at": "2026-11-28T07:21:23.007373+00:00",
+  "requested_sources": [
+    "allcon",
+    "dacon",
+    "job-alio",
+    "linkareer",
+    "nia",
+    "specup",
+    "wevity",
+    "work24",
+    "youthcenter"
+  ],
+  "checked_sources": 9,
+  "successful_sources": 6,
+  "failed_sources": 3,
+  "source_results": [
+    {
+      "source_id": "linkareer",
+      "status": "DEGRADED",
+      "listing_fetch_status": "SUCCESS",
+      "listing_parse_status": "SUCCESS",
+      "detail_fetch_status": "SUCCESS",
+      "detail_parse_status": "SUCCESS",
+      "samples_verified": 1,
+      "pages_scanned": 2,
+      "per_source_page_limit": 2,
+      "last_checked_at": "2026-11-28T07:21:20.309708+00:00",
+      "result_truncated": true,
+      "items_detected": 48,
+      "failure_code": null,
+      "detail_samples": [
+        {
+          "url": "https://linkareer.com/activity/360963",
+          "fetch_status": "SUCCESS",
+          "parse_status": "SUCCESS",
+          "title_matches": true,
+          "deadline_provided": false
+        }
+      ]
+    },
+    {
+      "source_id": "wevity",
+      "status": "DEGRADED",
+      "listing_fetch_status": "SUCCESS",
+      "listing_parse_status": "SUCCESS",
+      "detail_fetch_status": "SUCCESS",
+      "detail_parse_status": "SUCCESS",
+      "samples_verified": 1,
+      "pages_scanned": 2,
+      "per_source_page_limit": 2,
+      "last_checked_at": "2026-11-28T07:21:21.513235+00:00",
+      "result_truncated": true,
+      "items_detected": 44,
+      "failure_code": null,
+      "detail_samples": [
+        {
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112374",
+          "fetch_status": "SUCCESS",
+          "parse_status": "SUCCESS",
+          "title_matches": true,
+          "deadline_provided": true
+        }
+      ]
+    },
+    {
+      "source_id": "allcon",
+      "status": "UNVERIFIED",
+      "listing_fetch_status": "FAILED",
+      "listing_parse_status": "NOT_CHECKED",
+      "detail_fetch_status": "NOT_CHECKED",
+      "detail_parse_status": "NOT_CHECKED",
+      "samples_verified": 0,
+      "pages_scanned": 0,
+      "per_source_page_limit": 1,
+      "last_checked_at": "2026-11-28T07:21:19.184907+00:00",
+      "result_truncated": false,
+      "items_detected": 0,
+      "failure_code": "HTTP_ERROR",
+      "detail_samples": []
+    },
+    {
+      "source_id": "specup",
+      "status": "BLOCKED",
+      "listing_fetch_status": "FAILED",
+      "listing_parse_status": "NOT_CHECKED",
+      "detail_fetch_status": "NOT_CHECKED",
+      "detail_parse_status": "NOT_CHECKED",
+      "samples_verified": 0,
+      "pages_scanned": 0,
+      "per_source_page_limit": 1,
+      "last_checked_at": "2026-11-28T07:21:18.508939+00:00",
+      "result_truncated": false,
+      "items_detected": 0,
+      "failure_code": "ROBOTS_DISALLOWED",
+      "detail_samples": []
+    },
+    {
+      "source_id": "dacon",
+      "status": "BLOCKED",
+      "listing_fetch_status": "FAILED",
+      "listing_parse_status": "NOT_CHECKED",
+      "detail_fetch_status": "NOT_CHECKED",
+      "detail_parse_status": "NOT_CHECKED",
+      "samples_verified": 0,
+      "pages_scanned": 0,
+      "per_source_page_limit": 1,
+      "last_checked_at": "2026-11-28T07:21:18.769436+00:00",
+      "result_truncated": false,
+      "items_detected": 0,
+      "failure_code": "BLOCKED",
+      "detail_samples": []
+    },
+    {
+      "source_id": "nia",
+      "status": "DEGRADED",
+      "listing_fetch_status": "SUCCESS",
+      "listing_parse_status": "SUCCESS",
+      "detail_fetch_status": "SUCCESS",
+      "detail_parse_status": "SUCCESS",
+      "samples_verified": 1,
+      "pages_scanned": 1,
+      "per_source_page_limit": 1,
+      "last_checked_at": "2026-11-28T07:21:20.186717+00:00",
+      "result_truncated": true,
+      "items_detected": 10,
+      "failure_code": null,
+      "detail_samples": [
+        {
+          "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=29538&parentSeq=29538",
+          "fetch_status": "SUCCESS",
+          "parse_status": "SUCCESS",
+          "title_matches": true,
+          "deadline_provided": false
+        }
+      ]
+    },
+    {
+      "source_id": "work24",
+      "status": "DEGRADED",
+      "listing_fetch_status": "SUCCESS",
+      "listing_parse_status": "SUCCESS",
+      "detail_fetch_status": "SUCCESS",
+      "detail_parse_status": "SUCCESS",
+      "samples_verified": 1,
+      "pages_scanned": 1,
+      "per_source_page_limit": 1,
+      "last_checked_at": "2026-11-28T07:21:19.614329+00:00",
+      "result_truncated": true,
+      "items_detected": 10,
+      "failure_code": null,
+      "detail_samples": [
+        {
+          "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=KF10062611280001&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+          "fetch_status": "SUCCESS",
+          "parse_status": "SUCCESS",
+          "title_matches": true,
+          "deadline_provided": false
+        }
+      ]
+    },
+    {
+      "source_id": "youthcenter",
+      "status": "DEGRADED",
+      "listing_fetch_status": "SUCCESS",
+      "listing_parse_status": "SUCCESS",
+      "detail_fetch_status": "SUCCESS",
+      "detail_parse_status": "SUCCESS",
+      "samples_verified": 1,
+      "pages_scanned": 1,
+      "per_source_page_limit": 1,
+      "last_checked_at": "2026-11-28T07:21:19.913771+00:00",
+      "result_truncated": true,
+      "items_detected": 3997,
+      "failure_code": null,
+      "detail_samples": [
+        {
+          "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20240109005400100001",
+          "fetch_status": "SUCCESS",
+          "parse_status": "SUCCESS",
+          "title_matches": true,
+          "deadline_provided": false
+        }
+      ]
+    },
+    {
+      "source_id": "job-alio",
+      "status": "PARTIAL",
+      "listing_fetch_status": "SUCCESS",
+      "listing_parse_status": "SUCCESS",
+      "detail_fetch_status": "SUCCESS",
+      "detail_parse_status": "SUCCESS",
+      "samples_verified": 1,
+      "pages_scanned": 2,
+      "per_source_page_limit": 2,
+      "last_checked_at": "2026-11-28T07:21:23.003294+00:00",
+      "result_truncated": true,
+      "items_detected": 20,
+      "failure_code": null,
+      "detail_samples": [
+        {
+          "url": "https://job.alio.go.kr/recruitview.do?idx=307566",
+          "fetch_status": "SUCCESS",
+          "parse_status": "SUCCESS",
+          "title_matches": true,
+          "deadline_provided": false
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "source_id": "allcon",
+      "stage": "robots_tls",
+      "code": "HTTP_ERROR"
+    },
+    {
+      "source_id": "specup",
+      "stage": "robots",
+      "code": "ROBOTS_DISALLOWED"
+    },
+    {
+      "source_id": "dacon",
+      "stage": "fetch",
+      "code": "BLOCKED"
+    }
+  ]
+}

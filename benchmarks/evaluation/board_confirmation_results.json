@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-28T07:13:49Z",
+  "corpus_sha256": "c8be9bb66bdd1a0e3d008996719707cc8eb1d89faff853844f72d1bea108a38b",
+  "assessment_stage": "independent_confirmation",
+  "mode": "ordered_rendered_anchor_projection_with_recorded_nonpost_links",
+  "human_reviewed": false,
+  "activated_rules": 0,
+  "runtime_network_requests": 0,
+  "runtime_llm_calls": 0,
+  "runtime_paid_api_krw": 0,
+  "acquisition": {
+    "observed_board_pairs": 2,
+    "preregistered_universities": 4,
+    "selection_locked_at": "2026-11-28T07:10:29Z",
+    "unobserved": [
+      {
+        "school": "한림대학교",
+        "scope": "산학협력단 공지사항 (대학 공식 도메인 검색 첫 게시판)",
+        "url": "https://data.hallym.ac.kr/sanhak/5063/subview.do",
+        "reason": "The official board showed ten numbered posts and a second-page control, but the public web-reader projection exposed no pagination href. A single bounded public page-two candidate did not return a readable page. Page two and full coverage remain unverified.",
+        "stage": "PAGE_TWO_UNVERIFIED",
+        "primary_rows_seen": 10,
+        "attempted_page_two": "https://data.hallym.ac.kr/bbs/sanhak/673/artclList.do?page=2"
+      },
+      {
+        "school": "한국기술교육대학교",
+        "scope": "대학교 일반공지",
+        "url": "https://www.koreatech.ac.kr/notice/list.es?board_id=14&mid=a10604010000",
+        "reason": "The general notice board displayed twenty official rows. The public web-reader projection exposed neither row target links nor a page-two href. A single bounded public page-two candidate did not return a readable page.",
+        "stage": "ROW_LINKS_AND_PAGE_TWO_UNVERIFIED",
+        "primary_rows_seen": 20,
+        "attempted_page_two": "https://www.koreatech.ac.kr/notice/list.es?board_id=14&mid=a10604010000&nPage=2"
+      }
+    ]
+  },
+  "inventory": [
+    {
+      "school": "국립부경대학교",
+      "board_scope": "공과대학 공지사항",
+      "pages": {
+        "train": {
+          "url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+          "displayed_posts": 10,
+          "other_links": 2,
+          "marked_pinned": 0,
+          "separate_title_corroborations": 10,
+          "projected_sha256": "52f3c33d9b7ce58fb8b3cd09dd01906c27d6b983fde1eb1486f828d34ca80e8e",
+          "labels_sha256": "d9f04c5f738131f756dc350db0d78fbfd3b41f7b58a420deb1be6ef28f2e4c06"
+        },
+        "holdout": {
+          "url": "https://coe.pknu.ac.kr/index.Pknu?menucode=0406010000&mode=1&page=2",
+          "displayed_posts": 10,
+          "other_links": 2,
+          "marked_pinned": 0,
+          "separate_title_corroborations": 10,
+          "projected_sha256": "7f1f850674a88347064c46976089ab85916bb5aa9e1cb9219e864d16bb9835ce",
+          "labels_sha256": "b674a46a2b9dd47c8bec8cf8669df8a9dadbf1938fcf1df4e8ff0ef816e0e4ae"
+        }
+      },
+      "holdout_new_publication_ids": 10,
+      "holdout_repeated_publication_ids": 0,
+      "holdout_link_in_training_projection": true
+    },
+    {
+      "school": "영남대학교",
+      "board_scope": "일반대학원 커뮤니티 공지사항",
+      "pages": {
+        "train": {
+          "url": "https://www.yu.ac.kr/graduate/community/notice.do",
+          "displayed_posts": 17,
+          "other_links": 4,
+          "marked_pinned": 7,
+          "separate_title_corroborations": 17,
+          "projected_sha256": "58415f7f9454ee6fd5b24498d9d573edf613a1d03c7bd72c9c2f23beb08d903b",
+          "labels_sha256": "23e5720e74997b30a2ac2dbe614ee4e551637d58fcb23c15a89290ea5fb3fc88"
+        },
+        "holdout": {
+          "url": "https://www.yu.ac.kr/graduate/community/notice.do?article.offset=10&articleLimit=10&mode=list",
+          "displayed_posts": 17,
+          "other_links": 4,
+          "marked_pinned": 7,
+          "separate_title_corroborations": 17,
+          "projected_sha256": "cfee3de700b263802928b36433a5da745da7260f4498bf3b577630507ceccd51",
+          "labels_sha256": "6693e2c2991844fa4e43a7ad489ff08d91ccb8adf51f1d454b1eafe2dd6548eb"
+        }
+      },
+      "holdout_new_publication_ids": 10,
+      "holdout_repeated_publication_ids": 7,
+      "holdout_link_in_training_projection": true
+    }
+  ],
+  "engines": {
+    "v010": {
+      "package_version": "0.1.0",
+      "pinned_commit": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "engine_module_sha256": {
+        "core.py": "17cbfc396f7e30eef305a9846b6933f4bbb55cdd3cc764eafd8ed0b6ad847ef6",
+        "collectors/network.py": "b3f3e631441cb31723f316285fa49f55a1c77c5c8b4a3fea98b6edecc7b24f3b",
+        "collectors/factory.py": "584d880e0c109791183b0d14b78574384bfb90c922cccaaf7e3edf2e5947c2c5"
+      },
+      "schools": [
+        {
+          "training_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 10,
+            "precision": null,
+            "recall": 0.0
+          },
+          "holdout_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 10,
+            "precision": null,
+            "recall": 0.0
+          },
+          "first_proposal_rule": null,
+          "holdout_first_proposal_error": "NO_RULE_CANDIDATE",
+          "novel_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": false,
+          "diagnosis": "NO_RULE_CANDIDATE",
+          "validation_attempts": [],
+          "validated_candidate": null,
+          "walk": {
+            "attempted": false,
+            "reason": "NO_VALIDATED_RULE",
+            "novel_hits": 0
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 17,
+            "precision": null,
+            "recall": 0.0
+          },
+          "holdout_first_proposal": {
+            "hits": 0,
+            "returned": 0,
+            "expected": 17,
+            "precision": null,
+            "recall": 0.0
+          },
+          "first_proposal_rule": null,
+          "holdout_first_proposal_error": "NO_RULE_CANDIDATE",
+          "novel_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 7
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": false,
+          "diagnosis": "NO_RULE_CANDIDATE",
+          "validation_attempts": [],
+          "validated_candidate": null,
+          "walk": {
+            "attempted": false,
+            "reason": "NO_VALIDATED_RULE",
+            "novel_hits": 0
+          }
+        }
+      ],
+      "summary": {
+        "universities": 2,
+        "universities_passing_holdout": 0,
+        "first_proposal_micro": {
+          "hits": 0,
+          "returned": 0,
+          "expected": 27,
+          "precision": null,
+          "recall": 0.0
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 0,
+          "returned": 0,
+          "expected": 27,
+          "precision": null,
+          "recall": 0.0
+        },
+        "holdout_rows_on_validated_boards": 0,
+        "novel_publications_on_holdouts": 20,
+        "walk_attempted": 0,
+        "walk_reached_holdout": 0,
+        "walk_reached_correct_novel_publications": 0
+      }
+    },
+    "v020": {
+      "package_version": "0.2.0rc1",
+      "pinned_commit": null,
+      "engine_module_sha256": {
+        "core.py": "3cb5db8cf99b6df2c6e30ba8a96c5256b44afd2f8954ba5dde5e761eaaee1ca2",
+        "collectors/network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+        "collectors/factory.py": "ff4ce30decbe07d5bba404052b9ae255fefb3601e79753266b7c1a707d7c9a8e",
+        "collectors/formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+        "collectors/runtime.py": "19857e2398f7198d5ab85754e9b8c11c031efbc830a906346e14853d8b95839b"
+      },
+      "schools": [
+        {
+          "training_first_proposal": {
+            "hits": 10,
+            "returned": 10,
+            "expected": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_first_proposal": {
+            "hits": 10,
+            "returned": 10,
+            "expected": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "format": "html",
+            "rule": {
+              "host": "coe.pknu.ac.kr",
+              "prefix": "/",
+              "suffix": null,
+              "query_key": "no"
+            }
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 10,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 0,
+            "expected": 0
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": false,
+          "diagnosis": "HOLDOUT_REQUIRED",
+          "validation_attempts": [],
+          "validated_candidate": null,
+          "walk": {
+            "attempted": false,
+            "reason": "NO_VALIDATED_RULE",
+            "novel_hits": 0
+          }
+        },
+        {
+          "training_first_proposal": {
+            "hits": 17,
+            "returned": 17,
+            "expected": 17,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_first_proposal": {
+            "hits": 17,
+            "returned": 17,
+            "expected": 17,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "first_proposal_rule": {
+            "format": "html",
+            "rule": {
+              "host": "www.yu.ac.kr",
+              "prefix": "/graduate/community/notice.do",
+              "suffix": null,
+              "query_key": "articleNo"
+            }
+          },
+          "holdout_first_proposal_error": null,
+          "novel_holdout_first_proposal": {
+            "hits": 10,
+            "expected": 10
+          },
+          "pinned_holdout_first_proposal": {
+            "hits": 7,
+            "expected": 7
+          },
+          "proposal_misses_on_training": [],
+          "proposal_misses_on_holdout": [],
+          "validated": true,
+          "diagnosis": "VALIDATED",
+          "validation_attempts": [
+            {
+              "version": "84d40c047b9f04dd864d",
+              "rule": {
+                "format": "html",
+                "rule": {
+                  "host": "www.yu.ac.kr",
+                  "prefix": "/graduate/community/notice.do",
+                  "suffix": null,
+                  "query_key": "articleNo"
+                }
+              },
+              "passed": true,
+              "expected": 17,
+              "returned": 17,
+              "precision_hits": 17,
+              "novel_holdout_rows": 10
+            }
+          ],
+          "validated_candidate": {
+            "activated": false,
+            "version": "84d40c047b9f04dd864d",
+            "rule": {
+              "format": "html",
+              "rule": {
+                "host": "www.yu.ac.kr",
+                "prefix": "/graduate/community/notice.do",
+                "suffix": null,
+                "query_key": "articleNo"
+              }
+            },
+            "training_sha256": "58415f7f9454ee6fd5b24498d9d573edf613a1d03c7bd72c9c2f23beb08d903b",
+            "holdout_sha256": "cfee3de700b263802928b36433a5da745da7260f4498bf3b577630507ceccd51",
+            "labels_sha256": "6693e2c2991844fa4e43a7ad489ff08d91ccb8adf51f1d454b1eafe2dd6548eb"
+          },
+          "walk": {
+            "attempted": true,
+            "requests": [
+              "https://www.yu.ac.kr/graduate/community/notice.do"
+            ],
+            "pages_parsed": 1,
+            "reached_holdout": false,
+            "status": "PARTIAL",
+            "end_reason": "terminal_unproven",
+            "novel_hits": 0
+          }
+        }
+      ],
+      "summary": {
+        "universities": 2,
+        "universities_passing_holdout": 1,
+        "first_proposal_micro": {
+          "hits": 27,
+          "returned": 27,
+          "expected": 27,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 17,
+          "returned": 17,
+          "expected": 27,
+          "precision": 1.0,
+          "recall": 0.62963
+        },
+        "holdout_rows_on_validated_boards": 17,
+        "novel_publications_on_holdouts": 20,
+        "walk_attempted": 1,
+        "walk_reached_holdout": 0,
+        "walk_reached_correct_novel_publications": 0
+      }
+    }
+  }
+}

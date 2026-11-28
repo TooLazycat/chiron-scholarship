@@ -1,0 +1,72 @@
+{
+  "comparison": "Inha date_context_text + extract_date_roles, then CHIRON v0.1 _inha_date, applied offline to the same reconstructed markup",
+  "chiron_commit": "27aa957",
+  "inha_commit": "3b8a35b",
+  "chiron_legacy_sha256": "4a8c59e71db6e2a260080ce47cf3271358e05758527deaeba323785e8d828d99",
+  "inha_parser_sha256": "c5cb2583d47af0c3c7e1881102cfb4fb332b2d0d7ba3e56007a7ca63ca625e55",
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "per_specimen_calls": 1,
+  "per_specimen_latency_ms": {
+    "p50": 0.2904,
+    "p95": 3.3193
+  },
+  "predictions": {
+    "last-hallym": {
+      "input_sha256": "f248787a2bdae08e80bafde725bff50d979aa1c15e1c7859792c8e14ee40a9c0",
+      "value": "2026-11-22T14:59:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "last-seongnam": {
+      "input_sha256": "d34559d3aa6d2bf19164c9cbe5863aadf3e0ed7b79c24742a7646db90cfcfd43",
+      "value": "2026-10-26T01:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "last-yonsei": {
+      "input_sha256": "ca0468ed0e4031e6fcfd502097a178904d8d9668b58e80bf9d8bb530541d33f5",
+      "value": "2026-11-12T09:00:00+00:00",
+      "precision": "datetime",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "last-exhibition": {
+      "input_sha256": "4c4f3b2e6ed10ae30e91bb4af132f61ef2e202d8b2aacdb64d1aa0945c7b9036",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "last-hanyang": {
+      "input_sha256": "858170160bfb10749e744c15f83de1c67ac4b04b18af73e0ee98c53794ccd672",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    },
+    "last-kisdi": {
+      "input_sha256": "ff03e0aa535ccec0df2e6550f7a52f74c84e410144772a0aa74b57a18417d9ed",
+      "value": "2026-12-04",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "last-worldjob": {
+      "input_sha256": "5dcb8b322854af2bcf7c7c098b6bd09a7ed28cffd8894ed6a1a15adbd18d26ef",
+      "value": "2026-11-23",
+      "precision": "date",
+      "status": "VERIFIED",
+      "quote_matches_input": true
+    },
+    "last-kicox": {
+      "input_sha256": "5e83e52f200a1d6b94dc8492a560d1bebc483191f274248c06fae79ed35ee78a",
+      "value": null,
+      "precision": null,
+      "status": null,
+      "quote_matches_input": false
+    }
+  }
+}

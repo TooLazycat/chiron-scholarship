@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T06:55:09Z",
+  "sample_unit": "One named board/listing section per university. A pass requires visible listing publication date and heading/title/date on a distinct official detail page. Full pagination, detail corpus, uniqueness across departments, CHIRON network, recovery and human review are outside this metric.",
+  "retry_policy": "One primary official board. Alternate same-institution public routes may be inspected if rendering or access fails. No sign-in or restrictions bypassed.",
+  "rows": [
+    {
+      "school": "아주대학교",
+      "institution_domain": "ajou.ac.kr",
+      "scope": "교내 공지사항",
+      "board_url": "https://www.ajou.ac.kr/kr/ajou/notice.do",
+      "mode": "public_web_reader",
+      "status": "WEB_TIMEOUT",
+      "detail_pairs": 0,
+      "direct_chiron_https": false,
+      "other_observations": [
+        {
+          "url": "https://chem.ajou.ac.kr/chem/board/notice.do",
+          "status": "WEB_TIMEOUT"
+        },
+        {
+          "url": "https://icee.ajou.ac.kr/icee/board/notice.do",
+          "status": "WEB_TIMEOUT"
+        }
+      ]
+    },
+    {
+      "school": "이화여자대학교",
+      "institution_domain": "ewha.ac.kr",
+      "scope": "뉴스센터 공지사항",
+      "board_url": "https://www.ewha.ac.kr/ewha/news/notice.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "서강대학교",
+      "institution_domain": "sogang.ac.kr",
+      "scope": "공과대학 일반공지",
+      "board_url": "https://eng.sogang.ac.kr/board/notice",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "성균관대학교",
+      "institution_domain": "skku.edu",
+      "scope": "학부대학 통합게시판",
+      "board_url": "https://skb.skku.edu/hakbu/notice.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "숙명여자대학교",
+      "institution_domain": "sookmyung.ac.kr",
+      "scope": "주요공지",
+      "board_url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "동국대학교",
+      "institution_domain": "dongguk.edu",
+      "scope": "일반대학원 일반공지",
+      "board_url": "https://gs.dongguk.edu/article/general/list",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 6,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "서울시립대학교",
+      "institution_domain": "uos.ac.kr",
+      "scope": "입학처 홈페이지 공지사항 영역",
+      "board_url": "https://www.uos.ac.kr/admissionNew/main.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 2,
+      "direct_chiron_https": false,
+      "other_observations": [
+        {
+          "url": "https://campustown.uos.ac.kr/community/notice",
+          "status": "NO_ITEM_IN_WEB_READER"
+        }
+      ]
+    },
+    {
+      "school": "서울과학기술대학교",
+      "institution_domain": "seoultech.ac.kr",
+      "scope": "대학공지사항",
+      "board_url": "https://www.seoultech.ac.kr/service/info/notice/",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "광운대학교",
+      "institution_domain": "kw.ac.kr",
+      "scope": "학생 공지사항",
+      "board_url": "https://www.kw.ac.kr/ko/life/notice.jsp?MaxRows=10&searchKey=1&searchVal=&srCategoryId=2&tpage=1",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 1,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "가천대학교",
+      "institution_domain": "gachon.ac.kr",
+      "scope": "학생소식",
+      "board_url": "https://www.gachon.ac.kr/kor/1175/subview.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 1,
+      "direct_chiron_https": false,
+      "other_observations": [
+        {
+          "url": "https://www.gachon.ac.kr/bbs/kor/479/artclList.do",
+          "status": "ERROR_NOTICE_PAGE"
+        }
+      ]
+    },
+    {
+      "school": "인천대학교",
+      "institution_domain": "inu.ac.kr",
+      "scope": "동북아국제통상물류학부 공지",
+      "board_url": "https://www.inu.ac.kr/bbs/nas/1830/artclList.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 1,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "경희대학교",
+      "institution_domain": "khu.ac.kr",
+      "scope": "본부 공지사항",
+      "board_url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/list.do?menuNo=200316",
+      "mode": "public_web_reader",
+      "status": "LIST_ONLY",
+      "detail_pairs": 0,
+      "direct_chiron_https": false,
+      "sample_listing_title": "[공통] 2026년 대학혁신지원사업 학생참여 수기공모전 개최(~12.06.)",
+      "sample_listing_date": "2026-11-26"
+    },
+    {
+      "school": "강원대학교",
+      "institution_domain": "kangwon.ac.kr",
+      "scope": "일반공지",
+      "board_url": "https://www.kangwon.ac.kr/ko/bbs/504/list.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 1,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "충남대학교",
+      "institution_domain": "cnu.ac.kr",
+      "scope": "지질환경과학과 공지사항",
+      "board_url": "https://geo.cnu.ac.kr/notice/",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "충북대학교",
+      "institution_domain": "chungbuk.ac.kr",
+      "scope": "일반대학원 커뮤니티 공지",
+      "board_url": "https://graduate.chungbuk.ac.kr/home/sub.php?menukey=10850",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 1,
+      "direct_chiron_https": false,
+      "other_observations": [
+        {
+          "url": "https://chungbuk.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=813",
+          "status": "LIST_ROWS_NOT_VERIFIED_ON_FIRST_ROUTE"
+        }
+      ]
+    },
+    {
+      "school": "전남대학교",
+      "institution_domain": "jnu.ac.kr",
+      "scope": "신소재공학부 학부공지",
+      "board_url": "https://mse.jnu.ac.kr/mse/16863/subview.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "전북대학교",
+      "institution_domain": "jbnu.ac.kr",
+      "scope": "정보혁신처 공지사항",
+      "board_url": "https://its.jbnu.ac.kr/its/9217/subview.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "경상국립대학교",
+      "institution_domain": "gnu.ac.kr",
+      "scope": "학사 공지",
+      "board_url": "https://www.gnu.ac.kr/main/na/ntt/selectNttList.do?bbsId=1029&mi=1127",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 1,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "부산대학교",
+      "institution_domain": "pusan.ac.kr",
+      "scope": "대기환경과학과 공지사항",
+      "board_url": "https://atmos.pusan.ac.kr/atmos/4950/subview.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "국립부경대학교",
+      "institution_domain": "pknu.ac.kr",
+      "scope": "공과대학 공지사항",
+      "board_url": "https://coe.pknu.ac.kr/?menucode=0406010000&mode=1&page=1",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "제주대학교",
+      "institution_domain": "jejunu.ac.kr",
+      "scope": "행사 전체공지",
+      "board_url": "https://www.jejunu.ac.kr/ara/noticesurvey/outEvent/allnotice.htm",
+      "mode": "public_web_reader",
+      "status": "WEB_TIMEOUT",
+      "detail_pairs": 0,
+      "direct_chiron_https": false,
+      "other_observations": [
+        {
+          "url": "https://cms.jejunu.ac.kr/ara/noticesurvey/outEvent.htm",
+          "status": "WEB_TIMEOUT"
+        },
+        {
+          "url": "https://abeek.jejunu.ac.kr/abeek/news/notice.htm?_layout=playout&_view=print",
+          "status": "WEB_TIMEOUT"
+        }
+      ]
+    },
+    {
+      "school": "영남대학교",
+      "institution_domain": "yu.ac.kr",
+      "scope": "일반대학원 공지사항",
+      "board_url": "https://www.yu.ac.kr/graduate/community/notice.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "한경국립대학교",
+      "institution_domain": "hknu.ac.kr",
+      "scope": "산학협력단 공지사항",
+      "board_url": "https://www.hknu.ac.kr/sanhak/2981/subview.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "상명대학교",
+      "institution_domain": "smu.ac.kr",
+      "scope": "의사소통능력개발센터 통합공지",
+      "board_url": "https://smubiz.smu.ac.kr/stcenter/board/sm_notice.do",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    },
+    {
+      "school": "경북대학교",
+      "institution_domain": "knu.ac.kr",
+      "scope": "컴퓨터학부 학부 공지사항",
+      "board_url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+      "mode": "public_web_reader",
+      "status": "LIST_AND_DETAIL_TITLE_DATE",
+      "detail_pairs": 7,
+      "direct_chiron_https": false
+    }
+  ]
+}

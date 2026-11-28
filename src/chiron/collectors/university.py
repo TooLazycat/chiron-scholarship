@@ -14,6 +14,9 @@ def candidates(path: Path, *, encoding: str = "utf-8-sig") -> dict:
         reader = csv.DictReader(handle)
         if not HEADERS.issubset(reader.fieldnames or []):
             raise ValueError("University CSV does not contain the required official headers")
+        member_catalog = {"registry_source", "source_homepage", "status"}.issubset(
+            reader.fieldnames or []
+        )
         schools = {}
         unconfirmed = []
         for entry in reader:
@@ -21,7 +24,10 @@ def candidates(path: Path, *, encoding: str = "utf-8-sig") -> dict:
             campus, school_type = entry["본분교구분명"].strip(), entry["학교구분명"].strip()
             if (
                 not name
-                or campus not in {"본교", "본교/캠퍼스"}
+                or (
+                    campus not in {"본교", "본교/캠퍼스"}
+                    and not (member_catalog and campus == "미확인")
+                )
                 or school_type not in FOUR_YEAR_TYPES
             ):
                 continue
@@ -34,9 +40,17 @@ def candidates(path: Path, *, encoding: str = "utf-8-sig") -> dict:
                 "name": name,
                 "region": region,
                 "type": school_type,
-                "registry_source": CATALOG,
+                "registry_source": public_url(entry["registry_source"])
+                if member_catalog
+                else CATALOG,
                 "status": "CANDIDATE",
-                "selection": "main campus",
+                "campus": campus,
+                "english_name": entry.get("학교 영문명") or entry.get("영문명") or None,
+                "enrollment": entry.get("재학생수") or None,
+                "checked_at": entry.get("checked_at") or entry.get("데이터기준일자") or None,
+                "selection": "listed association member" if member_catalog else "main campus",
+                "original_homepage": entry.get("source_homepage") or entry.get("홈페이지주소"),
+                "establishment": entry.get("설립형태구분명") or entry.get("설립구분") or None,
             }
             try:
                 homepage = public_url(site)

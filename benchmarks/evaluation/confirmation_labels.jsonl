@@ -1,0 +1,8 @@
+{"id":"last-hallym","kind":"datetime","expected":"2026-11-22T23:59:00+09:00","scope":"initial student application"}
+{"id":"last-seongnam","kind":"conditional","expected":null,"scope":"first come; no fixed application end"}
+{"id":"last-yonsei","kind":"datetime","expected":"2026-11-12T18:00:00+09:00","scope":"student application; not the later selection"}
+{"id":"last-exhibition","kind":"not_applicable","expected":null,"scope":"viewing a winners' exhibition; no application"}
+{"id":"last-hanyang","kind":"not_applicable","expected":null,"scope":"facilities interruption"}
+{"id":"last-kisdi","kind":"date","expected":"2026-12-04","scope":"visible fixed day, no clock in the page's field"}
+{"id":"last-worldjob","kind":"date","expected":"2026-11-23","scope":"visible application end; anticipated hiring date is distinct"}
+{"id":"last-kicox","kind":"datetime","expected":"2026-11-16T18:00:00+09:00","scope":"application cutoff in the official support portal's reproduction"}

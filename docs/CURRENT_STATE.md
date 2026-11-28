@@ -24,3 +24,7 @@
 | Firecrawl | 웹 연구, 추출 및 사용량 기반 요금 | 유료 API 없이 현재 범위의 검증을 진행했습니다. [Agent 문서](https://docs.firecrawl.dev/features/agent), [요금](https://www.firecrawl.dev/pricing) |
 
 차별화 가설은 사이트를 몇 개 등록했는지가 아니라 새 출처의 수집 규칙이 독립 검증을 통과하고, 실제 공고를 사용자 경험과 연결하여 근거를 재현할 수 있다는 점에 둡니다. 상용 서비스와 동일 조건의 성능 실험은 [후속 로드맵](../ROADMAP.md)에 있습니다.
+
+## v0.2.0rc1 현황
+
+기존 시스템과 경쟁 기능의 출발점은 위에 기록했습니다. 현재 기능, 독립 평가와 환경 제한은 [RC 상태 보고서](RELEASE-0.2.0rc1.md)를 기준으로 합니다. 규칙 비교의 학습 및 검증 학교와 페이지는 [실측 표본](../benchmarks/fieldwork/README.md)에 기록했습니다.

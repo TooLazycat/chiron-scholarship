@@ -1,0 +1,21 @@
+{
+  "code_commit": "c0797889c8d57d3aefec724bdd81df42dc1a04a3",
+  "archived_core_sha256": "3cb5db8cf99b6df2c6e30ba8a96c5256b44afd2f8954ba5dde5e761eaaee1ca2",
+  "release_core_sha256": "75f48a038c286d232e143da369908e0afd4b4cb3eb4e3d23dbfb47b667c432fe",
+  "panels": {
+    "after_diagnosis": {
+      "historical_report": "board_rules_after_diagnosis.json",
+      "archived_report_sha256": "09bc8c0b0681beb6d46b95f5351cbf0f4b982394dbfc5716110911f466171eab",
+      "release_replay_sha256": "7848be5c648ab0013c076d107acc132c7a26cadbf62dd0a6701a981b92b9da5f",
+      "input_sha256": "cd6b944719a298230ed896e500885249bff854e647f90d1392c320d3116ee2f6",
+      "equals_archived_except_v020_core_hash": true
+    },
+    "independent_confirmation": {
+      "historical_report": "board_confirmation_results.json",
+      "archived_report_sha256": "a493cedd369e2714fa9f992330e3cf24ff5e15ce882a2100b044304c90e1b9aa",
+      "release_replay_sha256": "79e8c58ea915ca8927b31e505ae4967c7b3ad26a5c5a85103dd926a6892e8ce8",
+      "input_sha256": "c8be9bb66bdd1a0e3d008996719707cc8eb1d89faff853844f72d1bea108a38b",
+      "equals_archived_except_v020_core_hash": true
+    }
+  }
+}

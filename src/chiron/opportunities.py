@@ -15,6 +15,7 @@ from .core import (
     digest,
     identifier,
     json_text,
+    now,
 )
 from .infrastructure import Database
 
@@ -32,16 +33,74 @@ class OpportunityStore:
         self.db = Database(data_dir, "public")
 
     @staticmethod
-    def _register(connection, source: Source) -> None:
+    def _source_scope(source: Source) -> tuple:
+        return (
+            source.listing_url,
+            source.official,
+            frozenset(source.approved_hosts),
+            source.kind,
+            source.institution_id,
+            source.adapter,
+            tuple(source.navigation_query_keys),
+        )
+
+    @staticmethod
+    def _register(connection, source: Source, *, fixture: bool = False) -> None:
+        config = json_text(asdict(source))
+        old = connection.execute("SELECT config FROM sources WHERE id=?", (source.id,)).fetchone()
+        if old and old[0] == config:
+            return
+        if old:
+            before = Source(**json.loads(old[0]))
+            if (
+                fixture
+                and before != source
+                and connection.execute(
+                    "SELECT 1 FROM scans WHERE source_id=? AND json_extract(report,'$.mode') IN ('live','live_snapshot') "
+                    "UNION ALL SELECT 1 FROM rules WHERE source_id=? AND json_extract(report,'$.mode') IN ('live','live_snapshot') LIMIT 1",
+                    (source.id, source.id),
+                ).fetchone()
+            ):
+                raise ChironError(
+                    "RULE_VALIDATION_MODE", "A fixture cannot change real source settings"
+                )
+            if OpportunityStore._source_scope(before) != OpportunityStore._source_scope(source):
+                active = connection.execute(
+                    "SELECT version FROM active_rules WHERE source_id=?", (source.id,)
+                ).fetchone()
+                if active:
+                    OpportunityStore._rule_event(
+                        connection,
+                        source.id,
+                        active[0],
+                        "DEGRADED",
+                        {"reason": "SOURCE_SCOPE_CHANGED"},
+                    )
         connection.execute(
             "INSERT INTO sources VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET config=excluded.config",
-            (source.id, json_text(asdict(source))),
+            (source.id, config),
         )
 
     def register(self, sources: list[Source]) -> None:
         with self.db.transaction(write=True) as connection:
             for source in sources:
                 self._register(connection, source)
+
+    def register_missing(self, sources: list[Source]) -> dict:
+        with self.db.transaction(write=True) as connection:
+            return self.register_missing_in_transaction(connection, sources)
+
+    @staticmethod
+    def register_missing_in_transaction(connection, sources: list[Source]) -> dict:
+        count = connection.executemany(
+            "INSERT OR IGNORE INTO sources VALUES(?,?)",
+            [(source.id, json_text(asdict(source))) for source in sources],
+        ).rowcount
+        return {
+            "registry_rows": len(sources),
+            "inserted": count,
+            "already_present": len(sources) - count,
+        }
 
     def source(self, source_id: str) -> Source:
         with self.db.transaction() as connection:
@@ -53,24 +112,8 @@ class OpportunityStore:
         return Source(**json.loads(row["config"]))
 
     def apply(self, scans: list[Scan]) -> list[dict]:
-        results = []
         with self.db.transaction(write=True) as connection:
-            for scan in scans:
-                self._register(connection, scan.source)
-                coverage = scan.coverage()
-                run_id = digest(
-                    json_text(
-                        [scan.source.id, coverage, [asdict(record) for record in scan.records]]
-                    )
-                )[:32]
-                inserted = connection.execute(
-                    "INSERT OR IGNORE INTO scans VALUES (?, ?, ?, ?)",
-                    (run_id, scan.source.id, scan.observed_at, json_text(coverage)),
-                ).rowcount
-                if inserted:
-                    for record in scan.records:
-                        self._upsert(connection, scan, record)
-                results.append({"run_id": run_id, "source_id": scan.source.id, **coverage})
+            results = self.apply_in_transaction(connection, scans)
         for result in results:
             LOG.info(
                 "scan=%s source=%s status=%s",
@@ -78,6 +121,25 @@ class OpportunityStore:
                 result["source_id"],
                 result["status"],
             )
+        return results
+
+    def apply_in_transaction(self, connection, scans: list[Scan]) -> list[dict]:
+        """Store scans using the caller's public write transaction."""
+        results = []
+        for scan in scans:
+            self._register(connection, scan.source, fixture=scan.mode == "fixture")
+            coverage = scan.coverage()
+            run_id = digest(
+                json_text([scan.source.id, coverage, [record.storage() for record in scan.records]])
+            )[:32]
+            inserted = connection.execute(
+                "INSERT OR IGNORE INTO scans VALUES (?, ?, ?, ?)",
+                (run_id, scan.source.id, scan.observed_at, json_text(coverage)),
+            ).rowcount
+            if inserted:
+                for record in scan.records:
+                    self._upsert(connection, scan, record)
+            results.append({"run_id": run_id, "source_id": scan.source.id, **coverage})
         return results
 
     @staticmethod
@@ -120,8 +182,36 @@ class OpportunityStore:
         field_times = {field: scan.observed_at for field in current}
         if old:
             prior = Record.load(old["record"])
+            official_dates = {
+                name
+                for name in ("deadline_at", "deadline_mode", "application_schedule")
+                if (claim := current.get(name))
+                and claim.status == EvidenceStatus.VERIFIED
+                and source.owns(claim.url)
+            }
             for field, evidence in prior.evidence.items():
                 incoming = current.get(field)
+                if not incoming and (
+                    (
+                        field == "deadline_at"
+                        and official_dates & {"deadline_mode", "application_schedule"}
+                    )
+                    or (
+                        field in {"deadline_mode", "application_schedule"}
+                        and "deadline_at" in official_dates
+                    )
+                    or (
+                        field.startswith("deadline_at_alternative_")
+                        and "deadline_at" in official_dates
+                    )
+                ):
+                    continue
+                if (
+                    incoming
+                    and incoming.status == EvidenceStatus.CONFLICT
+                    and source.owns(incoming.url)
+                ):
+                    continue
                 if not incoming or EVIDENCE_RANK[incoming.status] < EVIDENCE_RANK[evidence.status]:
                     current[field] = evidence
                     field_times[field] = old["field_times"][field]
@@ -135,8 +225,9 @@ class OpportunityStore:
                 )
             if not record.questions:
                 record = replace(record, questions=prior.questions)
-        record_data = asdict(replace(record, evidence=current))
-        changed = old is None or json_text(old["record"]) != json_text(record_data)
+        record_data = replace(record, evidence=current).storage()
+        # Older records predate optional evidence members. Compare their current domain form.
+        changed = old is None or json_text(prior.storage()) != json_text(record_data)
         version = (previous["version"] if previous else 0) + int(changed)
         observation = json_text(
             {
@@ -187,12 +278,34 @@ class OpportunityStore:
                 "SELECT json_extract(s.config,'$.institution_id') FROM sources s "
                 "JOIN active_rules a ON a.source_id=s.id JOIN rules r ON r.source_id=a.source_id AND r.version=a.version "
                 "WHERE json_extract(r.report,'$.mode') IN ('live','live_snapshot') "
+                "AND (SELECT state FROM rule_events e WHERE e.source_id=a.source_id AND e.version=a.version "
+                "ORDER BY e.id DESC LIMIT 1)='ACTIVE' "
                 "AND json_extract(s.config,'$.enabled') = 1"
             )
             if row[0]
         }
         return {
             "universities_with_validated_rules": len(validated),
+            "catalog_candidates": connection.execute(
+                "SELECT count(*) FROM university_candidates"
+            ).fetchone()[0],
+            "stored_unique_opportunities": connection.execute(
+                "SELECT count(*) FROM opportunities"
+            ).fetchone()[0],
+            "universities_with_direct_engine_details": len(
+                {
+                    row[0]
+                    for row in connection.execute(
+                        "SELECT DISTINCT json_extract(s.config,'$.institution_id') FROM scans r "
+                        "JOIN sources s ON s.id=r.source_id "
+                        "WHERE json_extract(r.report,'$.mode')='live' AND json_type(r.report,'$.stages')='object' "
+                        "AND json_extract(r.report,'$.listing_parsed')=1 "
+                        "AND json_extract(r.report,'$.details_checked')>0 "
+                        "AND json_extract(s.config,'$.official')=1"
+                    )
+                    if row[0]
+                }
+            ),
             "registered_sources": len(sources),
             "enabled_sources": sum(source["enabled"] for source in sources),
             "attempted_sources": sum(bool(source["run_id"]) for source in sources),
@@ -205,6 +318,40 @@ class OpportunityStore:
     def coverage(self) -> dict:
         with self.db.transaction() as connection:
             return self._coverage(connection)
+
+    def source_status(self, source_id: str, *, limit: int = 10) -> dict:
+        source = self.source(identifier(source_id))
+        if type(limit) is not int or not 1 <= limit <= 50:
+            raise ValueError("Limit must be 1–50")
+        with self.db.transaction() as connection:
+            rows = connection.execute(
+                "SELECT id,report FROM scans WHERE source_id=? ORDER BY observed_at DESC,rowid DESC LIMIT ?",
+                (source_id, limit + 1),
+            ).fetchall()
+        runs = [{"run_id": row["id"], **json.loads(row["report"])} for row in rows[:limit]]
+        return {
+            "source": asdict(source),
+            "latest_status": runs[0]["status"] if runs else "UNVERIFIED",
+            "recent_scans": runs,
+            "history_truncated": len(rows) > limit,
+        }
+
+    def list_sources(self, *, limit: int = 50, offset: int = 0) -> dict:
+        if (
+            type(limit) is not int
+            or not 1 <= limit <= 100
+            or type(offset) is not int
+            or not 0 <= offset <= 100000
+        ):
+            raise ValueError("Invalid source list bounds")
+        with self.db.transaction() as connection:
+            rows = connection.execute(
+                "SELECT config FROM sources ORDER BY id LIMIT ? OFFSET ?", (limit + 1, offset)
+            ).fetchall()
+        return {
+            "sources": [json.loads(row[0]) for row in rows[:limit]],
+            "next_offset": offset + limit if len(rows) > limit else None,
+        }
 
     def search(
         self,
@@ -333,18 +480,172 @@ class OpportunityStore:
         self, source: Source, version: str, rule: dict, report: dict, parent: str | None = None
     ) -> None:
         with self.db.transaction(write=True) as connection:
-            self._register(connection, source)
+            self._register(connection, source, fixture=report.get("mode") == "fixture")
+            self._save_rule(connection, source, version, rule, report, parent)
+
+    def _save_rule(self, connection, source, version, rule, report, parent):
+        inserted = connection.execute(
+            "INSERT OR IGNORE INTO rules VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                source.id,
+                version,
+                json_text(rule),
+                json_text(report),
+                parent,
+                "validated" if report["passed"] else "rejected",
+            ),
+        ).rowcount
+        if inserted:
             connection.execute(
-                "INSERT OR IGNORE INTO rules VALUES (?, ?, ?, ?, ?, ?)",
-                (
-                    source.id,
-                    version,
-                    json_text(rule),
-                    json_text(report),
-                    parent,
-                    "validated" if report["passed"] else "rejected",
-                ),
+                "INSERT INTO rule_source_scopes VALUES(?,?,?)",
+                (source.id, version, json_text(asdict(source))),
             )
+            self._rule_event(
+                connection, source.id, version, "VALIDATED" if report["passed"] else "REJECTED"
+            )
+
+    def commit_repair_candidate(
+        self, connection, source, *, expected_active, candidate, activate
+    ) -> str:
+        """Commit a worker-validated replacement on its existing lease transaction."""
+        version = identifier(candidate["version"])
+        current = connection.execute(
+            "SELECT s.config,r.report,b.source_config FROM active_rules a JOIN sources s ON s.id=a.source_id "
+            "JOIN rules r ON (r.source_id,r.version)=(a.source_id,a.version) "
+            "JOIN rule_source_scopes b ON (b.source_id,b.version)=(r.source_id,r.version) "
+            "WHERE a.source_id=? AND a.version=?",
+            (source.id, expected_active),
+        ).fetchone()
+        if not current or self._source_scope(source) != self._source_scope(
+            Source(**json.loads(current["config"]))
+        ):
+            raise ChironError(
+                "VERSION_CONFLICT", "Source settings or active version changed during repair"
+            )
+        if self._source_scope(source) != self._source_scope(
+            Source(**json.loads(current["source_config"]))
+        ):
+            raise ChironError(
+                "RULE_SCOPE_CHANGED", "Revalidate the changed source outside automatic repair"
+            )
+        count = candidate.get("expected")
+        if (
+            type(activate) is not bool
+            or candidate.get("passed") is not True
+            or type(count) is not int
+            or count < 2
+            or count != candidate.get("returned")
+            or count != candidate.get("precision_hits")
+            or not candidate.get("novel_holdout_rows")
+            or candidate.get("scope") != source.collection_scope()
+            or not candidate.get("training_sha256")
+            or not candidate.get("holdout_sha256")
+            or candidate["training_sha256"] == candidate["holdout_sha256"]
+            or candidate.get("training_url") == candidate.get("holdout_url")
+            or expected_active == version
+        ):
+            raise ChironError(
+                "RULE_UNVALIDATED", "Replacement lacks an independent passing validation"
+            )
+        if candidate.get("mode") not in {"live", "live_snapshot", "fixture"} or (
+            json.loads(current["report"]).get("mode") in {"live", "live_snapshot"}
+            and candidate.get("mode") == "fixture"
+        ):
+            raise ChironError(
+                "RULE_UNVALIDATED", "Synthetic repair cannot change a real source rule"
+            )
+        existing = connection.execute(
+            "SELECT state,config FROM rules WHERE source_id=? AND version=?", (source.id, version)
+        ).fetchone()
+        if existing and (
+            existing["state"] != "validated" or existing["config"] != json_text(candidate["rule"])
+        ):
+            raise ChironError("VERSION_CONFLICT", "A different rule already uses this revision")
+        if not existing:
+            self._rule_event(connection, source.id, version, "DRAFT", {"parent": expected_active})
+            self._rule_event(connection, source.id, version, "TESTING")
+            self._save_rule(
+                connection,
+                source,
+                version,
+                candidate["rule"],
+                {k: v for k, v in candidate.items() if k not in {"rule", "version"}},
+                expected_active,
+            )
+        if activate:
+            self._rule_event(connection, source.id, expected_active, "DEPRECATED")
+            connection.execute(
+                "UPDATE active_rules SET version=? WHERE source_id=? AND version=?",
+                (version, source.id, expected_active),
+            )
+            self._rule_event(
+                connection,
+                source.id,
+                version,
+                "ACTIVE",
+                {"previous": expected_active, "policy": "activate_validated"},
+            )
+        return version
+
+    @staticmethod
+    def _rule_event(connection, source_id, version, state, detail=None) -> None:
+        connection.execute(
+            "INSERT INTO rule_events(source_id,version,state,recorded_at,detail) VALUES(?,?,?,?,?)",
+            (source_id, version, state, now(), json_text(detail or {})),
+        )
+
+    def start_rule(
+        self, source: Source, version: str, config: dict, parent: str | None = None
+    ) -> None:
+        identifier(version)
+        with self.db.transaction(write=True) as connection:
+            connection.execute(
+                "INSERT OR IGNORE INTO sources VALUES(?,?)", (source.id, json_text(asdict(source)))
+            )
+            exists = connection.execute(
+                "SELECT 1 FROM rule_events WHERE source_id=? AND version=? LIMIT 1",
+                (source.id, version),
+            ).fetchone()
+            if not exists:
+                self._rule_event(
+                    connection, source.id, version, "DRAFT", {"config": config, "parent": parent}
+                )
+                self._rule_event(connection, source.id, version, "TESTING")
+
+    def rule_history(self, source_id: str, *, limit: int = 100) -> dict:
+        if type(limit) is not int or not 1 <= limit <= 200:
+            raise ValueError("Limit must be 1–200")
+        self.source(source_id)
+        with self.db.transaction() as connection:
+            rows = connection.execute(
+                "SELECT version,state,recorded_at,detail FROM rule_events WHERE source_id=? ORDER BY id DESC LIMIT ?",
+                (source_id, limit + 1),
+            ).fetchall()
+        return {
+            "source_id": source_id,
+            "truncated": len(rows) > limit,
+            "events": [dict(row) | {"detail": json.loads(row["detail"])} for row in rows[:limit]],
+        }
+
+    def mark_rule(self, source_id: str, version: str, state: str) -> None:
+        if state not in {"DEGRADED", "DEPRECATED"}:
+            raise ValueError("Expected a degraded or deprecated rule")
+        with self.db.transaction(write=True) as connection:
+            active = connection.execute(
+                "SELECT version FROM active_rules WHERE source_id=?", (source_id,)
+            ).fetchone()
+            if not active or active["version"] != version:
+                raise ChironError("VERSION_CONFLICT", "Active rule changed during diagnosis")
+            last = connection.execute(
+                "SELECT state FROM rule_events WHERE source_id=? AND version=? ORDER BY id DESC LIMIT 1",
+                (source_id, version),
+            ).fetchone()
+            if not last or last["state"] != state:
+                self._rule_event(connection, source_id, version, state)
+            if state == "DEPRECATED":
+                connection.execute(
+                    "DELETE FROM active_rules WHERE source_id=? AND version=?", (source_id, version)
+                )
 
     def rule(self, source_id: str, version: str | None = None) -> dict:
         with self.db.transaction() as connection:
@@ -359,26 +660,85 @@ class OpportunityStore:
                     "SELECT * FROM rules WHERE source_id=? AND version=?",
                     (source_id, version),
                 ).fetchone()
+            last = (
+                None
+                if not row
+                else connection.execute(
+                    "SELECT state FROM rule_events WHERE source_id=? AND version=? ORDER BY id DESC LIMIT 1",
+                    (source_id, row["version"]),
+                ).fetchone()
+            )
         if not row:
             raise ChironError("NOT_FOUND", "Rule version not found")
         return dict(row) | {
             "config": json.loads(row["config"]),
             "report": json.loads(row["report"]),
+            "lifecycle_state": last["state"] if last else row["state"].upper(),
         }
 
     def activate_rule(self, source_id: str, version: str, *, frozen: bool = False) -> dict:
+        return self._switch_rule(source_id, version, frozen=frozen, rollback_from=None)
+
+    def rollback_rule(
+        self, source_id: str, version: str, *, expected_active: str, frozen: bool = False
+    ) -> dict:
+        identifier(expected_active)
+        return self._switch_rule(source_id, version, frozen=frozen, rollback_from=expected_active)
+
+    def _switch_rule(
+        self, source_id: str, version: str, *, frozen: bool, rollback_from: str | None
+    ) -> dict:
         if frozen:
             raise ChironError("FROZEN", "Rule changes are disabled in freeze mode")
         with self.db.transaction(write=True) as connection:
             row = connection.execute(
-                "SELECT state FROM rules WHERE source_id=? AND version=?",
+                "SELECT r.state,r.report,b.source_config,s.config FROM rules r JOIN sources s ON s.id=r.source_id "
+                "JOIN rule_source_scopes b USING(source_id,version) WHERE r.source_id=? AND r.version=?",
                 (source_id, version),
             ).fetchone()
             if not row or row["state"] != "validated":
                 raise ChironError("RULE_UNVALIDATED", "Only independently validated rules may run")
-            connection.execute(
-                "INSERT INTO active_rules VALUES (?, ?) ON CONFLICT(source_id) DO UPDATE "
-                "SET version=excluded.version",
-                (source_id, version),
-            )
+            if self._source_scope(Source(**json.loads(row["source_config"]))) != self._source_scope(
+                Source(**json.loads(row["config"]))
+            ):
+                raise ChironError(
+                    "RULE_SCOPE_CHANGED", "Revalidate the rule against the current source settings"
+                )
+            current = connection.execute(
+                "SELECT a.version,r.report FROM active_rules a JOIN rules r USING(source_id,version) "
+                "WHERE a.source_id=?",
+                (source_id,),
+            ).fetchone()
+            old = current["version"] if current else None
+            if (
+                current
+                and json.loads(current["report"]).get("mode") in {"live", "live_snapshot"}
+                and json.loads(row["report"]).get("mode") == "fixture"
+            ):
+                raise ChironError(
+                    "RULE_VALIDATION_MODE", "A fixture cannot replace a real source rule"
+                )
+            if rollback_from is not None:
+                if old != rollback_from or old == version:
+                    raise ChironError(
+                        "VERSION_CONFLICT",
+                        "Current active version differs from the rollback request",
+                    )
+                if not connection.execute(
+                    "SELECT 1 FROM rule_events WHERE source_id=? AND version=? AND state='ACTIVE' LIMIT 1",
+                    (source_id, version),
+                ).fetchone():
+                    raise ChironError(
+                        "RULE_UNVALIDATED", "Rollback requires a previously active version"
+                    )
+            if old != version:
+                if old:
+                    self._rule_event(
+                        connection, source_id, old, "ROLLED_BACK" if rollback_from else "DEPRECATED"
+                    )
+                connection.execute(
+                    "INSERT INTO active_rules VALUES (?, ?) ON CONFLICT(source_id) DO UPDATE SET version=excluded.version",
+                    (source_id, version),
+                )
+                self._rule_event(connection, source_id, version, "ACTIVE", {"previous": old})
         return self.rule(source_id)

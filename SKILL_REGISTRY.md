@@ -1,6 +1,6 @@
 # 외부 기술 및 스킬 레지스트리
 
-`configs/skill_registry.json`이 기술, 스킬의 기록입니다. 아래 명령은 모듈별 후보와 통합 근거를 조회합니다.
+[후보 탐색, 상태 전환과 검증 결과](docs/skills-v02.md)에 오류별 사용법을 기록했습니다. `configs/skill_registry.json`은 런타임 구성 요소와 검토 후보 11개를 담습니다. 아래 명령은 모듈별 후보와 통합 근거를 조회합니다.
 
 ```sh
 python run_chiron.py skills configs/skill_registry.json

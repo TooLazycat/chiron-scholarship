@@ -1,0 +1,1081 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T07:03:54Z",
+  "representation": "Visible official board row labels and observed public link destinations from a web reader. Full HTML/DOM was unavailable. Rows remain in their displayed order. Only a bounded sample of actual non-post navigation links is retained. The two listing pages are distinct. Titles for details that could be read were cross-checked separately. An explicitly reported fetch failure can still identify the listing link destination.",
+  "evaluation_scope": "Compare URL-rule inference using page one to held-out page two, with real rendered-link projections. Measures link recognition inside the recorded board area only. This convenience sample is neither a live HTTPS benchmark nor a population generalization rate.",
+  "human_reviewed": false,
+  "boards": [
+    {
+      "school": "서강대학교",
+      "scope": "공과대학 일반공지",
+      "train": {
+        "url": "https://eng.sogang.ac.kr/board/notice",
+        "posts": [
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/20",
+            "title": "[중요] 리치과학관 택배 관리 방안",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/2",
+            "title": "2026학년도 2학기 연구실안전 정기교육 안내 (~12/21)12.21까지",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/316",
+            "title": "2026년 장애인식개선교육 수강 안내 (~12/31)12.31까지",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/317",
+            "title": "2026학년도 소방안전교육 안내 (~12/31)12.31까지",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/723",
+            "title": "2026학년도 2학기 연구활동종사자 추가 신규교육 안내 (10/23)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/1",
+            "title": "2026학년도 2학기 연구활동종사자 신규교육 안내 (9.28 또는 9.29)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/315",
+            "title": "[인성교육센터] 『성찰과성장 (COR1007)』 2026학년 2학기 수업 일정 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/3",
+            "title": "기계공학과 「ME Design Space(기계제작실)」 개소식 개최, 창의적 제작 교육의 새로운 시작",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/318",
+            "title": "2026학년도 하계 학석연계과정 학생 선발 안내 (~7/16)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/319",
+            "title": "[강연] 과학기술정보통신부 박인규 혁신본부장님 특별 강연 (5/21 목)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/320",
+            "title": "[인성교육센터] 『성찰과성장 (COR1007)』 2026학년 1학기 수업 일정 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/321",
+            "title": "2026학년도 폭력예방교육 미이수자 학교시스템 이용 제한 제도 시행",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/322",
+            "title": "[과학기술정보통신부/한국인터넷진흥원] 「2026 블록체인 밋업데이(BCMD)」1회차 교육생 모집 (~4/24)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/323",
+            "title": "[과학기술정보통신부/한국인터넷진흥원] 「2026 블록체인 밋업데이(BCMD)」 교육 시행 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "학사",
+            "url": "https://eng.sogang.ac.kr/board/academic"
+          },
+          {
+            "title": "2",
+            "url": "https://eng.sogang.ac.kr/board/notice?page=2"
+          },
+          {
+            "title": "3",
+            "url": "https://eng.sogang.ac.kr/board/notice?page=3"
+          }
+        ]
+      },
+      "holdout": {
+        "url": "https://eng.sogang.ac.kr/board/notice?page=2",
+        "posts": [
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/324",
+            "title": "2026 한국공학한림원 산하 차세대공학리더 YEHS 회원 모집 공고 (~4/29)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/325",
+            "title": "2026 상반기 현대모비스 장학생 모집[공고 링크 오픈]",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/326",
+            "title": "[존슨앤드존슨 비전케어] 존슨앤드존슨 비전케어 AI 엔지니어(TLDP 프로그램) 모집 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/327",
+            "title": "[(사)한국여성공학기술인협회] 2026년 대학생 홍보대사 \"WE CAN\" 1기 참여자 모집 공고",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/328",
+            "title": "2026학년도 1학기 연구실안전 정기교육 안내 (~6/22)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/329",
+            "title": "[과학기술정보통신부/한국인터넷진흥원] 2026 블록체인 밋업컨퍼런스(BCMC) 안내(~3.11.)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/330",
+            "title": "[반도체특성화대학사업단] 2026-1학기 ELITE 장학생 모집 및 설명회 일정_장소안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/331",
+            "title": "[공과대학 화공생명공학과, 기계공학과] 사물함 정리 관련 안내(*추가 안내)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/332",
+            "title": "[공과대학 화공생명공학과, 기계공학과] 사물함 정리 관련 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://eng.sogang.ac.kr/board/notice/333",
+            "title": "공과대학 e뉴스레터 학생기자 모집 안내(기간연장, ~3/6)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "학사",
+            "url": "https://eng.sogang.ac.kr/board/academic"
+          },
+          {
+            "title": "«",
+            "url": "https://eng.sogang.ac.kr/board/notice?page=1"
+          },
+          {
+            "title": "3",
+            "url": "https://eng.sogang.ac.kr/board/notice?page=3"
+          }
+        ]
+      }
+    },
+    {
+      "school": "숙명여자대학교",
+      "scope": "주요공지",
+      "train": {
+        "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list",
+        "posts": [
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95960&mode=view",
+            "title": "[학부] 2027학년도 1학기 전공선택 (2026.12.02 ~ 2026.12.18)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95490&mode=view",
+            "title": "[본교생_학부] 2026-겨울학기 국내 대학 학점교류 시행 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=94905&mode=view",
+            "title": "[졸업] 2026-2 (2027년 2월) 주요 졸업 일정 안내(8학기 이상 재학생 필독)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96152&mode=view",
+            "title": "[학부] 2026-2 기말시험 시행 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96121&mode=view",
+            "title": "[졸업] 수료생 졸업신청(2027년 2월 졸업) 및 졸업 인증제 제출 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96120&mode=view",
+            "title": "[졸업] 2026-2 졸업 인증제(졸업논문제/정보인증제) 제출 안내 (12. 1.~12. 30.)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96100&mode=view",
+            "title": "2026-2 학부 기말수업평가 시행 안내 (11. 24.~12. 7.) ★미참여시 4일간 성적 조회 불가★",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96072&mode=view",
+            "title": "2027-1 학생자율설계전공 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=96066&mode=view",
+            "title": "2027-1 국가장학금 1차 신청 안내 (11. 24. 09:00~2027. 1. 7. 18:00)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95713&mode=view",
+            "title": "[2026-겨울계절학기] 본수강신청 및 수강료 납부 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95613&mode=view",
+            "title": "[학부] 2027학년도 전과 모집 요강 및 여석 공고",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95425&mode=view",
+            "title": "2027-1 전임교원 공개채용 (2027. 3. 1.자)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&articleNo=95279&mode=view",
+            "title": "2027학년도 전기 일반·특수·교육·경영전문대학원 신·편입생 모집 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "1",
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list"
+          },
+          {
+            "title": "2",
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&mode=list"
+          },
+          {
+            "title": "3",
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=20&articleLimit=10&mode=list"
+          }
+        ]
+      },
+      "holdout": {
+        "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&mode=list",
+        "posts": [
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95960&mode=view",
+            "title": "[학부] 2027학년도 1학기 전공선택 (2026.12.02 ~ 2026.12.18)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95490&mode=view",
+            "title": "[본교생_학부] 2026-겨울학기 국내 대학 학점교류 시행 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=94905&mode=view",
+            "title": "[졸업] 2026-2 (2027년 2월) 주요 졸업 일정 안내(8학기 이상 재학생 필독)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95278&mode=view",
+            "title": "[학부] 2026-2 중간시험 시행 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95274&mode=view",
+            "title": "[졸업] 2026학년도 전기(2027년 2월 졸업) 졸업 논문제 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95179&mode=view",
+            "title": "2026-겨울계절학기 개설희망과목 수요조사 실시 (10. 2. 10:00 ~ 10. 8. 24:00)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95086&mode=view",
+            "title": "[졸업] 2026-2 재학생 졸업학점 이수현황 확인 및 과목 정리 실시",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95085&mode=view",
+            "title": "2026-2 점프업 장학금 안내 (성적경고생 성적향상장학금)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95037&mode=view",
+            "title": "2026-2 소멸과목 성적포기 시행 (9/22 10:00 ~ 9/28 24:00)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=95031&mode=view",
+            "title": "[외부재단 장학금] 총장 직인 날인 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=94998&mode=view",
+            "title": "대표 국·영문 및 단위별 홈페이지 서비스 일시중단 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=94988&mode=view",
+            "title": "2026-2 논리적사고와소프트웨어 교과목 이수면제 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&articleNo=94972&mode=view",
+            "title": "[졸업] 2026-2 재학생 졸업예정자 졸업 계획 제출(졸업 신청) 및 전공선택 실시 (9. 15.~9. 28.)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "1",
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=0&articleLimit=10&mode=list"
+          },
+          {
+            "title": "2",
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=10&articleLimit=10&mode=list"
+          },
+          {
+            "title": "3",
+            "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?article.offset=20&articleLimit=10&mode=list"
+          }
+        ]
+      }
+    },
+    {
+      "school": "충남대학교",
+      "scope": "지질환경과학과 공지사항",
+      "train": {
+        "url": "https://geo.cnu.ac.kr/notice/",
+        "posts": [
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1240",
+            "title": "2026학년도 충남대학교 교육과정 및 교원자격검정 실무편람",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1222",
+            "title": "[논문] 2026학년도 전기 대학원 석·박사학위 청구논문 접수 및 일정 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1204",
+            "title": "2026학년도 2학기 융복합창의전공 학생선발 안내(부전공, 복수전공_취소 및 신청)",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1201",
+            "title": "[캡스톤] 2026.2학기 필드캠프 캡스톤 디자인2 수업 관련 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1195",
+            "title": "[학부] 2026학년도 제2학기 영어능력인정 신청 안내",
+            "pinned": true,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1162",
+            "title": "2026. 2학기 휴학 및 복학신청 안내",
+            "pinned": true,
+            "detail_title_checked": false,
+            "detail_observation": "TITLE_NOT_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1130",
+            "title": "2026학년도 제2학기 등록금 납부 안내",
+            "pinned": true,
+            "detail_title_checked": false,
+            "detail_observation": "TITLE_NOT_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1268",
+            "title": "2026년도 학문후속세대 Research Fair 지원 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+            "title": "2026학년도 동기방학 학생성공장학금(학부연구생) 추천 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1266",
+            "title": "2026학년도 겨울학기 국제언어교육센터 한국어 연수생(외국인) 도우미 모집",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1265",
+            "title": "2026년 국가우수장학금(이공계) 장학금 한 학기 지원 유형 장학생 추천자 선발",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1264",
+            "title": "2027년도 관정재단 국내대학 장학생 선발 공고 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1263",
+            "title": "2026학년도 동기 계절학기 한국수자원공사 오픈캠퍼스 참여자 모집",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1262",
+            "title": "2026학년도 충남대학교 백마봉사단「사회 재환원 장학금」대상자 추천",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1261",
+            "title": "[학부] 지질환경과학과 전공 트랙과정 운영 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1260",
+            "title": "2026학년도 전기 대학원 학위청구논문 심사료 반환 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1259",
+            "title": "2026학년도 2학기 교육봉사활동 결과 보고서 제출",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1258",
+            "title": "2026학년도 2학기 응급처치 및 심폐소생술 교육이수 결과 제출 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1257",
+            "title": "AI 기반 교수-학습 플랫폼 콘텐츠 운영을 위한 장학생 선발",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1256",
+            "title": "2026학년도 MEGA CNU GLOBAL 장학 「재학생 성적우수자 TRACK」2차 추가 모집",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "TITLE_NOT_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1255",
+            "title": "2026학년도 전기 대학원 학위청구논문 심사 관련 결과물 제출 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1254",
+            "title": "2026학년도 동기 계절학기 수강신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1253",
+            "title": "CNU 미래연구자 성장동행 멘토링 지원",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?vid=1252",
+            "title": "2026학년도 제2차 CNU드림꾸러미 운영계획 안내(수정)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "번호",
+            "url": "https://geo.cnu.ac.kr/notice/?mode=list&order_by=fn_pid&order_type=asc"
+          },
+          {
+            "title": "제목",
+            "url": "https://geo.cnu.ac.kr/notice/?mode=list&order_by=fn_title&order_type=asc"
+          },
+          {
+            "title": "2",
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&mode=list"
+          },
+          {
+            "title": "3",
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=3&mode=list"
+          }
+        ]
+      },
+      "holdout": {
+        "url": "https://geo.cnu.ac.kr/notice/?board_page=2&mode=list",
+        "posts": [
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1243",
+            "title": "2027년도 한국지도자육성장학재단 신규장학생 선발 공고 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1242",
+            "title": "2026학년도 동기 계절학기 운영계획",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1241",
+            "title": "2026학년도 2학기 교직 인적성검사 실시를 위한 신청 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1239",
+            "title": "2026학년도 MEGA CNU GLOBAL 장학 「재학생 성적우수자 TRACK」 모집",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1238",
+            "title": "[은평구민장학재단] 2026학년도 하반기 은평구민 장학생 선발",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1237",
+            "title": "[대산농촌재단] 2027년도 대산농촌재단 장학생 선발 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1236",
+            "title": "[충남대학교총동창회장학재단] 2026학년도 2학기 장학생 선발 계획 안내 (발전기금)",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1235",
+            "title": "2026학년도 겨울계절학기 단기 파견 방문학생 추가 모집",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1234",
+            "title": "2026학년도 2학기 지질환경과학과 졸업시험 일정 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1233",
+            "title": "[국립대학육성사업] 「2026 지속가능 인재 양성 디지털 실천동아리」 모집",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1232",
+            "title": "전국 지역인재 7급 수습직원 선발시험 향후 변경사항 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1231",
+            "title": "2026학년도 제2학기 조기 취업자를 위한 강의 운영 계획 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1230",
+            "title": "2026년도 CNU-Star Fellowship: 글로벌 우수인재 육성 사업(2차) 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1229",
+            "title": "2026년도 Grad Series: 학생주도 자기설계 학술프로그램 지원 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1228",
+            "title": "충남대학교 박물관 장학생 모집 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1227",
+            "title": "2026학년도 제2학기 중간 강의평가 실시 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1226",
+            "title": "「2027년도 상반기 미국 글로벌 현장실습」 학생 모집",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1225",
+            "title": "2026학년도 겨울 계절학기 현장실습(백마인턴십) 운영 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1224",
+            "title": "[하나은행] 2026년 국내 하나장학생 선발 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1223",
+            "title": "2026학년도 전기 대학원 석사학위논문 대체인정 접수 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1221",
+            "title": "[2027-1학기 파견]해외 자매대학 교환학생 3차 모집",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1220",
+            "title": "2026년도 대전광역시 서구인재육성장학재단 장학생 선발 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1219",
+            "title": "2026년도 국가과학자 지원사업(리더급 국가과학기술자) 공모 및 사업설명회",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          },
+          {
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&vid=1218",
+            "title": "[고속도로장학재단] 2026년 고속도로 장학생 선발 안내",
+            "pinned": false,
+            "detail_title_checked": false,
+            "detail_observation": "FETCH_FAILED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "번호",
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&mode=list&order_by=fn_pid&order_type=asc"
+          },
+          {
+            "title": "제목",
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=2&mode=list&order_by=fn_title&order_type=asc"
+          },
+          {
+            "title": "1",
+            "url": "https://geo.cnu.ac.kr/notice/?mode=list"
+          },
+          {
+            "title": "3",
+            "url": "https://geo.cnu.ac.kr/notice/?board_page=3&mode=list"
+          }
+        ]
+      }
+    },
+    {
+      "school": "경북대학교",
+      "scope": "컴퓨터학부 학부 공지사항",
+      "train": {
+        "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor",
+        "posts": [
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29539",
+            "title": "2026년 하반기 안전교육 미이수자 확인 및 안전교육 이수 방법 안내 (2026.11.27. 기준)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29538",
+            "title": "[인공지능혁신융합대학사업단] 2026 겨울 계절학기 서울과학기술대학교 학점교류 신청(~12/2 13시 까지)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29537",
+            "title": "2027학년도 1학기 농어촌희망재단 청년창업농장학생 선발 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29536",
+            "title": "2026-2학기 산학협력프로젝트 경진대회 및 기업설명회(취업박람회) 안내(참석자 조사)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29535",
+            "title": "[융합전공] 자율시스템 융합전공 이수자 선발 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29534",
+            "title": "2026학년도 SW교육원 창업 성과 경진대회 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29533",
+            "title": "[융합전공] [대구앵커사업] AI로봇 융합전공 참여 학생 모집 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29532",
+            "title": "[융합전공] 2027학년도 융합전공 이수 참여학생 모집 공고(ICT-ABB 융합전공)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29531",
+            "title": "[융합전공] 2027학년도 1학기 빅데이터융합전공 · 피지컬AI융합전공 이수대상자 선발 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29530",
+            "title": "조선일보 주최 ’필전 2026 - 조선 백일장’ 대회 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29529",
+            "title": "전국 지역인재 7급 수습직원 선발시험 관련 PSAT 시험계획 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29528",
+            "title": "2026학년도 겨울계절수업 수강변경 및 수강정원변경원신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29527",
+            "title": "2027학년도 1학기 국가장학금 1차 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29526",
+            "title": "[융합전공] 2027학년도 1학기 융합전공 이수 대상자 선발 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&wr_id=29524",
+            "title": "[인공지능혁신융합대학사업] Microsoft AI-901 국제인증자격증 교육과정 추가 모집 안내 (11/23 13시 기준 선착순 마감)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "소식",
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&lang=kor"
+          },
+          {
+            "title": "2 페이지",
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2"
+          },
+          {
+            "title": "3 페이지",
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=3"
+          }
+        ]
+      },
+      "holdout": {
+        "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2",
+        "posts": [
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29523",
+            "title": "2026년도 경북대학교장학회장학기금 「KNU 우수연구 장학금」 장학 사업 추가 시행 및 신청 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29522",
+            "title": "[두산로보틱스] “AI·로봇 엔지니어 양성과정(초급) - 13기 모집",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29521",
+            "title": "2026년 국가우수(이공계) 일시지원 유형 신규 장학생 선발 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29520",
+            "title": "[융합전공] 2026학년도 제4회 KNU 융합전공 설명회 개최 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29519",
+            "title": "2026년 하반기 안전교육 미이수자 확인 및 안전교육 이수 방법 안내 (2026.11.13. 기준)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29518",
+            "title": "[교직] 2026학년도 2학기 교직 적성 및 인성검사(3차) 시행 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29517",
+            "title": "대학문화소식지 경북대학교 ‘박미자’ 제작 안내",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29516",
+            "title": "[글로벌 AI부트캠프사업단] 글로벌 미국 산호세 실리콘밸리(SJSU) 참가자 모집",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29515",
+            "title": "[안내] 현장실습 대체 기준 변경 안내(26.11.10. 기준)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29514",
+            "title": "[SW교육원] 청년인재 혁신아카데미 2기 (3차 인턴십) 교육생 추가 모집(현장실습 대체 가능, ~11/20 13시까지)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29513",
+            "title": "[한국인터넷진흥원] 2026 블록체인 진흥주간 안내(11/25~26, 서울 코엑스)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29512",
+            "title": "SK이노베이션 「AI IMPACT SOLUTION DAY 2026」",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29511",
+            "title": "[인공지능혁신융합대학사업단] 2026 겨울 계절학기 제주대학교 공동학습프로그램 신청 안내(11/11 11시 기준 선착순 마감)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29510",
+            "title": "[BI 융합전공 설명회 안내]",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          },
+          {
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2&wr_id=29509",
+            "title": "[AI부트캠프사업단] 2026 네이버 클라우드∙아마존 웹서비스 동계 몰입형 교육 안내(~11월 9일 13시 마감)",
+            "pinned": false,
+            "detail_title_checked": true,
+            "detail_observation": "TITLE_CORROBORATED"
+          }
+        ],
+        "other_links": [
+          {
+            "title": "소식",
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=2"
+          },
+          {
+            "title": "처음",
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=1"
+          },
+          {
+            "title": "3 페이지",
+            "url": "https://cse.knu.ac.kr/bbs/board.php?bo_table=sub6_1_a&page=3"
+          }
+        ]
+      }
+    }
+  ]
+}

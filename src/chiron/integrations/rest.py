@@ -64,7 +64,20 @@ def _route(chiron, env) -> dict:
         filters = _parameters(env, {"keyword", "category", "source_id", "limit", "offset"})
         return chiron.public.search(**filters)
     if method == "GET" and path.startswith("/v1/opportunities/"):
-        return chiron.public.get(path.removeprefix("/v1/opportunities/"))
+        key, _, section = path.removeprefix("/v1/opportunities/").partition("/")
+        if section in {"history", "evidence"}:
+            value = chiron.public.get(key, history=section == "history")
+            field = "versions" if section == "history" else "evidence"
+            return {"id": key, field: value[field]}
+        if not section:
+            return chiron.public.get(key)
+        raise ChironError("NOT_FOUND", "Opportunity section not found")
+    if method == "GET" and path == "/v1/sources":
+        return chiron.public.list_sources(**_parameters(env, {"limit", "offset"}))
+    if method == "GET" and path.startswith("/v1/sources/"):
+        return chiron.public.source_status(
+            path.removeprefix("/v1/sources/"), **_parameters(env, {"limit"})
+        )
     if method == "GET" and path == "/v1/coverage":
         return chiron.public.coverage()
     if not (
