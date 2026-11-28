@@ -86,6 +86,12 @@ def parser() -> argparse.ArgumentParser:
     )
     sample = commands.add_parser("init-sample")
     sample.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
+    commands.add_parser("ops-status", help="Read aggregate collection and DB readiness")
+    snapshot = commands.add_parser("ops-backup", help="Verify a consistent copy in a new directory")
+    snapshot.add_argument("destination", type=Path)
+    snapshot.add_argument(
+        "--include-personal", action="store_true", help="Also copy existing Career Memory"
+    )
     for command in (
         "demo",
         "demo-collection",
@@ -369,6 +375,14 @@ def execute(options) -> dict | list | None:
         fetcher = PublicHTTPS(hosts) if options.live else None
         return discover(_page(options.homepage, options.html, fetcher), hosts)
     location = data_directory(options.data_dir)
+    if command == "ops-status":
+        from .operations import status_report
+
+        return status_report(location)
+    if command == "ops-backup":
+        from .operations import backup
+
+        return backup(location, options.destination, include_personal=options.include_personal)
     if command == "doctor":
         from .diagnostics import doctor
 
@@ -449,6 +463,8 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.buffer.flush()
         else:
             print(output)
+    if options.command == "ops-status":
+        return 0 if result["ready"] else 1
     return 1 if options.command == "doctor" and not result["ok"] else 0
 
 

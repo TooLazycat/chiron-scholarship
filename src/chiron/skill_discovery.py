@@ -73,7 +73,27 @@ FIELD = Need(
     "공식 상세 본문, 첨부 및 정정 공고에서 같은 필드의 근거를 다시 대조합니다.",
     None,
 )
+AUTH = Need(
+    "remote-authorization",
+    "운영자가 설정한 발급자, 보호 리소스와 로컬 동의 범위를 확인합니다. 인증 자료는 외부로 전송하지 않습니다.",
+    None,
+)
+TRANSPORT = Need(
+    "mcp-transport",
+    "공개 DB 준비 상태를 확인하고 같은 호스트에서 stdio와 HTTP 프로토콜 검사를 따로 실행합니다.",
+    None,
+)
 NEEDS = {
+    "INVALID_TOKEN": AUTH,
+    "INSUFFICIENT_SCOPE": AUTH,
+    "GRANT_UNAVAILABLE": AUTH,
+    "REMOTE_CONFIGURATION": TRANSPORT,
+    "NOT_READY": TRANSPORT,
+    "BACKUP_INTEGRITY": Need(
+        "storage-integrity",
+        "원본을 유지하고 별도 경로에서 SQLite 무결성과 여유 공간을 확인합니다.",
+        None,
+    ),
     "PARSER_BROKEN": MARKUP,
     "PARSER_FAILED": MARKUP,
     "STRUCTURE_CHANGED": MARKUP,

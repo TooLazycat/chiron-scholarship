@@ -211,9 +211,12 @@ class AnchorReader(HTMLParser):
             self.password_input = True
         if tag == "link":
             media = (attributes.get("type") or "").casefold()
+            relations = (attributes.get("rel") or "").casefold().split()
+            if "next" in relations and attributes.get("href"):
+                self.anchors.append(Anchor(attributes["href"], "", "next", navigation=True))
             if (
                 media in {"application/rss+xml", "application/atom+xml", "application/feed+json"}
-                and "alternate" in (attributes.get("rel") or "").casefold().split()
+                and "alternate" in relations
                 and attributes.get("href")
             ):
                 self.feed_links.append(

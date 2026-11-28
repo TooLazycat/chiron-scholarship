@@ -1,0 +1,3491 @@
+{
+  "schema_version": 1,
+  "scope": "dated public recruitment observations",
+  "sources": [
+    {
+      "id": "recruit022:doosan-careers",
+      "name": "Doosan Careers",
+      "kind": "external",
+      "listing_url": "https://career.doosan.com/dsp/sa/RecList.jsp",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:ewp",
+      "name": "한국동서발전",
+      "kind": "external",
+      "listing_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:fowi-scholarship",
+      "name": "한국산림복지진흥원",
+      "kind": "external",
+      "listing_url": "https://www.fowi.or.kr/user/bbs/bbsList.do?bbsManageId=12",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:gojobs",
+      "name": "나라일터",
+      "kind": "external",
+      "listing_url": "https://www.gojobs.go.kr/apmList.do?here=kong&menuNo=401&mngrMenuYn=N&selMenuNo=400",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:inha-ctlt",
+      "name": "인하대학교 교수학습개발센터",
+      "kind": "university",
+      "listing_url": "https://ctlt.inha.ac.kr/",
+      "adapter": "reviewed-excerpts",
+      "institution_id": "inha",
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:inha-international",
+      "name": "인하대학교 국제처",
+      "kind": "university",
+      "listing_url": "https://internationalcenter.inha.ac.kr/internationalcenter/index.do",
+      "adapter": "reviewed-excerpts",
+      "institution_id": "inha",
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:inha-startup",
+      "name": "인하대학교 창업지원",
+      "kind": "university",
+      "listing_url": "https://startup.inha.ac.kr/index.htm",
+      "adapter": "reviewed-excerpts",
+      "institution_id": "inha",
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:iwest",
+      "name": "한국서부발전",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do?org_name=C0082",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": [
+        "www.alio.go.kr"
+      ]
+    },
+    {
+      "id": "recruit022:job-alio",
+      "name": "JOB-ALIO",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:k-startup",
+      "name": "K-Startup",
+      "kind": "external",
+      "listing_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:kdhc",
+      "name": "한국지역난방공사",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do?org_name=C0261",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": [
+        "www.alio.go.kr"
+      ]
+    },
+    {
+      "id": "recruit022:kepco",
+      "name": "한국전력",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do?org_name=C0247",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": [
+        "www.alio.go.kr"
+      ]
+    },
+    {
+      "id": "recruit022:khnp",
+      "name": "한국수력원자력",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do?org_name=C0220",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": [
+        "www.alio.go.kr"
+      ]
+    },
+    {
+      "id": "recruit022:knsw-welfare",
+      "name": "경상남도사회복지협의회",
+      "kind": "external",
+      "listing_url": "https://www.knsw.or.kr/bbs/board.php?bo_table=04_01",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:koen",
+      "name": "한국남동발전",
+      "kind": "external",
+      "listing_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/main.do?menuCd=FN030601",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:komipo",
+      "name": "한국중부발전",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do?org_name=C0259",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": [
+        "www.alio.go.kr"
+      ]
+    },
+    {
+      "id": "recruit022:kospo",
+      "name": "한국남부발전",
+      "kind": "external",
+      "listing_url": "https://job.alio.go.kr/recruit.do?org_name=C0043",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": [
+        "www.alio.go.kr"
+      ]
+    },
+    {
+      "id": "recruit022:kwater",
+      "name": "한국수자원공사",
+      "kind": "external",
+      "listing_url": "https://www.kwater.or.kr/recr/sub02/notiList.do?s_mid=123",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:naver-careers",
+      "name": "NAVER Careers",
+      "kind": "external",
+      "listing_url": "https://recruit.navercorp.com/rcrt/list.do",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:seoul-youth",
+      "name": "청년몽땅정보통",
+      "kind": "external",
+      "listing_url": "https://youth.seoul.go.kr/infoData/plcyInfo/list.do",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    },
+    {
+      "id": "recruit022:sesac",
+      "name": "SeSAC",
+      "kind": "external",
+      "listing_url": "https://sesac.seoul.kr/sesac/course/offline/courseList.do",
+      "adapter": "reviewed-excerpts",
+      "institution_id": null,
+      "official": true,
+      "enabled": true,
+      "approved_hosts": []
+    }
+  ],
+  "records": [
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "비파괴검사 계약직 채용",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000362699&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=09000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000362699&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=09000000",
+      "checked_at": "2026-11-28T12:16:37.879Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:37.803527+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 비파괴검사",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "자격요건] - 공학계열 학사 학위 이상 소지자",
+        "first_line": 24,
+        "last_line": 25
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "EHS 안전(익산) 경력직 채용",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000365472&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&q_COMP_CD=GD000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000365472&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&q_COMP_CD=GD000000",
+      "checked_at": "2026-11-28T12:14:17.878Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:17.814817+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 EHS 안전",
+        "first_line": 7,
+        "last_line": 8
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "자격요건] - 학사 이상 (안전공학과 및 유사학과 전공)",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "Robot Control Engineer",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367340&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&q_COMP_CD=CK000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367340&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&q_COMP_CD=CK000000",
+      "checked_at": "2026-11-28T12:15:26.003Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:25.951504+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 Robot Control Engineer",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "지원 자격] - 다관절 로봇 알고리즘 개발(토크기반 제어) 경력 3년 이상",
+        "first_line": 13,
+        "last_line": 14
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국 변호사 경력 채용",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367347&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&q_COMP_CD=01000021",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367347&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&q_COMP_CD=01000021",
+      "checked_at": "2026-11-28T12:14:09.730Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:09.669057+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 한국 변호사",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "지원자격] - 학사 이상",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "기술직 기간제 사원 채용",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367446&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=IB000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367446&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=IB000000",
+      "checked_at": "2026-11-28T12:13:58.994Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:58.920204+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 지게차 조립 및 생산지원",
+        "first_line": 7,
+        "last_line": 8
+      },
+      "deadline_span": {
+        "text": "접수 기간 : 2026. 11. 13(금) ~ 2026. 11. 27(금)",
+        "first_line": 43,
+        "last_line": 43
+      },
+      "eligibility_span": {
+        "text": "자격 요건] - 고등학교 졸업 이상자",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "기술 계약직 채용_설비보전(군산)",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367513&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=GD000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367513&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=GD000000",
+      "checked_at": "2026-11-28T12:14:34.545Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:34.494376+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 생산기술팀(설비보전 분야)",
+        "first_line": 7,
+        "last_line": 8
+      },
+      "deadline_span": {
+        "text": "접수기간 : 26.11.17(화) ~ 2026.11.30(일)",
+        "first_line": 52,
+        "last_line": 52
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "두산아트센터(DAC) 교육기획 매니저 채용 (계약직)",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367542&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=30000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367542&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=30000000",
+      "checked_at": "2026-11-28T12:14:42.507Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:42.456522+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 두산아트센터(DAC) 교육기획",
+        "first_line": 7,
+        "last_line": 8
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026.11.18(수) ~ 2026.12.02(수)",
+        "first_line": 43,
+        "last_line": 43
+      },
+      "eligibility_span": {
+        "text": "자격요건] - 문화예술 또는 교육기획 분야 경력 5년 이상",
+        "first_line": 17,
+        "last_line": 18
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "doosan-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "기술계약직 채용(군산/계약직)",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367782&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=GD000000",
+      "source_detail_url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000367782&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=GD000000",
+      "checked_at": "2026-11-28T12:14:57.490Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:57.415327+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집분야 품질팀",
+        "first_line": 7,
+        "last_line": 8
+      },
+      "deadline_span": {
+        "text": "접수기간 : 26.11.24(화) ~ 2026.12.2(화)",
+        "first_line": 47,
+        "last_line": 47
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "영덕해맞이풍력발전(주) 대표이사 모집공고",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=44777",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=44777",
+      "checked_at": "2026-11-28T12:15:16.744Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:16.690399+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "모집기간 및 접수처 ○ 제출기간 : 2026.06.02.(화) 09:00 ~ 2026.06.11.(목) 17:00",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "영덕해맞이풍력발전(주) 대표이사 모집공고(재공고)",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=44849",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=44849",
+      "checked_at": "2026-11-28T12:15:08.475Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:08.399102+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "모집기간 및 접수처 ○ 제출기간 : 2026.06.15.(월) 09:00 ~ 2026.06.19.(금) 17:00",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국동서발전(주) 2026년도 하반기 체험형 인턴 선발",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45171",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45171",
+      "checked_at": "2026-11-28T12:14:59.838Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:59.688144+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "원서 접수 : 2026.8.5.(수)~8.12.(수)",
+        "first_line": 10,
+        "last_line": 10
+      },
+      "eligibility_span": null,
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 사회형평 신입직원(대졸수준(보훈/장애)) 채용공고",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45327",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45327",
+      "checked_at": "2026-11-28T12:14:40.373Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:40.302009+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "접수방법 : 인터넷 접수",
+        "first_line": 13,
+        "last_line": 13
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026.09.02.(수) ∼ 09.09.(수)",
+        "first_line": 11,
+        "last_line": 11
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국동서발전(주) 상임감사위원 후보자 모집공고",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45418",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45418",
+      "checked_at": "2026-11-28T12:14:28.281Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:28.213196+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "자격요건 확인서 1부 <자격 관련 증빙 필수> ◦ 학력(학부 및 최종학력 증명서 각 1부), 자격 및 면허 각 1부 ◦ 주요경력(현 직장 포함)에 대한 경력(재직)증명서",
+        "first_line": 33,
+        "last_line": 36
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국동서발전(주) 비상임이사 후보자 모집공고",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45711",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45711",
+      "checked_at": "2026-11-28T12:14:07.192Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:07.102978+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "자격요건 확인서 1부 ◦ 학력(학부 및 최종학력 증명서 각 1부), 자격 및 면허 각 1부, 주요경력(현 직장 포함)에 대한 경력(재직)증명서 각 1부 등",
+        "first_line": 32,
+        "last_line": 34
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "ewp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2027년 상반기 신입직원(대졸수준(일반/보훈) 및 고졸) 채용",
+      "url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45852",
+      "source_detail_url": "https://www.ewp.co.kr/kor/subpage/content.html?pc=SP5RQGKR3BAUE4W1XB8Q9IE8WF9WA4U&state=view&idx=45852",
+      "checked_at": "2026-11-28T12:13:56.400Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:56.349151+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "접수방법 : 인터넷 접수",
+        "first_line": 14,
+        "last_line": 14
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026.11.24.(화) ∼ 12.01.(화) 17시",
+        "first_line": 11,
+        "last_line": 11
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "fowi-scholarship",
+      "title": "「2026년 녹색장학사업」학업·일자리 장학금 유형 장학생 2차 추가 모집공고",
+      "portal": "official_web_reader",
+      "url": "https://www.fowi.or.kr/user/bbs/bbsView.do?bbsId=9334&bbsManageId=12",
+      "source_detail_url": "https://www.fowi.or.kr/user/bbs/bbsView.do?bbsId=9334&bbsManageId=12",
+      "category": "scholarship",
+      "checked_at": "2026-11-28T12:23:01.374Z",
+      "identity_basis": "matched_official_heading_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": true,
+      "recruitment_span": {
+        "text": "장학생을 추가 모집하오니",
+        "first_line": 283,
+        "last_line": 283
+      },
+      "deadline_span": {
+        "text": "접수기간: '26. 11. 12.(목) 9:00 ~ '26. 11. 18.(수) 18:00",
+        "first_line": 322,
+        "last_line": 322
+      },
+      "eligibility_span": null,
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 전남광주통합특별시 개방형직위 공개모집 재공고(민주인권평화국장, 기업고충센터장)",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400776",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400776",
+      "checked_at": "2026-11-28T12:15:01.374Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:01.283949+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 지방부이사관 또는 일반임기제공무원(개방형 3호) 1명",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-14",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 대구교육대학교 생활관 생활감(경비)(무기계약직 및 고령자 기간제) 채용시험 공고(제2026-128호)",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400777",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400777",
+      "checked_at": "2026-11-28T12:14:52.913Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:52.842038+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 무기계약직 및 기간제 계약직 3명",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-03",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 대구교육대학교 환경미화원[무기계약직 및 장애인(고령자) 단시간 기간제] 채용시험 공고(제2026-129호)",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400778",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400778",
+      "checked_at": "2026-11-28T12:16:35.230Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:35.162923+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 무기계약직 및 기간제 계약직 3명",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-03",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제29차 충남사회서비스원 본부 정규직(공무직) 직원 공개채용 공고",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400779",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400779",
+      "checked_at": "2026-11-28T12:14:38.637Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:38.581994+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 공무직 1명",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-08",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": {
+        "text": "자격요건 : 자격증, 자격증 + 경력, 학위 등",
+        "first_line": 31,
+        "last_line": 31
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제30차 충남사회서비스원 본부 기간제 직원 공개채용 공고",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400780",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400780",
+      "checked_at": "2026-11-28T12:14:30.315Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:30.203286+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 사무직 6급(주임)상당 육아휴직 대체인력 5명",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-08",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": {
+        "text": "자격요건 : 자격증, 자격증 + 경력, 학위 등",
+        "first_line": 43,
+        "last_line": 43
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제31차 충남사회서비스원 본부 소속시설 기간제 직원 공개채용 공고(1)",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400781",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400781",
+      "checked_at": "2026-11-28T12:14:22.415Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:22.318359+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 충남온종일아동돌봄지원단(팀장) 1명",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-08",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": {
+        "text": "자격요건 : 자격증, 경력, 자격증 + 경력, 학위 등",
+        "first_line": 42,
+        "last_line": 42
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제31차 충남사회서비스원 본부 소속시설 기간제 직원 공개채용 공고(2)",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400782",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400782",
+      "checked_at": "2026-11-28T12:14:11.696Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:11.648404+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 충청남도홍성청소년성문화센터(팀원) 4명",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-08",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": {
+        "text": "자격요건 : 자격증, 경력, 자격증 + 경력, 학위 등",
+        "first_line": 40,
+        "last_line": 40
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제32차 충남사회서비스원 본부 기간제(사무보조-장애인 전형) 직원 공개채용 공고",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400783",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400783",
+      "checked_at": "2026-11-28T12:14:02.211Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:02.148185+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 사무보조(천안) 3명",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-08",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": {
+        "text": "자격요건 :「장애인복지법」 제32조에 따른 장애인등록증 소지자로 해당 분야의 직무수행이 가능한 자",
+        "first_line": 34,
+        "last_line": 34
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "gojobs",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026학년도 원당중학교 시간강사(음악) 채용 공고",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400785",
+      "source_detail_url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400785",
+      "checked_at": "2026-11-28T12:13:53.128Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:53.062085+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용직급 교사 1명",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "deadline_span": {
+        "text": "접수마감일 2026-12-01",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-ctlt",
+      "portal": "inha_public_notice_mcp",
+      "title": "(학생참여)2026-2학기 전공맞춤형 학습법 워크숍 (CTL 기획형 학생참여 모집)",
+      "url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10683?p=1",
+      "source_detail_url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10683?p=1",
+      "checked_at": "2026-11-28T12:15:11.927Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "모집기간 : 2026. 9. 28.(월) ~ 10. 9. (금)",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-ctlt",
+      "portal": "inha_public_notice_mcp",
+      "title": "2026학년도 AI활용 학습 노하우 공모전 안내",
+      "url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10706?p=1",
+      "source_detail_url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10706?p=1",
+      "checked_at": "2026-11-28T12:14:24.122Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "참가대상: 2026학년도 2학기 학부재학생 / 개인 또는 팀 참가 가능(팀당 4명 이내) ▶ 공모내용: AI를 활용한 자신만의 학습 방법 및 학습전략을 소개해주세요 (전공학",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "category": "competition",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-ctlt",
+      "portal": "inha_public_notice_mcp",
+      "title": "★INHA Creative Changer 프로젝트(ICC 프로젝트) 참여학생 모집 (총 상금 550만원)★",
+      "url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10710?p=1",
+      "source_detail_url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10710?p=1",
+      "checked_at": "2026-11-28T12:14:00.298Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "모집기간: 2026.11.24.(화) ~ 2026.12.20.(일)",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "eligibility_span": null,
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-international",
+      "portal": "inha_public_notice_mcp",
+      "title": "[GKS 장학생 대상]Asia K-BANKER School 참가자 모집 안내",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/194980/artclView.do",
+      "source_detail_url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/194980/artclView.do",
+      "checked_at": "2026-11-28T12:15:17.107Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "신청 기한 : 2026 년 11 월 24 일 ( 화 ) 24:00 까지 4.",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-international",
+      "portal": "inha_public_notice_mcp",
+      "title": "[외국인 유학생 대상] 글로벌 독도 서포터즈 활성화 세미나 참가자 모집",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195150/artclView.do",
+      "source_detail_url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195150/artclView.do",
+      "checked_at": "2026-11-28T12:14:37.018Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "참가 대상 국내 대학 또는 대학 부설 어학당에 재학 중인 외국인 유학생 모집 인원 80명 내외 참가 혜택 세미나 참가자에게는 2027년 「국내체류 외국인 독도탐방」에 참여할",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-international",
+      "portal": "inha_public_notice_mcp",
+      "title": "[외국인 유학생 대상] 제6회 성암·화정 국제 한국어 말하기 대회 참가자 모집 (11월 16일 마감)",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195205/artclView.do",
+      "source_detail_url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195205/artclView.do",
+      "checked_at": "2026-11-28T12:14:28.659Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "신청 기간 및 방법 2026 년 10 월 19 일 ( 월 ) 부터 11 월 16 일 ( 월 ) 까지 아래 자료를 모두",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "eligibility_span": null,
+      "category": "competition",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-international",
+      "portal": "inha_public_notice_mcp",
+      "title": "2027-1 국제도우미 BUDDY 모집안내",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195219/artclView.do",
+      "source_detail_url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195219/artclView.do",
+      "checked_at": "2026-11-28T12:14:21.646Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "신청기간 : 2026.11.16. (월 ) ~ 2027.01.17. ( 일 ) 11:59 PM 까지",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "eligibility_span": {
+        "text": "지원자격 : 2027-1 학기 인하대 학부과정 재학생 ( 휴학예정자 · 마지막학기 예정자",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-international",
+      "portal": "inha_public_notice_mcp",
+      "title": "「2027 충청 유니버시아드대회」 성화봉송 주자 공개모집 홍보",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195545/artclView.do",
+      "source_detail_url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195545/artclView.do",
+      "checked_at": "2026-11-28T12:16:36.954Z",
+      "identity_basis": "matched_source_specific_detail_title_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "지원자격 : 만14세 이상 내·외국인, 행사 참여에 건강 등 지장이 없는 사람 등 다. 지원사항 : 주자용품(티셔츠, 반바지, 모자, 양말), 기념품, 참가증서 등 라.",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "inha-startup",
+      "portal": "inha_public_notice_mcp",
+      "title": "2027년 한국장학재단 창업기숙사 입주생 모집 홍보",
+      "url": "https://startup.inha.ac.kr/schedule/view.htm?pageNo=1&scale=10&menuId=510&id=1657",
+      "source_detail_url": "https://startup.inha.ac.kr/schedule/view.htm?pageNo=1&scale=10&menuId=510&id=1657",
+      "checked_at": "2026-11-28T12:13:57.280Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": null,
+      "projection_truncated": null,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "신청기간: 2026. 11. 27.(금) 09:00 ~ 2026. 12. 22.(화) 18:00",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "eligibility_span": {
+        "text": "지원대상: 대한민국 국적을 소지하고, 국내 소재 대학(원)에 입학 예정 또는 재적 중인 대학(원)생으로 창업에 관심이",
+        "first_line": 1,
+        "last_line": 1
+      },
+      "category": "scholarship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 한국서부발전(주) 1차 체험형 인턴 모집공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=301324",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=301324",
+      "checked_at": "2026-11-28T12:21:53.005Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:52.956056+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수(2026.6.4(목) 15:00 ~ 2026.6.18(목) 15:00)",
+        "first_line": 50,
+        "last_line": 50
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 하반기 직무전문가(사내변호사) 모집공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=303968",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=303968",
+      "checked_at": "2026-11-28T12:21:26.375Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:26.102403+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수 -접수기간: 2026. 8. 18.(화) 12:00 ~ 2026. 9. 1.(화) 12:00",
+        "first_line": 50,
+        "last_line": 51
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국서부발전(주) 태안발전본부 기간제 대체인력(4직급) 모집공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304002",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304002",
+      "checked_at": "2026-11-28T12:18:47.268Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:46.320748+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수 - 접수기간: 2026.8.19.(수)~2026.9.3.(목) 18:00",
+        "first_line": 42,
+        "last_line": 43
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 한국서부발전(주) 2차 체험형 인턴 모집공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304057",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304057",
+      "checked_at": "2026-11-28T12:18:21.735Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:21.689024+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수(2026. 8. 20.(목) 15:00 ~ 2026. 9. 3.(목) 15:00)",
+        "first_line": 44,
+        "last_line": 44
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 하반기 4직급 대졸 신입사원 모집 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305552",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305552",
+      "checked_at": "2026-11-28T12:17:27.660Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:27.592388+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수마감일('26.10.14.) 기준 유효기간 만료 전 국내정기시험 어학성적에 한하여 인정하며, 특별시험ㆍ조회불가 성적 등은 불인정",
+        "first_line": 35,
+        "last_line": 35
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 하반기 4직급 고졸 신입사원 모집 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305554",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305554",
+      "checked_at": "2026-11-28T12:16:59.131Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:59.083559+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "원서 접수 - 접수기간 : 2026. 9. 30(수) 14:00 ~ 2026. 10. 14(수) 14:00",
+        "first_line": 57,
+        "last_line": 58
+      },
+      "eligibility_span": {
+        "text": "응시자격 * 학력: 고졸자 혹은 '27. 2월 고등학교 졸업예정자, 최종학력이 고졸인",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 하반기 별정직 신입사원 모집 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305559",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305559",
+      "checked_at": "2026-11-28T12:15:24.859Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:24.672117+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수 - 접수기간 : 2026. 9. 30(수) 14:00 ~ 2026. 10. 14(수) 14:00",
+        "first_line": 61,
+        "last_line": 62
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "iwest",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국서부발전(주) 군산발전본부 후생담당원(기간제근로자) 모집공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307039",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307039",
+      "checked_at": "2026-11-28T12:14:27.479Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:27.425760+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수 - 접수기간: 2026. 11. 17.(화) 09:00 ∼ 2026. 12. 02.(수) 14:00",
+        "first_line": 37,
+        "last_line": 38
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 제1차 서울농식품벤처창업센터 기간제 근로자(일반계약직) 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307469",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307469",
+      "checked_at": "2026-11-28T12:15:02.792Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:02.723109+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 계약직",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "칠곡경북대학교병원 2026년 11월 6차 임시직원 채용공고(행정, 약사, 간호사)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307507",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307507",
+      "checked_at": "2026-11-28T12:15:10.898Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:10.819215+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 계약직",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,대졸(2~3년),대졸(4년)",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 하반기 무기계약직 경력직 채용 (임원차량 운전기사)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307518",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307518",
+      "checked_at": "2026-11-28T12:14:52.741Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:52.682501+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 일반직,기타(운전원)",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "[중앙보훈병원] 계약직 업무지원직(환자이송, 외래보조) 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307520",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307520",
+      "checked_at": "2026-11-28T12:16:35.702Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:35.506497+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 계약직",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": {
+        "text": "접수기간 - 접수기간: ‘26.11.27.(금)~’26.12.07.(월) 09:00까지",
+        "first_line": 88,
+        "last_line": 89
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국도로공사 부산경남본부 관내 지사(울산, 창원, 진주, 경주, 합천, 산청) 제설 기간제근로자(도로관리원) 추가 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307522",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307522",
+      "checked_at": "2026-11-28T12:14:36.691Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:36.607469+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 기타(제설 도로관리원)",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국도로공사 부산경남본부 관내 지사(산청, 밀양) 제설 기간제근로자(운전원) 추가 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307523",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307523",
+      "checked_at": "2026-11-28T12:14:25.508Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:25.459319+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 기타(제설 운전원)",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "한전KPS(주) 부산경남전력지사 함안지점 단기노무원(사무보조) 모집",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307524",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307524",
+      "checked_at": "2026-11-28T12:14:14.553Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:14.484541+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 계약직",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": {
+        "text": "지원서접수기간: 2026.11.27.(금) 14:00 ~2026.12.03.(목) 10:00",
+        "first_line": 67,
+        "last_line": 67
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국도로공사 부산경남본부 관내 지사(창원, 산청) 제설 기간제근로자(정비원) 추가 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307525",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307525",
+      "checked_at": "2026-11-28T12:14:05.635Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:05.555674+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 기타(제설 정비원)",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "건축공간연구원 위촉직 모집",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307529",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307529",
+      "checked_at": "2026-11-28T12:13:54.213Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:53.863453+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 연구직",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": {
+        "text": "접수기간: 2026.11.27.(금) ~ 2026.12.14.(월) 14:00",
+        "first_line": 82,
+        "last_line": 82
+      },
+      "eligibility_span": {
+        "text": "지원자격> o (위촉연구원) 공간AI·빅데이터본부 육아휴직 대체 : 1명 - 석사 학위 소지자",
+        "first_line": 58,
+        "last_line": 60
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "job-alio",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국도로공사 진주지사 기간제근로자(운전원) 채용공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307545",
+      "source_detail_url": "https://job.alio.go.kr/recruitview.do?idx=307545",
+      "checked_at": "2026-11-28T12:15:19.028Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:18.976049+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "근무분야 기타(운전원)",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "k-startup",
+      "portal": "opportunity_radar_mcp",
+      "title": "신산업 분야 및 시장전문가 예비위원단 공개모집",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179698",
+      "source_detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179698",
+      "checked_at": "2026-11-28T12:13:52.668Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:52.600131+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "접수기간 2026-11-05 ~ 2026-12-11 18:00",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": {
+        "text": "신청대상 아래 자격 기준 중 한 가지 이상 충족하며, '신산업 분야 또는 시장전문가'에 해당하는 경력 등을 보유한 자",
+        "first_line": 35,
+        "last_line": 36
+      },
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "k-startup",
+      "portal": "opportunity_radar_mcp",
+      "title": "스담스담 13회차 참석자 모집",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179880",
+      "source_detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179880",
+      "checked_at": "2026-11-28T12:14:42.835Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:42.783320+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "접수기간 2026-11-24 ~ 2026-12-03 18:00",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": null,
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "k-startup",
+      "portal": "opportunity_radar_mcp",
+      "title": "[한양대학교] AI 창업 인사이트 특강 참가자 모집(12/2(수) 18:00)",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899",
+      "source_detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899",
+      "checked_at": "2026-11-28T12:14:57.632Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:57.585296+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "접수기간 2026-11-26 ~ 2026-12-01 23:59",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "k-startup",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 시흥 R-AI-S-E 워케이션 참가자 모집",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179904",
+      "source_detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179904",
+      "checked_at": "2026-11-28T12:15:05.092Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:05.020622+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "접수기간 2026-11-26 ~ 2026-12-02 23:59",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": null,
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "k-startup",
+      "portal": "opportunity_radar_mcp",
+      "title": "여주(인천)휴게소 청년창업매장 입점자 모집공고",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179909",
+      "source_detail_url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179909",
+      "checked_at": "2026-11-28T12:14:23.637Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:23.568958+00:00",
+      "projection_truncated": false,
+      "recruitment_span": null,
+      "deadline_span": {
+        "text": "접수기간 2026-11-25 ~ 2026-12-07 23:59",
+        "first_line": 12,
+        "last_line": 13
+      },
+      "eligibility_span": {
+        "text": "신청대상 창업 7년 이내, 대표자가 만 39세 이하인 청년창업기업",
+        "first_line": 34,
+        "last_line": 35
+      },
+      "category": "startup",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kdhc",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 한국지역난방공사 체험형 인턴 선발 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=297095",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=297095",
+      "checked_at": "2026-11-28T12:16:43.193Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:43.095151+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kdhc",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 한국지역난방공사 신입직원 채용 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=301381",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=301381",
+      "checked_at": "2026-11-28T12:14:55.520Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:55.449358+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(채용형),정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,고졸",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 하반기 한전 전력연구원 위촉연구원 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305874",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305874",
+      "checked_at": "2026-11-28T12:22:07.748Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:22:07.672706+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "응시자격 ○ 연 령 : 제한없음",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "기간제근로자(대체인력) 채용공고[대전세종충남본부 공주청양지사] (재공고)",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305895",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305895",
+      "checked_at": "2026-11-28T12:21:42.623Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:42.551082+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "접수기간 및 방법 ○ 접수기간 : 2026. 10. 12(월) 14:00 ~ 2026. 10. 26(월) 14:00까지",
+        "first_line": 57,
+        "last_line": 58
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "기간제근로자(대체인력)채용공고 (인천본부)",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305913",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305913",
+      "checked_at": "2026-11-28T12:21:16.948Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:16.898105+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "접수기간 : ‘26.10.12.(월) 16:00 - ‘26.10.26.(월) 16:00까지",
+        "first_line": 68,
+        "last_line": 68
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제3차 장애인 체험형 인턴 채용공고 [대구본부]",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306159",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306159",
+      "checked_at": "2026-11-28T12:18:36.868Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:36.799448+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "접수기간 : '26.10.20(화) 16:00 ~ '26.11.3(화) 14:00",
+        "first_line": 45,
+        "last_line": 45
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 제2차 체험형 청년인턴 채용",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306259",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306259",
+      "checked_at": "2026-11-28T12:18:12.237Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:12.182094+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,고졸",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "건설분야 기간제 근로자 채용공고 [HVDC건설본부]",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306549",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306549",
+      "checked_at": "2026-11-28T12:17:45.074Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:44.998357+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "기간제근로자(대체인력) 채용공고[부산울산본부]",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306723",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306723",
+      "checked_at": "2026-11-28T12:17:17.410Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:17.355021+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "기간제근로자(대체인력) 채용 공고 [경남본부]",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307013",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307013",
+      "checked_at": "2026-11-28T12:16:48.778Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:48.706049+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제3차 장애인 체험형 인턴 채용공고 [인천본부]",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307056",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307056",
+      "checked_at": "2026-11-28T12:15:02.919Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:02.852892+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kepco",
+      "portal": "opportunity_radar_mcp",
+      "title": "기간제근로자(대체인력) 채용공고 [대전세종충남본부 아산지사, 금산지사]",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307280",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=307280",
+      "checked_at": "2026-11-28T12:13:56.762Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:56.690337+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "접수기간 및 방법 ○ 접수기간 : 2026. 11. 20(금) 14:00 ~ 2026. 12. 4(금) 14:00까지",
+        "first_line": 58,
+        "last_line": 59
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "khnp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 무주양수발전소 기간제근로자(영양사) 채용",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304358",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304358",
+      "checked_at": "2026-11-28T12:21:47.707Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:47.581234+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "khnp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 영동양수건설소 기간제근로자(영양사) 채용",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304638",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304638",
+      "checked_at": "2026-11-28T12:18:41.333Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:41.199195+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "khnp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 제8차 경력사원(5(을)직급·공무직근로자) 선발",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304678",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304678",
+      "checked_at": "2026-11-28T12:21:21.687Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:21.613554+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 무기계약직,정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": {
+        "text": "원서 접수 마감일을 포함하여 최근 3년(`23.9.23.~`26.9.22.)이상 대구광역시 또는 경상북도 계속 거주 중인 자",
+        "first_line": 54,
+        "last_line": 54
+      },
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "khnp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제2차 방사선보건원 기간제근로자 채용",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305085",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305085",
+      "checked_at": "2026-11-28T12:18:17.310Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:17.256227+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,대졸(4년),석사",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "khnp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 제2차 체험형 청년인턴 선발",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305733",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=305733",
+      "checked_at": "2026-11-28T12:17:22.140Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:21.984384+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "khnp",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 제1차 새울원자력본부 기간제근로자 채용",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306175",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306175",
+      "checked_at": "2026-11-28T12:22:12.508Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:22:12.338178+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "knsw-welfare",
+      "title": "[모집] 쿨온 서포터즈 단원 모집 안내",
+      "portal": "official_web_reader",
+      "url": "https://www.knsw.or.kr/bbs/board.php?bo_table=04_01&wr_id=3107",
+      "source_detail_url": "https://www.knsw.or.kr/bbs/board.php?bo_table=04_01&wr_id=3107",
+      "category": "supporter",
+      "checked_at": "2026-11-28T12:23:01.373Z",
+      "identity_basis": "matched_official_heading_and_body",
+      "gateway_detail_time": null,
+      "projection_truncated": true,
+      "recruitment_span": {
+        "text": "대학생 서포터즈 「쿨온서포터즈」 단원을 모집합니다.",
+        "first_line": 141,
+        "last_line": 141
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "모집대상: 창원 지역 대학생 5 명 이상",
+        "first_line": 143,
+        "last_line": 143
+      },
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2025년 한국남동발전(주) 경력직(대외협력담당) 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=24&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=24&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:15:13.416Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:13.370801+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 1명 2. 모집직군 : 대외협력담당",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집기간 2025.06.16 ~ 2025.07.01",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2025년 한국남동발전(주) 자료관리원 기간제근로자(휴직대체) 채용 공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=25&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=25&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:15:04.903Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:04.825672+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 1명 2. 채용형태 : 자료관리원(기간제근로자/휴직대체)",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집기간 2025.06.23 ~ 2025.07.08",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2025년 한국남동발전(주) 하반기 신입사원 채용 공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=26&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=26&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:14:57.498Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:57.305768+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 36명",
+        "first_line": 11,
+        "last_line": 11
+      },
+      "deadline_span": {
+        "text": "모집기간 2025.09.02 ~ 2025.09.17",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 한국남동발전(주) 신입사원 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=27&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=27&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:14:41.891Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:41.838334+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 130명",
+        "first_line": 11,
+        "last_line": 11
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.01.26 ~ 2026.02.10",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 강릉발전본부 기간제근로자(보건관리자, 휴직대체) 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=28&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=28&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:14:35.534Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:35.485455+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 1명 2. 채용형태 : 보건관리자(기간제근로자/휴직대체)",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.02.13 ~ 2026.03.03",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 강릉발전본부 기간제근로자(간호사, 휴직대체) 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=29&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=29&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:14:23.039Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:22.991812+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 1명 2. 채용형태 : 간호사(기간제근로자/휴직대체)",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.06.22 ~ 2026.07.06",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 한국남동발전(주) 체험형인턴 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=30&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=30&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:16:35.113Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:35.027595+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 143명",
+        "first_line": 11,
+        "last_line": 11
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.07.13 ~ 2026.07.28",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 한국남동발전(주) 별정직(간호사) 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=31&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=31&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:14:13.899Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:13.836311+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 1명 2. 모집직군 : 간호사",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.08.03 ~ 2026.08.18",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년 한국남동발전(주) 하반기 신입사원 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=32&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=32&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:14:04.424Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:04.359810+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 30명",
+        "first_line": 11,
+        "last_line": 11
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.08.03 ~ 2026.08.18",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "koen",
+      "portal": "opportunity_radar_mcp",
+      "title": "발전공기업 통합실무지원단장 채용공고",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=33&menuCd=FN030601",
+      "source_detail_url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=33&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:13:53.898Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:53.802788+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 1명 2. 모집분야 및 채용수준",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.09.23 ~ 2026.10.08",
+        "first_line": 5,
+        "last_line": 6
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 2차 체험형 인턴 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=298578",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=298578",
+      "checked_at": "2026-11-28T12:21:32.005Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:31.906938+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 AI·개인정보전문가 및 기간제근로자 채용 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=300880",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=300880",
+      "checked_at": "2026-11-28T12:18:26.949Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:26.868429+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직,정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,대졸(2~3년),대졸(4년)",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 제2차 4직급 신입직원 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=302314",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=302314",
+      "checked_at": "2026-11-28T12:18:00.724Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:00.591212+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,고졸",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 6직급 및 기간제근로자 채용 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=303440",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=303440",
+      "checked_at": "2026-11-28T12:17:33.588Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:33.506637+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직,정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,대졸(2~3년),대졸(4년)",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 3차 체험형 인턴 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304055",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304055",
+      "checked_at": "2026-11-28T12:17:05.029Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:04.978707+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 제3차 4직급 신입직원 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304972",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304972",
+      "checked_at": "2026-11-28T12:15:20.047Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:19.993958+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "komipo",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026년도 기간제근로자 채용 공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306565",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306565",
+      "checked_at": "2026-11-28T12:14:14.897Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:14.825687+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2025년 하반기 체험형인턴 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=291330",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=291330",
+      "checked_at": "2026-11-28T12:22:02.490Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:22:02.414624+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 상반기 신입사원 및 별정직 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=297049",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=297049",
+      "checked_at": "2026-11-28T12:21:36.824Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:21:36.750897+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,고졸",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 상반기 경력직 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=297927",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=297927",
+      "checked_at": "2026-11-28T12:18:58.317Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:58.267305+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 상반기 체험형인턴 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=299596",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=299596",
+      "checked_at": "2026-11-28T12:18:31.780Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:31.705142+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 제1차 기간제근로자 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=299599",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=299599",
+      "checked_at": "2026-11-28T12:18:05.605Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:18:05.442468+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 하반기 신입사원 및 별정직 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304839",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304839",
+      "checked_at": "2026-11-28T12:17:39.812Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:39.759063+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관,고졸",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 개방형직위(산재예방부장) 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304842",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=304842",
+      "checked_at": "2026-11-28T12:17:10.836Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:17:10.682441+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 제2차 기간제근로자(육아휴직대체) 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306089",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306089",
+      "checked_at": "2026-11-28T12:16:36.610Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:36.559484+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 비정규직",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kospo",
+      "portal": "opportunity_radar_mcp",
+      "title": "한국남부발전(주) 2026년 하반기 체험형인턴 채용공고",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306325",
+      "source_detail_url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306325",
+      "checked_at": "2026-11-28T12:14:40.258Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:40.121041+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "고용형태 청년인턴(체험형)",
+        "first_line": 6,
+        "last_line": 7
+      },
+      "deadline_span": null,
+      "eligibility_span": {
+        "text": "학력정보 학력무관",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/남원] 영·섬유역협력단 남원현대화사업소 노후 상수관망 정비사업 특수직(기술관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141197&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141197&s_mid=123",
+      "checked_at": "2026-11-28T12:15:28.210Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:28.159675+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 2명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/김제] 영·섬유역협력단 김제현대화사업소 '26년 노후 상수관망 정비사업 특수직(기술관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141198&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141198&s_mid=123",
+      "checked_at": "2026-11-28T12:15:23.976Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:23.871358+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 1명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/군산] 영·섬유역협력단 군산현대화사업소 노후 상수관망 정비사업 특수직(사무관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141199&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141199&s_mid=123",
+      "checked_at": "2026-11-28T12:15:19.114Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:19.068061+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 1명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/군산] 영·섬유역협력단 군산현대화사업소 노후 상수관망 정비사업(나운1) 특수직(기술관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141200&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141200&s_mid=123",
+      "checked_at": "2026-11-28T12:15:10.506Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:10.449300+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 3명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/군산] 영·섬유역협력단 군산현대화사업소 노후 상수관망 정비사업(나운2) 특수직(기술관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141201&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141201&s_mid=123",
+      "checked_at": "2026-11-28T12:15:02.526Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:02.476567+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 3명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/전주] 영·섬유역협력단 전주현대화사업소 노후 상수관망 정비사업 특수직(사무관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141202&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141202&s_mid=123",
+      "checked_at": "2026-11-28T12:14:52.435Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:52.257153+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 1명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[영섬/전주] 영·섬유역협력단 전주현대화사업소 노후 상수관망 정비사업 특수직(기술관리_건설사업) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141203&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141203&s_mid=123",
+      "checked_at": "2026-11-28T12:14:38.278Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:38.193200+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직 2명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 24.(화) ~ 2026. 12. 8.(화) 18:00까지",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[낙동강/통영] 경남서부권지사 통영수도센터 특수직(수탁운영_지방상수도 시설운영) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141205&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141205&s_mid=123",
+      "checked_at": "2026-11-28T12:14:29.493Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:29.421064+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직(기간제근로자) 1명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 25.(수) ~ 2026. 12. 09.(수) 18:00까지",
+        "first_line": 21,
+        "last_line": 21
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[낙동강/통영] 경남서부권지사 통영수도센터 욕지정수장 특수직(수탁운영_지방상수도 시설운영) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141206&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141206&s_mid=123",
+      "checked_at": "2026-11-28T12:14:22.395Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:22.303041+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원 : 특수직(기간제근로자) 2명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간 : 2026. 11. 25.(수) ~ 2026. 12. 09.(수) 18:00까지",
+        "first_line": 21,
+        "last_line": 21
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "kwater",
+      "portal": "opportunity_radar_mcp",
+      "title": "[한강/경기 광주] 광주수도지사 특수직(수탁운영_지방상수도 시설운영) 채용 공고",
+      "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141213&s_mid=123",
+      "source_detail_url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141213&s_mid=123",
+      "checked_at": "2026-11-28T12:14:12.116Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:12.054480+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "채용인원: 특수직 1명",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "접수기간: 2026. 11. 26.(목) ~ 2026. 12. 10.(목) 18:00",
+        "first_line": 22,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[NAVER] 네이버 사내 부속의원 방사선사 (계약)",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005608",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005608",
+      "checked_at": "2026-11-28T12:14:52.376Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:52.220064+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Corporate",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.24 ~ 2026.12.08 (18:00)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "NAVER Global Internship, Summer 2027",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005632",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005632",
+      "checked_at": "2026-11-28T12:14:38.736Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:38.677811+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Tech 외",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.13 ~ 2027.01.18 (10:00)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "internship",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[네이버웹툰] TW Platform Growth Manager (경력)",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005699",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005699",
+      "checked_at": "2026-11-28T12:15:24.207Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:24.108002+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Service & Business",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.12 ~ 2026.11.29 (23:59)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[네이버웹툰] 일본 콘텐츠 프로그래밍 전략 매니저 / JP Content Programming Strategy Manager (경력)",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005701",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005701",
+      "checked_at": "2026-11-28T12:15:18.642Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:18.578711+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Service & Business",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.12 ~ 2026.11.29 (23:59)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[NAVER] N배송 물류 전문가 집중 영입",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005740",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005740",
+      "checked_at": "2026-11-28T12:13:59.800Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:59.587839+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Service & Business",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.23 ~ 2026.12.31 (10:00)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[NAVER] N배송 물류 거점 전략/센터 구축 (리더급)",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005743",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005743",
+      "checked_at": "2026-11-28T12:14:10.004Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:09.761542+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Service & Business",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.23 ~ 2026.12.31 (18:00)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[NAVER] N배송 셀러 영업/성장 전략 (리더급)",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005744",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005744",
+      "checked_at": "2026-11-28T12:14:19.307Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:19.257818+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Service & Business",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.23 ~ 2026.12.31 (18:00)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "naver-careers",
+      "portal": "opportunity_radar_mcp",
+      "title": "[NAVER] N배송 주문/배송 플랫폼 기획 (리더급)",
+      "url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005745",
+      "source_detail_url": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005745",
+      "checked_at": "2026-11-28T12:14:30.132Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:30.078068+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집 분야 Service & Business",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "deadline_span": {
+        "text": "모집 기간 2026.11.23 ~ 2026.12.31 (18:00)",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "eligibility_span": null,
+      "category": "job",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "seoul-youth",
+      "portal": "opportunity_radar_mcp",
+      "title": "2026. 「은평 청년 버스킹 페스타」 참가자 모집",
+      "url": "https://youth.seoul.go.kr/infoData/plcyInfo/view.do?plcyBizId=20260804005400213319&tabKind=001",
+      "source_detail_url": "https://youth.seoul.go.kr/infoData/plcyInfo/view.do?plcyBizId=20260804005400213319&tabKind=001",
+      "checked_at": "2026-11-28T12:14:09.333Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:09.274738+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "신청방법에 대한 상세내용입니다. 신청절차, 심사 및 발표, 제출서류, 신청사이트로 구성되어있습니다.",
+        "first_line": 48,
+        "last_line": 48
+      },
+      "deadline_span": null,
+      "eligibility_span": null,
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "seoul-youth",
+      "portal": "opportunity_radar_mcp",
+      "title": "제11기 은평 청년네트워크 위원 모집",
+      "url": "https://youth.seoul.go.kr/infoData/plcyInfo/view.do?plcyBizId=20261118005400214870&tabKind=001",
+      "source_detail_url": "https://youth.seoul.go.kr/infoData/plcyInfo/view.do?plcyBizId=20261118005400214870&tabKind=001",
+      "checked_at": "2026-11-28T12:13:58.995Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:58.808318+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "모집대상 : 19세 이상 ~ 39세 이하 청년으로 아래 각 호에 해당하는 자",
+        "first_line": 27,
+        "last_line": 27
+      },
+      "deadline_span": {
+        "text": "모집기간 : 2026. 11. 18.(수) ~ 12. 15.(화)",
+        "first_line": 26,
+        "last_line": 26
+      },
+      "eligibility_span": null,
+      "category": "external_activity",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(중랑3기/AI융합) 인턴10 : 패션 브랜드 마케팅 실무과정_가상 회사를 통한 6개월 경력 쌓기",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1146&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1146&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:14:21.235Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:21.175242+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.28 - 2027.03.25",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.04 - 2026.12.01",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "[잇다고-중랑 3기] 데이터로 읽고 AI로 설계하는 커머스 비즈니스 전략 기획자 양성과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1148&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1148&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:14:10.180Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:10.098891+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.28 - 2027.04.02",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.04 - 2026.12.01",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "✨선착순 이벤트✨생성형 AI를 활용한 핀테크 서비스 기획자 양성과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1150&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1150&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:13:58.983Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:13:58.900117+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.29 - 2027.03.18",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.04 - 2026.12.01",
+        "first_line": 20,
+        "last_line": 21
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(강서9기/AI융합) 커머셜 AI 융복합 기획자 정예 과정 시즌4: Azure AI 인증·실무프로젝트·기업 인턴십으로 완성하는 풀스펙 융복합 기획자 양성 과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1429&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1429&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:16:35.366Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:35.249930+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.21 - 2027.03.26",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.11.29",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "클로드(Claude) AI로 서비스기획부터 앱 출시까지! 서비스기획 PM 양성과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1432&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1432&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:15:27.029Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:26.965465+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.17 - 2027.03.12",
+        "first_line": 36,
+        "last_line": 37
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.11.29",
+        "first_line": 34,
+        "last_line": 35
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "[마감임박/구로3기] 진짜 광고 집행으로 증명하는 AI활용 프로덕트 마케터 실전 취업 과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1440&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1440&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:15:22.401Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:22.324134+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.14 - 2027.03.12",
+        "first_line": 29,
+        "last_line": 30
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.11.29",
+        "first_line": 27,
+        "last_line": 28
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(성북6기) AI 콘마 크리에이터 캠프 과정(바이오·헬스케어 기업 연계)",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1443&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1443&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:15:14.926Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:14.863653+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.14 - 2027.03.08",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.12.13",
+        "first_line": 17,
+        "last_line": 18
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(양천3기) 브랜드 마케터 실무 트레이닝 | SNS, 숏폼, AI, 광고 전략",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1455&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1455&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:15:05.510Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:15:05.454141+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.07 - 2027.03.04",
+        "first_line": 46,
+        "last_line": 47
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.10.28 - 2026.11.30",
+        "first_line": 44,
+        "last_line": 45
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(양천3기) ⭐인턴연계⭐[바이브코딩] 데이터 분석 기반 AI 서비스 기획·PM 프로젝트 과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1462&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1462&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:16:40.027Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:16:39.958507+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.21 - 2027.03.30",
+        "first_line": 18,
+        "last_line": 19
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.10.28 - 2026.12.08",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(마감임박) ⭐인턴연계⭐제조AI 인재양성 부트캠프-생성형AI·빅데이터 실무 프로젝트",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1466&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1466&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:14:58.290Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:58.204148+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.21 - 2027.05.31",
+        "first_line": 24,
+        "last_line": 25
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.11.29",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "⭐현직 PM 업무 그대로⭐PM 취업 필수 역량! AI & 데이터 활용하는 전Z전능 PM 취업 양성과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1469&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1469&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:14:43.289Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:43.216671+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.21 - 2027.03.26",
+        "first_line": 36,
+        "last_line": 37
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.12.13",
+        "first_line": 34,
+        "last_line": 35
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    },
+    {
+      "source_id": "sesac",
+      "portal": "opportunity_radar_mcp",
+      "title": "(강북3기/AI핵심) 풀스택 AI 실무 프로젝트 과정",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1479&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "source_detail_url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1479&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:14:30.731Z",
+      "identity_basis": "matched_listing_and_body_title",
+      "gateway_detail_time": "2026-11-28T12:14:30.685858+00:00",
+      "projection_truncated": false,
+      "recruitment_span": {
+        "text": "교육기간 2026.12.21 - 2027.05.12",
+        "first_line": 15,
+        "last_line": 16
+      },
+      "deadline_span": {
+        "text": "모집기간 2026.11.02 - 2026.11.28",
+        "first_line": 13,
+        "last_line": 14
+      },
+      "eligibility_span": null,
+      "category": "education",
+      "availability_state": "unverified"
+    }
+  ]
+}

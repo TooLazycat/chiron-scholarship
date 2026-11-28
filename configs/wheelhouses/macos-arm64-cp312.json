@@ -1,7 +1,7 @@
 {
   "target": "macos-arm64-cp312",
   "profile": "mcp",
-  "lock_sha256": "0ff548885d1ad17864a2ecb5d198b2846ae9ec148a83f25b6d745e19a1133233",
+  "lock_sha256": "cb58696b0cf1dbfd171a4786045aa929df5135cee9ef8e0ff962a6bfab208401",
   "checked_at": "2026-11-28",
   "wheels": [
     {
@@ -30,11 +30,11 @@
     },
     {
       "name": "certifi",
-      "version": "2026.7.22",
-      "filename": "certifi-2026.7.22-py3-none-any.whl",
-      "url": "https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl",
-      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
-      "blake2b_256": "0ba771ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6"
+      "version": "2026.11.20",
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "blake2b_256": "6d395eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86"
     },
     {
       "name": "cffi",

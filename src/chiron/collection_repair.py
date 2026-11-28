@@ -6,7 +6,7 @@ from dataclasses import asdict
 
 from .collectors.discovery import auto_develop
 from .collectors.network import PublicHTTPS
-from .core import ChironError, Health, json_text
+from .core import ChironError, EvidenceStatus, canonical_url, digest, json_text
 
 POLICIES = {"manual", "propose", "activate_validated"}
 STRUCTURAL = {"PARSER_BROKEN", "STRUCTURE_CHANGED"}
@@ -197,6 +197,7 @@ def finish(c, store, job, source, result, at):
                 "returned",
                 "precision_hits",
                 "novel_holdout_rows",
+                "published_holdout",
                 "training_sha256",
                 "holdout_sha256",
                 "labels_sha256",
@@ -222,6 +223,8 @@ def finish(c, store, job, source, result, at):
         and result.get("previous") == job["rule_version"]
         and result.get("label_basis") == "semantic_title_column"
         and candidate.get("mode") == job["mode"]
+        and candidate.get("published_holdout") is True
+        and candidate.get("novel_holdout_rows", 0) >= 2
     ):
         activate = record["policy"] == "activate_validated"
         try:
@@ -256,32 +259,107 @@ def finish(c, store, job, source, result, at):
     )
 
 
-def followup(c, job, scan, scan_id):
-    """Record the first terminal collection at the activated rule, including a failed smoke run."""
-    pending_retry = c.execute(
-        "SELECT state FROM collection_jobs WHERE id=?", (job["id"],)
+def inspect_followup(c, job, scan, detail_urls):
+    """Compare newly read fields before the public store merges in historical evidence."""
+    pending = c.execute(
+        """SELECT json_extract(v.report,'$.holdout_url') FROM collection_repairs r JOIN rules v
+           ON (v.source_id,v.version)=(r.source_id,r.candidate_version)
+           WHERE r.source_id=? AND r.mode=? AND r.candidate_version=? AND r.followup_state='pending'
+           LIMIT 1""",
+        (job["source_id"], job["mode"], job["rule_version"]),
     ).fetchone()
-    if pending_retry["state"] == "retry":
-        return
-    success = (
-        scan.listing_parsed
-        and not scan.failure_code
-        and (scan.records or scan.status == Health.EMPTY_VERIFIED)
+    if not pending:
+        return None
+    stages = scan.stages or {}
+    target = digest(canonical_url(pending[0])) if pending[0] else None
+    holdout = next(
+        (page for page in stages.get("listing_pages", ())[1:] if page["url_sha256"] == target), None
     )
+    checked = set(detail_urls)
+    unconfirmed = {}
+    fields = {
+        "published_at": ("published_at",),
+        "deadline_at": ("deadline_at", "deadline_mode", "application_schedule"),
+        "eligibility": ("eligibility",),
+    }
+    for record in scan.records:
+        if record.url not in checked:
+            continue
+        row = c.execute(
+            """SELECT fields FROM observations WHERE opportunity_id=? AND source_id=?
+               AND external_id=? AND observed_at<=?""",
+            (record.key, job["source_id"], record.external_id, scan.observed_at),
+        ).fetchone()
+        if not row:
+            continue
+        previous = json.loads(row[0])
+        if previous.get("mode") != job["mode"]:
+            continue
+        for name, alternatives in fields.items():
+            prior = previous["record"]["evidence"].get(name, {})
+            if (
+                prior.get("status") == EvidenceStatus.VERIFIED
+                and prior.get("method", "").startswith("detail-labelled-text")
+                and prior.get("url") == record.url
+                and not any(
+                    (value := record.evidence.get(field))
+                    and value.status == EvidenceStatus.VERIFIED
+                    for field in alternatives
+                )
+            ):
+                unconfirmed[name] = unconfirmed.get(name, 0) + 1
+    code = scan.failure_code
+    if not code:
+        if holdout is None:
+            code = "FOLLOWUP_HOLDOUT_UNOBSERVED"
+        elif holdout["novel_records"] < 2:
+            code = "FOLLOWUP_NOVEL_ROWS_UNCONFIRMED"
+        elif not checked:
+            code = "FOLLOWUP_DETAIL_UNOBSERVED"
+        elif unconfirmed:
+            code = "FOLLOWUP_FIELDS_UNCONFIRMED"
+    return {
+        "code": code,
+        "holdout_reached": holdout is not None,
+        "novel_holdout_rows": holdout["novel_records"] if holdout else None,
+        "details_verified": len(checked),
+        "unconfirmed_prior_fields": unconfirmed,
+        "verified_fields": {
+            field: statuses.get("VERIFIED", 0)
+            for field, statuses in stages.get("field_states", {}).items()
+        },
+    }
+
+
+def followup(c, job, inspection, scan_id):
+    """Record one terminal probe while preserving an in-progress transient retry."""
+    if (
+        inspection is None
+        or c.execute("SELECT state FROM collection_jobs WHERE id=?", (job["id"],)).fetchone()[0]
+        == "retry"
+    ):
+        return
+    success = inspection["code"] is None
     c.execute(
         """UPDATE collection_repairs SET followup_state=?,followup_scan_id=?,
-           report=json_set(report,'$.next_action',?,'$.unconfirmed',?) WHERE
+           report=json_set(report,'$.next_action',?,'$.unconfirmed',?,'$.followup',json(?)) WHERE
            source_id=? AND mode=? AND candidate_version=? AND followup_state='pending'""",
         (
             "recollected" if success else "failed",
             scan_id,
             "resume_schedule" if success else "operator_review",
             "outside_observed_scope" if success else "recollection",
+            json_text(inspection),
             job["source_id"],
             job["mode"],
             job["rule_version"],
         ),
     )
+    if not success:
+        c.execute(
+            "UPDATE collection_schedules SET suspended_reason=COALESCE(suspended_reason,?) WHERE source_id=?",
+            (inspection["code"], job["source_id"]),
+        )
 
 
 def recent(c, source_id, limit):

@@ -459,6 +459,9 @@ class CollectionJobs:
             ):
                 self._close(c, job, at, "failed", "RULE_DEGRADED", stats, None)
             else:
+                inspection = collection_repair.inspect_followup(
+                    c, job, scan, report.get("detail_ok_urls", ())
+                )
                 [run] = self.store.apply_in_transaction(c, [scan])
                 selector.save(c, set(report.get("detail_ok_urls", ())), at)
                 outcome = (
@@ -467,7 +470,7 @@ class CollectionJobs:
                     else ("partial" if scan.listing_parsed else "failed")
                 )
                 self._close(c, job, at, outcome, failure, stats, run["run_id"])
-                collection_repair.followup(c, job, scan, run["run_id"])
+                collection_repair.followup(c, job, inspection, run["run_id"])
                 if repair is None:
                     collection_repair.interrupt(c, job["id"], at, "failed", "REPAIR_INCOMPLETE")
                 else:

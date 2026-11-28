@@ -33,6 +33,9 @@ CORE_SKIPS = {
     "Install the optional MCP SDK for subprocess protocol checks",
     "optional MCP SDK and Node.js required",
     "Install the pinned pdf extra",
+    "Optional MCP SDK is required for the HTTP transport",
+    "Optional MCP and JWT dependencies",
+    "MCP test dependencies are optional",
 }
 MAC_ONLY = {
     "PDFKit on macOS",
@@ -502,6 +505,14 @@ class NativeRun:
             self.out / "live-chain.json",
         )
 
+    def remote_socket(self):
+        invoke(
+            self.python,
+            SCRIPTS / "verify_remote_mcp.py",
+            "--output",
+            self.out / "remote-socket.json",
+        )
+
 
 def main():
     sys.path.insert(0, str(ROOT))
@@ -596,6 +607,7 @@ def main():
                         (
                             ("wheelhouse", lambda: run.dependencies("dev")),
                             ("dev_suite", run.dev_suite),
+                            ("streamable_http_socket", run.remote_socket),
                             ("ruff", run.lint),
                             ("git_archive_wheel_plugins", run.build),
                             ("managed_runtime", run.installation),

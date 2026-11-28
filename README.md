@@ -1,6 +1,6 @@
 # PROJECT CHIRON
 
-**Autonomous Career Intelligence System | v0.2.1rc1 | Universal MCP Integration & Distribution**
+**Autonomous Career Intelligence System | v0.2.2rc1 | Remote MCP & Operational Readiness**
 
 CHIRON은 대학과 교외 공고를 출처별로 검색하고 원문 근거를 보여 줍니다. 개인 모드를 연결하면 같은 컴퓨터에 보관한 커리어 기록으로 추천을 받고, 확인한 경험을 바탕으로 지원서 초안을 작성할 수 있습니다.
 
@@ -28,7 +28,9 @@ Apple Silicon Mac의 표준 CPython 3.12, 3.14 또는 3.15에서는 릴리스 ZI
 - 개인 모드는 별도의 로컬 계정과 명시적인 연결을 사용합니다. 설치 업데이트와 연결 해제 후에도 데이터는 지정한 운영체제 사용자 폴더에 남습니다. [개인 모드와 개발 환경](ONBOARDING.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md)
 - 전국 대학 100곳 이상의 검증은 진행 중입니다. 대학 후보 161곳, 공식 웹 목록과 상세를 대조한 22곳, 엔진에서 직접 HTTPS 상세 수집을 확인한 학교 수를 각각 집계합니다. [수집 성능](BENCHMARK.md)
 
-정식 출시 판단에는 운영체제별 설치와 실제 클라이언트 호출이 필요합니다. [9개 조합 검증표](docs/TESTING-MATRIX.md), [릴리스 검증 보고서](docs/RELEASE-0.2.1.md), [버전별 변경 이력](CHANGELOG.md)
+게시판 수집기는 공식 HTML, 공개 API 또는 RSS에서 상세 URL을 추출합니다. 마지막 관측 후 재조회에 실패하면 검색 결과의 `freshness`에 실패 상태가 남습니다. 기본 218건과 별도로 134개 모집 공고를 가져오려면 `chiron-import-recruitment --data-dir ./chiron-data`를 실행하세요. 기존 기본 표본도 사용할 때는 같은 경로에서 먼저 `chiron-core --data-dir ./chiron-data init-sample`을 실행합니다. [수집 방법과 근거](docs/LIVE-COLLECTION.md)
+
+로컬 HTTP를 시험하려면 MCP를 설치한 환경에서 `chiron-remote-mcp --data-dir ./chiron-data`를 실행하세요. 기본 주소는 `http://127.0.0.1:8787/mcp`입니다. 이 후보의 Mac에서 stdio와 프로세스 내부 HTTP를 확인했습니다. [원격 MCP](docs/REMOTE-MCP.md), [운영 상태와 백업](docs/OPERATIONS.md), [9개 환경 검증표](docs/TESTING-MATRIX.md), [릴리스 결과](docs/RELEASE-0.2.2.md)
 
 ## 개발자로 시작하기
 

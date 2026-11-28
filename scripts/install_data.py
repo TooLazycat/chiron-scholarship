@@ -1,6 +1,7 @@
 """Verify dependencies and maintain user-selected local schemas with the installed runtime."""
 
 import json
+import os
 import sqlite3
 import sys
 from contextlib import closing
@@ -40,6 +41,10 @@ def maintain(action, directory):
         return plan
     if action != "migrate":
         raise ValueError("Unknown schema operation")
+    if os.environ.get("CHIRON_FREEZE") == "1" and any(
+        row["current"] != row["expected"] for row in plan.values()
+    ):
+        raise ValueError("CHIRON_FREEZE disables schema migrations")
     for kind, values in plan.items():
         if values["current"] != values["expected"]:
             Database(directory, kind)

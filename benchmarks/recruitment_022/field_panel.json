@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "locked_at": "2026-11-28T12:11:55Z",
+  "selection": "One non-pilot listing per eligible source, lowest SHA256(seed, newline, official listing URL); fixed before projection and human-readable field adjudication. Panel withheld during development.",
+  "seed": "chiron-022-final-recruitment-eval-before-projection-20261128",
+  "source_count": 12,
+  "items": [
+    {
+      "source_id": "gojobs",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400778"
+    },
+    {
+      "source_id": "job-alio",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307520"
+    },
+    {
+      "source_id": "sesac",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1462&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20"
+    },
+    {
+      "source_id": "sk-careers",
+      "url": "https://www.skcareers.com/Recruit/Detail/R262468"
+    },
+    {
+      "source_id": "koen",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=30&menuCd=FN030601"
+    },
+    {
+      "source_id": "komipo",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=298034"
+    },
+    {
+      "source_id": "doosan-careers",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000362699&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=09000000"
+    },
+    {
+      "source_id": "inha-scholarship",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46108/artclView.do"
+    },
+    {
+      "source_id": "inha-international",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195545/artclView.do"
+    },
+    {
+      "source_id": "inha-ctlt",
+      "url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10691?p=1"
+    },
+    {
+      "source_id": "seoul-ai-hub",
+      "url": "https://www.seoulaihub.kr/board/board_basic/board_detail.asp?scrID=0000000198&bd_num=00000001982026000077&act=view&pageNum=4&subNum=4&ssubNum=1"
+    },
+    {
+      "source_id": "khnp",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306175"
+    }
+  ]
+}

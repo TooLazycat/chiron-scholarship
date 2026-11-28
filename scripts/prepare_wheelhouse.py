@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -70,9 +71,12 @@ def build(output, profile="mcp"):
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "wheelhouse"
         stage.mkdir()
-        requirements = ["mcp==1.30.0", "pypdf==7.2.0"]
-        if profile == "dev":
-            requirements.append("ruff==0.16.10")
+        profiles = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+            "optional-dependencies"
+        ]
+        if profile not in {"mcp", "dev"}:
+            raise ValueError("Expected an MCP or developer wheelhouse")
+        requirements = profiles[profile]
         pip = [sys.executable, "-m", "pip", "--isolated", "--disable-pip-version-check"]
         subprocess.run(
             [

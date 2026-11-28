@@ -341,7 +341,16 @@ def auto_develop(
     basis = "operator_labels" if expected is not None else "semantic_title_column"
     labels = expected if expected is not None else independent_labels(holdout, hosts)
     method = repair_rule if repair else develop_rule
-    result = method(store, source, training, holdout, labels, mode=mode, frozen=frozen)
+    result = method(
+        store,
+        source,
+        training,
+        holdout,
+        labels,
+        mode=mode,
+        frozen=frozen,
+        require_published_holdout=holdout_url is None,
+    )
     return {
         **result,
         "label_basis": basis,

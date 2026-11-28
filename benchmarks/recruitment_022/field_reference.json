@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "locked_panel_sha256": "34c4ab687a1a7f52418aee765fa01969cf0d4345d1c822f81e274fb21bf7ceab",
+  "field_logic_frozen_before_this_review": true,
+  "reviewed_by": "assistant manually adjudicated a second read of the same official publisher detail; no independent human annotator",
+  "pre_packaging_projection_sha256": "00eebbcf0199e2dee06510c58bb81fc60b7b4c1a1c9bf3bf7181aa4d4429e145",
+  "items": [
+    {
+      "source_id": "gojobs",
+      "url": "https://www.gojobs.go.kr/apmView.do?searchJobsecode=020&flag=U&empmnsn=400778",
+      "checked_at": "2026-11-28T12:27:56.578Z",
+      "reference_state": "fixed",
+      "deadline": "2026-12-03T03:00:00+00:00",
+      "precision": "datetime",
+      "basis": "Detailed application section, lines 62 and 66. Noon KST is more precise than the board header.",
+      "second_read_spans_match": {
+        "recruitment_span": true,
+        "deadline_span": true
+      }
+    },
+    {
+      "source_id": "job-alio",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307520",
+      "checked_at": "2026-11-28T12:27:56.739Z",
+      "reference_state": "fixed",
+      "deadline": "2026-12-07T00:00:00+00:00",
+      "precision": "datetime",
+      "basis": "Official hospital application subsection, lines 88–89, 09:00 KST.",
+      "second_read_spans_match": {
+        "recruitment_span": true,
+        "eligibility_span": true,
+        "deadline_span": true
+      }
+    },
+    {
+      "source_id": "khnp",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=306175",
+      "checked_at": "2026-11-28T12:27:57.549Z",
+      "reference_state": "insufficient_evidence",
+      "deadline": null,
+      "precision": null,
+      "basis": "Public summary labels the range as the posting period. The disclosed disqualification date is unrelated to applications.",
+      "second_read_spans_match": {
+        "recruitment_span": true,
+        "eligibility_span": true
+      }
+    },
+    {
+      "source_id": "koen",
+      "url": "https://www.koenergy.kr/kosep/fr/ov/jo/ovjo01/view.do?seqNo=30&menuCd=FN030601",
+      "checked_at": "2026-11-28T12:27:56.090Z",
+      "reference_state": "fixed",
+      "deadline": "2026-07-28T01:00:00+00:00",
+      "precision": "datetime",
+      "basis": "Application clause at line 12 states 10:00 KST; the range in lines 5–6 shows only the date.",
+      "second_read_spans_match": {
+        "recruitment_span": true,
+        "deadline_span": true
+      }
+    },
+    {
+      "source_id": "komipo",
+      "url": "https://www.alio.go.kr/information/informationRecruitDtl.do?seq=298034",
+      "checked_at": "2026-11-28T12:28:03.284Z",
+      "reference_state": "insufficient_evidence",
+      "deadline": null,
+      "precision": null,
+      "basis": "Visible section labelled posting period. Supporting attachment was outside this evaluation.",
+      "second_read_spans_match": {}
+    },
+    {
+      "source_id": "sesac",
+      "url": "https://sesac.seoul.kr/sesac/course/offline/courseDetail.do?crsSn=1462&searchCrsNm=&searchRcrtStts=&cPage=1&rowCount=12&pageCount=10&startPage=1&endPage=10&totalPage=20",
+      "checked_at": "2026-11-28T12:27:58.276Z",
+      "reference_state": "fixed",
+      "deadline": "2026-12-08",
+      "precision": "date",
+      "basis": "Recruitment field, lines 16–17. Later dates describe the course.",
+      "second_read_spans_match": {
+        "recruitment_span": true,
+        "deadline_span": true
+      }
+    },
+    {
+      "source_id": "seoul-ai-hub",
+      "url": "https://www.seoulaihub.kr/board/board_basic/board_detail.asp?scrID=0000000198&bd_num=00000001982026000077&act=view&pageNum=4&subNum=4&ssubNum=1",
+      "checked_at": "2026-11-28T12:27:56.421Z",
+      "reference_state": "outside_individual_scope",
+      "deadline": null,
+      "precision": null,
+      "basis": "Corporate program explicitly excludes sole proprietors. Excluded from individual recruitment assessment.",
+      "second_read_spans_match": {}
+    },
+    {
+      "source_id": "sk-careers",
+      "url": "https://www.skcareers.com/Recruit/Detail/R262468",
+      "checked_at": "2026-11-28T12:27:55.242Z",
+      "reference_state": "fixed",
+      "deadline": "2026-11-29T14:59:00+00:00",
+      "precision": "datetime",
+      "basis": "English date range and separate closing-clock field, lines 45–48, 23:59 KST.",
+      "second_read_spans_match": {}
+    },
+    {
+      "source_id": "doosan-careers",
+      "url": "https://career.doosan.com/dsp/sa/RecList.jsp?mode=goDetail&REC_ID=1000362699&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_05&q_COMP_CD=09000000",
+      "checked_at": "2026-11-28T12:27:55.861Z",
+      "reference_state": "conditional",
+      "deadline": null,
+      "precision": null,
+      "basis": "December 31 is displayed, with early closure if the occupation is filled. No unconditional fixed endpoint.",
+      "second_read_spans_match": {
+        "recruitment_span": true,
+        "eligibility_span": true
+      }
+    },
+    {
+      "source_id": "inha-international",
+      "url": "https://internationalcenter.inha.ac.kr/bbs/internationalcenter/2507/195545/artclView.do",
+      "checked_at": "2026-11-28T12:27:54.436Z",
+      "reference_state": "fixed",
+      "deadline": "2026-12-31",
+      "precision": "date",
+      "basis": "Official notice body states a two-month recruitment window starting November 2, with no clock displayed.",
+      "second_read_spans_match": {
+        "eligibility_span": true
+      }
+    },
+    {
+      "source_id": "inha-scholarship",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46108/artclView.do",
+      "checked_at": "2026-11-28T12:27:54.188Z",
+      "reference_state": "detail_unavailable",
+      "deadline": null,
+      "precision": null,
+      "basis": "Read-only connector did not return the individual detail.",
+      "second_read_spans_match": {}
+    },
+    {
+      "source_id": "inha-ctlt",
+      "url": "https://ctlt.inha.ac.kr/ko/ctl_news/news/view/10691?p=1",
+      "checked_at": "2026-11-28T12:27:54.488Z",
+      "reference_state": "insufficient_evidence",
+      "deadline": null,
+      "precision": null,
+      "basis": "Visible body provides a workshop date; the returned text does not establish the application endpoint.",
+      "second_read_spans_match": {}
+    }
+  ]
+}

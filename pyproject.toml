@@ -4,20 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "project-chiron"
-version = "0.2.1rc1"
+version = "0.2.2rc1"
 description = "Autonomous Career Intelligence System"
 requires-python = ">=3.12"
 readme = "README.md"
 dependencies = []
 
 [project.optional-dependencies]
-mcp = ["mcp==1.30.0", "pypdf==7.2.0"]
+mcp = ["mcp==1.30.0", "pypdf==7.2.0", "PyJWT[crypto]==2.15.1", "cryptography==50.0.2", "certifi==2026.11.20"]
 pdf = ["pypdf==7.2.0"]
-dev = ["mcp==1.30.0", "pypdf==7.2.0", "ruff==0.16.10"]
+dev = ["mcp==1.30.0", "pypdf==7.2.0", "PyJWT[crypto]==2.15.1", "cryptography==50.0.2", "certifi==2026.11.20", "ruff==0.16.10"]
 
 [project.scripts]
 chiron-core = "chiron.cli:main"
 chiron-mcp = "chiron.cli:mcp_main"
+chiron-remote-mcp = "chiron.integrations.remote_mcp:main"
+chiron-remote-grant = "chiron.integrations.remote_auth:main"
+chiron-import-recruitment = "chiron.recruitment_snapshot:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -30,6 +33,7 @@ chiron = ["migrations/*.sql"]
 
 "share/project-chiron/benchmarks/fieldwork" = ["benchmarks/fieldwork/boards.json", "benchmarks/fieldwork/notices.json", "benchmarks/fieldwork/legacy_public_index.json", "benchmarks/fieldwork/field_updates_021.json"]
 "share/project-chiron/benchmarks/fieldwork/snu" = ["benchmarks/fieldwork/snu/source.json"]
+"share/project-chiron/benchmarks/recruitment_022" = ["benchmarks/recruitment_022/notices.json"]
 
 [tool.ruff]
 target-version = "py312"
