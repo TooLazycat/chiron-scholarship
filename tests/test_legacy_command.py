@@ -77,7 +77,7 @@ app.run(transport="stdio")
             encoding="utf-8",
         )
         maker = ScriptMaker(str(src), str(dest))
-        maker.executable = sys.executable
+        # ScriptMaker selects and quotes the active interpreter, including paths with spaces.
         (program,) = maker.make(filename)
         program = Path(program)
         program.chmod(0o700)

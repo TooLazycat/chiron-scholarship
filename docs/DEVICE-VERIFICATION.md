@@ -90,6 +90,25 @@ py -3.12 -I -X utf8 scripts/verify_device.py run --role desktop --commit $Chiron
 py -3.12 -I -X utf8 scripts/verify_device.py run --role laptop --commit $ChironPin.commit --wheel $ChironWheel --wheel-sha256 $ChironPin.wheel_sha256 --wheelhouse $ChironHouse --lock-sha256 $ChironLock --output (Join-Path $ChironLab 'laptop.json')
 ```
 
+### Windows 데스크톱에서 실시간 수집 변화를 하루 동안 관찰하기
+
+위의 24시간 합성 부하 시험과 함께 실제 게시판의 시간대별 도달 여부가 필요하면, 아래 명령을 별도 PowerShell 창에서 실행합니다. 먼저 위 Windows 공통 준비 절차의 변수와 [클라이언트 검증 안내](CLIENT-VERIFICATION.md)의 테스트용 `$ChironClientPy`를 준비하세요. 서울대 지구환경과학부 한 게시판에 대해 처음과 6, 12, 18, 24시간 뒤의 관측을 남깁니다. 각 회차는 자체 요청 예산과 robots 및 TLS 정책을 적용합니다. 조회 실패 또는 접근 중단 신호가 들어오면 해당 JSON을 남기고 종료합니다. 이 기록으로는 다섯 관측 시점 사이의 서버 가동 여부를 알 수 없습니다.
+
+```powershell
+Set-Location -LiteralPath $ChironSrc
+if ((git rev-parse HEAD) -ne $ChironPin.commit) { throw '검증 커밋 불일치' }
+$ChironWindow = Join-Path $ChironLab ('live-window-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $ChironWindow -ErrorAction Stop | Out-Null
+$ChironStart = [DateTime]::UtcNow
+foreach ($i in 0..4) {
+    $wait = ($ChironStart.AddHours(6 * $i) - [DateTime]::UtcNow).TotalSeconds
+    if ($wait -gt 0) { Start-Sleep -Seconds ([int][Math]::Ceiling($wait)) }
+    $out = Join-Path $ChironWindow ("observation-{0}.json" -f $i)
+    & $ChironClientPy -I scripts/verify_environment.py --source benchmarks/fieldwork/snu/source.json --rule benchmarks/fieldwork/snu_validated_rule.json --sdk-python $ChironClientPy --strict-chain --output $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
 ### MSI PS63의 Ubuntu 가상머신
 
 이미 설치되어 사용 승인을 받은 로컬 가상화 프로그램에서 새 **Ubuntu 24.04 LTS amd64** 게스트를 만듭니다. 예를 들어 16 GB 호스트에서 vCPU 2개, RAM 4 GB, 새 동적 가상 디스크 40 GB로 시작할 수 있습니다. 기기의 남은 공간을 확인하세요. Ubuntu 설치 ISO와 서명된 체크섬은 공식 배포처에서 받습니다. ISO를 가상 DVD에 연결하고 설치 대상에는 방금 만든 빈 가상 디스크만 연결합니다. PC 물리 디스크와 기존 Windows 파티션은 게스트에 연결하지 않습니다. [Ubuntu 공식 배포](https://releases.ubuntu.com/24.04/) / [ISO 검증](https://ubuntu.com/tutorials/how-to-verify-ubuntu)
