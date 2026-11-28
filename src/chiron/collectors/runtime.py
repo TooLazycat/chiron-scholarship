@@ -162,6 +162,12 @@ def run_collection(
                 failures.append(_diagnostic("EVIDENCE_CONFLICT", "pagination", page.url))
             total = batch.total
         cursor = batch.next_url
+        if parsed > 1 and batch.rows and len(records) == previous_records:
+            # Different page URLs can serve the same pinned or stale entries. Do not
+            # spend the remaining budget on that chain or certify a terminal page.
+            code = "PAGINATION_LOOP" if cursor else "FOLLOWUP_NOVEL_ROWS_UNCONFIRMED"
+            failures.append(_diagnostic(code, "pagination", page.url))
+            break
         if cursor and dropped_presentation(page.url, cursor):
             failures.append(_diagnostic("PAGINATION_CONTEXT_CHANGED", "pagination", page.url))
         if batch.page_issue:
@@ -370,6 +376,12 @@ def _checked_labels(source, training, holdout, expected):
     return train_url, test_url, train_hash, test_hash, labels
 
 
+def _novel_rows(training, holdout, config, source):
+    rule = Rule(**config["rule"]) if config["format"] == "html" else None
+    seen = {post_identity(url, rule, source) for url in training}
+    return len({post_identity(url, rule, source) for url in holdout} - seen)
+
+
 def develop_rule(
     store,
     source: Source,
@@ -485,9 +497,7 @@ def develop_rule(
                     "The original total cannot be corroborated on both pages",
                 )
             hits = sum(result.rows.get(url) == title for url, title in labels.items())
-            rule = Rule(**config["rule"]) if config["format"] == "html" else None
-            training_posts = {post_identity(url, rule, source) for url in train.rows}
-            novel = len({post_identity(url, rule, source) for url in labels} - training_posts)
+            novel = _novel_rows(train.rows, labels, config, source)
             report.update(
                 returned=len(result.rows),
                 precision_hits=hits,
@@ -554,7 +564,13 @@ def repair_rule(
                 "The active rule could not navigate to the subsequent document",
             )
         holdout_result = _listing(holdout, config, board_hosts(source))
-        if holdout_result.rows != labels or holdout_result.skipped or holdout_result.page_issue:
+        if (
+            holdout_result.rows != labels
+            or holdout_result.skipped
+            or holdout_result.page_issue
+            or _novel_rows(training_result.rows, labels, config, source)
+            < (2 if require_published_holdout else 1)
+        ):
             raise ChironError(
                 "STRUCTURE_CHANGED", "Active rule disagrees with independent holdout entries"
             )

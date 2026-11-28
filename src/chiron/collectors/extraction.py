@@ -39,7 +39,11 @@ SKIP = {
     "footer",
     "nav",
     "aside",
-    "form",
+    "button",
+    "select",
+    "textarea",
+    "label",
+    "fieldset",
 }
 VOID = {
     "area",
@@ -103,6 +107,8 @@ ARTICLE_CLASS = {
     "board-view-content",
     "bbs-view-content",
     "bbs-contents",
+    "bbs_contents",
+    "view-detail-data",
     "fr-view",
     "se-main-container",
 }
@@ -180,7 +186,7 @@ ROLES = [
     ("documents", r"(?:제출|구비)\s*(?:서류|자료)"),
     ("organizer", r"주최(?:\s*기관)?"),
     ("operator", r"주관(?:\s*기관)?"),
-    ("location", r"(?:근무지(?:역)?|활동\s*지역|근무\s*장소)"),
+    ("location", r"(?:근무지(?:역)?|활동\s*지역|근무\s*장소|장\s*소)"),
     ("compensation", r"(?:급여|월급|활동비|장학금액|장학금\s*금액|상금)"),
     ("headcount", r"(?:모집|선발|채용)\s*(?:인원|인수)"),
     ("fee", r"(?:참가비|응시료)"),
@@ -218,12 +224,27 @@ class DetailResult:
 
 
 @dataclass(slots=True)
+class _FormTable:
+    caption_matches: bool = False
+    confirmed: bool = False
+
+
+@dataclass(slots=True)
 class _Tag:
     name: str
     scope: int
     skipped: bool
     heading: bool
     anchor: tuple[str, str, list[str]] | None = None
+    in_form: bool = False
+    form_table: _FormTable | None = None
+    view_header: bool = False
+    pending_title: str | None = None
+
+    def visible(self):
+        return not self.skipped and (
+            not self.in_form or (self.form_table is not None and self.form_table.confirmed)
+        )
 
 
 def _norm(value):
@@ -231,7 +252,9 @@ def _norm(value):
 
 
 def _key(value):
-    return "".join(c for c in unicodedata.normalize("NFKC", value).casefold() if c.isalnum())
+    text = unicodedata.normalize("NFKC", value).casefold()
+    # Ignore layout whitespace and zero-width typography, keep meaning-bearing signs (C++ / C#).
+    return re.sub(r"[\s\u200b\ufeff]+", "", text)
 
 
 def _same_title(value, expected):
@@ -242,13 +265,16 @@ def _same_title(value, expected):
 
 
 class _Reader(HTMLParser):
-    def __init__(self, selector):
+    def __init__(self, selector, expected_title):
         super().__init__(convert_charrefs=True)
         if selector and not re.fullmatch(r"[.#]?[A-Za-z_][-\w]{0,79}", selector):
             raise ChironError(
                 "DETAIL_SELECTOR_INVALID", "Only a simple tag, class or ID is accepted"
             )
         self.selector = selector
+        self.expected_title = expected_title
+        self.document_titles = []
+        self.headings = []
         self.stack = [_Tag("", 0, False, False)]
         self.lines = []
         self.titles = []
@@ -299,24 +325,89 @@ class _Reader(HTMLParser):
                 )
             )
         )
-        scope = max(parent.scope, self._rank(tag, attrs, classes))
+        in_form = parent.in_form or tag == "form"
+        table = parent.form_table
+        if tag == "form":
+            table = None
+        elif in_form and tag == "table":
+            table = _FormTable()
+        form_readable = not in_form or (table is not None and table.confirmed)
+        rank = self._rank(tag, attrs, classes) if form_readable else 0
+        scope = max(parent.scope, rank) if form_readable else 0
+        if not skipped and rank >= 2 and parent.pending_title:
+            # A free-standing "view-thead" elsewhere on the page is not the article header.
+            self.titles.append(parent.pending_title)
+            self.headings.append(parent.pending_title)
+            parent.pending_title = None
         if not skipped and scope > parent.scope:
             self.regions[scope] += 1
-        heading = tag in HEADING or bool(classes & TITLE_CLASS)
-        if not skipped and tag == "meta" and (attrs.get("property") or "").casefold() == "og:title":
+        heading = (
+            tag in HEADING or bool(classes & TITLE_CLASS) or (tag == "p" and parent.view_header)
+        )
+        # A form can wrap a public read-only notice. Until its caption and header both
+        # identify the requested article, only collect these two candidate labels.
+        form_label = in_form and table is not None and (tag == "caption" or tag == "th")
+        if (
+            not skipped
+            and form_readable
+            and tag == "meta"
+            and (attrs.get("property") or "").casefold() == "og:title"
+        ):
             self.titles.append(attrs.get("content") or "")
         if tag in BREAK or scope != parent.scope or heading:
             self._flush()
         elif tag in {"td", "th"} and self.fragments:
             self.fragments.append(" ")
         anchor = None
-        if not skipped and (tag == "a" or heading):
+        if not skipped and (form_label or (form_readable and (tag == "a" or heading))):
             label = attrs.get("download") or attrs.get("title") or ""
             anchor = ((attrs.get("href") or "") if tag == "a" else "", label, [])
         if tag not in VOID:
             if len(self.stack) > 160:
                 raise ChironError("DETAIL_PARSE_FAILED", "Detail HTML exceeds nesting limit")
-            self.stack.append(_Tag(tag, scope, skipped, heading, anchor))
+            self.stack.append(
+                _Tag(tag, scope, skipped, heading, anchor, in_form, table, "view-thead" in classes)
+            )
+
+    def _form_title(self, node, index, label):
+        table = node.form_table
+        if node.name == "caption":
+            suffix = re.search(r"(?:에\s*대한|의)\s*상세\s*(?:정보|내용)\s*$", label)
+            table.caption_matches = bool(
+                suffix and _key(label[: suffix.start()]) == _key(self.expected_title)
+            )
+        elif (
+            node.name == "th" and table.caption_matches and _key(label) == _key(self.expected_title)
+        ):
+            table.confirmed = True
+            self.titles.append(label)
+            self.headings.append(label)
+            if not self.selector:
+                self.regions[3] += 1
+                for ancestor in self.stack[:index]:
+                    if ancestor.form_table is table:
+                        ancestor.scope = 3
+
+    def _finish_label(self, node, index):
+        if not node.anchor or node.skipped:
+            return
+        href, fallback, parts = node.anchor
+        label = _norm("".join(parts)) or fallback
+        if node.in_form and node.form_table is not None and not node.form_table.confirmed:
+            self._form_title(node, index, label)
+        elif node.heading and label and node.visible():
+            if node.name == "p" and index >= 2 and self.stack[index - 1].view_header:
+                container = self.stack[index - 2]
+                # Several paragraphs in one header do not offer a unique title.
+                container.pending_title = label if container.pending_title is None else ""
+            else:
+                self.titles.append(label)
+                if node.name == "title":
+                    self.document_titles.append(label)
+                else:
+                    self.headings.append(label)
+        if node.visible() and node.name == "a" and href:
+            self.links.append((node.scope, href, label, fallback))
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, 0, -1):
@@ -327,14 +418,8 @@ class _Reader(HTMLParser):
                     or self.stack[i].scope != self.stack[i - 1].scope
                 ):
                     self._flush()
-                for node in self.stack[i:]:
-                    if node.anchor and not node.skipped:
-                        href, fallback, parts = node.anchor
-                        label = _norm("".join(parts)) or fallback
-                        if node.heading and label:
-                            self.titles.append(label)
-                        if node.name == "a" and href:
-                            self.links.append((node.scope, href, label, fallback))
+                for index in range(i, len(self.stack)):
+                    self._finish_label(self.stack[index], index)
                 del self.stack[i:]
                 break
 
@@ -347,18 +432,45 @@ class _Reader(HTMLParser):
         state = self.stack[-1]
         if state.skipped:
             return
-        if not self.fragments:
-            self.line_no = self.getpos()[0]
-            self.scope = state.scope
-        self.fragments.append(data)
+        if state.visible():
+            if not self.fragments:
+                self.line_no = self.getpos()[0]
+                self.scope = state.scope
+            self.fragments.append(data)
         for tag in reversed(self.stack):
-            if tag.anchor is not None:
+            if tag.anchor is not None and (
+                state.visible()
+                or (state.form_table is not None and tag.form_table is state.form_table)
+            ):
                 tag.anchor[2].append(data)
 
     def finish(self):
         self.close()
         self.handle_endtag("html")
         self._flush()
+
+
+def _confirmed_title(reader, expected):
+    for value in reader.titles:
+        if _same_title(value, expected):
+            return value
+    # For a board that prepends a category in the heading, require a second,
+    # separately published title component as well as the checked response URL.
+    expected_key = _key(expected)
+    breadcrumb = any(
+        _key(title.split(" - ", 1)[0]) == expected_key and " - " in title
+        for title in reader.document_titles
+    )
+    if breadcrumb:
+        for heading in reader.headings:
+            category = re.fullmatch(r"\[([^\[\]]{1,24})\]\s*(.+)", heading)
+            if (
+                category
+                and _key(category[2]) == expected_key
+                and not re.search(r"취소|철회|정정|수정|연장|종료|마감", category[1])
+            ):
+                return heading
+    return None
 
 
 def _label(line):
@@ -974,11 +1086,11 @@ def extract_detail(
         return DetailResult(record, False, False, warnings=("INVALID_RESPONSE",))
     text = re.sub(r"[\x01-\x08\x0b\x0c\x0e-\x1f]", " ", text)
     if mime in {"text/html", "application/xhtml+xml"}:
-        reader = _Reader(body_selector)
+        reader = _Reader(body_selector, record.title)
         reader.feed(text)
         reader.finish()
-        confirmed = any(_same_title(value, record.title) for value in reader.titles)
-        if not confirmed:
+        matched_title = _confirmed_title(reader, record.title)
+        if not matched_title:
             return DetailResult(record, False, False, warnings=("DETAIL_IDENTITY_UNCONFIRMED",))
         rank = 4 if body_selector else max((r for r, _ in reader.lines), default=0)
         if reader.regions[rank] > 1:
@@ -996,6 +1108,7 @@ def extract_detail(
         ]
         if not extracted or not _same_title(extracted[0].text, record.title):
             return DetailResult(record, False, False, warnings=("DETAIL_IDENTITY_UNCONFIRMED",))
+        matched_title = extracted[0].text
         lines, links = extracted[1:], ()
     else:
         return DetailResult(record, False, False, warnings=("DETAIL_TYPE_UNSUPPORTED",))
@@ -1021,7 +1134,7 @@ def extract_detail(
         "detail title",
         "listing-detail-title-match",
         STATUS.VERIFIED if owned else STATUS.PARTIAL,
-        quote=record.title,
+        quote=matched_title[:1000],
         content_sha256=sha,
     )
     for index, link in enumerate(links, 1):

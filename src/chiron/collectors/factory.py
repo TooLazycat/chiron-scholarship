@@ -250,12 +250,18 @@ class AnchorReader(HTMLParser):
         elif tag == "a" and self.current:
             href, rel, name = self.current
             if href:
+                title = _title(" ".join(name))
+                label = _title(self.current_label)
+                # Some boards put an accessibility badge inside the link and the
+                # unadorned heading in its title. Require both representations to agree.
+                if label and title in {f"새글 {label}", f"{label} 새글"}:
+                    title = label
                 self.anchors.append(
                     Anchor(
                         href,
-                        _title(" ".join(name)) or _title(self.current_label),
+                        title or label,
                         rel,
-                        _title(self.current_label),
+                        label,
                         self.current_page,
                         self.current_nav,
                     )
@@ -385,6 +391,7 @@ class Rule:
 
 PAGE_KEYS = {
     "page",
+    "npage",
     "pageindex",
     "pageno",
     "currentpage",
@@ -670,13 +677,13 @@ def post_identity(url, rule, source=None):
         pairs = parse_qsl(parsed.query, keep_blank_values=True, max_num_fields=50)
     except ValueError:
         return canonical_url(url)
-    navigation = source.navigation_query_keys if source else ()
-    query = [
-        (key, value)
-        for key, value in pairs
-        if key == rule.query_key
-        or (key not in navigation and _key(key) not in PAGE_KEYS | OFFSET_KEYS | SIZE_KEYS)
-    ]
+    navigation = set(source.navigation_query_keys if source else ())
+    paging = defaultdict(list)
+    for key, value in pairs:
+        if _key(key) in PAGE_KEYS | OFFSET_KEYS | SIZE_KEYS:
+            paging[key].append(value)
+    navigation.update(key for key, values in paging.items() if _number(values) is not None)
+    query = [(key, value) for key, value in pairs if key == rule.query_key or key not in navigation]
     return canonical_url(urlunsplit(parsed._replace(query=urlencode(query), fragment="")))
 
 

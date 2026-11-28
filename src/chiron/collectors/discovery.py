@@ -2,6 +2,7 @@
 
 import re
 from collections import deque
+from dataclasses import dataclass
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -161,8 +162,18 @@ def discover_boards(
     }
 
 
+@dataclass(slots=True)
+class _ColumnNode:
+    tag: str
+    role: str
+    section: str = ""
+    list_grid: bool = False
+    body_seen: bool = False
+    badge: bool = False
+
+
 class _TitleTables(HTMLParser):
-    """Read table semantics without generating or consulting a permalink matcher."""
+    """Read independently labelled columns in HTML tables or sibling list grids."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -171,6 +182,7 @@ class _TitleTables(HTMLParser):
         self.level = 0
         self.invalid = False
         self.skip = []
+        self.nodes = []
 
     def handle_starttag(self, tag, attrs):
         from .factory import VOID
@@ -184,10 +196,41 @@ class _TitleTables(HTMLParser):
             or "inert" in attributes
             or attributes.get("aria-hidden") == "true"
             or "display:none" in style
+            or "visibility:hidden" in style
         ):
             if tag not in VOID:
                 self.skip.append(tag)
             return
+        if tag in VOID:
+            return
+        if len(self.nodes) >= 256:
+            raise ChironError("HOLDOUT_REQUIRED", "Title column nesting is ambiguous")
+        parent = self.nodes[-1] if self.nodes else None
+        classes = set((attributes.get("class") or "").casefold().split())
+        node = _ColumnNode(tag, tag)
+        node.badge = bool(classes & {"sr-only", "visually-hidden"}) or bool(parent and parent.badge)
+        # Accessible list grids publish a header UL and body ULs under sibling
+        # containers. Never infer a title column from a naked collection of links.
+        if parent and tag == "div" and not self.level and classes & {"dhead", "thead"}:
+            parent.list_grid = True
+            self._start("table", {})
+            node.role, node.section = "rowgroup", "head"
+        elif parent and parent.list_grid and tag == "div":
+            if classes & {"dhead", "thead"}:
+                self.invalid = True
+            if classes & {"dbody", "tbody"}:
+                if parent.body_seen:
+                    self.invalid = True
+                parent.body_seen = True
+                node.role, node.section = "rowgroup", "body"
+        elif parent and parent.role == "rowgroup" and tag == "ul":
+            node.role, node.section = "tr", parent.section
+        elif parent and parent.role == "tr" and parent.section and tag == "li":
+            node.role, node.section = ("th" if parent.section == "head" else "td"), parent.section
+        self.nodes.append(node)
+        self._start(node.role, attributes)
+
+    def _start(self, tag, attributes):
         if tag == "table":
             self.level += 1
             if self.level == 1:
@@ -201,7 +244,12 @@ class _TitleTables(HTMLParser):
                 self.table.append(self.row)
                 self.cell = self.anchor = None
             elif tag in {"td", "th"} and self.row is not None:
-                self.cell = {"tag": tag, "text": [], "links": []}
+                self.cell = {
+                    "tag": tag,
+                    "text": [],
+                    "links": [],
+                    "grid": bool(self.nodes[-1].section),
+                }
                 self.row.append(self.cell)
                 self.anchor = None
             elif tag == "a" and self.cell is not None and attributes.get("href"):
@@ -214,6 +262,16 @@ class _TitleTables(HTMLParser):
                 last = len(self.skip) - 1 - self.skip[::-1].index(tag)
                 del self.skip[last:]
             return
+        for i in range(len(self.nodes) - 1, -1, -1):
+            if self.nodes[i].tag == tag:
+                for node in reversed(self.nodes[i:]):
+                    self._end(node.role)
+                    if node.list_grid:
+                        self._end("table")
+                del self.nodes[i:]
+                break
+
+    def _end(self, tag):
         if tag == "table" and self.level:
             if self.level == 1:
                 if not self.invalid:
@@ -231,7 +289,8 @@ class _TitleTables(HTMLParser):
     def handle_data(self, data):
         if not self.skip and self.level == 1 and self.cell is not None:
             self.cell["text"].append(data)
-            if self.anchor is not None:
+            status_badge = self.nodes and self.nodes[-1].badge and data.strip() == "새글"
+            if self.anchor is not None and not status_badge:
                 self.anchor[1].append(data)
 
 
@@ -245,6 +304,7 @@ def independent_labels(page, hosts) -> dict[str, str]:
     candidates = []
     for table in parser.tables:
         column = None
+        width = None
         rows = {}
         for row in table:
             columns = [
@@ -256,10 +316,15 @@ def independent_labels(page, hosts) -> dict[str, str]:
             ]
             if len(columns) == 1:
                 column = columns[0]
+                width = len(row) if row[column]["grid"] else None
                 continue
             if column is None or not row:
                 continue
-            if len(row) <= column or len(row[column]["links"]) != 1:
+            if (
+                (width is not None and len(row) != width)
+                or len(row) <= column
+                or len(row[column]["links"]) != 1
+            ):
                 rows.clear()
                 break
             relative, chunks = row[column]["links"][0]
@@ -285,7 +350,7 @@ def independent_labels(page, hosts) -> dict[str, str]:
         raise ChironError(
             "HOLDOUT_REQUIRED",
             "Need an independently readable board title column or operator labels",
-        )
+        ) from ChironError("HOLDOUT_TITLE_COLUMN_UNCONFIRMED", "Expected one labelled title column")
     return candidates[0]
 
 
@@ -331,7 +396,7 @@ def auto_develop(
         raise ChironError(
             "HOLDOUT_REQUIRED",
             "A distinct published next page or operator-provided holdout is required",
-        )
+        ) from ChironError("NEXT_PAGE_UNCONFIRMED", "No eligible published adjacent link")
     target = validate_destination(requested, hosts)
     # The fetched board and labeled page must share a listing; two different boards cannot establish reuse.
     if not same_listing_context(training.url, target):
