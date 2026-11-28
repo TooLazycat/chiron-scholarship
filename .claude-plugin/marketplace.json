@@ -1,0 +1,13 @@
+{
+  "name": "chiron-local",
+  "owner": {
+    "name": "PROJECT CHIRON"
+  },
+  "plugins": [
+    {
+      "name": "chiron",
+      "source": "./plugins/chiron",
+      "description": "Search locally stored career opportunities and inspect the original source, evidence and collection coverage."
+    }
+  ]
+}

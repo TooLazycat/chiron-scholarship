@@ -1,10 +1,12 @@
 import json
 import secrets
 import uuid
+from contextlib import nullcontext
 from pathlib import Path
 
 from .applications import validate_claims
 from .core import ChironError, cleaned, digest, identifier, iso, json_text, now
+from .credentials import new_token_file
 from .infrastructure import Database
 
 PROFILE_TEXT = {"institution", "institution_id", "major", "enrollment", "graduation_date"}
@@ -86,11 +88,14 @@ class CareerMemory:
     def __init__(self, data_dir: Path):
         self.db = Database(data_dir, "private")
 
-    def create_account(self) -> dict[str, str]:
+    def create_account(self, token_file: Path | None = None) -> dict[str, str]:
         account_id = uuid.uuid4().hex
         token = secrets.token_urlsafe(32)
-        with self.db.transaction(write=True) as connection:
+        destination = new_token_file(token_file, token) if token_file is not None else nullcontext()
+        with destination, self.db.transaction(write=True) as connection:
             connection.execute("INSERT INTO accounts VALUES (?, ?)", (account_id, digest(token)))
+        if token_file is not None:
+            return {"account_id": account_id, "credential": "saved_to_new_file"}
         return {"account_id": account_id, "token": token}
 
     @staticmethod

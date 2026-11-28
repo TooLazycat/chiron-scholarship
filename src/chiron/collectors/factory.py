@@ -461,10 +461,16 @@ PAGE_LABEL = re.compile(
 
 
 def _page_number(link):
-    for label in (link.title, link.label):
-        match = PAGE_LABEL.fullmatch(label.strip())
-        if match:
+    for value in (link.title, link.label):
+        label = value.strip()
+        # A visible numeral and an accessibility label can be adjacent in extracted text.
+        repeated = re.fullmatch(r"([0-9]{1,6})\s+(.+)", label)
+        if match := PAGE_LABEL.fullmatch(label):
             return int(match[1] or match[2])
+        if repeated and (match := PAGE_LABEL.fullmatch(repeated[2])):
+            number = int(match[1] or match[2])
+            if int(repeated[1]) == number:
+                return number
     return None
 
 
@@ -497,12 +503,27 @@ def _key(key):
 CURSOR_KEYS = {"cursor", "nextcursor", "after", "pagetoken", "nexttoken"}
 
 
+DEFAULT_LIST_KEYS = {"mode", "md", "action", "cmd"}
+BOARD_SCOPE_KEYS = {"menucode", "menuid", "menuno", "boardcode", "boardid", "bbscode", "bbsid"}
+
+
+def _default_document(left_path: str, right_path: str) -> bool:
+    directory, named = (
+        (left_path, right_path) if left_path.endswith("/") else (right_path, left_path)
+    )
+    parent, _, name = named.rpartition("/")
+    return (
+        directory == parent + "/"
+        and re.fullmatch(r"index(?:\.[a-zA-Z0-9]{1,12})?", name, re.I) is not None
+    )
+
+
 def same_listing_context(first: str, second: str) -> bool:
     def fixed(url):
         parts = urlsplit(url)
         query = parse_qsl(parts.query, keep_blank_values=True, max_num_fields=50)
         return (
-            parts.netloc,
+            (parts.scheme, parts.netloc),
             parts.path,
             sorted(
                 (key, value)
@@ -510,15 +531,20 @@ def same_listing_context(first: str, second: str) -> bool:
                 if value
                 and _key(key)
                 not in PAGE_KEYS | OFFSET_KEYS | SIZE_KEYS | CURSOR_KEYS | PRESENTATION_KEYS
-                and not (
-                    _key(key) in {"mode", "md", "action", "cmd"}
-                    and value.casefold() in {"list", "l"}
-                )
+                and not (_key(key) in DEFAULT_LIST_KEYS and value.casefold() in {"list", "l"})
             ),
         )
 
     try:
-        return fixed(first) == fixed(second)
+        origin, path, filters = fixed(first)
+        target_origin, target_path, target_filters = fixed(second)
+        if origin != target_origin or filters != target_filters:
+            return False
+        if path == target_path:
+            return True
+        return _default_document(path, target_path) and any(
+            _key(key) in BOARD_SCOPE_KEYS for key, _ in filters
+        )
     except ValueError:
         return False
 
@@ -565,6 +591,12 @@ def _adjacent(current, following, label):
             continue
         if other not in new and _key(other) in PRESENTATION_KEYS:
             continue
+        if (
+            other not in old
+            and _key(other) in DEFAULT_LIST_KEYS
+            and new[other] in (["list"], ["l"])
+        ):
+            continue
         if _key(other) in SIZE_KEYS and (other not in old or other not in new):
             continue
         return False
@@ -602,7 +634,7 @@ def board_parts(page: Page, rule: Rule, hosts: frozenset[str], reader: AnchorRea
             raw_count += 1
             rows.setdefault(link.url, link.title)
         other = urlsplit(link.url)
-        if (origin.netloc, origin.path) != (other.netloc, other.path) or link.current:
+        if link.current:
             continue
         number = _page_number(link)
         explicit = (
@@ -611,6 +643,8 @@ def board_parts(page: Page, rule: Rule, hosts: frozenset[str], reader: AnchorRea
             or link.label.casefold() in NEXT_LABELS
         )
         if not explicit and number is None:
+            continue
+        if not same_listing_context(page.url, link.url):
             continue
         adjacent = _adjacent(origin, other, number)
         if number is not None and adjacent is True:
@@ -675,7 +709,12 @@ def validate(
             "HOLDOUT_REQUIRED", "Independent page and at least two labeled rows required"
         )
     try:
-        train_rows, _ = parse(training, rule, hosts)
+        train_rows, published_next = parse(training, rule, hosts)
+        if not same_listing_context(training.url, holdout.url) or (
+            urlsplit(training.url).path != urlsplit(holdout.url).path
+            and (not published_next or canonical_url(published_next) != canonical_url(holdout.url))
+        ):
+            raise ChironError("HOLDOUT_REQUIRED", "Holdout lacks a same-board listing reference")
         found, _ = parse(holdout, rule, hosts)
     except ChironError as exc:
         return {

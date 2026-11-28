@@ -1,0 +1,69 @@
+{
+  "observed_at": "2026-11-28T11:12:00+00:00",
+  "method": "official_public_web_field_review",
+  "records": [
+    {
+      "url": "https://geo.cnu.ac.kr/notice/?vid=1264",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1264",
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-23T10:00:00+09:00",
+          "precision": "datetime",
+          "locator": "첫 문단 학과 제출 기한",
+          "quote": "11/23(월) 오전 10시까지",
+          "status": "verified"
+        },
+        "eligibility": {
+          "value": "2027년 1학기 5학기 진학 예정, 첫 세 학기 평점 4.0/4.5 이상 등. 국적, 나이, 편입 여부와 학교 추천 기준은 원문 확인.",
+          "locator": "재단 추천기준 공통 1~6",
+          "quote": "학부 1~3학기 총 평균평점이 4.0(4.5만점) 이상인 자",
+          "status": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+      "source_url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-30T11:00:00+09:00",
+          "precision": "datetime",
+          "locator": "첫 문단 학과 서류 제출 기한",
+          "quote": "2026. 11. 30.(월) 오전 11시 까지",
+          "status": "verified"
+        },
+        "eligibility": {
+          "value": "충남대 대학원 진학을 희망하는 학부 3학년 이상 재학생. 대학 자체 추천 기준도 적용.",
+          "locator": "가. 장학금명 및 선발 절차",
+          "quote": "충남대학교 대학원 진학을 희망하는 3 학년 이상 학부 재학생",
+          "status": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897977&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "source_url": "https://www.seoultech.ac.kr/service/info/notice?bidx=897977&bnum=4691&do=commonview",
+      "fields": {
+        "deadline_at": {
+          "value": "2026-12-10",
+          "precision": "date",
+          "locator": "참가신청기간 및 조기마감 안내",
+          "quote": "2026. 12. 10.(목) 까지",
+          "status": "verified"
+        },
+        "eligibility": {
+          "value": "서울과기대 학부 재학생 대상. 휴학, 졸업유예, 수료, 2027년 2월 졸업 예정, 이전 사업단 부트캠프 참가 등 제외 조건이 있음. 참가 방식과 계절학기 수강 조건은 원문 확인.",
+          "locator": "참가대상과 유의사항",
+          "quote": "본교 학부 재학생 (4인 1팀)",
+          "status": "partial"
+        },
+        "deadline_mode": {
+          "value": "표시된 기한 전이라도 신청자가 많으면 조기 마감 또는 평가 선발 가능",
+          "locator": "유의사항",
+          "quote": "신청자가 많을 경우 조기마감 또는 평가에 의해 선발할 수 있음",
+          "status": "partial"
+        }
+      }
+    }
+  ]
+}

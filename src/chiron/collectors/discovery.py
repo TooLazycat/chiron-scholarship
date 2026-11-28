@@ -310,21 +310,29 @@ def auto_develop(
     start = validate_destination(source.listing_url, hosts)
     training = fetcher.get(start)
     validate_destination(training.url, hosts)
-    if holdout_url is None:
+    requested = (
+        validate_destination(urljoin(training.url, holdout_url), hosts) if holdout_url else None
+    )
+    changes_path = requested is not None and urlsplit(requested).path != urlsplit(training.url).path
+    if requested is None or changes_path:
         for candidate in _proposals(training, hosts):
             try:
                 parsed = _listing(training, validate_config(candidate), hosts)
             except ChironError:
                 continue
-            if parsed.next_url:
-                holdout_url = parsed.next_url
+            if parsed.next_url and (
+                requested is None or canonical_url(parsed.next_url) == canonical_url(requested)
+            ):
+                requested = parsed.next_url
                 break
-    if not holdout_url:
+        else:
+            requested = None
+    if not requested:
         raise ChironError(
             "HOLDOUT_REQUIRED",
             "A distinct published next page or operator-provided holdout is required",
         )
-    target = validate_destination(urljoin(training.url, holdout_url), hosts)
+    target = validate_destination(requested, hosts)
     # The fetched board and labeled page must share a listing; two different boards cannot establish reuse.
     if not same_listing_context(training.url, target):
         raise ChironError("HOLDOUT_REQUIRED", "Holdout page is outside the declared board")

@@ -125,11 +125,13 @@ DATE_TOKEN = re.compile(
     r"(?P<month>0?[1-9]|1[0-2])\s*(?:월\s*|[./-]\s*)(?P<day>0?[1-9]|[12]\d|3[01])"
     r"(?![\d:])(?:\s*일|\.)?"
 )
+DAY_OF_WEEK = r"(?:\s*(?:[\(（]\s*[월화수목금토일](?:요일)?\s*[\)）]|[월화수목금토일]요일))?"
 DAY_ONLY = re.compile(
-    r"^\s*(?:~|～|∼|–|—|부터|-)\s*(\d{1,2})(?:\s*일|\.(?!\d)|(?=\s*[(（][월화수목금토일]))"
+    r"^"
+    + DAY_OF_WEEK
+    + r"\s*(?:~|～|∼|–|—|부터|-)\s*(\d{1,2})(?:\s*일|\.(?!\d)|(?=\s*[(（][월화수목금토일]))"
 )
 RANGE = re.compile(r"[~～∼–—]|부터|\s-\s|^\s*-\s*$")
-DAY_OF_WEEK = r"(?:\s*(?:[\(（]\s*[월화수목금토일](?:요일)?\s*[\)）]|[월화수목금토일]요일))?"
 TIME_TOKEN = re.compile(
     r"^\s*" + DAY_OF_WEEK + r"\s*[,，]?\s*(?:[Tt]\s*)?(?:(?P<word>정오|자정)|"
     r"(?:(?P<ampm>오전|오후|AM|PM)\s*)?(?P<hour>\d{1,2})"
@@ -362,6 +364,13 @@ class _Reader(HTMLParser):
 def _label(line):
     text = re.sub("^" + TRIM + "+", "", line).strip()
     text = LABEL_PREFIX.sub("", text)
+    text = re.sub(r"^[ㅇᄋ](?=\s|[（(])\s*", "", text)
+    # Korean administrative PDFs often enclose the field name itself in parentheses.
+    bracket = re.match(r"^[（(]([^()（）]{1,32})[)）]\s*[:：]?\s*", text)
+    if bracket:
+        for field, pattern in LABELS:
+            if pattern.fullmatch(bracket[1].strip()):
+                return field, text[bracket.end() :]
     for field, pattern in LABELS:
         if m := pattern.match(text):
             return field, text[m.end() :].lstrip(" \t:：-~～∼")
@@ -496,6 +505,14 @@ SCOPED = re.compile(
     r"(?:\d+\s*차|[1-9]\s*단계|일반\s*전형|특별\s*전형|전형별|[가나다]군|[가-힣A-Za-z]{1,12}\s*(?:전형|부문|트랙|캠퍼스)|(?:내국인|외국인|학부생|대학원생|개인|단체)\s*(?:전형|접수|신청)|[AB]\s*전형)"
 )
 APPLICATION = re.compile(r"모집|응모|공모|접수|신청|제출|마감|원서|전형")
+SUBMISSION_END = re.compile(
+    r"까지\s*(?:(?:온라인|원서|방문|이메일)\s*)?(?:접수|제출|신청)"
+    r"(?:합니다|(?:[을를]\s*)?받습니다|해\s*주세요|하여\s*주십시오|하시기\s*바랍니다|하세요|(?=$|[\s.!]))"
+)
+SECONDARY_DEADLINE = re.compile(
+    r"취소|철회|환불|이의|정정|보완|보충|문의|의견|민원|결과\s*보고|참가\s*불가|"
+    r"(?:접수|신청|제출)[을를]?\s*(?:하지\s*않|받지\s*않|할\s*수\s*없|불가|금지|종료\s*후)"
+)
 PRECEDES_END = re.compile(r"^\s*(?:[~～∼–—]|부터)|[~～∼–—]\s*(?:선착순|채용|소진|상시|충원)")
 
 
@@ -539,7 +556,8 @@ def _labelled(lines):
         if (
             not role
             and DATE_TOKEN.search(raw)
-            and re.search(r"까지\s*(?:(?:온라인|원서)\s*)?(?:접수|제출|신청)(?:\b|해|하)", raw)
+            and SUBMISSION_END.search(raw)
+            and not SECONDARY_DEADLINE.search(raw)
         ):
             role = "deadline_at"
         if not role and re.fullmatch(r"(?:채용\s*시\s*마감|선착순\s*마감|상시\s*모집)[.!]?", raw):
@@ -1044,7 +1062,8 @@ def extract_attachment(
         url=url,
         owned=owned,
         content_hash=document.content_sha256,
-        method=f"attachment-{document.format}-text",
+        method=f"attachment-{document.format}-text"
+        + (f"-{document.parser}" if document.parser else ""),
         reference=reference_date,
     )
     updated, warnings = _apply(record, claims)

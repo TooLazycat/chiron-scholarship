@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "project": "PROJECT CHIRON",
+  "candidate": "v0.2.1 collection",
+  "checked_at": "2026-11-28T11:23:36Z",
+  "baseline": {
+    "tag": "v0.2.0rc1",
+    "commit": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38"
+  },
+  "input_sha256": {
+    "benchmarks/fieldwork/board_confirmation.json": "c8be9bb66bdd1a0e3d008996719707cc8eb1d89faff853844f72d1bea108a38b",
+    "benchmarks/fieldwork/board_holdouts.json": "cd6b944719a298230ed896e500885249bff854e647f90d1392c320d3116ee2f6",
+    "benchmarks/fieldwork/deadline_labels.json": "fb91df26e64937dac886e0359cafe589f5bebbba48261c4c7f22f3bf83da3723",
+    "benchmarks/evaluation/confirmation_fragments.jsonl": "f6f0af8168cce720caaae38323385dcfe7071ece1b6882b21793cfd5ae1cf71d",
+    "benchmarks/evaluation/confirmation_labels.jsonl": "36cbac9c87597de4e69ccde9c23325ad76643df2524ee767809d55173d4840b2",
+    "benchmarks/evaluation/chosun_program_cards.csv": "a9e8f2ccd4c4a188275d28a21e04908719c37658ed98099dd61a5b4879f4070f",
+    "benchmarks/evaluation/deadline_labels.jsonl": "c453517e57e291a193b34ea79f807d31083e0e57607f58923372e43d68dbf9a1",
+    "benchmarks/evaluation/notice_fragments.jsonl": "fce76cf6e513fb0fbd2da71cfd6109b12b1ad33724b4d20720f95eac7dfc1a93"
+  },
+  "candidate_modules_sha256": {
+    "src/chiron/collectors/attachments.py": "9a5b4429e734f17bd132592dcda60b9b05e01dd2d87514cfb68ba7af8caeb3e8",
+    "src/chiron/collectors/pdf_worker.py": "4a188604c497592ff09456a78dce9182049b17d13717ce878a690d1e89d8d4be",
+    "src/chiron/collectors/factory.py": "869f5108d85bf40b41be037df7b136ec9ea302fc735191a32ae1fca19c4b1c15",
+    "src/chiron/collectors/discovery.py": "b57e0e3ef6661e1c21a8526e1112c9d2320cb8d0012497d2f22c637f7054ad80",
+    "src/chiron/collectors/runtime.py": "3a95f7bf3e79fa0c5d5c5f5d05aed4aa0734d742da517946b2645950ecd382ce",
+    "src/chiron/collectors/extraction.py": "b16ad6323c0db4c5cf5c66dcd782bfd25109d1487643a1795017a9772b21a883"
+  },
+  "board_replay": {
+    "mode": "ordered_rendered_anchor_projection_with_recorded_nonpost_links",
+    "assessment_stage": "after_diagnosis_same_frozen_inputs",
+    "separately_preregistered": {
+      "input": "benchmarks/fieldwork/board_confirmation.json",
+      "selection_locked_at": "2026-11-28T07:10:29Z",
+      "source_observed_at": "2026-11-28T07:13:49Z",
+      "baseline": {
+        "universities_validated": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "observed_board_pairs": 2,
+        "title_url_matches_on_validated_boards_including_unsupported": {
+          "numerator": 17,
+          "denominator": 27
+        },
+        "title_url_matches_among_returned": {
+          "numerator": 17,
+          "denominator": 17
+        },
+        "new_holdout_publications_reached": {
+          "numerator": 0,
+          "denominator": 20
+        }
+      },
+      "candidate": {
+        "universities_validated": {
+          "numerator": 2,
+          "denominator": 4
+        },
+        "observed_board_pairs": 2,
+        "title_url_matches_on_validated_boards_including_unsupported": {
+          "numerator": 27,
+          "denominator": 27
+        },
+        "title_url_matches_among_returned": {
+          "numerator": 27,
+          "denominator": 27
+        },
+        "new_holdout_publications_reached": {
+          "numerator": 20,
+          "denominator": 20
+        }
+      },
+      "unobserved": [
+        {
+          "university": "한림대학교",
+          "official_board": "https://data.hallym.ac.kr/sanhak/5063/subview.do",
+          "stage": "PAGE_TWO_UNVERIFIED"
+        },
+        {
+          "university": "한국기술교육대학교",
+          "official_board": "https://www.koreatech.ac.kr/notice/list.es?board_id=14&mid=a10604010000",
+          "stage": "ROW_LINKS_AND_PAGE_TWO_UNVERIFIED"
+        }
+      ]
+    },
+    "previous_development_set": {
+      "input": "benchmarks/fieldwork/board_holdouts.json",
+      "baseline": {
+        "universities_validated": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "observed_board_pairs": 4,
+        "title_url_matches_on_validated_boards_including_unsupported": {
+          "numerator": 38,
+          "denominator": 62
+        },
+        "title_url_matches_among_returned": {
+          "numerator": 38,
+          "denominator": 38
+        },
+        "new_holdout_publications_reached": {
+          "numerator": 35,
+          "denominator": 59
+        }
+      },
+      "candidate": {
+        "universities_validated": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "observed_board_pairs": 4,
+        "title_url_matches_on_validated_boards_including_unsupported": {
+          "numerator": 38,
+          "denominator": 62
+        },
+        "title_url_matches_among_returned": {
+          "numerator": 38,
+          "denominator": 38
+        },
+        "new_holdout_publications_reached": {
+          "numerator": 35,
+          "denominator": 59
+        }
+      }
+    },
+    "runtime_network_requests": 0,
+    "runtime_llm_calls": 0,
+    "activated_rules": 0,
+    "fresh_independent_generalization_measured": false
+  },
+  "deadline_replay": {
+    "mode": "offline_reconstructed_field_spans",
+    "hash_and_quote_checked": true,
+    "strata": {
+      "one_catalog_template": {
+        "baseline": {
+          "specimens": 84,
+          "correct_fixed_deadlines": {
+            "numerator": 84,
+            "denominator": 84
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 84,
+            "denominator": 84
+          }
+        },
+        "candidate": {
+          "specimens": 84,
+          "correct_fixed_deadlines": {
+            "numerator": 84,
+            "denominator": 84
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 84,
+            "denominator": 84
+          }
+        }
+      },
+      "varied_source_fragments": {
+        "baseline": {
+          "specimens": 20,
+          "correct_fixed_deadlines": {
+            "numerator": 11,
+            "denominator": 13
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 11,
+            "denominator": 11
+          }
+        },
+        "candidate": {
+          "specimens": 20,
+          "correct_fixed_deadlines": {
+            "numerator": 11,
+            "denominator": 13
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 11,
+            "denominator": 11
+          }
+        }
+      },
+      "unseen_confirmation_fragments": {
+        "baseline": {
+          "specimens": 8,
+          "correct_fixed_deadlines": {
+            "numerator": 3,
+            "denominator": 5
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 3,
+            "denominator": 3
+          }
+        },
+        "candidate": {
+          "specimens": 8,
+          "correct_fixed_deadlines": {
+            "numerator": 3,
+            "denominator": 5
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 3,
+            "denominator": 3
+          }
+        }
+      },
+      "independent_school_fieldwork": {
+        "baseline": {
+          "specimens": 29,
+          "correct_fixed_deadlines": {
+            "numerator": 20,
+            "denominator": 25
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 20,
+            "denominator": 20
+          }
+        },
+        "candidate": {
+          "specimens": 29,
+          "correct_fixed_deadlines": {
+            "numerator": 20,
+            "denominator": 25
+          },
+          "single_deadline_errors_on_nonfixed": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "returned_quotes_matching_source": {
+            "numerator": 20,
+            "denominator": 20
+          }
+        }
+      }
+    },
+    "runtime_network_requests": 0,
+    "runtime_llm_calls": 0
+  },
+  "official_pdf": {
+    "method": "browser_obtained_official_attachment_then_offline_replay",
+    "official_notice_url": "https://www.hknu.ac.kr/bbs/kor/597/97020/artclView.do",
+    "official_attachment_url": "https://www.hknu.ac.kr/bbs/kor/597/113163/download.do",
+    "pdf_redistributed": false,
+    "input_sha256": "a1b7b28cf6c78b78cad1481c6abcf8815582bb88be331cc83dd6a4db8f6266a7",
+    "input_bytes": 186177,
+    "pages": 4,
+    "full_html_captured": false,
+    "detail_link_basis": "official_title_and_attachment_link_projection",
+    "runtime_https": {
+      "attachment_retrieved": false,
+      "failure_code": "ROBOTS_UNVERIFIED",
+      "requests": 1
+    },
+    "same_normalized_value_and_quote": true,
+    "readers": {
+      "pypdf": {
+        "lines": 112,
+        "deadline": {
+          "value": "2026-07-21T09:00:00+00:00",
+          "locator": "PDF p2 line 9",
+          "status": "VERIFIED",
+          "quote": "ㅇ (접수기간) 2026. 7. 1.(수)~21.(화), 18:00까지",
+          "method": "attachment-pdf-text-pypdf-7.2.0-KST"
+        }
+      },
+      "pdfkit": {
+        "lines": 113,
+        "deadline": {
+          "value": "2026-07-21T09:00:00+00:00",
+          "locator": "PDF p2 line 8",
+          "status": "VERIFIED",
+          "quote": "ㅇ (접수기간) 2026. 7. 1.(수)~21.(화), 18:00까지",
+          "method": "attachment-pdf-text-pdfkit-macos-27.2.1-KST"
+        }
+      }
+    }
+  },
+  "pdf_portability": {
+    "wheel": {
+      "package": "pypdf",
+      "version": "7.2.0",
+      "sha256": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1",
+      "official_url": "https://pypi.org/project/pypdf/7.2.0/#files"
+    },
+    "synthetic_fixtures_sha256": {
+      "portable-korean-notice.pdf": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8",
+      "portable-image-only.pdf": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8"
+    },
+    "native_hosts_verified": [
+      {
+        "os": "macOS",
+        "version": "27.2.1",
+        "architecture": "arm64",
+        "python": "3.12.16",
+        "optional_pdf_installed": true,
+        "tests_passed": 81,
+        "tests_skipped": 0
+      },
+      {
+        "os": "macOS",
+        "version": "27.2.1",
+        "architecture": "arm64",
+        "python": "3.14.7",
+        "optional_pdf_installed": true,
+        "tests_passed": 81,
+        "tests_skipped": 0
+      }
+    ],
+    "native_os_unverified": [
+      "Windows",
+      "Linux"
+    ],
+    "limits": {
+      "input_bytes": 2000000,
+      "text_chars": 180000,
+      "nonempty_lines": 4000,
+      "pages": 40,
+      "wall_seconds": 4,
+      "memory_bytes": 268435456,
+      "macos_enforcement": "parent_RSS_polling_10ms_transient_overshoot_possible",
+      "linux_enforcement": "RLIMIT_AS",
+      "windows_enforcement": "per_process_Job_Object"
+    },
+    "unsupported": {
+      "ocr_executed": false,
+      "legacy_binary_hwp_parsed": false,
+      "native_pdfkit_empty_text_differentiates_scans": false,
+      "image_only_pdf_without_recognizable_direct_images": "ATTACHMENT_NO_TEXT"
+    }
+  },
+  "reproduction_guide": "docs/modules/collection-portability.md"
+}

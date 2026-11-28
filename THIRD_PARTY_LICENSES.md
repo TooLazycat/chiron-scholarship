@@ -1,5 +1,25 @@
 # 외부 구성 요소 및 권리
 
+## v0.2.1rc1의 배포 범위
+
+공통 CHIRON wheel에 포함한 표본은 출처 URL, 제목, 날짜, 필드별 짧은 근거와 관측 상태입니다. 등록 이용자 정보와 개인 DB, 원문 전체 및 원문 첨부파일을 포함하지 않습니다. 공고 제목 자체에는 기관이 공시한 명칭이나 사람 이름이 있을 수 있습니다. 기존 자료 출처에 대한 공중 재배포 및 대회 제출 권한은 전부 확인된 상태가 아닙니다. 이 개발 후보의 기술적 검증과 외부 공개 승인은 개별적으로 관리합니다.
+
+pypdf 7.2.0은 BSD-3-Clause, MCP Python SDK 1.30.0은 MIT 조건입니다. 실행에 필요한 외부 wheel은 각 배포자의 원래 라이선스와 고지에 따라 사용합니다. 플랫폼용 플러그인에는 자체 런처와 매니페스트만 포함합니다. PDF 시험용 두 문서는 합성 자료입니다. [pypdf 배포 기록](https://pypi.org/project/pypdf/7.2.0/), [MCP SDK 라이선스](https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE)
+
+macOS ARM64용 오프라인 설치 자료는 공개 PyPI에 올라온 원본 wheel을 그대로 담았습니다. 두 ABI에 공통으로 적용되는 배포 조건은 아래와 같습니다. 각 wheel 내부에 저작권 고지와 라이선스 파일이 있으며, ABI별 목록에 버전, 다운로드 URL, SHA-256과 BLAKE2b-256을 기록했습니다. [Python 3.14 목록](configs/wheelhouses/macos-arm64-cp314.json), [Python 3.15 목록](configs/wheelhouses/macos-arm64-cp315.json)
+
+| wheel 메타데이터와 고지에 적힌 라이선스 | 구성 요소 |
+| --- | --- |
+| MIT | annotated-types, anyio, attrs, h11, httpx-sse, jsonschema, jsonschema-specifications, mcp, pydantic, pydantic-core, pydantic-settings, PyJWT, referencing, rpds-py, typing-inspection |
+| MIT-0 | cffi |
+| BSD-3-Clause | click, httpcore, httpx, idna, pycparser, python-dotenv, sse-starlette, starlette, uvicorn, pypdf |
+| Apache-2.0 OR BSD-3-Clause | cryptography |
+| Apache-2.0 | python-multipart |
+| MPL-2.0 | certifi |
+| PSF-2.0 | typing-extensions |
+
+## v0.2.0rc1 출처 기록
+
 | 구성 요소 | 적용 범위 | 권리와 배포 기준 |
 | --- | --- | --- |
 | Python 표준 라이브러리 | 로컬 Python 런타임 사용 | Python Software Foundation License 계열. Python 런타임은 별도 설치합니다. |

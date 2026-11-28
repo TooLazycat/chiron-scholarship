@@ -16,6 +16,11 @@ def _migration_files(kind: str) -> list[Path]:
     return paths
 
 
+def installed_schema_version(kind: str) -> int:
+    """Read the schema version supported by the installed migration sequence."""
+    return len(_migration_files(kind))
+
+
 def _apply_script(connection, path: Path) -> None:
     # executescript() commits an open transaction. Keep DDL and version updates together.
     statement = ""

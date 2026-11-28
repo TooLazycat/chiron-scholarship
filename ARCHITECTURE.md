@@ -1,5 +1,7 @@
 # CHIRON 아키텍처
 
+v0.2.1rc1의 설치 경계는 `scripts/install.py`와 `scripts/install_source.py`가 관리합니다. `chiron.platform_runtime`은 공통 데이터 경로, `chiron.client_config`는 클라이언트별 등록 상태, `chiron.diagnostics`는 로컬 상태와 실제 stdio 확인, `chiron.sample`은 공개 표본 최초 초기화를 맡습니다. 개인 토큰의 새 파일 저장은 `chiron.credentials`에 있습니다. `plugins/chiron`은 기존 MCP Gateway를 기동합니다. MCP의 원격 HTTP는 별도 구현·인증 검증 대상이며 기존 REST API는 WSGI입니다. [배포 ADR](docs/decisions/0003-portable-distribution.md), [모듈과 공개 인터페이스](docs/modules/distribution.md)
+
 v0.2.0rc1에서 공개 수집 경로가 공식 디렉터리, 수집 규칙 생성, 필드 추출, 범위 검증, 영속 작업 큐로 확장됐습니다. 개인 기능은 기존 서비스 인터페이스를 사용합니다. [수집 모듈 계약](docs/modules/collection-engine.md), [수집 규칙과 저장 경계의 결정 근거](docs/decisions/0002-collection-engine.md)
 
 수집 규칙은 생성, 테스트, 검증 또는 거부, 활성화, 성능 저하, 사용 종료, 롤백 이력을 기록합니다. 검증한 주소와 신뢰 범위를 버전에 묶습니다. 운영자는 로컬 CLI에서만 규칙과 예약을 변경할 수 있습니다. 작업 종료, 공고 저장과 체크포인트는 한 트랜잭션으로 반영됩니다.

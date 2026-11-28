@@ -1,5 +1,7 @@
 # PROJECT CHIRON 개발 규칙
 
+설치 요청은 [자연어 설치 절차](docs/AGENT-INSTALL.md)와 [설치 안내](docs/INSTALLATION.md)를 따릅니다. 사용자가 선택한 클라이언트에만 공개 모드로 연결합니다. 소스 또는 ZIP, 패키지 해시, 설치 범위와 실제 도구 호출 결과를 구분해 보고합니다.
+
 - 제품 범위는 [ROADMAP.md](ROADMAP.md), 동작과 제약은 [ARCHITECTURE.md](ARCHITECTURE.md)와 [SECURITY.md](SECURITY.md)를 참조합니다.
 - 작업 전에 Git 상태와 해당 모듈의 테스트를 확인합니다. 기존 MCP 도구와 원본 체크아웃의 호환성을 유지합니다.
 - 공고 수집에 사용자 프로필을 전달하지 않습니다. 개인 기록 조회는 인증된 주체를 기준으로 합니다.

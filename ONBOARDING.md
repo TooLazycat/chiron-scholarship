@@ -1,23 +1,26 @@
 # 온보딩
 
+사용자는 [한국어 설치](docs/INSTALLATION.md) 또는 [English installation](docs/installation/EN.md)에서 시작하세요. 팀원은 설치/어댑터, 프로토콜/메모리, 수집/근거 중 담당 모듈을 선택하고 [모듈별 시험](docs/modules/distribution.md)과 [기존 수집 계약](docs/modules/collection-engine.md)을 실행합니다. 개인 계정 생성 시 `chiron-core account-new --token-file "/개인/폴더/chiron.token"`을 사용하면 새 파일에 토큰을 저장합니다. 승인한 클라이언트에만 이 파일 경로를 설정합니다.
+
 1. `python --version`에서 3.12 이상인지 확인합니다. `python -c "import sqlite3; print(sqlite3.sqlite_version)"`로 SQLite 버전을 확인합니다.
 2. `python run_chiron.py demo`와 `python -m unittest discover -s tests -t .`를 실행합니다. MCP 계약 시험은 SDK가 없으면 건너뜁니다.
-3. MCP를 쓸 때는 `python -m venv .venv`로 환경을 분리하고 가상환경의 Python으로 `python -m pip install -e ".[mcp,dev]"`를 실행합니다. macOS에서 측정에 사용한 선택 의존성은 `requirements-mcp-macos.txt`에 있습니다.
+3. MCP를 쓸 때는 `python -m venv .venv`로 환경을 분리하고 가상환경의 Python으로 `python -m pip install -c configs/distribution-constraints.txt -e ".[dev]"`를 실행합니다. Python 3.14와 3.15의 macOS ARM64 실측 잠금 파일은 `configs/wheelhouses/`에 있습니다.
 4. 공개 공고를 다룰 때는 `sync-legacy --help`, 검증에 사용한 자료를 재생할 때는 `import-legacy --help`를 확인합니다. 동작을 이해하려면 [벤치마크](BENCHMARK.md)의 범위와 실패 코드부터 읽습니다.
-5. 테스트 DB는 `--data-dir`로 작업 DB와 분리합니다. 기본 경로는 `data/`입니다. `.env.example`의 변수는 셸에서 명시적으로 설정합니다.
+5. 테스트 DB는 `--data-dir`로 작업 DB와 분리합니다. 별도 지정이 없으면 운영체제 계정의 CHIRON 데이터 폴더를 사용합니다. 기존 데이터는 `--data-dir`로 선택하세요. `.env.example`의 변수는 셸에서 명시적으로 설정합니다.
 
 ## 개인 기능 빠른 실행
 
 ```sh
-python run_chiron.py account-new
+export CHIRON_TOKEN_FILE="/absolute/private/directory/chiron.token"
+python run_chiron.py account-new --token-file "$CHIRON_TOKEN_FILE"
 python run_chiron.py put-profile /path/to/profile.json
 python run_chiron.py put-experience /path/to/experience.json
 python run_chiron.py recommend
-python run_chiron.py prepare OPPORTUNITY_ID /path/to/question.json
+python run_chiron.py prepare /path/to/question.json OPPORTUNITY_ID
 python run_chiron.py application OPPORTUNITY_ID
 ```
 
-첫 줄의 토큰은 파일 권한으로 보호하고 두 번째 줄부터 `CHIRON_TOKEN_FILE`에 그 경로를 설정합니다. 토큰을 명령줄 인수, 커밋 또는 문서에 넣지 않습니다.
+예시 경로를 본인만 접근할 수 있는 기존 폴더로 바꾸세요. PowerShell에서는 첫 줄에 `$env:CHIRON_TOKEN_FILE = "C:\개인폴더\chiron.token"`을 사용합니다. 명령은 새 파일에만 토큰을 쓰고 콘솔에는 파일 기록 결과를 표시합니다.
 
 ```json
 {"major":"전력","enrollment":"enrolled","interests":["전력"],"preferred_categories":["internship"]}
@@ -54,8 +57,8 @@ python run_chiron.py application OPPORTUNITY_ID
 릴리스 ZIP의 모든 파일을 검사하려면 저장소나 압축을 푼 프로젝트에서 아래 명령을 실행합니다. 정확한 Git 커밋, 확인한 파일 수, ZIP 전체의 SHA-256을 출력합니다. 전달받은 전체 해시가 있으면 두 번째 인수로 지정할 수 있습니다.
 
 ```sh
-python scripts/verify_release.py /path/to/project-chiron-v0.2.0rc1.zip
-python scripts/verify_release.py /path/to/project-chiron-v0.2.0rc1.zip --sha256 EXPECTED_SHA256
+python scripts/verify_release.py /path/to/project-chiron-v0.2.1rc1.zip
+python scripts/verify_release.py /path/to/project-chiron-v0.2.1rc1.zip --sha256 EXPECTED_SHA256
 ```
 
-버전관리된 소스의 정확한 커밋에서 Python 빌드 환경에 `setuptools==84.2.1`을 준비합니다. `SOURCE_DATE_EPOCH=1795846221`, `PYTHONHASHSEED=0`, `TZ=UTC`를 설정하고 깨끗한 소스 디렉터리에서 `python -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir /path/to/wheels .`을 실행합니다. 고정된 setuptools wheel을 갖고 있으면 `--no-build-isolation` 대신 `--find-links /path/to/tool-wheels`로 격리 빌드를 할 수 있습니다. 저장소에서 `python scripts/package_release.py --wheel /path/to/wheels/project_chiron-0.2.0rc1-py3-none-any.whl --output /path/to/new-release.zip`를 실행합니다. 출력 파일명은 새 이름이어야 합니다. ZIP의 `RELEASE-MANIFEST.json`에는 커밋과 파일별 SHA-256이 있습니다. 새 경로에 압축을 풀고 테스트, 두 데모, 오프라인 설치를 반복합니다.
+버전관리된 소스의 정확한 커밋에서 Python 빌드 환경에 `setuptools==84.2.1`을 준비합니다. `SOURCE_DATE_EPOCH=1795846221`, `PYTHONHASHSEED=0`, `TZ=UTC`를 설정하고 깨끗한 소스 디렉터리에서 `python -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir /path/to/wheels .`을 실행합니다. 고정된 setuptools wheel을 갖고 있으면 `--no-build-isolation` 대신 `--find-links /path/to/tool-wheels`로 격리 빌드를 할 수 있습니다. 저장소에서 `python scripts/package_release.py --wheel /path/to/wheels/project_chiron-0.2.1rc1-py3-none-any.whl --output /path/to/new-release.zip`를 실행합니다. 두 Mac 오프라인 키트를 포함한 릴리스는 패키징 명령에 `--wheelhouse macos-arm64-cp314=/path/to/314 --wheelhouse macos-arm64-cp315=/path/to/315`를 추가합니다. 각 폴더의 원본 wheel과 lock을 커밋의 검토 목록과 비교합니다. 출력 파일명은 새 이름이어야 합니다. ZIP의 `RELEASE-MANIFEST.json`에는 커밋과 파일별 SHA-256이 있습니다. 새 경로에 압축을 풀고 테스트, 두 데모, 오프라인 설치를 반복합니다.

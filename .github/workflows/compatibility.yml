@@ -1,0 +1,77 @@
+name: CHIRON native compatibility
+
+"on":
+  workflow_dispatch:
+    inputs:
+      live_chain:
+        description: Run the approved SNU HTTPS and local REST/MCP chain once
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.runner.label }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.runner.label }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14", "3.15"]
+        runner:
+          - {label: macos-15, architecture: arm64}
+          - {label: ubuntu-24.04, architecture: x64}
+          - {label: windows-2025, architecture: x64}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: ${{ matrix.runner.architecture }}
+      - name: Verify native core, dependencies, archives and offline installation
+        env:
+          CHIRON_CI_OUTPUT: ${{ runner.temp }}/chiron-native-results
+          CHIRON_CI_RUNNER: ${{ matrix.runner.label }}
+          CHIRON_CI_PYTHON: ${{ matrix.python }}
+        run: python scripts/ci_compatibility.py native
+      - name: Save test results and dependency hashes
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: chiron-${{ matrix.runner.label }}-py${{ matrix.python }}
+          path: ${{ runner.temp }}/chiron-native-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  live:
+    name: Optional SNU HTTPS, SQLite, REST and MCP checks
+    if: inputs.live_chain
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+          architecture: x64
+      - name: Require all stages for the approved source
+        env:
+          CHIRON_CI_OUTPUT: ${{ runner.temp }}/chiron-live-results
+          CHIRON_CI_RUNNER: ubuntu-24.04
+          CHIRON_CI_PYTHON: "3.14"
+        run: python scripts/ci_compatibility.py live
+      - name: Save live stage outcomes
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: chiron-live-ubuntu-24.04-py314
+          path: ${{ runner.temp }}/chiron-live-results/
+          if-no-files-found: warn
+          retention-days: 14

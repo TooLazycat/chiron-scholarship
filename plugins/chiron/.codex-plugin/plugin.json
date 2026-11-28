@@ -1,0 +1,11 @@
+{
+  "name": "chiron",
+  "version": "0.2.1-rc.1",
+  "description": "Search locally stored career opportunities and inspect the original source, evidence and collection coverage.",
+  "author": {
+    "name": "PROJECT CHIRON"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./codex-mcp.json",
+  "requires_local_executor": true
+}

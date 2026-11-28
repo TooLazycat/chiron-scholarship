@@ -1,5 +1,18 @@
 # CHIRON 성능평가
 
+## v0.2.1rc1
+
+| 지표 | v0.2.0rc1 독립 재실행 | v0.2.1rc1 |
+| --- | --- | --- |
+| 공개 표본의 ID와 대표 URL | 218쌍 | 동일한 218쌍. 공식 상세 URL이 별도로 있는 188건과 미기록 30건도 동일 |
+| 기존 사전 선정 대학 4곳에서 규칙 검증 | 1/4 | 같은 4곳에서 2/4. 보완에 쓰지 않은 새로운 대학에 대한 측정은 남음 |
+| 위 학교에서 확보한 목록의 실제 공고 재현 | 17/27 | 27/27. 추가 페이지의 공고도 20/20 발견 |
+| 고정 마감일 25건 | 제공 20/25, 제공한 날짜 20/20 정확 | 동일. 별도 외부 표본은 3/5 |
+| 표본 DB에서 근거와 함께 제공한 마감 | 7/218 | 10/218. 세 건의 자격 관련 조건도 부분 근거로 추가 |
+| 직접 HTTPS 및 실제 REST 소켓 | 직접 상세, loopback 수신 미확인 | 서울대 1회 시도에서 robots의 DNS 실패. REST bind는 EPERM. 두 항목 모두 미검증 |
+
+유료 모델이나 API 호출 없이 측정했습니다. 설치, 초기화와 검색 속도, 프로세스 메모리 및 실기 범위는 [릴리스 보고서](docs/RELEASE-0.2.1.md)에 있습니다. [이전 버전 재실행](benchmarks/compatibility/baseline_v020rc1.json), [수집기 측정](benchmarks/compatibility/collection_021.json), [필드와 이력 대조](benchmarks/compatibility/sample_fields_021.json), [실제 네트워크 진단](benchmarks/compatibility/direct_probe.json)
+
 ## v0.2.0rc1
 
 | 측정 단위 | 기존 경로 | RC 최종 측정 |

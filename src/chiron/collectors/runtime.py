@@ -424,6 +424,12 @@ def develop_rule(
         }
         try:
             train = _listing(training, config, hosts)
+            if urlsplit(train_url).path != urlsplit(test_url).path and (
+                not train.next_url or canonical_url(train.next_url) != canonical_url(test_url)
+            ):
+                raise ChironError(
+                    "HOLDOUT_REQUIRED", "The listing did not publish that next document"
+                )
             result = _listing(holdout, config, hosts)
             hits = sum(result.rows.get(url) == title for url, title in labels.items())
             rule = Rule(**config["rule"]) if config["format"] == "html" else None
@@ -482,6 +488,11 @@ def repair_rule(
         training_result = _listing(training, config, board_hosts(source))
         if not training_result.rows and not training_result.empty_proof:
             raise ChironError("STRUCTURE_CHANGED", "Active rule matched no confirmed entries")
+        if urlsplit(training.url).path != urlsplit(holdout.url).path and (
+            not training_result.next_url
+            or canonical_url(training_result.next_url) != canonical_url(holdout.url)
+        ):
+            raise ChironError("HOLDOUT_REQUIRED", "The listing did not publish that next document")
         holdout_result = _listing(holdout, config, board_hosts(source))
         if holdout_result.rows != labels or holdout_result.skipped or holdout_result.page_issue:
             raise ChironError(

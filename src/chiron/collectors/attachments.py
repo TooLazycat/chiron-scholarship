@@ -4,19 +4,22 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import platform
 import re
 import subprocess
 import sys
 import zipfile
 import zlib
 from dataclasses import dataclass
-from pathlib import PurePosixPath
-from tempfile import TemporaryDirectory
-from time import monotonic
+from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory, TemporaryFile
+from time import monotonic, sleep
 from xml.etree.ElementTree import Element, TreeBuilder
 from xml.parsers import expat
 
 from ..core import ChironError, digest
+from . import pdf_worker
 
 MAX_INPUT = 2_000_000
 MAX_UNPACKED = 8_000_000
@@ -37,6 +40,7 @@ class AttachmentDocument:
     format: str
     lines: tuple[DocumentLine, ...]
     content_sha256: str
+    parser: str | None = None
 
 
 def _fail(code: str) -> ChironError:
@@ -219,40 +223,108 @@ function run() {
 """
 
 
-def _pdf(data: bytes, deadline: float):
-    if sys.platform != "darwin":
-        raise _fail("ATTACHMENT_UNSUPPORTED")
-    # Use a separate native reader, a temporary working directory, a small environment
-    # and a hard wall-clock timeout. No application credentials are passed.
-    with TemporaryDirectory(prefix="chiron-pdf-") as directory:
+def _run_pdf(command: list[str], data: bytes, deadline: float) -> object:
+    with (
+        TemporaryDirectory(prefix="chiron-pdf-") as directory,
+        TemporaryFile() as source,
+        TemporaryFile() as result,
+    ):
+        source.write(data)
+        source.seek(0)
+        env = {"HOME": directory, "TMPDIR": directory, "TEMP": directory, "TMP": directory}
+        if os.name == "nt":
+            env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
         try:
-            result = subprocess.run(
-                ["/usr/bin/osascript", "-l", "JavaScript", "-e", _PDFKIT],
-                input=data,
-                stdout=subprocess.PIPE,
+            proc = subprocess.Popen(
+                command,
+                stdin=source,
+                stdout=result,
                 stderr=subprocess.DEVNULL,
                 cwd=directory,
-                env={"PATH": "/usr/bin:/bin", "HOME": directory, "TMPDIR": directory},
-                check=False,
-                timeout=max(0.01, deadline - monotonic()),
+                env=env,
             )
-        except subprocess.TimeoutExpired as exc:
-            raise _fail("ATTACHMENT_LIMIT") from exc
         except OSError as exc:
             raise _fail("ATTACHMENT_UNSUPPORTED") from exc
-    if result.returncode or len(result.stdout) > MAX_TEXT * 6 + 512:
-        raise _fail("ATTACHMENT_INVALID")
+        last_sample = monotonic()
+        try:
+            while proc.poll() is None:
+                if (
+                    monotonic() >= deadline
+                    or os.fstat(result.fileno()).st_size > pdf_worker.MAX_OUTPUT
+                ):
+                    raise _fail("ATTACHMENT_LIMIT")
+                if sys.platform == "darwin":
+                    try:
+                        resident = pdf_worker.mac_resident_bytes(proc.pid)
+                    except OSError as exc:
+                        raise _fail("ATTACHMENT_ISOLATION_UNAVAILABLE") from exc
+                    if resident is not None:
+                        last_sample = monotonic()
+                        if resident > pdf_worker.MEMORY_BYTES:
+                            raise _fail("ATTACHMENT_LIMIT")
+                    elif monotonic() - last_sample > 0.15 and proc.poll() is None:
+                        raise _fail("ATTACHMENT_ISOLATION_UNAVAILABLE")
+                sleep(min(0.01, max(0, deadline - monotonic())))
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait()
+        if proc.returncode:
+            raise _fail("ATTACHMENT_LIMIT" if proc.returncode < 0 else "ATTACHMENT_INVALID")
+        result.seek(0)
+        raw = result.read(pdf_worker.MAX_OUTPUT + 1)
+    if len(raw) > pdf_worker.MAX_OUTPUT:
+        raise _fail("ATTACHMENT_LIMIT")
     try:
-        pages = json.loads(result.stdout)
+        return json.loads(raw)
     except (UnicodeError, ValueError) as exc:
         raise _fail("ATTACHMENT_INVALID") from exc
-    if pages == "locked":
-        raise _fail("ATTACHMENT_LOCKED")
-    if pages == "limit":
-        raise _fail("ATTACHMENT_LIMIT")
-    if not isinstance(pages, list) or not all(isinstance(p, str) for p in pages):
+
+
+def _pdf(data: bytes, deadline: float, backend: str):
+    if backend not in {"auto", "pypdf", "pdfkit"}:
+        raise ValueError("Unknown PDF backend")
+    installed = pdf_worker.installed_version() if backend != "pdfkit" else None
+    if backend == "auto":
+        backend = "pypdf" if installed is not None or sys.platform != "darwin" else "pdfkit"
+    if backend == "pypdf":
+        if installed is None:
+            raise _fail("ATTACHMENT_UNSUPPORTED")
+        if installed != pdf_worker.PDF_VERSION:
+            raise _fail("ATTACHMENT_DEPENDENCY_VERSION")
+        worker = str(Path(pdf_worker.__file__).resolve())
+        output = _run_pdf([sys.executable, "-I", "-B", worker], data, deadline)
+        if not isinstance(output, dict):
+            raise _fail("ATTACHMENT_INVALID")
+        if output.get("error") in {
+            "ATTACHMENT_DEPENDENCY_VERSION",
+            "ATTACHMENT_INVALID",
+            "ATTACHMENT_LIMIT",
+            "ATTACHMENT_LOCKED",
+            "ATTACHMENT_NO_TEXT",
+            "ATTACHMENT_OCR_REQUIRED",
+            "ATTACHMENT_UNSUPPORTED",
+            "ATTACHMENT_ISOLATION_UNAVAILABLE",
+        }:
+            raise _fail(output["error"])
+        pages = output.get("pages")
+        parser = f"pypdf-{installed}"
+    else:
+        if sys.platform != "darwin":
+            raise _fail("ATTACHMENT_UNSUPPORTED")
+        parser = "pdfkit-macos-" + (platform.mac_ver()[0] or "unknown")
+        pages = _run_pdf(["/usr/bin/osascript", "-l", "JavaScript", "-e", _PDFKIT], data, deadline)
+        if pages == "locked":
+            raise _fail("ATTACHMENT_LOCKED")
+        if pages == "limit":
+            raise _fail("ATTACHMENT_LIMIT")
+    if (
+        not isinstance(pages, list)
+        or not 1 <= len(pages) <= pdf_worker.MAX_PAGES
+        or not all(isinstance(p, str) for p in pages)
+    ):
         raise _fail("ATTACHMENT_INVALID")
-    return _limited(
+    lines = _limited(
         (
             DocumentLine(f"PDF p{page} line {line}", value)
             for page, text in enumerate(pages, 1)
@@ -260,9 +332,12 @@ def _pdf(data: bytes, deadline: float):
         ),
         deadline,
     )
+    return lines, parser
 
 
-def parse_attachment(data: bytes, *, filename: str, content_type: str = "") -> AttachmentDocument:
+def parse_attachment(
+    data: bytes, *, filename: str, content_type: str = "", pdf_backend: str = "auto"
+) -> AttachmentDocument:
     """Parse actual bytes, not a filename's claim. Raise ChironError for unavailable/limited formats."""
     if not isinstance(data, bytes) or not data:
         raise _fail("ATTACHMENT_INVALID")
@@ -271,10 +346,12 @@ def parse_attachment(data: bytes, *, filename: str, content_type: str = "") -> A
     deadline = monotonic() + MAX_SECONDS
     suffix = PurePosixPath(filename).suffix.lower().lstrip(".")
     mime = content_type.split(";", 1)[0].strip().lower()
+    parser = None
     if data.startswith(b"%PDF-"):
         if suffix in {"docx", "hwpx", "xlsx"}:
             raise _fail("ATTACHMENT_INVALID")
-        kind, lines = "pdf", _pdf(data, deadline)
+        kind = "pdf"
+        lines, parser = _pdf(data, deadline, pdf_backend)
     elif data.startswith(b"PK\x03\x04"):
         try:
             kind, lines = _archive(data, suffix, deadline)
@@ -311,4 +388,4 @@ def parse_attachment(data: bytes, *, filename: str, content_type: str = "") -> A
         raise _fail("ATTACHMENT_INVALID")
     else:
         raise _fail("ATTACHMENT_UNSUPPORTED")
-    return AttachmentDocument(kind, lines, digest(data))
+    return AttachmentDocument(kind, lines, digest(data), parser)
