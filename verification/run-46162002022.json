@@ -1,0 +1,738 @@
+{
+  "workflow_run": 46162002022,
+  "attempt": 1,
+  "workflow_conclusion": "failure",
+  "remote_validation_commit": "2fac38c44f0547cbf6b5d671341e33989b905a04",
+  "candidate_commit": "205b84e64686ad143557c576ce41c15b857a3474",
+  "branch": "verify/v0.2.2rc1-native-20261129",
+  "main_at_check": "51343bd9691fab1f3f08718a338321d3cfda8ea5",
+  "scope": "standard hosted runners, public data, SDK-level tests; no real AI clients or models",
+  "wall_seconds": 69,
+  "job_seconds": {
+    "Protocol / ubuntu-24.04": 44,
+    "Protocol / macos-15": 56,
+    "Protocol / windows-2025": 61,
+    "Live HTML / 10 preregistered universities": 66
+  },
+  "billing": {
+    "included_compute_before": "<0.01 USD of 12.00",
+    "included_compute_after": "0.11 USD of 12.00",
+    "run_rate_estimate_usd": 0.1
+  },
+  "jobs": {
+    "Live HTML / 10 preregistered universities": [
+      {
+        "arch": "x86_64",
+        "at": "2026-11-28T15:50:53+00:00",
+        "build": "7.0.0-1020-azure",
+        "commit": "205b84e64686ad143557c576ce41c15b857a3474",
+        "os": "Linux",
+        "python": "3.14.10",
+        "runner": "Linux",
+        "sqlite": "3.45.1",
+        "stage": "prepare",
+        "status": "PASSED",
+        "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779"
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": true,
+        "reason": "NO_PUBLISHED_CANDIDATE",
+        "school": "국립순천대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 2,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": false,
+        "reason": "ROBOTS_UNVERIFIED",
+        "school": "남서울대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": true,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": true,
+        "reason": "HOLDOUT_REQUIRED",
+        "school": "중부대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "two_listing_pages",
+        "transport_requests": 5,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": false,
+        "reason": "ROBOTS_UNVERIFIED",
+        "school": "경동대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [
+          "TLS_ERROR"
+        ],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": false,
+        "reason": "ROBOTS_UNVERIFIED",
+        "school": "세명대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": false,
+        "reason": "ROBOTS_DISALLOWED",
+        "school": "동신대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": false,
+        "reason": "ROBOTS_UNVERIFIED",
+        "school": "평택대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": true,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": true,
+        "reason": "CONNECTION_ERROR",
+        "school": "국민대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "two_listing_pages",
+        "transport_requests": 6,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": true,
+        "reason": "NO_PUBLISHED_CANDIDATE",
+        "school": "한국공학대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 3,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "board_found": false,
+        "causes": [
+          "TLS_ERROR"
+        ],
+        "detail_titles_matched": 0,
+        "followup_reached": false,
+        "homepage_decoded": false,
+        "reason": "ROBOTS_UNVERIFIED",
+        "school": "강서대학교",
+        "stage": "discovery",
+        "status": "UNVERIFIED",
+        "stopped_at": "homepage",
+        "transport_requests": 1,
+        "usable_collector": false,
+        "validated_rule": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "detail_diagnostics": [],
+        "detail_parsed": true,
+        "detail_received": true,
+        "detail_sha256": "a07fae159f401c192cfb1222483456a4924fdd02267760f352ed0da0cdd0ca04",
+        "eligibility": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "listing_received": true,
+        "requests": 3,
+        "school": "국립순천대학교",
+        "stage": "seeded_detail",
+        "target_on_list": true
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "detail_diagnostics": [],
+        "detail_parsed": true,
+        "detail_received": true,
+        "detail_sha256": "b2dec0d842dbff78f8ab686994680efea76d7fe32094d1004fafd678248c3cea",
+        "eligibility": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "listing_received": true,
+        "requests": 3,
+        "school": "남서울대학교",
+        "stage": "seeded_detail",
+        "target_on_list": true
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "detail_diagnostics": [],
+        "detail_parsed": true,
+        "detail_received": true,
+        "detail_sha256": "36a32e9b981e08c7811bae9af5c005490d34bb4c66201a8454be112d19f685f3",
+        "eligibility": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "listing_received": true,
+        "requests": 3,
+        "school": "중부대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "detail_diagnostics": [
+          "NO_VERIFIED_DETAIL_LINK"
+        ],
+        "detail_parsed": false,
+        "detail_received": false,
+        "eligibility": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "list_failure": [
+          "ROBOTS_UNVERIFIED",
+          null
+        ],
+        "listing_received": false,
+        "requests": 1,
+        "school": "경동대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "detail_failure": [
+          "ROBOTS_UNVERIFIED",
+          "TLS_ERROR"
+        ],
+        "detail_parsed": false,
+        "detail_received": false,
+        "eligibility": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "list_failure": [
+          "ROBOTS_UNVERIFIED",
+          "TLS_ERROR"
+        ],
+        "listing_received": false,
+        "requests": 2,
+        "school": "세명대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "detail_failure": [
+          "ROBOTS_DISALLOWED",
+          null
+        ],
+        "detail_parsed": false,
+        "detail_received": false,
+        "eligibility": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "list_failure": [
+          "ROBOTS_DISALLOWED",
+          null
+        ],
+        "listing_received": false,
+        "requests": 1,
+        "school": "동신대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "detail_failure": [
+          "ROBOTS_UNVERIFIED",
+          null
+        ],
+        "detail_parsed": false,
+        "detail_received": false,
+        "eligibility": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "list_failure": [
+          "ROBOTS_UNVERIFIED",
+          null
+        ],
+        "listing_received": false,
+        "requests": 2,
+        "school": "평택대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": true,
+          "provided": false
+        },
+        "detail_diagnostics": [
+          "DETAIL_IDENTITY_UNCONFIRMED"
+        ],
+        "detail_parsed": false,
+        "detail_received": true,
+        "detail_sha256": "f9d5a20559a41ce8d5eca00e3f98a66d74b034c77723acded711a58875a00d00",
+        "eligibility": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "listing_received": true,
+        "requests": 4,
+        "school": "국민대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "detail_diagnostics": [
+          "NO_VERIFIED_DETAIL_LINK"
+        ],
+        "detail_parsed": false,
+        "detail_received": false,
+        "eligibility": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "listing_received": true,
+        "requests": 2,
+        "school": "한국공학대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "deadline": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "detail_failure": [
+          "ROBOTS_UNVERIFIED",
+          "TLS_ERROR"
+        ],
+        "detail_parsed": false,
+        "detail_received": false,
+        "eligibility": {
+          "correct": false,
+          "gold": false,
+          "provided": false
+        },
+        "list_failure": [
+          "ROBOTS_UNVERIFIED",
+          "TLS_ERROR"
+        ],
+        "listing_received": false,
+        "requests": 2,
+        "school": "강서대학교",
+        "stage": "seeded_detail",
+        "target_on_list": false
+      },
+      {
+        "at": "2026-11-28T15:51:55+00:00",
+        "boards": 2,
+        "fields": {
+          "deadline": {
+            "correct": 0,
+            "gold": 4,
+            "precision": null,
+            "provided": 0,
+            "provision": 0
+          },
+          "eligibility": {
+            "correct": 0,
+            "gold": 4,
+            "precision": null,
+            "provided": 0,
+            "provision": 0
+          }
+        },
+        "homepages": 4,
+        "nominated": 10,
+        "panel_sha256": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+        "seeded_details": 4,
+        "seeded_lists": 5,
+        "seeded_parsed": 3,
+        "stage": "schools",
+        "status": "PARTIAL",
+        "usable": 0
+      }
+    ],
+    "Protocol / macos-15": [
+      {
+        "arch": "arm64",
+        "at": "2026-11-28T15:50:54+00:00",
+        "build": "24.6.0",
+        "commit": "205b84e64686ad143557c576ce41c15b857a3474",
+        "os": "Darwin",
+        "python": "3.14.10",
+        "runner": "macOS",
+        "sqlite": "3.50.4",
+        "stage": "prepare",
+        "status": "PASSED",
+        "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779"
+      },
+      {
+        "at": "2026-11-28T15:50:57+00:00",
+        "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "profile": "core",
+        "restored": 218,
+        "stage": "core",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:33+00:00",
+        "requests": {
+          "health": {
+            "http_status": 200,
+            "matched": true
+          },
+          "live_detail_id": {
+            "http_status": 200,
+            "matched": true
+          },
+          "search": {
+            "http_status": 200,
+            "matched": true
+          }
+        },
+        "stage": "rest",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:43+00:00",
+        "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "profile": "mcp",
+        "restored": 218,
+        "stage": "mcp",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:44+00:00",
+        "install_route": "managed",
+        "protocol": "2025-11-25",
+        "sessions": 2,
+        "stage": "stdio",
+        "status": "PASSED",
+        "tools": 7
+      },
+      {
+        "at": "2026-11-28T15:51:44+00:00",
+        "graceful_shutdown": true,
+        "initialized_clients": 2,
+        "install_route": "managed",
+        "protocol_version": "2025-11-25",
+        "same_notice_after_reconnect": true,
+        "scope": "tcp_loopback",
+        "stage": "streamable_http",
+        "status": "PASSED",
+        "tools": 7
+      },
+      {
+        "actual_ai_client": "NOT_TESTED",
+        "at": "2026-11-28T15:51:44+00:00",
+        "natural_language": "NOT_TESTED",
+        "stage": "wire",
+        "status": "PASSED"
+      }
+    ],
+    "Protocol / ubuntu-24.04": [
+      {
+        "arch": "x86_64",
+        "at": "2026-11-28T15:50:57+00:00",
+        "build": "7.0.0-1020-azure",
+        "commit": "205b84e64686ad143557c576ce41c15b857a3474",
+        "os": "Linux",
+        "python": "3.14.10",
+        "runner": "Linux",
+        "sqlite": "3.45.1",
+        "stage": "prepare",
+        "status": "PASSED",
+        "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779"
+      },
+      {
+        "at": "2026-11-28T15:51:04+00:00",
+        "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "profile": "core",
+        "restored": 218,
+        "stage": "core",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:05+00:00",
+        "requests": {
+          "health": {
+            "http_status": 200,
+            "matched": true
+          },
+          "live_detail_id": {
+            "http_status": 200,
+            "matched": true
+          },
+          "search": {
+            "http_status": 200,
+            "matched": true
+          }
+        },
+        "stage": "rest",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:22+00:00",
+        "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "profile": "mcp",
+        "restored": 218,
+        "stage": "mcp",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:24+00:00",
+        "install_route": "managed",
+        "protocol": "2025-11-25",
+        "sessions": 2,
+        "stage": "stdio",
+        "status": "PASSED",
+        "tools": 7
+      },
+      {
+        "at": "2026-11-28T15:51:25+00:00",
+        "graceful_shutdown": true,
+        "initialized_clients": 2,
+        "install_route": "managed",
+        "protocol_version": "2025-11-25",
+        "same_notice_after_reconnect": true,
+        "scope": "tcp_loopback",
+        "stage": "streamable_http",
+        "status": "PASSED",
+        "tools": 7
+      },
+      {
+        "actual_ai_client": "NOT_TESTED",
+        "at": "2026-11-28T15:51:25+00:00",
+        "natural_language": "NOT_TESTED",
+        "stage": "wire",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:32+00:00",
+        "cause": "DETAIL_IDENTITY_UNCONFIRMED",
+        "failure": "DETAIL_PARSE_FAILED",
+        "requests": 3,
+        "rest": "PASSED",
+        "rest_same_live_id": null,
+        "stage": "snu",
+        "stages": {
+          "attachment": "NOT_ATTEMPTED",
+          "detail": "UNVERIFIED",
+          "dns": "PASSED",
+          "listing": "PASSED",
+          "mcp_stdio": "NOT_ATTEMPTED",
+          "robots": "PASSED",
+          "sqlite": "NO_LIVE_DETAIL_ROW",
+          "tls": "PASSED"
+        },
+        "status": "PARTIAL"
+      }
+    ],
+    "Protocol / windows-2025": [
+      {
+        "arch": "AMD64",
+        "at": "2026-11-28T15:51:03+00:00",
+        "build": "2025Server",
+        "commit": "205b84e64686ad143557c576ce41c15b857a3474",
+        "os": "Windows",
+        "python": "3.14.10",
+        "runner": "Windows",
+        "sqlite": "3.50.4",
+        "stage": "prepare",
+        "status": "PASSED",
+        "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779"
+      },
+      {
+        "at": "2026-11-28T15:51:13+00:00",
+        "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "profile": "core",
+        "restored": 218,
+        "stage": "core",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:14+00:00",
+        "requests": {
+          "health": {
+            "http_status": 200,
+            "matched": true
+          },
+          "live_detail_id": {
+            "http_status": 200,
+            "matched": true
+          },
+          "search": {
+            "http_status": 200,
+            "matched": true
+          }
+        },
+        "stage": "rest",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:38+00:00",
+        "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "profile": "mcp",
+        "restored": 218,
+        "stage": "mcp",
+        "status": "PASSED"
+      },
+      {
+        "at": "2026-11-28T15:51:42+00:00",
+        "install_route": "managed",
+        "protocol": "2025-11-25",
+        "sessions": 2,
+        "stage": "stdio",
+        "status": "PASSED",
+        "tools": 7
+      },
+      {
+        "at": "2026-11-28T15:51:43+00:00",
+        "graceful_shutdown": true,
+        "initialized_clients": 2,
+        "install_route": "managed",
+        "protocol_version": "2025-11-25",
+        "same_notice_after_reconnect": true,
+        "scope": "tcp_loopback",
+        "stage": "streamable_http",
+        "status": "PASSED",
+        "tools": 7
+      },
+      {
+        "actual_ai_client": "NOT_TESTED",
+        "at": "2026-11-28T15:51:43+00:00",
+        "natural_language": "NOT_TESTED",
+        "stage": "wire",
+        "status": "PASSED"
+      }
+    ]
+  }
+}
