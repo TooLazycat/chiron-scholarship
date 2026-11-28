@@ -5,7 +5,7 @@
 - 하나의 MCP 서버를 Codex, Claude Code, Claude Desktop, Gemini CLI에서 연결할 수 있도록 클라이언트 설정과 플러그인을 추가했습니다. 기본 연결에는 공개 도구 7개가 있고 개인 모드는 따로 켭니다.
 - 범용 설치기와 PowerShell, POSIX 진입점을 추가했습니다. 격리된 설치, 데이터 보존 업데이트, 복구, 롤백과 제거를 제공하며 기존 클라이언트 설정을 백업합니다.
 - OS별 공용 데이터 경로, 실제 stdio 재접속 진단과 텍스트 PDF 판독기를 추가했습니다. 공개 표본 218건의 ID와 대표 URL을 유지하고, 3건에 원문 근거를 보강했습니다.
-- 대학교 게시판의 다음 페이지와 상세 링크 처리를 개선했습니다. Apple Silicon Mac의 Python 3.14, 3.15용 오프라인 MCP 설치 자료와 운영체제별 검증 절차를 제공합니다. [릴리스 결과](docs/RELEASE-0.2.1.md), [플랫폼별 검증](docs/TESTING-MATRIX.md)
+- 대학교 게시판의 다음 페이지와 상세 링크 처리를 개선했습니다. Apple Silicon Mac의 Python 3.12, 3.14, 3.15용 오프라인 MCP 설치 자료와 운영체제별 검증 절차를 제공합니다. [릴리스 결과](docs/RELEASE-0.2.1.md), [플랫폼별 검증](docs/TESTING-MATRIX.md)
 
 ## v0.2.0rc1, 2026-11-28
 

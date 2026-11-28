@@ -141,14 +141,20 @@ def _generation(prefix, name):
     if not isinstance(name, str) or not GEN.fullmatch(name):
         raise ValueError("Invalid installation generation")
     root = prefix / "generations" / name
-    if root.is_symlink() or root.parent.is_symlink():
+    if _redirect(root) or _redirect(root.parent):
         raise ValueError("Refusing an installation directory symlink")
     return root
+
+
+def _redirect(path):
+    return path.is_symlink() or path.is_junction()
 
 
 def _fingerprint(path):
     if path.is_symlink():
         return "link:" + os.readlink(path)
+    if path.is_junction():
+        return "junction:" + os.readlink(path)
     if path.is_file():
         return "sha256:" + file_hash(path)
     if path.is_dir():
@@ -165,18 +171,20 @@ def _inventory(root):
             fingerprint = _fingerprint(path)
             if fingerprint is not None:
                 entries[path.relative_to(root).as_posix()] = fingerprint
+        dirs[:] = [d for d in dirs if not _redirect(parent / d)]
     return entries
 
 
 def _within(root, key):
     path = Path(safe_name(key))
-    if root.is_symlink() or any((root / parent).is_symlink() for parent in path.parents):
+    if _redirect(root) or any(_redirect(root / parent) for parent in path.parents):
         return None
-    return root / path
+    parent = (root / path).parent.resolve()
+    return root / path if parent.is_relative_to(root.resolve()) else None
 
 
 def _integrity(root, receipt):
-    if not isinstance(receipt, dict) or not root.is_dir() or root.is_symlink():
+    if not isinstance(receipt, dict) or not root.is_dir() or _redirect(root):
         return ["ownership receipt or directory"]
     damaged = []
     for key, expected in receipt.items():
@@ -189,7 +197,7 @@ def _integrity(root, receipt):
 
 
 def _owned_remove(root, inventory):
-    if not root.exists() or root.is_symlink():
+    if not root.exists() or _redirect(root):
         return
     directories = []
     for key, expected in inventory.items():
@@ -199,9 +207,12 @@ def _owned_remove(root, inventory):
         if expected == "dir":
             directories.append(path)
         elif _fingerprint(path) == expected:
-            path.unlink()
+            if path.is_junction():
+                path.rmdir()
+            else:
+                path.unlink()
     for path in sorted([*directories, root], key=lambda item: len(item.parts), reverse=True):
-        if not path.is_symlink() and path.is_dir() and not any(path.iterdir()):
+        if not _redirect(path) and path.is_dir() and not any(path.iterdir()):
             path.rmdir()
 
 
@@ -331,13 +342,14 @@ def _pip_profile(python, wheel, args):
 
 
 def _kit_target():
+    major, minor = sys.version_info[:2]
     if (
         sys.implementation.name == "cpython"
-        and sys.version_info[:2] in {(3, 14), (3, 15)}
+        and (major, minor) in {(3, 12), (3, 14), (3, 15)}
         and sys.platform == "darwin"
         and platform.machine().lower() == "arm64"
     ):
-        return "macos-arm64-cp" + str(sys.version_info.major) + str(sys.version_info.minor)
+        return f"macos-arm64-cp{major}{minor}"
     return None
 
 
@@ -476,7 +488,7 @@ def _guard(prefix):
         "wheelhouses",
         "revisions",
     ):
-        if (prefix / name).is_symlink():
+        if _redirect(prefix / name):
             raise ValueError("Refusing a symlink inside the installation prefix")
     return True
 
@@ -704,12 +716,15 @@ def _public_backup(prefix, data, unique):
 def _rehearse(prefix, program, data, name, profile, plan):
     backup = _public_backup(prefix, data, name)
     pending_private = plan.get("private", {})
-    if backup or pending_private.get("current") != pending_private.get("expected"):
-        with tempfile.TemporaryDirectory(prefix="chiron-upgrade-check-") as temp:
+    private_upgrade = pending_private.get("current") != pending_private.get("expected")
+    if backup or private_upgrade:
+        with tempfile.TemporaryDirectory(
+            prefix=".chiron-upgrade-", dir=data if private_upgrade else None
+        ) as temp:
             trial = Path(temp)
             if backup:
                 shutil.copyfile(backup, trial / "public.sqlite3")
-            if pending_private.get("current") != pending_private.get("expected"):
+            if private_upgrade:
                 _sqlite_backup(data / "private.sqlite3", trial / "private.sqlite3")
             _activate_data(program, trial, profile)
     return backup
@@ -816,7 +831,7 @@ def _managed(args):
     if os.environ.get("CHIRON_DATA_DIR", "").strip():
         default_data = Path(os.environ["CHIRON_DATA_DIR"])
     prefix = (args.prefix or default_runtime).expanduser().absolute()
-    if prefix.is_symlink() or prefix == prefix.parent or prefix == Path.home():
+    if _redirect(prefix) or prefix == prefix.parent or prefix == Path.home():
         raise ValueError("Choose a dedicated runtime prefix")
     prefix = prefix.resolve()
     if args.action in {"status", "doctor"}:
@@ -837,7 +852,7 @@ def _managed(args):
         .absolute()
     )
     if (
-        data.is_symlink()
+        _redirect(data)
         or not (data.is_dir() or not data.exists())
         or data.resolve().is_relative_to(prefix)
         or prefix.is_relative_to(data.resolve())

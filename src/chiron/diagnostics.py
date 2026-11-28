@@ -242,7 +242,9 @@ def _error(exc) -> dict:
     }
 
 
-def doctor(directory: Path, *, probe: bool = False) -> dict:
+def doctor(directory: Path, *, probe: bool = False, probe_legacy: bool = False) -> dict:
+    from .integrations.legacy_client import connection_status
+
     directory = directory.absolute()
     try:
         sdk = metadata.version("mcp")
@@ -278,12 +280,16 @@ def doctor(directory: Path, *, probe: bool = False) -> dict:
                 outcome = asyncio.run(probe_stdio(directory))
             except Exception as exc:
                 outcome = _error(exc)
+    legacy = connection_status(probe=probe_legacy)
     return {
-        "ok": all(value["ok"] for value in checks.values()) and outcome["ok"],
+        "ok": all(value["ok"] for value in checks.values())
+        and outcome["ok"]
+        and not (probe_legacy and any(row["status"] == "failed" for row in legacy.values())),
         "version": __version__,
         "data_dir": str(directory),
         "checks": checks,
         "probe": outcome,
+        "legacy_connections": legacy,
     }
 
 
@@ -306,6 +312,10 @@ def render(report: dict) -> str:
             f"Public records: {db['stored_unique_opportunities']}, sources: {db['registered_sources']}"
         )
     result = report["probe"]
+    for provider, row in report["legacy_connections"].items():
+        lines.append(
+            f"Legacy {provider}: {row['status']}" + (f" ({row['code']})" if "code" in row else "")
+        )
     lines.append(f"MCP probe: {result.get('status', result.get('code'))}")
     if "called_tools" in result:
         lines.append(

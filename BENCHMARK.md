@@ -11,6 +11,8 @@
 | 표본 DB에서 근거와 함께 제공한 마감 | 7/218 | 10/218. 세 건의 자격 관련 조건도 부분 근거로 추가 |
 | 직접 HTTPS 및 실제 REST 소켓 | 직접 상세, loopback 수신 미확인 | 서울대 1회 시도에서 robots의 DNS 실패. REST bind는 EPERM. 두 항목 모두 미검증 |
 
+2026년 11월 28일 운영 중인 기존 수집 MCP에 프로그램으로 접속해 인하대 전기전자공학부와 한국지능정보사회진흥원 목록 및 상세를 1건씩 읽었습니다. 수집기가 반환한 본문은 각각 852자와 1,499자이며, 빈 DB에 응답을 반영한 후 CHIRON MCP로 두 공고와 근거를 다시 조회했습니다. 218건 배포 표본에는 추가하지 않았습니다. [커넥터별 조회 근거와 확인 시각](benchmarks/compatibility/connected_sources.json)
+
 유료 모델이나 API 호출 없이 측정했습니다. 설치, 초기화와 검색 속도, 프로세스 메모리 및 실기 범위는 [릴리스 보고서](docs/RELEASE-0.2.1.md)에 있습니다. [이전 버전 재실행](benchmarks/compatibility/baseline_v020rc1.json), [수집기 측정](benchmarks/compatibility/collection_021.json), [필드와 이력 대조](benchmarks/compatibility/sample_fields_021.json), [실제 네트워크 진단](benchmarks/compatibility/direct_probe.json)
 
 ## v0.2.0rc1

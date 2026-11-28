@@ -12,6 +12,15 @@ from scripts import verify_environment as probe
 
 
 class CompatibilityGateTests(unittest.TestCase):
+    def test_incomplete_or_changing_sources_fail_the_strict_gate(self):
+        report = gate.read_json(gate.FROZEN_REPORT)
+        for sources in ({}, {"before": {"sha": "a"}, "after": {"sha": "b"}}):
+            with self.subTest(sources=sources):
+                report["measured_sources"] = sources
+                self.assertEqual(
+                    gate.local_gates(report)["sources_unchanged_during_measurement"], "FAILED"
+                )
+
     def test_identity_diff_covers_each_mismeasurement(self):
         old = [
             ["a", "https://a.example/1", None],

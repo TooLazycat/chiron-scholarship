@@ -6,7 +6,7 @@
 
 pypdf 7.2.0은 BSD-3-Clause, MCP Python SDK 1.30.0은 MIT 조건입니다. 실행에 필요한 외부 wheel은 각 배포자의 원래 라이선스와 고지에 따라 사용합니다. 플랫폼용 플러그인에는 자체 런처와 매니페스트만 포함합니다. PDF 시험용 두 문서는 합성 자료입니다. [pypdf 배포 기록](https://pypi.org/project/pypdf/7.2.0/), [MCP SDK 라이선스](https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE)
 
-macOS ARM64용 오프라인 설치 자료는 공개 PyPI에 올라온 원본 wheel을 그대로 담았습니다. 두 ABI에 공통으로 적용되는 배포 조건은 아래와 같습니다. 각 wheel 내부에 저작권 고지와 라이선스 파일이 있으며, ABI별 목록에 버전, 다운로드 URL, SHA-256과 BLAKE2b-256을 기록했습니다. [Python 3.14 목록](configs/wheelhouses/macos-arm64-cp314.json), [Python 3.15 목록](configs/wheelhouses/macos-arm64-cp315.json)
+macOS ARM64용 오프라인 설치 자료는 공개 PyPI에 올라온 원본 wheel을 그대로 담았습니다. 세 ABI에 공통으로 적용되는 배포 조건은 아래와 같습니다. 각 wheel 내부에 저작권 고지와 라이선스 파일이 있으며, ABI별 목록에 버전, 다운로드 URL, SHA-256과 BLAKE2b-256을 기록했습니다. [Python 3.12 목록](configs/wheelhouses/macos-arm64-cp312.json), [Python 3.14 목록](configs/wheelhouses/macos-arm64-cp314.json), [Python 3.15 목록](configs/wheelhouses/macos-arm64-cp315.json)
 
 | wheel 메타데이터와 고지에 적힌 라이선스 | 구성 요소 |
 | --- | --- |

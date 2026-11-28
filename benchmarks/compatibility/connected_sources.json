@@ -1,0 +1,65 @@
+{
+  "observed_at_utc": "2026-11-28T11:40:10.538163+00:00",
+  "method": "Public read-only Inha and Opportunity Radar MCP listing and detail calls without a browser or model; import bounded snapshots into an empty, temporary CHIRON database and read back with the installed CHIRON SDK/stdio gateway.",
+  "chiron_source": "installed release candidate wheel e6a32773d6c62d46348dc59afa1e5dc732915feb3e657c48f5ce8a65b9a86bdb",
+  "limit_requested_per_source": 1,
+  "non_chiron_https": "The deployed upstreams fetched the public data. Their environment and cache policy are separate from CHIRON PublicHTTPS. This observation does not change the 218-record release sample or the direct-HTTPS count.",
+  "sources": [
+    {
+      "provider": "inha",
+      "observed_at": "2026-11-28T20:38:11.705404+09:00",
+      "detail_title": "2026년 연구실 안전보호구 캠페인 실시 안내",
+      "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+      "parsed_detail_characters": 852,
+      "parsed_text_sha256": "fd5aeb3b8ec0ed13af0fdaa5d6cfd9fedb9b4e093788b39912c876d0d00b7913",
+      "upstream": {
+        "health": {
+          "source": "inha-ee",
+          "status": "OK",
+          "last_attempted_at": "2026-11-28T20:38:11.371287+09:00",
+          "last_successful_at": "2026-11-28T20:38:11.705404+09:00",
+          "http_status": 200,
+          "parser_result_count": 3,
+          "failure_message": null,
+          "latency_ms": 309
+        },
+        "detail_fetch_error": null,
+        "attachment_links": 1
+      },
+      "chiron_scan_status": "PARTIAL"
+    },
+    {
+      "provider": "radar",
+      "observed_at": "2026-11-28T11:37:18.960990+00:00",
+      "detail_title": "한국지능정보사회진흥원 직원 사칭 및 물품 발주·개인정보 요구 등에 대한 주의 안내",
+      "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=99835&bcIdx=29538&parentSeq=29538",
+      "parsed_detail_characters": 1499,
+      "parsed_text_sha256": "e7f30c464fc667443f041adecb27dd2e48b9ef28e43add7b4bf8f2d4f4b3f394",
+      "upstream": {
+        "source_id": "nia",
+        "status": "DEGRADED",
+        "listing_fetch_status": "SUCCESS",
+        "listing_parse_status": "SUCCESS",
+        "items_detected": 10,
+        "items_returned": 1,
+        "pages_scanned": 1,
+        "checked_at": "2026-11-28T11:37:04.636617+00:00",
+        "lookup_failed": false,
+        "configured_adapter_type": "static_html"
+      },
+      "chiron_scan_status": "DEGRADED"
+    }
+  ],
+  "mcp_readback": [
+    {
+      "id": "48e71523548650a83d555f5c41ce344e",
+      "canonical_url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+      "detail_and_evidence_checked": true
+    },
+    {
+      "id": "ce8e098056f82b58ae7ebe8f6bc2adec",
+      "canonical_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=29538&cbIdx=99835&parentSeq=29538",
+      "detail_and_evidence_checked": true
+    }
+  ]
+}

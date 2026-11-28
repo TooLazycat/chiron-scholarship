@@ -9,12 +9,12 @@
 | 대상 | 검증 및 선택 |
 | --- | --- |
 | 코어 | macOS arm64, CPython 3.12.16, SQLite 3.54.1. 코어 실행에 Python 외부 패키지와 모델 API가 필요 없습니다. |
-| MCP | macOS arm64의 빈 3.14.7 및 3.15.2 환경에 SDK 1.30.0과 모든 전이 의존성을 설치해 연결했습니다. pydantic 2.14.4와 pydantic-core 2.50.5의 공식 wheel을 사용합니다. 이전 프로젝트의 SDK들은 각 가상환경에 유지됩니다. |
+| MCP | macOS arm64의 빈 3.12.16, 3.14.7 및 3.15.2 환경에 SDK 1.30.0과 모든 전이 의존성을 설치해 연결했습니다. pydantic 2.14.4와 pydantic-core 2.50.5의 공식 wheel을 사용합니다. 이전 프로젝트의 SDK들은 각 가상환경에 유지됩니다. |
 | 빌드 | v0.1은 `80.10.2`였습니다. RC의 wheel과 내장 설정 파일을 검증한 `setuptools==84.2.1`로 빌드 전용 버전을 고정했습니다. 설치된 코어는 setuptools에 의존하지 않습니다. |
 | 린트 | 기존 환경의 `ruff==0.16.10`을 실행했습니다. |
 | 공식 CSV | 전국대학및전문대학정보표준데이터가 공개하는 필드에 맞춰 CSV 입력기를 작성했습니다. 합성 CSV로 테스트했으며 대규모 원본을 데이터베이스에 반영하기 전 이용 조건과 중복 기준을 확인합니다. |
 
-배포 ZIP에 들어간 두 오프라인 키트의 공식 PyPI URL과 해시는 [3.14](configs/wheelhouses/macos-arm64-cp314.json), [3.15](configs/wheelhouses/macos-arm64-cp315.json)에 있습니다. 팀원용 설치 절차는 [온보딩](ONBOARDING.md)에 있습니다.
+배포 ZIP에 들어간 세 오프라인 키트의 공식 PyPI URL과 해시는 [3.12](configs/wheelhouses/macos-arm64-cp312.json), [3.14](configs/wheelhouses/macos-arm64-cp314.json), [3.15](configs/wheelhouses/macos-arm64-cp315.json)에 있습니다. 팀원용 설치 절차는 [온보딩](ONBOARDING.md)에 있습니다.
 
 v0.1.0은 유료 모델 또는 크롤링 API 호출을 사용하지 않습니다. 기존 서비스의 네트워크 및 호스팅 비용은 CHIRON 비용의 실측값으로 포함하지 않았습니다. Cloud Run 비용은 지역, 할당 및 과금 방식에 따라 달라지므로 실제 배포 비용을 별도로 추정해야 합니다. 유료 크롤링 도구와 외부 모델은 필요성이 측정되고 별도 승인이 있을 때만 검토합니다.
 

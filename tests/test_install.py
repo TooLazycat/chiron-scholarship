@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import closing, contextmanager, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -21,6 +21,12 @@ from scripts import install, install_source
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+@contextmanager
+def database(path):
+    with closing(sqlite3.connect(path)) as db, db:
+        yield db
 
 
 def wheel(folder, version="0.2.1rc1"):
@@ -207,6 +213,24 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             install_source.checked_lock(self.root, "1" * 64)
 
+    def test_native_target_matches_only_published_os_architecture_and_abis(self):
+        for version, platform_id, arch, expected in [
+            ((3, 12), "darwin", "arm64", "macos-arm64-cp312"),
+            ((3, 14), "darwin", "arm64", "macos-arm64-cp314"),
+            ((3, 15), "darwin", "arm64", "macos-arm64-cp315"),
+            ((3, 13), "darwin", "arm64", None),
+            ((3, 12), "linux", "arm64", None),
+            ((3, 12), "darwin", "x86_64", None),
+            ((3, 14), "win32", "AMD64", None),
+        ]:
+            with (
+                self.subTest(version=version, os=platform_id, arch=arch),
+                patch.object(install.sys, "version_info", version),
+                patch.object(install.sys, "platform", platform_id),
+                patch.object(install.platform, "machine", return_value=arch),
+            ):
+                self.assertEqual(install._kit_target(), expected)
+
     def test_embedded_kit_matches_only_target_and_manifest(self):
         prefix = "wheelhouses/macos-arm64-cp314/"
         data = b"example wheel contents"
@@ -266,7 +290,7 @@ class LifecycleTests(unittest.TestCase):
         stable = first["python"]
         original = first["state"]["generation"]
         private = self.data / "private.sqlite3"
-        with sqlite3.connect(private) as db:
+        with database(private) as db:
             db.execute("PRAGMA application_id=222")
             db.execute("PRAGMA user_version=2")
             db.execute("CREATE TABLE notes(text TEXT)")
@@ -377,7 +401,7 @@ class LifecycleTests(unittest.TestCase):
     def test_old_public_and_private_migration_with_original_records(self):
         self.data.mkdir()
         for kind, appid in [("public", 111), ("private", 222)]:
-            with sqlite3.connect(self.data / (kind + ".sqlite3")) as db:
+            with database(self.data / (kind + ".sqlite3")) as db:
                 db.execute("PRAGMA application_id=" + str(appid))
                 db.execute("PRAGMA user_version=1")
                 db.execute("CREATE TABLE sample(n INTEGER PRIMARY KEY)")
@@ -395,13 +419,13 @@ class LifecycleTests(unittest.TestCase):
             )
         self.assertEqual(result["state"]["data_dir"], str(self.data.resolve()))
         for kind, expected in [("public", 6), ("private", 2)]:
-            with sqlite3.connect(self.data / (kind + ".sqlite3")) as db:
+            with database(self.data / (kind + ".sqlite3")) as db:
                 self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], expected)
                 self.assertEqual(
                     db.execute("SELECT n FROM sample WHERE n=9001").fetchone(), (9001,)
                 )
         self.assertFalse(any("private" in f.name for f in (self.runtime / "backups").iterdir()))
-        with sqlite3.connect(result["public_backup"]) as old:
+        with database(result["public_backup"]) as old:
             self.assertEqual(old.execute("PRAGMA user_version").fetchone()[0], 1)
         self.assertTrue(self.cmd("doctor", *self.args)["ok"])
 
@@ -411,7 +435,7 @@ class LifecycleTests(unittest.TestCase):
         migrations = source / "chiron/migrations"
         for name, app in [("public", 1128812593), ("private", 1128812594)]:
             sql = (migrations / (name + "_001.sql")).read_text()
-            with sqlite3.connect(self.data / (name + ".sqlite3")) as db:
+            with database(self.data / (name + ".sqlite3")) as db:
                 db.executescript(sql)
                 db.execute("PRAGMA application_id=" + str(app))
                 db.execute("PRAGMA user_version=1")
@@ -439,11 +463,30 @@ class LifecycleTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(proc.stdout)["public"]["current"], 6)
         self.assertEqual(before, install_source.file_hash(self.data / "private.sqlite3"))
-        with sqlite3.connect(self.data / "public.sqlite3") as db:
+        with database(self.data / "public.sqlite3") as db:
             self.assertEqual(
                 db.execute("SELECT id,canonical_url FROM opportunities").fetchall(),
                 [("existing", "https://example.edu/items/1")],
             )
+
+    def test_removal_does_not_follow_replaced_directory(self):
+        self.runtime.mkdir()
+        child = self.runtime / "site-packages"
+        child.mkdir()
+        (child / "module.py").write_text("owned")
+        receipt = install._inventory(self.runtime)
+        child.rename(self.root / "original")
+        elsewhere = self.root / "other-project"
+        elsewhere.mkdir()
+        sentinel = elsewhere / "module.py"
+        sentinel.write_text("owned")
+        try:
+            child.symlink_to(elsewhere, target_is_directory=True)
+        except OSError:
+            self.skipTest("This account cannot create directory symlinks")
+        install._owned_remove(self.runtime, receipt)
+        self.assertEqual(sentinel.read_text(), "owned")
+        self.assertTrue(child.is_symlink())
 
     def test_interrupted_staging_keeps_unknown_files_and_journal_reverts_switch(self):
         self.runtime.mkdir()

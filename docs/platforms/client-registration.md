@@ -59,3 +59,13 @@ python benchmarks/compatibility/probe_codex.py --server-python "/absolute/path/t
 ```
 
 `--server-python`을 생략하면 시험을 실행하는 Python에 설치된 MCP SDK와 현재 체크아웃을 임시 환경에서 사용합니다. Codex CLI 0.171.0과 MCP SDK 1.30.0에서 공개 7개 및 개인 추가 6개 도구를 실제로 호출했습니다. 공개 샘플 218개 ID·URL의 해시를 대조하고, 차단된 출처의 검색 결과가 0건이어도 `BLOCKED`가 유지되는지 확인합니다. Claude Code와 Gemini CLI는 설정 등록·재시도·제거·복구를 임시 파일에서 시험했습니다. 이 macOS 환경의 `PATH`에서는 두 CLI 실행 파일을 찾지 못해 네이티브 호출을 검증하지 못했습니다. [관측 결과](../../benchmarks/compatibility/client-registration.json), [재현 스크립트](../../benchmarks/compatibility/probe_codex.py), [OpenAI app-server 프로토콜](https://developers.openai.com/codex/app-server/)
+
+### 설치부터 제거까지 같은 계정으로 재현
+
+`release_scenario.py`는 비어 있는 임시 홈과 설치 경로에서 시작합니다. 동일 wheel 재설치, 다른 빌드의 wheel 또는 ZIP으로 업데이트, 공개 공고 218건과 합성 프로필 보존, 기존 Codex 설정 복구까지 한 흐름으로 검사합니다. 실행 중 준비한 개인 계정은 임시 데이터 폴더에만 저장합니다. 측정에 사용한 두 빌드는 버전 문자열이 같은 `0.2.1rc1`이고 wheel 해시가 다릅니다. 소스·잠금 파일 해시와 단계별 소요 시간은 결과에 있습니다. [설치 수명주기 결과](../../benchmarks/compatibility/installed-lifecycle.json), [응답 시간](../../benchmarks/compatibility/latency.json)
+
+대상 장비의 Python ABI와 호환되는 완전한 오프라인 wheelhouse를 준비합니다. `--initial-source`와 `--updated-source`에 비교할 두 빌드를 지정하고 `--initial-sha256`, `--updated-sha256`, `--lock-sha256`에 각각 받은 검증값을 입력합니다. ZIP을 검증할 때 `--updated-sha256`은 ZIP 자체의 값입니다. 지원 대상 장비에서 `--bundled-update-kit`을 더하면 업데이트에 사용한 의존성이 ZIP 내부에서 확인·추출된 동일한 잠금 해시의 번들인지 검사합니다. `--installer`로 압축을 푼 릴리스에 있는 `scripts/install.py`를 선택할 수 있습니다. `--output-dir`에는 새 측정 결과 3개를 기록할 폴더를 지정합니다. [전체 실행 옵션](../../benchmarks/compatibility/release_scenario.py)
+
+```sh
+python3.14 benchmarks/compatibility/release_scenario.py --help
+```

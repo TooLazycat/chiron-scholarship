@@ -352,6 +352,9 @@ def source_fingerprints(tree):
     code = [
         tree / "pyproject.toml",
         tree / "run_chiron.py",
+        *tree.glob("install.sh"),
+        *tree.glob("install.ps1"),
+        *tree.glob("requirements*.txt"),
         *(tree / "src").rglob("*.py"),
         *(tree / "src").rglob("*.sql"),
         *(tree / "scripts").glob("*.py"),
@@ -365,6 +368,9 @@ def source_fingerprints(tree):
         "runtime_and_scripts_sha256": fingerprint(code),
         "suite_and_fixture_sha256": fingerprint(tests),
         "configs_sha256": fingerprint(p for p in (tree / "configs").rglob("*") if p.is_file()),
+        "client_plugins_sha256": fingerprint(
+            p for p in (tree / "plugins").rglob("*") if p.is_file()
+        ),
     }
 
 
@@ -488,13 +494,18 @@ def compare(tree, tmp, args):
         if args.sdk_python:
             report["unit_tests"]["sdk"] = worker_call("suite", tree, database, python=sdk)
     if args.probe_network:
+        probe_script = tree / "scripts/verify_environment.py"
         command = [
             sys.executable,
-            str(tree / "scripts/verify_environment.py"),
+            str(probe_script),
             "--source",
             str(field / "snu/source.json"),
             "--strict",
         ]
+        if args.sdk_python and b"--sdk-python" in check(
+            [sys.executable, str(probe_script), "--help"], root=tree
+        ):
+            command.extend(["--sdk-python", str(args.sdk_python.absolute())])
         report["network"] = json.loads(check(command, root=tree, allowed=(0, 1, 2), timeout=50))
     else:
         report["network"] = {"status": "NOT_ATTEMPTED"}
@@ -509,11 +520,16 @@ def local_gates(report):
     fixed = report["deadlines"]["independent_school_fieldwork"]
     sdk = report.get("unit_tests", {}).get("sdk")
     core = report.get("unit_tests", {}).get("core")
+    observed_sources = report.get("measured_sources", {})
 
     def verdict(check):
         return "PASSED" if check else "FAILED"
 
     return {
+        "sources_unchanged_during_measurement": verdict(
+            observed_sources.get("before")
+            and observed_sources["before"] == observed_sources.get("after")
+        ),
         "identity_all_218": verdict(
             differences is not None
             and not any(differences.values())

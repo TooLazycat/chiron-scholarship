@@ -95,7 +95,7 @@ def build(
                 files["dist/plugins/" + item.name] = item.read_bytes()
     for label, wheelhouse in (wheelhouses or {}).items():
         # Only ship the exact, reviewed public wheel inventory at this Git revision.
-        if label not in {"macos-arm64-cp314", "macos-arm64-cp315"}:
+        if label not in {"macos-arm64-cp312", "macos-arm64-cp314", "macos-arm64-cp315"}:
             raise ValueError(f"Unreviewed offline target: {label}")
         reviewed = json.loads(files[f"configs/wheelhouses/{label}.json"])
         for row in reviewed["wheels"]:

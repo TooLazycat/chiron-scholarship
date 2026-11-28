@@ -4,8 +4,8 @@
 
 1. `python --version`에서 3.12 이상인지 확인합니다. `python -c "import sqlite3; print(sqlite3.sqlite_version)"`로 SQLite 버전을 확인합니다.
 2. `python run_chiron.py demo`와 `python -m unittest discover -s tests -t .`를 실행합니다. MCP 계약 시험은 SDK가 없으면 건너뜁니다.
-3. MCP를 쓸 때는 `python -m venv .venv`로 환경을 분리하고 가상환경의 Python으로 `python -m pip install -c configs/distribution-constraints.txt -e ".[dev]"`를 실행합니다. Python 3.14와 3.15의 macOS ARM64 실측 잠금 파일은 `configs/wheelhouses/`에 있습니다.
-4. 공개 공고를 다룰 때는 `sync-legacy --help`, 검증에 사용한 자료를 재생할 때는 `import-legacy --help`를 확인합니다. 동작을 이해하려면 [벤치마크](BENCHMARK.md)의 범위와 실패 코드부터 읽습니다.
+3. MCP를 쓸 때는 `python -m venv .venv`로 환경을 분리하고 가상환경의 Python으로 `python -m pip install -c configs/distribution-constraints.txt -e ".[dev]"`를 실행합니다. Python 3.12, 3.14, 3.15의 macOS ARM64 실측 잠금 파일은 `configs/wheelhouses/`에 있습니다.
+4. 공개 공고를 다룰 때는 [기존 MCP 연결](docs/platforms/legacy.md)과 `sync-legacy --help`, 검증에 사용한 자료를 재생할 때는 `import-legacy --help`를 확인합니다. 동작을 이해하려면 [벤치마크](BENCHMARK.md)의 범위와 실패 코드부터 읽습니다.
 5. 테스트 DB는 `--data-dir`로 작업 DB와 분리합니다. 별도 지정이 없으면 운영체제 계정의 CHIRON 데이터 폴더를 사용합니다. 기존 데이터는 `--data-dir`로 선택하세요. `.env.example`의 변수는 셸에서 명시적으로 설정합니다.
 
 ## 개인 기능 빠른 실행
@@ -61,4 +61,4 @@ python scripts/verify_release.py /path/to/project-chiron-v0.2.1rc1.zip
 python scripts/verify_release.py /path/to/project-chiron-v0.2.1rc1.zip --sha256 EXPECTED_SHA256
 ```
 
-버전관리된 소스의 정확한 커밋에서 Python 빌드 환경에 `setuptools==84.2.1`을 준비합니다. `SOURCE_DATE_EPOCH=1795846221`, `PYTHONHASHSEED=0`, `TZ=UTC`를 설정하고 깨끗한 소스 디렉터리에서 `python -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir /path/to/wheels .`을 실행합니다. 고정된 setuptools wheel을 갖고 있으면 `--no-build-isolation` 대신 `--find-links /path/to/tool-wheels`로 격리 빌드를 할 수 있습니다. 저장소에서 `python scripts/package_release.py --wheel /path/to/wheels/project_chiron-0.2.1rc1-py3-none-any.whl --output /path/to/new-release.zip`를 실행합니다. 두 Mac 오프라인 키트를 포함한 릴리스는 패키징 명령에 `--wheelhouse macos-arm64-cp314=/path/to/314 --wheelhouse macos-arm64-cp315=/path/to/315`를 추가합니다. 각 폴더의 원본 wheel과 lock을 커밋의 검토 목록과 비교합니다. 출력 파일명은 새 이름이어야 합니다. ZIP의 `RELEASE-MANIFEST.json`에는 커밋과 파일별 SHA-256이 있습니다. 새 경로에 압축을 풀고 테스트, 두 데모, 오프라인 설치를 반복합니다.
+버전관리된 소스의 정확한 커밋에서 Python 빌드 환경에 `setuptools==84.2.1`을 준비합니다. `SOURCE_DATE_EPOCH=1795846221`, `PYTHONHASHSEED=0`, `TZ=UTC`를 설정하고 깨끗한 소스 디렉터리에서 `python -m pip wheel --no-build-isolation --no-index --no-deps --wheel-dir /path/to/wheels .`을 실행합니다. 고정된 setuptools wheel을 갖고 있으면 `--no-build-isolation` 대신 `--find-links /path/to/tool-wheels`로 격리 빌드를 할 수 있습니다. 저장소에서 `python scripts/package_release.py --wheel /path/to/wheels/project_chiron-0.2.1rc1-py3-none-any.whl --output /path/to/new-release.zip`를 실행합니다. 세 Mac 오프라인 키트를 포함한 릴리스는 패키징 명령에 `--wheelhouse macos-arm64-cp312=/path/to/312 --wheelhouse macos-arm64-cp314=/path/to/314 --wheelhouse macos-arm64-cp315=/path/to/315`를 추가합니다. 각 폴더의 원본 wheel과 lock을 커밋의 검토 목록과 비교합니다. 출력 파일명은 새 이름이어야 합니다. ZIP의 `RELEASE-MANIFEST.json`에는 커밋과 파일별 SHA-256이 있습니다. 새 경로에 압축을 풀고 테스트, 두 데모, 오프라인 설치를 반복합니다.

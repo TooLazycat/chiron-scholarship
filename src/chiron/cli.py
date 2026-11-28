@@ -79,6 +79,11 @@ def parser() -> argparse.ArgumentParser:
         "--probe", action="store_true", help="Open and reconnect to the local public MCP server"
     )
     diagnose.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
+    diagnose.add_argument(
+        "--probe-legacy",
+        action="store_true",
+        help="Read registries from configured legacy stdio commands",
+    )
     sample = commands.add_parser("init-sample")
     sample.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
     for command in (
@@ -149,8 +154,14 @@ def parser() -> argparse.ArgumentParser:
     intake.add_argument("--live-snapshot", action="store_true")
     bridge = commands.add_parser("sync-legacy")
     bridge.add_argument("provider", choices=("inha", "radar"))
-    bridge.add_argument("--checkout", type=Path, required=True)
-    bridge.add_argument("--python", type=Path, required=True)
+    bridge.add_argument("--checkout", type=Path)
+    bridge.add_argument("--python", type=Path)
+    bridge.add_argument(
+        "--command",
+        dest="legacy_command",
+        type=Path,
+        help="Absolute path of a trusted local stdio executable",
+    )
     bridge.add_argument("--source", action="append", default=[])
     bridge.add_argument("--limit", type=int, default=50)
     bridge.add_argument("--details", type=int, default=0)
@@ -220,27 +231,6 @@ def _public(chiron: Chiron, options) -> dict | None:
         )
     if command == "opportunity":
         return chiron.public.get(options.opportunity_id, history=options.history)
-    if command in {"import-legacy", "sync-legacy"}:
-        _ensure_mutable()
-        if command == "sync-legacy":
-            from .integrations.legacy_client import snapshot
-
-            payload = asyncio.run(
-                snapshot(
-                    options.provider,
-                    options.checkout,
-                    options.python,
-                    options.source,
-                    limit=options.limit,
-                    details=options.details,
-                    registry_only=options.registry_only,
-                )
-            )
-            mode = "live"
-        else:
-            payload = _read_json(options.snapshot)
-            mode = "live_snapshot" if options.live_snapshot else "fixture"
-        return chiron.ingest(options.provider, payload, mode=mode)
     if command in {"board-develop", "board-repair"}:
         source = _source(options.source)
         expected = _read_json(options.labels, 65536)
@@ -382,12 +372,34 @@ def execute(options) -> dict | list | None:
     if command == "doctor":
         from .diagnostics import doctor
 
-        return doctor(location, probe=options.probe)
+        return doctor(location, probe=options.probe, probe_legacy=options.probe_legacy)
     if command == "init-sample":
         _ensure_mutable()
         from .sample import initialize
 
         return initialize(location)
+    if command in {"import-legacy", "sync-legacy"}:
+        _ensure_mutable()
+        if command == "sync-legacy":
+            from .integrations.legacy_client import snapshot
+
+            payload = asyncio.run(
+                snapshot(
+                    options.provider,
+                    options.checkout,
+                    options.python,
+                    options.source,
+                    limit=options.limit,
+                    details=options.details,
+                    registry_only=options.registry_only,
+                    command=options.legacy_command,
+                )
+            )
+            mode = "live"
+        else:
+            payload = _read_json(options.snapshot)
+            mode = "live_snapshot" if options.live_snapshot else "fixture"
+        return Chiron(location).ingest(options.provider, payload, mode=mode)
     chiron = Chiron(location)
     if command in collection_admin.COMMANDS:
         return collection_admin.execute(chiron.public, options)

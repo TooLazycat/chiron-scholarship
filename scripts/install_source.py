@@ -76,6 +76,8 @@ def inspect_zip(archive, cap):
     # The same directory spelling must apply to every member on case-insensitive hosts.
     spellings = {}
     for original in names:
+        if original.endswith("//"):
+            raise ValueError("Invalid archive directory spelling")
         cleaned = safe_name(original.rstrip("/"))
         member = PurePosixPath(cleaned)
         for node in (member, *member.parents):

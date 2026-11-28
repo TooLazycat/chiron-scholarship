@@ -50,7 +50,7 @@ Linux에서 절대 경로인 `XDG_DATA_HOME`이 비어 있으면 `~/.local/share
 
 ## 오프라인 설치
 
-검증한 배포 manifest가 해당 호스트용 wheelhouse를 포함하면 `--offline`만으로 설치할 수 있습니다. CPython 3.14와 3.15의 Apple Silicon macOS 환경은 각각 `wheelhouses/macos-arm64-cp314`, `wheelhouses/macos-arm64-cp315`를 찾습니다. 이 조건에서는 기본 MCP 설치도 같은 키트를 우선 사용합니다. 각 배포 파일에 실제 포함된 대상은 배포물의 manifest를 확인합니다.
+검증한 배포 manifest가 해당 호스트용 wheelhouse를 포함하면 `--offline`만으로 설치할 수 있습니다. Apple Silicon macOS의 CPython 3.12, 3.14, 3.15는 각각 `wheelhouses/macos-arm64-cp312`, `wheelhouses/macos-arm64-cp314`, `wheelhouses/macos-arm64-cp315`를 찾습니다. 이 조건에서는 기본 MCP 설치도 같은 키트를 우선 사용합니다. 각 배포 파일에 실제 포함된 대상은 배포물의 manifest를 확인합니다.
 
 다른 플랫폼이나 별도 키트에는 대상 Python·OS·CPU용 wheelhouse와 별도로 확인한 lock 해시를 지정합니다.
 
