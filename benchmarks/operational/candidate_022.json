@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-11-28T12:46:39+00:00",
+  "historical_commit": "1540673b00f0582e6dbb913e3a0755a72d8d836e",
+  "candidate_clean_git_commit": "b6da57d4cad12519fb00adf38c0b16a8ab3d3bbd",
+  "candidate_versions": [
+    "0.2.2rc1"
+  ],
+  "source_fingerprints_before": {
+    "runtime_and_scripts_sha256": "24c6ab1d64ff9fe7bff652acf9e9f91a8cd6917933efd129937c2ef34178e702",
+    "suite_and_fixture_sha256": "c32ded9abced99648b1ed1b5b40a5aa6e2d5c19becf3340d2d53b43e725f2199",
+    "configs_sha256": "93a6e6e0aacf67d1ffa79df7a83e682652e508da2a40b6121ea47c59588f21e0",
+    "client_plugins_sha256": "ef38719672beef966f9006c1d09401682776500465c897cbf51c082995aa526f"
+  },
+  "source_fingerprints_after": {
+    "runtime_and_scripts_sha256": "24c6ab1d64ff9fe7bff652acf9e9f91a8cd6917933efd129937c2ef34178e702",
+    "suite_and_fixture_sha256": "c32ded9abced99648b1ed1b5b40a5aa6e2d5c19becf3340d2d53b43e725f2199",
+    "configs_sha256": "93a6e6e0aacf67d1ffa79df7a83e682652e508da2a40b6121ea47c59588f21e0",
+    "client_plugins_sha256": "ef38719672beef966f9006c1d09401682776500465c897cbf51c082995aa526f"
+  },
+  "historical_fixtures": {
+    "historical_json_html_files": 28,
+    "changed_or_missing": []
+  },
+  "macos_arm64_by_abi": {
+    "312": {
+      "passed": true,
+      "candidate_version": "0.2.2rc1",
+      "platforms": {
+        "core": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.12.16",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": null,
+            "pydantic": null,
+            "pydantic-core": null,
+            "pypdf": null,
+            "cffi": null,
+            "rpds-py": null,
+            "httpx": null,
+            "anyio": null
+          }
+        },
+        "sdk": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.12.16",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": "1.30.0",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pypdf": "7.2.0",
+            "cffi": "2.1.1",
+            "rpds-py": "2026.6.3",
+            "httpx": "0.28.1",
+            "anyio": "4.15.1"
+          }
+        }
+      },
+      "actual_installed_sdk_distributions": {
+        "annotated-types": "0.8.0",
+        "anyio": "4.15.1",
+        "attrs": "26.1.0",
+        "certifi": "2026.11.20",
+        "cffi": "2.1.1",
+        "click": "8.5.0",
+        "cryptography": "50.0.2",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "httpx-sse": "0.4.3",
+        "idna": "3.20",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "mcp": "1.30.0",
+        "pycparser": "3.0",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "pydantic-settings": "2.15.0",
+        "PyJWT": "2.15.1",
+        "python-dotenv": "1.2.4",
+        "python-multipart": "0.0.32",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.6.3",
+        "sse-starlette": "3.5.0",
+        "starlette": "1.7.0",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.4",
+        "uvicorn": "0.54.0",
+        "pypdf": "7.2.0"
+      },
+      "sdk_lock_sha256": "cb58696b0cf1dbfd171a4786045aa929df5135cee9ef8e0ff962a6bfab208401",
+      "candidate_tests": {
+        "core": {
+          "ran": 305,
+          "passed": 272,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+            "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+            "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+            "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+            "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+            "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+            "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+            "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+            "tests.test_operational_v022.LanguageTests.test_cross_client_answer_must_retrieve_registered_profile",
+            "tests.test_operational_v022.LanguageTests.test_model_failure_is_distinct_from_a_measured_tool_choice",
+            "tests.test_operational_v022.LanguageTests.test_oracle_checks_all_tools_without_model_credit",
+            "tests.test_operational_v022.LanguageTests.test_replay_rejects_wrong_parameters_and_ungrounded_citation",
+            "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+            "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+            "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+            "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+            "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_binding_store_keeps_private_bytes_and_excludes_credentials",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_bindings_are_per_resource_and_client_rate_limit_is_per_subject",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_foreign_experience_frozen_remote_mutation_and_local_token_separation",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_metadata_scope_challenges_and_local_provider_config",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_same_subject_http_quota_across_peer_addresses",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_stateless_private_http_sdk_two_accounts_challenges_and_discovery",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_three_users_thread_handoff_scope_specific_listing_and_no_id_parameters",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_unknown_account_local_grants_operator_and_user_revocation",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_verifier_accepts_only_configured_recipient_issuer_client_and_access_tokens",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_front_end_https_policy",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_http_method_version_and_browser_contracts",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_lifecycle_readiness_and_recovery",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_peer_rate_and_concurrent_request_recovery",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_two_sdk_clients_and_stdio_tool_parity",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_work_budgets_and_metadata_only_metrics"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 31.457,
+          "successful": true
+        },
+        "sdk": {
+          "ran": 305,
+          "passed": 303,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 47.018,
+          "successful": true
+        }
+      },
+      "unmodified_021_tests_on_candidate_sdk": {
+        "ran": 248,
+        "passed": 246,
+        "skips": [
+          "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+          "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+        ],
+        "failed": [],
+        "expected_failures": 0,
+        "unexpected_successes": 0,
+        "elapsed_seconds": 42.879,
+        "successful": true
+      },
+      "local_gates": {
+        "sources_unchanged_during_measurement": "PASSED",
+        "identity_all_218": "PASSED",
+        "replay_and_freeze": "PASSED",
+        "verified_web_inventory": "PASSED",
+        "historical_school_rule_regression": "PASSED",
+        "school_deadlines": "PASSED",
+        "public_stdio_seven_legacy_tools": "PASSED",
+        "core_tests": "PASSED",
+        "sdk_tests": "PASSED"
+      },
+      "mcp_public_calls": {
+        "search_opportunities": true,
+        "get_opportunity": true,
+        "get_opportunity_evidence": true,
+        "get_opportunity_history": true,
+        "list_sources": true,
+        "get_source_status": true,
+        "get_coverage": true
+      }
+    },
+    "314": {
+      "passed": true,
+      "candidate_version": "0.2.2rc1",
+      "platforms": {
+        "core": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.14.7",
+          "sqlite": "3.50.4",
+          "distributions": {
+            "mcp": null,
+            "pydantic": null,
+            "pydantic-core": null,
+            "pypdf": null,
+            "cffi": null,
+            "rpds-py": null,
+            "httpx": null,
+            "anyio": null
+          }
+        },
+        "sdk": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.14.7",
+          "sqlite": "3.50.4",
+          "distributions": {
+            "mcp": "1.30.0",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pypdf": "7.2.0",
+            "cffi": "2.1.1",
+            "rpds-py": "2026.6.3",
+            "httpx": "0.28.1",
+            "anyio": "4.15.1"
+          }
+        }
+      },
+      "actual_installed_sdk_distributions": {
+        "annotated-types": "0.8.0",
+        "anyio": "4.15.1",
+        "attrs": "26.1.0",
+        "certifi": "2026.11.20",
+        "cffi": "2.1.1",
+        "click": "8.5.0",
+        "cryptography": "50.0.2",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "httpx-sse": "0.4.3",
+        "idna": "3.20",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "mcp": "1.30.0",
+        "pycparser": "3.0",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "pydantic-settings": "2.15.0",
+        "PyJWT": "2.15.1",
+        "python-dotenv": "1.2.4",
+        "python-multipart": "0.0.32",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.6.3",
+        "sse-starlette": "3.5.0",
+        "starlette": "1.7.0",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.4",
+        "uvicorn": "0.54.0",
+        "pypdf": "7.2.0"
+      },
+      "sdk_lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+      "candidate_tests": {
+        "core": {
+          "ran": 305,
+          "passed": 272,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+            "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+            "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+            "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+            "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+            "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+            "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+            "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+            "tests.test_operational_v022.LanguageTests.test_cross_client_answer_must_retrieve_registered_profile",
+            "tests.test_operational_v022.LanguageTests.test_model_failure_is_distinct_from_a_measured_tool_choice",
+            "tests.test_operational_v022.LanguageTests.test_oracle_checks_all_tools_without_model_credit",
+            "tests.test_operational_v022.LanguageTests.test_replay_rejects_wrong_parameters_and_ungrounded_citation",
+            "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+            "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+            "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+            "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+            "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_binding_store_keeps_private_bytes_and_excludes_credentials",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_bindings_are_per_resource_and_client_rate_limit_is_per_subject",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_foreign_experience_frozen_remote_mutation_and_local_token_separation",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_metadata_scope_challenges_and_local_provider_config",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_same_subject_http_quota_across_peer_addresses",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_stateless_private_http_sdk_two_accounts_challenges_and_discovery",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_three_users_thread_handoff_scope_specific_listing_and_no_id_parameters",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_unknown_account_local_grants_operator_and_user_revocation",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_verifier_accepts_only_configured_recipient_issuer_client_and_access_tokens",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_front_end_https_policy",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_http_method_version_and_browser_contracts",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_lifecycle_readiness_and_recovery",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_peer_rate_and_concurrent_request_recovery",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_two_sdk_clients_and_stdio_tool_parity",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_work_budgets_and_metadata_only_metrics"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 34.109,
+          "successful": true
+        },
+        "sdk": {
+          "ran": 305,
+          "passed": 303,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 48.5,
+          "successful": true
+        }
+      },
+      "unmodified_021_tests_on_candidate_sdk": {
+        "ran": 248,
+        "passed": 246,
+        "skips": [
+          "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+          "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+        ],
+        "failed": [],
+        "expected_failures": 0,
+        "unexpected_successes": 0,
+        "elapsed_seconds": 44.403,
+        "successful": true
+      },
+      "local_gates": {
+        "sources_unchanged_during_measurement": "PASSED",
+        "identity_all_218": "PASSED",
+        "replay_and_freeze": "PASSED",
+        "verified_web_inventory": "PASSED",
+        "historical_school_rule_regression": "PASSED",
+        "school_deadlines": "PASSED",
+        "public_stdio_seven_legacy_tools": "PASSED",
+        "core_tests": "PASSED",
+        "sdk_tests": "PASSED"
+      },
+      "mcp_public_calls": {
+        "search_opportunities": true,
+        "get_opportunity": true,
+        "get_opportunity_evidence": true,
+        "get_opportunity_history": true,
+        "list_sources": true,
+        "get_source_status": true,
+        "get_coverage": true
+      }
+    },
+    "315": {
+      "passed": true,
+      "candidate_version": "0.2.2rc1",
+      "platforms": {
+        "core": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.15.2",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": null,
+            "pydantic": null,
+            "pydantic-core": null,
+            "pypdf": null,
+            "cffi": null,
+            "rpds-py": null,
+            "httpx": null,
+            "anyio": null
+          }
+        },
+        "sdk": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.15.2",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": "1.30.0",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pypdf": "7.2.0",
+            "cffi": "2.1.1",
+            "rpds-py": "2026.6.3",
+            "httpx": "0.28.1",
+            "anyio": "4.15.1"
+          }
+        }
+      },
+      "actual_installed_sdk_distributions": {
+        "annotated-types": "0.8.0",
+        "anyio": "4.15.1",
+        "attrs": "26.1.0",
+        "certifi": "2026.11.20",
+        "cffi": "2.1.1",
+        "click": "8.5.0",
+        "cryptography": "50.0.2",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "httpx-sse": "0.4.3",
+        "idna": "3.20",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "mcp": "1.30.0",
+        "pycparser": "3.0",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "pydantic-settings": "2.15.0",
+        "PyJWT": "2.15.1",
+        "python-dotenv": "1.2.4",
+        "python-multipart": "0.0.32",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.6.3",
+        "sse-starlette": "3.5.0",
+        "starlette": "1.7.0",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.4",
+        "uvicorn": "0.54.0",
+        "pypdf": "7.2.0"
+      },
+      "sdk_lock_sha256": "bdcd1a1d2f8124a07b94c7ee7962449c83f554d0eff6d0a978f46f30cd61b963",
+      "candidate_tests": {
+        "core": {
+          "ran": 305,
+          "passed": 272,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+            "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+            "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+            "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+            "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+            "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+            "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+            "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+            "tests.test_operational_v022.LanguageTests.test_cross_client_answer_must_retrieve_registered_profile",
+            "tests.test_operational_v022.LanguageTests.test_model_failure_is_distinct_from_a_measured_tool_choice",
+            "tests.test_operational_v022.LanguageTests.test_oracle_checks_all_tools_without_model_credit",
+            "tests.test_operational_v022.LanguageTests.test_replay_rejects_wrong_parameters_and_ungrounded_citation",
+            "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+            "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+            "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+            "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+            "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_binding_store_keeps_private_bytes_and_excludes_credentials",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_bindings_are_per_resource_and_client_rate_limit_is_per_subject",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_foreign_experience_frozen_remote_mutation_and_local_token_separation",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_metadata_scope_challenges_and_local_provider_config",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_same_subject_http_quota_across_peer_addresses",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_stateless_private_http_sdk_two_accounts_challenges_and_discovery",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_three_users_thread_handoff_scope_specific_listing_and_no_id_parameters",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_unknown_account_local_grants_operator_and_user_revocation",
+            "tests.test_remote_auth.RequestAuthorizationTests.test_verifier_accepts_only_configured_recipient_issuer_client_and_access_tokens",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_front_end_https_policy",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_http_method_version_and_browser_contracts",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_lifecycle_readiness_and_recovery",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_peer_rate_and_concurrent_request_recovery",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_two_sdk_clients_and_stdio_tool_parity",
+            "tests.test_remote_mcp.RemoteProtocolTests.test_work_budgets_and_metadata_only_metrics"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 34.027,
+          "successful": true
+        },
+        "sdk": {
+          "ran": 305,
+          "passed": 303,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 53.938,
+          "successful": true
+        }
+      },
+      "unmodified_021_tests_on_candidate_sdk": {
+        "ran": 248,
+        "passed": 246,
+        "skips": [
+          "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+          "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+        ],
+        "failed": [],
+        "expected_failures": 0,
+        "unexpected_successes": 0,
+        "elapsed_seconds": 47.34,
+        "successful": true
+      },
+      "local_gates": {
+        "sources_unchanged_during_measurement": "PASSED",
+        "identity_all_218": "PASSED",
+        "replay_and_freeze": "PASSED",
+        "verified_web_inventory": "PASSED",
+        "historical_school_rule_regression": "PASSED",
+        "school_deadlines": "PASSED",
+        "public_stdio_seven_legacy_tools": "PASSED",
+        "core_tests": "PASSED",
+        "sdk_tests": "PASSED"
+      },
+      "mcp_public_calls": {
+        "search_opportunities": true,
+        "get_opportunity": true,
+        "get_opportunity_evidence": true,
+        "get_opportunity_history": true,
+        "list_sources": true,
+        "get_source_status": true,
+        "get_coverage": true
+      }
+    }
+  },
+  "public_sample_old_and_new": {
+    "method": "Read all public store details, field evidence objects and ordered version rows. Sorted compact UTF-8 JSON with LF is used for content fingerprints.",
+    "reference": {
+      "counts": {
+        "opportunities": 218,
+        "observations": 218,
+        "observation_versions": 221,
+        "sources": 194,
+        "scans": 42
+      },
+      "search_page_sizes": [
+        100,
+        100,
+        18
+      ],
+      "integrity": "ok",
+      "foreign_key_issues": 0,
+      "preserved_on_reinitialization": true,
+      "private_db_created": false,
+      "identity_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "public_details_and_history_sha256": "8d96054dd4ff878aa06c543f5f6c27fdba7d21d767ec3754a66890e6c3d38387",
+      "field_evidence_sha256": "4f4dcb77c6881c1ba8bc08d9222b91a5b3abe1079e29f49c2751c0d3631d232e",
+      "public_version_histories_sha256": "fa857c5d8215bacb95aa1bb015094073df10d1830b99098c6d8679664637a94a",
+      "nonnull_official_urls": 188,
+      "supplied_field_claims": 376,
+      "field_status": {
+        "deadline_at": {
+          "supplied": 10,
+          "status": {
+            "PARTIAL": 6,
+            "UNVERIFIED": 208,
+            "VERIFIED": 4
+          }
+        },
+        "eligibility": {
+          "supplied": 3,
+          "status": {
+            "PARTIAL": 3,
+            "UNVERIFIED": 215
+          }
+        }
+      }
+    },
+    "candidate": {
+      "counts": {
+        "opportunities": 218,
+        "observations": 218,
+        "observation_versions": 221,
+        "sources": 194,
+        "scans": 42
+      },
+      "search_page_sizes": [
+        100,
+        100,
+        18
+      ],
+      "integrity": "ok",
+      "foreign_key_issues": 0,
+      "preserved_on_reinitialization": true,
+      "private_db_created": false,
+      "identity_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "public_details_and_history_sha256": "828efa913e5ba6e2111bf0684017e3052c74ca50ef9d454583d9c5b39ee4a47a",
+      "field_evidence_sha256": "4f4dcb77c6881c1ba8bc08d9222b91a5b3abe1079e29f49c2751c0d3631d232e",
+      "public_version_histories_sha256": "fa857c5d8215bacb95aa1bb015094073df10d1830b99098c6d8679664637a94a",
+      "nonnull_official_urls": 188,
+      "supplied_field_claims": 376,
+      "field_status": {
+        "deadline_at": {
+          "supplied": 10,
+          "status": {
+            "PARTIAL": 6,
+            "UNVERIFIED": 208,
+            "VERIFIED": 4
+          }
+        },
+        "eligibility": {
+          "supplied": 3,
+          "status": {
+            "PARTIAL": 3,
+            "UNVERIFIED": 215
+          }
+        }
+      }
+    },
+    "difference": {
+      "regressions": {
+        "missing_ids": [],
+        "new_ids_in_fixed_sample": [],
+        "modified_old_field_paths": {},
+        "modified_canonical_or_official_urls": [],
+        "modified_preexisting_nonempty_evidence": [],
+        "lost_historical_versions": []
+      },
+      "whole_records_differ": 218,
+      "additive_key_counts": {
+        "freshness": 218
+      }
+    }
+  },
+  "passed": true
+}

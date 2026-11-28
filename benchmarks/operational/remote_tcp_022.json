@@ -3,5 +3,5 @@
   "scope": "tcp_loopback",
   "stage": "bind",
   "errno": 1,
-  "checked_at": "2026-11-28T12:35:49.848968+00:00"
+  "checked_at": "2026-11-28T12:44:07.791571+00:00"
 }

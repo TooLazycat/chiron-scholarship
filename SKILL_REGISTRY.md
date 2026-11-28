@@ -1,5 +1,7 @@
 # 외부 기술 및 스킬 레지스트리
 
+`skill-discover INSUFFICIENT_SCOPE`와 `skill-discover REMOTE_CONFIGURATION`이 로컬 진단과 검토한 라이브러리를 보여 줍니다. 인증 오류를 처리할 때 외부 검색을 호출하지 않습니다. SDK와 PyJWT의 버전 및 소스 커밋을 [레지스트리](configs/skill_registry.json)에 기록했습니다. [인증 경계](docs/AUTHENTICATION.md)
+
 v0.2.1rc1 설치 프로필은 검토한 pypdf 버전을 코드 측에서 지정합니다. Skill Discovery가 런타임에 새 기술을 찾아 설치하는 권한은 별도입니다. 그 경로의 pypdf 후보는 계속 REVIEWED로 등록합니다. [파서 검증](docs/modules/collection-portability.md), [클라이언트와 도구의 출처](docs/PLATFORM-COMPATIBILITY.md)
 
 [후보 탐색, 상태 전환과 검증 결과](docs/skills-v02.md)에 오류별 사용법을 기록했습니다. `configs/skill_registry.json`은 런타임 구성 요소와 검토 후보 11개를 담습니다. 아래 명령은 모듈별 후보와 통합 근거를 조회합니다.

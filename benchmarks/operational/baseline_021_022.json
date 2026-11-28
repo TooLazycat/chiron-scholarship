@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-28T12:13:42+00:00",
+  "release": "0.2.1rc1",
+  "source_commit": "1540673b00f0582e6dbb913e3a0755a72d8d836e",
+  "checkout": "new detached local Git clone; clean after verification",
+  "measured_source_fingerprints": {
+    "runtime_and_scripts_sha256": "8e98f9b1681e225cb882b7c1b254c4cc92763639fd7f9944a3153e73c92b8341",
+    "suite_and_fixture_sha256": "af0fb63bdbce8635985cad6688a024eaf00d775ee61d6840661fc49c72ede308",
+    "configs_sha256": "8c7cd9cbf0ee09bbe09d0bdff2889e175c2dec569eca66d513f725a37c130313",
+    "client_plugins_sha256": "297c1683a1e52ca73c4bd2fe0eb4452c49ee33e894e4713c00a03c2f52054198"
+  },
+  "suites": {
+    "312": {
+      "platforms": {
+        "core": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.12.16",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": null,
+            "pydantic": null,
+            "pydantic-core": null,
+            "pypdf": null,
+            "cffi": null,
+            "rpds-py": null,
+            "httpx": null,
+            "anyio": null
+          }
+        },
+        "sdk": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.12.16",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": "1.30.0",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pypdf": "7.2.0",
+            "cffi": "2.1.1",
+            "rpds-py": "2026.6.3",
+            "httpx": "0.28.1",
+            "anyio": "4.15.1"
+          }
+        }
+      },
+      "tests": {
+        "core": {
+          "ran": 248,
+          "passed": 234,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+            "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+            "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+            "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+            "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+            "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+            "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+            "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+            "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+            "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+            "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+            "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+            "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 27.013,
+          "successful": true
+        },
+        "sdk": {
+          "ran": 248,
+          "passed": 246,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 44.919,
+          "successful": true
+        }
+      },
+      "local_gates": {
+        "sources_unchanged_during_measurement": "PASSED",
+        "identity_all_218": "PASSED",
+        "replay_and_freeze": "PASSED",
+        "verified_web_inventory": "PASSED",
+        "historical_school_rule_regression": "PASSED",
+        "school_deadlines": "PASSED",
+        "public_stdio_seven_legacy_tools": "PASSED",
+        "core_tests": "PASSED",
+        "sdk_tests": "PASSED"
+      },
+      "mcp_public_tool_calls": {
+        "search_opportunities": true,
+        "get_opportunity": true,
+        "get_opportunity_evidence": true,
+        "get_opportunity_history": true,
+        "list_sources": true,
+        "get_source_status": true,
+        "get_coverage": true
+      }
+    },
+    "314": {
+      "platforms": {
+        "core": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.14.7",
+          "sqlite": "3.50.4",
+          "distributions": {
+            "mcp": null,
+            "pydantic": null,
+            "pydantic-core": null,
+            "pypdf": null,
+            "cffi": null,
+            "rpds-py": null,
+            "httpx": null,
+            "anyio": null
+          }
+        },
+        "sdk": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.14.7",
+          "sqlite": "3.50.4",
+          "distributions": {
+            "mcp": "1.30.0",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pypdf": "7.2.0",
+            "cffi": "2.1.1",
+            "rpds-py": "2026.6.3",
+            "httpx": "0.28.1",
+            "anyio": "4.15.1"
+          }
+        }
+      },
+      "tests": {
+        "core": {
+          "ran": 248,
+          "passed": 234,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+            "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+            "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+            "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+            "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+            "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+            "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+            "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+            "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+            "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+            "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+            "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+            "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 29.292,
+          "successful": true
+        },
+        "sdk": {
+          "ran": 248,
+          "passed": 246,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 46.939,
+          "successful": true
+        }
+      },
+      "local_gates": {
+        "sources_unchanged_during_measurement": "PASSED",
+        "identity_all_218": "PASSED",
+        "replay_and_freeze": "PASSED",
+        "verified_web_inventory": "PASSED",
+        "historical_school_rule_regression": "PASSED",
+        "school_deadlines": "PASSED",
+        "public_stdio_seven_legacy_tools": "PASSED",
+        "core_tests": "PASSED",
+        "sdk_tests": "PASSED"
+      },
+      "mcp_public_tool_calls": {
+        "search_opportunities": true,
+        "get_opportunity": true,
+        "get_opportunity_evidence": true,
+        "get_opportunity_history": true,
+        "list_sources": true,
+        "get_source_status": true,
+        "get_coverage": true
+      }
+    },
+    "315": {
+      "platforms": {
+        "core": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.15.2",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": null,
+            "pydantic": null,
+            "pydantic-core": null,
+            "pypdf": null,
+            "cffi": null,
+            "rpds-py": null,
+            "httpx": null,
+            "anyio": null
+          }
+        },
+        "sdk": {
+          "os": "Darwin",
+          "os_release": "27.2.0",
+          "os_version": "27.2.1",
+          "machine": "arm64",
+          "implementation": "CPython",
+          "python": "3.15.2",
+          "sqlite": "3.54.1",
+          "distributions": {
+            "mcp": "1.30.0",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pypdf": "7.2.0",
+            "cffi": "2.1.1",
+            "rpds-py": "2026.6.3",
+            "httpx": "0.28.1",
+            "anyio": "4.15.1"
+          }
+        }
+      },
+      "tests": {
+        "core": {
+          "ran": 248,
+          "passed": 234,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+            "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+            "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+            "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+            "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+            "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+            "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+            "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+            "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+            "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+            "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+            "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+            "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 28.912,
+          "successful": true
+        },
+        "sdk": {
+          "ran": 248,
+          "passed": 246,
+          "skips": [
+            "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+            "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+          ],
+          "failed": [],
+          "expected_failures": 0,
+          "unexpected_successes": 0,
+          "elapsed_seconds": 51.763,
+          "successful": true
+        }
+      },
+      "local_gates": {
+        "sources_unchanged_during_measurement": "PASSED",
+        "identity_all_218": "PASSED",
+        "replay_and_freeze": "PASSED",
+        "verified_web_inventory": "PASSED",
+        "historical_school_rule_regression": "PASSED",
+        "school_deadlines": "PASSED",
+        "public_stdio_seven_legacy_tools": "PASSED",
+        "core_tests": "PASSED",
+        "sdk_tests": "PASSED"
+      },
+      "mcp_public_tool_calls": {
+        "search_opportunities": true,
+        "get_opportunity": true,
+        "get_opportunity_evidence": true,
+        "get_opportunity_history": true,
+        "list_sources": true,
+        "get_source_status": true,
+        "get_coverage": true
+      }
+    }
+  },
+  "public_sample": {
+    "counts": {
+      "opportunities": 218,
+      "observations": 218,
+      "observation_versions": 221,
+      "sources": 194,
+      "scans": 42
+    },
+    "search_page_sizes": [
+      100,
+      100,
+      18
+    ],
+    "integrity": "ok",
+    "foreign_key_issues": 0,
+    "preserved_on_reinitialization": true,
+    "private_db_created": false,
+    "identity_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+    "public_details_and_history_sha256": "8d96054dd4ff878aa06c543f5f6c27fdba7d21d767ec3754a66890e6c3d38387",
+    "field_evidence_sha256": "4f4dcb77c6881c1ba8bc08d9222b91a5b3abe1079e29f49c2751c0d3631d232e",
+    "public_version_histories_sha256": "fa857c5d8215bacb95aa1bb015094073df10d1830b99098c6d8679664637a94a",
+    "nonnull_official_urls": 188,
+    "supplied_field_claims": 376,
+    "field_status": {
+      "deadline_at": {
+        "supplied": 10,
+        "status": {
+          "PARTIAL": 6,
+          "UNVERIFIED": 208,
+          "VERIFIED": 4
+        }
+      },
+      "eligibility": {
+        "supplied": 3,
+        "status": {
+          "PARTIAL": 3,
+          "UNVERIFIED": 215
+        }
+      }
+    }
+  },
+  "two_virgin_databases_difference": {
+    "regressions": {
+      "missing_ids": [],
+      "new_ids_in_fixed_sample": [],
+      "modified_old_field_paths": {},
+      "modified_canonical_or_official_urls": [],
+      "modified_preexisting_nonempty_evidence": [],
+      "lost_historical_versions": []
+    },
+    "whole_records_differ": 0,
+    "additive_key_counts": {}
+  },
+  "legacy_migrations": {
+    "core312": {
+      "python": "3.12.16",
+      "profile": "core",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "d30def70d86cd04612878390b7b96c091fb855b10def62e90f24dee4b4764888"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "d30def70d86cd04612878390b7b96c091fb855b10def62e90f24dee4b4764888"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_tools_called": 0
+    },
+    "sdk312": {
+      "python": "3.12.16",
+      "profile": "mcp",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "773db5ec74af5a209c7340e6856d6186d5df0f4f83d153e1d71131262a336c56"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "773db5ec74af5a209c7340e6856d6186d5df0f4f83d153e1d71131262a336c56"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_tools_called": 7
+    },
+    "sdk314": {
+      "python": "3.14.7",
+      "profile": "mcp",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "609bd6887e23106cbc87688179dc8742ff0758cc1f2352bc6c913ac0161d88d5"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "609bd6887e23106cbc87688179dc8742ff0758cc1f2352bc6c913ac0161d88d5"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_tools_called": 7
+    },
+    "sdk315": {
+      "python": "3.15.2",
+      "profile": "mcp",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "2a39e6bf3e61a7bc452a84adab5fbf26b186c4cbe4e658fae67f1eb2f1f37937"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "2a39e6bf3e61a7bc452a84adab5fbf26b186c4cbe4e658fae67f1eb2f1f37937"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_tools_called": 7
+    }
+  },
+  "installation_lifecycle": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "installer_python": "3.14.7",
+    "native_client": "codex-cli 0.171.0",
+    "sources": {
+      "initial": {
+        "kind": ".whl",
+        "artifact_sha256": "f72d6c1ae86e54153885c364d7c07f8243cad08098a7186a8daf881612ed7df9",
+        "wheel_sha256": "f72d6c1ae86e54153885c364d7c07f8243cad08098a7186a8daf881612ed7df9",
+        "version": "0.2.1rc1"
+      },
+      "updated": {
+        "kind": ".zip",
+        "artifact_sha256": "831b69a81f669166d8e072aed1ce3272152d8d7588bbe51782a7df0966eb4a07",
+        "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+        "version": "0.2.1rc1"
+      }
+    },
+    "kit": {
+      "profile": "mcp",
+      "offline": true,
+      "lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8",
+      "updated_kit_origin": "embedded release kit",
+      "wheels_in_kit": 30,
+      "installed_distribution_versions": {
+        "project-chiron": "0.2.1rc1",
+        "mcp": "1.30.0",
+        "pydantic": "2.14.4",
+        "pypdf": "7.2.0",
+        "anyio": "4.15.1"
+      }
+    },
+    "scenario_ids_verified": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16"
+    ],
+    "scenarios": {
+      "S01": {
+        "new_install": true,
+        "generations": 1,
+        "client_entries": 1
+      },
+      "S02": {
+        "imports_after_install_and_update": true,
+        "protocol_tool_calls_verified": true
+      },
+      "S03-S09": {
+        "registration": "user-scoped server installed by the manager and loaded from the disposable project",
+        "native_manager_entry_tools": 7,
+        "successful_calls": {
+          "get_coverage": 1,
+          "search_opportunities": 13,
+          "get_opportunity": 1,
+          "get_opportunity_evidence": 1,
+          "get_opportunity_history": 1,
+          "get_source_status": 2,
+          "list_sources": 1
+        },
+        "search_scope": 218,
+        "blocked_sample": {
+          "source_id": "radar:specup",
+          "status": "BLOCKED",
+          "failure_code": "ROBOTS_DISALLOWED",
+          "search_items": 0
+        }
+      },
+      "S10-S13": {
+        "same_installed_interpreter": true,
+        "same_temporary_database": true,
+        "separate_private_test_registration": true,
+        "draft_persisted_across_client_restart": true
+      },
+      "S14": {
+        "identical_generation": true,
+        "generations": 1,
+        "registered_chiron_names": 1,
+        "config_byte_identical": true,
+        "synthetic_profile_unchanged": true
+      },
+      "S15": {
+        "distinct_release_builds_same_version": true,
+        "stable_interpreter_path": true,
+        "active_generation_changed": true,
+        "retained_generations": 2,
+        "client_entries": 1,
+        "isolated_launch": true,
+        "id_url_sha256_after_update": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "preserved_profile_version": 1
+      },
+      "S16": {
+        "unrelated_config_byte_identical": true,
+        "unrelated_native_server_count": 1,
+        "active_runtime_removed": true,
+        "public_records_after_removal": 218,
+        "public_id_url_sha256_after_removal": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+        "synthetic_private_profile_version": 1,
+        "credential_file_preserved": true
+      }
+    },
+    "sidecar_sha256": {
+      "client-registration.json": "bf77dcdef87a53b8d7a308c1713561c75704a24747a2f09ba8ae297efa5d6278",
+      "latency.json": "af0df1b3088550884505b7432d6ac67956e43757975e6a417877ab31d1917fd5"
+    },
+    "model_turns_requested": 0,
+    "paid_api_calls": 0,
+    "elapsed_total_seconds": 44.221
+  },
+  "reproducible_release": {
+    "commit": "1540673b00f0582e6dbb913e3a0755a72d8d836e",
+    "source_date_epoch": 1795846221,
+    "original_release": {
+      "git_commit": "1540673b00f0582e6dbb913e3a0755a72d8d836e",
+      "verified_files": 326,
+      "zip_sha256": "831b69a81f669166d8e072aed1ce3272152d8d7588bbe51782a7df0966eb4a07"
+    },
+    "build_environment": {
+      "python": "3.14.7",
+      "pip": "26.2.1",
+      "setuptools": "84.2.1"
+    },
+    "network_use": "offline pip, reviewed vendored wheels from verified ZIP",
+    "independent_builds": [
+      {
+        "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+        "zip_sha256": "831b69a81f669166d8e072aed1ce3272152d8d7588bbe51782a7df0966eb4a07",
+        "wheel_bytes": 185168,
+        "zip_bytes": 27605683
+      },
+      {
+        "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+        "zip_sha256": "831b69a81f669166d8e072aed1ce3272152d8d7588bbe51782a7df0966eb4a07",
+        "wheel_bytes": 185168,
+        "zip_bytes": 27605683
+      }
+    ],
+    "both_match_distributed_release": true
+  },
+  "engine_network_single_run": {
+    "rest_loopback": {
+      "status": "BLOCKED",
+      "type": "PermissionError",
+      "errno": 1,
+      "requests": {},
+      "checked_at_utc": "2026-11-28T12:06:05+00:00"
+    },
+    "direct_https": {
+      "status": "UNVERIFIED",
+      "source_id": "snu-sees-notices",
+      "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+      "mode": "live",
+      "requests": 1,
+      "listing_http_200_received": false,
+      "rule_version": "e011a79cc2fa4befc660",
+      "stages": {
+        "listing": {
+          "status": "UNVERIFIED",
+          "pages": 0,
+          "rows": 0
+        },
+        "detail": {
+          "status": "UNVERIFIED",
+          "attempted": 0,
+          "parsed": 0
+        },
+        "attachment": {
+          "status": "NOT_ATTEMPTED",
+          "discovered": 0,
+          "attempted": 0,
+          "parsed": 0
+        },
+        "sqlite": {
+          "status": "NO_LIVE_DETAIL_ROW",
+          "stored_list_rows": 0,
+          "detail_row_id": null,
+          "scan_status": "UNVERIFIED"
+        },
+        "collection": {
+          "mode": "live",
+          "scope": "html source listing (feed document when applicable), up to 1 pages",
+          "failures": [
+            {
+              "stage": "listing",
+              "code": "ROBOTS_UNVERIFIED",
+              "resource": "513cb7690185618edf5d6a75",
+              "cause": "DNS_ERROR"
+            }
+          ],
+          "end_reason": "ROBOTS_UNVERIFIED"
+        },
+        "dns": {
+          "status": "FAILED"
+        },
+        "tls": {
+          "status": "NOT_VERIFIED"
+        },
+        "robots": {
+          "status": "ROBOTS_UNVERIFIED",
+          "resource_decisions": [
+            {
+              "stage": "listing",
+              "code": "ROBOTS_UNVERIFIED",
+              "cause": "DNS_ERROR"
+            }
+          ]
+        },
+        "mcp_stdio": {
+          "status": "NOT_ATTEMPTED",
+          "reason": "NO_LIVE_DETAIL_ROW"
+        }
+      },
+      "events": [
+        {
+          "stage": "robots",
+          "host": "sees.snu.ac.kr",
+          "resource_sha256": "59eac668a460f0289e977f46b4b6345b6304ea773f4b82cf151c871fd5da88bc",
+          "code": "DNS_ERROR",
+          "elapsed_ms": 2.43
+        }
+      ],
+      "failure": "ROBOTS_UNVERIFIED",
+      "cause": "DNS_ERROR",
+      "checked_at_utc": "2026-11-28T12:06:05+00:00"
+    }
+  },
+  "status": {
+    "local_baseline": "PASSED",
+    "network_measured_separately": true,
+    "remote_ci_executed": false
+  }
+}

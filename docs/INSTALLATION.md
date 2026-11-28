@@ -1,5 +1,7 @@
 # CHIRON 설치
 
+v0.2.2rc1의 설치 기본값은 로컬 stdio입니다. MCP 환경에는 `chiron-remote-mcp`와 `chiron-remote-grant`도 설치됩니다. 로컬에서 준비된 공개 DB를 HTTP로 읽는 명령과 실제 검증 범위는 [원격 MCP 안내](REMOTE-MCP.md)에 있습니다.
+
 Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 공개 공고 스냅샷으로 시작합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
 
 ## 빠른 시작

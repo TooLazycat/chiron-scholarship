@@ -1,6 +1,6 @@
 # CHIRON 아키텍처
 
-v0.2.1rc1의 설치 경계는 `scripts/install.py`와 `scripts/install_source.py`가 관리합니다. `chiron.platform_runtime`은 공통 데이터 경로, `chiron.client_config`는 클라이언트별 등록 상태, `chiron.diagnostics`는 로컬 상태와 실제 stdio 확인, `chiron.sample`은 공개 표본 최초 초기화를 맡습니다. 개인 토큰의 새 파일 저장은 `chiron.credentials`에 있습니다. `plugins/chiron`은 기존 MCP Gateway를 기동합니다. MCP의 원격 HTTP는 별도 구현·인증 검증 대상이며 기존 REST API는 WSGI입니다. [배포 ADR](docs/decisions/0003-portable-distribution.md), [모듈과 공개 인터페이스](docs/modules/distribution.md)
+공고와 커리어 자료는 하나의 Core가 처리합니다. `create_mcp()`가 로컬 stdio와 HTTP의 공개 도구를 등록합니다. `remote_mcp`는 전송을, `remote_guard`와 `remote_auth`는 네트워크 경계와 요청별 권한을 맡습니다. `chiron.operations`는 공개 상태와 SQLite 백업을 제공합니다. `scripts/install.py`와 `chiron.client_config`가 설치와 클라이언트 설정을 관리합니다. 기존 loopback REST는 독립 WSGI 진입점입니다. [원격 MCP ADR](docs/decisions/0004-remote-mcp.md), [인증 계약](docs/AUTHENTICATION.md), [설치 ADR](docs/decisions/0003-portable-distribution.md)
 
 v0.2.0rc1에서 공개 수집 경로가 공식 디렉터리, 수집 규칙 생성, 필드 추출, 범위 검증, 영속 작업 큐로 확장됐습니다. 개인 기능은 기존 서비스 인터페이스를 사용합니다. [수집 모듈 계약](docs/modules/collection-engine.md), [수집 규칙과 저장 경계의 결정 근거](docs/decisions/0002-collection-engine.md)
 
@@ -29,7 +29,7 @@ flowchart TD
 | Opportunity Store | 수집 실행, 공고 및 원문 관측, 필드 근거, 버전 및 규칙 이력 |
 | Career Memory | 인증된 주체로 격리한 프로필, 경험, 지원 상태, 일정, 초안과 변경 버전 |
 | Matching and Applications | 검증된 자격 비교, 단순 관련성 정렬, 확정 경험에서 만든 초안 및 근거 확인 |
-| Integrations | CLI, loopback WSGI REST, 로컬 MCP stdio |
+| Integrations | CLI, loopback WSGI REST, MCP stdio 및 Streamable HTTP. 원격 개인 경로는 요청별 보호 리소스 정책을 명시적으로 연결할 때만 등록 |
 
 ## 저장 및 갱신
 

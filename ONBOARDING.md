@@ -1,5 +1,7 @@
 # 온보딩
 
+운영 담당자는 [로컬 HTTP 기동](docs/REMOTE-MCP.md), 계정 담당자는 [인증과 동의](docs/AUTHENTICATION.md), 수집 담당자는 [원문과 재생](docs/LIVE-COLLECTION.md)과 [대학 평가 재현](docs/collector-evaluation-022.md)부터 시작합니다. 빈 데이터 폴더에서 `chiron-core init-sample`을 실행하면 218개 기본 공고가 준비됩니다. `chiron-core ops-status`로 공개 DB와 워커 상태를 확인할 수 있습니다.
+
 사용자는 [한국어 설치](docs/INSTALLATION.md) 또는 [English installation](docs/installation/EN.md)에서 시작하세요. 팀원은 설치/어댑터, 프로토콜/메모리, 수집/근거 중 담당 모듈을 선택하고 [모듈별 시험](docs/modules/distribution.md)과 [기존 수집 계약](docs/modules/collection-engine.md)을 실행합니다. 개인 계정 생성 시 `chiron-core account-new --token-file "/개인/폴더/chiron.token"`을 사용하면 새 파일에 토큰을 저장합니다. 승인한 클라이언트에만 이 파일 경로를 설정합니다.
 
 1. `python --version`에서 3.12 이상인지 확인합니다. `python -c "import sqlite3; print(sqlite3.sqlite_version)"`로 SQLite 버전을 확인합니다.

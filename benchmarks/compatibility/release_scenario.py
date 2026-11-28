@@ -49,6 +49,17 @@ def file_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def locked_versions(kit):
+    versions = {}
+    for line in (kit / "requirements.lock").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.lstrip().startswith("#"):
+            name, value = line.split()[0].split("==", 1)
+            if name in versions:
+                raise ValueError("Duplicate locked distribution")
+            versions[name] = value
+    return versions
+
+
 def source_hash(path):
     return file_digest(path / "RELEASE-MANIFEST.json" if path.is_dir() else path)
 
@@ -102,12 +113,24 @@ def main():
     )
     parser.add_argument("--initial-sha256", required=True)
     parser.add_argument("--updated-sha256", required=True)
+    parser.add_argument(
+        "--expect-versions",
+        nargs=2,
+        metavar=("INITIAL", "UPDATED"),
+        help="Require exact installed versions for a cross-version upgrade (default: two distinct builds of the same version)",
+    )
     parser.add_argument("--wheelhouse", type=Path, required=True)
     parser.add_argument("--lock-sha256", required=True)
     parser.add_argument(
+        "--updated-wheelhouse",
+        type=Path,
+        help="Reviewed target kit for a dependency-changing upgrade",
+    )
+    parser.add_argument("--updated-lock-sha256", help="SHA-256 of the target kit lock")
+    parser.add_argument(
         "--bundled-update-kit",
         action="store_true",
-        help="Require the updated release archive/directory to provide the same locked platform kit",
+        help="Require the updated release archive/directory to supply the reviewed target kit",
     )
     parser.add_argument("--installer", type=Path, default=ROOT / "scripts/install.py")
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -127,6 +150,14 @@ def main():
         parser.error("Supply two distinct, verified input artifact SHA-256 digests")
     if file_digest(args.wheelhouse / "requirements.lock") != args.lock_sha256:
         parser.error("The offline kit differs from the supplied lock digest")
+    if bool(args.updated_wheelhouse) != bool(args.updated_lock_sha256):
+        parser.error("Supply the updated wheelhouse and its trusted lock digest together")
+    updated_kit = (args.updated_wheelhouse or args.wheelhouse).resolve(strict=True)
+    updated_lock = args.updated_lock_sha256 or args.lock_sha256
+    if file_digest(updated_kit / "requirements.lock") != updated_lock:
+        parser.error("The updated kit differs from the supplied lock digest")
+    initial_pins = locked_versions(args.wheelhouse)
+    updated_pins = locked_versions(updated_kit)
     if args.bundled_update_kit and not (
         args.updated_source.is_dir() or args.updated_source.suffix == ".zip"
     ):
@@ -244,8 +275,10 @@ def main():
                         "codex",
                     ]
                 )
-                if action != "update" or not args.bundled_update_kit:
+                if action != "update":
                     cmd.extend(["--wheelhouse", args.wheelhouse, "--lock-sha256", args.lock_sha256])
+                elif not args.bundled_update_kit:
+                    cmd.extend(["--wheelhouse", updated_kit, "--lock-sha256", updated_lock])
             return json.loads(run(cmd))
 
         def native_entries():
@@ -293,14 +326,16 @@ def main():
                 )
             )
 
-        deps_script = """import json
+        deps_script = """import json, sys
 import anyio, chiron, mcp, pydantic, pypdf
 from importlib.metadata import version
-print(json.dumps({p:version(p) for p in ('project-chiron','mcp','pydantic','pypdf','anyio')}))
+print(json.dumps({p:version(p) for p in ['project-chiron', *sys.argv[1:]]}))
 """
         before_deps = measure(
-            "S02_initial_imports", lambda: json.loads(run([stable, "-I", "-c", deps_script]))
+            "S02_initial_imports",
+            lambda: json.loads(run([stable, "-I", "-c", deps_script, *initial_pins])),
         )
+        assert before_deps == initial_pins | {"project-chiron": first_state["version"]}
         token_file = home / "fixture-account"
         account = engine("account-new", "--token-file", token_file)
         assert token_file.is_file() and "token" not in account
@@ -329,13 +364,18 @@ print(json.dumps({p:version(p) for p in ('project-chiron','mcp','pydantic','pypd
             lambda: manager("update", args.updated_source, args.updated_sha256),
         )
         state = updated["state"]
-        assert state["lock_sha256"] == args.lock_sha256
-        if args.bundled_update_kit:
-            assert Path(state["wheelhouse"]) == prefix / "wheelhouses" / args.lock_sha256
         assert (
-            state["sha256"] != first_state["sha256"]
-            and state["version"] == first_state["version"]
-            and state["generation"] != initial_generation
+            first_state["lock_sha256"] == args.lock_sha256 and state["lock_sha256"] == updated_lock
+        )
+        if args.bundled_update_kit:
+            assert Path(state["wheelhouse"]) == prefix / "wheelhouses" / updated_lock
+        versions = (first_state["version"], state["version"])
+        if args.expect_versions:
+            assert versions == tuple(args.expect_versions)
+        else:
+            assert versions[0] == versions[1]
+        assert (
+            state["sha256"] != first_state["sha256"] and state["generation"] != initial_generation
         )
         assert (
             Path(updated["python"]) == stable
@@ -348,9 +388,10 @@ print(json.dumps({p:version(p) for p in ('project-chiron','mcp','pydantic','pypd
             and engine("profile", token=token_file)["profile"] == saved
         )
         deps = measure(
-            "S02_updated_imports", lambda: json.loads(run([stable, "-I", "-c", deps_script]))
+            "S02_updated_imports",
+            lambda: json.loads(run([stable, "-I", "-c", deps_script, *updated_pins])),
         )
-        assert deps == before_deps
+        assert deps == updated_pins | {"project-chiron": versions[1]}
 
         def check_manager_server():
             with probe.connection(codex, project, env, NAME) as (call, observed):
@@ -439,11 +480,13 @@ print(json.dumps({p:version(p) for p in ('project-chiron','mcp','pydantic','pypd
             "kit": {
                 "profile": "mcp",
                 "offline": True,
-                "lock_sha256": args.lock_sha256,
+                "lock_sha256": updated_lock,
+                "initial_lock_sha256": args.lock_sha256,
+                "initial_distribution_versions": before_deps,
                 "updated_kit_origin": "embedded release kit"
                 if args.bundled_update_kit
                 else "explicit pinned wheelhouse",
-                "wheels_in_kit": len(list(args.wheelhouse.glob("*.whl"))),
+                "wheels_in_kit": len(list(updated_kit.glob("*.whl"))),
                 "installed_distribution_versions": deps,
             },
             "scenarios": {
@@ -473,7 +516,8 @@ print(json.dumps({p:version(p) for p in ('project-chiron','mcp','pydantic','pypd
                     "synthetic_profile_unchanged": True,
                 },
                 "S15": {
-                    "distinct_release_builds_same_version": True,
+                    "distinct_release_builds_same_version": versions[0] == versions[1],
+                    "upgraded_across_versions": versions[0] != versions[1],
                     "stable_interpreter_path": True,
                     "active_generation_changed": True,
                     "retained_generations": 2,

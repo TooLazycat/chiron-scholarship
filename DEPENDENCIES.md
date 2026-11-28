@@ -1,5 +1,13 @@
 # 환경과 의존성
 
+## v0.2.2rc1
+
+MCP SDK 1.30.0, pypdf 7.2.0을 유지합니다. MCP 프로필은 요청 인증에 쓰는 PyJWT 2.15.1과 cryptography 50.0.2도 명시합니다. `certifi`는 이전 키트의 2026.7.22에서 2026.11.20으로 교체했습니다. 공식 wheel의 SHA-256은 `7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f`입니다. [보안 권고](https://osv.dev/vulnerability/PYSEC-2026-4320), [PyPI 배포와 출처](https://pypi.org/project/certifi/2026.11.20/#files)
+
+세 Mac용 키트의 30개 배포판, 고유 wheel 36개의 SHA와 라이선스를 확인했습니다. PyPA 보안 DB 커밋 `483e840b197034936ec87c81da21e3e4d88b0c45`의 공지 134개 중 새 버전이 영향 범위인 항목은 0개이며 1개는 철회된 공지였습니다. 이 결과는 해당 데이터베이스의 PyPI 정보와 검토 시점에 한정됩니다. [대조 기록](benchmarks/operational/dependency_advisories_022.json), [SBOM](configs/release-sbom.cdx.json), [오프라인 검사 스크립트](scripts/review_advisories.py)
+
+SBOM의 30개 구성요소를 CycloneDX의 공식 1.6 태그와 연결된 SPDX·JSF 스키마로 오프라인 검증했습니다. JSON Schema 오류는 0건입니다. [검증한 스키마의 Git 지문](benchmarks/operational/sbom_validation_022.json)
+
 ## v0.2.1rc1 배포 프로필
 
 코어는 표준 라이브러리와 SQLite만 사용합니다. MCP 프로필은 SDK 1.30.0, 텍스트 PDF용 pypdf 7.2.0을 추가합니다. 개발 프로필은 같은 기능에 Ruff를 추가합니다. `configs/distribution-constraints.txt`는 팀의 플랫폼별 wheelhouse 생성을 위한 버전 기준입니다. 기존 `requirements-mcp-macos.txt`는 v0.2.0rc1 비교 환경의 기록입니다. 설치된 Python ABI와 플랫폼에 맞는 원본 wheel들을 준비하여 `--require-hashes`로 오프라인 선택을 확인합니다. 플러그인 런처는 Node 표준 모듈을 사용하며, 공식 CLI 설정으로 Python을 직접 등록하는 경로는 런처용 Node가 필요하지 않습니다.

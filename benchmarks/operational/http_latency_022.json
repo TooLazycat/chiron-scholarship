@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-11-28T12:36:41.899519+00:00",
+  "transport": "asgi_in_process",
+  "scope": "Warm application, new SDK client per session. Includes JSON/ASGI dispatch. Excludes process spawn, sockets and TLS.",
+  "server_version": "0.2.2rc1",
+  "negotiated_protocol": "2025-11-25",
+  "sdk": "1.30.0",
+  "python": "3.14.7",
+  "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "public_opportunities": 218,
+  "initialize": {
+    "n": 5,
+    "p50_ms": 6.93,
+    "p95_ms": 20.604
+  },
+  "korean_search_after_coverage": {
+    "n": 25,
+    "p50_ms": 34.995,
+    "p95_ms": 57.128
+  }
+}

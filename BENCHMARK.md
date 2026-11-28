@@ -1,5 +1,9 @@
 # CHIRON 성능평가
 
+## v0.2.2rc1
+
+이전 커밋과 후보에서 같은 218건의 ID, URL, 근거와 이력을 대조합니다. 신규 모집 공고, 미사용 대학 10곳, 과거 페이지 재생, 합성 복구, 모델 호출은 각 표본의 분모와 수집 방식을 명시했습니다. [릴리스 비교표](docs/RELEASE-0.2.2.md), [기준 재현](benchmarks/operational/BASELINE.md), [수집기 평가](docs/collector-evaluation-022.md), [신규 공고](docs/LIVE-COLLECTION.md), [운영 부하](docs/OPERATIONS.md)
+
 ## v0.2.1rc1
 
 | 지표 | v0.2.0rc1 독립 재실행 | v0.2.1rc1 |

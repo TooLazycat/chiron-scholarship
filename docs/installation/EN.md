@@ -1,5 +1,7 @@
 # Install PROJECT CHIRON v0.2.1rc1
 
+Version 0.2.2rc1 defaults to local stdio. After an MCP installation, run `chiron-core init-sample` and `chiron-remote-mcp` to serve the public database at `http://127.0.0.1:8787/mcp` on an environment that allows listening. The optional recruitment import uses `chiron-import-recruitment --data-dir ./chiron-data`. [HTTP transport and verification](../REMOTE-MCP.md), [operational checks](../OPERATIONS.md)
+
 Use CPython 3.12 or later, a user-writable local disk and the Codex CLI, Claude Code or Gemini CLI you want to connect. Sign in to your client according to its official instructions. Check its account eligibility before starting, especially for Gemini CLI. The runtime uses no model API for public search.
 
 1. Obtain the release ZIP from your team, verify its independently provided SHA-256, and extract it. Alternatively, clone the private repository using your existing Git access and check out the release commit your team provided. Enter the folder containing `scripts/install.py`. A standalone CHIRON wheel works with the same trusted installer by passing `--source "/path/to/project_chiron-0.2.1rc1-py3-none-any.whl"`.

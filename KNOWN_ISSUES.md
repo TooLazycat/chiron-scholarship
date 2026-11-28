@@ -1,5 +1,11 @@
 # 남은 검증과 한계
 
+## v0.2.2rc1
+
+- 현재 실행 환경은 대학 도메인 DNS와 TCP 수신을 차단합니다. 공인 TLS, HTTP MCP 실제 수신, REST 소켓 및 대학 직접 HTTPS 완주는 별도 환경의 게이트입니다. [게이트별 결과](docs/RELEASE-0.2.2.md)
+- 자격, 마감, 모집 중 여부는 공고별 원문과 확인 시각에 따라 다릅니다. 키워드 추천은 1,000개 초과 입력에서 최종 평가를 받지 못한 공고 수를 제공합니다. [공고와 근거](docs/LIVE-COLLECTION.md)
+- 운영 OAuth 동의와 갱신, 실제 Windows 11과 Ubuntu, 9개 제품별 자연어 도구 선택, 24시간 연속 운영이 남았습니다. [호환성](docs/TESTING-MATRIX.md), [자연어 평가](docs/NATURAL-LANGUAGE-EVALUATION.md), [운영](docs/OPERATIONS.md)
+
 v0.2.1rc1의 운영체제별 차단 원인, 실제 클라이언트 검증, Python 버전과 원격 연결 상태는 [호환성 매트릭스](docs/TESTING-MATRIX.md)에 기록합니다. Windows 11 x64 ACL, 네이티브 파일 잠금 및 프록시/TLS, Ubuntu에서의 설치, 실서비스 상세/첨부 수집과 loopback REST 응답은 해당 환경의 로그가 남아야 완료됩니다. 구형 HWP, OCR과 교외 공개 본문의 외부 재배포 권리도 후속 확인 대상입니다.
 
 | 항목 | 확인한 범위와 남은 일 |

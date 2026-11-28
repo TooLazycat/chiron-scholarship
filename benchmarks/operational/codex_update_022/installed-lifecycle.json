@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T12:44:56.099149+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "installer_python": "3.14.7",
+  "installer_component_sha256": {
+    "scripts/install.py": "b513f7b84c50fde93e27ab18409a6ec7d93d58097ed5cb38ac6138402045182f",
+    "scripts/install_source.py": "24f558bb391b2b51448cf926738f3d13279c4858babd1cf61b7a838c9319d7fb",
+    "scripts/install_data.py": "7edae92566427478c4ac4d78f723f13320d7e180b4ce8c011da72a8a9f9034fb",
+    "configs/distribution-constraints.txt": "e625c6bb6aa1e69945d8c5c9feeeff315b65ff6744a19273ad7e5885a732f0c0"
+  },
+  "native_client": "codex-cli 0.171.0",
+  "starting_environment": "new temporary home/prefix/project/data, with a disabled unrelated Codex registration",
+  "sources": {
+    "initial": {
+      "kind": ".whl",
+      "artifact_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "version": "0.2.1rc1"
+    },
+    "updated": {
+      "kind": ".zip",
+      "artifact_sha256": "d5196f0b3feaab42999bf81e952cc11c0594ce3960d1bc96973c1fd7b68c49ba",
+      "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779",
+      "version": "0.2.2rc1"
+    }
+  },
+  "kit": {
+    "profile": "mcp",
+    "offline": true,
+    "lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+    "initial_lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8",
+    "initial_distribution_versions": {
+      "project-chiron": "0.2.1rc1",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "attrs": "26.1.0",
+      "certifi": "2026.7.22",
+      "cffi": "2.1.1",
+      "click": "8.5.0",
+      "cryptography": "50.0.2",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "httpx-sse": "0.4.3",
+      "idna": "3.20",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "mcp": "1.30.0",
+      "pycparser": "3.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.15.0",
+      "PyJWT": "2.15.1",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.32",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.6.3",
+      "sse-starlette": "3.5.0",
+      "starlette": "1.7.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.4",
+      "uvicorn": "0.54.0",
+      "pypdf": "7.2.0"
+    },
+    "updated_kit_origin": "embedded release kit",
+    "wheels_in_kit": 30,
+    "installed_distribution_versions": {
+      "project-chiron": "0.2.2rc1",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "attrs": "26.1.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "click": "8.5.0",
+      "cryptography": "50.0.2",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "httpx-sse": "0.4.3",
+      "idna": "3.20",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "mcp": "1.30.0",
+      "pycparser": "3.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.15.0",
+      "PyJWT": "2.15.1",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.32",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.6.3",
+      "sse-starlette": "3.5.0",
+      "starlette": "1.7.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.4",
+      "uvicorn": "0.54.0",
+      "pypdf": "7.2.0"
+    }
+  },
+  "scenarios": {
+    "S01": {
+      "new_install": true,
+      "generations": 1,
+      "client_entries": 1
+    },
+    "S02": {
+      "imports_after_install_and_update": true,
+      "protocol_tool_calls_verified": true
+    },
+    "S03-S09": {
+      "registration": "user-scoped server installed by the manager and loaded from the disposable project",
+      "native_manager_entry_tools": 7,
+      "successful_calls": {
+        "get_coverage": 1,
+        "search_opportunities": 13,
+        "get_opportunity": 1,
+        "get_opportunity_evidence": 1,
+        "get_opportunity_history": 1,
+        "get_source_status": 2,
+        "list_sources": 1
+      },
+      "search_scope": 218,
+      "blocked_sample": {
+        "source_id": "radar:specup",
+        "status": "BLOCKED",
+        "failure_code": "ROBOTS_DISALLOWED",
+        "search_items": 0
+      }
+    },
+    "S10-S13": {
+      "same_installed_interpreter": true,
+      "same_temporary_database": true,
+      "separate_private_test_registration": true,
+      "draft_persisted_across_client_restart": true
+    },
+    "S14": {
+      "identical_generation": true,
+      "generations": 1,
+      "registered_chiron_names": 1,
+      "config_byte_identical": true,
+      "synthetic_profile_unchanged": true
+    },
+    "S15": {
+      "distinct_release_builds_same_version": false,
+      "upgraded_across_versions": true,
+      "stable_interpreter_path": true,
+      "active_generation_changed": true,
+      "retained_generations": 2,
+      "client_entries": 1,
+      "isolated_launch": true,
+      "id_url_sha256_after_update": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "preserved_profile_version": 1
+    },
+    "S16": {
+      "unrelated_config_byte_identical": true,
+      "unrelated_native_server_count": 1,
+      "active_runtime_removed": true,
+      "public_records_after_removal": 218,
+      "public_id_url_sha256_after_removal": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "synthetic_private_profile_version": 1,
+      "credential_file_preserved": true
+    }
+  },
+  "scenario_ids_verified": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+  ],
+  "model_turns_requested": 0,
+  "paid_api_calls": 0,
+  "client_tool_selection": "explicit app-server calls in an ephemeral thread",
+  "sidecar_sha256": {
+    "client-registration.json": "3c36e6f44f8da60f904fb05bef6cb915cb6cbe075239ca222836c97af8cd1fe4",
+    "latency.json": "820c21be79f511d4aedd54c9cd60366ca3a1b2e9daa365b57a80aac7e31cdb50"
+  },
+  "elapsed_seconds_by_stage": {
+    "S01_first_offline_install": 11.828,
+    "S02_initial_imports": 0.948,
+    "S14_same_wheel_reinstall": 2.618,
+    "S15_distinct_wheel_update": 12.991,
+    "S02_updated_imports": 1.042,
+    "S03_to_S09_manager_registered_native_rpc": 1.11,
+    "S03_to_S13_installed_native_public_private": 3.262,
+    "installed_stdio_latency": 3.479,
+    "S16_uninstall": 2.587
+  },
+  "elapsed_total_seconds": 41.056
+}

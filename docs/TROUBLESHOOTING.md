@@ -17,3 +17,7 @@
 | PDF 텍스트가 없음 | 텍스트층, 암호화, 크기 한도와 선택 파서 설치를 확인합니다. 이미지 스캔의 OCR과 구형 HWP 상태는 따로 반환합니다. |
 
 [클라이언트별 진단](platforms/client-registration.md), [업데이트와 복구](UPDATE-AND-UNINSTALL.md), [실제 검증 수준](TESTING-MATRIX.md)
+
+## macOS에서 공식 HTTPS가 실패할 때
+
+`python benchmarks/operational/tls_environment.py`는 주소나 인증정보를 출력하지 않고 로컬 CA 개수, 호스트명 검증, 프록시 설정 여부를 알려 줍니다. `collector_trust_store_counts`를 봅니다. 설정한 `SSL_CERT_FILE`이나 `SSL_CERT_DIR`이 있다면 조직에서 받은 신뢰 파일 경로를 확인하세요. 이 진단은 외부 TLS 연결을 시도하지 않습니다. DNS, robots, 실제 상세와 첨부 결과는 [수집 검증](LIVE-COLLECTION.md)에 따로 기록합니다.

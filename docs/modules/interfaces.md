@@ -12,6 +12,8 @@
 | `applications.py` | 문항 및 확인 경험 → 초안, 사실 ID와 제한 길이 | 외부 모델 없이 동작. 새 문장 생성기는 별도 사실 검증을 통과해야 함 | `DRAFT_CONFLICT`, 근거 누락, 문자 기준 확인. `tests.test_personal` |
 | `scheduler.py` | 공고 마감 증거 및 개인 상태 → 일정 제안과 확정 항목 | 시간 단위를 유지하고 외부 캘린더는 슬롯 밖에서 연동 | 날짜-only와 이벤트 중복. `tests.test_personal` |
 | `integrations/rest.py`, `integrations/mcp_server.py` | 구조화 입력 → JSON 또는 MCP 도구 응답 | `service.py`에 위임. 운영 기능은 사용자 gateway 밖에 배치 | 입력 제한, 권한과 계약. `tests.test_personal`, `tests.test_mcp` |
+| `integrations/remote_mcp.py`, `remote_guard.py`, `remote_auth.py` | SDK의 HTTP 요청과 선택형 보호 정책 → 같은 공개 도구와 요청자에게 허용한 개인 도구 | 전송, 요청 제한, 토큰 검증, 계정 동의를 분리. [전송 계약](../REMOTE-MCP.md), [인증 계약](../AUTHENTICATION.md) | `tests.test_remote_mcp`, `tests.test_remote_auth`. 기본 공개 경로는 준비한 공개 DB를 읽기 전용으로 연다. |
+| `operations.py`, `recruitment_snapshot.py` | 로컬 데이터 디렉터리와 명시적으로 선택한 작업 → 운영 상태, 새 경로의 검증 백업 또는 추가 공고 수 | 백업은 SQLite, 추가 공고는 해시로 고정한 공개 자료를 사용. 수집 실패와 마지막 관측을 보관 | [운영 절차](../OPERATIONS.md), [표본 검산](../LIVE-COLLECTION.md) |
 
 ## REST v1
 
