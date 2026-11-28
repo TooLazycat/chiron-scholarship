@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-11-28T12:47:50+00:00",
+  "host": {
+    "os": "Darwin",
+    "os_release": "27.2.0",
+    "os_version": "27.2.1",
+    "machine": "arm64"
+  },
+  "baseline_commit": "1540673b00f0582e6dbb913e3a0755a72d8d836e",
+  "compatibility_subject": "v0.2.2rc1 verified against v0.2.1rc1; Mac L1+L2+L3 are based on the candidate measurements",
+  "python_313": {
+    "status": "BLOCKED",
+    "searched": {
+      "PATH": false,
+      "python.org macOS framework": false,
+      "Homebrew formula": false,
+      "Homebrew cellar": false,
+      "standard system directories": false,
+      "pyenv versions": false,
+      "uv managed installs": false,
+      "asdf installs": false,
+      "mise installs": false
+    }
+  },
+  "local_client_executables": {
+    "codex": {
+      "PATH": true,
+      "standard system bins": false,
+      "user local bin": true,
+      "npm global": false,
+      "nvm current installs": false,
+      "user pnpm bin": false
+    },
+    "claude": {
+      "PATH": false,
+      "standard system bins": false,
+      "user local bin": false,
+      "npm global": false,
+      "nvm current installs": false,
+      "user pnpm bin": false
+    },
+    "gemini": {
+      "PATH": false,
+      "standard system bins": false,
+      "user local bin": false,
+      "npm global": false,
+      "nvm current installs": false,
+      "user pnpm bin": false
+    }
+  },
+  "local_guest_inventory": {
+    "running_guest_checks": false,
+    "cli_on_path": [],
+    "checked_cli_names": [
+      "limactl",
+      "lima",
+      "multipass",
+      "vmrun",
+      "prlctl",
+      "VBoxManage",
+      "qemu-system-aarch64",
+      "qemu-system-x86_64",
+      "docker",
+      "podman",
+      "orb",
+      "virsh",
+      "utmctl"
+    ],
+    "installed_mac_apps": [],
+    "checked_mac_app_names": [
+      "Lima",
+      "UTM",
+      "VMware Fusion",
+      "Parallels Desktop",
+      "VirtualBox",
+      "Docker",
+      "OrbStack",
+      "Multipass"
+    ],
+    "standard_guest_metadata_present": {
+      "lima": false,
+      "UTM": false,
+      "Parallels": false,
+      "VMware": false,
+      "VirtualBox": false
+    }
+  },
+  "native_client": "codex-cli 0.171.0",
+  "sdk_python": "3.14.7",
+  "mac_core_and_sdk_python": [
+    "3.12.16",
+    "3.14.7",
+    "3.15.2"
+  ],
+  "native_install_os": {
+    "passed": 1,
+    "required": 3
+  },
+  "native_protocol_os": {
+    "passed": 1,
+    "required": 3
+  },
+  "native_client_combinations": {
+    "passed": 1,
+    "required": 9
+  },
+  "product_model_combinations": {
+    "passed": 0,
+    "required": 9,
+    "model_turns_in_probe": 0
+  },
+  "matrix_rows": [
+    {
+      "id": "C01",
+      "client": "Codex",
+      "target_os": "Windows 11",
+      "target_cpu": "x64",
+      "L1_core": "BLOCKED",
+      "L2_stdio": "BLOCKED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Target native OS not available to the local probe."
+    },
+    {
+      "id": "C02",
+      "client": "Codex",
+      "target_os": "macOS",
+      "target_cpu": "arm64",
+      "L1_core": "PASSED",
+      "L2_stdio": "PASSED",
+      "L3_native_client": "PASSED",
+      "L4_product_model_tool_selection": "NOT_MEASURED",
+      "reason": "Native Codex lifecycle completed with explicit app-server calls and zero model turns."
+    },
+    {
+      "id": "C03",
+      "client": "Codex",
+      "target_os": "Ubuntu",
+      "target_cpu": "x64",
+      "L1_core": "BLOCKED",
+      "L2_stdio": "BLOCKED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Target native OS not available to the local probe."
+    },
+    {
+      "id": "C04",
+      "client": "Claude Code",
+      "target_os": "Windows 11",
+      "target_cpu": "x64",
+      "L1_core": "BLOCKED",
+      "L2_stdio": "BLOCKED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Target native OS not available to the local probe."
+    },
+    {
+      "id": "C05",
+      "client": "Claude Code",
+      "target_os": "macOS",
+      "target_cpu": "arm64",
+      "L1_core": "PASSED",
+      "L2_stdio": "PASSED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Native client executable unavailable in standard locations."
+    },
+    {
+      "id": "C06",
+      "client": "Claude Code",
+      "target_os": "Ubuntu",
+      "target_cpu": "x64",
+      "L1_core": "BLOCKED",
+      "L2_stdio": "BLOCKED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Target native OS not available to the local probe."
+    },
+    {
+      "id": "C07",
+      "client": "Gemini CLI",
+      "target_os": "Windows 11",
+      "target_cpu": "x64",
+      "L1_core": "BLOCKED",
+      "L2_stdio": "BLOCKED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Target native OS not available to the local probe."
+    },
+    {
+      "id": "C08",
+      "client": "Gemini CLI",
+      "target_os": "macOS",
+      "target_cpu": "arm64",
+      "L1_core": "PASSED",
+      "L2_stdio": "PASSED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Native client executable unavailable in standard locations."
+    },
+    {
+      "id": "C09",
+      "client": "Gemini CLI",
+      "target_os": "Ubuntu",
+      "target_cpu": "x64",
+      "L1_core": "BLOCKED",
+      "L2_stdio": "BLOCKED",
+      "L3_native_client": "BLOCKED",
+      "L4_product_model_tool_selection": "BLOCKED",
+      "reason": "Target native OS not available to the local probe."
+    }
+  ],
+  "windows_11_requirement": "Windows Server, WSL and macOS do not establish Windows 11 x64 native compatibility.",
+  "remote_ci": {
+    "submitted_jobs": 0,
+    "external_accounts_used": false,
+    "paid_api_calls": 0,
+    "remote_runner_approval": "required before execution"
+  },
+  "inventory_scope": "PATH and standard package/version-manager locations; guest manager binaries, app bundles and local VM descriptors, without launching VM, CLI login or remote workloads.",
+  "candidate_verification": {
+    "versions": [
+      "0.2.2rc1"
+    ],
+    "final_native_client": "codex-cli 0.171.0",
+    "tested_sources": {
+      "initial": {
+        "kind": ".whl",
+        "artifact_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+        "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+        "version": "0.2.1rc1"
+      },
+      "updated": {
+        "kind": ".zip",
+        "artifact_sha256": "d5196f0b3feaab42999bf81e952cc11c0594ce3960d1bc96973c1fd7b68c49ba",
+        "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779",
+        "version": "0.2.2rc1"
+      }
+    },
+    "verified_installation_scenarios": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16"
+    ],
+    "installed_certifi": "2026.11.20",
+    "paid_api_calls": 0,
+    "model_turns_requested": 0,
+    "independent_source_profiles": {
+      "312": {
+        "core": {
+          "ran": 305,
+          "passed": 272,
+          "skips": 33,
+          "failures": 0
+        },
+        "sdk": {
+          "ran": 305,
+          "passed": 303,
+          "skips": 2,
+          "failures": 0
+        }
+      },
+      "314": {
+        "core": {
+          "ran": 305,
+          "passed": 272,
+          "skips": 33,
+          "failures": 0
+        },
+        "sdk": {
+          "ran": 305,
+          "passed": 303,
+          "skips": 2,
+          "failures": 0
+        }
+      },
+      "315": {
+        "core": {
+          "ran": 305,
+          "passed": 272,
+          "skips": 33,
+          "failures": 0
+        },
+        "sdk": {
+          "ran": 305,
+          "passed": 303,
+          "skips": 2,
+          "failures": 0
+        }
+      }
+    }
+  }
+}

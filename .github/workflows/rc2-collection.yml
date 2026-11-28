@@ -1,0 +1,61 @@
+name: CHIRON rc2 independent collection
+run-name: Owner-approved collection check
+"on":
+  push:
+    branches: ["verify/v0.2.2rc2-collection"]
+    paths: [".github/rc2-live-request"]
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.event.repository.private && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one explicit request for the tested parent commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/rc2-live-request"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD)" = ".github/rc2-live-request"
+          test "$(cat .github/rc2-live-request)" = "$(git rev-parse HEAD^)"
+          git switch --detach HEAD^
+          echo "CHIRON_SOURCE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+          architecture: x64
+      - name: Prepare and verify the native dependency wheelhouse
+        id: sdk
+        run: |
+          python scripts/prepare_wheelhouse.py --output "$RUNNER_TEMP/house" --profile mcp
+          python -m pip install --disable-pip-version-check --no-index --only-binary=:all: --require-hashes --find-links "$RUNNER_TEMP/house" -r "$RUNNER_TEMP/house/requirements.lock"
+      - name: Measure old cases on published boards
+        if: success()
+        run: |
+          python benchmarks/hardening_022/verify_collection.py --panel regression --output "$RUNNER_TEMP/chiron-rc2-regression.json"
+      - name: Measure the five preregistered new campuses
+        if: "!cancelled() && steps.sdk.outcome == 'success'"
+        run: |
+          python benchmarks/hardening_022/verify_collection.py --panel independent --output "$RUNNER_TEMP/chiron-rc2-independent.json"
+      - name: Retain the redacted stage reports in the job log
+        if: "!cancelled() && steps.sdk.outcome == 'success'"
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          for panel in ("regression", "independent"):
+              path = Path(os.environ["RUNNER_TEMP"]) / f"chiron-rc2-{panel}.json"
+              with path.open(encoding="utf-8") as stream:
+                  print("CHIRON_RESULT", os.environ["CHIRON_SOURCE"], panel, json.dumps(json.load(stream), ensure_ascii=False))
+          PY

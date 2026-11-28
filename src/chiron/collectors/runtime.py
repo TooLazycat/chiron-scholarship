@@ -111,6 +111,7 @@ def run_collection(
     started = now()
     initial_requests = fetcher.remaining if isinstance(fetcher, PublicHTTPS) else 0
     records, observed, failures = {}, set(), []
+    parsed_pages = []
     seen_posts = set()
     cursor = source.listing_url
     parsed = raw_items = duplicates = invalid = 0
@@ -138,6 +139,7 @@ def run_collection(
             )
             break
         parsed += 1
+        previous_records = len(records)
         raw_items += batch.raw_count
         duplicates += batch.duplicates
         invalid += batch.skipped
@@ -149,11 +151,23 @@ def run_collection(
             else:
                 seen_posts.add(identity)
                 records[record.key] = record
+        parsed_pages.append(
+            {
+                "url_sha256": digest(canonical_url(page.url)),
+                "novel_records": len(records) - previous_records,
+            }
+        )
         if batch.total is not None:
             if total is not None and total != batch.total:
                 failures.append(_diagnostic("EVIDENCE_CONFLICT", "pagination", page.url))
             total = batch.total
         cursor = batch.next_url
+        if parsed > 1 and batch.rows and len(records) == previous_records:
+            # Different page URLs can serve the same pinned or stale entries. Do not
+            # spend the remaining budget on that chain or certify a terminal page.
+            code = "PAGINATION_LOOP" if cursor else "FOLLOWUP_NOVEL_ROWS_UNCONFIRMED"
+            failures.append(_diagnostic(code, "pagination", page.url))
+            break
         if cursor and dropped_presentation(page.url, cursor):
             failures.append(_diagnostic("PAGINATION_CONTEXT_CHANGED", "pagination", page.url))
         if batch.page_issue:
@@ -291,6 +305,7 @@ def run_collection(
     report = {
         "pages_attempted": len(observed),
         "pages_parsed": parsed,
+        "listing_pages": parsed_pages,
         "listing_complete": scope_complete,
         "items_seen": raw_items if parsed else None,
         "unique_records": len(records),
@@ -361,6 +376,12 @@ def _checked_labels(source, training, holdout, expected):
     return train_url, test_url, train_hash, test_hash, labels
 
 
+def _novel_rows(training, holdout, config, source):
+    rule = Rule(**config["rule"]) if config["format"] == "html" else None
+    seen = {post_identity(url, rule, source) for url in training}
+    return len({post_identity(url, rule, source) for url in holdout} - seen)
+
+
 def develop_rule(
     store,
     source: Source,
@@ -371,6 +392,7 @@ def develop_rule(
     mode: str,
     frozen: bool = False,
     previous: str | None = None,
+    require_published_holdout: bool = False,
 ) -> dict:
     if mode not in {"live", "live_snapshot", "fixture"} or not source.enabled:
         raise ValueError("Invalid mode or disabled source")
@@ -380,8 +402,14 @@ def develop_rule(
     )
     attempts = []
     proposals = _proposals(training, hosts)
+    previous_config = None
     try:
-        previous_config = validate_config(store.rule(source.id)["config"])
+        active = store.rule(source.id)
+        if previous and active["version"] != previous:
+            raise ChironError(
+                "VERSION_CONFLICT", "Active rule changed before replacement validation"
+            )
+        previous_config = validate_config(active["config"])
     except ChironError as exc:
         if exc.code != "NOT_FOUND":
             raise
@@ -389,6 +417,16 @@ def develop_rule(
         proposals.insert(0, previous_config)
     unique = {}
     for candidate in proposals:
+        if previous is not None and previous_config:
+            # A different permalink matcher cannot authorize a broader body or board scope.
+            controls = ("body_selector", "attachment_limit")
+            if candidate["format"] == previous_config["format"] == "html":
+                controls += ("board_marker", "end_marker", "empty_marker")
+            elif candidate["format"] == previous_config["format"] == "json":
+                controls += ("next", "total")
+            candidate = {
+                k: previous_config[k] for k in controls if k in previous_config
+            } | candidate
         config = validate_config(candidate)
         unique.setdefault(json_text(config), config)
     for config in list(unique.values())[:3]:
@@ -405,6 +443,8 @@ def develop_rule(
             labels,
             previous,
         ]
+        if require_published_holdout:
+            seed.append("published-holdout-v1")
         version = digest(json_text(seed))[:20]
         if not frozen:
             store.start_rule(source, version, config, previous)
@@ -423,17 +463,46 @@ def develop_rule(
             "returned": 0,
         }
         try:
+            if (
+                previous
+                and previous_config
+                and (
+                    ("board_marker" in previous_config and config["format"] != "html")
+                    or ("total" in previous_config and config["format"] != "json")
+                )
+            ):
+                raise ChironError(
+                    "REPAIR_SCOPE_UNCONFIRMED", "Source coverage guard requires operator review"
+                )
             train = _listing(training, config, hosts)
+            published = bool(
+                train.next_url and canonical_url(train.next_url) == canonical_url(test_url)
+            )
+            report["published_holdout"] = published
+            if (
+                require_published_holdout or urlsplit(train_url).path != urlsplit(test_url).path
+            ) and not published:
+                raise ChironError(
+                    "HOLDOUT_REQUIRED", "The listing did not publish that next document"
+                )
             result = _listing(holdout, config, hosts)
+            if (
+                previous
+                and previous_config
+                and "total" in previous_config
+                and (train.total is None or result.total is None or train.total != result.total)
+            ):
+                raise ChironError(
+                    "REPAIR_SCOPE_UNCONFIRMED",
+                    "The original total cannot be corroborated on both pages",
+                )
             hits = sum(result.rows.get(url) == title for url, title in labels.items())
-            rule = Rule(**config["rule"]) if config["format"] == "html" else None
-            training_posts = {post_identity(url, rule, source) for url in train.rows}
-            novel = len({post_identity(url, rule, source) for url in labels} - training_posts)
+            novel = _novel_rows(train.rows, labels, config, source)
             report.update(
                 returned=len(result.rows),
                 precision_hits=hits,
                 novel_holdout_rows=novel,
-                passed=bool(novel)
+                passed=novel >= (2 if require_published_holdout else 1)
                 and result.rows == labels
                 and not result.skipped
                 and not train.skipped
@@ -466,6 +535,7 @@ def repair_rule(
     *,
     mode: str,
     frozen: bool = False,
+    require_published_holdout: bool = False,
 ) -> dict:
     if mode not in {"live", "live_snapshot", "fixture"} or not source.enabled:
         raise ValueError("Invalid mode or disabled source")
@@ -482,8 +552,25 @@ def repair_rule(
         training_result = _listing(training, config, board_hosts(source))
         if not training_result.rows and not training_result.empty_proof:
             raise ChironError("STRUCTURE_CHANGED", "Active rule matched no confirmed entries")
+        if (
+            require_published_holdout or urlsplit(training.url).path != urlsplit(holdout.url).path
+        ) and (
+            not training_result.next_url
+            or canonical_url(training_result.next_url) != canonical_url(holdout.url)
+        ):
+            # Another representation of this same source may publish the validated next page.
+            raise ChironError(
+                "STRUCTURE_CHANGED" if require_published_holdout else "HOLDOUT_REQUIRED",
+                "The active rule could not navigate to the subsequent document",
+            )
         holdout_result = _listing(holdout, config, board_hosts(source))
-        if holdout_result.rows != labels or holdout_result.skipped or holdout_result.page_issue:
+        if (
+            holdout_result.rows != labels
+            or holdout_result.skipped
+            or holdout_result.page_issue
+            or _novel_rows(training_result.rows, labels, config, source)
+            < (2 if require_published_holdout else 1)
+        ):
             raise ChironError(
                 "STRUCTURE_CHANGED", "Active rule disagrees with independent holdout entries"
             )
@@ -525,5 +612,6 @@ def repair_rule(
         mode=mode,
         frozen=frozen,
         previous=active["version"],
+        require_published_holdout=require_published_holdout,
     )
     return {"diagnosis": code, "previous": active["version"], **result}

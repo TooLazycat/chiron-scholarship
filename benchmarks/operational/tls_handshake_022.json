@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-11-28T12:47:31.138450+00:00",
+  "python": "3.14.7",
+  "scope": "in_process_memory_bio_synthetic_certificates",
+  "trusted_name_and_chain": "TLSv1.3",
+  "negative_controls": {
+    "wrong_hostname": {
+      "rejected": true,
+      "verify_code": 62
+    },
+    "untrusted_issuer": {
+      "rejected": true,
+      "verify_code": 20
+    }
+  },
+  "network_requests": 0,
+  "socket_connections": 0
+}

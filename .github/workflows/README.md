@@ -1,1 +1,9 @@
-The branch-scoped native verification uses the frozen release and disposable standard runners. See verification/README.md.
+# 비공개 검증 워크플로
+
+| 워크플로 | 실행 조건과 기록 |
+| --- | --- |
+| `verify-022-once.yml` | 지정 rc1 검증 브랜치에서 워크플로 파일을 바꿀 때 실행되는 당시 설정입니다. [실행 기록](../../verification/run-46162002022.md) |
+| `compatibility.yml` | 명시적으로 수동 실행할 때 세 운영체제의 설치와 MCP 프로토콜을 시험합니다. [입력과 결과](../../docs/platforms/ci.md) |
+| `rc2-collection.yml` | `verify/v0.2.2rc2-collection`에 승인된 요청 파일을 추가할 때 Ubuntu 러너 1대에서 직접 수집을 시험합니다. [rc2 실행 범위](../../docs/RELEASE-0.2.2rc2.md) |
+
+`main`의 일반 커밋과 PR 병합에는 위 세 워크플로의 자동 실행 조건이 없습니다. 추가 CI는 장비별 결과와 무료 사용량을 확인한 뒤 별도로 승인받습니다.

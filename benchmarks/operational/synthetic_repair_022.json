@@ -1,0 +1,77 @@
+{
+  "measured_at": "2026-11-28T12:23:51.131624+00:00",
+  "mode": "synthetic_isolated_worker_and_factory",
+  "python": "3.14.7",
+  "checks_sha256": "3b8158e5e8b7ffea82efa0117ff2599e49b46bd5c1e4e6fbc41b23e851592a83",
+  "implementation_sha256": {
+    "collection_repair.py": "a5298d4c586d910a99b919d24520766722c7199406c0b128cb8b84e677833bcf",
+    "collection_jobs.py": "c16ed29556b7d54179fd3bad1e0a980706a8fdce0cdc8da00d561cefe8a20afb",
+    "collectors/runtime.py": "5bf3fe2a5a24ad9ec438816716de2bbc3024e26cc53c13006ede43854cab199f",
+    "collectors/discovery.py": "4c3dd8238e5820aef64da9a75a18cb2116e2316a27265b8200bd33a3e80c95d6",
+    "collectors/factory.py": "ab49aab507fbd6c7d1217d901733cc811ddcaa16b82ff76f6011d5f9b12d658a"
+  },
+  "total": 12,
+  "passed": 12,
+  "cases": [
+    {
+      "case": "test_explicit_rolling_deadline_replaces_former_fixed_deadline",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_genuinely_unpublished_fields_are_not_required",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_html_link_next_and_original_page_pair",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_lone_novel_row_cannot_approve_unattended_rule",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_missing_board_marker_leaves_previous_rule_active",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_off_board_link_next_cannot_expand_scope",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_recollection_detects_disappearing_pagination",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_recollection_rejects_stale_pinned_rows_on_second_page",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_repair_preserves_explicit_detail_and_attachment_boundaries",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_selected_representation_itself_must_reach_holdout",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_source_field_loss_on_same_checked_notice_stays_unconfirmed",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_zero_detail_budget_cannot_prove_recollection",
+      "outcome": "pass",
+      "observed": null
+    }
+  ]
+}

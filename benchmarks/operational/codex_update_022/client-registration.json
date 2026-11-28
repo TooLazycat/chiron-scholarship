@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "checked_at": "2026-11-28T12:44:49.835690+00:00",
+  "chiron_version": "0.2.2rc1",
+  "mcp_sdk": "1.30.0",
+  "os": "darwin",
+  "native_client": "codex-cli 0.171.0",
+  "server_runtime": "provided installed Python",
+  "profile": "temporary Codex user home, file-only auth, no copied login, loopback-only model provider",
+  "native_registration_commands": [
+    "add",
+    "get --json",
+    "remove",
+    "list --json"
+  ],
+  "client_managed_lifecycle": [
+    "registered",
+    "already_registered",
+    "unregistered",
+    "restored",
+    "unregistered"
+  ],
+  "native_transport": "stdio",
+  "sample_origin": "fresh temporary installer database",
+  "python_isolated_launch": {
+    "flag": "-I",
+    "workspace_has_empty_same_named_package": true,
+    "ambient_pythonpath_has_empty_same_named_package": true
+  },
+  "public": {
+    "advertised_tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "successful_calls": {
+      "get_coverage": 1,
+      "search_opportunities": 13,
+      "get_opportunity": 1,
+      "get_opportunity_evidence": 1,
+      "get_opportunity_history": 1,
+      "get_source_status": 2,
+      "list_sources": 1
+    },
+    "rpc_handshake_methods": [
+      "initialize",
+      "thread/start",
+      "mcpServerStatus/list"
+    ],
+    "public_ids": 218,
+    "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+    "keyword": "장학",
+    "keyword_result_sample_id": "0a18bf320ffb5164c7acd685e2b29161",
+    "evidence_sample": {
+      "id": "0a18bf320ffb5164c7acd685e2b29161",
+      "source": "web-observation:84b79926f9623e3aaabf",
+      "official_url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+      "title_quote_matches": true,
+      "history_versions": 2
+    },
+    "direct_https_universities": 0,
+    "source_status_counts": {
+      "PARTIAL": 30,
+      "UNVERIFIED": 157,
+      "BLOCKED": 2,
+      "DEGRADED": 5
+    },
+    "blocked_sample": {
+      "source_id": "radar:specup",
+      "status": "BLOCKED",
+      "failure_code": "ROBOTS_DISALLOWED",
+      "search_items": 0
+    }
+  },
+  "explicit_private": {
+    "advertised_tools": [
+      "get_application_status",
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_profile",
+      "get_source_status",
+      "list_sources",
+      "prepare_application",
+      "recommend_opportunities",
+      "save_experience",
+      "search_opportunities",
+      "update_profile"
+    ],
+    "successful_calls": {
+      "get_profile": 2,
+      "update_profile": 1,
+      "save_experience": 1,
+      "recommend_opportunities": 1,
+      "prepare_application": 1,
+      "get_application_status": 1
+    },
+    "rpc_handshake_methods": [
+      "initialize",
+      "thread/start",
+      "mcpServerStatus/list"
+    ],
+    "synthetic_fixture": true,
+    "profile_version": 1,
+    "confirmed_experiences": 1,
+    "scope_considered": 218,
+    "recommended_returned": 2,
+    "draft_claims_equal_evidence": 1,
+    "review": "pending",
+    "application_stage": "drafting"
+  },
+  "private_restart": {
+    "advertised_tools": [
+      "get_application_status",
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_profile",
+      "get_source_status",
+      "list_sources",
+      "prepare_application",
+      "recommend_opportunities",
+      "save_experience",
+      "search_opportunities",
+      "update_profile"
+    ],
+    "successful_calls": {
+      "get_profile": 1,
+      "get_application_status": 1
+    },
+    "rpc_handshake_methods": [
+      "initialize",
+      "thread/start",
+      "mcpServerStatus/list"
+    ],
+    "separate_app_server_process": true,
+    "profile_mirror": true,
+    "experience_mirror": true,
+    "draft_mirror": true
+  },
+  "managed_config_restored_byte_for_byte": true,
+  "model_turns_requested": 0,
+  "provider_api_keys_supplied": 0,
+  "scope": "Native client RPC chosen by a deterministic probe. Tool selection by a model and graphical account workflow were not exercised.",
+  "other_clients": {
+    "claude": {
+      "cli_found_on_path": false,
+      "native_e2e": "not_run",
+      "config_validation": "isolated fixture tests"
+    },
+    "gemini": {
+      "cli_found_on_path": false,
+      "native_e2e": "not_run",
+      "config_validation": "isolated fixture tests"
+    }
+  },
+  "scenario_evidence": {
+    "S03": "native_registration_commands",
+    "S04": "separate public and private stdio server processes",
+    "S05": "public.rpc_handshake_methods",
+    "S06": "public.advertised_tools and successful_calls",
+    "S07": "public.keyword and keyword_result_sample_id",
+    "S08": "public.evidence_sample",
+    "S09": "public.blocked_sample and source_status_counts",
+    "S10": "explicit_private.profile_version and confirmed_experiences",
+    "S11": "explicit_private.scope_considered and recommended_returned",
+    "S12": "explicit_private.draft_claims_equal_evidence and review",
+    "S13": "private_restart"
+  },
+  "installer_scenarios_measured_separately": [
+    "S01",
+    "S02",
+    "S14",
+    "S15",
+    "S16"
+  ]
+}

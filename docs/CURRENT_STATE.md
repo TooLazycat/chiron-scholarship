@@ -1,4 +1,16 @@
-# 기존 기술 및 착수 조사
+# CHIRON 현재 상태와 착수 조사
+
+**2026년 11월 29일 KST, v0.2.2rc2.** 검증 키트는 제품 커밋 `0c9a6a1`을 담습니다. 키트에서 새로 복제해 실행한 MacBook Air M1의 시험은 337개 통과, Windows와 Linux 전용 2개 생략, 실패 0개였습니다. [원본 결과와 키트 해시](../verification/rc2/README.md)
+
+| 확인할 범위 | 결과 |
+| --- | --- |
+| 수집 엔진 | 순천대 필드, 서울대와 국민대 상세 식별, 중부대 페이지 이동의 재현 자료에서 결함을 수정했습니다. 게시판 구조와 비교 결과는 [rc2 릴리스 기록](RELEASE-0.2.2rc2.md)에 있습니다. |
+| 직접 HTTPS | 이 Mac 세션에서는 기존 10곳과 독립 5곳이 DNS 단계에서 멈췄습니다. 독립 발췌문에서 마감 제공은 3/4, 반환값 정확은 3/4였습니다. [직접 요청과 평가 결과](../verification/rc2/README.md) |
+| 설치와 전송 | M1에서 공고 ID와 URL 218쌍, REST 3개 경로와 MCP의 두 전송 방식을 확인했습니다. 이전 rc1 Actions에서는 macOS 15, Ubuntu 24.04와 Windows Server 2025 러너가 설치와 통신을 통과했습니다. [rc1 CI](../verification/run-46162002022.md), [rc2 실기](TESTING-MATRIX.md) |
+| 클라이언트 | 실제 도구 호출 L3 통과는 Codex CLI 1/9입니다. 자연어 모델 L4는 0/9, 미실행입니다. 나머지 운영체제와 CLI는 [장비별 명령](DEVICE-VERIFICATION.md)과 [클라이언트 판정](CLIENT-VERIFICATION.md)을 따릅니다. |
+| 다음 시험 | Ryzen Windows 데스크톱으로 공식 게시판을 직접 읽습니다. MSI의 Windows 신규 설치와 Ubuntu 게스트, 24시간 운영 및 나머지 CLI도 검증 대상입니다. [로드맵](../ROADMAP.md), [남은 결함](../KNOWN_ISSUES.md) |
+
+아래 착수 조사는 2026년 11월 28일의 기록입니다.
 
 ## 기존 시스템
 
@@ -7,7 +19,7 @@
 | Inha Public Notice | 별도 체크아웃 `inha-public-notice-reader`, `3b8a35b`. Python 3.12+, MCP SDK 2 계열, `app/service.py`, K2Web, Job Inha, 일정, 도서관 JSON, 별도 DB 없이 읽기 | 오프라인 68 통과. 기존 공개 도구로 공지 및 원문의 날짜 근거를 가져옵니다. |
 | Opportunity Radar | 별도 체크아웃 `opportunity-radar`, `4121fd3`. Python 3.12+, MCP SDK 1 계열, `service.py`와 CSV 레지스트리, HTML, RSS/Atom, JSON, 기업별 어댑터 | 기존 238 통과. 도구의 `source_results`, `source_failures`, 페이지 상한을 읽습니다. |
 | 인프라 | 두 기존 프로젝트의 Cloud Run 문서와 운영 MCP 표본을 확인했습니다. | CHIRON은 릴리스에서 로컬 실행을 우선합니다. [비용과 선택 의존성](../DEPENDENCIES.md) |
-| im-poet | 사용자 GitHub에서 공개 저장소 이름을 확인했습니다. | 윤문 후보입니다. 별도 저장소의 버전, 사실 보존 성능, 권리를 확인한 뒤 채택을 검토합니다. |
+| im-poet | 착수 당시 공개 저장소를 확인했습니다. | 당시 제품의 지원서 윤문 후보로 검토했습니다. 현재 저장소 문서의 작성 기준은 [문서 작성 안내](DOCUMENTATION.md)에 있습니다. |
 
 기존 수집기와 테스트는 제자리에서 읽고 검증했습니다. 기존 Git 상태에서 인하대 체크아웃은 origin보다 커밋 1개 앞섰고 추적되지 않은 시스템 파일이 있었습니다. Opportunity Radar는 변경 없는 main이었습니다.
 
@@ -23,8 +35,8 @@
 | Scrapy / Scrapling | 범용 크롤러, 파서와 구조 변화 대응 기능 | 기존 프로젝트의 수집 모듈 재사용과 제한적 규칙 실행으로 시작. 규모, 구조 변동에서 우위가 측정되면 검토. [Scrapy](https://github.com/scrapy/scrapy), [Scrapling](https://github.com/D4Vinci/Scrapling) |
 | Firecrawl | 웹 연구, 추출 및 사용량 기반 요금 | 유료 API 없이 현재 범위의 검증을 진행했습니다. [Agent 문서](https://docs.firecrawl.dev/features/agent), [요금](https://www.firecrawl.dev/pricing) |
 
-차별화 가설은 사이트를 몇 개 등록했는지가 아니라 새 출처의 수집 규칙이 독립 검증을 통과하고, 실제 공고를 사용자 경험과 연결하여 근거를 재현할 수 있다는 점에 둡니다. 상용 서비스와 동일 조건의 성능 실험은 [후속 로드맵](../ROADMAP.md)에 있습니다.
+새 출처의 수집 규칙을 독립적으로 검증하고, 추천 결과에서 공고와 사용자 경험의 근거를 재현하는 능력을 비교 가설로 삼았습니다. 같은 조건을 적용한 상용 서비스 비교 실험은 [후속 로드맵](../ROADMAP.md)에 있습니다.
 
-## v0.2.0rc1 현황
+## v0.2.0rc1 초기 측정
 
-기존 시스템과 경쟁 기능의 출발점은 위에 기록했습니다. 현재 기능, 독립 평가와 환경 제한은 [RC 상태 보고서](RELEASE-0.2.0rc1.md)를 기준으로 합니다. 규칙 비교의 학습 및 검증 학교와 페이지는 [실측 표본](../benchmarks/fieldwork/README.md)에 기록했습니다.
+당시 기능과 독립 평가, 실행 환경은 [v0.2.0rc1 보고서](RELEASE-0.2.0rc1.md)에 있습니다. 수집 규칙의 개발과 검증에 사용한 학교와 페이지는 [실측 표본](../benchmarks/fieldwork/README.md)에 기록했습니다.

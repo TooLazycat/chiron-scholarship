@@ -1,0 +1,169 @@
+{
+  "benchmark": "existing_data_directory_upgrade",
+  "measured_at_utc": "2026-11-28T11:42:51+00:00",
+  "artifact_stage": "verified_release_engine",
+  "target_version": "0.2.1rc1",
+  "method": "v0.1.0 demo.run creates temporary synthetic accounts, work experience and public records. Install with the exact wheel SHA and the matching offline dependency lock. Check the immediate doctor, test a second install, and compare public IDs and the complete private SQLite file.",
+  "reproduction": {
+    "script": "benchmarks/compatibility/probe_legacy_upgrade.py",
+    "inputs": "A Git checkout containing the historical commit, a release directory containing the installer, the matching release wheel, and the offline MCP kit for the target ABI.",
+    "core": "python3.12 benchmarks/compatibility/probe_legacy_upgrade.py --project-root RELEASE_DIR --history-repo HISTORY_REPO --wheel WHEEL_FILE --wheel-sha256 WHEEL_SHA256",
+    "mcp": "PYTHON_FOR_ABI benchmarks/compatibility/probe_legacy_upgrade.py --project-root RELEASE_DIR --history-repo HISTORY_REPO --wheel WHEEL_FILE --wheel-sha256 WHEEL_SHA256 --wheelhouse NATIVE_KIT --lock-sha256 LOCK_SHA256",
+    "expected": "Public schema 1 advances to 6 without changing the 2 ID/URL pairs. Private schema remains 1 and its full file hash matches before and after a single run. Historical account IDs are randomly generated, so private hashes can differ between runs. A public backup retains schema 1. A second install keeps the generation. MCP profiles exercise 7 public tools over 2 sessions."
+  },
+  "runs": [
+    {
+      "python": "3.12.16",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "profile": "core",
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "lock_sha256": null,
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "d723e7b4146fc76585b4a63277bb3234b45e7b0653f754dfd269586bcbb3d42f"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "d723e7b4146fc76585b4a63277bb3234b45e7b0653f754dfd269586bcbb3d42f"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_initialized_sessions": 0,
+      "mcp_tools_called": 0
+    },
+    {
+      "python": "3.12.16",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "profile": "mcp",
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "lock_sha256": "0ff548885d1ad17864a2ecb5d198b2846ae9ec148a83f25b6d745e19a1133233",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "365d59ede40bf4226dcc61ba0cf1d7052a77bcb271f1e84680e56a1e8241ad07"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "365d59ede40bf4226dcc61ba0cf1d7052a77bcb271f1e84680e56a1e8241ad07"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_initialized_sessions": 2,
+      "mcp_tools_called": 7
+    },
+    {
+      "python": "3.14.7",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "profile": "mcp",
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "fb6291a5573ed69c4d090d09ae67f322bc277e29ffc23ce4ae2d53b2ae82e930"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "fb6291a5573ed69c4d090d09ae67f322bc277e29ffc23ce4ae2d53b2ae82e930"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_initialized_sessions": 2,
+      "mcp_tools_called": 7
+    },
+    {
+      "python": "3.15.2",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "profile": "mcp",
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "lock_sha256": "c9437c5c3d7ff8965532308db973520de9cb82e91aae883aecd107e8ca17a8f1",
+      "historical_revision": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "before": {
+        "public_schema": 1,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "654408feba8eeb68a23ecb9b54c655b64573525cd92addb480ec228c80a8f4a5"
+      },
+      "after": {
+        "public_schema": 6,
+        "public_notices": 2,
+        "public_id_url_sha256": "38e419cb23084ebf9ea48fab122c94ef310aa8291072be18a4d2f386890080f0",
+        "private_schema": 1,
+        "synthetic_private_rows": {
+          "accounts": 2,
+          "profiles": 2,
+          "experiences": 1
+        },
+        "private_file_sha256": "654408feba8eeb68a23ecb9b54c655b64573525cd92addb480ec228c80a8f4a5"
+      },
+      "backup_public_schema": 1,
+      "doctor_passed": true,
+      "same_generation_on_reinstall": true,
+      "mcp_initialized_sessions": 2,
+      "mcp_tools_called": 7
+    }
+  ],
+  "tested_engine_revision": "5c2eec9e571f2861f44281b6013afea36449649c"
+}

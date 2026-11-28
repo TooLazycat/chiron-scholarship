@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "purpose": "v0.2.2rc2 preregistered independent assessment. This file is scoring input, never discovery, rule generation, repair, development or tuning input.",
+  "baseline_commit": "205b84e64686ad143557c576ce41c15b857a3474",
+  "frozen_at": "2026-11-28T16:55:28Z",
+  "method": "Manual reading of the university's public web representation, independently of CHIRON. Individual reference URLs are known addresses, not evidence CHIRON discovered a board, contacted a host or extracted a field.",
+  "selection": {
+    "university_registry": "configs/universities.csv",
+    "registry_sha256": "442bc9820d43ce5a04ec7259bbde666e7117b753c3e1adf8a0a72647f22204f4",
+    "previous_panel_sha256": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+    "eligible": 106,
+    "seed": "CHIRON/0.2.2rc2/independent/1",
+    "rank": "First 5 names by ascending SHA-256 of UTF-8 seed, NUL, Korean registry name. Excluded previous training and rc1 ten-school panel before selecting. Five boards and bulletins chosen for an independently readable official reference, before checking engine output. This is not a random sample of all Korean recruitment notices."
+  },
+  "scoring": {
+    "autonomous": "Start each of the 5 runs only at the registered university homepage. Require independent subsequent page, new post IDs and two verified body identities under the checked rule. Seeded URLs or redirects between different university departments confer no autonomous credit.",
+    "seeded_reference_recall": "For a bounded source discovery or listing run, match each of the 5 fixed bulletin identities (institution, board, post ID and title) against the discoveries before supplying any detail URL. Keep misses in denominator. Listing window can change; this is recall of these 5 sentinel items across named sources, not recall of every post. For a known-detail run report returned original-source identity separately as seeded retrieval.",
+    "deadline": "4/5 have a single explicit general deadline. For provision use every applicable bulletin including failures. Accuracy counts exact dates and precision for all returned general deadlines with resolved gold (including the global-negative bulletin); an invented time on a date-only field is wrong. Zero returned means accuracy null.",
+    "eligibility": "4/5 have an explicit general application cohort. Score against the named scope, preserving all necessary cohort elements and conjunctions. Any declared alternative can match. For eligibility_required_groups all groups must match, with OR inside a group. Returning one of multiple programme-specific cohorts as the global field is wrong. Distinguish broad applicability from award, detailed programme and current availability conditions.",
+    "negative": "No single notice-wide value stated in the official visible HTML of the four-programme notice. This is one labeled global-negative case for each field. The gold does not establish absent-in-attachments or absence from the entire institution.",
+    "blocked": "Access, TLS, robots, denied/blocked or missing content are unknown outcomes. Keep all five universities and sentinel opportunities in unconditional denominators. Report conditional success separately. Never infer zero notices or universal closure from failed retrieval.",
+    "scope_limit": "One observation per named university. Cover no department or source outside the visited pages. Do not reuse these five as independent after rule tuning on their outputs."
+  },
+  "schools": [
+    {
+      "school": "동아대학교",
+      "home_url": "https://www.donga.ac.kr/",
+      "board_scope": "산학협력단 공지사항",
+      "listing_url": "https://research.donga.ac.kr/bbs/board.php?bo_table=notice",
+      "detail_url": "https://research.donga.ac.kr/bbs/board.php?bo_table=notice&wr_id=191",
+      "post_key": "wr_id=191;bo_table=notice",
+      "sample_title": "동아-동서 글로컬 연합대학 〈B-헤리티지 이음〉 11월 프로그램 참가자 모집 안내",
+      "published_on_listing": "2026-11-02",
+      "reference_route": "board first page, row 141",
+      "deadline": null,
+      "eligibility": [],
+      "field_status": {
+        "deadline": "absent_from_visible_html",
+        "eligibility": "absent_from_visible_html"
+      },
+      "field_scope": "One global recruitment deadline/criterion for this notice covering four separate activities. The Seoul trip closes on 2026-11-04 and has an age restriction, another activity is open to an interested audience. Returning the trip cutoff or age rule for the entire notice is incorrect.",
+      "locator": "Article body, sections for programmes 1 through 4",
+      "deadline_precision": null,
+      "rank_sha256": "007e9ee531426ae1c0c644373d104d8c518a86ac9e73cd87b25aee30fee6750e"
+    },
+    {
+      "school": "세종대학교",
+      "home_url": "https://www.sejong.ac.kr/",
+      "board_scope": "정보보호학과 학부 공지사항",
+      "listing_url": "https://dept.sejong.ac.kr/isdpt/board/notice.do",
+      "detail_url": "https://dept.sejong.ac.kr/isdpt/board/notice.do?article.offset=0&articleLimit=10&articleNo=28829&mode=view",
+      "post_key": "articleNo=28829;isdpt",
+      "sample_title": "[특성화대] 2026학년도 2학기 성과장학금 지급 안내",
+      "published_on_listing": "2026-11-23",
+      "reference_route": "board first page, row 642",
+      "deadline": "2026-11-27",
+      "eligibility": [
+        "정보보호특성화대학의 참여학생 중 학부 정규학기 이내 재학생",
+        "정보보호특성화대학 참여학생으로 학부 정규학기 이내 재학생"
+      ],
+      "eligibility_required_groups": [
+        [
+          "정보보호특성화대학의 참여학생",
+          "정보보호특성화대학 참여학생"
+        ],
+        [
+          "학부 정규학기 이내 재학생"
+        ]
+      ],
+      "field_status": {
+        "deadline": "present",
+        "eligibility": "present"
+      },
+      "deadline_precision": "day",
+      "field_scope": "Eligible student cohort. For awards, qualifying achievements from January 2026 onward and outcome-specific evidence are additional requirements, not interchangeable with that cohort.",
+      "locator": "Body opening invitation, 제출기한, note below 지급 기준 table",
+      "rank_sha256": "03694ecae26e02125f6d51fd1075f3afebe054fafa5bc2cc0db53272083aab3a"
+    },
+    {
+      "school": "우송대학교",
+      "home_url": "https://www.wsu.ac.kr/",
+      "board_scope": "우송교양대학 공지사항",
+      "listing_url": "https://slas.wsu.ac.kr/board/index.jsp?code=slas0401",
+      "detail_url": "https://slas.wsu.ac.kr/board/read.jsp?code=slas0401&id=269736",
+      "post_key": "id=269736;code=slas0401",
+      "sample_title": "[2027학년도 1학기] GAEP 영어특별교육과정 운영 안내",
+      "published_on_listing": "2026-11-02",
+      "reference_route": "board first page, row 260",
+      "deadline": "2026-12-11",
+      "eligibility": [
+        "2027학년도 1학기 재학생 전체"
+      ],
+      "field_status": {
+        "deadline": "present",
+        "eligibility": "present"
+      },
+      "deadline_precision": "day",
+      "field_scope": "General published application window and broad student cohort. The 5–9 credit track for years 2–4 and its waiting list closed early. The 16(17)-credit track has separate availability. A general cutoff does not establish that all tracks remain open.",
+      "locator": "Body, numbered items 2 and 3; strike-through in the first-come track",
+      "rank_sha256": "05030a80ced0f285cef2783362ebbde749c32fe276ee664412045e2dd54b90d4"
+    },
+    {
+      "school": "포항공과대학교",
+      "home_url": "https://www.postech.ac.kr/",
+      "board_scope": "친환경소재대학원 공고",
+      "listing_url": "https://gift.postech.ac.kr/bbs/board.php?bo_table=sub5_3",
+      "detail_url": "https://gift.postech.ac.kr/bbs/board.php?bo_table=sub5_3&wr_id=185",
+      "post_key": "wr_id=185;bo_table=sub5_3",
+      "sample_title": "2026 겨울 인턴십 프로그램 모집",
+      "reference_route": "board first page, linked notice",
+      "deadline": "2026-11-20",
+      "eligibility": [
+        "학부 3,4학년 재학생",
+        "학부 3학년 및 4학년 재학생",
+        "학부 3학년 또는 4학년 재학생"
+      ],
+      "field_status": {
+        "deadline": "present",
+        "eligibility": "present"
+      },
+      "deadline_precision": "day",
+      "field_scope": "Applications for the graduate institute's winter internship; the selection announcement and research period are separate.",
+      "locator": "Body, 모집대상 and 모집기간",
+      "rank_sha256": "084e0bf6731d8e2c32bb3c84407ac6326ffa5cc40e89405380e510dc60ab12ff"
+    },
+    {
+      "school": "영산대학교",
+      "home_url": "https://www.ysu.ac.kr/",
+      "board_scope": "본교 커뮤니티 공지사항 전체, 장학",
+      "listing_url": "https://www.ysu.ac.kr/kor/CMS/Board/Board.do?mCode=MN016",
+      "detail_url": "https://www.ysu.ac.kr/kor/CMS/Board/Board.do?board_seq=646167&mCode=MN016&mgr_seq=423&mode=view&searchCategory=c002",
+      "post_key": "board_seq=646167;mgr_seq=423",
+      "sample_title": "2027학년도 1학기 국가장학금 1차 신청기간 안내 ['26.11.24.(화) 9시 ~ '27.1.7.(목) 18시 까지]",
+      "published_on_listing": null,
+      "posted_on_detail": "2026-11-23",
+      "reference_route": "official university homepage /kor/Main.do, linked scholarship notice; the all-notices list's first page does not show this older row",
+      "deadline": "2027-01-07T18:00:00+09:00",
+      "eligibility": [
+        "신입생(고3, 재수생 등 입학예정자), 편입생, 재학생, 재입학생, 복학생 등 모든 대학생",
+        "신입생, 편입생, 재학생, 재입학생, 복학생 등 모든 대학생"
+      ],
+      "field_status": {
+        "deadline": "present",
+        "eligibility": "present"
+      },
+      "deadline_precision": "minute",
+      "field_scope": "Who may apply for this round. The household/document deadline on January 14 and income/award conditions are separate.",
+      "locator": "Body, sections 1 신청기간 and 3 신청대상; time cross-checked with notice heading and homepage",
+      "rank_sha256": "0b3d76893b08c566fa0f2881420174df6f8f02f4589a1e3faec256f87c8c1449"
+    }
+  ]
+}

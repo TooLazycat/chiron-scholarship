@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-28T12:43:23.956113+00:00",
+  "python": "3.14.7",
+  "tls_library": "OpenSSL 3.5.7 9 Jun 2026",
+  "verify_hostname": true,
+  "certificate_verification_required": true,
+  "minimum_tls": "TLSv1_2",
+  "trust_store_counts": {
+    "x509": 0,
+    "crl": 0,
+    "x509_ca": 0
+  },
+  "collector_trust_store_counts": {
+    "x509": 123,
+    "crl": 0,
+    "x509_ca": 123
+  },
+  "collector_requires_certificate_and_hostname": true,
+  "proxy_configured": {
+    "http": false,
+    "https": false,
+    "all": false
+  },
+  "custom_ca_configured": false,
+  "network_attempt": false,
+  "native_collector_route": "Uses direct HTTPS to a validated address with the original hostname for TLS validation."
+}

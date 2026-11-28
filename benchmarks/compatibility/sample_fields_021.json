@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "project": "PROJECT CHIRON",
+  "checked_at": "2026-11-28T11:30:31Z",
+  "mode": "two_clean_public_sqlite_restores_plus_existing_database_preservation_checks",
+  "inputs_sha256": {
+    "benchmarks/fieldwork/notices.json": "688ef2bcf54e29914e755b3fc19250522eb3b5e860003b2ad959f3e44e618f7d",
+    "benchmarks/fieldwork/boards.json": "aa49a4d92579e1330afdfdd94d6f8714847fe5b30393e9149892a5b9a959b263",
+    "benchmarks/fieldwork/legacy_public_index.json": "065ccae91545e543a316ca2b88d2ab0cf555ca3b0c67783ec555de11fcbc71f3",
+    "benchmarks/fieldwork/field_updates_021.json": "fd6fdb3eb14577e0fca719b268402346d737460b79a5940fc5248ea37f5a21b7",
+    "benchmarks/compatibility/public_identity_218.json": "73b331119c43d615025c455785d818ec8a2857c0e71aa88ad966a1b88cbbdcc6",
+    "src/chiron/sample.py": "a16c1760471466a8df86ee3edb5481a7ebaa52c39bb9d8e9a29685e56290b6c1"
+  },
+  "baseline": {
+    "tag": "v0.2.0rc1",
+    "commit": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38",
+    "entrypoint": "benchmarks.fieldwork.replay.replay(include_legacy=True)",
+    "code_from_git_archive": true,
+    "identity": {
+      "count": 218,
+      "distinct_canonical_urls": 218,
+      "canonical_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "nonnull_official_urls": 188
+    },
+    "counts": {
+      "opportunities": 218,
+      "observations": 218,
+      "observation_versions": 218,
+      "sources": 194,
+      "scans": 40
+    },
+    "status": {
+      "deadline_at": {
+        "total": 218,
+        "supplied": 7,
+        "status": {
+          "PARTIAL": 6,
+          "UNVERIFIED": 211,
+          "VERIFIED": 1
+        },
+        "supplied_with_source_url_locator_method": 7,
+        "supplied_with_quote": 0,
+        "supplied_with_content_sha256": 0
+      },
+      "eligibility": {
+        "total": 218,
+        "supplied": 0,
+        "status": {
+          "UNVERIFIED": 218
+        },
+        "supplied_with_source_url_locator_method": 0,
+        "supplied_with_quote": 0,
+        "supplied_with_content_sha256": 0
+      }
+    },
+    "offsets": [
+      0,
+      100,
+      200
+    ],
+    "integrity": "ok",
+    "public_read_matches_raw_current_observations": true,
+    "record_claims_verified_through_both_entry_points": 369
+  },
+  "candidate": {
+    "version": "0.2.1rc1",
+    "entrypoint": "chiron.sample.initialize",
+    "created_new_database": true,
+    "identity": {
+      "count": 218,
+      "distinct_canonical_urls": 218,
+      "canonical_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "nonnull_official_urls": 188
+    },
+    "counts": {
+      "opportunities": 218,
+      "observations": 218,
+      "observation_versions": 221,
+      "sources": 194,
+      "scans": 42
+    },
+    "status": {
+      "deadline_at": {
+        "total": 218,
+        "supplied": 10,
+        "status": {
+          "PARTIAL": 6,
+          "UNVERIFIED": 208,
+          "VERIFIED": 4
+        },
+        "supplied_with_source_url_locator_method": 10,
+        "supplied_with_quote": 3,
+        "supplied_with_content_sha256": 0
+      },
+      "eligibility": {
+        "total": 218,
+        "supplied": 3,
+        "status": {
+          "PARTIAL": 3,
+          "UNVERIFIED": 215
+        },
+        "supplied_with_source_url_locator_method": 3,
+        "supplied_with_quote": 3,
+        "supplied_with_content_sha256": 0
+      }
+    },
+    "offsets": [
+      0,
+      100,
+      200
+    ],
+    "integrity": "ok",
+    "public_read_matches_raw_current_observations": true,
+    "record_claims_verified_through_both_entry_points": 376
+  },
+  "readback": {
+    "python": "3.12.16",
+    "sqlite": "3.54.1",
+    "scope": "218 unique opportunities in both dated snapshots",
+    "search_page_size": 100,
+    "get_history_per_opportunity": true,
+    "read_only_sql_integrity_and_foreign_keys_ok": true,
+    "private_databases_created": 0,
+    "runtime_direct_https_requests": 0,
+    "official_pages_independently_opened_for_new_quotes": 3,
+    "new_quotes_checked": 7,
+    "full_original_html_content_hashed": false,
+    "canonical_digest_algorithm": "SHA-256 of id + TAB + canonical_url + LF ordered by id, UTF-8"
+  },
+  "preservation": {
+    "ordered_id_canonical_official_triples_match_frozen_manifest": true,
+    "missing_ids": 0,
+    "added_ids": 0,
+    "changed_canonical_urls": 0,
+    "changed_official_urls": 0,
+    "entire_unchanged_public_details_including_version_history": 215,
+    "opportunities_with_new_fields_and_history": 3,
+    "preexisting_nonempty_field_claims": 369,
+    "preexisting_nonempty_field_claims_identical_including_timestamp_and_provenance": 369,
+    "old_sql_history_rows_identical": 218,
+    "new_sql_history_rows": 3,
+    "old_scan_rows_identical": 40,
+    "new_scan_rows": 2,
+    "source_configurations_identical": 194
+  },
+  "repeat_and_existing_database": {
+    "first_v021_on_existing_v020rc1": {
+      "status": "existing_database_preserved",
+      "created": false,
+      "sample_matches": true,
+      "count": 218,
+      "byte_identical": true,
+      "before_file_sha256": "2177a16b8c37c73fec16f48a4f097573530ac507c8d4dcb1df3473ab4f49dae1",
+      "after_file_sha256": "2177a16b8c37c73fec16f48a4f097573530ac507c8d4dcb1df3473ab4f49dae1",
+      "readback_counts": {
+        "opportunities": 218,
+        "observations": 218,
+        "observation_versions": 218,
+        "sources": 194,
+        "scans": 40
+      },
+      "readback_fields": {
+        "deadlines": 7,
+        "eligibility": 0
+      },
+      "all_published_details_and_all_observation_versions_identical_to_before": true
+    },
+    "second_v021_on_initialized_v021": {
+      "status": "existing_database_preserved",
+      "created": false,
+      "sample_matches": true,
+      "count": 218,
+      "byte_identical": true,
+      "before_file_sha256": "153a5f39254110e41806185230debe569fd6c41a146f23ac69d6ba54a9bcc85f",
+      "after_file_sha256": "153a5f39254110e41806185230debe569fd6c41a146f23ac69d6ba54a9bcc85f",
+      "readback_counts": {
+        "opportunities": 218,
+        "observations": 218,
+        "observation_versions": 221,
+        "sources": 194,
+        "scans": 42
+      },
+      "readback_fields": {
+        "deadlines": 10,
+        "eligibility": 3
+      },
+      "all_published_details_and_all_observation_versions_identical_to_before": true
+    }
+  },
+  "reviewed_field_updates": [
+    {
+      "id": "20024b835c8fe058789470e5d00ad9ed",
+      "title": "2027년도 관정재단 국내대학 장학생 선발 공고 안내",
+      "canonical_url": "https://geo.cnu.ac.kr/notice/?vid=1264",
+      "official_evidence_url": "https://geo.cnu.ac.kr/notice/?vid=1264",
+      "new_fields": {
+        "deadline_at": {
+          "before_value": null,
+          "status": "VERIFIED",
+          "value": "2026-11-23T10:00:00+09:00",
+          "precision": "datetime",
+          "locator": "첫 문단 학과 제출 기한",
+          "quote": "11/23(월) 오전 10시까지",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        },
+        "eligibility": {
+          "before_value": null,
+          "status": "PARTIAL",
+          "value": "2027년 1학기 5학기 진학 예정, 첫 세 학기 평점 4.0/4.5 이상 등. 국적, 나이, 편입 여부와 학교 추천 기준은 원문 확인.",
+          "precision": null,
+          "locator": "재단 추천기준 공통 1~6",
+          "quote": "학부 1~3학기 총 평균평점이 4.0(4.5만점) 이상인 자",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        }
+      },
+      "original_publication_observation_time_retained": true,
+      "eligibility_rules_complete": false,
+      "deadline_scope": "Department submission for the 2027 scholarship",
+      "year_in_deadline_quote": false,
+      "year_basis": "Notice posted 2026-11-17; 2026-11-23 was a Monday consistent with the published weekday."
+    },
+    {
+      "id": "0a18bf320ffb5164c7acd685e2b29161",
+      "title": "2026학년도 동기방학 학생성공장학금(학부연구생) 추천 안내",
+      "canonical_url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+      "official_evidence_url": "https://geo.cnu.ac.kr/notice/?vid=1267",
+      "new_fields": {
+        "deadline_at": {
+          "before_value": null,
+          "status": "VERIFIED",
+          "value": "2026-11-30T11:00:00+09:00",
+          "precision": "datetime",
+          "locator": "첫 문단 학과 서류 제출 기한",
+          "quote": "2026. 11. 30.(월) 오전 11시 까지",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        },
+        "eligibility": {
+          "before_value": null,
+          "status": "PARTIAL",
+          "value": "충남대 대학원 진학을 희망하는 학부 3학년 이상 재학생. 대학 자체 추천 기준도 적용.",
+          "precision": null,
+          "locator": "가. 장학금명 및 선발 절차",
+          "quote": "충남대학교 대학원 진학을 희망하는 3 학년 이상 학부 재학생",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        }
+      },
+      "original_publication_observation_time_retained": true,
+      "eligibility_rules_complete": false,
+      "deadline_scope": "Department submission for the undergraduate research scholarship",
+      "year_in_deadline_quote": true
+    },
+    {
+      "id": "26b7fa18cf97d34dd5f2fca4e8137270",
+      "title": "2026 동계 인공지능 SCI 부트캠프 참가자 모집 안내",
+      "canonical_url": "https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897977&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtext=&searchtype=-1",
+      "official_evidence_url": "https://www.seoultech.ac.kr/service/info/notice?bidx=897977&bnum=4691&do=commonview",
+      "new_fields": {
+        "deadline_at": {
+          "before_value": null,
+          "status": "VERIFIED",
+          "value": "2026-12-10",
+          "precision": "date",
+          "locator": "참가신청기간 및 조기마감 안내",
+          "quote": "2026. 12. 10.(목) 까지",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        },
+        "deadline_mode": {
+          "before_value": null,
+          "status": "PARTIAL",
+          "value": "표시된 기한 전이라도 신청자가 많으면 조기 마감 또는 평가 선발 가능",
+          "precision": null,
+          "locator": "유의사항",
+          "quote": "신청자가 많을 경우 조기마감 또는 평가에 의해 선발할 수 있음",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        },
+        "eligibility": {
+          "before_value": null,
+          "status": "PARTIAL",
+          "value": "서울과기대 학부 재학생 대상. 휴학, 졸업유예, 수료, 2027년 2월 졸업 예정, 이전 사업단 부트캠프 참가 등 제외 조건이 있음. 참가 방식과 계절학기 수강 조건은 원문 확인.",
+          "precision": null,
+          "locator": "참가대상과 유의사항",
+          "quote": "본교 학부 재학생 (4인 1팀)",
+          "method": "official_public_web_field_review",
+          "observed_at": "2026-11-28T11:12:00+00:00",
+          "content_sha256": null,
+          "source_quote_matched_after_whitespace_normalization": true
+        }
+      },
+      "original_publication_observation_time_retained": true,
+      "eligibility_rules_complete": false,
+      "deadline_scope": "Advertised application date subject to early closure; no fixed time published",
+      "year_in_deadline_quote": true
+    }
+  ],
+  "limits": [
+    "Only a newly created sample gets the three reviewed notices. Initializing an existing public database preserves its contents, including an older snapshot with seven deadlines and no eligibility.",
+    "Supplied values include VERIFIED and PARTIAL. Three new eligibility statements supply partial facts, with no complete automated eligibility verdict.",
+    "The seven older deadlines in the sample have no stored quote. The three reviewed notices include direct official quotes but no raw HTML content SHA-256.",
+    "These are snapshot field coverage counts; live nationwide transfer, completeness of remaining notices and personalized decisions were not measured."
+  ]
+}

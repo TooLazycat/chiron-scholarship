@@ -60,13 +60,8 @@ def eligibility(opportunity: dict, profile: dict) -> dict:
     }
 
 
-def recommend(
-    opportunities: list[dict],
-    profile: dict,
-    experiences: list[dict],
-    *,
-    clock: datetime | None = None,
-) -> list[dict]:
+def preference_matcher(profile: dict, experiences: list[dict]):
+    """Compile the local user's terms once, shared by shortlisting and explanations."""
     interests = terms(
         " ".join(
             [
@@ -77,6 +72,40 @@ def recommend(
         )
     )
     preferred = set(profile.get("preferred_categories", []))
+    confirmed = {
+        e["id"]: terms(" ".join([e["title"], *e["tags"]]))
+        for e in experiences
+        if e["status"] == "user_confirmed"
+    }
+
+    def matches(title, categories):
+        vocabulary = terms(" ".join([title, *categories]))
+        return {
+            "matched_terms": sorted(interests & vocabulary),
+            "matched_categories": sorted(preferred.intersection(categories)),
+            "experience_ids": [key for key, keywords in confirmed.items() if keywords & vocabulary],
+        }
+
+    return matches
+
+
+def relevance_score(reasons: dict) -> int:
+    return (
+        3 * len(reasons["matched_terms"])
+        + 2 * len(reasons["matched_categories"])
+        + len(reasons["experience_ids"])
+    )
+
+
+def recommend(
+    opportunities: list[dict],
+    profile: dict,
+    experiences: list[dict],
+    *,
+    clock: datetime | None = None,
+    matches=None,
+) -> list[dict]:
+    matches = matches or preference_matcher(profile, experiences)
     candidates = []
     for opportunity in opportunities:
         availability = deadline_state(opportunity, clock)
@@ -85,30 +114,17 @@ def recommend(
         verdict = eligibility(opportunity, profile)
         if verdict["status"] == "ineligible":
             continue
-        vocabulary = terms(" ".join([opportunity["title"], *opportunity["categories"]]))
-        matched_terms = sorted(interests & vocabulary)
-        matched_categories = sorted(preferred & set(opportunity["categories"]))
-        matched_experiences = [
-            e["id"]
-            for e in experiences
-            if e["status"] == "user_confirmed"
-            and vocabulary & terms(" ".join([e["title"], *e["tags"]]))
-        ]
-        if not (matched_terms or matched_categories or matched_experiences):
+        reasons = matches(opportunity["title"], opportunity["categories"])
+        score = relevance_score(reasons)
+        if not score:
             continue
         candidates.append(
             {
                 "opportunity": opportunity,
                 "eligibility": verdict,
                 "availability": availability,
-                "reasons": {
-                    "matched_terms": matched_terms,
-                    "matched_categories": matched_categories,
-                    "experience_ids": matched_experiences,
-                },
-                "relevance_score": 3 * len(matched_terms)
-                + 2 * len(matched_categories)
-                + len(matched_experiences),
+                "reasons": reasons,
+                "relevance_score": score,
             }
         )
     return sorted(

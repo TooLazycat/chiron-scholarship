@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T12:26:23.790129+00:00",
+  "registered_tools": [
+    "inha_public_notice_mcp",
+    "opportunity_radar_mcp"
+  ],
+  "native_direct_probe": {
+    "url": "https://www.kwater.or.kr/recr/sub02/notiView.do?seq=141197&s_mid=123",
+    "checked_at": "2026-11-28T12:26:55.852443+00:00",
+    "maximum_requests": 3,
+    "budget_seconds": 7,
+    "method": "chiron.collectors.network.PublicHTTPS",
+    "outcome": "ROBOTS_UNVERIFIED"
+  },
+  "listing_coverage": {
+    "dacon": {
+      "source_id": "dacon",
+      "checked_at": "2026-11-28T12:06:48.728487+00:00",
+      "status": "BLOCKED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 0,
+      "code": "BLOCKED"
+    },
+    "k-startup": {
+      "source_id": "k-startup",
+      "checked_at": "2026-11-28T12:06:49.586617+00:00",
+      "status": "DEGRADED",
+      "items_detected": 22,
+      "items_returned": 22,
+      "pages_scanned": 1
+    },
+    "work24": {
+      "source_id": "work24",
+      "checked_at": "2026-11-28T12:06:49.164050+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "youthcenter": {
+      "source_id": "youthcenter",
+      "checked_at": "2026-11-28T12:06:48.813953+00:00",
+      "status": "DEGRADED",
+      "items_detected": 3997,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "worldjob": {
+      "source_id": "worldjob",
+      "checked_at": "2026-11-28T12:06:49.459500+00:00",
+      "status": "DEGRADED",
+      "items_detected": 19,
+      "items_returned": 19,
+      "pages_scanned": 1
+    },
+    "job-alio": {
+      "source_id": "job-alio",
+      "checked_at": "2026-11-28T12:06:53.821155+00:00",
+      "status": "PARTIAL",
+      "items_detected": 20,
+      "items_returned": 20,
+      "pages_scanned": 2
+    },
+    "cleaneye-job": {
+      "source_id": "cleaneye-job",
+      "checked_at": "2026-11-28T12:06:48.423912+00:00",
+      "status": "BLOCKED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 0,
+      "code": "ROBOTS_DISALLOWED"
+    },
+    "gojobs": {
+      "source_id": "gojobs",
+      "checked_at": "2026-11-28T12:06:49.285340+00:00",
+      "status": "PARTIAL",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kepco": {
+      "source_id": "kepco",
+      "checked_at": "2026-11-28T12:07:24.785499+00:00",
+      "status": "DEGRADED",
+      "items_detected": 851,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kpx": {
+      "source_id": "kpx",
+      "checked_at": "2026-11-28T12:07:21.192278+00:00",
+      "status": "DEGRADED",
+      "items_detected": 4,
+      "items_returned": 4,
+      "pages_scanned": 1
+    },
+    "khnp": {
+      "source_id": "khnp",
+      "checked_at": "2026-11-28T12:07:30.072662+00:00",
+      "status": "DEGRADED",
+      "items_detected": 295,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "koen": {
+      "source_id": "koen",
+      "checked_at": "2026-11-28T12:07:21.168840+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "komipo": {
+      "source_id": "komipo",
+      "checked_at": "2026-11-28T12:07:26.668118+00:00",
+      "status": "DEGRADED",
+      "items_detected": 50,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "iwest": {
+      "source_id": "iwest",
+      "checked_at": "2026-11-28T12:07:28.271524+00:00",
+      "status": "DEGRADED",
+      "items_detected": 89,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kospo": {
+      "source_id": "kospo",
+      "checked_at": "2026-11-28T12:07:22.300807+00:00",
+      "status": "DEGRADED",
+      "items_detected": 52,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "ewp": {
+      "source_id": "ewp",
+      "checked_at": "2026-11-28T12:07:23.202932+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kdhc": {
+      "source_id": "kdhc",
+      "checked_at": "2026-11-28T12:07:21.591257+00:00",
+      "status": "DEGRADED",
+      "items_detected": 2,
+      "items_returned": 2,
+      "pages_scanned": 1
+    },
+    "kwater": {
+      "source_id": "kwater",
+      "checked_at": "2026-11-28T12:07:20.826407+00:00",
+      "status": "PARTIAL",
+      "items_detected": 12,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "nia": {
+      "source_id": "nia",
+      "checked_at": "2026-11-28T12:07:21.950183+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kocca": {
+      "source_id": "kocca",
+      "checked_at": "2026-11-28T12:07:22.418424+00:00",
+      "status": "DEGRADED",
+      "items_detected": 2,
+      "items_returned": 2,
+      "pages_scanned": 1
+    },
+    "kised": {
+      "source_id": "kised",
+      "checked_at": "2026-11-28T12:07:21.802510+00:00",
+      "status": "DEGRADED",
+      "items_detected": 2,
+      "items_returned": 2,
+      "pages_scanned": 1
+    },
+    "bizinfo": {
+      "source_id": "bizinfo",
+      "checked_at": "2026-11-28T12:07:22.002570+00:00",
+      "status": "PARTIAL",
+      "items_detected": 15,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "incheon-youth": {
+      "source_id": "incheon-youth",
+      "checked_at": "2026-11-28T12:07:21.725421+00:00",
+      "status": "DEGRADED",
+      "items_detected": 15,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "seoul-youth": {
+      "source_id": "seoul-youth",
+      "checked_at": "2026-11-28T12:07:22.292868+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "sesac": {
+      "source_id": "sesac",
+      "checked_at": "2026-11-28T12:07:23.126549+00:00",
+      "status": "DEGRADED",
+      "items_detected": 12,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "seoul-ai-hub": {
+      "source_id": "seoul-ai-hub",
+      "checked_at": "2026-11-28T12:07:23.512610+00:00",
+      "status": "PARTIAL",
+      "items_detected": 12,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "incheon-tp": {
+      "source_id": "incheon-tp",
+      "checked_at": "2026-11-28T12:07:22.703399+00:00",
+      "status": "PARTIAL",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kotra": {
+      "source_id": "kotra",
+      "checked_at": "2026-11-28T12:07:22.577435+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "sk-careers": {
+      "source_id": "sk-careers",
+      "checked_at": "2026-11-28T12:07:22.883937+00:00",
+      "status": "DEGRADED",
+      "items_detected": 148,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "lg-careers": {
+      "source_id": "lg-careers",
+      "checked_at": "2026-11-28T12:07:22.609603+00:00",
+      "status": "UNVERIFIED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 0,
+      "code": "INVALID_RESPONSE"
+    },
+    "hanwha-in": {
+      "source_id": "hanwha-in",
+      "checked_at": "2026-11-28T12:07:22.511452+00:00",
+      "status": "BLOCKED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 0,
+      "code": "ROBOTS_DISALLOWED"
+    },
+    "hyundai-talent": {
+      "source_id": "hyundai-talent",
+      "checked_at": "2026-11-28T12:07:22.941754+00:00",
+      "status": "PARSER_FAILED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 1,
+      "code": "PARSER_BROKEN"
+    },
+    "kia-careers": {
+      "source_id": "kia-careers",
+      "checked_at": "2026-11-28T12:07:23.772771+00:00",
+      "status": "UNSUPPORTED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 1,
+      "code": "JS_REQUIRED"
+    },
+    "cj-recruit": {
+      "source_id": "cj-recruit",
+      "checked_at": "2026-11-28T12:07:23.024587+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "naver-careers": {
+      "source_id": "naver-careers",
+      "checked_at": "2026-11-28T12:07:23.765848+00:00",
+      "status": "DEGRADED",
+      "items_detected": 10,
+      "items_returned": 10,
+      "pages_scanned": 1
+    },
+    "kakao-careers": {
+      "source_id": "kakao-careers",
+      "checked_at": "2026-11-28T12:07:22.914303+00:00",
+      "status": "BLOCKED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 0,
+      "code": "ROBOTS_DISALLOWED"
+    },
+    "doosan-careers": {
+      "source_id": "doosan-careers",
+      "checked_at": "2026-11-28T12:07:23.877310+00:00",
+      "status": "DEGRADED",
+      "items_detected": 34,
+      "items_returned": 12,
+      "pages_scanned": 1
+    },
+    "ls-electric": {
+      "source_id": "ls-electric",
+      "checked_at": "2026-11-28T12:07:23.976519+00:00",
+      "status": "PARSER_FAILED",
+      "items_detected": 0,
+      "items_returned": 0,
+      "pages_scanned": 1,
+      "code": "PARSER_BROKEN"
+    },
+    "inha-scholarship": {
+      "source_id": "inha-scholarship",
+      "checked_at": "2026-11-28T21:10:29.999336+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-ipp": {
+      "source_id": "inha-ipp",
+      "checked_at": "2026-11-28T21:10:30.369929+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-student": {
+      "source_id": "inha-student",
+      "checked_at": "2026-11-28T21:10:30.593056+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-startup": {
+      "source_id": "inha-startup",
+      "checked_at": "2026-11-28T21:10:30.307334+09:00",
+      "status": "TIMEOUT",
+      "items_detected": 10,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-sw": {
+      "source_id": "inha-sw",
+      "checked_at": "2026-11-28T21:10:31.011207+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-international": {
+      "source_id": "inha-international",
+      "checked_at": "2026-11-28T21:10:30.990126+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-ctlt": {
+      "source_id": "inha-ctlt",
+      "checked_at": "2026-11-28T21:10:30.957501+09:00",
+      "status": "OK",
+      "items_detected": 20,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-semiconductor": {
+      "source_id": "inha-semiconductor",
+      "checked_at": "2026-11-28T21:10:31.615912+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    },
+    "inha-ee": {
+      "source_id": "inha-ee",
+      "checked_at": "2026-11-28T21:10:31.351578+09:00",
+      "status": "OK",
+      "items_detected": 15,
+      "items_returned": null,
+      "pages_scanned": null
+    }
+  },
+  "unique_candidates_dispatched": 208,
+  "public_mcp_detail_attempts": 208,
+  "public_mcp_detail_spans_observed": 155,
+  "separately_checked_official_web_details": 2,
+  "inconclusive_direct_web_hosts": [
+    "www.busan.go.kr",
+    "www.sd.go.kr"
+  ],
+  "per_source_results": {
+    "doosan-careers": {
+      "OFFICIAL_IDENTITY_UNCONFIRMED": 4,
+      "PUBLISHED": 8
+    },
+    "ewp": {
+      "PUBLISHED": 7,
+      "DUPLICATE_OR_POSSIBLE_SAME_PROGRAM": 1
+    },
+    "fowi-scholarship": {
+      "PUBLISHED": 1
+    },
+    "gojobs": {
+      "PUBLISHED": 9,
+      "DUPLICATE_OR_POSSIBLE_SAME_PROGRAM": 1
+    },
+    "inha-ctlt": {
+      "NO_SUPPORTING_BODY_SPAN": 4,
+      "IDENTITY_UNCONFIRMED": 1,
+      "PUBLISHED": 3,
+      "NO_SUPPORTED_RECRUITMENT_EVIDENCE": 2
+    },
+    "inha-ee": {
+      "NO_SUPPORTING_BODY_SPAN": 1,
+      "NO_SUPPORTED_RECRUITMENT_EVIDENCE": 1
+    },
+    "inha-international": {
+      "NO_SUPPORTING_BODY_SPAN": 2,
+      "NO_SUPPORTED_RECRUITMENT_EVIDENCE": 4,
+      "PUBLISHED": 5
+    },
+    "inha-ipp": {
+      "DETAIL_TOOL_ERROR": 2
+    },
+    "inha-scholarship": {
+      "DETAIL_TOOL_ERROR": 10
+    },
+    "inha-semiconductor": {
+      "DETAIL_TOOL_ERROR": 2
+    },
+    "inha-startup": {
+      "NO_SUPPORTING_BODY_SPAN": 2,
+      "DETAIL_TOOL_ERROR": 1,
+      "PUBLISHED": 1,
+      "EXCLUDED_SCOPE_OR_NONPERMANENT": 2
+    },
+    "inha-student": {
+      "DETAIL_TOOL_ERROR": 1
+    },
+    "inha-sw": {
+      "NO_SUPPORTING_BODY_SPAN": 3,
+      "EXCLUDED_SCOPE_OR_NONPERMANENT": 1,
+      "NO_SUPPORTED_RECRUITMENT_EVIDENCE": 1
+    },
+    "iwest": {
+      "IDENTITY_UNCONFIRMED": 1,
+      "PUBLISHED": 8
+    },
+    "job-alio": {
+      "PUBLISHED": 10
+    },
+    "k-startup": {
+      "PUBLISHED": 5,
+      "EXCLUDED_SCOPE_OR_NONPERMANENT": 3
+    },
+    "kdhc": {
+      "PUBLISHED": 2
+    },
+    "kepco": {
+      "PUBLISHED": 10
+    },
+    "khnp": {
+      "RECRUITMENT_UNCONFIRMED": 2,
+      "NO_SUPPORTED_RECRUITMENT_EVIDENCE": 2,
+      "PUBLISHED": 6
+    },
+    "knsw-welfare": {
+      "PUBLISHED": 1
+    },
+    "koen": {
+      "PUBLISHED": 10
+    },
+    "komipo": {
+      "IDENTITY_UNCONFIRMED": 1,
+      "PUBLISHED": 7,
+      "DUPLICATE_OR_POSSIBLE_SAME_PROGRAM": 1
+    },
+    "kospo": {
+      "PUBLISHED": 9
+    },
+    "kwater": {
+      "EXCLUDED_SCOPE_OR_NONPERMANENT": 2,
+      "PUBLISHED": 10
+    },
+    "naver-careers": {
+      "OFFICIAL_IDENTITY_UNCONFIRMED": 2,
+      "PUBLISHED": 8
+    },
+    "seoul-ai-hub": {
+      "RECRUITMENT_UNCONFIRMED": 1,
+      "PARSER_BROKEN": 1,
+      "EXCLUDED_SCOPE_OR_NONPERMANENT": 2
+    },
+    "seoul-youth": {
+      "PUBLISHED": 2
+    },
+    "sesac": {
+      "PUBLISHED": 12
+    },
+    "sk-careers": {
+      "NO_SUPPORTING_BODY_SPAN": 12
+    }
+  },
+  "records": 134,
+  "bundle_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+  "prior_nonpermanent_probe": {
+    "url": "https://www.kwater.or.kr/recr/sub01/recruitPage.do?s_mid=2123",
+    "checked_at": "2026-11-28T12:23:44.765809+00:00",
+    "maximum_requests": 3,
+    "budget_seconds": 7,
+    "method": "chiron.collectors.network.PublicHTTPS",
+    "outcome": "ROBOTS_UNVERIFIED"
+  },
+  "taxonomy_review_note": "Entrepreneurship housing is classified by purpose as startup support."
+}

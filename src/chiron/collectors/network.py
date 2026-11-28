@@ -14,6 +14,7 @@ from time import monotonic, sleep
 from urllib.parse import parse_qsl, quote, urljoin, urlsplit
 
 from ..core import ChironError, public_address, public_url
+from ..platform_runtime import public_tls_context
 
 AGENT = "ProjectChiron"
 MEDIA = {
@@ -244,7 +245,7 @@ class PublicHTTPS:
         self._sitemaps: dict[str, tuple[str, ...]] = {}
         self._last: dict[str, float] = defaultdict(lambda: -10000.0)
         self._lock = Lock()
-        self._context = ssl.create_default_context()
+        self._context = public_tls_context()
 
     def _time(self) -> float:
         seconds = self.deadline - monotonic()

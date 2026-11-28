@@ -1,0 +1,55 @@
+{
+  "schema": "chiron.rc2-suite-comparison/1",
+  "environment": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "os_version": "27.2.1",
+    "os_matches": true,
+    "hardware_match": "MATCH",
+    "kind": "macos_native"
+  },
+  "mcp_sdk": "1.30.0",
+  "runs": [
+    {
+      "name": "v0.2.2rc1",
+      "commit": "205b84e64686ad143557c576ce41c15b857a3474",
+      "command": "python -m unittest discover -s tests -t . -v",
+      "ran": 305,
+      "passed": 303,
+      "failed": 0,
+      "skipped": 2,
+      "elapsed_seconds": 41.39,
+      "skip_reasons": {
+        "test_linux_existing_attributes_survive_register_and_remove": "Linux extended attribute test",
+        "test_windows_explicit_dacl_survives_register_and_remove": "Windows DACL test"
+      },
+      "original_log_sha256": "892ed83c10456e01eac1b12f2e7b4bf83178945fa72479a18a800e4f66a1aa25"
+    },
+    {
+      "name": "v0.2.2rc2",
+      "commit": "0c9a6a15eb250beec8d815efc9e9e1ddac21fd3b",
+      "command": "python -m unittest discover -s tests -t . -v",
+      "ran": 339,
+      "passed": 337,
+      "failed": 0,
+      "skipped": 2,
+      "elapsed_seconds": 41.988,
+      "skip_reasons": {
+        "test_linux_existing_attributes_survive_register_and_remove": "Linux extended attribute test",
+        "test_windows_explicit_dacl_survives_register_and_remove": "Windows DACL test"
+      },
+      "original_log_sha256": "77a104b4bda8a16ff1beaec208eea61f04290cb993c8bf122f15cdd60d8786bc"
+    }
+  ],
+  "independent_install_suite": {
+    "status": "PASSED",
+    "ran": 339,
+    "passed": 337,
+    "skipped": 2,
+    "failures": [],
+    "unexpected_skips": [],
+    "seconds": 43.255
+  }
+}

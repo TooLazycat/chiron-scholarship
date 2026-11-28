@@ -1,0 +1,156 @@
+{
+  "mode": "offline_replay_of_historical_ordered_anchors",
+  "network_requests": 0,
+  "raw_html": false,
+  "description": "The school, title, link and captured navigation projections were known before this release. Operator-labelled rule extraction and an actual two-page traversal are scored separately.",
+  "panels": {
+    "board_holdouts.json": {
+      "corpus_sha256": "cd6b944719a298230ed896e500885249bff854e647f90d1392c320d3116ee2f6",
+      "observed_schools": [
+        "서강대학교",
+        "숙명여자대학교",
+        "충남대학교",
+        "경북대학교"
+      ],
+      "released": {
+        "package_version": "0.2.1rc1",
+        "engine_module_sha256": {
+          "core.py": "75f48a038c286d232e143da369908e0afd4b4cb3eb4e3d23dbfb47b667c432fe",
+          "collectors/network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+          "collectors/factory.py": "869f5108d85bf40b41be037df7b136ec9ea302fc735191a32ae1fca19c4b1c15",
+          "collectors/formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+          "collectors/runtime.py": "3a95f7bf3e79fa0c5d5c5f5d05aed4aa0734d742da517946b2645950ecd382ce"
+        },
+        "summary": {
+          "universities": 4,
+          "universities_passing_holdout": 3,
+          "first_proposal_micro": {
+            "hits": 38,
+            "returned": 38,
+            "expected": 62,
+            "precision": 1.0,
+            "recall": 0.612903
+          },
+          "validated_rules_micro_including_unsupported": {
+            "hits": 38,
+            "returned": 38,
+            "expected": 62,
+            "precision": 1.0,
+            "recall": 0.612903
+          },
+          "holdout_rows_on_validated_boards": 38,
+          "novel_publications_on_holdouts": 59,
+          "walk_attempted": 3,
+          "walk_reached_holdout": 3,
+          "walk_reached_correct_novel_publications": 35
+        }
+      },
+      "candidate": {
+        "package_version": "0.2.2rc1",
+        "engine_module_sha256": {
+          "core.py": "75f48a038c286d232e143da369908e0afd4b4cb3eb4e3d23dbfb47b667c432fe",
+          "collectors/network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+          "collectors/factory.py": "ab49aab507fbd6c7d1217d901733cc811ddcaa16b82ff76f6011d5f9b12d658a",
+          "collectors/formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+          "collectors/runtime.py": "5bf3fe2a5a24ad9ec438816716de2bbc3024e26cc53c13006ede43854cab199f"
+        },
+        "summary": {
+          "universities": 4,
+          "universities_passing_holdout": 3,
+          "first_proposal_micro": {
+            "hits": 38,
+            "returned": 38,
+            "expected": 62,
+            "precision": 1.0,
+            "recall": 0.612903
+          },
+          "validated_rules_micro_including_unsupported": {
+            "hits": 38,
+            "returned": 38,
+            "expected": 62,
+            "precision": 1.0,
+            "recall": 0.612903
+          },
+          "holdout_rows_on_validated_boards": 38,
+          "novel_publications_on_holdouts": 59,
+          "walk_attempted": 3,
+          "walk_reached_holdout": 3,
+          "walk_reached_correct_novel_publications": 35
+        }
+      }
+    },
+    "board_confirmation.json": {
+      "corpus_sha256": "c8be9bb66bdd1a0e3d008996719707cc8eb1d89faff853844f72d1bea108a38b",
+      "observed_schools": [
+        "국립부경대학교",
+        "영남대학교"
+      ],
+      "released": {
+        "package_version": "0.2.1rc1",
+        "engine_module_sha256": {
+          "core.py": "75f48a038c286d232e143da369908e0afd4b4cb3eb4e3d23dbfb47b667c432fe",
+          "collectors/network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+          "collectors/factory.py": "869f5108d85bf40b41be037df7b136ec9ea302fc735191a32ae1fca19c4b1c15",
+          "collectors/formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+          "collectors/runtime.py": "3a95f7bf3e79fa0c5d5c5f5d05aed4aa0734d742da517946b2645950ecd382ce"
+        },
+        "summary": {
+          "universities": 2,
+          "universities_passing_holdout": 2,
+          "first_proposal_micro": {
+            "hits": 27,
+            "returned": 27,
+            "expected": 27,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "validated_rules_micro_including_unsupported": {
+            "hits": 27,
+            "returned": 27,
+            "expected": 27,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_rows_on_validated_boards": 27,
+          "novel_publications_on_holdouts": 20,
+          "walk_attempted": 2,
+          "walk_reached_holdout": 2,
+          "walk_reached_correct_novel_publications": 20
+        }
+      },
+      "candidate": {
+        "package_version": "0.2.2rc1",
+        "engine_module_sha256": {
+          "core.py": "75f48a038c286d232e143da369908e0afd4b4cb3eb4e3d23dbfb47b667c432fe",
+          "collectors/network.py": "54d63b84ee81ad8bec69bc5511eda1a6bc144997d037076cbef332d5f8915b11",
+          "collectors/factory.py": "ab49aab507fbd6c7d1217d901733cc811ddcaa16b82ff76f6011d5f9b12d658a",
+          "collectors/formats.py": "1b3582e4d0fe805fa5785d1a590c160b17385444f2cccf4767ecbad154b7e12a",
+          "collectors/runtime.py": "5bf3fe2a5a24ad9ec438816716de2bbc3024e26cc53c13006ede43854cab199f"
+        },
+        "summary": {
+          "universities": 2,
+          "universities_passing_holdout": 2,
+          "first_proposal_micro": {
+            "hits": 27,
+            "returned": 27,
+            "expected": 27,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "validated_rules_micro_including_unsupported": {
+            "hits": 27,
+            "returned": 27,
+            "expected": 27,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "holdout_rows_on_validated_boards": 27,
+          "novel_publications_on_holdouts": 20,
+          "walk_attempted": 2,
+          "walk_reached_holdout": 2,
+          "walk_reached_correct_novel_publications": 20
+        }
+      }
+    }
+  }
+}

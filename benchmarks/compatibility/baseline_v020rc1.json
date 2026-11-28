@@ -1,0 +1,432 @@
+{
+  "observed_at_utc": "2026-11-28T11:36:49+00:00",
+  "baseline_tag": "v0.2.0rc1",
+  "baseline_commit": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38",
+  "source_version": "0.2.0rc1",
+  "source_mode": "pinned_git_archive",
+  "identity_encoding": "UTF-8 compact JSON array sorted by id, followed by LF; columns id, canonical_url, official_url (nullable)",
+  "public_replay": {
+    "first": {
+      "mode": "live_snapshot",
+      "boards": 25,
+      "boards_with_details": 22,
+      "public_notice_urls": 112,
+      "stored_unique_opportunities": 218,
+      "direct_https_requests": 0,
+      "legacy_source_scans": 15,
+      "legacy_public_notice_urls": 106
+    },
+    "second": {
+      "mode": "live_snapshot",
+      "boards": 25,
+      "boards_with_details": 22,
+      "public_notice_urls": 112,
+      "stored_unique_opportunities": 218,
+      "direct_https_requests": 0,
+      "legacy_source_scans": 15,
+      "legacy_public_notice_urls": 106
+    },
+    "identity": {
+      "rows": 218,
+      "distinct_ids": 218,
+      "distinct_canonical_urls": 218,
+      "nonnull_official_urls": 188,
+      "id_sha256": "3b8bef4562e199e43b009457d3a069fc74c0d0fec41bc6cea04c38ffd594a563",
+      "canonical_urls_in_id_order_sha256": "54b7d6601ef7b582ce53eae572259f504ab1e0b27178cf086a18551f1b4d50d2",
+      "official_urls_in_id_order_sha256": "aa51acb1c4e5aef806df3a48a780840f837ffceb6ae23db33a31656879e8d61c",
+      "id_canonical_pairs_sha256": "faa0429854635f6d7edfaa116abc00a76764e2b4d8b3ce42b18dbf7995d1017b",
+      "id_tab_canonical_lf_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "id_canonical_official_sha256": "509062fa7faf1417cf1d7c84f65cc3ac97891812a210ac0f5c999dc43fa1f2af"
+    },
+    "pages_at_offsets": [
+      0,
+      100,
+      200
+    ],
+    "sqlite_tables_match_public_interface": true,
+    "integrity_checks": [
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "replay_same": true
+  },
+  "freeze": {
+    "read_equals_all_records": true,
+    "files_before": {
+      "public.sqlite3": "f355a2ab0a1cca4faa51309a428cf3d0173cb8c6f4988a9c8655e702c7f6d8d7"
+    },
+    "files_after": {
+      "public.sqlite3": "f355a2ab0a1cca4faa51309a428cf3d0173cb8c6f4988a9c8655e702c7f6d8d7"
+    },
+    "public_files_unchanged": true,
+    "write_denied_with": "FROZEN"
+  },
+  "web_observation_inventory": {
+    "directory_candidates": 161,
+    "sampled_universities": 25,
+    "school_status": {
+      "WEB_TIMEOUT": 2,
+      "LIST_AND_DETAIL_TITLE_DATE": 22,
+      "LIST_ONLY": 1
+    },
+    "unique_notice_urls_with_title_and_publication_date": 112,
+    "deadline_cases": {
+      "minute": 17,
+      "date": 8,
+      "until_filled": 1,
+      "approximate_by_track": 1,
+      "multiple_channels": 1,
+      "not_applicable": 1
+    },
+    "unseen_university_page_pairs": 4,
+    "holdout_rows_per_board": {
+      "서강대학교": 10,
+      "숙명여자대학교": 13,
+      "충남대학교": 24,
+      "경북대학교": 15
+    },
+    "human_annotated_cases": 0
+  },
+  "boards": {
+    "original_four": {
+      "scope": "frozen historical board observations replayed for compatibility",
+      "acquisition": {
+        "observed_board_pairs": 4,
+        "preregistered_universities": null
+      },
+      "corpus_sha256": "cd6b944719a298230ed896e500885249bff854e647f90d1392c320d3116ee2f6",
+      "scores": {
+        "universities": 4,
+        "universities_passing_holdout": 3,
+        "first_proposal_micro": {
+          "hits": 38,
+          "returned": 38,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.612903
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 38,
+          "returned": 38,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.612903
+        },
+        "holdout_rows_on_validated_boards": 38,
+        "novel_publications_on_holdouts": 59,
+        "walk_attempted": 3,
+        "walk_reached_holdout": 3,
+        "walk_reached_correct_novel_publications": 35
+      }
+    },
+    "confirmation": {
+      "scope": "frozen historical board observations replayed for compatibility",
+      "acquisition": {
+        "observed_board_pairs": 2,
+        "preregistered_universities": 4,
+        "selection_locked_at": "2026-11-28T07:10:29Z"
+      },
+      "corpus_sha256": "c8be9bb66bdd1a0e3d008996719707cc8eb1d89faff853844f72d1bea108a38b",
+      "scores": {
+        "universities": 2,
+        "universities_passing_holdout": 1,
+        "first_proposal_micro": {
+          "hits": 27,
+          "returned": 27,
+          "expected": 27,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 17,
+          "returned": 17,
+          "expected": 27,
+          "precision": 1.0,
+          "recall": 0.62963
+        },
+        "holdout_rows_on_validated_boards": 17,
+        "novel_publications_on_holdouts": 20,
+        "walk_attempted": 1,
+        "walk_reached_holdout": 0,
+        "walk_reached_correct_novel_publications": 0
+      }
+    }
+  },
+  "deadlines": {
+    "one_catalog_template": {
+      "specimens": 84,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 84,
+        "denominator": 84,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 84,
+        "denominator": 84,
+        "percent": 100.0
+      },
+      "correct_among_all_applicable": {
+        "numerator": 84,
+        "denominator": 84,
+        "percent": 100.0
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    },
+    "varied_source_fragments": {
+      "specimens": 20,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 11,
+        "denominator": 11,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 11,
+        "denominator": 13,
+        "percent": 84.62
+      },
+      "correct_among_all_applicable": {
+        "numerator": 11,
+        "denominator": 13,
+        "percent": 84.62
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 7,
+        "percent": 0.0
+      }
+    },
+    "unseen_confirmation_fragments": {
+      "specimens": 8,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 3,
+        "denominator": 5,
+        "percent": 60.0
+      },
+      "correct_among_all_applicable": {
+        "numerator": 3,
+        "denominator": 5,
+        "percent": 60.0
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 3,
+        "percent": 0.0
+      }
+    },
+    "independent_school_fieldwork": {
+      "specimens": 29,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 20,
+        "denominator": 20,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 20,
+        "denominator": 25,
+        "percent": 80.0
+      },
+      "correct_among_all_applicable": {
+        "numerator": 20,
+        "denominator": 25,
+        "percent": 80.0
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      }
+    }
+  },
+  "platforms": {
+    "core": {
+      "os": "Darwin",
+      "os_release": "27.2.0",
+      "os_version": "27.2.1",
+      "machine": "arm64",
+      "implementation": "CPython",
+      "python": "3.12.16",
+      "sqlite": "3.54.1",
+      "distributions": {
+        "mcp": null,
+        "pydantic": null,
+        "pydantic-core": null,
+        "pypdf": null,
+        "cffi": null,
+        "rpds-py": null,
+        "httpx": null,
+        "anyio": null
+      }
+    },
+    "sdk": {
+      "os": "Darwin",
+      "os_release": "27.2.0",
+      "os_version": "27.2.1",
+      "machine": "arm64",
+      "implementation": "CPython",
+      "python": "3.14.7",
+      "sqlite": "3.50.4",
+      "distributions": {
+        "mcp": "1.30.0",
+        "pydantic": "2.13.5",
+        "pydantic-core": "2.46.5",
+        "pypdf": null,
+        "cffi": "2.1.1",
+        "rpds-py": "2026.6.3",
+        "httpx": "0.28.1",
+        "anyio": "4.15.1"
+      }
+    }
+  },
+  "local_guest_inventory": {
+    "running_guest_checks": false,
+    "cli_on_path": [],
+    "checked_cli_names": [
+      "limactl",
+      "lima",
+      "multipass",
+      "vmrun",
+      "prlctl",
+      "VBoxManage",
+      "qemu-system-aarch64",
+      "qemu-system-x86_64",
+      "docker",
+      "podman",
+      "orb",
+      "virsh",
+      "utmctl"
+    ],
+    "installed_mac_apps": [],
+    "checked_mac_app_names": [
+      "Lima",
+      "UTM",
+      "VMware Fusion",
+      "Parallels Desktop",
+      "VirtualBox",
+      "Docker",
+      "OrbStack",
+      "Multipass"
+    ],
+    "standard_guest_metadata_present": {
+      "lima": false,
+      "UTM": false,
+      "Parallels": false,
+      "VMware": false,
+      "VirtualBox": false
+    }
+  },
+  "mcp_sdk_stdio": {
+    "status": "PASSED",
+    "client": "MCP Python SDK through stdio",
+    "server_name": "chiron-mcp",
+    "protocol_version": "2025-11-25",
+    "advertised_tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "legacy_read_tools_retained": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "sample_id": "01cbb22471698a75426457026e8b9159",
+    "sample_lookup_matches": true,
+    "successful_calls": {
+      "search_opportunities": true,
+      "get_opportunity": true,
+      "get_opportunity_evidence": true,
+      "get_opportunity_history": true,
+      "list_sources": true,
+      "get_source_status": true,
+      "get_coverage": true
+    }
+  },
+  "unit_tests": {
+    "core": {
+      "ran": 175,
+      "passed": 172,
+      "skips": [
+        "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+        "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+        "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call"
+      ],
+      "failed": [],
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "elapsed_seconds": 1.792,
+      "successful": true
+    },
+    "sdk": {
+      "ran": 175,
+      "passed": 175,
+      "skips": [],
+      "failed": [],
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "elapsed_seconds": 2.996,
+      "successful": true
+    }
+  },
+  "network": {
+    "rest_loopback": {
+      "status": "BLOCKED",
+      "type": "PermissionError",
+      "errno": 1
+    },
+    "direct_https": {
+      "status": "UNVERIFIED",
+      "source_id": "snu-sees-notices",
+      "failure": "ROBOTS_UNVERIFIED",
+      "cause": "DNS_ERROR",
+      "requests": 1
+    }
+  },
+  "measured_sources": {
+    "before": {
+      "runtime_and_scripts_sha256": "e43a86dd10ccb7e87962b28c26f181949c53f078ae3be66e78205f672a4eeb14",
+      "suite_and_fixture_sha256": "cce9bf7597a4af7d1c553badf07295be5f95f0723d72d941822a693dfb800e97",
+      "configs_sha256": "358819a69572769c16ed51983dab935414b5bed5a4a3604a1fab7407b411bcbc",
+      "client_plugins_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "after": {
+      "runtime_and_scripts_sha256": "e43a86dd10ccb7e87962b28c26f181949c53f078ae3be66e78205f672a4eeb14",
+      "suite_and_fixture_sha256": "cce9bf7597a4af7d1c553badf07295be5f95f0723d72d941822a693dfb800e97",
+      "configs_sha256": "358819a69572769c16ed51983dab935414b5bed5a4a3604a1fab7407b411bcbc",
+      "client_plugins_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  },
+  "identity_difference": {
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "changed_urls": []
+  },
+  "local_gates": {
+    "sources_unchanged_during_measurement": "PASSED",
+    "identity_all_218": "PASSED",
+    "replay_and_freeze": "PASSED",
+    "verified_web_inventory": "PASSED",
+    "historical_school_rule_regression": "PASSED",
+    "school_deadlines": "PASSED",
+    "public_stdio_seven_legacy_tools": "PASSED",
+    "core_tests": "PASSED",
+    "sdk_tests": "PASSED"
+  }
+}

@@ -4,7 +4,8 @@
 | --- | --- | --- | --- |
 | `core.py` | 공통 출처, 응답, 공고, 근거, 문항, 조건 데이터 | 표준 라이브러리. 새 역할은 증거 타입과 시간 정밀도를 함께 정의 | `test_store`에서 잘못된 빈 결과, 충돌, 검증 URL 검사 |
 | `collectors/legacy.py`, `legacy_client.py` | 기존 registry, 목록, 선택 상세 → 출처별 표준 `Scan` | 읽기 전용 MCP. 기존 공개 명칭과 SDK 런타임 유지 | 잘못된 레코드 격리, `LEGACY_SCOPE`. `tests.test_legacy` |
-| `collectors/factory.py`, `network.py` | HTML 페이지, 허용 호스트, 독립 레이블 → 규칙과 커버리지 | 선언형 URL 구분자. 새 입력 형식은 공통 `Scan` 계약 구현 | `PARSER_BROKEN`, `ROBOTS_UNVERIFIED`, `RATE_LIMITED`. `tests.test_factory` |
+| `collectors/factory.py`, `network.py` | 공식 HTML, 허용 호스트, 독립 페이지의 정답 → 수집 규칙과 조회 범위 | 선언형 URL 규칙. 새 입력 형식은 공통 `Scan` 계약을 따름 | `PARSER_BROKEN`, `ROBOTS_UNVERIFIED`, `RATE_LIMITED`. `tests.test_factory` |
+| `collectors/discovery.py`, `extraction.py`, `runtime.py` | 상세 제목, 본문, 후속 목록, 게시물 ID → 확인한 동일성, 필드 근거와 조회 범위 | 공식 HTML 및 허용한 문서 파서 | `HOLDOUT_TITLE_COLUMN_UNCONFIRMED`, `FOLLOWUP_NOVEL_ROWS_UNCONFIRMED`. `tests.test_notice_details`, `tests.test_pagination_rc2` |
 | `collectors/university.py` | 공식 형식 CSV → 중복을 제거한 본교 후보와 미확인 URL | 후보 등록과 실제 게시판 시도를 독립적으로 집계 | 헤더, URL 검증. `tests.test_admin` |
 | `opportunities.py` | 공고 스캔 → 공통 DB 및 조회 범위, 원문 증거와 관측 이력 | 공개 DB, 트랜잭션, 중복 조건 통제 | 동시 재생, SQLite 재시작, 정정과 충돌. `tests.test_store` |
 | `career_memory.py` | 로컬 인증 토큰 및 프로필, 경험 → 소유자 범위 값과 버전 | 개인 DB. 새 개인 엔터티의 조회, 수정, 삭제에 인증된 주체 적용 | `UNAUTHORIZED`, `VERSION_CONFLICT`. `tests.test_personal` |
@@ -12,6 +13,8 @@
 | `applications.py` | 문항 및 확인 경험 → 초안, 사실 ID와 제한 길이 | 외부 모델 없이 동작. 새 문장 생성기는 별도 사실 검증을 통과해야 함 | `DRAFT_CONFLICT`, 근거 누락, 문자 기준 확인. `tests.test_personal` |
 | `scheduler.py` | 공고 마감 증거 및 개인 상태 → 일정 제안과 확정 항목 | 시간 단위를 유지하고 외부 캘린더는 슬롯 밖에서 연동 | 날짜-only와 이벤트 중복. `tests.test_personal` |
 | `integrations/rest.py`, `integrations/mcp_server.py` | 구조화 입력 → JSON 또는 MCP 도구 응답 | `service.py`에 위임. 운영 기능은 사용자 gateway 밖에 배치 | 입력 제한, 권한과 계약. `tests.test_personal`, `tests.test_mcp` |
+| `integrations/remote_mcp.py`, `remote_guard.py`, `remote_auth.py` | SDK의 HTTP 요청과 선택형 보호 정책 → 같은 공개 도구와 요청자에게 허용한 개인 도구 | 전송, 요청 제한, 토큰 검증, 계정 동의를 분리. [전송 계약](../REMOTE-MCP.md), [인증 계약](../AUTHENTICATION.md) | `tests.test_remote_mcp`, `tests.test_remote_auth`. 기본 공개 경로는 준비한 공개 DB를 읽기 전용으로 연다. |
+| `operations.py`, `recruitment_snapshot.py` | 로컬 데이터 디렉터리와 명시적으로 선택한 작업 → 운영 상태, 새 경로의 검증 백업 또는 추가 공고 수 | 백업은 SQLite, 추가 공고는 해시로 고정한 공개 자료를 사용. 수집 실패와 마지막 관측을 보관 | [운영 절차](../OPERATIONS.md), [표본 검산](../LIVE-COLLECTION.md) |
 
 ## REST v1
 

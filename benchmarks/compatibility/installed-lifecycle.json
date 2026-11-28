@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T11:42:54.737521+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "installer_python": "3.14.7",
+  "installer_component_sha256": {
+    "scripts/install.py": "b513f7b84c50fde93e27ab18409a6ec7d93d58097ed5cb38ac6138402045182f",
+    "scripts/install_source.py": "24f558bb391b2b51448cf926738f3d13279c4858babd1cf61b7a838c9319d7fb",
+    "scripts/install_data.py": "1b3373d2b2fc8f269d6adec6ff8190a17644a58fd6e1f90f594678b3f040458d",
+    "configs/distribution-constraints.txt": "9ae04c8d770bb1e71589dc47f7d15127efd59a4c6f23db1629e97ae16ed5c099"
+  },
+  "native_client": "codex-cli 0.171.0",
+  "starting_environment": "new temporary home/prefix/project/data, with a disabled unrelated Codex registration",
+  "sources": {
+    "initial": {
+      "kind": ".whl",
+      "artifact_sha256": "f72d6c1ae86e54153885c364d7c07f8243cad08098a7186a8daf881612ed7df9",
+      "wheel_sha256": "f72d6c1ae86e54153885c364d7c07f8243cad08098a7186a8daf881612ed7df9",
+      "version": "0.2.1rc1"
+    },
+    "updated": {
+      "kind": ".whl",
+      "artifact_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "version": "0.2.1rc1"
+    }
+  },
+  "kit": {
+    "profile": "mcp",
+    "offline": true,
+    "lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8",
+    "updated_kit_origin": "explicit pinned wheelhouse",
+    "wheels_in_kit": 30,
+    "installed_distribution_versions": {
+      "project-chiron": "0.2.1rc1",
+      "mcp": "1.30.0",
+      "pydantic": "2.14.4",
+      "pypdf": "7.2.0",
+      "anyio": "4.15.1"
+    }
+  },
+  "scenarios": {
+    "S01": {
+      "new_install": true,
+      "generations": 1,
+      "client_entries": 1
+    },
+    "S02": {
+      "imports_after_install_and_update": true,
+      "protocol_tool_calls_verified": true
+    },
+    "S03-S09": {
+      "registration": "user-scoped server installed by the manager and loaded from the disposable project",
+      "native_manager_entry_tools": 7,
+      "successful_calls": {
+        "get_coverage": 1,
+        "search_opportunities": 13,
+        "get_opportunity": 1,
+        "get_opportunity_evidence": 1,
+        "get_opportunity_history": 1,
+        "get_source_status": 2,
+        "list_sources": 1
+      },
+      "search_scope": 218,
+      "blocked_sample": {
+        "source_id": "radar:specup",
+        "status": "BLOCKED",
+        "failure_code": "ROBOTS_DISALLOWED",
+        "search_items": 0
+      }
+    },
+    "S10-S13": {
+      "same_installed_interpreter": true,
+      "same_temporary_database": true,
+      "separate_private_test_registration": true,
+      "draft_persisted_across_client_restart": true
+    },
+    "S14": {
+      "identical_generation": true,
+      "generations": 1,
+      "registered_chiron_names": 1,
+      "config_byte_identical": true,
+      "synthetic_profile_unchanged": true
+    },
+    "S15": {
+      "distinct_release_builds_same_version": true,
+      "stable_interpreter_path": true,
+      "active_generation_changed": true,
+      "retained_generations": 2,
+      "client_entries": 1,
+      "isolated_launch": true,
+      "id_url_sha256_after_update": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "preserved_profile_version": 1
+    },
+    "S16": {
+      "unrelated_config_byte_identical": true,
+      "unrelated_native_server_count": 1,
+      "active_runtime_removed": true,
+      "public_records_after_removal": 218,
+      "public_id_url_sha256_after_removal": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "synthetic_private_profile_version": 1,
+      "credential_file_preserved": true
+    }
+  },
+  "scenario_ids_verified": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+  ],
+  "model_turns_requested": 0,
+  "paid_api_calls": 0,
+  "client_tool_selection": "explicit app-server calls in an ephemeral thread",
+  "sidecar_sha256": {
+    "client-registration.json": "dbf118db6cae41efc58aa2fd656b2ca0494677aefae7490fa4b89c14f9c67543",
+    "latency.json": "26bb5a717d411f1432032b02bc215ae50efffcbdd3cda0c8be3e4058ef3cfe27"
+  },
+  "elapsed_seconds_by_stage": {
+    "S01_first_offline_install": 30.422,
+    "S02_initial_imports": 2.573,
+    "S14_same_wheel_reinstall": 6.721,
+    "S15_distinct_wheel_update": 24.409,
+    "S02_updated_imports": 1.426,
+    "S03_to_S09_manager_registered_native_rpc": 1.252,
+    "S03_to_S13_installed_native_public_private": 3.912,
+    "installed_stdio_latency": 3.748,
+    "S16_uninstall": 3.861
+  },
+  "elapsed_total_seconds": 81.003
+}

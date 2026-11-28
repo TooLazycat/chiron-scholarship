@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-28T16:55:28Z",
+  "method": "Independent reading of five official rendered notices. Short field fragments below are transcribed from visible text. They are not downloaded HTML, an archived edition of the server bytes, or exhaustive article bodies. Navigation, names, contact information, images, attachment bytes and unrelated text are omitted. Spacing within factual date fragments follows the web reader. Literal … marks an editorial cut within a displayed line. Grouping is preserved across retained field lines. Use only for conditional field extraction after a human has identified the bulletin.",
+  "rows": [
+    {
+      "key": "donga",
+      "url": "https://research.donga.ac.kr/bbs/board.php?bo_table=notice&wr_id=191",
+      "title": "동아-동서 글로컬 연합대학 〈B-헤리티지 이음〉 11월 프로그램 참가자 모집 안내",
+      "publication_date": "2026-11-02",
+      "source_section": "programme headings ② and ③ and the respective audience lines",
+      "lines": [
+        "■ 프로그램 ② 서울 답사 「리움미술관 × 창덕궁」 ※ 접수 마감: 11. 4.(수)",
+        "대상: 만 13세 이상 누구나",
+        "■ 프로그램 ③ …",
+        "대상: 미술과 문화유산에 관심 있는 누구나"
+      ]
+    },
+    {
+      "key": "sejong",
+      "url": "https://dept.sejong.ac.kr/isdpt/board/notice.do?article.offset=0&articleLimit=10&articleNo=28829&mode=view",
+      "title": "[특성화대] 2026학년도 2학기 성과장학금 지급 안내",
+      "publication_date": "2026-11-23",
+      "source_section": "opening cohort, submitted-by heading, date range, and applicant note following award table",
+      "lines": [
+        "□ 정보보호특성화대학의 참여학생은 …",
+        "o 제출기한",
+        "- 2026. 11. 23.(월) ~ 2026. 11. 27.(금)",
+        "※ 장학금 지급대상은 학부 정규학기 이내 재학생만 해당되고, …"
+      ]
+    },
+    {
+      "key": "woosong",
+      "url": "https://slas.wsu.ac.kr/board/read.jsp?code=slas0401&id=269736",
+      "title": "[2027학년도 1학기] GAEP 영어특별교육과정 운영 안내",
+      "publication_date": "2026-11-02",
+      "source_section": "same displayed line contains both numbered sections 2 and 3, including a track-specific cutoff",
+      "lines": [
+        "2. 대 상: 2027 학년도 1 학기 재학생 전체 … (5-9학점 선착순 신청 마감/예비 신청 마감.) … 3. 신청기간 및 방법 가. 신청기간: 2026.11.03.(화) - 2026.12.11.(금)까지"
+      ]
+    },
+    {
+      "key": "postech",
+      "url": "https://gift.postech.ac.kr/bbs/board.php?bo_table=sub5_3&wr_id=185",
+      "title": "2026 겨울 인턴십 프로그램 모집",
+      "publication_date": null,
+      "source_section": "consecutive numbered body fields, same-day hours are not supplied",
+      "lines": [
+        "2. 모집대상: 학부 3,4학년 재학생",
+        "3. 연구참여기간: 2027. 1. 11(월) ~ 2. 5(금)",
+        "3. 모집기간: 2026. 10. 12(월) ~ 11.20(금)",
+        "4. 결과발표: 2026. 11. 27(금)"
+      ]
+    },
+    {
+      "key": "youngsan",
+      "url": "https://www.ysu.ac.kr/kor/CMS/Board/Board.do?board_seq=646167&mCode=MN016&mgr_seq=423&mode=view&searchCategory=c002",
+      "title": "2027학년도 1학기 국가장학금 1차 신청기간 안내 ['26.11.24.(화) 9시 ~ '27.1.7.(목) 18시 까지]",
+      "publication_date": "2026-11-23",
+      "source_section": "application window and applicants in body sections 1 and 3; spaces inside printed digits retained",
+      "lines": [
+        "1. 신청기간 : 2026. 11.24.(화) 9 시 ~ 2 0 27. 1. 7.(목) 18시",
+        "3. 신청대상 : 신입생(고3, 재수생 등 입학예정자), 편입생, 재학생, 재입학생, 복학생 등 모든 대학생"
+      ]
+    }
+  ]
+}

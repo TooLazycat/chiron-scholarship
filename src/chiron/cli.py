@@ -14,6 +14,7 @@ from .collectors.network import Page, PublicHTTPS
 from .collectors.runtime import develop_rule, repair_rule, run_collection
 from .collectors.university import candidates
 from .core import ChironError, Source
+from .platform_runtime import data_directory
 from .service import Chiron
 from .skill_registry import read_registry
 
@@ -37,7 +38,7 @@ def _source(path: Path) -> Source:
 def _token() -> str:
     token_file = os.environ.get("CHIRON_TOKEN_FILE")
     return (
-        Path(token_file).read_text(encoding="utf-8").strip()
+        Path(token_file).expanduser().read_text(encoding="utf-8-sig").strip()
         if token_file
         else (os.environ.get("CHIRON_TOKEN", ""))
     )
@@ -65,9 +66,32 @@ class SnapshotFetcher:
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="chiron-core", description="PROJECT CHIRON")
     root.add_argument("--version", action="version", version=__version__)
-    root.add_argument("--data-dir", type=Path, default=Path(os.getenv("CHIRON_DATA_DIR", "data")))
+    root.add_argument(
+        "--data-dir", type=Path, help="Shared data directory; overrides CHIRON_DATA_DIR"
+    )
     commands = root.add_subparsers(dest="command", required=True)
 
+    diagnose = commands.add_parser("doctor")
+    diagnose.add_argument(
+        "--json", action="store_true", help="Write a machine-readable UTF-8 report"
+    )
+    diagnose.add_argument(
+        "--probe", action="store_true", help="Open and reconnect to the local public MCP server"
+    )
+    diagnose.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
+    diagnose.add_argument(
+        "--probe-legacy",
+        action="store_true",
+        help="Read registries from configured legacy stdio commands",
+    )
+    sample = commands.add_parser("init-sample")
+    sample.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
+    commands.add_parser("ops-status", help="Read aggregate collection and DB readiness")
+    snapshot = commands.add_parser("ops-backup", help="Verify a consistent copy in a new directory")
+    snapshot.add_argument("destination", type=Path)
+    snapshot.add_argument(
+        "--include-personal", action="store_true", help="Also copy existing Career Memory"
+    )
     for command in (
         "demo",
         "demo-collection",
@@ -81,7 +105,11 @@ def parser() -> argparse.ArgumentParser:
         "delete-account",
     ):
         item = commands.add_parser(command)
-        if command == "rest":
+        if command == "account-new":
+            item.add_argument(
+                "--token-file", type=Path, help="Write the credential to a new owner-only file"
+            )
+        elif command == "rest":
             item.add_argument(
                 "--port", type=int, choices=range(1024, 65536), metavar="PORT", default=8787
             )
@@ -132,8 +160,14 @@ def parser() -> argparse.ArgumentParser:
     intake.add_argument("--live-snapshot", action="store_true")
     bridge = commands.add_parser("sync-legacy")
     bridge.add_argument("provider", choices=("inha", "radar"))
-    bridge.add_argument("--checkout", type=Path, required=True)
-    bridge.add_argument("--python", type=Path, required=True)
+    bridge.add_argument("--checkout", type=Path)
+    bridge.add_argument("--python", type=Path)
+    bridge.add_argument(
+        "--command",
+        dest="legacy_command",
+        type=Path,
+        help="Absolute path of a trusted local stdio executable",
+    )
     bridge.add_argument("--source", action="append", default=[])
     bridge.add_argument("--limit", type=int, default=50)
     bridge.add_argument("--details", type=int, default=0)
@@ -203,27 +237,6 @@ def _public(chiron: Chiron, options) -> dict | None:
         )
     if command == "opportunity":
         return chiron.public.get(options.opportunity_id, history=options.history)
-    if command in {"import-legacy", "sync-legacy"}:
-        _ensure_mutable()
-        if command == "sync-legacy":
-            from .integrations.legacy_client import snapshot
-
-            payload = asyncio.run(
-                snapshot(
-                    options.provider,
-                    options.checkout,
-                    options.python,
-                    options.source,
-                    limit=options.limit,
-                    details=options.details,
-                    registry_only=options.registry_only,
-                )
-            )
-            mode = "live"
-        else:
-            payload = _read_json(options.snapshot)
-            mode = "live_snapshot" if options.live_snapshot else "fixture"
-        return chiron.ingest(options.provider, payload, mode=mode)
     if command in {"board-develop", "board-repair"}:
         source = _source(options.source)
         expected = _read_json(options.labels, 65536)
@@ -301,10 +314,11 @@ def _public(chiron: Chiron, options) -> dict | None:
 
 
 def _personal(chiron: Chiron, options) -> dict:
-    memory, token = chiron.memory, _token()
+    memory = chiron.memory
     command = options.command
     if command == "account-new":
-        return memory.create_account()
+        return memory.create_account(options.token_file)
+    token = _token()
     if command == "profile":
         return memory.read(token)
     if command == "export":
@@ -360,7 +374,47 @@ def execute(options) -> dict | list | None:
         hosts = board_hosts(source)
         fetcher = PublicHTTPS(hosts) if options.live else None
         return discover(_page(options.homepage, options.html, fetcher), hosts)
-    chiron = Chiron(options.data_dir)
+    location = data_directory(options.data_dir)
+    if command == "ops-status":
+        from .operations import status_report
+
+        return status_report(location)
+    if command == "ops-backup":
+        from .operations import backup
+
+        return backup(location, options.destination, include_personal=options.include_personal)
+    if command == "doctor":
+        from .diagnostics import doctor
+
+        return doctor(location, probe=options.probe, probe_legacy=options.probe_legacy)
+    if command == "init-sample":
+        _ensure_mutable()
+        from .sample import initialize
+
+        return initialize(location)
+    if command in {"import-legacy", "sync-legacy"}:
+        _ensure_mutable()
+        if command == "sync-legacy":
+            from .integrations.legacy_client import snapshot
+
+            payload = asyncio.run(
+                snapshot(
+                    options.provider,
+                    options.checkout,
+                    options.python,
+                    options.source,
+                    limit=options.limit,
+                    details=options.details,
+                    registry_only=options.registry_only,
+                    command=options.legacy_command,
+                )
+            )
+            mode = "live"
+        else:
+            payload = _read_json(options.snapshot)
+            mode = "live_snapshot" if options.live_snapshot else "fixture"
+        return Chiron(location).ingest(options.provider, payload, mode=mode)
+    chiron = Chiron(location)
     if command in collection_admin.COMMANDS:
         return collection_admin.execute(chiron.public, options)
     if command == "rest":
@@ -397,24 +451,39 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         return 130
     if result is not None:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0
+        if options.command == "doctor" and not options.json:
+            from .diagnostics import render
+
+            output = render(result)
+        else:
+            output = json.dumps(result, ensure_ascii=False, indent=2)
+        # UTF-8 output also works when a Windows client reads a redirected pipe.
+        if hasattr(sys.stdout, "buffer"):
+            sys.stdout.buffer.write((output + "\n").encode("utf-8"))
+            sys.stdout.buffer.flush()
+        else:
+            print(output)
+    if options.command == "ops-status":
+        return 0 if result["ready"] else 1
+    return 1 if options.command == "doctor" and not result["ok"] else 0
 
 
 def mcp_main() -> int:
     args = argparse.ArgumentParser(prog="chiron-mcp")
     args.add_argument("--version", action="version", version=__version__)
-    args.add_argument("--data-dir", default=os.getenv("CHIRON_DATA_DIR", "data"))
+    args.add_argument("--data-dir", type=Path)
     args.add_argument("--personal", action="store_true")
-    args.add_argument("--collection", action="store_true")
+    mode = args.add_mutually_exclusive_group()
+    mode.add_argument("--collection", action="store_true", help="Full public tool set (default)")
+    mode.add_argument("--basic", action="store_true", help="Use the three v0.1 public tools")
     options = args.parse_args()
     return main(
         [
             "--data-dir",
-            options.data_dir,
+            str(data_directory(options.data_dir)),
             "mcp",
+            *(["--collection"] if not options.basic else []),
             *(["--personal"] if options.personal else []),
-            *(["--collection"] if options.collection else []),
         ]
     )
 

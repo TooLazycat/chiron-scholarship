@@ -1,6 +1,10 @@
-# CHIRON v0.2.2rc1 native verification
+# CHIRON verification records
 
-This branch runs the release wheel from local commit `205b84e64686ad143557c576ce41c15b857a3474`. The default branch has an earlier release. The CI runner verifies the wheel SHA-256 and the Git contents of each supporting script before building a separate temporary test directory. The installed engine and fixtures come from the same audited wheel. Product source, installer behavior and the release version are frozen.
+The latest device and collection evidence is in the [v0.2.2rc2 report](rc2/README.md). This directory also preserves the inputs and results for the [previous private CI run](run-46162002022.md).
+
+## Archived v0.2.2rc1 native verification
+
+The original verification branch ran the release wheel from local commit `205b84e64686ad143557c576ce41c15b857a3474`. At that time, the default branch still carried an earlier release. The CI runner checked the wheel SHA-256 and the Git contents of each supporting script before creating a temporary test directory. The installed engine and fixtures came from the same audited wheel.
 
 Three standard hosted runners run Python 3.14. They install the actual release, compare all 218 public ID/URL pairs, and exercise REST, stdio and Streamable HTTP on loopback. Windows Server 2025 evidence applies to that runner. Actual AI clients and natural-language routing have separate L3/L4 gates. The separate Ubuntu collection job measures the ten preregistered universities and their previously identified public boards. Static HTML is retrieved by CHIRON with normal DNS, TLS, robots and resource limits. Known board and article URLs are a separate, labelled experiment. An available article may have left the current first listing page.
 

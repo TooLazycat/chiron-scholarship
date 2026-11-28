@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-28T12:27:27+00:00",
+  "provider": "apple",
+  "os": "Darwin",
+  "os_version": "27.2.1",
+  "product": "Apple Foundation Models / SystemLanguageModel.default",
+  "reported_device_availability": "available",
+  "mode": "on_device_model",
+  "model_trials_with_tool_choice": 0,
+  "cases_with_answers": 0,
+  "cases_with_all_checks_passed": 0,
+  "case_count": 7,
+  "api_fee_usd": 0,
+  "external_api_calls_by_runner": 0,
+  "cases": [
+    {
+      "id": "A",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 1,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 2,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 75.81,
+      "elapsed_ms": 412.34
+    },
+    {
+      "id": "B",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 1,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 3,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 23.66,
+      "elapsed_ms": 31.82
+    },
+    {
+      "id": "C",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 1,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 4,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 24.22,
+      "elapsed_ms": 36.78
+    },
+    {
+      "id": "D",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        },
+        {
+          "client": "two",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 2,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 3,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 0,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": false
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 23.12,
+      "elapsed_ms": 46.43
+    },
+    {
+      "id": "E",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 2,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 4,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": false
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 24.33,
+      "elapsed_ms": 35.37
+    },
+    {
+      "id": "F",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 2,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 3,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 23.65,
+      "elapsed_ms": 33.03
+    },
+    {
+      "id": "G",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        },
+        {
+          "client": "two",
+          "calls": [],
+          "answer": "",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": false,
+        "completed_answers": 0,
+        "required_tool_groups": 2,
+        "selected_required_groups": 0,
+        "calls": 0,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 0,
+        "expected_fact_groups": 2,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 0,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": false
+      },
+      "provider_errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "provider_attempts": 1,
+      "provider_elapsed_ms": 23.35,
+      "elapsed_ms": 45.68
+    }
+  ]
+}

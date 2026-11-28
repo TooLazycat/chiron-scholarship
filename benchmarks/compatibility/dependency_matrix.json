@@ -1,0 +1,224 @@
+{
+  "observed_at_utc": "2026-11-28T11:38:22+00:00",
+  "system": "macOS arm64",
+  "upstream_mcp_version": "1.30.0",
+  "candidate_pydantic_version": "2.14.4",
+  "candidate_core_version": "2.50.5",
+  "pypdf_version": "7.2.0",
+  "candidates": [
+    {
+      "macos_arm64": true,
+      "files": 30,
+      "all_release_wheel_sha256_and_blake2b_256_verified": true,
+      "pip_network": false,
+      "pip_require_hashes": true,
+      "fresh_venv_offline_install": "PASSED",
+      "pip_check": "PASSED",
+      "pydantic_metadata_requires": "pydantic-core==2.50.5",
+      "native_imports": [
+        "mcp",
+        "cffi",
+        "rpds",
+        "pydantic",
+        "pydantic_core",
+        "pypdf"
+      ],
+      "sdk_stdio_and_gateway_tests": {
+        "passed": 16,
+        "total": 16
+      },
+      "python": "3.12.16",
+      "native_pypi_files": {
+        "cffi": {
+          "file": "cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/54/7d/16e5a096677b5e313ca80cd5e5170efa3ea44624a82bb111925522da64b1/cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf",
+          "blake2b_256": "547d16e5a096677b5e313ca80cd5e5170efa3ea44624a82bb111925522da64b1"
+        },
+        "cryptography": {
+          "file": "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e5/56/d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+          "sha256": "fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb",
+          "blake2b_256": "e556d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5"
+        },
+        "pydantic-core": {
+          "file": "pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/9f/6f/4e172894c2a4ca3bacd6c5f823ea5576df25eafe7593ffeb3576895b92aa/pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "a9bcf23628860d5a90cacdc188ee3b7d0547a38eb985214f03e7002a6ca0e558",
+          "blake2b_256": "9f6f4e172894c2a4ca3bacd6c5f823ea5576df25eafe7593ffeb3576895b92aa"
+        },
+        "rpds-py": {
+          "file": "rpds_py-2026.6.3-cp312-cp312-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/a4/73/319dfa745dd668efe89309141ded489126461fcecd2b8f3a3cda185129b6/rpds_py-2026.6.3-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "538949e262e46caa31ac01bdb3c1e8f642622922cacbabbae6a8445d9dc33eaf",
+          "blake2b_256": "a473319dfa745dd668efe89309141ded489126461fcecd2b8f3a3cda185129b6"
+        }
+      },
+      "lock_sha256": "0ff548885d1ad17864a2ecb5d198b2846ae9ec148a83f25b6d745e19a1133233",
+      "original_purpose": "minimum_supported_python_test",
+      "native_wheels": {
+        "cffi": "cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl",
+        "cryptography": "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+        "pydantic-core": "pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl",
+        "rpds-py": "rpds_py-2026.6.3-cp312-cp312-macosx_11_0_arm64.whl"
+      },
+      "pydantic_core_file": "pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl",
+      "distribution_scope": "verified_release_candidate",
+      "release_manifest": "configs/wheelhouses/macos-arm64-cp312.json",
+      "all_manifest_rows_match_upstream": true
+    },
+    {
+      "python": "3.14.7",
+      "macos_arm64": true,
+      "files": 30,
+      "all_release_wheel_sha256_and_blake2b_256_verified": true,
+      "pip_network": false,
+      "pip_require_hashes": true,
+      "fresh_venv_offline_install": "PASSED",
+      "pip_check": "PASSED",
+      "pydantic_metadata_requires": "pydantic-core==2.50.5",
+      "pydantic_core_file": "pydantic_core-2.50.5-cp314-cp314-macosx_11_0_arm64.whl",
+      "native_wheels": {
+        "cffi": "cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl",
+        "cryptography": "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+        "pydantic-core": "pydantic_core-2.50.5-cp314-cp314-macosx_11_0_arm64.whl",
+        "rpds-py": "rpds_py-2026.6.3-cp314-cp314-macosx_11_0_arm64.whl"
+      },
+      "lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8",
+      "native_imports": [
+        "mcp",
+        "cffi",
+        "rpds",
+        "pydantic",
+        "pydantic_core",
+        "pypdf"
+      ],
+      "sdk_stdio_and_gateway_tests": {
+        "passed": 16,
+        "total": 16
+      },
+      "native_pypi_files": {
+        "cffi": {
+          "file": "cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/b3/a9/9db617d05d7367c1ad0ab00b3aa6e6f9281edd689b4ee9ea0e5a84e89c97/cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl",
+          "sha256": "661c298b4821edebead0c91edd2b00374d67ad7c5a1f7a91d4442633b79d6a72",
+          "blake2b_256": "b3a99db617d05d7367c1ad0ab00b3aa6e6f9281edd689b4ee9ea0e5a84e89c97"
+        },
+        "cryptography": {
+          "file": "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e5/56/d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+          "sha256": "fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb",
+          "blake2b_256": "e556d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5"
+        },
+        "pydantic-core": {
+          "file": "pydantic_core-2.50.5-cp314-cp314-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/5b/a6/5bc38ad74a5705bcfdf1fd4e2009a62638a45dc246e3b0fc8a86e8c9ff4b/pydantic_core-2.50.5-cp314-cp314-macosx_11_0_arm64.whl",
+          "sha256": "e8fe516a4b3b06e4ff83b9adee4a786d28a617e5fb5fe90bda49fb6f52a5ac19",
+          "blake2b_256": "5ba65bc38ad74a5705bcfdf1fd4e2009a62638a45dc246e3b0fc8a86e8c9ff4b"
+        },
+        "rpds-py": {
+          "file": "rpds_py-2026.6.3-cp314-cp314-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/ba/54/f785cc3d3f60839ca57a5af4927a9f347b07b2799c373fc20f7949f87c7e/rpds_py-2026.6.3-cp314-cp314-macosx_11_0_arm64.whl",
+          "sha256": "d7469697dce35be237db177d42e2a2ee26e6dcc5fc052078a6fefabd288c6edd",
+          "blake2b_256": "ba54f785cc3d3f60839ca57a5af4927a9f347b07b2799c373fc20f7949f87c7e"
+        }
+      },
+      "distribution_scope": "verified_release_candidate",
+      "release_manifest": "configs/wheelhouses/macos-arm64-cp314.json",
+      "all_manifest_rows_match_upstream": true
+    },
+    {
+      "python": "3.15.2",
+      "macos_arm64": true,
+      "files": 30,
+      "all_release_wheel_sha256_and_blake2b_256_verified": true,
+      "pip_network": false,
+      "pip_require_hashes": true,
+      "fresh_venv_offline_install": "PASSED",
+      "pip_check": "PASSED",
+      "pydantic_metadata_requires": "pydantic-core==2.50.5",
+      "pydantic_core_file": "pydantic_core-2.50.5-cp315-cp315-macosx_11_0_arm64.whl",
+      "native_wheels": {
+        "cffi": "cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+        "cryptography": "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+        "pydantic-core": "pydantic_core-2.50.5-cp315-cp315-macosx_11_0_arm64.whl",
+        "rpds-py": "rpds_py-2026.6.3-cp315-cp315-macosx_11_0_arm64.whl"
+      },
+      "lock_sha256": "c9437c5c3d7ff8965532308db973520de9cb82e91aae883aecd107e8ca17a8f1",
+      "native_imports": [
+        "mcp",
+        "cffi",
+        "rpds",
+        "pydantic",
+        "pydantic_core",
+        "pypdf"
+      ],
+      "sdk_stdio_and_gateway_tests": {
+        "passed": 16,
+        "total": 16
+      },
+      "native_pypi_files": {
+        "cffi": {
+          "file": "cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/0c/75/2f5207ff6d1a613133b23a5203cc0c2a628313b5eb3974d7956ae3c57950/cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+          "sha256": "2ae64be792b8966f2c69538199728b290e34726562896df1e5dc8ffd8d8188e8",
+          "blake2b_256": "0c752f5207ff6d1a613133b23a5203cc0c2a628313b5eb3974d7956ae3c57950"
+        },
+        "cryptography": {
+          "file": "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e5/56/d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5/cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl",
+          "sha256": "fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb",
+          "blake2b_256": "e556d194340cc4a57535e82e1bee9e89667ac4b7c13b5d3f59686deae3094dd5"
+        },
+        "pydantic-core": {
+          "file": "pydantic_core-2.50.5-cp315-cp315-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/ac/29/2cc2423f489d4526825d2371d047de505760260462eb72d838fc5e934aca/pydantic_core-2.50.5-cp315-cp315-macosx_11_0_arm64.whl",
+          "sha256": "e93587aaa5660536b9188686e8fe0544b577ec57d896d424b5b2118b151a6845",
+          "blake2b_256": "ac292cc2423f489d4526825d2371d047de505760260462eb72d838fc5e934aca"
+        },
+        "rpds-py": {
+          "file": "rpds_py-2026.6.3-cp315-cp315-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c3/63/e7b3a1a5358dd32c930a1062d8e15b67fd6e8922e81df9e91706d66ee5c8/rpds_py-2026.6.3-cp315-cp315-macosx_11_0_arm64.whl",
+          "sha256": "2f7c26fbc5acd2522b95d4177fe4710ffd8e9b20529e703ffbf8db4d93903f05",
+          "blake2b_256": "c363e7b3a1a5358dd32c930a1062d8e15b67fd6e8922e81df9e91706d66ee5c8"
+        }
+      },
+      "distribution_scope": "verified_release_candidate",
+      "release_manifest": "configs/wheelhouses/macos-arm64-cp315.json",
+      "all_manifest_rows_match_upstream": true
+    }
+  ],
+  "original_constraints_attempt": {
+    "pydantic_version": "2.13.5",
+    "pydantic_core_version": "2.46.5",
+    "planned_files": 30,
+    "verified_files": 29,
+    "missing_files": [
+      "pydantic"
+    ],
+    "browser_warning": "Suspicious / not commonly downloaded",
+    "fresh_venv": {
+      "python": "3.14.7",
+      "offline": true,
+      "pip_exit": 1,
+      "diagnostic": [
+        "ERROR: Could not find a version that satisfies the requirement pydantic==2.13.5 (from versions: none)",
+        "ERROR: No matching distribution found for pydantic==2.13.5"
+      ]
+    },
+    "original_wheelhouse_shippable": false
+  },
+  "build_only_setuptools": {
+    "version": "84.2.1",
+    "source": "https://pypi.org/project/setuptools/84.2.1/#setuptools-84.2.1-py3-none-any.whl",
+    "published_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "actual_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "original_upstream_verified": true
+  },
+  "package_pages": [
+    "https://pypi.org/project/pydantic/2.14.4/",
+    "https://pypi.org/project/pydantic-core/2.50.5/",
+    "https://pypi.org/project/cffi/2.1.1/",
+    "https://pypi.org/project/rpds-py/2026.6.3/"
+  ]
+}

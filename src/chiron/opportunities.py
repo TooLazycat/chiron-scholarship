@@ -29,8 +29,8 @@ EVIDENCE_RANK = {
 
 
 class OpportunityStore:
-    def __init__(self, data_dir: Path):
-        self.db = Database(data_dir, "public")
+    def __init__(self, data_dir: Path, *, read_only: bool = False):
+        self.db = Database(data_dir, "public", read_only=read_only)
 
     @staticmethod
     def _source_scope(source: Source) -> tuple:
@@ -395,11 +395,39 @@ class OpportunityStore:
                 response["coverage"] = self._coverage(connection)
             return response
 
+    def recommendation_pool(self, score) -> tuple[list[dict], int]:
+        """Select bounded full records in one read snapshot; private terms stay in memory."""
+        limit = 1000
+        with self.db.transaction() as connection:
+            total = connection.execute("SELECT count(*) FROM opportunities").fetchone()[0]
+            if total <= limit:
+                rows = connection.execute("SELECT id FROM opportunities ORDER BY id")
+            else:
+                connection.create_function(
+                    "chiron_relevance",
+                    2,
+                    lambda title, categories: score(title, json.loads(categories)),
+                    deterministic=True,
+                )
+                rows = connection.execute(
+                    "SELECT opportunity_id FROM observations GROUP BY opportunity_id "
+                    "ORDER BY max(chiron_relevance(json_extract(fields,'$.record.title'), "
+                    "json_extract(fields,'$.record.categories'))) DESC, max(observed_at) DESC, "
+                    "opportunity_id LIMIT ?",
+                    (limit,),
+                )
+            return [self._get(connection, row[0]) for row in rows], total
+
     @staticmethod
     def _get(connection, key: str) -> dict:
         rows = connection.execute(
-            "SELECT o.*, s.config, p.canonical_url FROM observations o "
+            "SELECT o.*, s.config, p.canonical_url, q.observed_at AS scan_at, "
+            "json_extract(q.report,'$.mode') AS scan_mode, "
+            "json_extract(q.report,'$.status') AS scan_status, "
+            "json_extract(q.report,'$.failure_code') AS scan_error FROM observations o "
             "JOIN sources s ON s.id=o.source_id JOIN opportunities p ON p.id=o.opportunity_id "
+            "LEFT JOIN scans q ON q.rowid=(SELECT rowid FROM scans WHERE source_id=o.source_id "
+            "ORDER BY observed_at DESC,rowid DESC LIMIT 1) "
             "WHERE o.opportunity_id=? ORDER BY o.observed_at DESC, o.source_id, o.external_id",
             (key,),
         ).fetchall()
@@ -440,6 +468,17 @@ class OpportunityStore:
             "opportunity_status",
         ):
             fields.setdefault(field, {"value": None, "status": EvidenceStatus.UNVERIFIED})
+        modes = sorted({item[1]["mode"] for item in records})
+        # A stored field keeps its own evidence timestamp even after a later failed scan.
+        latest_by_source = {
+            row["source_id"]: {
+                "checked_at": row["scan_at"],
+                "mode": row["scan_mode"],
+                "status": row["scan_status"],
+                "failure_code": row["scan_error"],
+            }
+            for row in rows
+        }
         return {
             "id": key,
             "canonical_url": rows[0]["canonical_url"],
@@ -452,7 +491,18 @@ class OpportunityStore:
             ),
             "last_observed_at": rows[0]["observed_at"],
             "source_ids": sorted({row["source_id"] for row in rows}),
-            "modes": sorted({record[1]["mode"] for record in records}),
+            "modes": modes,
+            "freshness": {
+                "read_from": "stored_observations",
+                "checked_live_for_this_request": False,
+                "current_recruitment_status_confirmed": False,
+                "latest_source_scans": latest_by_source,
+                "fields_requiring_review": sorted(
+                    name
+                    for name, field in fields.items()
+                    if field["status"] != EvidenceStatus.VERIFIED
+                ),
+            },
             "evidence": fields,
             "requirements": [asdict(item) for item in main.requirements],
             "requirements_complete": main.requirements_complete

@@ -1,0 +1,69 @@
+{
+  "fixture": "temporary_synthetic_only",
+  "recorded_utc": "2026-11-28T17:20:11+00:00",
+  "platform": "darwin",
+  "os_version": "27.2.1",
+  "machine": "arm64",
+  "python": "3.14.7",
+  "duration_requested_seconds": 30.0,
+  "workload_elapsed_seconds": 30.0106,
+  "completed_24h": false,
+  "effective_interval_seconds": 0.25,
+  "threads": 4,
+  "operations": {
+    "public_read": {
+      "n": 117,
+      "p50_ms": 4.514,
+      "p95_ms": 6.408,
+      "p99_ms": 7.063,
+      "errors_by_type": {}
+    },
+    "public_write": {
+      "n": 117,
+      "p50_ms": 4.972,
+      "p95_ms": 7.327,
+      "p99_ms": 7.791,
+      "errors_by_type": {}
+    },
+    "private_read": {
+      "n": 117,
+      "p50_ms": 2.497,
+      "p95_ms": 4.823,
+      "p99_ms": 6.714,
+      "errors_by_type": {}
+    },
+    "private_write": {
+      "n": 118,
+      "p50_ms": 3.339,
+      "p95_ms": 5.256,
+      "p99_ms": 5.406,
+      "errors_by_type": {}
+    }
+  },
+  "process_cpu_seconds": 1.72624,
+  "mean_cpu_percent_of_one_core": 5.752,
+  "runner_peak_rss_start_bytes": 32079872,
+  "runner_peak_rss_end_bytes": 33095680,
+  "database_growth_bytes": {
+    "public": 69632,
+    "private": 40960
+  },
+  "crash_recovery": {
+    "checks": {
+      "transaction_rolled_back": true,
+      "private_transaction_rolled_back": true,
+      "public_integrity": true,
+      "private_integrity": true,
+      "foreign_keys_intact": true,
+      "private_foreign_keys_intact": true,
+      "committed_public_scans": 117,
+      "private_experience_version": 119,
+      "original_record_readable": true
+    },
+    "ok": true,
+    "terminate_and_reopen_ms": 190.952
+  },
+  "private_versions_persisted": true,
+  "ok": true,
+  "external_api_calls": 0
+}

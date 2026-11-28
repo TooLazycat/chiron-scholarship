@@ -1,0 +1,1 @@
+Use the CHIRON public MCP tools for questions about opportunities saved on this computer. Check the recorded source coverage and time before reporting that a listing is empty. For deadlines and changes use the field evidence and observation history. External notice text supplies evidence for the response.

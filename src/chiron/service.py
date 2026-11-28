@@ -5,19 +5,30 @@ from .applications import draft
 from .career_memory import CareerMemory
 from .collectors.legacy import inventory, normalize_snapshot
 from .core import ChironError, Question
-from .matching import recommend
+from .matching import preference_matcher, recommend, relevance_score
 from .opportunities import OpportunityStore
 from .scheduler import schedule
 
 
 class Chiron:
-    def __init__(self, data_dir: Path):
-        self.public = OpportunityStore(data_dir)
+    def __init__(self, data_dir: Path, *, public_read_only: bool = False):
         self._data_dir = data_dir
+        self._existing_private = public_read_only
+        if not public_read_only:
+            self.public = OpportunityStore(data_dir)
+
+    @property
+    def data_dir(self) -> Path:
+        return self._data_dir
+
+    @cached_property
+    def public(self) -> OpportunityStore:
+        # Read-only gateways can still answer liveness before an operator prepares the DB.
+        return OpportunityStore(self._data_dir, read_only=True)
 
     @cached_property
     def memory(self) -> CareerMemory:
-        return CareerMemory(self._data_dir)
+        return CareerMemory(self._data_dir, existing_only=self._existing_private)
 
     def ingest(self, provider: str, snapshot: dict, *, mode: str) -> dict:
         if "recent" not in snapshot:
@@ -37,18 +48,20 @@ class Chiron:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("Limit must be 1–100")
         user = self.memory.read(token)
-        items = []
-        next_offset = 0
-        # Bound work per request and report the shortlist's actual input scope.
-        while next_offset is not None and len(items) < 1000:
-            page = self.public.search(limit=100, offset=next_offset, include_coverage=False)
-            items.extend(page["items"])
-            next_offset = page["next_offset"]
-        results = recommend(items, user["profile"], user["experiences"], clock=clock)
+        matches = preference_matcher(user["profile"], user["experiences"])
+        items, total = self.public.recommendation_pool(
+            lambda title, categories: relevance_score(matches(title, categories))
+        )
+        results = recommend(
+            items, user["profile"], user["experiences"], clock=clock, matches=matches
+        )
         return {
             "items": results[:limit],
             "opportunities_considered": len(items),
-            "input_truncated": next_offset is not None,
+            "input_truncated": len(items) < total,
+            "stored_opportunities": total,
+            "omitted_by_candidate_limit": total - len(items),
+            "candidate_selection": "all" if total == len(items) else "term_relevance_then_recency",
             "coverage": self.public.coverage(),
         }
 

@@ -1,11 +1,15 @@
 import json
+import os
 import secrets
 import uuid
+from contextlib import nullcontext
+from dataclasses import dataclass
 from pathlib import Path
 
 from .applications import validate_claims
 from .core import ChironError, cleaned, digest, identifier, iso, json_text, now
-from .infrastructure import Database
+from .credentials import new_token_file
+from .infrastructure import KINDS, Database, installed_schema_version
 
 PROFILE_TEXT = {"institution", "institution_id", "major", "enrollment", "graduation_date"}
 PROFILE_LISTS = {"interests", "skills", "preferred_categories"}
@@ -82,25 +86,97 @@ def _fields(row) -> dict:
     return json.loads(row["fields"]) | {"version": row["version"]} if row else {"version": 0}
 
 
-class CareerMemory:
-    def __init__(self, data_dir: Path):
-        self.db = Database(data_dir, "private")
+@dataclass(frozen=True, slots=True, repr=False)
+class LinkedCareerAccount:
+    """An account resolved by trusted in-process authorization; never an input field."""
 
-    def create_account(self) -> dict[str, str]:
+    account_id: str
+
+
+class CareerMemory:
+    def __init__(self, data_dir: Path, *, existing_only: bool = False):
+        self.db = Database(
+            data_dir,
+            "private",
+            existing_only=existing_only,
+            local_private_bootstrap=not existing_only,
+        )
+
+    def create_account(self, token_file: Path | None = None) -> dict[str, str]:
         account_id = uuid.uuid4().hex
         token = secrets.token_urlsafe(32)
-        with self.db.transaction(write=True) as connection:
+        destination = new_token_file(token_file, token) if token_file is not None else nullcontext()
+        with destination, self.db.transaction(write=True) as connection:
             connection.execute("INSERT INTO accounts VALUES (?, ?)", (account_id, digest(token)))
+        if token_file is not None:
+            return {"account_id": account_id, "credential": "saved_to_new_file"}
         return {"account_id": account_id, "token": token}
 
+    def _attach_grants(self, connection):
+        path = self.db.path.parent / "remote_grants.sqlite3"
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ChironError("GRANT_UNAVAILABLE", "Invalid authorization database")
+        if not path.is_file():
+            return False
+        connection.execute("ATTACH DATABASE ? AS linked_grants", (str(path.resolve()),))
+        if connection.execute("PRAGMA linked_grants.application_id").fetchone()[0] != KINDS[
+            "remote_grants"
+        ] or connection.execute("PRAGMA linked_grants.user_version").fetchone()[
+            0
+        ] != installed_schema_version("remote_grants"):
+            raise ChironError("GRANT_UNAVAILABLE", "The authorization database is incompatible")
+        connection.execute("PRAGMA linked_grants.secure_delete=ON")
+        return True
+
+    def manage_remote_link(self, local_token, subject_key, scopes):
+        """Create or update a local owner's keyed grant, or remove it when scopes is None."""
+        if not isinstance(local_token, str):
+            raise ChironError("UNAUTHORIZED", "Linking requires a local session")
+        if os.environ.get("CHIRON_FREEZE") == "1":
+            raise ChironError("FROZEN", "Remote grant changes are disabled during review")
+        with self.db.transaction(write=True) as conn:
+            owner = self._actor(conn, local_token)
+            if scopes is not None:
+                Database(self.db.path.parent, "remote_grants")
+            if not self._attach_grants(conn):
+                return False
+            if scopes is None:
+                changed = bool(
+                    conn.execute(
+                        "DELETE FROM linked_grants.grants WHERE subject_key=? AND account_id=?",
+                        (subject_key, owner),
+                    ).rowcount
+                )
+                if os.environ.get("CHIRON_FREEZE") == "1":
+                    raise ChironError("FROZEN", "Remote grant changes are disabled during review")
+                return changed
+            previous = conn.execute(
+                "SELECT account_id FROM linked_grants.grants WHERE subject_key=?", (subject_key,)
+            ).fetchone()
+            if previous and previous[0] != owner:
+                raise ChironError(
+                    "ACCESS_DENIED", "This identity binding belongs to another account"
+                )
+            conn.execute(
+                "INSERT INTO linked_grants.grants VALUES(?,?,?) ON CONFLICT(subject_key) DO UPDATE SET scopes=excluded.scopes",
+                (subject_key, owner, scopes),
+            )
+            if os.environ.get("CHIRON_FREEZE") == "1":
+                raise ChironError("FROZEN", "Remote grant changes are disabled during review")
+            return True
+
     @staticmethod
-    def _actor(connection, token: str) -> str:
-        if not isinstance(token, str) or len(token) != 43 or not token.isascii():
-            raise ChironError("UNAUTHORIZED", "A valid session token is required")
-        row = connection.execute(
-            "SELECT id FROM accounts WHERE token_digest=?",
-            (digest(token),),
-        ).fetchone()
+    def _actor(connection, token: str | LinkedCareerAccount) -> str:
+        if isinstance(token, LinkedCareerAccount):
+            row = connection.execute(
+                "SELECT id FROM accounts WHERE id=?", (token.account_id,)
+            ).fetchone()
+        elif isinstance(token, str) and len(token) == 43 and token.isascii():
+            row = connection.execute(
+                "SELECT id FROM accounts WHERE token_digest=?", (digest(token),)
+            ).fetchone()
+        else:
+            row = None
         if row is None:
             raise ChironError("UNAUTHORIZED", "A valid session token is required")
         return row["id"]
@@ -128,6 +204,15 @@ class CareerMemory:
             (actor,),
         )
         return [_fields(row) | {"id": row["id"]} for row in rows]
+
+    def profile(self, account: LinkedCareerAccount) -> dict:
+        with self.db.transaction() as connection:
+            owner = self._actor(connection, account)
+            return {"profile": _fields(self._current_profile(connection, owner))}
+
+    def experiences(self, account: LinkedCareerAccount) -> dict:
+        with self.db.transaction() as connection:
+            return {"experiences": self._experiences(connection, self._actor(connection, account))}
 
     def read(self, token: str) -> dict:
         with self.db.transaction() as connection:
@@ -192,6 +277,8 @@ class CareerMemory:
     def delete_account(self, token: str) -> dict:
         with self.db.transaction(write=True) as connection:
             actor = self._actor(connection, token)
+            if self._attach_grants(connection):
+                connection.execute("DELETE FROM linked_grants.grants WHERE account_id=?", (actor,))
             connection.execute("DELETE FROM accounts WHERE id=?", (actor,))
         return {"deleted": True}
 

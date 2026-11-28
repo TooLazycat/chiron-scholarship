@@ -1,0 +1,136 @@
+{
+  "checked_at_utc": "2026-11-28T12:48:45+00:00",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "sdk": "1.30.0",
+  "archived_public_021": {
+    "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "probe_python": "3.14.7",
+    "sdk": "1.30.0",
+    "server_version": "0.2.1rc1",
+    "protocol": "2025-11-25",
+    "mode": "installed_public_stdio_with_dated_sample",
+    "stored_records": 218,
+    "process_spawn_through_initialize": {
+      "n": 5,
+      "median_ms": 450.239,
+      "p95_nearest_rank_ms": 470.206
+    },
+    "korean_search_three_results": {
+      "n": 25,
+      "median_ms": 13.089,
+      "p95_nearest_rank_ms": 14.454
+    },
+    "peak_server_child_rss_bytes": 74022912,
+    "paid_api_calls": 0
+  },
+  "remeasured_021": {
+    "public": {
+      "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "probe_python": "3.14.7",
+      "sdk": "1.30.0",
+      "server_version": "0.2.1rc1",
+      "protocol": "2025-11-25",
+      "mode": "installed_public_stdio_with_dated_sample",
+      "stored_records": 218,
+      "process_spawn_through_initialize": {
+        "n": 5,
+        "median_ms": 285.081,
+        "p95_nearest_rank_ms": 344.448
+      },
+      "korean_search_three_results": {
+        "n": 25,
+        "median_ms": 8.395,
+        "p95_nearest_rank_ms": 10.448
+      },
+      "peak_server_child_rss_bytes": 73957376,
+      "paid_api_calls": 0
+    },
+    "personal": {
+      "observed_at_utc": "2026-11-28T12:47:51+00:00",
+      "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7",
+      "server_version": "0.2.1rc1",
+      "protocol": "2025-11-25",
+      "transport": "real installed stdio",
+      "synthetic_accounts": 1,
+      "stored_opportunities": 218,
+      "requested_items": 3,
+      "server_processes": 5,
+      "calls_per_process": 5,
+      "warmup_per_process": "one get_profile after initialize",
+      "samples": 25,
+      "median_ms": 31.896,
+      "p95_nearest_rank_ms": 33.29,
+      "all_calls_validated": true,
+      "paid_api_calls": 0,
+      "model_turns": 0
+    }
+  },
+  "candidate_022": {
+    "public": {
+      "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "probe_python": "3.14.7",
+      "sdk": "1.30.0",
+      "server_version": "0.2.2rc1",
+      "protocol": "2025-11-25",
+      "mode": "installed_public_stdio_with_dated_sample",
+      "stored_records": 218,
+      "process_spawn_through_initialize": {
+        "n": 5,
+        "median_ms": 282.088,
+        "p95_nearest_rank_ms": 298.422
+      },
+      "korean_search_three_results": {
+        "n": 25,
+        "median_ms": 8.36,
+        "p95_nearest_rank_ms": 9.044
+      },
+      "peak_server_child_rss_bytes": 74039296,
+      "paid_api_calls": 0
+    },
+    "personal": {
+      "observed_at_utc": "2026-11-28T12:47:55+00:00",
+      "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7",
+      "server_version": "0.2.2rc1",
+      "protocol": "2025-11-25",
+      "transport": "real installed stdio",
+      "synthetic_accounts": 1,
+      "stored_opportunities": 218,
+      "requested_items": 3,
+      "server_processes": 5,
+      "calls_per_process": 5,
+      "warmup_per_process": "one get_profile after initialize",
+      "samples": 25,
+      "median_ms": 32.739,
+      "p95_nearest_rank_ms": 35.414,
+      "all_calls_validated": true,
+      "paid_api_calls": 0,
+      "model_turns": 0
+    }
+  },
+  "relative_change_percent_from_remeasured_021": {
+    "init_median_ms": -1.05,
+    "init_p95_ms": -13.36,
+    "search_median_ms": -0.42,
+    "search_p95_ms": -13.44,
+    "peak_server_child_rss_bytes": 0.11,
+    "recommend_median_ms": 2.64,
+    "recommend_p95_ms": 6.38
+  },
+  "scope": "One Mac, five real stdio child processes and 25 validated calls per task. Query measurements follow a get_coverage or get_profile warmup in each process. Peak RSS uses RUSAGE_CHILDREN; values are not multi-host estimates.",
+  "installed_artifacts": {
+    "0.2.1rc1": {
+      "wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+      "kit_lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8"
+    },
+    "0.2.2rc1": {
+      "wheel_sha256": "a804e0acca1a6687579b5d17de1c17a7d7475a9bfac8779db5ef554cdd91d779",
+      "kit_lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255"
+    }
+  }
+}

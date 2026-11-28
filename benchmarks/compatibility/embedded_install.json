@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-11-28T11:42:41+00:00",
+  "system": "Darwin",
+  "os_version": "27.2.1",
+  "architecture": "arm64",
+  "profile": "mcp",
+  "archive_commit": "5c2eec9e571f2861f44281b6013afea36449649c",
+  "tested_archive_sha256": "ebf920cafffe210d213b5695cddb8af9d086148263537fa97a492931086bb297",
+  "tested_wheel_sha256": "60cf0276b304d37e1a0515eee29caf887ba65ba01b11418c481b898f8349966f",
+  "method": "New temporary home, project, installation prefix and data directory for each interpreter. Used the installer files from the tested ZIP with --offline and the expected archive SHA-256. No external wheelhouse argument. Parsed the three project client configurations, ran the installed public MCP doctor, and repeated installation of the same archive.",
+  "scope": "macOS Apple Silicon. Client configuration was verified in isolated test profiles. Protocol calls used the SDK over local stdio.",
+  "runs": [
+    {
+      "python": "3.12.16",
+      "detected_kit": "macos-arm64-cp312",
+      "locked_dependency_wheels": 30,
+      "lock_sha256": "0ff548885d1ad17864a2ecb5d198b2846ae9ec148a83f25b6d745e19a1133233",
+      "managed_install": "passed",
+      "registered_project_configs": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
+      "stable_python_matches_all_configs": true,
+      "isolated_python_argument": true,
+      "unrelated_claude_entry_preserved": true,
+      "private_database_created": false,
+      "public_db_schema": 6,
+      "public_db_integrity": "ok",
+      "stored_unique_opportunities": 218,
+      "public_id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "stdio": {
+        "server": "chiron-mcp",
+        "version": "0.2.1rc1",
+        "protocol": "2025-11-25",
+        "available": [
+          "get_coverage",
+          "get_opportunity",
+          "get_opportunity_evidence",
+          "get_opportunity_history",
+          "get_source_status",
+          "list_sources",
+          "search_opportunities"
+        ],
+        "called": [
+          "get_coverage",
+          "get_opportunity",
+          "get_opportunity_evidence",
+          "get_opportunity_history",
+          "get_source_status",
+          "list_sources",
+          "search_opportunities"
+        ],
+        "initialized_sessions": 2,
+        "reconnected": true,
+        "same_notice_after_reconnect": true,
+        "public_only": true
+      },
+      "identical_reinstallation_reuses_generation": true
+    },
+    {
+      "python": "3.14.7",
+      "detected_kit": "macos-arm64-cp314",
+      "locked_dependency_wheels": 30,
+      "lock_sha256": "ad5e3a27c144e174a0b725b53a44d7fb1f3bc5f41aa86612ebd79ec092fc5df8",
+      "managed_install": "passed",
+      "registered_project_configs": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
+      "stable_python_matches_all_configs": true,
+      "isolated_python_argument": true,
+      "unrelated_claude_entry_preserved": true,
+      "private_database_created": false,
+      "public_db_schema": 6,
+      "public_db_integrity": "ok",
+      "stored_unique_opportunities": 218,
+      "public_id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "stdio": {
+        "server": "chiron-mcp",
+        "version": "0.2.1rc1",
+        "protocol": "2025-11-25",
+        "available": [
+          "get_coverage",
+          "get_opportunity",
+          "get_opportunity_evidence",
+          "get_opportunity_history",
+          "get_source_status",
+          "list_sources",
+          "search_opportunities"
+        ],
+        "called": [
+          "get_coverage",
+          "get_opportunity",
+          "get_opportunity_evidence",
+          "get_opportunity_history",
+          "get_source_status",
+          "list_sources",
+          "search_opportunities"
+        ],
+        "initialized_sessions": 2,
+        "reconnected": true,
+        "same_notice_after_reconnect": true,
+        "public_only": true
+      },
+      "identical_reinstallation_reuses_generation": true
+    },
+    {
+      "python": "3.15.2",
+      "detected_kit": "macos-arm64-cp315",
+      "locked_dependency_wheels": 30,
+      "lock_sha256": "c9437c5c3d7ff8965532308db973520de9cb82e91aae883aecd107e8ca17a8f1",
+      "managed_install": "passed",
+      "registered_project_configs": [
+        "codex",
+        "claude",
+        "gemini"
+      ],
+      "stable_python_matches_all_configs": true,
+      "isolated_python_argument": true,
+      "unrelated_claude_entry_preserved": true,
+      "private_database_created": false,
+      "public_db_schema": 6,
+      "public_db_integrity": "ok",
+      "stored_unique_opportunities": 218,
+      "public_id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "stdio": {
+        "server": "chiron-mcp",
+        "version": "0.2.1rc1",
+        "protocol": "2025-11-25",
+        "available": [
+          "get_coverage",
+          "get_opportunity",
+          "get_opportunity_evidence",
+          "get_opportunity_history",
+          "get_source_status",
+          "list_sources",
+          "search_opportunities"
+        ],
+        "called": [
+          "get_coverage",
+          "get_opportunity",
+          "get_opportunity_evidence",
+          "get_opportunity_history",
+          "get_source_status",
+          "list_sources",
+          "search_opportunities"
+        ],
+        "initialized_sessions": 2,
+        "reconnected": true,
+        "same_notice_after_reconnect": true,
+        "public_only": true
+      },
+      "identical_reinstallation_reuses_generation": true
+    }
+  ]
+}

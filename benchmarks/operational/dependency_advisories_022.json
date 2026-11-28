@@ -1,0 +1,350 @@
+{
+  "database": "https://github.com/pypa/advisory-database",
+  "revision": "483e840b197034936ec87c81da21e3e4d88b0c45",
+  "method": "PyPI version membership and PEP 440 ecosystem ranges for release wheel pins",
+  "wheel_inventory": "configs/release-sbom.cdx.json",
+  "packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "anyio",
+      "version": "4.15.1",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-4023": "OUTSIDE_RANGES",
+        "PYSEC-2026-4024": "OUTSIDE_RANGES",
+        "PYSEC-2026-4025": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2022-42986": "OUTSIDE_RANGES",
+        "PYSEC-2023-135": "OUTSIDE_RANGES",
+        "PYSEC-2024-230": "OUTSIDE_RANGES",
+        "PYSEC-2026-4320": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "click",
+      "version": "8.5.0",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-2132": "WITHDRAWN"
+      }
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2017-8": "OUTSIDE_RANGES",
+        "PYSEC-2018-52": "OUTSIDE_RANGES",
+        "PYSEC-2021-62": "OUTSIDE_RANGES",
+        "PYSEC-2021-63": "OUTSIDE_RANGES",
+        "PYSEC-2023-11": "OUTSIDE_RANGES",
+        "PYSEC-2023-112": "OUTSIDE_RANGES",
+        "PYSEC-2023-254": "OUTSIDE_RANGES",
+        "PYSEC-2024-225": "OUTSIDE_RANGES",
+        "PYSEC-2026-1283": "OUTSIDE_RANGES",
+        "PYSEC-2026-1284": "OUTSIDE_RANGES",
+        "PYSEC-2026-1285": "OUTSIDE_RANGES",
+        "PYSEC-2026-2141": "OUTSIDE_RANGES",
+        "PYSEC-2026-35": "OUTSIDE_RANGES",
+        "PYSEC-2026-3552": "OUTSIDE_RANGES",
+        "PYSEC-2026-3553": "OUTSIDE_RANGES",
+        "PYSEC-2026-3554": "OUTSIDE_RANGES",
+        "PYSEC-2026-36": "OUTSIDE_RANGES",
+        "PYSEC-2026-800": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-348": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2022-183": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2024-60": "OUTSIDE_RANGES",
+        "PYSEC-2026-215": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "mcp",
+      "version": "1.30.0",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-1616": "OUTSIDE_RANGES",
+        "PYSEC-2026-1617": "OUTSIDE_RANGES",
+        "PYSEC-2026-1618": "OUTSIDE_RANGES",
+        "PYSEC-2026-3481": "OUTSIDE_RANGES",
+        "PYSEC-2026-3482": "OUTSIDE_RANGES",
+        "PYSEC-2026-3483": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2021-47": "OUTSIDE_RANGES",
+        "PYSEC-2026-1812": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.15.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2017-24": "OUTSIDE_RANGES",
+        "PYSEC-2022-202": "OUTSIDE_RANGES",
+        "PYSEC-2025-183": "OUTSIDE_RANGES",
+        "PYSEC-2026-120": "OUTSIDE_RANGES",
+        "PYSEC-2026-175": "OUTSIDE_RANGES",
+        "PYSEC-2026-176": "OUTSIDE_RANGES",
+        "PYSEC-2026-177": "OUTSIDE_RANGES",
+        "PYSEC-2026-178": "OUTSIDE_RANGES",
+        "PYSEC-2026-179": "OUTSIDE_RANGES",
+        "PYSEC-2026-1814": "OUTSIDE_RANGES",
+        "PYSEC-2026-4140": "OUTSIDE_RANGES",
+        "PYSEC-2026-4141": "OUTSIDE_RANGES",
+        "PYSEC-2026-4142": "OUTSIDE_RANGES",
+        "PYSEC-2026-4143": "OUTSIDE_RANGES",
+        "PYSEC-2026-4144": "OUTSIDE_RANGES",
+        "PYSEC-2026-4145": "OUTSIDE_RANGES",
+        "PYSEC-2026-4146": "OUTSIDE_RANGES",
+        "PYSEC-2026-4147": "OUTSIDE_RANGES",
+        "PYSEC-2026-4148": "OUTSIDE_RANGES",
+        "PYSEC-2026-4149": "OUTSIDE_RANGES",
+        "PYSEC-2026-4150": "OUTSIDE_RANGES",
+        "PYSEC-2026-4151": "OUTSIDE_RANGES",
+        "PYSEC-2026-4152": "OUTSIDE_RANGES",
+        "PYSEC-2026-4183": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "pypdf",
+      "version": "7.2.0",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-1827": "OUTSIDE_RANGES",
+        "PYSEC-2026-1828": "OUTSIDE_RANGES",
+        "PYSEC-2026-1829": "OUTSIDE_RANGES",
+        "PYSEC-2026-1830": "OUTSIDE_RANGES",
+        "PYSEC-2026-1831": "OUTSIDE_RANGES",
+        "PYSEC-2026-1832": "OUTSIDE_RANGES",
+        "PYSEC-2026-1833": "OUTSIDE_RANGES",
+        "PYSEC-2026-1834": "OUTSIDE_RANGES",
+        "PYSEC-2026-3004": "OUTSIDE_RANGES",
+        "PYSEC-2026-3005": "OUTSIDE_RANGES",
+        "PYSEC-2026-3006": "OUTSIDE_RANGES",
+        "PYSEC-2026-3007": "OUTSIDE_RANGES",
+        "PYSEC-2026-3008": "OUTSIDE_RANGES",
+        "PYSEC-2026-3009": "OUTSIDE_RANGES",
+        "PYSEC-2026-3010": "OUTSIDE_RANGES",
+        "PYSEC-2026-3011": "OUTSIDE_RANGES",
+        "PYSEC-2026-3012": "OUTSIDE_RANGES",
+        "PYSEC-2026-3013": "OUTSIDE_RANGES",
+        "PYSEC-2026-3014": "OUTSIDE_RANGES",
+        "PYSEC-2026-3015": "OUTSIDE_RANGES",
+        "PYSEC-2026-3016": "OUTSIDE_RANGES",
+        "PYSEC-2026-3017": "OUTSIDE_RANGES",
+        "PYSEC-2026-3018": "OUTSIDE_RANGES",
+        "PYSEC-2026-3019": "OUTSIDE_RANGES",
+        "PYSEC-2026-3020": "OUTSIDE_RANGES",
+        "PYSEC-2026-3021": "OUTSIDE_RANGES",
+        "PYSEC-2026-3022": "OUTSIDE_RANGES",
+        "PYSEC-2026-3023": "OUTSIDE_RANGES",
+        "PYSEC-2026-3024": "OUTSIDE_RANGES",
+        "PYSEC-2026-3025": "OUTSIDE_RANGES",
+        "PYSEC-2026-3026": "OUTSIDE_RANGES",
+        "PYSEC-2026-3027": "OUTSIDE_RANGES",
+        "PYSEC-2026-3610": "OUTSIDE_RANGES",
+        "PYSEC-2026-3611": "OUTSIDE_RANGES",
+        "PYSEC-2026-3612": "OUTSIDE_RANGES",
+        "PYSEC-2026-3613": "OUTSIDE_RANGES",
+        "PYSEC-2026-3655": "OUTSIDE_RANGES",
+        "PYSEC-2026-3656": "OUTSIDE_RANGES",
+        "PYSEC-2026-3910": "OUTSIDE_RANGES",
+        "PYSEC-2026-3911": "OUTSIDE_RANGES",
+        "PYSEC-2026-3912": "OUTSIDE_RANGES",
+        "PYSEC-2026-3913": "OUTSIDE_RANGES",
+        "PYSEC-2026-4153": "OUTSIDE_RANGES",
+        "PYSEC-2026-4154": "OUTSIDE_RANGES",
+        "PYSEC-2026-4155": "OUTSIDE_RANGES",
+        "PYSEC-2026-4156": "OUTSIDE_RANGES",
+        "PYSEC-2026-4157": "OUTSIDE_RANGES",
+        "PYSEC-2026-4158": "OUTSIDE_RANGES",
+        "PYSEC-2026-4159": "OUTSIDE_RANGES",
+        "PYSEC-2026-4160": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-2270": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2026-1850": "OUTSIDE_RANGES",
+        "PYSEC-2026-1851": "OUTSIDE_RANGES",
+        "PYSEC-2026-1852": "OUTSIDE_RANGES",
+        "PYSEC-2026-3036": "OUTSIDE_RANGES",
+        "PYSEC-2026-3037": "OUTSIDE_RANGES",
+        "PYSEC-2026-3038": "OUTSIDE_RANGES",
+        "PYSEC-2026-3039": "OUTSIDE_RANGES",
+        "PYSEC-2026-3040": "OUTSIDE_RANGES",
+        "PYSEC-2026-3041": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.5.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2023-48": "OUTSIDE_RANGES",
+        "PYSEC-2023-83": "OUTSIDE_RANGES",
+        "PYSEC-2026-161": "OUTSIDE_RANGES",
+        "PYSEC-2026-1941": "OUTSIDE_RANGES",
+        "PYSEC-2026-1942": "OUTSIDE_RANGES",
+        "PYSEC-2026-1943": "OUTSIDE_RANGES",
+        "PYSEC-2026-2280": "OUTSIDE_RANGES",
+        "PYSEC-2026-2281": "OUTSIDE_RANGES",
+        "PYSEC-2026-248": "OUTSIDE_RANGES",
+        "PYSEC-2026-249": "OUTSIDE_RANGES"
+      }
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "directory_present": false,
+      "records": {}
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "directory_present": true,
+      "records": {
+        "PYSEC-2020-150": "OUTSIDE_RANGES",
+        "PYSEC-2020-151": "OUTSIDE_RANGES"
+      }
+    }
+  ],
+  "packages_reviewed": 30,
+  "advisory_records": 134,
+  "range_results": {
+    "OUTSIDE_RANGES": 133,
+    "WITHDRAWN": 1
+  },
+  "previous_release_affected": [
+    {
+      "name": "certifi",
+      "version": "2026.7.22",
+      "id": "PYSEC-2026-4320"
+    }
+  ]
+}

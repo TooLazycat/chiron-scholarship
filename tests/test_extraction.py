@@ -430,12 +430,13 @@ class AttachmentFields(unittest.TestCase):
 
     @unittest.skipUnless(sys.platform == "darwin", "PDFKit on macOS")
     def test_native_pdf_page_text(self):
-        doc = parse_attachment(text_pdf(), filename="notice.pdf")
+        doc = parse_attachment(text_pdf(), filename="notice.pdf", pdf_backend="pdfkit")
         self.assertEqual(doc.lines[0].text, "Career information")
         self.assertEqual(doc.lines[0].locator, "PDF p1 line 1")
 
+    @patch("chiron.collectors.attachments.pdf_worker.installed_version", return_value=None)
     @patch("chiron.collectors.attachments.sys.platform", "linux")
-    def test_pdf_without_reader_has_explicit_status(self):
+    def test_pdf_without_reader_has_explicit_status(self, missing_dependency):
         with self.assertRaises(ChironError) as raised:
             parse_attachment(text_pdf(), filename="notice.pdf")
         self.assertEqual(raised.exception.code, "ATTACHMENT_UNSUPPORTED")

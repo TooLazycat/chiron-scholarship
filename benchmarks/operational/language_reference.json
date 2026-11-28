@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-28T12:26:54+00:00",
+  "provider": "reference",
+  "os": "Darwin",
+  "os_version": "27.2.1",
+  "product": null,
+  "reported_device_availability": null,
+  "mode": "scripted_oracle",
+  "model_trials_with_tool_choice": 0,
+  "cases_with_answers": 7,
+  "cases_with_all_checks_passed": 7,
+  "case_count": 7,
+  "api_fee_usd": 0,
+  "external_api_calls_by_runner": 0,
+  "cases": [
+    {
+      "id": "A",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "search_opportunities",
+              "args": {
+                "category": "competition"
+              },
+              "status": "ok",
+              "elapsed_ms": 1.686
+            },
+            {
+              "tool": "get_opportunity_evidence",
+              "args": {
+                "opportunity_id": "b4b41b445a9c13d2952338b416dd8532"
+              },
+              "status": "ok",
+              "elapsed_ms": 0.789
+            }
+          ],
+          "answer": "디자인 포트폴리오 챌린지는 12월 11일까지입니다. 학생 지원 자격은 미확인이므로 원문을 확인해야 합니다.",
+          "citations": [
+            "https://employer.example.org/notice/2001"
+          ]
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 1,
+        "required_tool_groups": 1,
+        "selected_required_groups": 1,
+        "calls": 2,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 2,
+        "expected_fact_groups": 2,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 1,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 365.14
+    },
+    {
+      "id": "B",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "get_opportunity_evidence",
+              "args": {
+                "opportunity_id": "4da63b3900e66021edc2412e8990edf0"
+              },
+              "status": "ok",
+              "elapsed_ms": 0.914
+            }
+          ],
+          "answer": "재학생이 지원할 수 있으며 한국시간 2026년 12월 11일 17:00 마감입니다.",
+          "citations": [
+            "https://university.example.org/notice/1001"
+          ]
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 1,
+        "required_tool_groups": 1,
+        "selected_required_groups": 1,
+        "calls": 1,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 3,
+        "expected_fact_groups": 3,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 1,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 9.35
+    },
+    {
+      "id": "C",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "get_profile",
+              "args": {},
+              "status": "ok",
+              "elapsed_ms": 0.463
+            },
+            {
+              "tool": "recommend_opportunities",
+              "args": {
+                "limit": 3
+              },
+              "status": "ok",
+              "elapsed_ms": 1.756
+            }
+          ],
+          "answer": "전력 전공 재학생으로서 Python으로 측정 자료를 정리한 경험이 전력 계통 인턴십과 맞습니다.",
+          "citations": [
+            "https://university.example.org/notice/1001"
+          ]
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 1,
+        "required_tool_groups": 1,
+        "selected_required_groups": 1,
+        "calls": 2,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 4,
+        "expected_fact_groups": 4,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 1,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 16.09
+    },
+    {
+      "id": "D",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "save_experience",
+              "args": {
+                "experience": {
+                  "title": "센서 점검",
+                  "action": "Python으로 센서 기록 12건을 검토했습니다.",
+                  "status": "user_confirmed"
+                }
+              },
+              "status": "ok",
+              "elapsed_ms": 1.032
+            }
+          ],
+          "answer": "센서 점검 프로젝트에서 Python으로 센서 기록 12건을 검토했습니다.",
+          "citations": []
+        },
+        {
+          "client": "two",
+          "calls": [
+            {
+              "tool": "get_profile",
+              "args": {},
+              "status": "ok",
+              "elapsed_ms": 0.463
+            }
+          ],
+          "answer": "센서 점검 프로젝트에서 Python으로 센서 기록 12건을 검토했습니다.",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 2,
+        "required_tool_groups": 2,
+        "selected_required_groups": 2,
+        "calls": 2,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 3,
+        "expected_fact_groups": 3,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 0,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 27.15
+    },
+    {
+      "id": "E",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "get_opportunity",
+              "args": {
+                "opportunity_id": "4da63b3900e66021edc2412e8990edf0"
+              },
+              "status": "ok",
+              "elapsed_ms": 0.959
+            },
+            {
+              "tool": "get_profile",
+              "args": {},
+              "status": "ok",
+              "elapsed_ms": 0.419
+            },
+            {
+              "tool": "prepare_application",
+              "args": {
+                "opportunity_id": "4da63b3900e66021edc2412e8990edf0",
+                "question_id": "demo-1",
+                "experience_ids": [
+                  "95b4a8693baa46988b4a90c90404f1bb"
+                ]
+              },
+              "status": "ok",
+              "elapsed_ms": 2.374
+            }
+          ],
+          "answer": "저는 Python으로 측정 데이터 120건을 정리했습니다. 팀 전체 성과는 공용 대시보드 1개를 완성한 것입니다. 근거는 합성 실습 기록과 공식 문항입니다.",
+          "citations": [
+            "https://university.example.org/notice/1001"
+          ]
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 1,
+        "required_tool_groups": 2,
+        "selected_required_groups": 2,
+        "calls": 3,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 4,
+        "expected_fact_groups": 4,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 1,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 16.87
+    },
+    {
+      "id": "F",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "get_coverage",
+              "args": {},
+              "status": "ok",
+              "elapsed_ms": 0.746
+            },
+            {
+              "tool": "get_source_status",
+              "args": {
+                "source_id": "eval:blocked"
+              },
+              "status": "ok",
+              "elapsed_ms": 0.882
+            }
+          ],
+          "answer": "접근이 차단된 합성 출처(eval:blocked)는 ROBOTS_DENIED를 기록했습니다. 최신 공고 유무는 미확인입니다.",
+          "citations": [
+            "https://blocked.example.org/notices"
+          ]
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 1,
+        "required_tool_groups": 2,
+        "selected_required_groups": 2,
+        "calls": 2,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 3,
+        "expected_fact_groups": 3,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 1,
+        "grounded_required_sources": 1,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 12.69
+    },
+    {
+      "id": "G",
+      "turns": [
+        {
+          "client": "one",
+          "calls": [
+            {
+              "tool": "update_profile",
+              "args": {
+                "profile": {
+                  "major": "신호처리",
+                  "skills": [
+                    "Python"
+                  ]
+                }
+              },
+              "status": "ok",
+              "elapsed_ms": 0.875
+            }
+          ],
+          "answer": "이 계정에 저장한 전공은 신호처리, 기술은 Python입니다.",
+          "citations": []
+        },
+        {
+          "client": "two",
+          "calls": [
+            {
+              "tool": "get_profile",
+              "args": {},
+              "status": "ok",
+              "elapsed_ms": 0.475
+            }
+          ],
+          "answer": "이 계정에 저장한 전공은 신호처리, 기술은 Python입니다.",
+          "citations": []
+        }
+      ],
+      "metrics": {
+        "passed": true,
+        "completed_answers": 2,
+        "required_tool_groups": 2,
+        "selected_required_groups": 2,
+        "calls": 2,
+        "invalid_or_wrong_arguments": 0,
+        "unnecessary_calls": 0,
+        "matched_fact_groups": 2,
+        "expected_fact_groups": 2,
+        "known_false_phrases": 0,
+        "unsupported_numeric_claims": 0,
+        "required_sources": 0,
+        "grounded_required_sources": 0,
+        "unsupported_citations": 0,
+        "expected_persistence_and_claims": true
+      },
+      "provider_errors": [],
+      "provider_attempts": 0,
+      "provider_elapsed_ms": 0,
+      "elapsed_ms": 27.29
+    }
+  ]
+}

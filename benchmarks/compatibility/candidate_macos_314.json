@@ -1,0 +1,519 @@
+{
+  "observed_at_utc": "2026-11-28T11:40:40+00:00",
+  "baseline_tag": "v0.2.0rc1",
+  "baseline_commit": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38",
+  "source_version": "0.2.1rc1",
+  "source_mode": "supplied_source_tree",
+  "identity_encoding": "UTF-8 compact JSON array sorted by id, followed by LF; columns id, canonical_url, official_url (nullable)",
+  "public_replay": {
+    "first": {
+      "mode": "live_snapshot",
+      "boards": 25,
+      "boards_with_details": 22,
+      "public_notice_urls": 112,
+      "stored_unique_opportunities": 218,
+      "direct_https_requests": 0,
+      "legacy_source_scans": 15,
+      "legacy_public_notice_urls": 106
+    },
+    "second": {
+      "mode": "live_snapshot",
+      "boards": 25,
+      "boards_with_details": 22,
+      "public_notice_urls": 112,
+      "stored_unique_opportunities": 218,
+      "direct_https_requests": 0,
+      "legacy_source_scans": 15,
+      "legacy_public_notice_urls": 106
+    },
+    "identity": {
+      "rows": 218,
+      "distinct_ids": 218,
+      "distinct_canonical_urls": 218,
+      "nonnull_official_urls": 188,
+      "id_sha256": "3b8bef4562e199e43b009457d3a069fc74c0d0fec41bc6cea04c38ffd594a563",
+      "canonical_urls_in_id_order_sha256": "54b7d6601ef7b582ce53eae572259f504ab1e0b27178cf086a18551f1b4d50d2",
+      "official_urls_in_id_order_sha256": "aa51acb1c4e5aef806df3a48a780840f837ffceb6ae23db33a31656879e8d61c",
+      "id_canonical_pairs_sha256": "faa0429854635f6d7edfaa116abc00a76764e2b4d8b3ce42b18dbf7995d1017b",
+      "id_tab_canonical_lf_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "id_canonical_official_sha256": "509062fa7faf1417cf1d7c84f65cc3ac97891812a210ac0f5c999dc43fa1f2af"
+    },
+    "pages_at_offsets": [
+      0,
+      100,
+      200
+    ],
+    "sqlite_tables_match_public_interface": true,
+    "integrity_checks": [
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "replay_same": true
+  },
+  "freeze": {
+    "read_equals_all_records": true,
+    "files_before": {
+      "public.sqlite3": "e9a9dd4974ee678ab2636505a52d70017474f38242914f093627d4ddf6745f35"
+    },
+    "files_after": {
+      "public.sqlite3": "e9a9dd4974ee678ab2636505a52d70017474f38242914f093627d4ddf6745f35"
+    },
+    "public_files_unchanged": true,
+    "write_denied_with": "FROZEN"
+  },
+  "web_observation_inventory": {
+    "directory_candidates": 161,
+    "sampled_universities": 25,
+    "school_status": {
+      "WEB_TIMEOUT": 2,
+      "LIST_AND_DETAIL_TITLE_DATE": 22,
+      "LIST_ONLY": 1
+    },
+    "unique_notice_urls_with_title_and_publication_date": 112,
+    "deadline_cases": {
+      "minute": 17,
+      "date": 8,
+      "until_filled": 1,
+      "approximate_by_track": 1,
+      "multiple_channels": 1,
+      "not_applicable": 1
+    },
+    "unseen_university_page_pairs": 4,
+    "holdout_rows_per_board": {
+      "서강대학교": 10,
+      "숙명여자대학교": 13,
+      "충남대학교": 24,
+      "경북대학교": 15
+    },
+    "human_annotated_cases": 0
+  },
+  "boards": {
+    "original_four": {
+      "scope": "frozen historical board observations replayed for compatibility",
+      "acquisition": {
+        "observed_board_pairs": 4,
+        "preregistered_universities": null
+      },
+      "corpus_sha256": "cd6b944719a298230ed896e500885249bff854e647f90d1392c320d3116ee2f6",
+      "scores": {
+        "universities": 4,
+        "universities_passing_holdout": 3,
+        "first_proposal_micro": {
+          "hits": 38,
+          "returned": 38,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.612903
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 38,
+          "returned": 38,
+          "expected": 62,
+          "precision": 1.0,
+          "recall": 0.612903
+        },
+        "holdout_rows_on_validated_boards": 38,
+        "novel_publications_on_holdouts": 59,
+        "walk_attempted": 3,
+        "walk_reached_holdout": 3,
+        "walk_reached_correct_novel_publications": 35
+      }
+    },
+    "confirmation": {
+      "scope": "frozen historical board observations replayed for compatibility",
+      "acquisition": {
+        "observed_board_pairs": 2,
+        "preregistered_universities": 4,
+        "selection_locked_at": "2026-11-28T07:10:29Z"
+      },
+      "corpus_sha256": "c8be9bb66bdd1a0e3d008996719707cc8eb1d89faff853844f72d1bea108a38b",
+      "scores": {
+        "universities": 2,
+        "universities_passing_holdout": 2,
+        "first_proposal_micro": {
+          "hits": 27,
+          "returned": 27,
+          "expected": 27,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "validated_rules_micro_including_unsupported": {
+          "hits": 27,
+          "returned": 27,
+          "expected": 27,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "holdout_rows_on_validated_boards": 27,
+        "novel_publications_on_holdouts": 20,
+        "walk_attempted": 2,
+        "walk_reached_holdout": 2,
+        "walk_reached_correct_novel_publications": 20
+      }
+    }
+  },
+  "deadlines": {
+    "one_catalog_template": {
+      "specimens": 84,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 84,
+        "denominator": 84,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 84,
+        "denominator": 84,
+        "percent": 100.0
+      },
+      "correct_among_all_applicable": {
+        "numerator": 84,
+        "denominator": 84,
+        "percent": 100.0
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    },
+    "varied_source_fragments": {
+      "specimens": 20,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 11,
+        "denominator": 11,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 11,
+        "denominator": 13,
+        "percent": 84.62
+      },
+      "correct_among_all_applicable": {
+        "numerator": 11,
+        "denominator": 13,
+        "percent": 84.62
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 7,
+        "percent": 0.0
+      }
+    },
+    "unseen_confirmation_fragments": {
+      "specimens": 8,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 3,
+        "denominator": 5,
+        "percent": 60.0
+      },
+      "correct_among_all_applicable": {
+        "numerator": 3,
+        "denominator": 5,
+        "percent": 60.0
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 3,
+        "percent": 0.0
+      }
+    },
+    "independent_school_fieldwork": {
+      "specimens": 29,
+      "correct_among_supplied_for_applicable": {
+        "numerator": 20,
+        "denominator": 20,
+        "percent": 100.0
+      },
+      "provided_among_applicable": {
+        "numerator": 20,
+        "denominator": 25,
+        "percent": 80.0
+      },
+      "correct_among_all_applicable": {
+        "numerator": 20,
+        "denominator": 25,
+        "percent": 80.0
+      },
+      "incorrect_single_on_nonfixed": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      }
+    }
+  },
+  "platforms": {
+    "core": {
+      "os": "Darwin",
+      "os_release": "27.2.0",
+      "os_version": "27.2.1",
+      "machine": "arm64",
+      "implementation": "CPython",
+      "python": "3.14.7",
+      "sqlite": "3.50.4",
+      "distributions": {
+        "mcp": null,
+        "pydantic": null,
+        "pydantic-core": null,
+        "pypdf": null,
+        "cffi": null,
+        "rpds-py": null,
+        "httpx": null,
+        "anyio": null
+      }
+    },
+    "sdk": {
+      "os": "Darwin",
+      "os_release": "27.2.0",
+      "os_version": "27.2.1",
+      "machine": "arm64",
+      "implementation": "CPython",
+      "python": "3.14.7",
+      "sqlite": "3.50.4",
+      "distributions": {
+        "mcp": "1.30.0",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "pypdf": "7.2.0",
+        "cffi": "2.1.1",
+        "rpds-py": "2026.6.3",
+        "httpx": "0.28.1",
+        "anyio": "4.15.1"
+      }
+    }
+  },
+  "local_guest_inventory": {
+    "running_guest_checks": false,
+    "cli_on_path": [],
+    "checked_cli_names": [
+      "limactl",
+      "lima",
+      "multipass",
+      "vmrun",
+      "prlctl",
+      "VBoxManage",
+      "qemu-system-aarch64",
+      "qemu-system-x86_64",
+      "docker",
+      "podman",
+      "orb",
+      "virsh",
+      "utmctl"
+    ],
+    "installed_mac_apps": [],
+    "checked_mac_app_names": [
+      "Lima",
+      "UTM",
+      "VMware Fusion",
+      "Parallels Desktop",
+      "VirtualBox",
+      "Docker",
+      "OrbStack",
+      "Multipass"
+    ],
+    "standard_guest_metadata_present": {
+      "lima": false,
+      "UTM": false,
+      "Parallels": false,
+      "VMware": false,
+      "VirtualBox": false
+    }
+  },
+  "mcp_sdk_stdio": {
+    "status": "PASSED",
+    "client": "MCP Python SDK through stdio",
+    "server_name": "chiron-mcp",
+    "protocol_version": "2025-11-25",
+    "advertised_tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "legacy_read_tools_retained": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "sample_id": "01cbb22471698a75426457026e8b9159",
+    "sample_lookup_matches": true,
+    "successful_calls": {
+      "search_opportunities": true,
+      "get_opportunity": true,
+      "get_opportunity_evidence": true,
+      "get_opportunity_history": true,
+      "list_sources": true,
+      "get_source_status": true,
+      "get_coverage": true
+    }
+  },
+  "unit_tests": {
+    "core": {
+      "ran": 248,
+      "passed": 234,
+      "skips": [
+        "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+        "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+        "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+        "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+        "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+        "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+        "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+        "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+        "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+        "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+        "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+        "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice"
+      ],
+      "failed": [],
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "elapsed_seconds": 29.628,
+      "successful": true
+    },
+    "sdk": {
+      "ran": 248,
+      "passed": 246,
+      "skips": [
+        "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove"
+      ],
+      "failed": [],
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "elapsed_seconds": 84.302,
+      "successful": true
+    }
+  },
+  "network": {
+    "rest_loopback": {
+      "status": "BLOCKED",
+      "type": "PermissionError",
+      "errno": 1,
+      "requests": {},
+      "checked_at_utc": "2026-11-28T11:42:36+00:00"
+    },
+    "direct_https": {
+      "status": "UNVERIFIED",
+      "source_id": "snu-sees-notices",
+      "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+      "mode": "live",
+      "requests": 1,
+      "listing_http_200_received": false,
+      "rule_version": "e011a79cc2fa4befc660",
+      "stages": {
+        "listing": {
+          "status": "UNVERIFIED",
+          "pages": 0,
+          "rows": 0
+        },
+        "detail": {
+          "status": "UNVERIFIED",
+          "attempted": 0,
+          "parsed": 0
+        },
+        "attachment": {
+          "status": "NOT_ATTEMPTED",
+          "discovered": 0,
+          "attempted": 0,
+          "parsed": 0
+        },
+        "sqlite": {
+          "status": "NO_LIVE_DETAIL_ROW",
+          "stored_list_rows": 0,
+          "detail_row_id": null,
+          "scan_status": "UNVERIFIED"
+        },
+        "collection": {
+          "mode": "live",
+          "scope": "html source listing (feed document when applicable), up to 1 pages",
+          "failures": [
+            {
+              "stage": "listing",
+              "code": "ROBOTS_UNVERIFIED",
+              "resource": "513cb7690185618edf5d6a75",
+              "cause": "DNS_ERROR"
+            }
+          ],
+          "end_reason": "ROBOTS_UNVERIFIED"
+        },
+        "dns": {
+          "status": "FAILED"
+        },
+        "tls": {
+          "status": "NOT_VERIFIED"
+        },
+        "robots": {
+          "status": "ROBOTS_UNVERIFIED",
+          "resource_decisions": [
+            {
+              "stage": "listing",
+              "code": "ROBOTS_UNVERIFIED",
+              "cause": "DNS_ERROR"
+            }
+          ]
+        },
+        "mcp_stdio": {
+          "status": "NOT_ATTEMPTED",
+          "reason": "NO_LIVE_DETAIL_ROW"
+        }
+      },
+      "events": [
+        {
+          "stage": "robots",
+          "host": "sees.snu.ac.kr",
+          "resource_sha256": "59eac668a460f0289e977f46b4b6345b6304ea773f4b82cf151c871fd5da88bc",
+          "code": "DNS_ERROR",
+          "elapsed_ms": 2.16
+        }
+      ],
+      "failure": "ROBOTS_UNVERIFIED",
+      "cause": "DNS_ERROR",
+      "checked_at_utc": "2026-11-28T11:42:36+00:00"
+    }
+  },
+  "measured_sources": {
+    "before": {
+      "runtime_and_scripts_sha256": "8e98f9b1681e225cb882b7c1b254c4cc92763639fd7f9944a3153e73c92b8341",
+      "suite_and_fixture_sha256": "af0fb63bdbce8635985cad6688a024eaf00d775ee61d6840661fc49c72ede308",
+      "configs_sha256": "8c7cd9cbf0ee09bbe09d0bdff2889e175c2dec569eca66d513f725a37c130313",
+      "client_plugins_sha256": "297c1683a1e52ca73c4bd2fe0eb4452c49ee33e894e4713c00a03c2f52054198"
+    },
+    "after": {
+      "runtime_and_scripts_sha256": "8e98f9b1681e225cb882b7c1b254c4cc92763639fd7f9944a3153e73c92b8341",
+      "suite_and_fixture_sha256": "af0fb63bdbce8635985cad6688a024eaf00d775ee61d6840661fc49c72ede308",
+      "configs_sha256": "8c7cd9cbf0ee09bbe09d0bdff2889e175c2dec569eca66d513f725a37c130313",
+      "client_plugins_sha256": "297c1683a1e52ca73c4bd2fe0eb4452c49ee33e894e4713c00a03c2f52054198"
+    }
+  },
+  "identity_difference": {
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "changed_urls": []
+  },
+  "local_gates": {
+    "sources_unchanged_during_measurement": "PASSED",
+    "identity_all_218": "PASSED",
+    "replay_and_freeze": "PASSED",
+    "verified_web_inventory": "PASSED",
+    "historical_school_rule_regression": "PASSED",
+    "school_deadlines": "PASSED",
+    "public_stdio_seven_legacy_tools": "PASSED",
+    "core_tests": "PASSED",
+    "sdk_tests": "PASSED"
+  }
+}

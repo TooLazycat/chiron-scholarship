@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "measured_at": "2026-11-28T12:35:06.709833+00:00",
+  "mode": "offline_replay_of_dated_live_observations",
+  "bundle_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+  "field_panel_sha256": "34c4ab687a1a7f52418aee765fa01969cf0d4345d1c822f81e274fb21bf7ceab",
+  "field_reference_sha256": "783ef34dae30e9c847652bc6af4b661efc1667d2d1259859e6ea66825d3b164c",
+  "projection_js_sha256": "364e251ed0433447fce92e42ec70467a9c2e57c6c55cbfb0c13d775159dc4fbe",
+  "importer_sha256": "4930185a58e31fd088fe59f1cd711822d328c66a04a37303381cd0928c31e7d3",
+  "core_extraction_sha256": "b16ad6323c0db4c5cf5c66dcd782bfd25109d1487643a1795017a9772b21a883",
+  "public_sources": 21,
+  "new_recruitment_records": 134,
+  "checked_from": "2026-11-28T12:13:52.668000+00:00",
+  "checked_through": "2026-11-28T12:23:01.374000+00:00",
+  "route_counts": {
+    "inha_public_notice_mcp": 9,
+    "official_web_reader": 2,
+    "opportunity_radar_mcp": 123
+  },
+  "category_counts": {
+    "competition": 2,
+    "education": 15,
+    "external_activity": 9,
+    "internship": 15,
+    "job": 89,
+    "scholarship": 1,
+    "startup": 2,
+    "supporter": 1
+  },
+  "field_status_counts": {
+    "deadline_at:UNVERIFIED": 56,
+    "deadline_at:VERIFIED": 78,
+    "eligibility:PARTIAL": 73,
+    "eligibility:UNVERIFIED": 61,
+    "opportunity_status:UNVERIFIED": 134,
+    "organizer:UNVERIFIED": 134,
+    "published_at:UNVERIFIED": 134,
+    "recruitment_excerpt:PARTIAL": 114,
+    "starts_at:UNVERIFIED": 134,
+    "title:VERIFIED": 134
+  },
+  "deadline_precision_counts": {
+    "date": 39,
+    "datetime": 39
+  },
+  "original_sample_records": 218,
+  "first_import": {
+    "mode": "live_snapshot",
+    "input_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+    "bundle_records": 134,
+    "existing_preserved": 0,
+    "inserted": 134,
+    "public_opportunities_before": 218,
+    "public_opportunities_after": 352,
+    "network_requests": 0
+  },
+  "repeat_import": {
+    "mode": "live_snapshot",
+    "input_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+    "bundle_records": 134,
+    "existing_preserved": 134,
+    "inserted": 0,
+    "public_opportunities_before": 352,
+    "public_opportunities_after": 352,
+    "network_requests": 0
+  },
+  "original_detail_and_history_sha256": {
+    "before": "1c5e5c39c120af778a615a1808ffa8bf95ddfe4b9653b3d862fbcb550a1a48fd",
+    "after": "1c5e5c39c120af778a615a1808ffa8bf95ddfe4b9653b3d862fbcb550a1a48fd",
+    "after_repeat": "1c5e5c39c120af778a615a1808ffa8bf95ddfe4b9653b3d862fbcb550a1a48fd"
+  },
+  "sqlite_integrity": "ok",
+  "sqlite_fk_violations": 0,
+  "written_private_database": false,
+  "panel_deadline": {
+    "reference_fixed": 6,
+    "returned": 3,
+    "same_korean_date": 3,
+    "insufficient_to_adjudicate": 3,
+    "fixed_returned_on_insufficient": 0,
+    "exact_value_and_precision": 1,
+    "outside_individual_scope": 1,
+    "reference_conditional": 1,
+    "false_fixed_on_conditional": 0,
+    "detail_unavailable": 1
+  },
+  "panel_excerpt_agreement": {
+    "second_read_excerpts": 14,
+    "matching_second_read_excerpts": 14,
+    "records_with_second_read_excerpts": 7,
+    "recruitment_span_checked": 6,
+    "recruitment_span_matching": 6,
+    "deadline_span_checked": 4,
+    "deadline_span_matching": 4,
+    "eligibility_span_checked": 4,
+    "eligibility_span_matching": 4
+  },
+  "panel_predictions": [
+    {
+      "source_id": "gojobs",
+      "reference_state": "fixed",
+      "predicted_deadline": "2026-12-03",
+      "predicted_precision": "date",
+      "present_in_release": true
+    },
+    {
+      "source_id": "job-alio",
+      "reference_state": "fixed",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": true
+    },
+    {
+      "source_id": "khnp",
+      "reference_state": "insufficient_evidence",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": true
+    },
+    {
+      "source_id": "koen",
+      "reference_state": "fixed",
+      "predicted_deadline": "2026-07-28",
+      "predicted_precision": "date",
+      "present_in_release": true
+    },
+    {
+      "source_id": "komipo",
+      "reference_state": "insufficient_evidence",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": false
+    },
+    {
+      "source_id": "sesac",
+      "reference_state": "fixed",
+      "predicted_deadline": "2026-12-08",
+      "predicted_precision": "date",
+      "present_in_release": true
+    },
+    {
+      "source_id": "seoul-ai-hub",
+      "reference_state": "outside_individual_scope",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": false
+    },
+    {
+      "source_id": "sk-careers",
+      "reference_state": "fixed",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": false
+    },
+    {
+      "source_id": "doosan-careers",
+      "reference_state": "conditional",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": true
+    },
+    {
+      "source_id": "inha-international",
+      "reference_state": "fixed",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": true
+    },
+    {
+      "source_id": "inha-scholarship",
+      "reference_state": "detail_unavailable",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": false
+    },
+    {
+      "source_id": "inha-ctlt",
+      "reference_state": "insufficient_evidence",
+      "predicted_deadline": null,
+      "predicted_precision": null,
+      "present_in_release": false
+    }
+  ]
+}

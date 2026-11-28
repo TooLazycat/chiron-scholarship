@@ -1,0 +1,77 @@
+{
+  "measured_at": "2026-11-28T12:21:16.452152+00:00",
+  "mode": "synthetic_isolated_worker_and_factory",
+  "python": "3.14.7",
+  "checks_sha256": "3b8158e5e8b7ffea82efa0117ff2599e49b46bd5c1e4e6fbc41b23e851592a83",
+  "implementation_sha256": {
+    "collection_repair.py": "48d301b068848d2b8ed4b5b9ee12c2cd34c77376d816875fd9cf70b2691cc18d",
+    "collection_jobs.py": "1119fef3ebb6940479d9799a11aa4391aaeece8cd490fb587fc90530492867db",
+    "collectors/runtime.py": "3a95f7bf3e79fa0c5d5c5f5d05aed4aa0734d742da517946b2645950ecd382ce",
+    "collectors/discovery.py": "b57e0e3ef6661e1c21a8526e1112c9d2320cb8d0012497d2f22c637f7054ad80",
+    "collectors/factory.py": "869f5108d85bf40b41be037df7b136ec9ea302fc735191a32ae1fca19c4b1c15"
+  },
+  "total": 12,
+  "passed": 3,
+  "cases": [
+    {
+      "case": "test_explicit_rolling_deadline_replaces_former_fixed_deadline",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_genuinely_unpublished_fields_are_not_required",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_html_link_next_and_original_page_pair",
+      "outcome": "error",
+      "observed": "chiron.core.ChironError: A distinct published next page or operator-provided holdout is required"
+    },
+    {
+      "case": "test_lone_novel_row_cannot_approve_unattended_rule",
+      "outcome": "fail",
+      "observed": "AssertionError: True is not false"
+    },
+    {
+      "case": "test_missing_board_marker_leaves_previous_rule_active",
+      "outcome": "fail",
+      "observed": "AssertionError: 'activated' != 'failed'"
+    },
+    {
+      "case": "test_off_board_link_next_cannot_expand_scope",
+      "outcome": "pass",
+      "observed": null
+    },
+    {
+      "case": "test_recollection_detects_disappearing_pagination",
+      "outcome": "fail",
+      "observed": "AssertionError: 'recollected' != 'failed'"
+    },
+    {
+      "case": "test_recollection_rejects_stale_pinned_rows_on_second_page",
+      "outcome": "fail",
+      "observed": "AssertionError: 'recollected' != 'failed'"
+    },
+    {
+      "case": "test_repair_preserves_explicit_detail_and_attachment_boundaries",
+      "outcome": "fail",
+      "observed": "AssertionError: Tuples differ: (None, None) != ('#notice', 0)"
+    },
+    {
+      "case": "test_selected_representation_itself_must_reach_holdout",
+      "outcome": "fail",
+      "observed": "AssertionError: Tuples differ: (1, 2) != (2, 4)"
+    },
+    {
+      "case": "test_source_field_loss_on_same_checked_notice_stays_unconfirmed",
+      "outcome": "fail",
+      "observed": "AssertionError: 'recollected' != 'failed'"
+    },
+    {
+      "case": "test_zero_detail_budget_cannot_prove_recollection",
+      "outcome": "fail",
+      "observed": "AssertionError: 'recollected' != 'failed'"
+    }
+  ]
+}

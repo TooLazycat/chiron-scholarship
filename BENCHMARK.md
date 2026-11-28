@@ -1,5 +1,28 @@
 # CHIRON 성능평가
 
+## v0.2.2rc2
+
+이전 CI의 44개 학교별 측정 행을 대조하고, 수정에 사용한 상세 3건과 중부대 목록 두 쪽을 재현했습니다. 같은 독립 대학 5곳의 공식 원문 발췌에서는 두 버전 모두 마감 제공 3/4, 반환값 정확 3/4, 자격 제공 2/4, 반환값 정확 1/2였습니다. M1의 직접 요청은 DNS에서 멈춰 파이프라인을 완주한 학교가 기존 0/10, 신규 0/5였습니다. 같은 장비의 전체 제품 시험은 실행 339개, 통과 337개, 생략 2개, 실패 0개였습니다. [수집과 실기 원본](verification/rc2/README.md), [비교 방법](benchmarks/hardening_022/INDEPENDENT-EVALUATION.md)
+
+## v0.2.2rc1
+
+이전 커밋과 후보에서 같은 218건의 ID, URL, 근거와 이력을 대조합니다. 신규 모집 공고, 미사용 대학 10곳, 과거 페이지 재생, 합성 복구, 모델 호출은 각 표본의 분모와 수집 방식을 명시했습니다. [릴리스 비교표](docs/RELEASE-0.2.2.md), [기준 재현](benchmarks/operational/BASELINE.md), [수집기 평가](docs/collector-evaluation-022.md), [신규 공고](docs/LIVE-COLLECTION.md), [운영 부하](docs/OPERATIONS.md)
+
+## v0.2.1rc1
+
+| 지표 | v0.2.0rc1 독립 재실행 | v0.2.1rc1 |
+| --- | --- | --- |
+| 공개 표본의 ID와 대표 URL | 218쌍 | 동일한 218쌍. 공식 상세 URL이 별도로 있는 188건과 미기록 30건도 동일 |
+| 기존 사전 선정 대학 4곳에서 규칙 검증 | 1/4 | 같은 4곳에서 2/4. 보완에 쓰지 않은 새로운 대학에 대한 측정은 남음 |
+| 위 학교에서 확보한 목록의 실제 공고 재현 | 17/27 | 27/27. 추가 페이지의 공고도 20/20 발견 |
+| 고정 마감일 25건 | 제공 20/25, 제공한 날짜 20/20 정확 | 동일. 별도 외부 표본은 3/5 |
+| 표본 DB에서 근거와 함께 제공한 마감 | 7/218 | 10/218. 세 건의 자격 관련 조건도 부분 근거로 추가 |
+| 직접 HTTPS 및 실제 REST 소켓 | 직접 상세, loopback 수신 미확인 | 서울대 1회 시도에서 robots의 DNS 실패. REST bind는 EPERM. 두 항목 모두 미검증 |
+
+2026년 11월 28일 운영 중인 기존 수집 MCP에 프로그램으로 접속해 인하대 전기전자공학부와 한국지능정보사회진흥원 목록 및 상세를 1건씩 읽었습니다. 수집기가 반환한 본문은 각각 852자와 1,499자이며, 빈 DB에 응답을 반영한 후 CHIRON MCP로 두 공고와 근거를 다시 조회했습니다. 218건 배포 표본에는 추가하지 않았습니다. [커넥터별 조회 근거와 확인 시각](benchmarks/compatibility/connected_sources.json)
+
+유료 모델이나 API 호출 없이 측정했습니다. 설치, 초기화와 검색 속도, 프로세스 메모리 및 실기 범위는 [릴리스 보고서](docs/RELEASE-0.2.1.md)에 있습니다. [이전 버전 재실행](benchmarks/compatibility/baseline_v020rc1.json), [수집기 측정](benchmarks/compatibility/collection_021.json), [필드와 이력 대조](benchmarks/compatibility/sample_fields_021.json), [실제 네트워크 진단](benchmarks/compatibility/direct_probe.json)
+
 ## v0.2.0rc1
 
 | 측정 단위 | 기존 경로 | RC 최종 측정 |

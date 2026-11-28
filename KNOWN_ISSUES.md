@@ -1,5 +1,19 @@
 # 남은 검증과 한계
 
+## v0.2.2rc2
+
+- 독립 표본에서 공고 전체의 마감이 없는 글에 개별 프로그램의 마감을 붙였습니다. 마감 제공률과 반환값 정확도는 각각 3/4로, 목표 85%와 98%에 미달했습니다. 지원 자격의 제공은 2/4였고 반환한 2개 중 1개가 정확했습니다. [독립 평가 자료](benchmarks/hardening_022/INDEPENDENT-EVALUATION.md)
+- 이 Mac의 개발 세션에서는 대학 15곳의 직접 요청이 DNS에서 멈췄습니다. Windows 데스크톱에서 목록, 상세, SQLite 저장, MCP 조회를 이어서 확인할 예정입니다. [실제 요청 결과](verification/rc2/README.md)
+- Windows 및 Ubuntu 실기, 24시간 운영, 실제 자연어 모델은 아직 시험하지 못했습니다. Mac의 Claude Code와 Gemini CLI는 실행 파일을 찾지 못했습니다. [검증표](docs/TESTING-MATRIX.md)
+
+## v0.2.2rc1 초기 로컬 환경 기록
+
+- 현재 실행 환경은 대학 도메인 DNS와 TCP 수신을 차단합니다. 공인 TLS, HTTP MCP 실제 수신, REST 소켓 및 대학 직접 HTTPS 완주는 별도 환경의 게이트입니다. [게이트별 결과](docs/RELEASE-0.2.2.md)
+- 자격, 마감, 모집 중 여부는 공고별 원문과 확인 시각에 따라 다릅니다. 키워드 추천은 1,000개 초과 입력에서 최종 평가를 받지 못한 공고 수를 제공합니다. [공고와 근거](docs/LIVE-COLLECTION.md)
+- 운영 OAuth 동의와 갱신, 실제 Windows 11과 Ubuntu, 9개 제품별 자연어 도구 선택, 24시간 연속 운영이 남았습니다. [호환성](docs/TESTING-MATRIX.md), [자연어 평가](docs/NATURAL-LANGUAGE-EVALUATION.md), [운영](docs/OPERATIONS.md)
+
+v0.2.1rc1의 운영체제별 차단 원인, 실제 클라이언트 검증, Python 버전과 원격 연결 상태는 [호환성 매트릭스](docs/TESTING-MATRIX.md)에 기록합니다. Windows 11 x64 ACL, 네이티브 파일 잠금 및 프록시/TLS, Ubuntu에서의 설치, 실서비스 상세/첨부 수집과 loopback REST 응답은 해당 환경의 로그가 남아야 완료됩니다. 구형 HWP, OCR과 교외 공개 본문의 외부 재배포 권리도 후속 확인 대상입니다.
+
 | 항목 | 확인한 범위와 남은 일 |
 | --- | --- |
 | 직접 네트워크 및 운영 | 작업 셸에서 공개 호스트 이름 해석과 loopback 바인딩이 거부됐습니다. 실제 MCP stdio, 로컬 WSGI 요청, 공개 웹 열람과 캡처 재생은 각각 검증했습니다. 자체 HTTPS와 REST 소켓이 허용된 환경에서 `scripts/verify_environment.py`와 실제 게시판의 목록 및 상세 조회를 실행해야 합니다. |

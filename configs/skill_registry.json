@@ -4,9 +4,9 @@
     "origin": "https://github.com/modelcontextprotocol/python-sdk",
     "maintainer": "Model Context Protocol",
     "version": "1.30.0",
-    "commit": null,
+    "commit": "8c2fa6eabacde869d75568e33b9d466b58c2f512",
     "license": "MIT",
-    "purpose": "표준 stdio MCP 프로토콜과 도구 스키마 재사용",
+    "purpose": "기존 stdio와 선택형 Streamable HTTP 전송의 공통 도구 구현",
     "modules": [
       "gateway",
       "legacy-bridge"
@@ -14,11 +14,17 @@
     "dependencies": [
       "requirements-mcp-macos.txt"
     ],
-    "tests": "독립 SDK 클라이언트 초기화, 공개 및 개인 도구 호출, 두 기존 서버의 레지스트리 호출",
-    "security_review": "stdio 기본 사용, 관리자 도구 미노출 및 계정 교차 조회 테스트",
+    "tests": "공개 도구 7개, stdio/HTTP 동등성, ASGI/SDK 재접속. 네이티브 TCP 결과는 별도 기록.",
+    "security_review": "공개 DB 읽기 전용. 보호 경로의 서명, audience, 도구별 권한을 매 요청에 확인.",
     "state": "active",
     "replacement": "integrations/mcp_server.py와 integrations/legacy_client.py의 SDK 경계 교체",
-    "verified_on": "2026-11-28"
+    "verified_on": "2026-11-28",
+    "capabilities": [
+      "mcp-transport"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/mcp/1.30.0/"
+    ]
   },
   {
     "name": "Inha Public Notice",
@@ -139,8 +145,8 @@
       "extraction"
     ],
     "dependencies": [],
-    "tests": "릴리스와 라이선스 확인. 이 핀의 CHIRON 첨부 시험은 미실행.",
-    "security_review": "압축 해제 및 처리 비용을 제한한 별도 프로세스가 필요합니다. OCR과 실제 PDF 호환성은 별도 평가 대상입니다.",
+    "tests": "공식 wheel SHA-256을 대조하고 새 환경에서 한국어 텍스트 PDF와 문서 파서를 시험했습니다. 별도 자율 설치는 운영 정책 검토 대상입니다.",
+    "security_review": "선택 패키지는 별도 프로세스에서 입력과 시간 한도를 적용합니다. 스캔 OCR, 암호화 문서, Windows 네이티브 구동은 검증 범위를 확인하세요.",
     "state": "REVIEWED",
     "replacement": "내장 첨부 경로의 지원 범위를 사용하고 근거가 부족하면 부분 확인 상태로 반환합니다."
   },
@@ -308,6 +314,38 @@
     "verification_sources": [
       "https://pypi.org/project/pyhwp/0.1b15/",
       "https://github.com/mete0r/pyhwp"
+    ]
+  },
+  {
+    "name": "PyJWT",
+    "origin": "https://github.com/jpadilla/pyjwt",
+    "maintainer": "PyJWT maintainers",
+    "version": "2.15.1",
+    "commit": "7d5ef55e42ce42221f58dc49943e92ccad1fa66a",
+    "license": "MIT",
+    "purpose": "요청별 OAuth 접근 토큰의 서명과 클레임 확인",
+    "modules": [
+      "remote-authentication"
+    ],
+    "dependencies": [
+      "cryptography==50.0.2"
+    ],
+    "tests": "합성 키로 서명, 발급자, 대상, 유효시간과 다중 계정 접근을 검사합니다.",
+    "security_review": "운영자 고정 공개키와 RS256만 사용합니다. 개인 정보와 토큰을 외부 서비스에 보내지 않습니다.",
+    "state": "ACTIVE",
+    "replacement": "RemoteAuth 경계의 토큰 검증기와 공개키 정책 교체",
+    "verified_on": "2026-11-28",
+    "capabilities": [
+      "remote-authorization"
+    ],
+    "permissions": [
+      "in-process signature verification"
+    ],
+    "documentation": [
+      "https://pyjwt.readthedocs.io/en/stable/"
+    ],
+    "verification_sources": [
+      "https://pypi.org/project/PyJWT/2.15.1/"
     ]
   }
 ]
