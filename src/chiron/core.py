@@ -167,11 +167,11 @@ class Source:
             identifier(self.institution_id)
         if type(self.enabled) is not bool or type(self.official) is not bool:
             raise ValueError("Source flags must be Boolean")
-        for field in ("approved_hosts", "navigation_query_keys"):
-            values = getattr(self, field)
+        for field_name in ("approved_hosts", "navigation_query_keys"):
+            values = getattr(self, field_name)
             if not isinstance(values, (list, tuple)):
-                raise ValueError(f"{field} must be a list or tuple")
-            object.__setattr__(self, field, tuple(values))
+                raise ValueError(f"{field_name} must be a list or tuple")
+            object.__setattr__(self, field_name, tuple(values))
         for key in self.navigation_query_keys:
             identifier(key)
         for host in self.approved_hosts:

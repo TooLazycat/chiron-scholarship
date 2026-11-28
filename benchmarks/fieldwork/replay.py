@@ -12,7 +12,16 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
 from benchmarks.fieldwork.verify import audit, load  # noqa: E402
-from chiron.core import ChironError, Evidence, EvidenceStatus, Health, Record, Scan, Source, digest  # noqa: E402
+from chiron.core import (  # noqa: E402
+    ChironError,
+    Evidence,
+    EvidenceStatus,
+    Health,
+    Record,
+    Scan,
+    Source,
+    digest,
+)
 from chiron.directory import UniversityDirectory  # noqa: E402
 from chiron.opportunities import OpportunityStore  # noqa: E402
 
