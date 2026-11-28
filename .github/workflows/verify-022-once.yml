@@ -1,0 +1,65 @@
+name: CHIRON v0.2.2rc1 native verification
+run-name: One approved native and live-collection check
+"on":
+  push:
+    branches: ["verify/v0.2.2rc1-native-20261129"]
+    paths: [".github/workflows/verify-022-once.yml"]
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  native:
+    if: github.event.repository.private && github.run_attempt == 1
+    name: Protocol / ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, arch: x64}
+          - {runner: macos-15, arch: arm64}
+          - {runner: windows-2025, arch: x64}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+          architecture: ${{ matrix.arch }}
+      - id: prepare
+        name: Verify frozen input hashes
+        run: python verification/validate.py prepare
+      - name: Clean managed core install and 218 public IDs
+        run: python verification/validate.py core
+      - name: REST listener over native TCP
+        if: always() && steps.prepare.outcome == 'success'
+        run: python verification/validate.py rest
+      - name: Clean managed MCP SDK installation
+        if: always() && steps.prepare.outcome == 'success'
+        run: python verification/validate.py mcp
+      - name: Two stdio and two Streamable HTTP sessions
+        if: always() && steps.prepare.outcome == 'success'
+        run: python verification/validate.py wire
+      - name: Seoul National University live chain
+        if: always() && steps.prepare.outcome == 'success' && matrix.runner == 'ubuntu-24.04'
+        run: python verification/validate.py snu
+  universities:
+    if: github.event.repository.private && github.run_attempt == 1
+    name: Live HTML / 10 preregistered universities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+      - name: Verify inputs and prepare the release collector
+        run: python verification/validate.py prepare
+      - name: Measure homepage discovery and independently labelled details
+        run: python verification/validate.py schools
