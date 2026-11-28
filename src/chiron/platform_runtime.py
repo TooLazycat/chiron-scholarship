@@ -1,9 +1,23 @@
-"""Resolve the one user-owned data directory for CLI and MCP, independent of client cwd."""
+"""Resolve per-platform application data and the native public HTTPS trust configuration."""
 
 import os
+import ssl
 import sys
 from collections.abc import Mapping
 from pathlib import Path, PurePath
+
+
+def public_tls_context() -> ssl.SSLContext:
+    context = ssl.create_default_context()
+    if sys.platform != "darwin" or "SSL_CERT_FILE" in os.environ or "SSL_CERT_DIR" in os.environ:
+        return context
+    defaults = ssl.get_default_verify_paths()
+    # A capath can load certificates lazily; preserve it even if the current count is zero.
+    if not (defaults.cafile or defaults.capath or context.cert_store_stats()["x509_ca"]):
+        system_bundle = Path("/etc/ssl/cert.pem")
+        if system_bundle.is_file():
+            context.load_verify_locations(cafile=str(system_bundle))
+    return context
 
 
 def platform_directory(
