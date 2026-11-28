@@ -1,5 +1,5 @@
 {
-  "observed_at_utc": "2026-11-28T11:29:50+00:00",
+  "observed_at_utc": "2026-11-28T11:36:49+00:00",
   "baseline_tag": "v0.2.0rc1",
   "baseline_commit": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38",
   "source_version": "0.2.0rc1",
@@ -371,7 +371,7 @@
       "failed": [],
       "expected_failures": 0,
       "unexpected_successes": 0,
-      "elapsed_seconds": 6.172,
+      "elapsed_seconds": 1.792,
       "successful": true
     },
     "sdk": {
@@ -381,7 +381,7 @@
       "failed": [],
       "expected_failures": 0,
       "unexpected_successes": 0,
-      "elapsed_seconds": 9.561,
+      "elapsed_seconds": 2.996,
       "successful": true
     }
   },
@@ -401,12 +401,16 @@
   },
   "measured_sources": {
     "before": {
-      "runtime_and_scripts_sha256": "ec8aeb232e87b80a91d533303d3172caed6db8b9fd28c05998351db4f95f1ac8",
-      "suite_and_fixture_sha256": "cce9bf7597a4af7d1c553badf07295be5f95f0723d72d941822a693dfb800e97"
+      "runtime_and_scripts_sha256": "e43a86dd10ccb7e87962b28c26f181949c53f078ae3be66e78205f672a4eeb14",
+      "suite_and_fixture_sha256": "cce9bf7597a4af7d1c553badf07295be5f95f0723d72d941822a693dfb800e97",
+      "configs_sha256": "358819a69572769c16ed51983dab935414b5bed5a4a3604a1fab7407b411bcbc",
+      "client_plugins_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
     },
     "after": {
-      "runtime_and_scripts_sha256": "ec8aeb232e87b80a91d533303d3172caed6db8b9fd28c05998351db4f95f1ac8",
-      "suite_and_fixture_sha256": "cce9bf7597a4af7d1c553badf07295be5f95f0723d72d941822a693dfb800e97"
+      "runtime_and_scripts_sha256": "e43a86dd10ccb7e87962b28c26f181949c53f078ae3be66e78205f672a4eeb14",
+      "suite_and_fixture_sha256": "cce9bf7597a4af7d1c553badf07295be5f95f0723d72d941822a693dfb800e97",
+      "configs_sha256": "358819a69572769c16ed51983dab935414b5bed5a4a3604a1fab7407b411bcbc",
+      "client_plugins_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
     }
   },
   "identity_difference": {
@@ -415,6 +419,7 @@
     "changed_urls": []
   },
   "local_gates": {
+    "sources_unchanged_during_measurement": "PASSED",
     "identity_all_218": "PASSED",
     "replay_and_freeze": "PASSED",
     "verified_web_inventory": "PASSED",

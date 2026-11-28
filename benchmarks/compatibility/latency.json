@@ -1,0 +1,22 @@
+{
+  "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "probe_python": "3.14.7",
+  "sdk": "1.30.0",
+  "server_version": "0.2.1rc1",
+  "protocol": "2025-11-25",
+  "mode": "installed_public_stdio_with_dated_sample",
+  "stored_records": 218,
+  "process_spawn_through_initialize": {
+    "n": 5,
+    "median_ms": 450.239,
+    "p95_nearest_rank_ms": 470.206
+  },
+  "korean_search_three_results": {
+    "n": 25,
+    "median_ms": 13.089,
+    "p95_nearest_rank_ms": 14.454
+  },
+  "peak_server_child_rss_bytes": 74022912,
+  "paid_api_calls": 0
+}
