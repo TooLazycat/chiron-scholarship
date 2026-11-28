@@ -130,6 +130,10 @@ python3 -I -X utf8 scripts/verify_device.py run --role ubuntu-vm --commit "$chir
 
 Ubuntu에서도 미리 같은 OS, CPU 및 Python ABI에서 검증하여 전달받은 wheelhouse와 별도 lock 해시를 지정하면 다운로드 단계를 생략할 수 있습니다.
 
+### 수집기 수정 후 장비 간 전달
+
+Mac에서 상세 필드나 페이지 이동을 수정할 때는 개발 checkout에서 `python3.14 -m unittest tests.test_notice_details tests.test_pagination_rc2 -v`로 실패 단계를 먼저 재현합니다. 데스크톱에서 규칙 복구를 수정할 때는 같은 checkout에서 `py -3.12 -m unittest tests.test_collector_repair_022 tests.test_jobs_repair -v`로 격리 시험을 시작합니다. 독립 대학 정답 파일은 수집기 입력으로 전달하지 않습니다. 수정이 끝나면 새 검증 커밋과 그 커밋의 wheel을 묶고 네 장비에서 같은 키트로 비교합니다. 이전 커밋의 보고서는 해당 시점의 결과로 보관합니다.
+
 ## 2. 실제 AI 클라이언트 9개 조합
 
 위 자동 시험의 `stdio`와 `http`는 SDK가 요청한 결과입니다. MacBook, Windows 데스크톱, Ubuntu VM의 각 운영체제에서 Codex, Claude Code, Gemini CLI를 개별 실행합니다. MSI의 네이티브 Windows는 별도의 깨끗한 설치 재현 장비로 사용합니다. 클라이언트 설치 확인, 실제 도구 호출(L3), 자연어 요청에 따른 모델의 도구 선택(L4)과 합성 프로필 범위는 [실제 클라이언트 시험 절차](CLIENT-VERIFICATION.md)를 따릅니다. 계정이나 모델 사용 권한이 없으면 해당 셀에 차단 원인을 남깁니다.

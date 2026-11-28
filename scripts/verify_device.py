@@ -56,6 +56,8 @@ def sha(path):
 def git(directory, *args):
     result = subprocess.run(
         ["git", "--no-optional-locks", "-C", str(directory), *map(str, args)],
+        env=os.environ
+        | {"GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"},
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         timeout=60,
