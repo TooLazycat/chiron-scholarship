@@ -113,7 +113,7 @@ python benchmarks/evaluation/board_rules.py --baseline /path/to/project-chiron-v
 
 국립부경대는 첫 후보가 두 번째 페이지에서 10개 행을 모두 찾았지만 목록 주소의 경로가 `/`에서 `/index.Pknu`로 바뀌어 동일 게시판 검증에서 거절됐습니다. 영남대는 17/17개를 검증했고 이 중 7개가 직전 페이지에도 있던 고정글입니다. 검증용 페이지로 직접 접근하면 게시글을 읽었지만 첫 페이지에서 순회할 때는 번호가 표시된 다음 링크로 이동하지 못했습니다. 독립 표본의 규칙 검증 목표 80%에 이르지 못했습니다. [새 학교 첫 평가](board_confirmation_results.json)
 
-아래 명령은 함께 제공한 v0.1 측정과 최종 소스를 이용합니다. 같은 버전이면 각 출력은 해당 사후·독립 결과 JSON과 바이트 단위로 같습니다.
+아래 명령은 동봉된 v0.1 측정과 릴리스 코드를 이용합니다. 두 평가의 모든 학교별 결과와 합계가 최초 기록과 일치했습니다. 원래 기록과 릴리스 재실행 JSON에서 달라진 필드는 `core.py`의 소스 해시 한 개입니다. 원본 기록을 보존했으며 릴리스에서 생성되는 JSON의 전체 SHA-256은 별도로 실었습니다. [재실행 대조표](rc_board_replay.json)
 
 ```sh
 python benchmarks/evaluation/board_rules.py --baseline-report benchmarks/evaluation/board_rules_after_diagnosis.json --stage after_diagnosis --output /tmp/chiron-boards-after.json

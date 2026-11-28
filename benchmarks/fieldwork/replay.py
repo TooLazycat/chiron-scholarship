@@ -26,7 +26,36 @@ from chiron.directory import UniversityDirectory  # noqa: E402
 from chiron.opportunities import OpportunityStore  # noqa: E402
 
 
-def replay(data_dir: Path) -> dict:
+def _legacy_observations() -> tuple[list[Source], list[tuple[str, Scan]]]:
+    configs = json.loads((ROOT / "configs/legacy_sources.json").read_text(encoding="utf-8"))
+    sources = {row["id"]: Source(**row) for row in (*configs["sources"], load("snu/source.json"))}
+    index = load("legacy_public_index.json")
+    historical = []
+    for row in index["scans"]:
+        report = row["coverage"]
+        if report["mode"] != "live_snapshot":
+            raise ValueError("Historical observations require a recorded public source")
+        scan = Scan(
+            sources[row["source_id"]],
+            records=tuple(Record.load(item) for item in row["records"]),
+            **{
+                **report,
+                "status": Health(report["status"]),
+                "warnings": tuple(report["warnings"]),
+                "stages": {
+                    "observation_method": "legacy_public_metadata_projection",
+                    "direct_chiron_https": False,
+                },
+            },
+        )
+        historical.append((row["original_scan_id"], scan))
+    ids = sorted({r.key for _, scan in historical for r in scan.records})
+    if digest("\n".join(ids) + "\n") != index["identity_sha256"]:
+        raise ValueError("Historical public notice identities differ from the recorded baseline")
+    return list(sources.values()), historical
+
+
+def replay(data_dir: Path, *, include_legacy: bool = False) -> dict:
     if os.environ.get("CHIRON_FREEZE") == "1":
         raise ChironError("FROZEN", "Snapshot replay is disabled during freeze")
     audit()
@@ -99,18 +128,48 @@ def replay(data_dir: Path) -> dict:
                 },
             )
         )
-    runs = store.apply(scans)
-    return {
+    sources, historical = _legacy_observations() if include_legacy else ([], [])
+    with store.db.transaction(write=True) as connection:
+        store.register_missing_in_transaction(connection, sources)
+        incoming = list(scans)
+        for original_id, scan in historical:
+            # Keep the original, richer observation if this DB already contains it.
+            if not connection.execute(
+                "SELECT 1 FROM scans WHERE id=? AND source_id=?", (original_id, scan.source.id)
+            ).fetchone():
+                incoming.append(scan)
+        for scan in incoming:
+            saved = connection.execute(
+                "SELECT config FROM sources WHERE id=?", (scan.source.id,)
+            ).fetchone()
+            if saved and Source(**json.loads(saved[0])) != scan.source:
+                raise ChironError(
+                    "SOURCE_CONFIG_CHANGED", "Snapshot conflicts with registered source settings"
+                )
+        store.apply_in_transaction(connection, incoming)
+    result = {
         "mode": "live_snapshot",
-        "boards": len(runs),
+        "boards": len(scans),
         "boards_with_details": sum(bool(s.records) for s in scans),
         "public_notice_urls": sum(len(s.records) for s in scans),
         "stored_unique_opportunities": store.coverage()["stored_unique_opportunities"],
         "direct_https_requests": 0,
     }
+    if include_legacy:
+        result["legacy_source_scans"] = len(historical)
+        result["legacy_public_notice_urls"] = sum(len(scan.records) for _, scan in historical)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", required=True, type=Path)
-    print(json.dumps(replay(parser.parse_args().data_dir), ensure_ascii=False, indent=2))
+    parser.add_argument(
+        "--include-legacy", action="store_true", help="Also replay the 106 public baseline notices"
+    )
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            replay(args.data_dir, include_legacy=args.include_legacy), ensure_ascii=False, indent=2
+        )
+    )

@@ -9,10 +9,10 @@ python run_chiron.py demo-collection
 python -m unittest discover -s tests -t .
 ```
 
-공식 목록과 상세에서 대조한 실제 공고 112건을 인터넷 연결 없이 검색하려면 다음 명령을 실행합니다. 검색 결과에는 원문 URL, 게시일과 확인 방식이 들어 있습니다.
+공개 공고 218건을 인터넷 연결 없이 검색할 수 있습니다. 기존 인하대, 교외 정보원과 서울대에서 확보한 106건에 이번 대학 공식 페이지에서 제목과 게시일을 대조한 112건을 더한 표본입니다. 각 공고에 원문 URL과 필드별 확인 상태를 표시합니다.
 
 ```sh
-python benchmarks/fieldwork/replay.py --data-dir data/public-sample
+python benchmarks/fieldwork/replay.py --include-legacy --data-dir data/public-sample
 python run_chiron.py --data-dir data/public-sample search --keyword 장학 --limit 5
 ```
 

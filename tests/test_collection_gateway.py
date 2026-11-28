@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from benchmarks.fieldwork.replay import replay
 from chiron.cli import execute, parser
-from chiron.core import ChironError, Evidence, EvidenceStatus
+from chiron.core import ChironError, Evidence, EvidenceStatus, digest
 from chiron.engine_demo import run
 from chiron.integrations.rest import create_app
 
@@ -36,6 +36,42 @@ class GatewayTests(WorkspaceTest):
         self.assertEqual(status["statuses"], {"PARTIAL": 23, "UNVERIFIED": 2})
         with patch.dict("os.environ", {"CHIRON_FREEZE": "1"}), self.assertRaises(ChironError):
             replay(self.location)
+
+    def test_historical_sample_restores_same_public_ids_and_keeps_failed_sources(self):
+        replay(self.location)
+        result = replay(self.location, include_legacy=True)
+        self.assertEqual(
+            (result["legacy_public_notice_urls"], result["stored_unique_opportunities"]), (106, 218)
+        )
+        self.assertEqual(replay(self.location, include_legacy=True), result)
+        with self.store.db.transaction() as connection:
+            ids = [row[0] for row in connection.execute("SELECT id FROM opportunities ORDER BY id")]
+            self.assertEqual(connection.execute("SELECT count(*) FROM scans").fetchone()[0], 40)
+        self.assertEqual(
+            digest("\n".join(ids) + "\n"),
+            "1b188120a88ac1c4dd6263c3adac728c1ae5db21343f0f7780127a5ae1e4d67f",
+        )
+        status = self.store.coverage()
+        self.assertEqual(status["registered_sources"], 194)
+        self.assertEqual(
+            status["statuses"], {"PARTIAL": 30, "DEGRADED": 5, "BLOCKED": 2, "UNVERIFIED": 157}
+        )
+        self.assertEqual(
+            (
+                status["universities_with_direct_engine_details"],
+                status["universities_with_validated_rules"],
+            ),
+            (0, 0),
+        )
+
+    def test_archived_sample_cannot_change_an_existing_source_configuration(self):
+        custom = source("radar:nia")
+        self.store.register([custom])
+        with self.assertRaisesRegex(ChironError, "conflicts with registered"):
+            replay(self.location, include_legacy=True)
+        self.assertEqual(self.store.source(custom.id), custom)
+        self.assertEqual(self.store.coverage()["registered_sources"], 1)
+        self.assertEqual(self.store.coverage()["attempted_sources"], 0)
 
     def test_new_university_to_recommendation_and_repair(self):
         result = run(self.location)

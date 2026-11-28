@@ -88,12 +88,14 @@ class OpportunityStore:
 
     def register_missing(self, sources: list[Source]) -> dict:
         with self.db.transaction(write=True) as connection:
-            count = 0
-            for source in sources:
-                count += connection.execute(
-                    "INSERT OR IGNORE INTO sources VALUES(?,?)",
-                    (source.id, json_text(asdict(source))),
-                ).rowcount
+            return self.register_missing_in_transaction(connection, sources)
+
+    @staticmethod
+    def register_missing_in_transaction(connection, sources: list[Source]) -> dict:
+        count = connection.executemany(
+            "INSERT OR IGNORE INTO sources VALUES(?,?)",
+            [(source.id, json_text(asdict(source))) for source in sources],
+        ).rowcount
         return {
             "registry_rows": len(sources),
             "inserted": count,
