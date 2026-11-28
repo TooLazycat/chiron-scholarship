@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "locked_at": "2026-11-28T12:07:08.243022+00:00",
+  "selection": {
+    "baseline_commit": "1540673b00f0582e6dbb913e3a0755a72d8d836e",
+    "registry_sha256": "442bc9820d43ce5a04ec7259bbde666e7117b753c3e1adf8a0a72647f22204f4",
+    "historical_files_checked": 167,
+    "historical_manifest_sha256": "9b0f1b5a4764023cae96a3a0e3aa26eff33c5703905f23187388e48494c34aeb",
+    "seed": "PROJECT-CHIRON/v0.2.2/university-holdout/1",
+    "registered_rows": 161,
+    "excluded_rows": 42,
+    "eligible_rows": 119,
+    "excluded": [
+      {
+        "name": "가천대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "강원대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "경북대학교",
+        "first_prior_reference": "benchmarks/compatibility/baseline_v020rc1.json"
+      },
+      {
+        "name": "경상국립대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "경희대학교",
+        "first_prior_reference": "benchmarks/fieldwork/README.md"
+      },
+      {
+        "name": "고려대학교",
+        "first_prior_reference": "benchmarks/fieldwork/snu/holdout.html"
+      },
+      {
+        "name": "광운대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "국립부경대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "국립한밭대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "단국대학교",
+        "first_prior_reference": "benchmarks/fieldwork/notices.json"
+      },
+      {
+        "name": "대구가톨릭대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "동국대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "동덕여자대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "동서대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "명지대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "배재대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "부산대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "상명대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "서강대학교",
+        "first_prior_reference": "benchmarks/compatibility/baseline_v020rc1.json"
+      },
+      {
+        "name": "서울과학기술대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "서울대학교",
+        "first_prior_reference": "BENCHMARK.md"
+      },
+      {
+        "name": "서울시립대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "서울장신대학교",
+        "first_prior_reference": "benchmarks/evaluation/notice_fragments.jsonl"
+      },
+      {
+        "name": "성균관대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "숙명여자대학교",
+        "first_prior_reference": "benchmarks/compatibility/baseline_v020rc1.json"
+      },
+      {
+        "name": "아주대학교",
+        "first_prior_reference": "benchmarks/fieldwork/README.md"
+      },
+      {
+        "name": "안양대학교",
+        "first_prior_reference": "benchmarks/evaluation/confirmation_fragments.jsonl"
+      },
+      {
+        "name": "연세대학교",
+        "first_prior_reference": "benchmarks/evaluation/confirmation_fragments.jsonl"
+      },
+      {
+        "name": "영남대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "이화여자대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "인천대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "인하대학교",
+        "first_prior_reference": "BENCHMARK.md"
+      },
+      {
+        "name": "전남대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "전북대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "제주대학교",
+        "first_prior_reference": "benchmarks/fieldwork/README.md"
+      },
+      {
+        "name": "조선대학교",
+        "first_prior_reference": "BENCHMARK.md"
+      },
+      {
+        "name": "충남대학교",
+        "first_prior_reference": "benchmarks/compatibility/baseline_v020rc1.json"
+      },
+      {
+        "name": "충북대학교",
+        "first_prior_reference": "benchmarks/compatibility/public_identity_218.json"
+      },
+      {
+        "name": "한경국립대학교",
+        "first_prior_reference": "benchmarks/compatibility/collection_021.json"
+      },
+      {
+        "name": "한국기술교육대학교",
+        "first_prior_reference": "benchmarks/compatibility/collection_021.json"
+      },
+      {
+        "name": "한림대학교",
+        "first_prior_reference": "benchmarks/compatibility/collection_021.json"
+      },
+      {
+        "name": "한양대학교",
+        "first_prior_reference": "benchmarks/evaluation/confirmation_fragments.jsonl"
+      }
+    ],
+    "selected": [
+      {
+        "name": "국립순천대학교",
+        "homepage": "https://www.scnu.ac.kr/",
+        "region": "전라남도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=3",
+        "rank_sha256": "00eb4f6f5a71959be627607ba86d7bbe0809f808866428b4b429aa75a469db5f"
+      },
+      {
+        "name": "남서울대학교",
+        "homepage": "https://www.nsu.ac.kr/",
+        "region": "충청남도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=4",
+        "rank_sha256": "0115bbc1e375bf5a44418d47e2b301480a21c57d86b792e8322096e9e7de8ea0"
+      },
+      {
+        "name": "중부대학교",
+        "homepage": "https://www.joongbu.ac.kr/",
+        "region": "충청남도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=12",
+        "rank_sha256": "034696fcd337dcb5eb0dc7db990e75e82e9694f6b2d2c49823eaa38af1b3942b"
+      },
+      {
+        "name": "경동대학교",
+        "homepage": "https://kduniv.ac.kr/",
+        "region": "강원특별자치도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=2",
+        "rank_sha256": "04f5dcbbeb5ec7dfcd9beab63a351d6385aafaf07d457c84bf500f72a6909bd7"
+      },
+      {
+        "name": "세명대학교",
+        "homepage": "https://www.semyung.ac.kr/",
+        "region": "충청북도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=9",
+        "rank_sha256": "06f0bb188ddcfa6e437a30cd6fa237f0cc0f75472dbd0ceee56730528ffedc1a"
+      },
+      {
+        "name": "동신대학교",
+        "homepage": "https://www.dsu.ac.kr/",
+        "region": "전라남도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=5",
+        "rank_sha256": "08c053080d7c99bcde75e8a802e4948419bd4810a00853bac1df2a0bb7dee652"
+      },
+      {
+        "name": "평택대학교",
+        "homepage": "https://www.ptu.ac.kr/",
+        "region": "경기도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=13",
+        "rank_sha256": "09b0e274f0436c53a2fe86ca6beb579349f1f70d3de42332de549c8ccb07fffb"
+      },
+      {
+        "name": "국민대학교",
+        "homepage": "https://www.kookmin.ac.kr/",
+        "region": "서울특별시",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=4",
+        "rank_sha256": "0ca8752e067c7bfe46889602829e9569313d0a12aa95e4fba5e6747b63d4f182"
+      },
+      {
+        "name": "한국공학대학교",
+        "homepage": "https://www.tukorea.ac.kr",
+        "region": "경기도",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=14",
+        "rank_sha256": "0f155c410293177688c31e3e09f98867036666692d62eeaae6e52a945506355b"
+      },
+      {
+        "name": "강서대학교",
+        "homepage": "https://www.kcu.ac.kr/",
+        "region": "서울특별시",
+        "registry_source": "https://www.kucss.or.kr/dpbbs/board.php?bo_table=dp_universityList&page=1",
+        "rank_sha256": "11eaaa17d37fee3aebaa5878031f983fed60c1b9566251849592f46aa8461f35"
+      }
+    ]
+  },
+  "selection_protocol": "At the v0.2.1 release commit, exclude every registry school mentioned by whole Korean name, name without 국립, abbreviated …대 or official hostname without www. in historical source/test/benchmark/document text. Rank the remaining rows by SHA-256 of UTF-8(seed + NUL + NFC name) ascending. Take the first 10 distinct institutions. No school is replaced after any access result. The full corpus scope is in select_universities.py. School names mentioned only as third parties are conservatively excluded.",
+  "acquisition": {
+    "source": "Official homepage from the frozen registry only. Approve only its exact hostname and its apex/www counterpart. Public links on that origin lead to board candidates. No site-specific custom rules or search-discovered board URL supplementation in this native test. External references, if studied separately, never count as native HTTPS.",
+    "method": "ProjectChiron PublicHTTPS with robots policy, public DNS/TLS and existing response size limits. At most two school workers in parallel. No browser, credentials, JS, challenge solving, attachments, robots/terms circumvention or paid services. Stop at access restriction.",
+    "budgets_per_school": {
+      "wall_seconds": 45,
+      "transport_requests_including_robots_redirects": 16,
+      "homepage_navigation_pages": 3,
+      "homepage_navigation_depth": 2,
+      "candidate_boards": 1,
+      "board_listing_pages": 2,
+      "distinct_detail_pages": 2,
+      "attempts": 1
+    },
+    "board_priority": "First discovery-ranked live board candidate. Use a second actual published same-board page, never an inferred URL. Compare two different, independently labeled article rows from the holdout to their primary detail headings. Metadata only in repository.",
+    "retry_policy": "One predefined native attempt per selected school. A frozen trace may be replayed before and after code changes. No automatic substitution, new address, credential or second cohort."
+  },
+  "scoring": {
+    "denominator": "All 10 for reachability, discovered board, independently validated rule and usable collector. Also report conditional numerators/denominators for observed stages. Each outcome is one institution.",
+    "native_reach": "Official homepage decoded via bounded CHIRON HTTPS observing robots.",
+    "board_discovery": "Published candidate URL from accepted homepage navigation. Candidate alone does not validate a collector.",
+    "validated_rule": "Real board training + distinct same-board subsequent page, at least two independently labeled novel holdout title and URL pairs and zero unexpected pairs under the engine validator.",
+    "usable_collector": "Validated rule, automatic pagination actually reaches the heldout page, and two different independently labeled novel holdout details have a matching title in primary heading or structured article title. Do not activate or register a production rule.",
+    "missing": "DNS, timeout, policy, robots, challenge, missing next-page link and insufficient independent detail/field evidence are unresolved or failed attempts. Empty coverage cannot be inferred.",
+    "optional_fields": "Publication date, deadline and eligibility coverage use only captured independently interpretable primary detail evidence. Missing or ambiguous evidence remains unmeasured.",
+    "leakage": "Pre-register before browsing selected schools or modifying collectors. Use synthetic development fixtures for repairs. Do not tune to any evaluated school. Record base vs candidate engine and input hashes when replay is possible. Targeted search or human-side website browsing does not enter native denominators.",
+    "production": "No production fetch scheduling, writes to operational source registry, adoption or promotion."
+  }
+}
