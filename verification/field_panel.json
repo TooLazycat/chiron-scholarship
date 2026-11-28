@@ -1,0 +1,89 @@
+[
+  {
+    "school": "국립순천대학교",
+    "listing_url": "https://www.scnu.ac.kr/SCNU/na/ntt/selectNttList.do?bbsId=1040&mi=1131",
+    "sample_title": "SCNU 그린스마트팜 해커톤 경진대회 개최",
+    "detail_url": "https://www.scnu.ac.kr/SCNU/na/ntt/selectNttInfo.do?nttSn=281325130",
+    "published_on_listing": "2026-11-26",
+    "deadline": "2026-12-01T18:00:00+09:00",
+    "early_close": true,
+    "eligibility": [
+      "(대학부) 국립순천대학교 대학(원)생/ (중고등부) 전남광주 중고등학생"
+    ]
+  },
+  {
+    "school": "남서울대학교",
+    "listing_url": "https://iacf.nsu.ac.kr/iacf/community/announcement.do",
+    "sample_title": "모집공고 PBF금속3D프린터 제안서평가위원 공개모집공고",
+    "detail_url": "https://iacf.nsu.ac.kr/iacf/community/announcement.do?article.offset=0&articleLimit=10&articleNo=18449&mode=view",
+    "published_on_listing": "2026-11-24"
+  },
+  {
+    "school": "중부대학교",
+    "listing_url": "https://ipsi.joongbu.ac.kr/board.es?bid=0023&mid=a10504010000",
+    "sample_title": "[한국메타교육협회] 2027년도 서부공감 위피스쿨 18기 대학생 멘토 모집 안내",
+    "detail_url": "https://ipsi.joongbu.ac.kr/board.es?act=view&bid=0023&list_no=359796&mid=a10504010000",
+    "published_on_listing": "2026-11-27"
+  },
+  {
+    "school": "경동대학교",
+    "listing_url": "https://www.kduniv.ac.kr/kor/Main.do",
+    "sample_title": "경동대학교 앵커사업단 전담 직원 모집(원주)",
+    "detail_url": null,
+    "published_on_listing": "2026-11-26"
+  },
+  {
+    "school": "세명대학교",
+    "listing_url": "https://smot.semyung.ac.kr/prog/vwBoard/bbs01/kor/sub08_02_01/list.do",
+    "sample_title": "[중부권 공유대학] 2026년 DSC공유대학 KT 산업체 전문가 온라인 특강 안내",
+    "detail_url": "https://m.semyung.ac.kr/prog/vwBoard/bbs01/kor/sub08_02_01/view.do?board_num=191189",
+    "published_on_listing": "2026-11-12",
+    "deadline": "2026-11-19T14:00:00+09:00",
+    "eligibility": [
+      "2026년 DSC 공유대학(중부권 공유대학) 참여대학 재학생",
+      "DSC 공유대학(중부권 공유대학) 참여대학 재학생"
+    ]
+  },
+  {
+    "school": "동신대학교",
+    "listing_url": "https://www.dsu.ac.kr/kr/?pCode=notice",
+    "sample_title": "2026학년도 2학기 해피투게더 DREAMS 캠페인 공모이벤트 안내",
+    "detail_url": "https://www.dsu.ac.kr/kr/index.php?idx=28055&mode=view&pCode=notice",
+    "published_on_listing": "2026-10-14",
+    "eligibility": [
+      "동신대학교 재학생"
+    ]
+  },
+  {
+    "school": "평택대학교",
+    "listing_url": "https://www.ptu.ac.kr/www/407/subview.do",
+    "sample_title": "PTU교육혁신원 교육혁신센터 서포터즈 「피튠(PTUNE)」",
+    "detail_url": "https://www.ptu.ac.kr/bbs/www/310/33341/artclView.do",
+    "published_on_listing": "2026-09-09",
+    "deadline": "2026-09-20",
+    "eligibility": [
+      "평택대학교 재학생"
+    ]
+  },
+  {
+    "school": "국민대학교",
+    "listing_url": "https://www.kookmin.ac.kr/user/kmuNews/notice/index.do?currentPageNo=2",
+    "sample_title": "2026학년도 2학기 가온누리장학금 신청 안내",
+    "detail_url": "https://biz.kookmin.ac.kr/community/kookmin/scholarship/12540?pn=0",
+    "published_on_listing": "2026-10-26",
+    "deadline": "2026-11-10T17:00:00+09:00"
+  },
+  {
+    "school": "한국공학대학교",
+    "listing_url": "https://www.tukorea.ac.kr/combBbs/haksa/1/list.do",
+    "sample_title": "[현장실습지원센터] 2026 산학협력 인재양성교과 우수사례 공모전 (~12/31)",
+    "detail_url": null,
+    "published_on_listing": "2026-11-24"
+  },
+  {
+    "school": "강서대학교",
+    "listing_url": "https://www.kcu.ac.kr/kcua/boardList?menuCode=BC0703",
+    "detail_url": "https://www.kcu.ac.kr/kcua/boardView?boardNum=21899&menuCode=BC0703",
+    "sample_title": null
+  }
+]
