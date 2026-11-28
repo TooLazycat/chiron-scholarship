@@ -1,6 +1,6 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
-현재 재개 지점은 [v0.2.2rc1 개발 보고서](docs/RELEASE-0.2.2.md)와 [재현 명령](ONBOARDING.md)입니다. v0.2.1rc1의 기준 커밋은 `1540673`입니다. 아래 내용은 v0.2.0의 개발 이력입니다. [이전 기준 실측](benchmarks/operational/BASELINE.md)
+현재 재개 지점은 [v0.2.2rc2 검증 보고서](docs/RELEASE-0.2.2rc2.md)와 [재현 명령](ONBOARDING.md)입니다. v0.2.1rc1의 기준 커밋은 `1540673`입니다. 아래 내용은 v0.2.0의 개발 이력입니다. [이전 기준 실측](benchmarks/operational/BASELINE.md)
 
 2026년 11월 28일에 개발을 잠시 멈춘 커밋은 `f522775`입니다. 당시 별도로 전달한 체크포인트 ZIP의 `CHECKPOINT-MANIFEST.json`에 그 시점의 파일별 SHA-256이 있습니다. 이후 완성한 RC의 설치 방법, 최종 테스트 수와 남은 운영 검증은 [릴리스 보고서](docs/RELEASE-0.2.0rc1.md)에 있습니다.
 

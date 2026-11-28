@@ -1,5 +1,11 @@
 # 변경 이력
 
+## v0.2.2rc2, 2026-11-29
+
+- 공개 상세 표를 읽을 때 표 제목과 캡션으로 공고를 확인합니다. 게시판 분류와 사이트명이 붙은 제목, 별도의 영역에 표시된 제목도 원문과 대조합니다.
+- 공식 페이지 번호 링크와 독립적인 제목 열을 검증하고, 같은 공지만 반복되면 수집을 멈춥니다. [상세 검증](docs/DETAIL-HARDENING.md) / [페이지 이동과 복구](docs/PAGINATION-HARDENING.md)
+- 소스 커밋과 평가 자료를 고정한 장비별 검사와 JSON 보고서를 추가했습니다. [장비 절차](docs/DEVICE-VERIFICATION.md) / [클라이언트 실측](docs/CLIENT-VERIFICATION.md)
+
 ## v0.2.2rc1, 2026-11-28 — Remote MCP & Operational Readiness
 
 - 기존 공개 MCP 도구 7개를 Streamable HTTP에 연결했습니다. 공개 조회에 읽기 전용 DB를 사용하고 보호 경로에 요청별 신원과 도구별 동의를 적용했습니다.

@@ -205,7 +205,17 @@ def saved_failure(row):
     return capture, fingerprint
 
 
-def one(item, folder, live, saved=None):
+def one(
+    item,
+    folder,
+    live,
+    saved=None,
+    *,
+    inspect_scan=None,
+    inspect_listings=None,
+    retain_capture=True,
+    observe_transport=False,
+):
     at = datetime.now(UTC).isoformat()
     start = monotonic()
     url = item["homepage"]
@@ -221,8 +231,6 @@ def one(item, folder, live, saved=None):
         prior, capture_digest = saved_failure(saved[item["name"]])
     elif not live:
         prior = json.loads(file.read_text(encoding="utf-8"))
-    transport = PublicHTTPS(hosts, seconds=45, requests=10) if live else None
-    cache = Capture(transport, prior)
     source = Source(
         "panel-" + school_id,
         item["name"],
@@ -233,6 +241,13 @@ def one(item, folder, live, saved=None):
         True,
         approved_hosts=tuple(sorted(hosts)),
     )
+    if observe_transport and live:
+        from scripts.verify_environment import ObservedHTTPS, transport_stages
+
+        transport = ObservedHTTPS(source, seconds=45, requests=10)
+    else:
+        transport = PublicHTTPS(hosts, seconds=45, requests=10) if live else None
+    cache = Capture(transport, prior)
     row = {
         "university": item["name"],
         "homepage": url,
@@ -363,6 +378,8 @@ def one(item, folder, live, saved=None):
         row["detail_titles_matched"] = sum(
             x["primary_title_basis"] is not None for x in row["detail_observations"]
         )
+        if inspect_scan is not None:
+            row["readback"] = inspect_scan(scan, selected, cache)
         row["usable_collector"] = (
             row["followup_reached"]
             and scan.details_checked >= 2
@@ -373,12 +390,32 @@ def one(item, folder, live, saved=None):
         row["status"] = "UNVERIFIED"
         row["stopped_at"] = stage
         row["reason"] = exc.code
+        if observe_transport and (cause := getattr(exc.__cause__, "code", None)):
+            row["reason_cause"] = cause
+    if inspect_listings is not None:
+        resources = dict.fromkeys(
+            [
+                canonical_url(url),
+                row["board_candidate"],
+                row.get("training_url"),
+                row.get("holdout_url"),
+            ]
+        )
+        row["published_links"] = inspect_listings(
+            [cache.pages[key] for key in resources if key in cache.pages], hosts
+        )
+    if observe_transport and live:
+        row["transport"] = transport_stages(transport.events, transport.decisions)
+        row["transport_events"] = transport.events
     if live:
         capture = cache.export() | {
             "started_at": at,
             "transport_requests": 10 - transport.remaining,
         }
-        file.write_text(json.dumps(capture, ensure_ascii=False), encoding="utf-8")
+        encoded = json.dumps(capture, ensure_ascii=False).encode()
+        capture_digest = sha(encoded)
+        if retain_capture:
+            file.write_bytes(encoded)
     else:
         capture = prior
     row["captures"] = [

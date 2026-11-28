@@ -1,8 +1,10 @@
 # PROJECT CHIRON
 
-**Autonomous Career Intelligence System | v0.2.2rc1 | Remote MCP & Operational Readiness**
+**Autonomous Career Intelligence System | v0.2.2rc2 | Collection Engine Hardening**
 
 CHIRON은 대학과 교외 공고를 출처별로 검색하고 원문 근거를 보여 줍니다. 개인 모드를 연결하면 같은 컴퓨터에 보관한 커리어 기록으로 추천을 받고, 확인한 경험을 바탕으로 지원서 초안을 작성할 수 있습니다.
+
+세 장비에서 같은 후보를 시험할 때는 [Windows 데스크톱, MSI 노트북, MacBook M1 실행 안내](docs/DEVICE-VERIFICATION.md)를 사용하세요. 수집기 변경과 측정 범위는 [rc2 검증 보고서](docs/RELEASE-0.2.2rc2.md)에 있습니다.
 
 ## 내 에이전트에 설치하기
 
@@ -15,7 +17,7 @@ Python 3.12 이상과 사용할 클라이언트를 준비하세요. 비공개 �
 
 `codex`를 `claude`나 `gemini`로 바꿀 수 있습니다. Windows용 `install.ps1`도 제공합니다. 기본 등록 범위는 현재 프로젝트입니다. 다른 작업 폴더에서 쓸 때는 설치 명령에 `--project-dir "폴더 경로"`를 추가하세요. 전송받은 ZIP의 출처와 SHA-256은 첫 실행 전에 확인하세요.
 
-Apple Silicon Mac의 표준 CPython 3.12, 3.14 또는 3.15에서는 릴리스 ZIP에 오프라인 설치 자료가 들어 있습니다. 예를 들어 3.14에서는 `python3.14 scripts/install.py install --client codex --offline --yes`를 실행하세요. 다른 조합은 네트워크 또는 해당 환경용 wheelhouse가 필요합니다.
+rc2 장비 검증 키트는 Apple Silicon Mac용 CPython 3.14 오프라인 의존성을 포함합니다. 다른 ABI에서 오프라인으로 설치하려면 해당 장비용 wheelhouse를 먼저 준비하세요. 예를 들어 3.14에서는 `python3.14 scripts/install.py install --client codex --offline --yes`를 실행하세요. 다른 조합은 네트워크 또는 해당 환경용 wheelhouse가 필요합니다.
 
 설치 결과에서 진단을 확인하고 클라이언트를 다시 여세요. **“CHIRON에서 장학 공고 2개를 찾고 첫 공고의 원문과 마지막 확인 시각을 보여줘”**라고 요청하면 검색과 상세 조회를 함께 시험할 수 있습니다. 기본 표본은 2026년 11월에 관측한 공개 공고 218건입니다. 현재 접수 여부는 원문에서 다시 확인하세요.
 
