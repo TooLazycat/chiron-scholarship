@@ -1,4 +1,12 @@
-# v0.3.0rc4 실장비 검증
+# CHIRON 실장비 검증
+
+## rc6 동결 후보
+
+각 장비에서 “Project-CHIRON의 rc6 검증 기록에 있는 제품 커밋을 새 폴더에 체크아웃하고, 이 장비에서 실제로 실행한 항목을 별도 JSON으로 남겨 줘”라고 요청한다. 일반 공개 설치는 rc2를 사용한다. rc6 QA 검증에는 담당자가 전달한 QA wheel과 장비 OS, CPU, Python ABI가 모두 맞는 의존성 폴더가 필요하다. [후보와 검증 파일](../verification/v030rc6/README.md)
+
+고정 제품 체크아웃에서 `python scripts/verify_device.py run --help`로 인자를 확인한다. `--role`은 M1에서 `mac`, Ryzen에서 `desktop`, MSI에서 `laptop`, Ubuntu 게스트에서 `ubuntu-vm`을 지정한다. `--commit`은 제품의 40자리 Git SHA, `--wheel`과 `--wheel-sha256`은 QA 파일과 배포 기록의 해시다. `--wheelhouse`와 `--lock-sha256`은 해당 장비의 의존성과 잠금 파일 해시를 쓴다. `--output`은 체크아웃 밖의 새 JSON 경로로 지정한다. 검증기는 임시 사용자 경로에서 설치와 조회를 실행한다.
+
+## rc4 고정 시험 재현
 
 네 장비에서 같은 제품 커밋 `1069369ab65fe3def0ab51fe616a759306e65278`을 시험한다. `run-rc4`는 이 커밋을 새 임시 Git 폴더에 꺼낸다. 설치 경로, 사용자 홈, 클라이언트 설정, 공개 DB는 모두 임시 폴더 아래에 둔다. 기존 설치와 개인 DB에 대한 접근은 필요 없다. 일반 설치용 공개 rc2와 rc4 개발용 QA 표본의 용도는 [현재 후보 기록](../verification/v030rc4/README.md)에 정리했다.
 

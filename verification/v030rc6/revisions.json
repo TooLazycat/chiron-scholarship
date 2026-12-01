@@ -1,0 +1,115 @@
+{
+  "writer": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "reader": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "passed": true,
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "profiles_in_order": [
+    "enrolled",
+    "leave",
+    "graduated"
+  ],
+  "steps": {
+    "rc5": {
+      "certified_nodes": [],
+      "node_sources_current": true,
+      "id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+      "official_url": "https://example.edu/rc5/reed",
+      "versions": 1,
+      "document_sha256": "f86bdedaa51d363880c9f2427310f3ac67d21b896d77cf8904f6225ef0d4dce9",
+      "decisions": [
+        "NEEDS_VERIFICATION",
+        "NEEDS_VERIFICATION",
+        "NEEDS_VERIFICATION"
+      ],
+      "complete": false
+    },
+    "reopen": {
+      "certified_nodes": [],
+      "node_sources_current": true,
+      "id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+      "official_url": "https://example.edu/rc5/reed",
+      "versions": 1,
+      "document_sha256": "f86bdedaa51d363880c9f2427310f3ac67d21b896d77cf8904f6225ef0d4dce9",
+      "decisions": [
+        "NEEDS_VERIFICATION",
+        "NEEDS_VERIFICATION",
+        "NEEDS_VERIFICATION"
+      ],
+      "complete": false
+    },
+    "recapture": {
+      "certified_nodes": [
+        {
+          "path": "required",
+          "locator": "text line 2, block 1, chars 0:29",
+          "quote": "신청할 수 있는 사람: 다음 중 하나를 충족하는 사람"
+        },
+        {
+          "path": "required.conditions[0]",
+          "locator": "text line 2, block 1, chars 30:35",
+          "quote": "① 재학생"
+        },
+        {
+          "path": "required.conditions[1]",
+          "locator": "text line 2, block 1, chars 36:41",
+          "quote": "② 휴학생"
+        }
+      ],
+      "node_sources_current": true,
+      "id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+      "official_url": "https://example.edu/rc5/reed",
+      "versions": 2,
+      "document_sha256": "f86bdedaa51d363880c9f2427310f3ac67d21b896d77cf8904f6225ef0d4dce9",
+      "decisions": [
+        "ELIGIBLE",
+        "ELIGIBLE",
+        "INELIGIBLE"
+      ],
+      "complete": true
+    },
+    "correct": {
+      "certified_nodes": [
+        {
+          "path": "required",
+          "locator": "text line 2, block 1, chars 0:29",
+          "quote": "신청할 수 있는 사람: 다음 중 하나를 충족하는 사람"
+        },
+        {
+          "path": "required.conditions[0]",
+          "locator": "text line 2, block 1, chars 30:35",
+          "quote": "① 졸업생"
+        },
+        {
+          "path": "required.conditions[1]",
+          "locator": "text line 2, block 1, chars 36:41",
+          "quote": "② 휴학생"
+        }
+      ],
+      "node_sources_current": true,
+      "id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+      "official_url": "https://example.edu/rc5/reed",
+      "versions": 3,
+      "document_sha256": "720c3f13792e0136a24b106a4c4ecd8e2e8bd7d1100fe0c198aa95425fb7c065",
+      "decisions": [
+        "INELIGIBLE",
+        "ELIGIBLE",
+        "ELIGIBLE"
+      ],
+      "complete": true
+    },
+    "withdraw": {
+      "certified_nodes": [],
+      "node_sources_current": true,
+      "id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+      "official_url": "https://example.edu/rc5/reed",
+      "versions": 4,
+      "document_sha256": "ab8fa301a22297f5bf1ba557e50d63f8fabc880a99fc32d23fd3c04914abd8ab",
+      "decisions": [
+        "NEEDS_VERIFICATION",
+        "NEEDS_VERIFICATION",
+        "NEEDS_VERIFICATION"
+      ],
+      "complete": false
+    }
+  }
+}

@@ -158,10 +158,22 @@ def _decision(opportunity, profile, coverage):
     reasons = set(coverage["reasons"])
     if "EVIDENCE_CONFLICT" in reasons:
         verdict.update(status="needs_review", decision="CONFLICTING_EVIDENCE")
-    elif (
-        reasons.intersection(
+    elif verdict["decision"] == "INELIGIBLE" and (
+        # An unresolved list item can itself qualify an apparently mandatory clause.
+        # With a closed AND, missing numeric context in a separate, known predicate
+        # cannot reverse a verified failure of another mandatory predicate.
+        "certificate" in coverage
+        and (
+            not coverage["certificate"]["closed_scope"]
+            or "RULE_UNPARSED" in reasons
+            or set(coverage["reason_fields"].get("SOURCE_INCOMPLETE", ())) - {"eligibility"}
+        )
+        or reasons.intersection(
             {
                 "RULE_SCOPE_UNCONFIRMED",
+                "DOCUMENT_CERTIFICATE_INVALID",
+                "LIST_STRUCTURE_UNRESOLVED",
+                "SECTION_BOUNDARY_UNCONFIRMED",
                 "ATTACHMENT_UNVERIFIED",
                 "ATTACHMENT_SCOPE_UNRESOLVED",
                 "EXCEPTION_UNRESOLVED",
@@ -171,7 +183,6 @@ def _decision(opportunity, profile, coverage):
                 "TABLE_SCOPE_UNRESOLVED",
             }
         )
-        and verdict["decision"] == "INELIGIBLE"
     ):
         verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
     return verdict

@@ -216,6 +216,7 @@ def create_mcp(
             opportunity_id: str,
             action: Literal["evidence", "extraction_task", "review_proposal"] = "evidence",
             proposal: dict[str, Any] | None = None,
+            attempted_task_sha256: str | None = None,
         ) -> dict[str, Any]:
             """공개 필드의 원문 근거를 조회합니다. 복합 자격 해석은 extraction_task로
             공식 발췌와 범위를 읽고 review_proposal로 구조화한 제안을 검증합니다.
@@ -227,7 +228,7 @@ def create_mcp(
             if proposal is not None:
                 raise ChironError("INVALID_PROPOSAL", "Unexpected proposal for a read action")
             if action == "extraction_task":
-                return extraction_task(value)
+                return extraction_task(value, attempted_task_sha256=attempted_task_sha256)
             return {"id": value["id"], "evidence": value["evidence"]}
 
         @tool(read_only)

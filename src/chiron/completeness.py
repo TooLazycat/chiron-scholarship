@@ -3,7 +3,8 @@
 import re
 
 from .core import EvidenceStatus, Health, digest, iso
-from .eligibility import validate_rule
+from .document_certificate import MARKER, NODE_PREFIX, document_certificate
+from .eligibility import rule_gaps
 from .notice_semantics import mandatory_rule, structured_evidence
 
 _REQUIRED = ("eligibility", "required_conditions", "required_rule", "excluded_conditions")
@@ -17,43 +18,12 @@ _FAILED_SCAN = {
     Health.UNVERIFIED,
 }
 _REVIEW_REASONS = {
+    "requirements_review_structure": "LIST_STRUCTURE_UNRESOLVED",
     "requirements_review_contradiction": "EVIDENCE_CONFLICT",
     "requirements_review_attachment": "ATTACHMENT_UNVERIFIED",
     "requirements_review_exception": "EXCEPTION_UNRESOLVED",
     "requirements_review_correction": "CORRECTION_UNCONFIRMED",
 }
-_CONTEXT = {
-    "age": {"as_of": "REFERENCE_DATE_UNSPECIFIED"},
-    "residency_months": {"as_of": "REFERENCE_DATE_UNSPECIFIED", "region": "REGION_UNSPECIFIED"},
-    "gpa": {"scale": "GPA_SCALE_UNSPECIFIED", "period": "TERM_UNSPECIFIED"},
-    "aid_bracket": {"term": "TERM_UNSPECIFIED"},
-    "prior_award": {"term": "TERM_UNSPECIFIED"},
-    "prior_award_type": {"term": "TERM_UNSPECIFIED"},
-}
-
-
-def rule_gaps(rule):
-    """Validate the bounded expression *before* visiting every branch, including unused ORs."""
-    try:
-        validate_rule(rule)
-    except (ValueError, TypeError, KeyError):
-        return {"RULE_UNPARSED"}
-
-    gaps = set()
-    pending = [rule]
-    while pending:
-        node = pending.pop()
-        if "operator" in node:
-            pending.extend(node["conditions"])
-        elif node["kind"] == "unparsed":
-            gaps.add("RULE_UNPARSED")
-            if re.search(r"다만|예외|제외하되|단\s*[,，:]", node["value"]):
-                gaps.add("EXCEPTION_UNRESOLVED")
-        else:
-            for key, reason in _CONTEXT.get(node["kind"], {}).items():
-                if key not in node:
-                    gaps.add(reason)
-    return gaps
 
 
 def _bound_declaration(fields, proof, url, extra=()):
@@ -77,6 +47,8 @@ def _bound_declaration(fields, proof, url, extra=()):
 def attests_reviewed_rule(opportunity, rule):
     """Check coverage *after* the proposal reviewer independently corroborates source meaning."""
     fields = opportunity["evidence"]
+    if MARKER in fields:
+        return requirement_completeness(opportunity, reviewed_candidate=rule)["complete"]
     proof = fields.get("requirements_declaration", {})
     if (
         proof.get("method") != "detail-closed-required-list"
@@ -105,10 +77,11 @@ def attests_reviewed_rule(opportunity, rule):
     )
 
 
-def requirement_completeness(opportunity):
+def requirement_completeness(opportunity, *, reviewed_candidate=None):
     """Describe scope from the current observation; never infer it from a matched predicate."""
     fields = opportunity["evidence"]
     reason_fields, used = {}, set()
+    certificate = document_certificate(opportunity, reviewed_candidate)
 
     source_ids = opportunity.get("source_ids", [])
     sole_source = source_ids[0] if len(source_ids) == 1 else None
@@ -125,15 +98,21 @@ def requirement_completeness(opportunity):
     for key, row in fields.items():
         if not row.get("value") and row.get("status") != EvidenceStatus.CONFLICT:
             continue
-        if key in _REQUIRED or key in {
-            "exception_conditions",
-            "requirements_attestation",
-            "requirements_declaration",
-        }:
+        if (
+            key in _REQUIRED
+            or key.startswith(NODE_PREFIX)
+            or key
+            in {
+                MARKER,
+                "exception_conditions",
+                "requirements_attestation",
+                "requirements_declaration",
+            }
+        ):
             used.add(key)
             if row.get("status") == EvidenceStatus.CONFLICT:
                 mark("EVIDENCE_CONFLICT", key)
-            elif row.get("status") != EvidenceStatus.VERIFIED:
+            elif row.get("status") != EvidenceStatus.VERIFIED and key != MARKER:
                 mark("SOURCE_INCOMPLETE", key)
             scan = scans.get(row.get("source_id") or issuers.get(key) or sole_source, {})
             if scan.get("failure_code") or scan.get("status") in _FAILED_SCAN:
@@ -182,8 +161,15 @@ def requirement_completeness(opportunity):
             else:
                 mark("ATTACHMENT_UNVERIFIED", key)
 
+    if certificate:
+        for reason in certificate["reasons"]:
+            mark(reason, MARKER)
     qualification = fields.get("eligibility", {})
-    rule = structured_evidence(fields.get("required_rule", {}))
+    rule = (
+        reviewed_candidate
+        if reviewed_candidate is not None
+        else structured_evidence(fields.get("required_rule", {}))
+    )
     if rule is not None:
         for reason in rule_gaps(rule):
             mark(reason, "required_rule")
@@ -196,7 +182,17 @@ def requirement_completeness(opportunity):
         for key in ("required_conditions", "excluded_conditions")
         if fields.get(key, {}).get("value")
     ]
-    if additional:
+    covered_additional = bool(certificate and certificate["structure_valid"]) and all(
+        any(
+            all(
+                node[k] == fields[key].get(k) for k in ("url", "content_sha256", "locator", "quote")
+            )
+            and (key != "excluded_conditions" or node["op"] == "not")
+            for node in certificate["nodes"]
+        )
+        for key in additional
+    )
+    if additional and not covered_additional:
         combined = mandatory_rule(
             qualification.get("value") or "",
             fields.get("required_conditions", {}).get("value"),
@@ -218,8 +214,10 @@ def requirement_completeness(opportunity):
     bound = proof.get("method") == "detail-exhaustive-statement" and _bound_declaration(
         fields, proof, url, clauses
     )
-    declared = opportunity.get("requirements_complete", bound)
-    if required_row.get("method") == "reviewed-public-clause":
+    declared = (
+        certificate["complete"] if certificate else opportunity.get("requirements_complete", bound)
+    )
+    if not certificate and required_row.get("method") == "reviewed-public-clause":
         valid_review = (
             required_row.get("status") == EvidenceStatus.VERIFIED
             and all(
@@ -247,7 +245,17 @@ def requirement_completeness(opportunity):
         state = "ATTACHMENT_PENDING"
     else:
         state = "PARTIAL" if qualification.get("value") or rule or used else "UNKNOWN"
+    if certificate:
+        certificate = certificate | {
+            "document_complete": certificate["complete"],
+            "complete": state == "COMPLETE",
+            "status": "CONFLICT"
+            if state == "CONFLICTING_EVIDENCE"
+            else ("VERIFIED" if state == "COMPLETE" else "PARTIAL"),
+            "reasons": sorted(reasons),
+        }
     return {
+        **({"certificate": certificate} if certificate else {}),
         "state": state,
         "complete": state == "COMPLETE",
         "reasons": sorted(reasons),

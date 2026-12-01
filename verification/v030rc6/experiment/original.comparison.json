@@ -1,0 +1,198 @@
+{
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "gold_sha256": "47bf8171a720310026385a3dd667b4ed22631f08f48aaa8d59dad06393ca02df",
+  "arms": {
+    "rc5_rules": {
+      "decision_accuracy": {
+        "numerator": 29,
+        "denominator": 36,
+        "value": 0.8055555555555556
+      },
+      "eligible_recall": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 26,
+        "value": 0.0
+      },
+      "differences": [
+        {
+          "case": "maple",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "iris",
+          "profile": "away",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "iris",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "mint",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "reed",
+          "profile": "onsite",
+          "expected": "ELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "reed",
+          "profile": "away",
+          "expected": "ELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "reed",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        }
+      ]
+    },
+    "rc6_rules": {
+      "decision_accuracy": {
+        "numerator": 32,
+        "denominator": 36,
+        "value": 0.8888888888888888
+      },
+      "eligible_recall": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 26,
+        "value": 0.0
+      },
+      "differences": [
+        {
+          "case": "maple",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "iris",
+          "profile": "away",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "iris",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "mint",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        }
+      ]
+    },
+    "rc6_hybrid": {
+      "decision_accuracy": {
+        "numerator": 32,
+        "denominator": 36,
+        "value": 0.8888888888888888
+      },
+      "eligible_recall": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 26,
+        "value": 0.0
+      },
+      "differences": [
+        {
+          "case": "maple",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "iris",
+          "profile": "away",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "iris",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "mint",
+          "profile": "alumni",
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION"
+        }
+      ]
+    },
+    "historical_work_model_only": {
+      "decision_accuracy": {
+        "numerator": 35,
+        "denominator": 36,
+        "value": 0.9722222222222222
+      },
+      "eligible_recall": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 1,
+        "denominator": 26,
+        "value": 0.038461538461538464
+      },
+      "differences": [
+        {
+          "case": "oak",
+          "profile": "alumni",
+          "expected": "CONFLICTING_EVIDENCE",
+          "observed": "INELIGIBLE"
+        }
+      ]
+    }
+  }
+}

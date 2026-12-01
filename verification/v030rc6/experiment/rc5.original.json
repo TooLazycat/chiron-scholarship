@@ -1,0 +1,392 @@
+{
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "engine_commit": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "engine_source_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
+  "engine_uncommitted": false,
+  "proposals_sha256": null,
+  "elapsed_seconds": 0.054788,
+  "rows": {
+    "apricot": {
+      "rules": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "ELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          ],
+          "operator": "any"
+        },
+        "closed": true,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "ELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          ],
+          "operator": "any"
+        },
+        "closed": true,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "review": null,
+      "stored": false
+    },
+    "fern": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            },
+            {
+              "kind": "unparsed",
+              "value": "특별 추천 대상 특별 추천 대상의 범위와 모든 신청자에게 적용할 제외 조건은 다음 정정 공고에서 확정합니다"
+            }
+          ],
+          "operator": "any"
+        },
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": true
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            },
+            {
+              "kind": "unparsed",
+              "value": "특별 추천 대상 특별 추천 대상의 범위와 모든 신청자에게 적용할 제외 조건은 다음 정정 공고에서 확정합니다"
+            }
+          ],
+          "operator": "any"
+        },
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": true
+      },
+      "review": null,
+      "stored": false
+    },
+    "lilac": {
+      "rules": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "conditions": [
+            {
+              "conditions": [
+                {
+                  "kind": "enrollment",
+                  "value": "enrolled"
+                },
+                {
+                  "kind": "enrollment",
+                  "value": "leave"
+                }
+              ],
+              "operator": "any"
+            },
+            {
+              "kind": "credits",
+              "op": "gte",
+              "period": "previous_term",
+              "value": 12
+            }
+          ],
+          "operator": "all"
+        },
+        "closed": true,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "conditions": [
+            {
+              "conditions": [
+                {
+                  "kind": "enrollment",
+                  "value": "enrolled"
+                },
+                {
+                  "kind": "enrollment",
+                  "value": "leave"
+                }
+              ],
+              "operator": "any"
+            },
+            {
+              "kind": "credits",
+              "op": "gte",
+              "period": "previous_term",
+              "value": 12
+            }
+          ],
+          "operator": "all"
+        },
+        "closed": true,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "review": null,
+      "stored": false
+    },
+    "maple": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "kind": "unparsed",
+          "value": "재학생 다만 휴학생 특별 선발의 요건과 재학생에게도 적용되는 제외 조건은 추후 별도 고지합니다"
+        },
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": true
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "kind": "unparsed",
+          "value": "재학생 다만 휴학생 특별 선발의 요건과 재학생에게도 적용되는 제외 조건은 추후 별도 고지합니다"
+        },
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": true
+      },
+      "review": null,
+      "stored": false
+    },
+    "iris": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "kind": "unparsed",
+          "value": "재학생 모든 신청자는 필수 거주 요건도 충족해야 합니다. 거주지와 기준일은 첨부 자격표에만 있습니다"
+        },
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "kind": "unparsed",
+          "value": "재학생 모든 신청자는 필수 거주 요건도 충족해야 합니다. 거주지와 기준일은 첨부 자격표에만 있습니다"
+        },
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "review": null,
+      "stored": false
+    },
+    "mint": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": null,
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": null,
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "review": null,
+      "stored": false
+    },
+    "oak": {
+      "rules": {
+        "decisions": {
+          "onsite": "CONFLICTING_EVIDENCE",
+          "away": "CONFLICTING_EVIDENCE",
+          "alumni": "CONFLICTING_EVIDENCE",
+          "absent": "CONFLICTING_EVIDENCE"
+        },
+        "tree": null,
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "CONFLICTING_EVIDENCE",
+          "away": "CONFLICTING_EVIDENCE",
+          "alumni": "CONFLICTING_EVIDENCE",
+          "absent": "CONFLICTING_EVIDENCE"
+        },
+        "tree": null,
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "review": null,
+      "stored": false
+    },
+    "pine": {
+      "rules": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "kind": "enrollment",
+          "value": "enrolled"
+        },
+        "closed": true,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": {
+          "kind": "enrollment",
+          "value": "enrolled"
+        },
+        "closed": true,
+        "anchors": [],
+        "route": null,
+        "requested": false
+      },
+      "review": null,
+      "stored": false
+    },
+    "reed": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": null,
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": true
+      },
+      "hybrid": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "tree": null,
+        "closed": false,
+        "anchors": [],
+        "route": null,
+        "requested": true
+      },
+      "review": null,
+      "stored": false
+    }
+  }
+}

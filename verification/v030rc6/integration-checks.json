@@ -1,0 +1,28 @@
+{
+  "base": "e03d2e6e6127a75beeaab057a955e9f41710e84a",
+  "head": "b3d570df4354b51e67adb62a3586c51c470337f6",
+  "tree": "dc47fc8e0fcb9c4e1002f69c16c67efc6982f58a",
+  "suite": {
+    "ok": true,
+    "ran": 540,
+    "passed": 538,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  },
+  "documents": 110,
+  "local_links": 1138,
+  "scanned_new_blobs": 100,
+  "ruff": "ruff 0.16.10"
+}

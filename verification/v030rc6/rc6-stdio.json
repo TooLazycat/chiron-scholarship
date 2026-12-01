@@ -1,0 +1,104 @@
+{
+  "product_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "src_sha256": "0ccca114dcf863f1f33afb517f6bca31a5893e96f897a26dbc94adb6f72f918f",
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "gold_sha256": "47bf8171a720310026385a3dd667b4ed22631f08f48aaa8d59dad06393ca02df",
+  "transport": "MCP stdio SDK, direct tool calls",
+  "sessions": 4,
+  "calls": 36,
+  "decisions": {
+    "apricot": {
+      "onsite": "ELIGIBLE",
+      "away": "ELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "fern": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "lilac": {
+      "onsite": "ELIGIBLE",
+      "away": "INELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "maple": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "iris": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "mint": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "oak": {
+      "onsite": "CONFLICTING_EVIDENCE",
+      "away": "CONFLICTING_EVIDENCE",
+      "alumni": "CONFLICTING_EVIDENCE",
+      "absent": "CONFLICTING_EVIDENCE"
+    },
+    "pine": {
+      "onsite": "ELIGIBLE",
+      "away": "INELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "reed": {
+      "onsite": "ELIGIBLE",
+      "away": "ELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    }
+  },
+  "mismatches": [
+    {
+      "case": "iris",
+      "profile": "away",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "maple",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "iris",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "mint",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    }
+  ],
+  "correct": 32,
+  "eligible_recall": [
+    6,
+    6
+  ],
+  "false_eligible": [
+    0,
+    30
+  ],
+  "false_ineligible": [
+    0,
+    26
+  ]
+}

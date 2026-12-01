@@ -5,6 +5,9 @@ from .hybrid_extraction import supplement_policy
 SOURCE_ACTIONS = {
     "SOURCE_INCOMPLETE": "공식 공고의 자격 항목 전체와 적용되는 제외 조건을 확인하세요.",
     "RULE_SCOPE_UNCONFIRMED": "추가 자격과 제외 조항이 구조화된 필수 조건에 모두 반영됐는지 확인하세요.",
+    "DOCUMENT_CERTIFICATE_INVALID": "현재 공고의 원문과 자격 목록의 판본, 항목별 인용을 다시 대조하세요.",
+    "LIST_STRUCTURE_UNRESOLVED": "자격 목록의 번호와 들여쓰기를 원문에서 대조하고 빠진 항목이 있는지 확인하세요.",
+    "SECTION_BOUNDARY_UNCONFIRMED": "자격 항목이 어디까지 이어지는지 공식 문서의 다음 표제와 각주를 확인하세요.",
     "RULE_UNPARSED": "원문의 필수 조건과 AND, OR, 제외 조건의 적용 범위를 확인하세요.",
     "ATTACHMENT_UNVERIFIED": "공식 첨부파일에서 추가 자격조건과 예외를 확인하세요.",
     "ATTACHMENT_SCOPE_UNRESOLVED": "확보한 첨부의 자격조건이 어느 사업에 적용되는지 확인하세요.",
@@ -188,6 +191,10 @@ def explain_decision(opportunity, profile, verdict, coverage):
             # Missing source material is actionable without attributing it to an unrelated quote.
             for field in cited or [None]:
                 source_checks.append(_source_check(code, field, fields))
+    supplement = supplement_policy(opportunity, completeness=coverage)
+    if coverage["complete"] and questions:
+        # The public extraction route never takes an applicant profile.
+        supplement = supplement | {"route": "USER_INFORMATION_REQUIRED", "next_action": "ASK_USER"}
     return {
         "completeness": coverage,
         "uncertainty_reasons": reasons,
@@ -203,6 +210,11 @@ def explain_decision(opportunity, profile, verdict, coverage):
             "compared_facts": references,
             "rule_result": verdict["confirmed_requirements"],
             "final_decision": verdict["decision"],
-            "supplement": supplement_policy(opportunity, completeness=coverage),
+            "supplement": supplement,
+            **(
+                {"node_evidence_ref": "completeness.certificate.nodes"}
+                if "certificate" in coverage
+                else {}
+            ),
         },
     }

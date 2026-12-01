@@ -14,6 +14,7 @@ from time import monotonic
 from urllib.parse import unquote, urljoin, urlsplit
 
 from ..completeness import rule_gaps
+from ..compositional_requirements import compose_requirements
 from ..core import (
     KST,
     ChironError,
@@ -38,8 +39,9 @@ from ..notice_semantics import (
 )
 from .attachments import AttachmentDocument, DocumentLine
 from .connector_sections import numbered_sections
+from .document_structure import DocumentView, document_view
 from .eligibility_excerpts import capture_excerpts
-from .office_rows import TableCell
+from .office_rows import ListPosition, TableCell
 
 MAX_HTML = 1_000_000
 SKIP = {
@@ -77,6 +79,8 @@ VOID = {
 BREAK = {
     "p",
     "li",
+    "ol",
+    "ul",
     "tr",
     "dt",
     "dd",
@@ -89,6 +93,8 @@ BREAK = {
     "h2",
     "h3",
     "h4",
+    "h5",
+    "h6",
     "title",
 }
 HEADING = {"h1", "h2", "h3", "h4", "title"}
@@ -258,6 +264,7 @@ class DetailResult:
     parsed: bool
     attachments: tuple[AttachmentLink, ...] = ()
     warnings: tuple[str, ...] = ()
+    document: DocumentView | None = None
 
 
 @dataclass(slots=True)
@@ -290,6 +297,12 @@ class _Tag:
     grid: int = 0
     grid_row: _GridRow | None = None
     span: str = ""
+    list_path: tuple[ListPosition, ...] = ()
+    list_id: int = 0
+    next_item: int = 1
+    list_children: int = 0
+    list_has_text: bool = False
+    heading_level: int = 0
 
     def visible(self):
         return not self.skipped and (
@@ -330,6 +343,7 @@ class _Reader(HTMLParser):
         self.titles = []
         self.links = []
         self.fragments = []
+        self.scope_issues = defaultdict(set)
         self.grid_count = 0
         self.grid_rows = defaultdict(list)
         self.line_no = 1
@@ -339,9 +353,22 @@ class _Reader(HTMLParser):
         self.deadline = monotonic() + 3
 
     def _flush(self):
-        text = _norm("".join(self.fragments))
+        raw = "".join(self.fragments)
+        text = _norm(raw)
         if text:
-            self.lines.append((self.scope, DocumentLine(f"HTML line {self.line_no}", text)))
+            node = self.stack[-1]
+            self.lines.append(
+                (
+                    self.scope,
+                    DocumentLine(
+                        f"HTML line {self.line_no}",
+                        text,
+                        raw_text=raw if raw != text else None,
+                        list_path=node.list_path,
+                        heading_level=node.heading_level,
+                    ),
+                )
+            )
         self.fragments = []
 
     def _rank(self, tag, attrs, classes):
@@ -365,11 +392,8 @@ class _Reader(HTMLParser):
         parent = self.stack[-1]
         attrs = dict(attrs)
         classes = set((attrs.get("class") or "").casefold().split())
-        skipped = (
-            parent.skipped
-            or tag in SKIP
-            or bool(classes & IGNORE_CLASS)
-            or "hidden" in attrs
+        hidden = (
+            "hidden" in attrs
             or attrs.get("aria-hidden") == "true"
             or bool(
                 re.search(
@@ -377,6 +401,44 @@ class _Reader(HTMLParser):
                 )
             )
         )
+        skipped = parent.skipped or tag in SKIP or bool(classes & IGNORE_CLASS) or hidden
+        if parent.visible() and not hidden and not classes & IGNORE_CLASS:
+            # Some articles put their exceptions in a footer, callout or poster. The
+            # text extractor skips these regions or cannot inspect their visual contents.
+            if tag in {"aside", "footer", "noscript"}:
+                self.scope_issues[parent.scope].add("ARTICLE_REGION_UNREAD")
+            elif tag in {
+                "img",
+                "svg",
+                "canvas",
+                "object",
+                "embed",
+                "iframe",
+                "video",
+                "audio",
+                "math",
+            }:
+                self.scope_issues[parent.scope].add("VISUAL_CONTENT_UNVERIFIED")
+        # Omitted children or extra siblings make a positive item count unsafe.
+        if (
+            parent.visible()
+            and parent.name in {"ol", "ul"}
+            and ((tag == "li" and skipped) or (not skipped and tag != "li"))
+        ):
+            self.scope_issues[parent.scope].add("HTML_LIST_DAMAGED")
+        if (
+            parent.visible()
+            and not skipped
+            and (
+                (attrs.get("role") or "").casefold()
+                in {"doc-noteref", "doc-footnote", "doc-endnote"}
+                or tag == "a"
+                and re.match(
+                    r"^#(?:fn|footnote|endnote)(?:[-_:]?\d|$)", attrs.get("href") or "", re.I
+                )
+            )
+        ):
+            self.scope_issues[parent.scope].add("FOOTNOTE_SCOPE_UNRESOLVED")
         in_form = parent.in_form or tag == "form"
         table = parent.form_table
         if tag == "form":
@@ -422,6 +484,32 @@ class _Reader(HTMLParser):
             node = _Tag(
                 tag, scope, skipped, heading, anchor, in_form, table, "view-thead" in classes
             )
+            node.list_path = parent.list_path
+            node.heading_level = (
+                int(tag[1]) if re.fullmatch(r"h[1-6]", tag) else parent.heading_level
+            )
+            if node.visible() and tag in {"ul", "ol"}:
+                node.list_id = self.elements
+                if "reversed" in attrs or not re.fullmatch(
+                    r"[1-9]\d{0,3}", attrs.get("start") or "1"
+                ):
+                    self.scope_issues[scope].add("HTML_LIST_DAMAGED")
+                else:
+                    node.next_item = int(attrs.get("start") or "1")
+            if node.visible() and tag == "li":
+                if parent.name not in {"ul", "ol"} or not parent.list_id:
+                    self.scope_issues[scope].add("HTML_LIST_DAMAGED")
+                else:
+                    n = attrs.get("value", str(parent.next_item))
+                    if not n or not re.fullmatch(r"[1-9]\d{0,3}", n):
+                        self.scope_issues[scope].add("HTML_LIST_DAMAGED")
+                        n = parent.next_item
+                    ordinal = int(n)
+                    node.list_path += (
+                        ListPosition(parent.list_id, self.elements, ordinal, parent.name == "ol"),
+                    )
+                    parent.next_item = ordinal + 1
+                    parent.list_children += 1
             node.grid, node.grid_row = parent.grid, parent.grid_row
             if tag == "table" and not skipped:
                 self.grid_count += 1
@@ -494,7 +582,17 @@ class _Reader(HTMLParser):
                     self._flush()
                 for index in range(i, len(self.stack)):
                     self._finish_label(self.stack[index], index)
-                for node in self.stack[i:]:
+                for index, node in enumerate(self.stack[i:], i):
+                    if (
+                        node.visible()
+                        and node.name in {"ul", "ol", "li"}
+                        and (
+                            index > i
+                            or (node.name == "li" and not node.list_has_text)
+                            or (node.name in {"ol", "ul"} and not node.list_children)
+                        )
+                    ):
+                        self.scope_issues[node.scope].add("HTML_LIST_DAMAGED")
                     if node.name == "tr" and node.grid_row:
                         node.grid_row.end = len(self.lines)
                 del self.stack[i:]
@@ -510,11 +608,15 @@ class _Reader(HTMLParser):
         if state.skipped:
             return
         if state.visible():
+            if state.name in {"ul", "ol"} and data.strip():
+                self.scope_issues[state.scope].add("HTML_LIST_DAMAGED")
             if not self.fragments:
                 self.line_no = self.getpos()[0]
                 self.scope = state.scope
             self.fragments.append(data)
         for tag in reversed(self.stack):
+            if state.visible() and tag.name == "li" and data.strip():
+                tag.list_has_text = True
             if tag.anchor is not None and (
                 state.visible()
                 or (state.form_table is not None and tag.form_table is state.form_table)
@@ -525,7 +627,18 @@ class _Reader(HTMLParser):
         self.close()
         self.handle_endtag("html")
         self._flush()
+        for node in self.stack:
+            if node.visible() and node.name in {"ul", "ol", "li"}:
+                self.scope_issues[node.scope].add("HTML_LIST_DAMAGED")
         self._preserve_table_rows()
+        if self.scope_issues:
+            by_scope = {scope: tuple(sorted(issues)) for scope, issues in self.scope_issues.items()}
+            self.lines = [
+                (scope, replace(line, structure_issues=by_scope[scope]))
+                if scope in by_scope
+                else (scope, line)
+                for scope, line in self.lines
+            ]
 
     def _preserve_table_rows(self):
         replace_at, skip = {}, set()
@@ -1454,6 +1567,7 @@ _REVIEW_CUES = {
         "CORRECTION_UNCONFIRMED",
         re.compile(
             r"(?:자격|요건).{0,20}(?:추후.{0,10}(?:정정|변경)|(?:정정|변경)\s*예정)|(?:정정|변경)\s*공고.{0,10}(?:참조|참고|확인)"
+            r"|(?:자격|요건|제외\s*(?:대상|조건)|대상의\s*범위).{0,25}(?:추후\s*(?:별도\s*)?고지|(?:다음|별도|추후)\s*(?:정정\s*)?(?:공고|고지).{0,8}확정)"
         ),
     ),
     "exception": ("EXCEPTION_UNRESOLVED", re.compile(r"(?:^|\s)(?:단서|예외|다만|단\s*[,，])")),
@@ -1652,7 +1766,7 @@ def extract_detail(
         links = _attachment_links(reader, url, rank)
     elif mime == "text/plain":
         extracted = [
-            DocumentLine(f"text line {n}", _norm(t))
+            DocumentLine(f"text line {n}", _norm(t), raw_text=t)
             for n, t in enumerate(text.splitlines(), 1)
             if t.strip()
         ]
@@ -1695,11 +1809,16 @@ def extract_detail(
             reference=reference_date,
             labelled=labels,
         )
+    # A new document observation must re-establish every structural citation.
+    if "requirements_coverage" in record.evidence:
+        record = replace(record, requirements_complete=False)
     fields = dict(record.evidence)
     fields = {
         k: v
         for k, v in fields.items()
-        if k != "requirements_declaration" and not k.startswith("requirements_review_")
+        if k not in {"requirements_declaration", "requirements_coverage"}
+        and not k.startswith(("requirements_review_", "requirement_node_"))
+        and v.method not in {"document-composed-rule", "document-requirement-heading"}
     }
     if owned:
         fields.update(_review_cues(lines, url, sha))
@@ -1740,13 +1859,43 @@ def extract_detail(
     if sections is not None:
         # A bounded excerpt carries no assurance that other requirements are absent.
         updated = replace(updated, requirements=record.requirements, requirements_complete=False)
+    view = None
     if owned:
         updated = _attest_requirements(updated, lines, url, sha)
         updated = capture_excerpts(updated, lines, url, sha)
+        if (
+            sections is None
+            and record.official_url
+            and canonical_url(url) == canonical_url(record.official_url)
+        ):
+            view = document_view(
+                lines,
+                notice_id=record.key,
+                url=url,
+                content_sha256=sha,
+                title=matched_title,
+                attachments=links,
+            )
+            if view.issues:
+                # The damaged region can consist entirely of omitted list items.
+                # Never allow a legacy text-only declaration to close that document.
+                fields = dict(updated.evidence)
+                for key in ("requirements_declaration", "requirements_attestation"):
+                    fields.pop(key, None)
+                fields["requirements_review_structure"] = Evidence(
+                    "LIST_STRUCTURE_UNRESOLVED",
+                    url,
+                    "selected detail structure",
+                    "detail-scope-review",
+                    STATUS.PARTIAL,
+                    content_sha256=sha,
+                )
+                updated = replace(updated, evidence=fields, requirements_complete=False)
+            updated = compose_requirements(updated, view, exhaustive_count=_exhaustive_count)
     if unresolved_table:
         updated = replace(updated, requirements_complete=False)
         warnings = (*warnings, "DETAIL_TABLE_SCOPE_UNCONFIRMED")
-    return DetailResult(updated, True, True, links, warnings)
+    return DetailResult(updated, True, True, links, warnings, document=view)
 
 
 def _form_row(line: DocumentLine) -> bool:
@@ -1865,4 +2014,11 @@ def extract_attachment(
         )
         updated = replace(updated, evidence=fields, requirements_complete=False)
         warnings = (*warnings, "ATTACHMENT_SCOPE_UNCONFIRMED")
-    return DetailResult(updated, True, True, warnings=warnings)
+    view = document_view(
+        document.lines,
+        notice_id=record.key,
+        url=url,
+        content_sha256=document.content_sha256,
+        title=record.title,
+    )
+    return DetailResult(updated, True, True, warnings=warnings, document=view)

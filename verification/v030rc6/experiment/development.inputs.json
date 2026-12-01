@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "id": "silver",
+      "title": "[합성] 은빛 학업지원",
+      "official_url": "https://example.edu/rc6/silver",
+      "body": "[합성] 은빛 학업지원\n지원 자격: 다음 중 하나를 충족하는 사람\n① 재학생\n② 휴학생\n이 밖에 다른 자격 제한이나 제외 기준은 없습니다."
+    },
+    {
+      "id": "amber",
+      "title": "[합성] 호박 학업지원",
+      "official_url": "https://example.edu/rc6/amber",
+      "body": "[합성] 호박 학업지원\n지원 자격: 아래 조건을 모두 충족해야 합니다.\n1. 재학생\n2. 직전 학기 12학점 이상\n이 밖에 다른 자격 제한이나 제외 기준은 없습니다."
+    },
+    {
+      "id": "birch",
+      "title": "[합성] 자작 선택지원",
+      "official_url": "https://example.edu/rc6/birch",
+      "body": "<html><title>[합성] 자작 선택지원</title><article><h1>[합성] 자작 선택지원</h1><section><h2>지원 자격</h2><p>다음 중 하나 이상을 충족해야 합니다.</p><ol><li>재학생</li><li>휴학생</li></ol><p>추가 지원 요건이나 제외 사항은 없습니다.</p></section></article></html>",
+      "content_type": "text/html"
+    },
+    {
+      "id": "cedar",
+      "title": "[합성] 삼나무 교재지원",
+      "official_url": "https://example.edu/rc6/cedar",
+      "body": "<html><title>[합성] 삼나무 교재지원</title><article><h1>[합성] 삼나무 교재지원</h1><section><h2>지원 자격</h2><p>다음을 모두 충족해야 합니다.</p><ul><li>다음 중 하나를 충족하는 학생<ol><li>재학생</li><li>휴학생</li></ol></li><li>직전 학기 12학점 이상</li></ul><p>추가 지원 요건이나 제외 사항은 없습니다.</p></section></article></html>",
+      "content_type": "text/html"
+    },
+    {
+      "id": "jade",
+      "title": "[합성] 옥빛 선택지원",
+      "official_url": "https://example.edu/rc6/jade",
+      "body": "[합성] 옥빛 선택지원\n지원 자격: 다음 세 항목 중 하나를 충족해야 합니다.\n가. 재학생\n다. 휴학생\n※ 나 항목은 전송 누락으로 확인되지 않습니다."
+    },
+    {
+      "id": "pearl",
+      "title": "[합성] 진주 학업보조",
+      "official_url": "https://example.edu/rc6/pearl",
+      "body": "[합성] 진주 학업보조\n지원 자격: 아래 요건을 모두 충족해야 합니다.\n가) 재학생\n나) [본문 전송 중단. 나머지 필수 요건과 예외 미확인]"
+    },
+    {
+      "id": "linen",
+      "title": "[합성] 아마 교재비",
+      "official_url": "https://example.edu/rc6/linen",
+      "body": "[합성] 아마 교재비\n지원 자격: 다음 중 하나를 충족하는 사람\n• 재학생\n• 휴학생\n제외 대상: 휴학생\n추가로 적용되는 자격 요건이나 예외는 없습니다."
+    },
+    {
+      "id": "moss",
+      "title": "[합성] 이끼 생활지원",
+      "official_url": "https://example.edu/rc6/moss",
+      "body": "[합성] 이끼 생활지원\n지원 자격: 재학생\n제외 대상: 직전 학기 12학점 미만. 단, 결손학기 예외 대상자는 신청 가능하며 예외 대상의 범위는 다음 공고에서 확정합니다.\n공통 학적 요건에는 예외가 없습니다."
+    },
+    {
+      "id": "willow",
+      "title": "[합성] 버들 장학생",
+      "official_url": "https://example.edu/rc6/willow",
+      "body": "[합성] 버들 장학생\n지원 자격: 아래 조건 중 하나를 충족해야 합니다.\n가) 재학생\n나) 휴학생\n위 두 학적 중 하나면 신청할 수 있으며 추가 요건은 없습니다.\n선발 우대: 다자녀 가구"
+    },
+    {
+      "id": "flint",
+      "title": "[합성] 부싯돌 프로그램",
+      "official_url": "https://example.edu/rc6/flint",
+      "body": "<html><title>[합성] 부싯돌 프로그램</title><article><h1>[합성] 부싯돌 프로그램</h1><h2>유형별 필수 조건</h2><table><tr><th>유형</th><th>자격</th></tr><tr><td>가형</td><td>재학생</td></tr><tr><td>나형</td><td>휴학생</td></tr></table><p>유형을 먼저 선택해야 하며 공고 전체에 공통 자격은 없습니다.</p></article></html>",
+      "content_type": "text/html"
+    },
+    {
+      "id": "coral",
+      "title": "[합성] 산호 근로지원",
+      "official_url": "https://example.edu/rc6/coral",
+      "body": "<html><title>[합성] 산호 근로지원</title><article><h1>[합성] 산호 근로지원</h1><h2>공통 지원 자격</h2><p>재학생</p><p>첨부 요강의 필수 요건도 모두 충족해야 합니다. 예외와 다른 조건은 없습니다.</p><a href=\"https://example.edu/rc6/coral/terms.txt\">공식 요강</a></article></html>",
+      "content_type": "text/html",
+      "attachments": [
+        {
+          "filename": "terms.txt",
+          "url": "https://example.edu/rc6/coral/terms.txt",
+          "bytes_b64": "W+2VqeyEsV0g7IKw7Zi4IOq3vOuhnOyngOybkArtlYTsiJgg7JqU6rG0OiDsp4HsoIQg7ZWZ6riwIDEy7ZWZ7KCQIOydtOyDgQ=="
+        }
+      ]
+    },
+    {
+      "id": "onyx",
+      "title": "[합성] 마노 정정지원",
+      "official_url": "https://example.edu/rc6/onyx",
+      "body": "[합성] 마노 정정지원\n지원 자격(구 공고): 휴학생\n최종 정정 사항: 종전 학적 요건을 폐지하고 재학생만 허용합니다. 정정 기준은 이 공고 전체에 적용되며 추가 조건은 없습니다."
+    },
+    {
+      "id": "slate",
+      "title": "[합성] 점판암 연구지원",
+      "official_url": "https://example.edu/rc6/slate",
+      "body": "[합성] 점판암 연구지원\n지원 자격: 아래 항목에 해당하는 학생\n1) 재학생\n2) 다자녀 가구\n위 항목 외의 조건은 없으나 두 항목의 동시 충족 여부는 명시하지 않았습니다."
+    }
+  ],
+  "synthetic_profiles": {
+    "s1": {
+      "enrollment": "enrolled",
+      "financial_context": {
+        "credits": {
+          "previous_term": 15
+        },
+        "multichild": false
+      }
+    },
+    "s2": {
+      "enrollment": "leave",
+      "financial_context": {
+        "credits": {
+          "previous_term": 9
+        },
+        "multichild": true
+      }
+    },
+    "s3": {
+      "enrollment": "graduated",
+      "financial_context": {
+        "credits": {
+          "previous_term": 18
+        },
+        "multichild": false
+      }
+    },
+    "s4": {}
+  }
+}
