@@ -44,7 +44,7 @@ rc5에서는 모델에 문장을 보내기 전에 `supplement_requested`와 `nex
 
 같은 MCP 도구에 같은 공고 ID, `action="review_proposal"`, 제안 객체를 보냅니다. 서버는 현재 공고와 파일 버전을 다시 읽고 문장의 역할, 프로그램, 인용 전체와 위치를 대조합니다. 이어서 비교 연산, 학기와 기준일, 명시된 AND와 OR를 결정론적으로 해석합니다. 모델이 다른 해석을 냈으면 `CONFLICTING_EVIDENCE`, 문장을 해석할 수 없거나 근거가 빠졌으면 `NEEDS_VERIFICATION`입니다. `CORROBORATED`는 해당 필수식의 근거가 확인됐다는 뜻입니다. 공고 전체의 자격 목록이 빠짐없이 확보됐다는 판단은 추가 검토가 필요합니다.
 
-두 MCP 호출은 읽기 전용입니다. 로컬 운영자는 한 위치에서 의미를 확인한 공통 필수식만, 공고 ID와 검토 파일을 지정해 보관할 수 있습니다. 명령은 현재 근거로 다시 검사하고 같은 SQLite 쓰기 트랜잭션 안에서 저장합니다.
+두 MCP 호출은 읽기 전용입니다. 로컬 운영자는 공고 ID와 제안 파일을 지정해 검토한 공통 필수식을 보관할 수 있습니다. 기존 단일 인용과 문서 구조가 확인된 목록의 저장 조건은 아래와 같습니다. 명령은 현재 근거로 다시 검사하고 같은 SQLite 쓰기 트랜잭션 안에서 저장합니다.
 
 ```sh
 chiron-core apply-eligibility-proposal NOTICE_ID proposal.json --confirm
@@ -53,12 +53,30 @@ chiron-core apply-eligibility-proposal NOTICE_ID proposal.json --confirm
 검토 결과는 공개 DB의 별도 테이블에 남습니다. 다음 조회에서 같은 문서 버전일 때만 기존 미해석 식을 보완하며, 당시 관측값은 이력에서 확인할 수 있습니다. 문서가 바뀌면 새 제안이 필요합니다.
 
 rc5에서 `requirements_complete=true`가 되려면 원문이 필수 항목 전체를 명시하고, 서버가 현재 문서에서 그 범위와 조건의 뜻을 따로 확인해야 합니다. 예를 들어 “다음 중 하나 충족: ① 재학생 ② 휴학생”의 두 선택지를 정확히 돌려줘도 다른 요건이 더 있는지 원문에서 확인할 수 없으면 부분 확인으로 남습니다. 하나의 공통 필수 항목만 있다는 문장까지 같은 공식 본문에서 확인하면 검토 응답의 `decision_trace`에서 변경 전후의 완전성 상태를 볼 수 있습니다. 저장 후에는 개인화 도구의 `decision_trace.supplement_comparison`이 같은 신청자의 현재 프로필에 기존 식과 검토한 식을 각각 적용한 결과를 보여 줍니다.
-이미 구조가 확인된 필수식, 여러 위치를 합쳐야 하는 조건, 출처가 충돌하거나 표의 행과 각주 관계가 불확실한 제안은 이 명령으로 저장할 수 없습니다. 심사용 동결 또는 읽기 전용 모드에서는 쓰기가 차단됩니다.
+rc5의 단일 인용 방식에서는 한 위치의 원문이 미해석 필수식 전체를 뒷받침해야 저장할 수 있습니다. 기존에 검증한 조건은 보존합니다. 심사용 동결 또는 읽기 전용 모드에서는 쓰기가 차단됩니다.
 
-## 4. 재현과 평가
+## 4. 문서 목록을 검토합니다
+
+rc6는 하나의 공식 문서에서 자격 목록의 범위를 확인하면 `condition_structure`를 제공합니다. 상위 항목의 `op`는 원문 표제의 `all`, `any`, `not`입니다. `path`, `parent`, `count`에서 항목의 순서와 범위를 확인할 수 있습니다. 제안 형식은 기존 `proposal/1`과 같습니다. 각 `segment_id`에 그 항목의 조건만 돌려주세요. 누락된 항목이나 다른 프로그램의 인용이 있으면 전체 판정은 유보됩니다.
+
+검토기는 공식 공고 ID와 원문 해시, 각 인용의 위치와 문장, 상위 연산자, 자식 수, 개별 조건의 의미, 목록이 끝나는 근거를 검사합니다. 운영자가 승인하면 근거 목록 `citations`를 보관합니다. 원문 교체나 정정, 누락된 첨부, 확인되지 않은 예외가 있으면 기존 보완값을 재사용할 수 없습니다.
+
+| `route` | 다음 행동 |
+| --- | --- |
+| `RULE_SUFFICIENT` | 공식 근거로 확인한 조건식을 사용합니다. |
+| `SEMANTIC_REVIEW_REQUIRED` | `supplement_requested=true`일 때 공개 발췌의 구조화 제안을 한 번 요청합니다. |
+| `DOCUMENT_STRUCTURE_REQUIRED` | 목록, 표 또는 각주의 경계를 먼저 확인합니다. |
+| `EXTERNAL_EVIDENCE_REQUIRED` | 정정 공고, 첨부 또는 공식 원문을 확보합니다. |
+| `USER_INFORMATION_REQUIRED` | 개인화 도구에서 신청자에게 필요한 사실만 확인합니다. |
+| `SOURCE_CONFLICT` | 서로 다른 공식 근거를 대조합니다. |
+| `UNRESOLVED` | 현재 자료로 해결할 수 있는 검토 경로가 확인되지 않았습니다. |
+
+클라이언트는 한 실행 안에서 같은 `task_sha256`의 보완을 한 번만 요청합니다. 사용한 해시를 다음 `extraction_task` 호출의 `attempted_task_sha256`에 넘기면 `review_budget.remaining=0`이 돌아옵니다. 서버가 제공하는 예산은 한 작업을 재개할 때 쓰는 신호입니다. 별도 프로세스의 모델 호출 횟수는 클라이언트에서 측정합니다.
+
+## 5. 재현과 평가
 
 ```sh
-PYTHONPATH=src python -m unittest tests.test_hybrid_extraction tests.test_rc5_hybrid_policy
+PYTHONPATH=src python -m unittest tests.test_hybrid_extraction tests.test_rc5_hybrid_policy tests.test_rc6_document_review
 ```
 
 이 시험의 모델 응답은 합성 자료입니다. 호스트 AI가 실제로 만든 응답, 승인받아 호출한 외부 모델 응답, 합성 응답은 서로 다른 실적으로 기록하세요. 개발용 공고 10건으로 규칙과 프롬프트를 다듬고, 독립 20건은 입력 해시, 모델 설정과 채점 기준을 고정한 뒤 팀원이 채점합니다.

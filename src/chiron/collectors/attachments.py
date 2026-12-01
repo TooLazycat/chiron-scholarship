@@ -164,7 +164,9 @@ def _limited(rows, deadline):
             total += len(text)
             if total > MAX_TEXT or len(selected) >= MAX_LINES:
                 raise _fail("ATTACHMENT_LIMIT")
-            selected.append(replace(row, text=text))
+            selected.append(
+                replace(row, text=text, raw_text=row.text if text != row.text else None)
+            )
     if not selected:
         raise _fail("ATTACHMENT_NO_TEXT")
     return tuple(selected)

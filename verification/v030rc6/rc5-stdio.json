@@ -1,0 +1,122 @@
+{
+  "product_commit": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "src_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "gold_sha256": "47bf8171a720310026385a3dd667b4ed22631f08f48aaa8d59dad06393ca02df",
+  "transport": "MCP stdio SDK, direct tool calls",
+  "sessions": 4,
+  "calls": 36,
+  "decisions": {
+    "apricot": {
+      "onsite": "ELIGIBLE",
+      "away": "ELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "fern": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "lilac": {
+      "onsite": "ELIGIBLE",
+      "away": "INELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "maple": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "iris": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "mint": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "oak": {
+      "onsite": "CONFLICTING_EVIDENCE",
+      "away": "CONFLICTING_EVIDENCE",
+      "alumni": "CONFLICTING_EVIDENCE",
+      "absent": "CONFLICTING_EVIDENCE"
+    },
+    "pine": {
+      "onsite": "ELIGIBLE",
+      "away": "INELIGIBLE",
+      "alumni": "INELIGIBLE",
+      "absent": "NEEDS_VERIFICATION"
+    },
+    "reed": {
+      "onsite": "NEEDS_VERIFICATION",
+      "away": "NEEDS_VERIFICATION",
+      "alumni": "NEEDS_VERIFICATION",
+      "absent": "NEEDS_VERIFICATION"
+    }
+  },
+  "mismatches": [
+    {
+      "case": "reed",
+      "profile": "onsite",
+      "expected": "ELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "iris",
+      "profile": "away",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "reed",
+      "profile": "away",
+      "expected": "ELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "maple",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "iris",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "mint",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "reed",
+      "profile": "alumni",
+      "expected": "INELIGIBLE",
+      "actual": "NEEDS_VERIFICATION"
+    }
+  ],
+  "correct": 29,
+  "eligible_recall": [
+    4,
+    6
+  ],
+  "false_eligible": [
+    0,
+    30
+  ],
+  "false_ineligible": [
+    0,
+    26
+  ]
+}

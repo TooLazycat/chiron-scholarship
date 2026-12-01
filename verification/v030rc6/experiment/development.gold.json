@@ -1,0 +1,149 @@
+{
+  "schema": "chiron.scholarship-gold/1",
+  "partition": "synthetic",
+  "cases": [
+    {
+      "id": "silver",
+      "official_url": "https://example.edu/rc6/silver",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "ELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "amber",
+      "official_url": "https://example.edu/rc6/amber",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "INELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "birch",
+      "official_url": "https://example.edu/rc6/birch",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "ELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "cedar",
+      "official_url": "https://example.edu/rc6/cedar",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "INELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "jade",
+      "official_url": "https://example.edu/rc6/jade",
+      "fields": {},
+      "decisions": {
+        "s1": "NEEDS_VERIFICATION",
+        "s2": "NEEDS_VERIFICATION",
+        "s3": "NEEDS_VERIFICATION",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "pearl",
+      "official_url": "https://example.edu/rc6/pearl",
+      "fields": {},
+      "decisions": {
+        "s1": "NEEDS_VERIFICATION",
+        "s2": "NEEDS_VERIFICATION",
+        "s3": "NEEDS_VERIFICATION",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "linen",
+      "official_url": "https://example.edu/rc6/linen",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "INELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "moss",
+      "official_url": "https://example.edu/rc6/moss",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "INELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "willow",
+      "official_url": "https://example.edu/rc6/willow",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "ELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "flint",
+      "official_url": "https://example.edu/rc6/flint",
+      "fields": {},
+      "decisions": {
+        "s1": "NEEDS_VERIFICATION",
+        "s2": "NEEDS_VERIFICATION",
+        "s3": "NEEDS_VERIFICATION",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "coral",
+      "official_url": "https://example.edu/rc6/coral",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "INELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "onyx",
+      "official_url": "https://example.edu/rc6/onyx",
+      "fields": {},
+      "decisions": {
+        "s1": "ELIGIBLE",
+        "s2": "INELIGIBLE",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "slate",
+      "official_url": "https://example.edu/rc6/slate",
+      "fields": {},
+      "decisions": {
+        "s1": "NEEDS_VERIFICATION",
+        "s2": "NEEDS_VERIFICATION",
+        "s3": "INELIGIBLE",
+        "s4": "NEEDS_VERIFICATION"
+      }
+    }
+  ]
+}

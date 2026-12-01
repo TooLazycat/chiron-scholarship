@@ -1,0 +1,10 @@
+{
+  "partition": "synthetic development only",
+  "frozen_utc": "2026-12-01T15:30:28.044802+00:00",
+  "engine_baseline": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "files": {
+    "development.gold.json": "2fdd242583482136d5bfe1039fd88d3c0504b51ac96cc8603f4ea027c649d531",
+    "development.inputs.json": "4aef4e1e9a4a67704bb2212e6592466b9ea36c4f38b8d58ed502285ad0f5cbad",
+    "structure.gold.json": "24699a145e6e1dcb281dd855b5d9d16e5c9bd7a04b496cb90b2fb8c93a4f215d"
+  }
+}

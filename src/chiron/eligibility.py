@@ -258,6 +258,43 @@ def validate_rule(rule):
     return rule
 
 
+_CONTEXT = {
+    "age": {"as_of": "REFERENCE_DATE_UNSPECIFIED"},
+    "residency_months": {"as_of": "REFERENCE_DATE_UNSPECIFIED", "region": "REGION_UNSPECIFIED"},
+    "gpa": {"scale": "GPA_SCALE_UNSPECIFIED", "period": "TERM_UNSPECIFIED"},
+    "aid_bracket": {"term": "TERM_UNSPECIFIED"},
+    "prior_award": {"term": "TERM_UNSPECIFIED"},
+    "prior_award_type": {"term": "TERM_UNSPECIFIED"},
+}
+
+
+CONTEXT_GAPS = frozenset(reason for context in _CONTEXT.values() for reason in context.values())
+
+
+def rule_gaps(rule):
+    """Validate the bounded expression *before* visiting every branch, including unused ORs."""
+    try:
+        validate_rule(rule)
+    except (ValueError, TypeError, KeyError):
+        return {"RULE_UNPARSED"}
+
+    gaps = set()
+    pending = [rule]
+    while pending:
+        node = pending.pop()
+        if "operator" in node:
+            pending.extend(node["conditions"])
+        elif node["kind"] == "unparsed":
+            gaps.add("RULE_UNPARSED")
+            if re.search(r"다만|예외|제외하되|단\s*[,，:]", node["value"]):
+                gaps.add("EXCEPTION_UNRESOLVED")
+        else:
+            for key, reason in _CONTEXT.get(node["kind"], {}).items():
+                if key not in node:
+                    gaps.add(reason)
+    return gaps
+
+
 def _comparison(value, operand, op):
     if value is None:
         return None

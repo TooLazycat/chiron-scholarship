@@ -6,7 +6,7 @@ from dataclasses import asdict, replace
 from itertools import groupby
 from pathlib import Path
 
-from .completeness import attests_reviewed_rule
+from .completeness import attests_reviewed_rule, requirement_completeness
 from .core import (
     ChironError,
     Evidence,
@@ -21,6 +21,7 @@ from .core import (
     json_text,
     now,
 )
+from .document_certificate import MARKER, NODE_PREFIX
 from .hybrid_extraction import (
     check_decision_sources,
     extraction_task,
@@ -242,8 +243,14 @@ class OpportunityStore:
             )
             old_attestation = prior.evidence.get("requirements_attestation")
             detail = current.get("title")
+            refreshed_document = (
+                detail.method == "listing-detail-title-match"
+                and detail.status == EvidenceStatus.VERIFIED
+                and source.owns(detail.url)
+                and detail.content_sha256
+            )
             reviewed_scope_changed = bool(
-                old_attestation
+                (old_attestation or MARKER in prior.evidence)
                 and (
                     mandatory_changed
                     or detail.method == "listing-detail-title-match"
@@ -259,6 +266,17 @@ class OpportunityStore:
             )
             for field, evidence in prior.evidence.items():
                 incoming = current.get(field)
+                # A new official detail replaces the whole node set. Older snapshots
+                # remain in history; a stronger status on the old row is not transferable.
+                if refreshed_document and (
+                    field == MARKER
+                    or field.startswith(NODE_PREFIX)
+                    or MARKER in current
+                    and field.startswith("eligibility_excerpt_")
+                    and evidence.method == "public-clause-capture"
+                    and evidence.url == detail.url
+                ):
+                    continue
                 if field == "requirements_attestation" and not incoming and reviewed_scope_changed:
                     continue
                 if (
@@ -624,7 +642,8 @@ class OpportunityStore:
                 if item[0] == rank and item[3].value != evidence.value
             ]
             fields[field] = evidence.export(observed_at)
-            if field in {
+            if field.startswith(NODE_PREFIX) or field in {
+                MARKER,
                 "eligibility",
                 "required_rule",
                 "required_conditions",
@@ -721,6 +740,12 @@ class OpportunityStore:
                     for name in fields
                 )
             )
+        if (
+            MARKER in fields
+            or "requirements_review_structure" in fields
+            or fields.get("required_rule", {}).get("method") == "document-composed-rule"
+        ):
+            result["requirements_complete"] = requirement_completeness(result)["complete"]
         tracks = application_tracks(fields)
         rule = structured_evidence(fields.get("required_rule", {}), verified=True)
         if any(
@@ -748,15 +773,26 @@ class OpportunityStore:
                 (key, snapshot),
             ).fetchone()
             if stored:
+                reviewed_row = json.loads(stored["evidence"])
+                if MARKER in fields or reviewed_row.get("method") == "reviewed-document-nodes":
+                    if reviewed_row.get("method") != "reviewed-document-nodes":
+                        return result
+                    preview = result | {"evidence": fields | {"required_rule": reviewed_row}}
+                    if not requirement_completeness(preview)["complete"]:
+                        return result
                 analysis = result.setdefault("notice_analysis", {"tracks": tracks})
                 analysis["original_required_rule"] = fields.get("required_rule")
-                fields["required_rule"] = json.loads(stored["evidence"])
+                fields["required_rule"] = reviewed_row
                 analysis["required_rule"] = structured_evidence(fields["required_rule"])
                 analysis["reviewed_at"] = stored["reviewed_at"]
                 before = result["requirements_complete"]
-                result["requirements_complete"] = attests_reviewed_rule(
-                    result, analysis["required_rule"]
-                )
+                if fields["required_rule"].get("method") == "reviewed-document-nodes":
+                    # Recheck every stored citation against the current observed node.
+                    result["requirements_complete"] = True
+                else:
+                    result["requirements_complete"] = attests_reviewed_rule(
+                        result, analysis["required_rule"]
+                    )
                 analysis["supplement_review"] = {
                     "task_sha256": snapshot,
                     "reviewed_at": stored["reviewed_at"],

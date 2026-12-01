@@ -12,12 +12,25 @@ class TableCell:
 
 
 @dataclass(frozen=True, slots=True)
+class ListPosition:
+    container: int
+    item: int
+    ordinal: int
+    ordered: bool
+
+
+@dataclass(frozen=True, slots=True)
 class DocumentLine:
     locator: str
     text: str
     table: str = ""
     cells: tuple[TableCell, ...] = ()
     review: bool = False
+    # Keep original visible text for quotations and indentation; legacy field parsers use text.
+    raw_text: str | None = None
+    list_path: tuple[ListPosition, ...] = ()
+    heading_level: int = 0
+    structure_issues: tuple[str, ...] = ()
 
 
 def _cell_text(node, nested):
@@ -83,11 +96,13 @@ def word_lines(root, part, fail):
             for inner in nested:
                 yield from table_rows(inner)
 
-    def walk(node, buf=None, locator=""):
+    def walk(node, buf=None, locator="", *, heading=0, issues=()):
         nonlocal paragraph_count
         if node.tag in {"tbl", "p", "footNote", "endNote"}:
             if buf:
-                yield DocumentLine(locator, "".join(buf))
+                yield DocumentLine(
+                    locator, "".join(buf), heading_level=heading, structure_issues=issues
+                )
                 buf.clear()
             if node.tag == "tbl":
                 yield from table_rows(node)
@@ -98,16 +113,25 @@ def word_lines(root, part, fail):
                 return
             paragraph_count += 1
             locator, buf = f"{part} p{paragraph_count}", []
+            outline = node.find("./pPr/outlineLvl")
+            level = outline.get("val", "") if outline is not None else ""
+            heading = int(level) + 1 if re.fullmatch(r"[0-8]", level) else 0
+            # These labels depend on external numbering definitions. Do not synthesize
+            # missing printed text or give several unnumbered paragraphs a fabricated order.
+            auto = node.find("./pPr/numPr") is not None or node.find("./run/autoNum") is not None
+            issues = ("OFFICE_NUMBERING_UNRESOLVED",) if auto else ()
             for child in node:
-                yield from walk(child, buf, locator)
+                yield from walk(child, buf, locator, heading=heading, issues=issues)
             if buf:
-                yield DocumentLine(locator, "".join(buf))
+                yield DocumentLine(
+                    locator, "".join(buf), heading_level=heading, structure_issues=issues
+                )
             return
         if node.tag == "t" and buf is not None:
             buf.append(node.text or "")
         else:
             for child in node:
-                yield from walk(child, buf, locator)
+                yield from walk(child, buf, locator, heading=heading, issues=issues)
 
     yield from walk(root)
 

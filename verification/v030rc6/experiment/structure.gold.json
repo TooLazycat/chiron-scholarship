@@ -1,0 +1,437 @@
+{
+  "schema": "chiron.rc6-structure-eval/1",
+  "cases": {
+    "silver": {
+      "tree": {
+        "operator": "any",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "enrollment",
+            "value": "leave"
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": "op:any",
+          "quote": "다음 중 하나를 충족하는 사람",
+          "document": "body",
+          "start": 20,
+          "end": 36
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생",
+          "document": "body",
+          "start": 39,
+          "end": 42
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "leave"
+          },
+          "quote": "휴학생",
+          "document": "body",
+          "start": 45,
+          "end": 48
+        }
+      ]
+    },
+    "amber": {
+      "tree": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "credits",
+            "op": "gte",
+            "value": 12,
+            "period": "previous_term"
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": "op:all",
+          "quote": "아래 조건을 모두 충족해야 합니다.",
+          "document": "body",
+          "start": 20,
+          "end": 39
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생",
+          "document": "body",
+          "start": 43,
+          "end": 46
+        },
+        {
+          "node": {
+            "kind": "credits",
+            "op": "gte",
+            "value": 12,
+            "period": "previous_term"
+          },
+          "quote": "직전 학기 12학점 이상",
+          "document": "body",
+          "start": 50,
+          "end": 63
+        }
+      ]
+    },
+    "birch": {
+      "tree": {
+        "operator": "any",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "enrollment",
+            "value": "leave"
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": "op:any",
+          "quote": "다음 중 하나 이상을 충족해야 합니다.",
+          "document": "body",
+          "start": 89,
+          "end": 110
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생",
+          "document": "body",
+          "start": 122,
+          "end": 125
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "leave"
+          },
+          "quote": "휴학생",
+          "document": "body",
+          "start": 134,
+          "end": 137
+        }
+      ]
+    },
+    "cedar": {
+      "tree": {
+        "operator": "all",
+        "conditions": [
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "enrolled"
+              },
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          },
+          {
+            "kind": "credits",
+            "op": "gte",
+            "value": 12,
+            "period": "previous_term"
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": "op:all",
+          "quote": "다음을 모두 충족해야 합니다.",
+          "document": "body",
+          "start": 91,
+          "end": 107
+        },
+        {
+          "node": "op:any",
+          "quote": "다음 중 하나를 충족하는 학생",
+          "document": "body",
+          "start": 119,
+          "end": 135
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생",
+          "document": "body",
+          "start": 143,
+          "end": 146
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "leave"
+          },
+          "quote": "휴학생",
+          "document": "body",
+          "start": 155,
+          "end": 158
+        },
+        {
+          "node": {
+            "kind": "credits",
+            "op": "gte",
+            "value": 12,
+            "period": "previous_term"
+          },
+          "quote": "직전 학기 12학점 이상",
+          "document": "body",
+          "start": 177,
+          "end": 190
+        }
+      ]
+    },
+    "jade": {
+      "tree": null,
+      "closed": false,
+      "review_reference": "external",
+      "anchors": []
+    },
+    "pearl": {
+      "tree": null,
+      "closed": false,
+      "review_reference": "external",
+      "anchors": []
+    },
+    "linen": {
+      "tree": {
+        "operator": "all",
+        "conditions": [
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "enrolled"
+              },
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": "op:any",
+          "quote": "다음 중 하나를 충족하는 사람",
+          "document": "body",
+          "start": 19,
+          "end": 35
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "• 재학생",
+          "document": "body",
+          "start": 36,
+          "end": 41
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "leave"
+          },
+          "quote": "• 휴학생",
+          "document": "body",
+          "start": 42,
+          "end": 47
+        },
+        {
+          "node": "op:not",
+          "quote": "제외 대상: 휴학생",
+          "document": "body",
+          "start": 48,
+          "end": 58
+        }
+      ]
+    },
+    "moss": {
+      "tree": null,
+      "closed": false,
+      "review_reference": "external",
+      "anchors": []
+    },
+    "willow": {
+      "tree": {
+        "operator": "any",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "enrollment",
+            "value": "leave"
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": "op:any",
+          "quote": "아래 조건 중 하나를 충족해야 합니다.",
+          "document": "body",
+          "start": 19,
+          "end": 40
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생",
+          "document": "body",
+          "start": 44,
+          "end": 47
+        },
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "leave"
+          },
+          "quote": "휴학생",
+          "document": "body",
+          "start": 51,
+          "end": 54
+        }
+      ]
+    },
+    "flint": {
+      "tree": null,
+      "closed": false,
+      "review_reference": "scope",
+      "anchors": []
+    },
+    "coral": {
+      "tree": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "credits",
+            "op": "gte",
+            "value": 12,
+            "period": "previous_term"
+          }
+        ]
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생",
+          "document": "body",
+          "start": 83,
+          "end": 86
+        },
+        {
+          "node": {
+            "kind": "credits",
+            "op": "gte",
+            "value": 12,
+            "period": "previous_term"
+          },
+          "quote": "직전 학기 12학점 이상",
+          "document": "terms.txt",
+          "start": 20,
+          "end": 33
+        }
+      ]
+    },
+    "onyx": {
+      "tree": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "closed": true,
+      "review_reference": "local",
+      "anchors": [
+        {
+          "node": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "재학생만 허용합니다",
+          "document": "body",
+          "start": 55,
+          "end": 65
+        }
+      ]
+    },
+    "slate": {
+      "tree": null,
+      "closed": false,
+      "review_reference": "scope",
+      "anchors": []
+    }
+  },
+  "policy": {
+    "tree": "strict values, operation and scope; AND/OR children permuted; only fully tree-annotated cases",
+    "leaf": "multiset of atomic leaves within tree-scored cases",
+    "locator": "each annotated node must carry correct source and locate the annotated raw source span in that document; exact unique quote containment required; no inferred locations from answer text",
+    "unnecessary_request": "requested on source-specific external-only cases",
+    "resolvable_deferral": "NEEDS_VERIFICATION prediction on ELIGIBLE or INELIGIBLE reference",
+    "false_eligible": "ELIGIBLE on any other decision; false_ineligible analogous"
+  }
+}
