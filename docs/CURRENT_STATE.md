@@ -5,7 +5,7 @@
 
 | 항목 | 관측값 |
 |---|---|
-| 현재 소스 패키지 | `0.3.0rc6` |
+| 현재 소스 패키지 | `0.3.1` |
 | 공개 배포 | [v0.3.0rc2](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2) |
 | 검증한 제품 | `0.3.0rc6`, `5f521673f6cac8a7c589b3e29e54101fb37fbc8b` |
 | Mac 회귀 시험 | 540개 중 538개 통과, 2개 생략, 실패 0개 |
@@ -17,6 +17,10 @@
 
 [Mac 실측](../verification/v030rc6/mac-device.json), [Codex](../verification/v030rc6/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v030rc6/distribution.json)
 <!-- chiron:verified-state:end -->
+
+## v0.3.1 Local-first Career Intelligence
+
+알파 공개 파일은 합성 공고 한 건을 포함한다. 실장비와 독립 자료에서 확인한 결과는 고정 제품 커밋에 귀속한다. [릴리스 및 설치 범위](RELEASE-0.3.1.md)
 
 ## rc6 개발 후보
 

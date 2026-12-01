@@ -1,4 +1,6 @@
-# PROJECT CHIRON — Local-first Career Intelligence
+# PROJECT CHIRON v0.3.1 — Local-first Career Intelligence
+
+Public Alpha / 공개 알파. [GitHub Release](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)
 
 이 배포본에는 설치 도구와 공통 MCP 서버, CHIRON이 작성한 합성 장학금 예제 한 건이 들어 있습니다. 새 설치에서 `장학`을 검색하면 `[합성 예시] 장학금 검색 연습`을 확인할 수 있습니다. 모집 기관, 실제 지원 자격과 지급액은 제공하지 않습니다. 기존 공개 DB와 개인 메모리는 보존합니다.
 

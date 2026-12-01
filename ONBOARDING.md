@@ -68,7 +68,7 @@ python run_chiron.py application OPPORTUNITY_ID
 
 ## 현재 후보의 빌드 검증
 
-출력 폴더를 두 곳 준비하고 동일한 제품 커밋, Python과 wheelhouse로 `scripts/build_distribution.py`를 두 번 실행합니다. 배포 파일의 SHA-256과 ZIP 내부 목록을 대조한 뒤 빈 경로에 설치합니다. 해당 후보의 커밋과 결과는 [현재 릴리스](docs/RELEASE-0.3.0rc2.md)에 있습니다.
+출력 폴더를 두 곳 준비하고 동일한 제품 커밋, Python과 wheelhouse로 `scripts/build_distribution.py`를 두 번 실행합니다. 배포 파일의 SHA-256과 ZIP 내부 목록을 대조한 뒤 빈 경로에 설치합니다. 해당 후보의 커밋과 결과는 [현재 공개 알파](docs/RELEASE-0.3.1.md)에 있습니다.
 
 ## v0.2.2rc2 검증 키트 재현
 

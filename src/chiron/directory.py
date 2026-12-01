@@ -10,6 +10,17 @@ from .collectors.university import candidates
 from .core import ChironError, Source, canonical_url, digest, identifier, json_text, public_url
 
 
+PUBLIC_REFRESH_BOARD = Source(
+    "snu-sees-notices",
+    "서울대학교 지구환경과학부 공지",
+    "university",
+    "https://sees.snu.ac.kr/community/notice?page=0",
+    "board-rule",
+    "snu",
+    True,
+)
+
+
 def config_path(name: str) -> Path:
     for root in (
         Path(__file__).resolve().parents[2],

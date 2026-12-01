@@ -1,5 +1,7 @@
 # Be My Agent 공모전과 빌더
 
+2026년 12월 2일 KST에 다시 확인한 공개 일정은 12월 4일 빌더 개방과 12월 11일 15시 제출 마감이다. v0.3.1 공개 알파의 로컬 설치와 공모전 심사용 배포는 별도로 관리한다. [주최 측 일정](https://arena.aifactory.space/bemyagent)
+
 2026년 12월 1일 KST, 대회 전용 페이지에 참가 신청 마감이 표시됐다. CHIRON 팀의 신청 여부는 확인하지 않았다. 이미 참가한 팀은 빌더 공개 뒤 작품을 배포하고 기획서 PDF, 5분 이하 시연 영상 링크, 운영 엔드포인트를 제출한다. [대회 전용 페이지](https://arena.aifactory.space/bemyagent) · [주최 측 규칙](https://aifactory.space/en/competitions/9323/rules)
 
 | 일정 | 한국시간 |

@@ -2,11 +2,11 @@
 
 ## 설치 후 실제 공고 받기
 
-설치 예제는 합성 공고 한 건입니다. rc6 개발 키트에서 공식 게시판을 사용하려면 설치 폴더에서 `sh install.sh refresh-public`을 실행하세요. Windows 명령과 실패 시 재시도 기준은 [실시간 수집](LIVE-COLLECTION.md)에 있습니다.
+설치 예제는 합성 공고 한 건입니다. v0.3.1에서 공식 게시판의 공고를 받으려면 설치 폴더에서 `sh install.sh refresh-public`을 실행하세요. Windows 명령과 실패 시 재시도 기준은 [실시간 수집](LIVE-COLLECTION.md)에 있습니다.
 
-v0.3.0rc6는 로컬 검증용 후보입니다. 팀이 제공한 rc6 ZIP과 독립적으로 받은 SHA-256을 확인하고 아래 설치 명령을 사용하세요. GitHub에 게시된 제품은 v0.3.0rc2입니다.
+[v0.3.1 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)의 태그와 파일 지문을 확인한 뒤 공개용 ZIP을 사용하세요. 같은 이름의 내부 QA ZIP은 팀의 실장비 검증에 사용합니다.
 
-v0.3.0rc2는 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
+v0.3.1은 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
 
 Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 설치한 배포본의 표본으로 시작합니다. 공개 배포본은 장학금 합성 예시 1건을, 전체 검증 키트는 과거 공고 218건을 사용합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
 
@@ -69,7 +69,7 @@ Linux에서 절대 경로인 `XDG_DATA_HOME`이 비어 있으면 `~/.local/share
 
 ## 오프라인 설치
 
-오프라인 의존성이 들어 있는 배포본에는 `--offline`을 사용합니다. 이 후보 ZIP에는 Apple Silicon macOS의 CPython 3.14용 `wheelhouses/macos-arm64-cp314`가 들어 있습니다. v0.2.2rc2 장비 검증 키트의 대상과 해시는 `START-HERE.md`에서 찾을 수 있습니다. [실장비 절차](DEVICE-VERIFICATION.md)
+오프라인 의존성이 들어 있는 배포본에는 `--offline`을 사용합니다. 이 알파 ZIP에는 Apple Silicon macOS의 CPython 3.14용 `wheelhouses/macos-arm64-cp314`가 들어 있습니다. v0.2.2rc2 장비 검증 키트의 대상과 해시는 `START-HERE.md`에서 찾을 수 있습니다. [실장비 절차](DEVICE-VERIFICATION.md)
 
 다른 플랫폼이나 별도 키트에는 대상 Python, OS, CPU용 wheelhouse와 별도로 확인한 lock 해시를 지정합니다.
 

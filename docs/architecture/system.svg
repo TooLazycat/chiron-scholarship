@@ -1,115 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="925" viewBox="0 0 1240 925" role="img" aria-labelledby="title desc">
-  <title id="title">CHIRON 시스템 아키텍처</title>
-  <desc id="desc">공개 자료는 공고 데이터베이스로 모인다. 승인된 클라이언트만 같은 운영체제 계정의 개인 메모리를 사용할 수 있다. 이전 실기와 rc6 개발 검증 범위와 다음 평가 항목을 하단에 표시한다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1130" viewBox="0 0 1320 1130" role="img" aria-labelledby="title desc">
+  <title id="title">PROJECT CHIRON v0.3.1 시스템 아키텍처</title>
+  <desc id="desc">공개 공고는 공식 사이트와 기존 MCP에서 수집해 근거와 함께 저장한다. AI 클라이언트와 REST는 하나의 Core를 사용한다. 장학금 판정과 지원서 준비는 권한을 확인한 뒤 사용자 메모리를 읽는다. 독립 평가는 별도 환경에서 수행한다.</desc>
   <defs>
-    <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#496274"/></marker>
+    <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#435e71"/></marker>
   </defs>
   <style>
-    text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","NanumGothic",Arial,sans-serif; fill:#1c3443}
-    .cap {font-size:13px; font-weight:700; letter-spacing:1px}
-    .heading {font-size:39px; font-weight:700}
-    .subtitle {font-size:18px}
-    .zone {font-size:22px; font-weight:700}
-    .n {font-size:19px; font-weight:700}
-    .body {font-size:15px}
-    .small {font-size:14px}
-    .wire {fill:none; stroke:#496274; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; marker-end:url(#tip)}
-    .public rect {fill:white;stroke:#65958d;stroke-width:1.5}
-    .client rect {fill:white;stroke:#7993a9;stroke-width:1.5}
-    .private rect {fill:#fff6df;stroke:#b98a30;stroke-width:1.5}
+    text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif;fill:#182d3c}
+    .cap {font-size:15px;font-weight:700;letter-spacing:1px;fill:#305e68}
+    .heading {font-size:39px;font-weight:700}
+    .subtitle {font-size:18px;fill:#415463}
+    .zone {font-size:21px;font-weight:700}
+    .n {font-size:19px;font-weight:700}
+    .body {font-size:16px;fill:#304957}
+    .wire {fill:none;stroke:#435e71;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#tip)}
+    .public rect {fill:white;stroke:#5d8d82;stroke-width:1.5}
+    .service rect {fill:white;stroke:#7693af;stroke-width:1.5}
+    .private rect {fill:#fff8e7;stroke:#a9802d;stroke-width:1.5}
+    .evaluation rect {fill:white;stroke:#8c88a3;stroke-width:1.5}
   </style>
-  <rect width="1240" height="925" fill="#fbfcfa"/>
-  <text x="42" y="40" class="cap" style="fill:#326d63">PROJECT CHIRON   /   RC5</text>
-  <text x="40" y="88" class="heading">공고와 개인 기록이 만나는 곳</text>
-  <text x="42" y="121" class="subtitle">사용자 한 명의 컴퓨터에서 실행하는 공통 Core와 로컬 데이터 경로</text>
-  <rect x="33" y="151" width="391" height="547" rx="14" fill="#edf5f1" stroke="#c4d9d0"/>
-  <rect x="446" y="151" width="760" height="547" rx="14" fill="#edf2f7" stroke="#c9d5e0"/>
-  <text x="54" y="190" class="zone" data-zone-name="collection">공개 공고 수집</text>
-  <text x="469" y="190" class="zone" data-zone-name="service">AI 클라이언트와 공통 서비스</text>
-  <path class="wire" data-from="official" data-to="collector" data-label="목록과 상세" d="M142 300 V323 H163 V356"/>
-  <path class="wire" data-from="legacy" data-to="collector" data-label="공개 응답" d="M318 300 V323 H289 V356"/>
-  <path class="wire" data-from="collector" data-to="store" data-label="근거와 관측 이력 저장" d="M226 439 V528"/>
-  <path class="wire" data-from="stdio" data-to="gateway" data-label="기본" d="M631 300 V320 H729 V354"/>
-  <path class="wire" data-from="http" data-to="gateway" data-label="선택" d="M1005 300 V320 H928 V354"/>
-  <path class="wire" data-from="gateway" data-to="read" data-label="공개" d="M745 417 V434 H601 V452"/>
-  <path class="wire" data-from="gateway" data-to="grant" data-label="개인" d="M918 417 V434 H1013 V452"/>
-  <path class="wire" data-from="read" data-to="store" data-label="조회" d="M474 490 H435 V548 H388"/>
-  <path class="wire" data-from="grant" data-to="personal" data-label="승인 범위" d="M1013 528 V548 H765 V574"/>
-  <path class="wire" data-from="personal" data-to="store" data-label="공고와 근거 조회" d="M534 620 H435 V592 H388"/>
-  <path class="wire" data-from="personal" data-to="memory" data-label="권한별 읽기와 쓰기" d="M853 611 H909"/>
+  <rect width="1320" height="1130" fill="#fff"/>
+  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.3.1 PUBLIC ALPHA</text>
+  <text x="38" y="86" class="heading">공고와 개인 기록이 만나는 곳</text>
+  <text x="40" y="119" class="subtitle">공식 원문에서 지원 자격을 읽고, 사용자가 확인한 사실과 대조하는 과정</text>
+  <rect x="38" y="144" width="425" height="612" rx="14" fill="#edf5f2" stroke="#c0d7cf"/>
+  <text x="60" y="178" class="zone" data-zone-name="collection">공개 출처와 공고 저장소</text>
+  <rect x="483" y="144" width="799" height="612" rx="14" fill="#f0f4f8" stroke="#c5d4e0"/>
+  <text x="505" y="178" class="zone" data-zone-name="service">사용자의 AI 클라이언트와 공통 서비스</text>
+  <rect x="38" y="780" width="1244" height="206" rx="14" fill="#f5f3f8" stroke="#d7d3de"/>
+  <text x="60" y="814" class="zone" data-zone-name="evaluation">운영자의 기술 검토와 팀 독립 평가</text>
+  <path class="wire" data-from="official" data-to="collector" data-label="허용된 직접 HTTPS" d="M151 268 V291 H213 V311"/>
+  <path class="wire" data-from="collector" data-to="evidence" data-label="상세 본문과 첨부" d="M200 397 V421"/>
+  <path class="wire" data-from="evidence" data-to="store" data-label="공고 ID와 원문 근거" d="M200 514 V572"/>
+  <path class="wire" data-from="legacy" data-to="store" data-label="출처별 공개 관측값" d="M353 268 H440 V598 H415"/>
+  <path class="wire" data-from="clients" data-to="gateway" data-label="지원되는 어댑터" d="M735 271 V295"/>
+  <path class="wire" data-from="gateway" data-to="core" data-label="공통 도구 계약" d="M735 373 V393 H801 V412"/>
+  <path class="wire" data-from="rest" data-to="core" data-label="독립 WSGI 진입점" d="M1126 271 V393 H1042 V412"/>
+  <path class="wire" data-from="core" data-to="read" data-label="공개 요청" d="M820 480 V497 H663 V523"/>
+  <path class="wire" data-from="core" data-to="grant" data-label="개인 요청" d="M1030 480 V523"/>
+  <path class="wire" data-from="read" data-to="store" data-label="공고와 관측 범위 조회" d="M523 558 H478 V625 H415"/>
+  <path class="wire" data-from="grant" data-to="personal" data-label="승인한 범위" d="M1030 602 V623 H772 V642"/>
+  <path class="wire" data-from="personal" data-to="store" data-label="공고별 자격과 근거 조회" d="M682 728 V745 H355 V670"/>
+  <path class="wire" data-from="personal" data-to="memory" data-label="허용된 읽기와 쓰기" d="M870 685 H957"/>
+  <path class="wire" data-from="predictions" data-to="scoring" data-label="예측을 먼저 봉인" d="M846 891 H890"/>
   <g id="official" data-zone="collection" class="public">
-    <title>공식 게시판</title><rect x="54" y="218" width="172" height="82" rx="8"/>
-    <text x="69" y="247" class="n">공식 게시판</text>
-    <text x="69" y="271" class="body">HTTPS, robots 확인</text>
+    <rect x="57" y="199" width="181" height="69" rx="8"/>
+    <text x="73" y="227" class="n">공식 게시판</text>
+    <text x="73" y="251" class="body">HTTPS, robots 정책</text>
   </g>
   <g id="legacy" data-zone="collection" class="public">
-    <title>기존 공개 MCP</title><rect x="238" y="218" width="170" height="82" rx="8"/>
-    <text x="253" y="247" class="n">기존 공개 MCP</text>
-    <text x="253" y="271" class="body">인하대, 교외 공고</text>
+    <rect x="250" y="199" width="175" height="69" rx="8"/>
+    <text x="266" y="227" class="n">기존 공개 MCP</text>
+    <text x="266" y="251" class="body">인하대, 교외 공고</text>
   </g>
   <g id="collector" data-zone="collection" class="public">
-    <title>공고 추출과 근거 검증</title><rect x="68" y="356" width="320" height="83" rx="8"/>
-    <text x="83" y="385" class="n">공고 추출과 근거 검증</text>
-    <text x="83" y="409" class="body">M01~M07  수집, 표제와 항목의 범위 검증</text>
+    <rect x="80" y="311" width="335" height="86" rx="8"/>
+    <text x="96" y="339" class="n">M01–M03  발견, 수집, 복구</text>
+    <text x="96" y="363" class="body">검증한 규칙으로 목록과 상세 조회</text>
+    <text x="96" y="387" class="body">실패 원인과 재검증 범위 기록</text>
+  </g>
+  <g id="evidence" data-zone="collection" class="public">
+    <rect x="80" y="421" width="335" height="93" rx="8"/>
+    <text x="96" y="449" class="n">M04–M07  문서와 근거 검증</text>
+    <text x="96" y="473" class="body">목록, 표, 프로그램별 조건과 일정</text>
+    <text x="96" y="497" class="body">문서 버전, 인용, 위치 대조</text>
   </g>
   <g id="store" data-zone="collection" class="public">
-    <title>공개 공고 SQLite</title><rect x="68" y="528" width="320" height="92" rx="8"/>
-    <text x="83" y="557" class="n">공개 공고 SQLite</text>
-    <text x="83" y="581" class="body">public.sqlite3</text>
-    <text x="83" y="602" class="body">공고 ID, 문서 지문, 노드별 인용과 위치</text>
+    <rect x="80" y="572" width="335" height="98" rx="8"/>
+    <text x="96" y="600" class="n">공개 공고 SQLite</text>
+    <text x="96" y="624" class="body">public.sqlite3</text>
+    <text x="96" y="648" class="body">공고와 근거, 출처, 수집 및 정정 이력</text>
   </g>
-  <g id="stdio" data-zone="service" class="client">
-    <title>로컬 AI  /  stdio</title><rect x="472" y="218" width="319" height="82" rx="8"/>
-    <text x="487" y="247" class="n">로컬 AI  /  stdio</text>
-    <text x="487" y="271" class="body">Codex, Claude, Gemini 계열 어댑터</text>
+  <g id="clients" data-zone="service" class="service">
+    <rect x="523" y="199" width="421" height="72" rx="8"/>
+    <text x="539" y="227" class="n">GPT, Claude, Gemini 계열</text>
+    <text x="539" y="251" class="body">Codex, Claude Code, Gemini CLI 등</text>
   </g>
-  <g id="http" data-zone="service" class="client">
-    <title>선택 연결  /  Streamable HTTP</title><rect x="827" y="218" width="358" height="82" rx="8"/>
-    <text x="842" y="247" class="n">선택 연결  /  Streamable HTTP</text>
-    <text x="842" y="271" class="body">공개 조회 기본, 개인 경로는 별도 구성</text>
+  <g id="rest" data-zone="service" class="service">
+    <rect x="977" y="199" width="273" height="72" rx="8"/>
+    <text x="993" y="227" class="n">REST</text>
+    <text x="993" y="251" class="body">loopback 전용 WSGI</text>
   </g>
-  <g id="gateway" data-zone="service" class="client">
-    <title>공통 MCP Gateway</title><rect x="649" y="354" width="354" height="63" rx="8"/>
-    <text x="664" y="383" class="n">공통 MCP Gateway</text>
-    <text x="664" y="407" class="body">같은 Core의 도구 계약</text>
+  <g id="gateway" data-zone="service" class="service">
+    <rect x="523" y="295" width="421" height="78" rx="8"/>
+    <text x="539" y="323" class="n">MCP Gateway</text>
+    <text x="539" y="347" class="body">로컬 stdio 기본, Streamable HTTP 선택</text>
   </g>
-  <g id="read" data-zone="service" class="client">
-    <title>공개 조회</title><rect x="474" y="452" width="253" height="76" rx="8"/>
-    <text x="489" y="481" class="n">공개 조회</text>
-    <text x="489" y="505" class="body">공고, 근거, 출처, 조회 범위</text>
+  <g id="core" data-zone="service" class="service">
+    <rect x="698" y="412" width="443" height="68" rx="8"/>
+    <text x="714" y="440" class="n">CHIRON Core</text>
+    <text x="714" y="464" class="body">공개 조회와 승인된 개인 요청 처리</text>
+  </g>
+  <g id="read" data-zone="service" class="service">
+    <rect x="523" y="523" width="281" height="79" rx="8"/>
+    <text x="539" y="551" class="n">공개 조회</text>
+    <text x="539" y="575" class="body">공고, 근거, 이력, 조회 범위</text>
   </g>
   <g id="grant" data-zone="service" class="private">
-    <title>개인 접근 검사</title><rect x="841" y="452" width="344" height="76" rx="8"/>
-    <text x="856" y="481" class="n">개인 접근 검사</text>
-    <text x="856" y="505" class="body">로컬 권한 또는 원격 요청별 인증</text>
+    <rect x="864" y="523" width="386" height="79" rx="8"/>
+    <text x="880" y="551" class="n">개인 데이터 접근 검사</text>
+    <text x="880" y="575" class="body">로컬 권한 또는 요청별 인증과 scope</text>
   </g>
   <g id="personal" data-zone="service" class="private">
-    <title>자격, 추천, 지원 준비</title><rect x="534" y="574" width="319" height="88" rx="8"/>
-    <text x="549" y="603" class="n">자격, 추천, 지원 준비</text>
-    <text x="549" y="627" class="body">M08, M10~M15</text>
-    <text x="549" y="648" class="body">조건별 판정, 원문 확인과 사용자 질문</text>
+    <rect x="515" y="642" width="355" height="86" rx="8"/>
+    <text x="531" y="670" class="n">M08, M10–M15  Scholarship Mode</text>
+    <text x="531" y="694" class="body">자격, 추천, 금액과 지급 조건</text>
+    <text x="531" y="718" class="body">문항별 경험, 사실 검토와 일정</text>
   </g>
   <g id="memory" data-zone="service" class="private">
-    <title>개인 커리어 메모리</title><rect x="909" y="574" width="276" height="88" rx="8"/>
-    <text x="924" y="603" class="n">개인 커리어 메모리</text>
-    <text x="924" y="627" class="body">M09  /  private.sqlite3</text>
-    <text x="924" y="648" class="body">확인한 사실, 지원 이력, 인수인계</text>
+    <rect x="957" y="642" width="293" height="86" rx="8"/>
+    <text x="973" y="670" class="n">M09  사용자 커리어 메모리</text>
+    <text x="973" y="694" class="body">private.sqlite3</text>
+    <text x="973" y="718" class="body">프로필, 경험, 지원 이력과 인수인계</text>
   </g>
-  <text x="54" y="664" class="small" style="fill:#355e54">공개 조회와 수집은 개인 DB를 열지 않습니다.</text>
-  <text x="469" y="684" class="small" style="fill:#476074">loopback REST는 별도의 서비스 진입점입니다. 개인 기록은 승인한 범위에서 파일로 내보낼 수 있습니다.</text>
-  <line x1="38" y1="734" x2="1201" y2="734" stroke="#cbd4d7"/>
-  <text data-note="true" x="42" y="772" class="zone">검증 범위</text>
-  <text data-note="true" x="42" y="798" class="small">rc4 실기와 rc6 개발 표본의 검증 범위</text>
-  <rect x="40" y="814" width="356" height="85" fill="#e4f1eb" rx="7"/>
-  <text data-note="true" x="54" y="839" class="n">rc4 Mac 실기</text>
-  <text data-note="true" x="54" y="862" class="small">Mac 설치, 두 MCP 전송, loopback REST</text>
-  <text data-note="true" x="54" y="884" class="small">네이티브 도구 호출은 Mac Codex에서 검증</text>
-  <rect x="410" y="814" width="382" height="85" fill="#e7eef4" rx="7"/>
-  <text data-note="true" x="424" y="839" class="n">17개 엔진 모두 부분 구현</text>
-  <text data-note="true" x="424" y="862" class="small">M16 외부 기술 탐색, M17 평가는 개발 도구에 포함</text>
-  <text data-note="true" x="424" y="884" class="small">rc6는 목록과 조건별 근거를 개발 표본에서 검증</text>
-  <rect x="806" y="814" width="396" height="85" fill="#f7eed6" rx="7"/>
-  <text data-note="true" x="820" y="839" class="n">후속 검증</text>
-  <text data-note="true" x="820" y="862" class="small">봉인된 장학금 20건, Windows와 Ubuntu 실기</text>
-  <text data-note="true" x="820" y="884" class="small">공모전 빌더의 실제 연결은 사양 확인 후 시험</text>
+  <g id="skills" data-zone="evaluation" class="evaluation">
+    <rect x="64" y="833" width="342" height="105" rx="8"/>
+    <text x="80" y="861" class="n">M16  외부 기술 검토</text>
+    <text x="80" y="885" class="body">실패 유형에 맞는 기술 후보 조회</text>
+    <text x="80" y="909" class="body">도입 전 라이선스와 의존성 검토</text>
+  </g>
+  <g id="predictions" data-zone="evaluation" class="evaluation">
+    <rect x="462" y="833" width="384" height="105" rx="8"/>
+    <text x="478" y="861" class="n">M17  고정된 제품으로 예측</text>
+    <text x="478" y="885" class="body">공개 원문, 첨부, 합성 프로필 고정</text>
+    <text x="478" y="909" class="body">규칙, 모델 단독, 하이브리드 비교</text>
+  </g>
+  <g id="scoring" data-zone="evaluation" class="evaluation">
+    <rect x="890" y="833" width="360" height="105" rx="8"/>
+    <text x="906" y="861" class="n">독립 정답 보관자 채점</text>
+    <text x="906" y="885" class="body">예측 해시를 받은 뒤 별도 채점</text>
+    <text x="906" y="909" class="body">근거, 재현율, 오판, 유보를 분리</text>
+  </g>
+  <text data-note="true" x="65" y="968" class="body">공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.</text>
+  <text data-note="true" x="40" y="1029" class="zone">검증 범위와 다음 단계</text>
+  <text data-note="true" x="40" y="1065" class="body">rc6 실기 기준  |  M1 설치, REST, 두 MCP 전송. 네이티브 L3는 Mac Codex 1/9, 네이티브 L4는 0/9.</text>
+  <text data-note="true" x="40" y="1094" class="body">후속 검증  |  Windows와 Ubuntu 실기, 직접 HTTPS 수집, 독립 장학금 20건. 이후 인턴십, 채용, 공모전과 대외활동으로 확대.</text>
 </svg>

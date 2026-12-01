@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import tomllib
 import urllib.error
@@ -17,6 +18,7 @@ if __package__:
     from .install_source import HEX, MAX_ARCHIVE
     from .verify_release import verify
 else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from install_source import HEX, MAX_ARCHIVE
     from verify_release import verify
 
@@ -140,14 +142,18 @@ def select(release, tag, filename, expected_sha):
     return supplied or published, asset["size"]
 
 
-def fetch(directory, expected_sha=None):
+def fetch(directory, expected_sha=None, *, tag=None):
     version = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+(?:rc\d+)?", version):
-        raise ValueError("This checkout does not identify a release version")
-    tag = f"v{version}"
+    if tag is None:
+        tag = f"v{version}"
+    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?", tag):
+        raise ValueError("Expected an exact CHIRON release tag such as v0.3.1")
     filename = f"project-chiron-{tag}.zip"
     endpoint = f"repos/{REPOSITORY}"
-    digest, size = select(github(f"{endpoint}/releases/tags/{tag}"), tag, filename, expected_sha)
+    release = github(f"{endpoint}/releases/tags/{tag}")
+    digest, size = select(release, tag, filename, expected_sha)
+    if type(release.get("prerelease")) is not bool:
+        raise ValueError("GitHub release maturity is unavailable")
     commit = github(f"{endpoint}/commits/{tag}").get("sha")
     if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise ValueError("Could not resolve the release tag to a commit")
@@ -175,16 +181,19 @@ def fetch(directory, expected_sha=None):
                 os.link(path, target)
             except FileExistsError:
                 result = check(target)
-    return dict(result, tag=tag, archive=str(target), status="verified")
+    return dict(
+        result, tag=tag, prerelease=release["prerelease"], archive=str(target), status="verified"
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--tag", help="Exact published version. Defaults to this checkout's tag.")
     parser.add_argument("--sha256", help="Independently trusted digest for the complete ZIP")
     args = parser.parse_args()
     try:
-        result = fetch(args.output_dir, args.sha256)
+        result = fetch(args.output_dir, args.sha256, tag=args.tag)
     except FileNotFoundError:
         parser.exit(
             1, "Release unavailable. Check that GitHub CLI is installed and the file exists.\n"

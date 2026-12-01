@@ -2,7 +2,7 @@
 
 ## 현재 후보와 역사 기록
 
-현재 동작을 인용할 때는 [rc6 후보 보고서](RELEASE-0.3.0rc6.md)를 사용합니다. rc2부터 rc5까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
+현재 동작을 인용할 때는 [v0.3.1 공개 알파 안내](RELEASE-0.3.1.md)를 사용합니다. rc2부터 rc5까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
 
 동결된 rc6를 실기에서 실행할 때는 [장비 검증](DEVICE-VERIFICATION.md), 팀원 보관 정답으로 평가할 때는 [rc6 독립 평가](../benchmarks/scholarship/RC6-INDEPENDENT.md)를 따른다. 버전별 검증 기록에 수록된 예전 명령은 그 제품에서 재현할 때 사용한다.
 
@@ -43,7 +43,7 @@ python scripts/verify_docs.py
 
 | 판단에 사용할 기준 | 문서 |
 | --- | --- |
-| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [공개 설치 버전](RELEASE-0.3.0rc2.md), [rc6 개발 후보](RELEASE-0.3.0rc6.md), [rc5 검증](RELEASE-0.3.0rc5.md), [rc4 품질 검증](../verification/rc4-quality/README.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
+| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [공개 설치 버전](RELEASE-0.3.1.md), [rc2 게시 기록](RELEASE-0.3.0rc2.md), [rc6 개발 후보](RELEASE-0.3.0rc6.md), [rc5 검증](RELEASE-0.3.0rc5.md), [rc4 품질 검증](../verification/rc4-quality/README.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
 | 사용자 설치와 진단 | [설치](INSTALLATION.md), [장비 검증](DEVICE-VERIFICATION.md), [클라이언트 검증](CLIENT-VERIFICATION.md) |
 | 구조와 작업 범위 | [아키텍처](../ARCHITECTURE.md), [개발 로드맵](../ROADMAP.md), [보안](../SECURITY.md) |
 | 지난 버전에서 관측한 결과 | [변경 이력](../CHANGELOG.md), [성능평가](../BENCHMARK.md), [이전 CI 기록](../verification/README.md) |
