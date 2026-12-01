@@ -9,7 +9,6 @@ from .collectors.discovery import discover_boards
 from .collectors.university import candidates
 from .core import ChironError, Source, canonical_url, digest, identifier, json_text, public_url
 
-
 PUBLIC_REFRESH_BOARD = Source(
     "snu-sees-notices",
     "서울대학교 지구환경과학부 공지",
