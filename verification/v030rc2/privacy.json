@@ -1,0 +1,10 @@
+{
+  "outgoing_git_blobs": 166,
+  "audited_project_archive_members": 216,
+  "verified_upstream_wheels": 30,
+  "status": "PASSED",
+  "findings": [],
+  "source_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "bundle_sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+  "coverage": "Git blobs since recorded remote base, sensitive filenames, local home path, common credential signatures and SQLite header; nested public project archives, expected dependency hashes, development fixture exclusion. Heuristic scan."
+}

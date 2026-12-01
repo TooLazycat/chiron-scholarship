@@ -16,3 +16,5 @@
 실제 장비와 클라이언트, 재현 빌드, 설치와 제거의 결과는 버전별 검증 기록에서 관리합니다. [장비별 검증 방법](DEVICE-VERIFICATION.md), [클라이언트별 판정 기준](CLIENT-VERIFICATION.md)
 
 공고 218건의 원래 ID와 URL, 같은 OS 사용자의 클라이언트별 권한 및 기존 세션의 기록은 로컬 개발 검증에 사용합니다. Claude Desktop의 사용자 승인, Windows와 Ubuntu 실기, 모델이 자연어로 올바른 도구를 고르는 L4, 신규 대학의 직접 HTTPS 수집과 독립 장학금 정답 20건은 각각 별도의 판정이 필요합니다. [남은 문제](../KNOWN_ISSUES.md)
+
+[Mac 실측, 공개본 해시와 남은 검증](../verification/v030rc2/README.md)에서 377개 시험과 앱별 연결 결과를 확인할 수 있습니다. [공식 다운로드](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2)

@@ -1,0 +1,16 @@
+{
+  "source_commit": "db974935fd58ab99c6ad19e0a5d85089194ea43b",
+  "regression_suite": {
+    "status": "FAILED",
+    "ran": 377,
+    "passed": null,
+    "skipped": 2,
+    "failures": [
+      "tests.test_release.ReleaseVerificationTests.test_matches_published_archive_and_each_file"
+    ],
+    "unexpected_skips": [],
+    "seconds": 48.502
+  },
+  "cause": "Legacy archives received an extra response field. Restore the previous shape when the manifest has no distribution entry.",
+  "fixed_source": "3a542a6292ec788a05c3b5a1be05a11e50616dc4"
+}
