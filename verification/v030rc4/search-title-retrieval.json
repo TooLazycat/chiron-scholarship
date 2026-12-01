@@ -1,0 +1,1326 @@
+{
+  "schema": "chiron.title-retrieval/2",
+  "observed_at": "2026-12-01T13:38:38.302190+00:00",
+  "python": "3.14.7",
+  "sqlite": "3.50.4",
+  "platform": "Darwin arm64",
+  "snapshot_count": 218,
+  "snapshot_identity_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+  "id_title_projection_sha256": "0371acf08a2ac6b532ae858022bd085caadd1e620cedf2a148a70c1d8ed08313",
+  "fields": [
+    "id",
+    "title"
+  ],
+  "queries_sha256": "08476b6bfd58a9b2de9eb2a071865e7b67dc5f454a689b25dc645a516e701a5a",
+  "query_count": 14,
+  "repetitions_per_query": 20,
+  "measurement_scope": "warm title-to-ID retrieval on the same projection; SQL methods exclude hydration and model inference. Optional Apple method includes query encoding and cosine ranking.",
+  "index_bytes_scope": "allocated SQLite pages, excluding common raw ID/title table; normalized uses materialized text with a full scan",
+  "metrics": {
+    "human_relevance_labels": null,
+    "precision": null,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "reason": "No human title/query relevance judgments in the development inputs.",
+    "model_calls": 0,
+    "external_calls": 0,
+    "external_cost": 0
+  },
+  "production_literal_api": {
+    "장학": {
+      "ids": [
+        "0a18bf320ffb5164c7acd685e2b29161",
+        "20024b835c8fe058789470e5d00ad9ed",
+        "025a343115a6d29ccb4bc7c4ec096217",
+        "130a3a97d2062a17162dd6cfead725fa",
+        "369acd242ff1c4ba6dc60cf400d9ed2d",
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "6af194d9fd10568b8dcd06f445a08fde",
+        "74afe5207e3afaaf27aa9d4dc4bb816b",
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "7fab7540a9ca6ce2490f7b24ed145a41",
+        "aab7518993c958ad92e65987da8ea9c9",
+        "bcf4d379166638351f5e5ecbc7b0a98d",
+        "d25157047078b6a82c3ed1e391bf5886",
+        "e7e92a5f952a1d30cad22f255823598d",
+        "ea1904b06ae44378b58444fd75bea252",
+        "085c08805e0b45771b06f1a03a850352",
+        "239f10c952915b60855093013caf4a81",
+        "955d4a8f7748b7bbedeacb9a44ec54d4",
+        "a551194c878b69243e4de858ad3a8ac8",
+        "a67e135db8094ea6968c0ea226718de0",
+        "c1d72a62fe8e59ebbc5442f9c6267c14",
+        "e5b540999901def04f1d621d0b8666a4",
+        "535d7db738b112f5198892df37c9f923",
+        "55f1d71dc12d98f8923aceaa792ace3c",
+        "5f050b747c1e1c1b4d076f7ce8914b45",
+        "888989148763a52bd774b11cb8aff9ec",
+        "d189212207fabbb9c8c8212640dd7c4f"
+      ],
+      "count": 27,
+      "same_set_as_projection": true
+    },
+    "장학금": {
+      "ids": [
+        "0a18bf320ffb5164c7acd685e2b29161",
+        "025a343115a6d29ccb4bc7c4ec096217",
+        "130a3a97d2062a17162dd6cfead725fa",
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "74afe5207e3afaaf27aa9d4dc4bb816b",
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "7fab7540a9ca6ce2490f7b24ed145a41",
+        "bcf4d379166638351f5e5ecbc7b0a98d",
+        "ea1904b06ae44378b58444fd75bea252",
+        "239f10c952915b60855093013caf4a81",
+        "955d4a8f7748b7bbedeacb9a44ec54d4",
+        "a551194c878b69243e4de858ad3a8ac8",
+        "a67e135db8094ea6968c0ea226718de0",
+        "55f1d71dc12d98f8923aceaa792ace3c",
+        "888989148763a52bd774b11cb8aff9ec",
+        "d189212207fabbb9c8c8212640dd7c4f"
+      ],
+      "count": 16,
+      "same_set_as_projection": true
+    },
+    "국가 장학금": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "근로 장학생": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "생활비 지원": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "교내 근로": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "학자금 지원": {
+      "ids": [
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "5f050b747c1e1c1b4d076f7ce8914b45"
+      ],
+      "count": 2,
+      "same_set_as_projection": true
+    },
+    "현장 실습": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "공모전": {
+      "ids": [
+        "b1018297832a9cfe2db7e9e44a42cede",
+        "0df1d6bdcf82af18ecf0be6bf37f8251",
+        "21d639ace8f673f64483bb640a7dd112",
+        "246a8efefc209de971967a2f2f73e604",
+        "3ed73b1fa01b7ac0979ff78c47541481",
+        "43091b10104b23a2a116c0e44b09efd0",
+        "5b45695f8af306c3fd7d6e648e554c48",
+        "6658219099ecdc58ec31a161e0c92a8c",
+        "68fe75c521dc91e89d4ce11f81f5420f",
+        "859ccbe7e55e36cb8189111f7ee838cb",
+        "8ec4d508d9310bb3d7948902aff158ea",
+        "a19dd63389dd97a42cdb2409d135ebae",
+        "b2167a68f09825e52b4ce877b0c1c5d9",
+        "b429bc193c8a469d162bbf6e2c99025d",
+        "d249b5d91381791282919043ca3de4ea",
+        "da637cd66b1388550964bc04f5ba0d51",
+        "dca921f48e319f5ad4571ab3c0e85357",
+        "e2036d56f6353e69ed456e6c0a3ca9e9",
+        "f3fde07a236891a8dad7496c725e902e"
+      ],
+      "count": 19,
+      "same_set_as_projection": true
+    },
+    "인턴십": {
+      "ids": [
+        "cb9479838c5b6464f251b4d0cbb031bf"
+      ],
+      "count": 1,
+      "same_set_as_projection": true
+    },
+    "청년 지원": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "등록금": {
+      "ids": [
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "bc5f0c3d2dadf27649d889da14fde4e5",
+        "ccc0114da486c05bc52a96a69198218b"
+      ],
+      "count": 3,
+      "same_set_as_projection": true
+    },
+    "지원 자격": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "현장실습": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    }
+  },
+  "production_hangul_spacing_api": {
+    "장학": {
+      "ids": [
+        "0a18bf320ffb5164c7acd685e2b29161",
+        "20024b835c8fe058789470e5d00ad9ed",
+        "025a343115a6d29ccb4bc7c4ec096217",
+        "130a3a97d2062a17162dd6cfead725fa",
+        "369acd242ff1c4ba6dc60cf400d9ed2d",
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "6af194d9fd10568b8dcd06f445a08fde",
+        "74afe5207e3afaaf27aa9d4dc4bb816b",
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "7fab7540a9ca6ce2490f7b24ed145a41",
+        "aab7518993c958ad92e65987da8ea9c9",
+        "bcf4d379166638351f5e5ecbc7b0a98d",
+        "d25157047078b6a82c3ed1e391bf5886",
+        "e7e92a5f952a1d30cad22f255823598d",
+        "ea1904b06ae44378b58444fd75bea252",
+        "085c08805e0b45771b06f1a03a850352",
+        "239f10c952915b60855093013caf4a81",
+        "955d4a8f7748b7bbedeacb9a44ec54d4",
+        "a551194c878b69243e4de858ad3a8ac8",
+        "a67e135db8094ea6968c0ea226718de0",
+        "c1d72a62fe8e59ebbc5442f9c6267c14",
+        "e5b540999901def04f1d621d0b8666a4",
+        "535d7db738b112f5198892df37c9f923",
+        "55f1d71dc12d98f8923aceaa792ace3c",
+        "5f050b747c1e1c1b4d076f7ce8914b45",
+        "888989148763a52bd774b11cb8aff9ec",
+        "d189212207fabbb9c8c8212640dd7c4f"
+      ],
+      "count": 27,
+      "same_set_as_projection": true
+    },
+    "장학금": {
+      "ids": [
+        "0a18bf320ffb5164c7acd685e2b29161",
+        "025a343115a6d29ccb4bc7c4ec096217",
+        "130a3a97d2062a17162dd6cfead725fa",
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "74afe5207e3afaaf27aa9d4dc4bb816b",
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "7fab7540a9ca6ce2490f7b24ed145a41",
+        "bcf4d379166638351f5e5ecbc7b0a98d",
+        "ea1904b06ae44378b58444fd75bea252",
+        "239f10c952915b60855093013caf4a81",
+        "955d4a8f7748b7bbedeacb9a44ec54d4",
+        "a551194c878b69243e4de858ad3a8ac8",
+        "a67e135db8094ea6968c0ea226718de0",
+        "55f1d71dc12d98f8923aceaa792ace3c",
+        "888989148763a52bd774b11cb8aff9ec",
+        "d189212207fabbb9c8c8212640dd7c4f"
+      ],
+      "count": 16,
+      "same_set_as_projection": true
+    },
+    "국가 장학금": {
+      "ids": [
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "7fab7540a9ca6ce2490f7b24ed145a41",
+        "ea1904b06ae44378b58444fd75bea252",
+        "a67e135db8094ea6968c0ea226718de0",
+        "888989148763a52bd774b11cb8aff9ec"
+      ],
+      "count": 6,
+      "same_set_as_projection": true
+    },
+    "근로 장학생": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "생활비 지원": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "교내 근로": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "학자금 지원": {
+      "ids": [
+        "7ce7ecb31bcb65ca2fdaf83033c786c1",
+        "5f050b747c1e1c1b4d076f7ce8914b45"
+      ],
+      "count": 2,
+      "same_set_as_projection": true
+    },
+    "현장 실습": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "공모전": {
+      "ids": [
+        "b1018297832a9cfe2db7e9e44a42cede",
+        "0df1d6bdcf82af18ecf0be6bf37f8251",
+        "21d639ace8f673f64483bb640a7dd112",
+        "246a8efefc209de971967a2f2f73e604",
+        "3ed73b1fa01b7ac0979ff78c47541481",
+        "43091b10104b23a2a116c0e44b09efd0",
+        "5b45695f8af306c3fd7d6e648e554c48",
+        "6658219099ecdc58ec31a161e0c92a8c",
+        "68fe75c521dc91e89d4ce11f81f5420f",
+        "859ccbe7e55e36cb8189111f7ee838cb",
+        "8ec4d508d9310bb3d7948902aff158ea",
+        "a19dd63389dd97a42cdb2409d135ebae",
+        "b2167a68f09825e52b4ce877b0c1c5d9",
+        "b429bc193c8a469d162bbf6e2c99025d",
+        "d249b5d91381791282919043ca3de4ea",
+        "da637cd66b1388550964bc04f5ba0d51",
+        "dca921f48e319f5ad4571ab3c0e85357",
+        "e2036d56f6353e69ed456e6c0a3ca9e9",
+        "f3fde07a236891a8dad7496c725e902e"
+      ],
+      "count": 19,
+      "same_set_as_projection": true
+    },
+    "인턴십": {
+      "ids": [
+        "cb9479838c5b6464f251b4d0cbb031bf"
+      ],
+      "count": 1,
+      "same_set_as_projection": true
+    },
+    "청년 지원": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "등록금": {
+      "ids": [
+        "65bd62e64fa60746b4c9922f33ef399c",
+        "bc5f0c3d2dadf27649d889da14fde4e5",
+        "ccc0114da486c05bc52a96a69198218b"
+      ],
+      "count": 3,
+      "same_set_as_projection": true
+    },
+    "지원 자격": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    },
+    "현장실습": {
+      "ids": [],
+      "count": 0,
+      "same_set_as_projection": true
+    }
+  },
+  "measured_methods": {
+    "keyword_overlap": {
+      "status": "PASSED",
+      "sqlite_database_bytes": 53248,
+      "extra_bytes_over_title_table": 0,
+      "setup_ms": 0.073,
+      "warm_p50_ms": 0.5229,
+      "warm_p95_ms": 0.5647,
+      "queries": {
+        "장학": {
+          "count": 1,
+          "ids": [
+            "d25157047078b6a82c3ed1e391bf5886"
+          ]
+        },
+        "장학금": {
+          "count": 4,
+          "ids": [
+            "130a3a97d2062a17162dd6cfead725fa",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "bcf4d379166638351f5e5ecbc7b0a98d"
+          ]
+        },
+        "국가 장학금": {
+          "count": 4,
+          "ids": [
+            "130a3a97d2062a17162dd6cfead725fa",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "bcf4d379166638351f5e5ecbc7b0a98d"
+          ]
+        },
+        "근로 장학생": {
+          "count": 7,
+          "ids": [
+            "085c08805e0b45771b06f1a03a850352",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "535d7db738b112f5198892df37c9f923",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "e7e92a5f952a1d30cad22f255823598d"
+          ]
+        },
+        "생활비 지원": {
+          "count": 4,
+          "ids": [
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "e424f37726b60543328471f5a230b6b1"
+          ]
+        },
+        "교내 근로": {
+          "count": 3,
+          "ids": [
+            "40d873781088862088af2700a2fee7ea",
+            "992f2c0b4f668b5404364b74748c248a",
+            "f01b111cc0a45f59ec3db74b643a9250"
+          ]
+        },
+        "학자금 지원": {
+          "count": 5,
+          "ids": [
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "e424f37726b60543328471f5a230b6b1"
+          ]
+        },
+        "현장 실습": {
+          "count": 1,
+          "ids": [
+            "d0e126621b64962dc83b1fbeeae5cc15"
+          ]
+        },
+        "공모전": {
+          "count": 19,
+          "ids": [
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "21d639ace8f673f64483bb640a7dd112",
+            "246a8efefc209de971967a2f2f73e604",
+            "3ed73b1fa01b7ac0979ff78c47541481",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "5b45695f8af306c3fd7d6e648e554c48",
+            "6658219099ecdc58ec31a161e0c92a8c",
+            "68fe75c521dc91e89d4ce11f81f5420f",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "8ec4d508d9310bb3d7948902aff158ea",
+            "a19dd63389dd97a42cdb2409d135ebae",
+            "b1018297832a9cfe2db7e9e44a42cede",
+            "b2167a68f09825e52b4ce877b0c1c5d9",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "d249b5d91381791282919043ca3de4ea",
+            "da637cd66b1388550964bc04f5ba0d51",
+            "dca921f48e319f5ad4571ab3c0e85357",
+            "e2036d56f6353e69ed456e6c0a3ca9e9",
+            "f3fde07a236891a8dad7496c725e902e"
+          ]
+        },
+        "인턴십": {
+          "count": 0,
+          "ids": []
+        },
+        "청년 지원": {
+          "count": 7,
+          "ids": [
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "9a528129755c4865bd0f6d776ad07a32",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "c8bd99adc3d006766ef605139804fa4f",
+            "e424f37726b60543328471f5a230b6b1"
+          ]
+        },
+        "등록금": {
+          "count": 3,
+          "ids": [
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "bc5f0c3d2dadf27649d889da14fde4e5",
+            "ccc0114da486c05bc52a96a69198218b"
+          ]
+        },
+        "지원 자격": {
+          "count": 4,
+          "ids": [
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "e424f37726b60543328471f5a230b6b1"
+          ]
+        },
+        "현장실습": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "hangul_bigram_bm25": {
+      "status": "PASSED",
+      "sqlite_database_bytes": 114688,
+      "extra_bytes_over_title_table": 61440,
+      "setup_ms": 4.998,
+      "warm_p50_ms": 0.033,
+      "warm_p95_ms": 0.0653,
+      "queries": {
+        "장학": {
+          "count": 27,
+          "ids": [
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "888989148763a52bd774b11cb8aff9ec",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "535d7db738b112f5198892df37c9f923",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "239f10c952915b60855093013caf4a81",
+            "e5b540999901def04f1d621d0b8666a4",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "a67e135db8094ea6968c0ea226718de0",
+            "ea1904b06ae44378b58444fd75bea252",
+            "aab7518993c958ad92e65987da8ea9c9",
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "085c08805e0b45771b06f1a03a850352"
+          ]
+        },
+        "장학금": {
+          "count": 27,
+          "ids": [
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "888989148763a52bd774b11cb8aff9ec",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "239f10c952915b60855093013caf4a81",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "a67e135db8094ea6968c0ea226718de0",
+            "ea1904b06ae44378b58444fd75bea252",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "535d7db738b112f5198892df37c9f923",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "e5b540999901def04f1d621d0b8666a4",
+            "aab7518993c958ad92e65987da8ea9c9",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "085c08805e0b45771b06f1a03a850352"
+          ]
+        },
+        "국가 장학금": {
+          "count": 30,
+          "ids": [
+            "888989148763a52bd774b11cb8aff9ec",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "a67e135db8094ea6968c0ea226718de0",
+            "ea1904b06ae44378b58444fd75bea252",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "239f10c952915b60855093013caf4a81",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "79f085a7f0f456f30a0cc9c218d808a7",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "535d7db738b112f5198892df37c9f923",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "e5b540999901def04f1d621d0b8666a4",
+            "aab7518993c958ad92e65987da8ea9c9",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "085c08805e0b45771b06f1a03a850352"
+          ]
+        },
+        "근로 장학생": {
+          "count": 49,
+          "ids": [
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "e5b540999901def04f1d621d0b8666a4",
+            "535d7db738b112f5198892df37c9f923",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "ad2b2eebab04267a5157b0a2cb05c890",
+            "a0dba4ba9e29ffd13914bcc8e046b8a7",
+            "085c08805e0b45771b06f1a03a850352",
+            "4cd26a49a92618af1cb6e2ebf6e58ef3",
+            "6f498d7c99c8b8be8fefd8aeec269cb4",
+            "773e8cc8de4df52f6313f2d30b69f440",
+            "c1aaab26e19c2ef3b11dcf1ad4e106ce",
+            "888989148763a52bd774b11cb8aff9ec",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "96d1cb64a86761c1765dc69c950f7574",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "22625fd1637ae9fd692987e99b53aa4b",
+            "239f10c952915b60855093013caf4a81",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "a67e135db8094ea6968c0ea226718de0",
+            "ea1904b06ae44378b58444fd75bea252",
+            "aab7518993c958ad92e65987da8ea9c9",
+            "0bcffcbab1013d75e907a3de47deb7ea",
+            "272d1ea4ff3dbb0c0a568a39c906a5ba",
+            "edd64be5ae260d5441c093decff7632c",
+            "7412f7f687e612832ef54d7f5380ca0f",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "51144fa6e7a1c6bc91d4be02b27f2f90",
+            "23cea22b39832679bb0209581440472c",
+            "6d02d509c14432dacfacc912327696e4",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "01cbb22471698a75426457026e8b9159",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "4a858ababdadca9d548e51d3d988f804",
+            "2d77fe1b95e9fe6220d8dd34048c3624",
+            "8e3e3eb51f852a0a5d71742fc8aa9a62",
+            "317eee09a8cba1787dbfbab88d830910",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "b7bc0dff40de0f1a2690d8925edd8ef8"
+          ]
+        },
+        "생활비 지원": {
+          "count": 14,
+          "ids": [
+            "4a3a08090530e469f49f0a774334afc5",
+            "96d1cb64a86761c1765dc69c950f7574",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "1c05b8b34e6730511c7082de5c807298",
+            "601c00aa747c6d311cc7c6e2f925a2d5",
+            "e424f37726b60543328471f5a230b6b1",
+            "4d89f9a806f0f385a161ceb54ddf2278",
+            "dcf9e6c143b1edaa489c69bbf7e2c91f",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "81d2567241b767d5e3856f8f81bf54f5",
+            "eb5c9337a1ebed1169a3f441fa62d0a1",
+            "4c82596fb8f6c8ef162a9294ec681fdf",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "65bd62e64fa60746b4c9922f33ef399c"
+          ]
+        },
+        "교내 근로": {
+          "count": 14,
+          "ids": [
+            "f01b111cc0a45f59ec3db74b643a9250",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "239f10c952915b60855093013caf4a81",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "992f2c0b4f668b5404364b74748c248a",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "40d873781088862088af2700a2fee7ea",
+            "ad2b2eebab04267a5157b0a2cb05c890",
+            "a0dba4ba9e29ffd13914bcc8e046b8a7",
+            "4cd26a49a92618af1cb6e2ebf6e58ef3",
+            "6f498d7c99c8b8be8fefd8aeec269cb4",
+            "773e8cc8de4df52f6313f2d30b69f440",
+            "c1aaab26e19c2ef3b11dcf1ad4e106ce"
+          ]
+        },
+        "학자금 지원": {
+          "count": 15,
+          "ids": [
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "601c00aa747c6d311cc7c6e2f925a2d5",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "3adf880dc8a9e14f155825f9e2d4f9f6",
+            "1c05b8b34e6730511c7082de5c807298",
+            "e424f37726b60543328471f5a230b6b1",
+            "4d89f9a806f0f385a161ceb54ddf2278",
+            "dcf9e6c143b1edaa489c69bbf7e2c91f",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "81d2567241b767d5e3856f8f81bf54f5",
+            "eb5c9337a1ebed1169a3f441fa62d0a1",
+            "4c82596fb8f6c8ef162a9294ec681fdf",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "65bd62e64fa60746b4c9922f33ef399c"
+          ]
+        },
+        "현장 실습": {
+          "count": 2,
+          "ids": [
+            "d0e126621b64962dc83b1fbeeae5cc15",
+            "afcb6146528b85ee02637a86ad1ce06a"
+          ]
+        },
+        "공모전": {
+          "count": 22,
+          "ids": [
+            "6658219099ecdc58ec31a161e0c92a8c",
+            "b1018297832a9cfe2db7e9e44a42cede",
+            "da637cd66b1388550964bc04f5ba0d51",
+            "b2167a68f09825e52b4ce877b0c1c5d9",
+            "d249b5d91381791282919043ca3de4ea",
+            "f3fde07a236891a8dad7496c725e902e",
+            "a19dd63389dd97a42cdb2409d135ebae",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "8ec4d508d9310bb3d7948902aff158ea",
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "5b45695f8af306c3fd7d6e648e554c48",
+            "21d639ace8f673f64483bb640a7dd112",
+            "246a8efefc209de971967a2f2f73e604",
+            "dca921f48e319f5ad4571ab3c0e85357",
+            "e2036d56f6353e69ed456e6c0a3ca9e9",
+            "68fe75c521dc91e89d4ce11f81f5420f",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "3ed73b1fa01b7ac0979ff78c47541481",
+            "8998a0a51a4a68f5bd147d15a1a81d82",
+            "3c08544bd6a1c1a521140cead2e672f2",
+            "40a5c2df26b71eb714ace270ec2749fb"
+          ]
+        },
+        "인턴십": {
+          "count": 6,
+          "ids": [
+            "cb9479838c5b6464f251b4d0cbb031bf",
+            "3e28698b4d7097d3cba4289807c1fedb",
+            "77e888d3fb2914fc0266223543d95976",
+            "e5bd80fc712661711bd51a955f339e79",
+            "522c84bc8d80165b1b5d0326e8491bf1",
+            "2b184db7e0fa510ff67ebccbd1297f96"
+          ]
+        },
+        "청년 지원": {
+          "count": 24,
+          "ids": [
+            "52c69b084dd015da8489dce0f8eac76e",
+            "f8d72e9f7694a14d24eca3468b3ed51e",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "1c05b8b34e6730511c7082de5c807298",
+            "81b04994725171c1ae625ec40001686e",
+            "9a528129755c4865bd0f6d776ad07a32",
+            "ffc3e34853a94586d4157057890c6853",
+            "350bef5a1993eae1f366060033fde652",
+            "601c00aa747c6d311cc7c6e2f925a2d5",
+            "e424f37726b60543328471f5a230b6b1",
+            "e5bd80fc712661711bd51a955f339e79",
+            "4d89f9a806f0f385a161ceb54ddf2278",
+            "dcf9e6c143b1edaa489c69bbf7e2c91f",
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "5e425711ef22b5c67a201fc900c5cd49",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "c8bd99adc3d006766ef605139804fa4f",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "81d2567241b767d5e3856f8f81bf54f5",
+            "eb5c9337a1ebed1169a3f441fa62d0a1",
+            "4c82596fb8f6c8ef162a9294ec681fdf",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "2b184db7e0fa510ff67ebccbd1297f96",
+            "65bd62e64fa60746b4c9922f33ef399c"
+          ]
+        },
+        "등록금": {
+          "count": 6,
+          "ids": [
+            "bc5f0c3d2dadf27649d889da14fde4e5",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "ccc0114da486c05bc52a96a69198218b",
+            "f7d373de3ceaa65494c3cf6a0928985a",
+            "0bcffcbab1013d75e907a3de47deb7ea",
+            "d25157047078b6a82c3ed1e391bf5886"
+          ]
+        },
+        "지원 자격": {
+          "count": 12,
+          "ids": [
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "1c05b8b34e6730511c7082de5c807298",
+            "601c00aa747c6d311cc7c6e2f925a2d5",
+            "e424f37726b60543328471f5a230b6b1",
+            "4d89f9a806f0f385a161ceb54ddf2278",
+            "dcf9e6c143b1edaa489c69bbf7e2c91f",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "81d2567241b767d5e3856f8f81bf54f5",
+            "eb5c9337a1ebed1169a3f441fa62d0a1",
+            "4c82596fb8f6c8ef162a9294ec681fdf",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "65bd62e64fa60746b4c9922f33ef399c"
+          ]
+        },
+        "현장실습": {
+          "count": 2,
+          "ids": [
+            "d0e126621b64962dc83b1fbeeae5cc15",
+            "afcb6146528b85ee02637a86ad1ce06a"
+          ]
+        }
+      }
+    },
+    "literal": {
+      "status": "PASSED",
+      "sqlite_database_bytes": 53248,
+      "extra_bytes_over_title_table": 0,
+      "setup_ms": 0.001,
+      "warm_p50_ms": 0.0703,
+      "warm_p95_ms": 0.0793,
+      "queries": {
+        "장학": {
+          "count": 27,
+          "ids": [
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "085c08805e0b45771b06f1a03a850352",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "239f10c952915b60855093013caf4a81",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "535d7db738b112f5198892df37c9f923",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "888989148763a52bd774b11cb8aff9ec",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "a67e135db8094ea6968c0ea226718de0",
+            "aab7518993c958ad92e65987da8ea9c9",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "e5b540999901def04f1d621d0b8666a4",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "ea1904b06ae44378b58444fd75bea252"
+          ]
+        },
+        "장학금": {
+          "count": 16,
+          "ids": [
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "239f10c952915b60855093013caf4a81",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "888989148763a52bd774b11cb8aff9ec",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "a67e135db8094ea6968c0ea226718de0",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "ea1904b06ae44378b58444fd75bea252"
+          ]
+        },
+        "국가 장학금": {
+          "count": 0,
+          "ids": []
+        },
+        "근로 장학생": {
+          "count": 0,
+          "ids": []
+        },
+        "생활비 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "교내 근로": {
+          "count": 0,
+          "ids": []
+        },
+        "학자금 지원": {
+          "count": 2,
+          "ids": [
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1"
+          ]
+        },
+        "현장 실습": {
+          "count": 0,
+          "ids": []
+        },
+        "공모전": {
+          "count": 19,
+          "ids": [
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "21d639ace8f673f64483bb640a7dd112",
+            "246a8efefc209de971967a2f2f73e604",
+            "3ed73b1fa01b7ac0979ff78c47541481",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "5b45695f8af306c3fd7d6e648e554c48",
+            "6658219099ecdc58ec31a161e0c92a8c",
+            "68fe75c521dc91e89d4ce11f81f5420f",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "8ec4d508d9310bb3d7948902aff158ea",
+            "a19dd63389dd97a42cdb2409d135ebae",
+            "b1018297832a9cfe2db7e9e44a42cede",
+            "b2167a68f09825e52b4ce877b0c1c5d9",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "d249b5d91381791282919043ca3de4ea",
+            "da637cd66b1388550964bc04f5ba0d51",
+            "dca921f48e319f5ad4571ab3c0e85357",
+            "e2036d56f6353e69ed456e6c0a3ca9e9",
+            "f3fde07a236891a8dad7496c725e902e"
+          ]
+        },
+        "인턴십": {
+          "count": 1,
+          "ids": [
+            "cb9479838c5b6464f251b4d0cbb031bf"
+          ]
+        },
+        "청년 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "등록금": {
+          "count": 3,
+          "ids": [
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "bc5f0c3d2dadf27649d889da14fde4e5",
+            "ccc0114da486c05bc52a96a69198218b"
+          ]
+        },
+        "지원 자격": {
+          "count": 0,
+          "ids": []
+        },
+        "현장실습": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "normalized": {
+      "status": "PASSED",
+      "sqlite_database_bytes": 69632,
+      "extra_bytes_over_title_table": 16384,
+      "setup_ms": 1.67,
+      "warm_p50_ms": 0.0403,
+      "warm_p95_ms": 0.0485,
+      "queries": {
+        "장학": {
+          "count": 27,
+          "ids": [
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "085c08805e0b45771b06f1a03a850352",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "239f10c952915b60855093013caf4a81",
+            "369acd242ff1c4ba6dc60cf400d9ed2d",
+            "535d7db738b112f5198892df37c9f923",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "888989148763a52bd774b11cb8aff9ec",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "a67e135db8094ea6968c0ea226718de0",
+            "aab7518993c958ad92e65987da8ea9c9",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "e5b540999901def04f1d621d0b8666a4",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "ea1904b06ae44378b58444fd75bea252"
+          ]
+        },
+        "장학금": {
+          "count": 16,
+          "ids": [
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "239f10c952915b60855093013caf4a81",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "888989148763a52bd774b11cb8aff9ec",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "a67e135db8094ea6968c0ea226718de0",
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "ea1904b06ae44378b58444fd75bea252"
+          ]
+        },
+        "국가 장학금": {
+          "count": 6,
+          "ids": [
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "888989148763a52bd774b11cb8aff9ec",
+            "a67e135db8094ea6968c0ea226718de0",
+            "ea1904b06ae44378b58444fd75bea252"
+          ]
+        },
+        "근로 장학생": {
+          "count": 0,
+          "ids": []
+        },
+        "생활비 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "교내 근로": {
+          "count": 0,
+          "ids": []
+        },
+        "학자금 지원": {
+          "count": 2,
+          "ids": [
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1"
+          ]
+        },
+        "현장 실습": {
+          "count": 0,
+          "ids": []
+        },
+        "공모전": {
+          "count": 19,
+          "ids": [
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "21d639ace8f673f64483bb640a7dd112",
+            "246a8efefc209de971967a2f2f73e604",
+            "3ed73b1fa01b7ac0979ff78c47541481",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "5b45695f8af306c3fd7d6e648e554c48",
+            "6658219099ecdc58ec31a161e0c92a8c",
+            "68fe75c521dc91e89d4ce11f81f5420f",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "8ec4d508d9310bb3d7948902aff158ea",
+            "a19dd63389dd97a42cdb2409d135ebae",
+            "b1018297832a9cfe2db7e9e44a42cede",
+            "b2167a68f09825e52b4ce877b0c1c5d9",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "d249b5d91381791282919043ca3de4ea",
+            "da637cd66b1388550964bc04f5ba0d51",
+            "dca921f48e319f5ad4571ab3c0e85357",
+            "e2036d56f6353e69ed456e6c0a3ca9e9",
+            "f3fde07a236891a8dad7496c725e902e"
+          ]
+        },
+        "인턴십": {
+          "count": 1,
+          "ids": [
+            "cb9479838c5b6464f251b4d0cbb031bf"
+          ]
+        },
+        "청년 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "등록금": {
+          "count": 3,
+          "ids": [
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "bc5f0c3d2dadf27649d889da14fde4e5",
+            "ccc0114da486c05bc52a96a69198218b"
+          ]
+        },
+        "지원 자격": {
+          "count": 0,
+          "ids": []
+        },
+        "현장실습": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "unicode61_prefix_bm25": {
+      "status": "PASSED",
+      "sqlite_database_bytes": 90112,
+      "extra_bytes_over_title_table": 36864,
+      "setup_ms": 1.52,
+      "warm_p50_ms": 0.0163,
+      "warm_p95_ms": 0.0307,
+      "queries": {
+        "장학": {
+          "count": 11,
+          "ids": [
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "d25157047078b6a82c3ed1e391bf5886",
+            "6af194d9fd10568b8dcd06f445a08fde",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "20024b835c8fe058789470e5d00ad9ed",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "c1d72a62fe8e59ebbc5442f9c6267c14",
+            "535d7db738b112f5198892df37c9f923",
+            "e7e92a5f952a1d30cad22f255823598d",
+            "085c08805e0b45771b06f1a03a850352",
+            "955d4a8f7748b7bbedeacb9a44ec54d4"
+          ]
+        },
+        "장학금": {
+          "count": 4,
+          "ids": [
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "bcf4d379166638351f5e5ecbc7b0a98d"
+          ]
+        },
+        "국가 장학금": {
+          "count": 1,
+          "ids": [
+            "bcf4d379166638351f5e5ecbc7b0a98d"
+          ]
+        },
+        "근로 장학생": {
+          "count": 0,
+          "ids": []
+        },
+        "생활비 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "교내 근로": {
+          "count": 0,
+          "ids": []
+        },
+        "학자금 지원": {
+          "count": 2,
+          "ids": [
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1"
+          ]
+        },
+        "현장 실습": {
+          "count": 0,
+          "ids": []
+        },
+        "공모전": {
+          "count": 19,
+          "ids": [
+            "6658219099ecdc58ec31a161e0c92a8c",
+            "5b45695f8af306c3fd7d6e648e554c48",
+            "b1018297832a9cfe2db7e9e44a42cede",
+            "b2167a68f09825e52b4ce877b0c1c5d9",
+            "da637cd66b1388550964bc04f5ba0d51",
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "21d639ace8f673f64483bb640a7dd112",
+            "246a8efefc209de971967a2f2f73e604",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "8ec4d508d9310bb3d7948902aff158ea",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "a19dd63389dd97a42cdb2409d135ebae",
+            "d249b5d91381791282919043ca3de4ea",
+            "e2036d56f6353e69ed456e6c0a3ca9e9",
+            "3ed73b1fa01b7ac0979ff78c47541481",
+            "68fe75c521dc91e89d4ce11f81f5420f",
+            "dca921f48e319f5ad4571ab3c0e85357",
+            "f3fde07a236891a8dad7496c725e902e"
+          ]
+        },
+        "인턴십": {
+          "count": 0,
+          "ids": []
+        },
+        "청년 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "등록금": {
+          "count": 3,
+          "ids": [
+            "bc5f0c3d2dadf27649d889da14fde4e5",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "ccc0114da486c05bc52a96a69198218b"
+          ]
+        },
+        "지원 자격": {
+          "count": 0,
+          "ids": []
+        },
+        "현장실습": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "trigram_phrase_bm25": {
+      "status": "PASSED",
+      "sqlite_database_bytes": 126976,
+      "extra_bytes_over_title_table": 73728,
+      "setup_ms": 2.433,
+      "warm_p50_ms": 0.01,
+      "warm_p95_ms": 0.0265,
+      "queries": {
+        "장학": {
+          "count": 0,
+          "ids": []
+        },
+        "장학금": {
+          "count": 16,
+          "ids": [
+            "bcf4d379166638351f5e5ecbc7b0a98d",
+            "74afe5207e3afaaf27aa9d4dc4bb816b",
+            "239f10c952915b60855093013caf4a81",
+            "7fab7540a9ca6ce2490f7b24ed145a41",
+            "a67e135db8094ea6968c0ea226718de0",
+            "025a343115a6d29ccb4bc7c4ec096217",
+            "0a18bf320ffb5164c7acd685e2b29161",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1",
+            "888989148763a52bd774b11cb8aff9ec",
+            "a551194c878b69243e4de858ad3a8ac8",
+            "d189212207fabbb9c8c8212640dd7c4f",
+            "130a3a97d2062a17162dd6cfead725fa",
+            "55f1d71dc12d98f8923aceaa792ace3c",
+            "955d4a8f7748b7bbedeacb9a44ec54d4",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "ea1904b06ae44378b58444fd75bea252"
+          ]
+        },
+        "국가 장학금": {
+          "count": 0,
+          "ids": []
+        },
+        "근로 장학생": {
+          "count": 0,
+          "ids": []
+        },
+        "생활비 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "교내 근로": {
+          "count": 0,
+          "ids": []
+        },
+        "학자금 지원": {
+          "count": 2,
+          "ids": [
+            "5f050b747c1e1c1b4d076f7ce8914b45",
+            "7ce7ecb31bcb65ca2fdaf83033c786c1"
+          ]
+        },
+        "현장 실습": {
+          "count": 0,
+          "ids": []
+        },
+        "공모전": {
+          "count": 19,
+          "ids": [
+            "6658219099ecdc58ec31a161e0c92a8c",
+            "b1018297832a9cfe2db7e9e44a42cede",
+            "da637cd66b1388550964bc04f5ba0d51",
+            "0df1d6bdcf82af18ecf0be6bf37f8251",
+            "5b45695f8af306c3fd7d6e648e554c48",
+            "b2167a68f09825e52b4ce877b0c1c5d9",
+            "8ec4d508d9310bb3d7948902aff158ea",
+            "859ccbe7e55e36cb8189111f7ee838cb",
+            "21d639ace8f673f64483bb640a7dd112",
+            "246a8efefc209de971967a2f2f73e604",
+            "68fe75c521dc91e89d4ce11f81f5420f",
+            "b429bc193c8a469d162bbf6e2c99025d",
+            "d249b5d91381791282919043ca3de4ea",
+            "43091b10104b23a2a116c0e44b09efd0",
+            "a19dd63389dd97a42cdb2409d135ebae",
+            "dca921f48e319f5ad4571ab3c0e85357",
+            "e2036d56f6353e69ed456e6c0a3ca9e9",
+            "3ed73b1fa01b7ac0979ff78c47541481",
+            "f3fde07a236891a8dad7496c725e902e"
+          ]
+        },
+        "인턴십": {
+          "count": 1,
+          "ids": [
+            "cb9479838c5b6464f251b4d0cbb031bf"
+          ]
+        },
+        "청년 지원": {
+          "count": 0,
+          "ids": []
+        },
+        "등록금": {
+          "count": 3,
+          "ids": [
+            "bc5f0c3d2dadf27649d889da14fde4e5",
+            "65bd62e64fa60746b4c9922f33ef399c",
+            "ccc0114da486c05bc52a96a69198218b"
+          ]
+        },
+        "지원 자격": {
+          "count": 0,
+          "ids": []
+        },
+        "현장실습": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "apple_contextual_cosine": {
+      "revision": 1,
+      "error_code": 7,
+      "local_inference_attempts": 0,
+      "assets_available": true,
+      "reason": "Failed to obtain model compilation cache",
+      "pooling": "mean subword vectors, L2 normalization, exact cosine, top 10",
+      "status": "BLOCKED",
+      "model_identifier": "12784592-5D67-4F4C-83D6-A346519146AE",
+      "remote_calls": 0,
+      "dimension": 512,
+      "error_domain": "NLNaturalLanguageErrorDomain",
+      "environment_error": "macOS NaturalLanguage XPC service restricted by sandbox."
+    }
+  }
+}

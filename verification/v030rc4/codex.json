@@ -1,0 +1,74 @@
+{
+  "schema": "chiron.device-client/1",
+  "commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "prompt_sha256": "eb89e21687f955d21c06ea447c72523b08e035b73ec00b51892183d01c9aa037",
+  "panel_sha256": "6d614223a358f8cdc7ac858363c9eba8e3e59d68c3584beb8b38d39a810db678",
+  "identity_sha256": "73b331119c43d615025c455785d818ec8a2857c0e71aa88ad966a1b88cbbdcc6",
+  "evaluation_sha256": {
+    "benchmarks/hardening_022/panel.json": "6d614223a358f8cdc7ac858363c9eba8e3e59d68c3584beb8b38d39a810db678",
+    "benchmarks/hardening_022/regression.json": "5a018819e491f03b3fe5078f37c7fd314a84d8ef6b4c5ff900e2cdac4e7b69c8",
+    "benchmarks/hardening_022/field_excerpts.json": "44860af3660814d6b39953b5598b50081cb1e534c61ccd68800bff167d235a40",
+    "benchmarks/operational/university_holdout.json": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+    "benchmarks/compatibility/public_identity_218.json": "73b331119c43d615025c455785d818ec8a2857c0e71aa88ad966a1b88cbbdcc6"
+  },
+  "recorded_utc": "2026-12-01T13:52:55.160687+00:00",
+  "device": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "os_version": "27.2.1",
+    "os_matches": true,
+    "hardware_match": "MATCH",
+    "kind": "macos_native",
+    "device": "macbook-m1",
+    "operator_device_matches_os": true,
+    "ci": false
+  },
+  "python": "3.14.7",
+  "chiron_version": "0.3.0rc4",
+  "mcp_sdk": "1.30.0",
+  "client": {
+    "name": "codex",
+    "version": "0.171.0"
+  },
+  "model_turn_requested": false,
+  "cost_basis": "no_model_turn",
+  "evidence": {
+    "method": "codex_app_server_rpc",
+    "tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "successful_calls": {
+      "get_coverage": 1,
+      "search_opportunities": 13,
+      "get_opportunity": 1,
+      "get_opportunity_evidence": 1,
+      "get_opportunity_history": 1,
+      "get_source_status": 2,
+      "list_sources": 1
+    },
+    "public_ids": 218,
+    "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+    "rpc": [
+      "initialize",
+      "thread/start",
+      "mcpServerStatus/list"
+    ]
+  },
+  "l3": {
+    "status": "PASSED",
+    "reason": "NATIVE_PUBLIC_RPC"
+  },
+  "l4": {
+    "status": "NOT_TESTED",
+    "reason": "NO_MODEL_TURN"
+  },
+  "elapsed_ms": 1525
+}

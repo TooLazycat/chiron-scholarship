@@ -1,0 +1,70 @@
+{
+  "schema": "chiron.qualification-revision-regression/1",
+  "partition": "synthetic_development_regression",
+  "baseline_code": "4d47b02",
+  "python": "3.14.7",
+  "os": "Darwin",
+  "arch": "arm64",
+  "probe": "tests/test_eligibility_revisions.py",
+  "probe_sha256": "4d7373a3ae64372b2c54ffaa0af133d6090fc79d64fa9e61280b5b74a1ea1a6b",
+  "unit": "5 expression evaluations, 7 notice decisions, 1 persisted-clause evaluation, 1 history count; distinct assertions, not independent opportunity cases",
+  "expected": {
+    "parenthesized_right": "met",
+    "parenthesized_left": "met",
+    "ungrouped_scope": "unknown",
+    "group_member": "met",
+    "wrong_school": "unmet",
+    "foreign_notice": "NEEDS_VERIFICATION",
+    "corrected_body": "NEEDS_VERIFICATION",
+    "fresh_body": "INELIGIBLE",
+    "additional_applicants": "NEEDS_VERIFICATION",
+    "common_only_legacy_complete": "NEEDS_VERIFICATION",
+    "exception_in_program": "NEEDS_VERIFICATION",
+    "persisted_old_tree": "NEEDS_VERIFICATION",
+    "stored_clause_state": "met",
+    "retained_versions": 2
+  },
+  "runs": {
+    "before_rc3": {
+      "checked": 14,
+      "matched": 2,
+      "actual": {
+        "parenthesized_right": "unmet",
+        "parenthesized_left": "unmet",
+        "ungrouped_scope": "unmet",
+        "group_member": "unknown",
+        "wrong_school": "unknown",
+        "foreign_notice": "INELIGIBLE",
+        "corrected_body": "INELIGIBLE",
+        "retained_versions": 2,
+        "fresh_body": "INELIGIBLE",
+        "additional_applicants": "INELIGIBLE",
+        "common_only_legacy_complete": "ELIGIBLE",
+        "exception_in_program": "INELIGIBLE",
+        "persisted_old_tree": "INELIGIBLE",
+        "stored_clause_state": "unmet"
+      }
+    },
+    "after_worktree": {
+      "checked": 14,
+      "matched": 14,
+      "actual": {
+        "parenthesized_right": "met",
+        "parenthesized_left": "met",
+        "ungrouped_scope": "unknown",
+        "group_member": "met",
+        "wrong_school": "unmet",
+        "foreign_notice": "NEEDS_VERIFICATION",
+        "corrected_body": "NEEDS_VERIFICATION",
+        "retained_versions": 2,
+        "fresh_body": "INELIGIBLE",
+        "additional_applicants": "NEEDS_VERIFICATION",
+        "common_only_legacy_complete": "NEEDS_VERIFICATION",
+        "exception_in_program": "NEEDS_VERIFICATION",
+        "persisted_old_tree": "NEEDS_VERIFICATION",
+        "stored_clause_state": "met"
+      }
+    }
+  },
+  "paid_model_calls": 0
+}

@@ -1,0 +1,683 @@
+{
+  "schema": "chiron.scholarship-comparison/1",
+  "experiment_id": "rc4-host-study-synthetic",
+  "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+  "recorded_model_controls_equal": {
+    "model": true,
+    "prompt_sha256": true,
+    "settings": true,
+    "provenance": true
+  },
+  "arms": {
+    "rc2": {
+      "status": "NOT_TESTED"
+    },
+    "rules": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:53:18.337807+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9",
+      "prediction_sha256": "df3cd1b142038771e6f679d7444552fda1b0e5ac143bd24d3d4398fe36271bdf",
+      "elapsed_replay_seconds": 0.007869,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              }
+            },
+            "required_rule": {
+              "coverage": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              }
+            },
+            "deadline_at": {
+              "coverage": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              }
+            },
+            "hourly_wage": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 12,
+              "denominator": 12,
+              "ratio": 1.0
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 10,
+              "denominator": 12,
+              "ratio": 0.8333333333333334
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 10,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 4,
+        "fields": {
+          "eligibility": {
+            "applicable": 4,
+            "returned": 4,
+            "correct": 4,
+            "applicable_returned": 4,
+            "matching_evidence": 4
+          },
+          "required_rule": {
+            "applicable": 4,
+            "returned": 4,
+            "correct": 4,
+            "applicable_returned": 4,
+            "matching_evidence": 4
+          },
+          "deadline_at": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "hourly_wage": {
+            "applicable": 0,
+            "returned": 0
+          }
+        },
+        "eligibility": {
+          "cases": 12,
+          "correct": 12,
+          "false_eligible": 0,
+          "eligible_expected": 0,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 4,
+              "quote_nested_same_location": 4
+            },
+            "required_rule": {
+              "normalized_correct": 4,
+              "quote_nested_same_location": 4,
+              "complex_trees_expected": 2,
+              "complex_trees_correct": 2,
+              "logical_leaves_expected": 4,
+              "logical_leaves_returned": 4,
+              "logical_leaves_matching_path": 4
+            },
+            "deadline_at": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3,
+              "not_applicable": 1,
+              "not_applicable_but_returned": 0
+            },
+            "hourly_wage": {
+              "not_applicable": 3,
+              "not_applicable_but_returned": 0
+            }
+          },
+          "decisions": {
+            "unknown_expected": 10,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 2,
+            "unknown_returned": 10,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+        "attachment_replay": {
+          "attempted": 1,
+          "text_extracted": 1
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "686bf1cbf6fef6a16c7794b4e2190bc48a7587e275223301fbf7ac4ea5336c93",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "llm": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:53:18.496194+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "9a123d65def5df8741474b76e323b65cbf64ac6d86b4509f5ff47cf2c58eb9f2",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "model_cost_usd": null,
+        "model_input_tokens": null,
+        "model_output_tokens": null
+      },
+      "status": "MEASURED",
+      "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9",
+      "prediction_sha256": "4457cc41274b40efd6b5304f5076dfcbe11b9a5e2cf21f7d35152bacd12fa6fa",
+      "elapsed_replay_seconds": 0.000799,
+      "recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "model_calls": 1,
+      "recording_sha256": "cb4d4457e0c1a945008b14c1357ec4497a67d5ec8366fa4c6e24b0b521c08a38",
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              }
+            },
+            "required_rule": {
+              "coverage": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              }
+            },
+            "deadline_at": {
+              "coverage": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              }
+            },
+            "hourly_wage": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 12,
+              "denominator": 12,
+              "ratio": 1.0
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 10,
+              "denominator": 12,
+              "ratio": 0.8333333333333334
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 10,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 4,
+        "fields": {
+          "eligibility": {
+            "applicable": 4,
+            "returned": 4,
+            "correct": 4,
+            "applicable_returned": 4,
+            "matching_evidence": 4
+          },
+          "required_rule": {
+            "applicable": 4,
+            "returned": 4,
+            "correct": 4,
+            "applicable_returned": 4,
+            "matching_evidence": 4
+          },
+          "deadline_at": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "hourly_wage": {
+            "applicable": 0,
+            "returned": 0
+          }
+        },
+        "eligibility": {
+          "cases": 12,
+          "correct": 12,
+          "false_eligible": 0,
+          "eligible_expected": 0,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 4,
+              "quote_nested_same_location": 4
+            },
+            "required_rule": {
+              "normalized_correct": 4,
+              "quote_nested_same_location": 4,
+              "complex_trees_expected": 2,
+              "complex_trees_correct": 2,
+              "logical_leaves_expected": 4,
+              "logical_leaves_returned": 4,
+              "logical_leaves_matching_path": 4
+            },
+            "deadline_at": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3,
+              "not_applicable": 1,
+              "not_applicable_but_returned": 0
+            },
+            "hourly_wage": {
+              "not_applicable": 3,
+              "not_applicable_but_returned": 0
+            }
+          },
+          "decisions": {
+            "unknown_expected": 10,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 2,
+            "unknown_returned": 10,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+        "attachment_replay": null,
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "686bf1cbf6fef6a16c7794b4e2190bc48a7587e275223301fbf7ac4ea5336c93",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "hybrid": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:53:18.653910+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "9a123d65def5df8741474b76e323b65cbf64ac6d86b4509f5ff47cf2c58eb9f2",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "model_cost_usd": null,
+        "model_input_tokens": null,
+        "model_output_tokens": null
+      },
+      "status": "MEASURED",
+      "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9",
+      "prediction_sha256": "0aa7f15868fec6013b977763d5c369e025f6050baa49e5b3df54d9991dcc6b42",
+      "elapsed_replay_seconds": 0.0093,
+      "recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "model_calls": 1,
+      "recording_sha256": "cb4d4457e0c1a945008b14c1357ec4497a67d5ec8366fa4c6e24b0b521c08a38",
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              }
+            },
+            "required_rule": {
+              "coverage": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 4,
+                "denominator": 4,
+                "ratio": 1.0
+              }
+            },
+            "deadline_at": {
+              "coverage": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 3,
+                "denominator": 3,
+                "ratio": 1.0
+              }
+            },
+            "hourly_wage": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 12,
+              "denominator": 12,
+              "ratio": 1.0
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 10,
+              "denominator": 12,
+              "ratio": 0.8333333333333334
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 10,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 4,
+        "fields": {
+          "eligibility": {
+            "applicable": 4,
+            "returned": 4,
+            "correct": 4,
+            "applicable_returned": 4,
+            "matching_evidence": 4
+          },
+          "required_rule": {
+            "applicable": 4,
+            "returned": 4,
+            "correct": 4,
+            "applicable_returned": 4,
+            "matching_evidence": 4
+          },
+          "deadline_at": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "hourly_wage": {
+            "applicable": 0,
+            "returned": 0
+          }
+        },
+        "eligibility": {
+          "cases": 12,
+          "correct": 12,
+          "false_eligible": 0,
+          "eligible_expected": 0,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 4,
+              "quote_nested_same_location": 4
+            },
+            "required_rule": {
+              "normalized_correct": 4,
+              "quote_nested_same_location": 4,
+              "complex_trees_expected": 2,
+              "complex_trees_correct": 2,
+              "logical_leaves_expected": 4,
+              "logical_leaves_returned": 4,
+              "logical_leaves_matching_path": 4
+            },
+            "deadline_at": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3,
+              "not_applicable": 1,
+              "not_applicable_but_returned": 0
+            },
+            "hourly_wage": {
+              "not_applicable": 3,
+              "not_applicable_but_returned": 0
+            }
+          },
+          "decisions": {
+            "unknown_expected": 10,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 2,
+            "unknown_returned": 10,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+        "attachment_replay": {
+          "attempted": 1,
+          "text_extracted": 1
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "686bf1cbf6fef6a16c7794b4e2190bc48a7587e275223301fbf7ac4ea5336c93",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    }
+  }
+}

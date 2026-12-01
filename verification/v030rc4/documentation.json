@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "documents": 96,
+  "local_links": 926,
+  "external_links_inventory_only": 197,
+  "example_script_paths": 69,
+  "installer_command_examples": 65,
+  "json_configuration_or_example_files": 20,
+  "code_blocks": [
+    {
+      "language": "json",
+      "check": "syntax_checked",
+      "count": 4
+    },
+    {
+      "language": "mermaid",
+      "check": "display_only",
+      "count": 1
+    },
+    {
+      "language": "powershell",
+      "check": "interpreter_unavailable",
+      "count": 8
+    },
+    {
+      "language": "python",
+      "check": "syntax_checked",
+      "count": 1
+    },
+    {
+      "language": "sh",
+      "check": "syntax_checked",
+      "count": 82
+    },
+    {
+      "language": "shell",
+      "check": "syntax_checked",
+      "count": 2
+    },
+    {
+      "language": "text",
+      "check": "display_only",
+      "count": 6
+    }
+  ],
+  "errors": [],
+  "product_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "ruff": "0.16.10",
+  "lint_passed": true,
+  "format_check_passed": false,
+  "preexisting_format_drift": [
+    "scripts/build_plugins.py",
+    "scripts/install.py",
+    "scripts/prepare_scholarship_data.py",
+    "scripts/verify_docs.py",
+    "tests/test_client_config.py",
+    "tests/test_install.py",
+    "tests/test_scholarship_sources_rc3.py"
+  ],
+  "new_format_drift": 0,
+  "external_urls_fetched_by_documents_checker": false
+}

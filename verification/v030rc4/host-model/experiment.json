@@ -1,0 +1,68 @@
+{
+  "study": "rc4 matched model recording, replayed in both B and C",
+  "experimental_unit": "one fresh batch model answer per panel; model-generated JSON saved verbatim by host file tool; total model-provider messages and subscription charge not observable",
+  "panels": {
+    "synthetic": {
+      "source": "authored synthetic notices",
+      "case_ids": [
+        "dev-synthetic-either",
+        "dev-synthetic-credits",
+        "dev-synthetic-or-income",
+        "dev-synthetic-work"
+      ],
+      "attachment_files": 1,
+      "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+      "reference_sha256": "686bf1cbf6fef6a16c7794b4e2190bc48a7587e275223301fbf7ac4ea5336c93",
+      "host_packet_sha256": "9fed970bc1135a3d9e34cab46ab2627c0f20c46493c72910e2dd64958b526390",
+      "model_response_sha256": "f451c2c2c7ea93a34b1e564d6c4ceb1a4e1e9208ef29a17153a54c0f478e2fa0",
+      "recording_sha256": "cb4d4457e0c1a945008b14c1357ec4497a67d5ec8366fa4c6e24b0b521c08a38",
+      "model": "GPT-6 (Codex Work; routed build unexposed)",
+      "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+      "batch_model_predictions": 1,
+      "provider_request_count": null,
+      "elapsed_host_wall_s": 43.444,
+      "host_started_epoch_ns": 1796132329929748000,
+      "host_ended_epoch_ns": 1796132373373518000,
+      "input_tokens": null,
+      "output_tokens": null,
+      "metered_cost_usd": null,
+      "separately_billed_api_calls": 0,
+      "hybrid_review": {
+        "dev-synthetic-either": "SUPPLEMENT_NOT_REQUESTED",
+        "dev-synthetic-credits": "SUPPLEMENT_NOT_REQUESTED",
+        "dev-synthetic-or-income": "SUPPLEMENT_NOT_REQUESTED",
+        "dev-synthetic-work": "CORROBORATED"
+      },
+      "separate_inference_for_hybrid": false
+    },
+    "observed": {
+      "source": "contact-redacted Inha MCP development replay; ascending notice ID, first two of eleven",
+      "case_ids": [
+        "inha-scholarship:46108",
+        "inha-scholarship:46077"
+      ],
+      "attachment_files": 0,
+      "input_sha256": "7a867690f882fdddf068e721c5ad74aae8cf4d26ce3243fd58031c0fbc4511fd",
+      "reference_sha256": "30bb6bf2359e1b97399b15e1ba571acc5806c9a39d217428acdd077c384a045d",
+      "host_packet_sha256": "e5ab1011681f7c2942b8734457e2e9ff7f4b4e3417958e16bfd7df8d3fa7feb5",
+      "model_response_sha256": "6e725aea4790e98e93cff1226185933adad7e5471f8a93b3cfa2d57116f1bfbe",
+      "recording_sha256": "1f3282dedcfb2ab560b56f588c7ee62151cab64197da807442476b84dbcb8281",
+      "model": "GPT-6 (Codex Work; routed build unexposed)",
+      "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+      "batch_model_predictions": 1,
+      "provider_request_count": null,
+      "elapsed_host_wall_s": 19.675,
+      "host_started_epoch_ns": 1796132392197956000,
+      "host_ended_epoch_ns": 1796132411873036000,
+      "input_tokens": null,
+      "output_tokens": null,
+      "metered_cost_usd": null,
+      "separately_billed_api_calls": 0,
+      "hybrid_review": {
+        "inha-scholarship:46108": "SUPPLEMENT_NOT_REQUESTED",
+        "inha-scholarship:46077": "SUPPLEMENT_NOT_REQUESTED"
+      },
+      "separate_inference_for_hybrid": false
+    }
+  }
+}

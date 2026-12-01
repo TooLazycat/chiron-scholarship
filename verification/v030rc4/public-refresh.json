@@ -1,0 +1,246 @@
+{
+  "verification_scope": "public kit, locally installed core profile; no AI inference or private profile",
+  "machine": {
+    "system": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7"
+  },
+  "verified_at_utc": "2026-12-01T13:40:24.882166+00:00",
+  "verified_public_rc3": {
+    "source": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+    "zip_sha256": "93bfcefdf79612c9a6ea7e875a5d72dc29494fefdb296b88e20d4d9f68b8b820",
+    "wheel_sha256": "652f1975d8a21fb8c057c5318fb9162a8d15f27ea45773f6277894b866436f96",
+    "fresh_search": [
+      {
+        "modes": [
+          "fixture"
+        ],
+        "source_ids": [
+          "fixture:install"
+        ],
+        "official": false
+      }
+    ],
+    "refresh_exit": 2,
+    "unrecognized_command": true,
+    "controlled_mixed_search_after_simulated_observation": [
+      {
+        "modes": [
+          "live"
+        ],
+        "source_ids": [
+          "authored-simulation"
+        ],
+        "official": false
+      },
+      {
+        "modes": [
+          "fixture"
+        ],
+        "source_ids": [
+          "fixture:install"
+        ],
+        "official": false
+      }
+    ]
+  },
+  "working_tree_public_projection": {
+    "kind": "unpublished working-tree smoke wheel",
+    "fresh_search": [
+      {
+        "modes": [
+          "fixture"
+        ],
+        "source_ids": [
+          "fixture:install"
+        ],
+        "official": false
+      }
+    ],
+    "manager_dry_run": "planned",
+    "manager_live_exit": 1,
+    "actual_https": {
+      "ok": false,
+      "source_id": "snu-sees-notices",
+      "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+      "rule_version": "bundled-snu-listing",
+      "transport": "direct_https",
+      "run_id": "a491d77242b8cd5712ec60e86b053409",
+      "observed_at": "2026-12-01T13:40:34.740271+00:00",
+      "status": "UNVERIFIED",
+      "records_observed": 0,
+      "diagnostics": {
+        "pages_attempted": 1,
+        "pages_parsed": 0,
+        "listing_pages": [],
+        "listing_complete": false,
+        "items_seen": null,
+        "unique_records": 0,
+        "duplicate_rows": 0,
+        "invalid_rows": 0,
+        "expected_total": null,
+        "details_attempted": 0,
+        "details_parsed": 0,
+        "detail_ok_urls": [],
+        "details_unattempted": 0,
+        "attachments_discovered": 0,
+        "attachments_unattempted": 0,
+        "attachments_attempted": 0,
+        "attachments_parsed": 0,
+        "failures": [
+          {
+            "stage": "listing",
+            "code": "ROBOTS_UNVERIFIED",
+            "resource": "513cb7690185618edf5d6a75",
+            "cause": "DNS_ERROR"
+          }
+        ],
+        "failure_code": "ROBOTS_UNVERIFIED",
+        "recovery_attempts": [],
+        "requests": 1,
+        "request_count_kind": "transport",
+        "scope": "html source listing (feed document when applicable), up to 1 pages",
+        "mode": "live",
+        "field_states": {
+          "deadline_at": {},
+          "eligibility": {},
+          "published_at": {}
+        },
+        "end_reason": "ROBOTS_UNVERIFIED"
+      }
+    },
+    "private_db_created": false,
+    "controlled_mixed_search_after_simulated_observation": [
+      {
+        "modes": [
+          "live"
+        ],
+        "source_ids": [
+          "authored-simulation"
+        ],
+        "official": false
+      }
+    ]
+  },
+  "controlled_mixed_search_scope": "In each disposable installation one locally authored record was inserted with the shape of a successful observation, solely to test search partitioning. No real remote capture in those cases.",
+  "unverified": "Successful direct HTTPS listing/detail acquisition from the target machine; no claim about current recruitment or redistribution rights of university texts.",
+  "authored_collection_stdio": {
+    "scope": "authored in-memory board and detail responses, isolated temporary DB; actual local SDK stdio process, no model or native app",
+    "protocol": "2025-11-25",
+    "suite_route": "source_module",
+    "registered_tools": 7,
+    "list_parsed": 1,
+    "details_parsed": 1,
+    "normal_search_results": 1,
+    "normal_search_source": [
+      "snu-sees-notices"
+    ],
+    "explicit_example_source": [
+      "fixture:install"
+    ],
+    "detail_evidence_id_agrees": true,
+    "current_recruitment_status_confirmed": false,
+    "private_db_created": false
+  },
+  "targeted_regression": {
+    "tests": 67,
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 23.666,
+    "suites": [
+      "tests.test_public_refresh",
+      "tests.test_public_distribution",
+      "tests.test_runtime_collection",
+      "tests.test_sample_installation",
+      "tests.test_collection_gateway",
+      "tests.test_install"
+    ],
+    "scope": "refresh-public and installer before the additional synthetic/observed isolation correction"
+  },
+  "separate_web_observation": {
+    "date_utc": "2026-12-01",
+    "listing": "https://sees.snu.ac.kr/community/notice",
+    "detail": "https://sees.snu.ac.kr/community/notice?bbsidx=19216&md=v&page=1",
+    "counted_as_native_https": false,
+    "body_or_attachment_redistribution_rights": "unverified"
+  },
+  "public_data_metadata": {
+    "official_url": "https://www.data.go.kr/data/15028252/fileData.do",
+    "checked_utc": "2026-12-01",
+    "last_modified": "2026-11-18",
+    "update_interval": "월간",
+    "format": "CSV",
+    "catalog_license": "이용허락범위 제한 없음",
+    "external_site_documents_included": false,
+    "imported_records": 0
+  },
+  "provenance_comparison": {
+    "scope": "Two disposable databases with authored test records only. live is a modeled provenance flag in these cases. No external request or real award.",
+    "rc3_source_and_verification": [
+      "4d47b02",
+      "2981e21"
+    ],
+    "rc3": {
+      "normal_search": {
+        "total": 6,
+        "fixture_only": 5,
+        "observed": 1
+      },
+      "same_source": {
+        "modes": [
+          "live"
+        ],
+        "amount_status": "VERIFIED",
+        "eligibility_status": "VERIFIED",
+        "retained_historical_fixture": true
+      },
+      "different_source": {
+        "modes": [
+          "fixture",
+          "live"
+        ],
+        "amount_status": "VERIFIED",
+        "eligibility_status": "VERIFIED",
+        "retained_historical_fixture": true
+      }
+    },
+    "candidate": {
+      "normal_search": {
+        "total": 1,
+        "fixture_only": 0,
+        "observed": 1
+      },
+      "same_source": {
+        "modes": [
+          "live"
+        ],
+        "amount_status": null,
+        "eligibility_status": "UNVERIFIED",
+        "retained_historical_fixture": true
+      },
+      "different_source": {
+        "modes": [
+          "live"
+        ],
+        "amount_status": null,
+        "eligibility_status": "UNVERIFIED",
+        "retained_historical_fixture": true
+      }
+    },
+    "controlled_engine_tests": {
+      "suite": "tests.test_public_refresh",
+      "pass": 5,
+      "failed": 0,
+      "total": 5
+    },
+    "additional_checks": [
+      "dirty rc3 record read and reobservation",
+      "concurrent source disable during collection",
+      "dual-mode source scan status",
+      "fixture revision remains readable in history",
+      "source-specific modeled demo retrieval"
+    ],
+    "test_sha256": "eaf89493cdab3dd387ac489833c4ee157bbef3710ddb8dbb0178958b2a1373d7"
+  }
+}
