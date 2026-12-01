@@ -1,5 +1,11 @@
 # 운영체제와 AI 클라이언트 검증
 
+## v0.3.1 Public Alpha
+
+장비의 실제 OS 설치는 L1, MCP SDK를 이용한 소켓과 stdio 호출은 L2, 네이티브 클라이언트의 직접 호출은 L3, 모델의 자연어 도구 선택은 L4로 기록한다. Windows 두 대와 Ubuntu VM의 공통 검증 절차를 준비했다. 인수받은 장비에서 생성한 JSON만 해당 장비의 현재 결과에 넣는다. [장비별 명령](DEVICE-VERIFICATION.md)
+
+MacBook Air M1에서 고정 제품 `13a8d81`의 QA wheel을 새로 설치했다. 회귀 554개 중 552개 통과, 다른 OS 전용 2개 생략, 보관 공고 ID·URL 218/218쌍 보존, REST 3/3, stdio와 Streamable HTTP 공개 도구 각각 7/7을 확인했다. 서울대 등록 게시판은 robots 파일의 도메인 조회에서 `DNS_ERROR`가 발생했다. 목록과 상세를 확보하지 못해 직접 수집 건수는 0건이며 장비 종합 상태는 `PARTIAL`이다. [Mac 실측](../verification/v031/mac-device.json), [장비별 대기 상태](../verification/v031/device-matrix.json), [전송 키트 지문](../verification/v031/device-kit.json)
+
 ## rc6 고정 소스의 장비별 상태
 
 제품 `5f52167`의 M1 실측은 회귀 538개 통과, 다른 OS 전용 2개 생략, 공고 ID와 URL 218/218쌍 보존, REST 3/3, stdio와 Streamable HTTP 각각 7/7이다. Codex에서 직접 RPC를 호출한 L3는 통과했다. 네이티브 모델의 자연어 선택 L4, Ryzen과 PS63 Windows, PS63의 Ubuntu VM은 대기 중이다. [Mac 실측](../verification/v030rc6/mac-device.json), [rc6 장비별 요청과 명령](DEVICE-VERIFICATION.md)

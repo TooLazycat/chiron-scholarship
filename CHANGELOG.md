@@ -1,5 +1,9 @@
 # 변경 이력
 
+## v0.3.1 Public Alpha
+
+Local-first Career Intelligence의 첫 공개 알파다. 공개 설치본은 합성 공고 한 건으로 연결을 시험하고, 공식 공고를 갱신할 수 있다. 설치 에이전트는 `--tag v0.3.1`로 버전을 선택하고 반환된 사전 릴리스 표시와 배포 파일 지문을 확인한다. 기존 승인과 자료의 보존, 실기 검증 범위는 [릴리스 안내](docs/RELEASE-0.3.1.md)에 기록한다.
+
 ## rc6 동결 후 검증 도구
 
 Windows 데스크톱과 노트북, Ubuntu VM에서 동결한 소스를 선택하는 실행 절차와 장학금 독립 평가 절차를 추가했다. 제품 버전과 게시된 일반 설치 대상은 각각 rc6와 rc2다. [검증 준비 기록](verification/rc6-validation/README.md)

@@ -4,20 +4,12 @@ import json
 import os
 
 from ..core import ChironError, Health, Source
+from ..directory import PUBLIC_REFRESH_BOARD as BOARD
 from ..opportunities import OpportunityStore
 from .factory import board_hosts
 from .network import PublicHTTPS
 from .runtime import run_collection
 
-BOARD = Source(
-    "snu-sees-notices",
-    "서울대학교 지구환경과학부 공지",
-    "university",
-    "https://sees.snu.ac.kr/community/notice?page=0",
-    "board-rule",
-    "snu",
-    True,
-)
 # This listing signature was checked on separate official pages; no article text is shipped.
 REVIEWED_RULE = {
     "format": "html",

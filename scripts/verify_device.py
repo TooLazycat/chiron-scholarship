@@ -27,6 +27,10 @@ RC4_WHEEL = "dfc56844d608eecae93dec6c4d645c60ca2c341e600a4eebae118d40c59859ef"
 RC6_SCHEMA = "chiron.device/3"
 RC6_PRODUCT = "5f521673f6cac8a7c589b3e29e54101fb37fbc8b"
 RC6_WHEEL = "592c67d0a2b88b98652a79ed8c91cc8d81489e3c37d4fe6150650acab6742788"
+ALPHA_SCHEMA = "chiron.device/4"
+ALPHA_PIN = Path("verification/v031/frozen-product.json")
+FROZEN_SCHEMAS = {RC4_SCHEMA, RC6_SCHEMA, ALPHA_SCHEMA}
+QA_SCHEMAS = {RC6_SCHEMA, ALPHA_SCHEMA}
 FROZEN = {
     "run-rc4": (RC4_SCHEMA, RC4_PRODUCT, RC4_WHEEL, 471),
     "run-rc6": (RC6_SCHEMA, RC6_PRODUCT, RC6_WHEEL, 540),
@@ -55,6 +59,28 @@ STATUSES = {"PASSED", "FAILED", "PARTIAL", "BLOCKED", "NOT_TESTED"}
 
 class CheckError(Exception):
     pass
+
+
+def alpha_pin():
+    pin = json.loads((ROOT / ALPHA_PIN).read_bytes())
+    required(
+        pin["version"] == "0.3.1"
+        and re.fullmatch(r"[a-f0-9]{40}", pin["product_commit"])
+        and all(
+            re.fullmatch(r"[a-f0-9]{64}", pin[key]) for key in ("qa_wheel_sha256", "qa_zip_sha256")
+        )
+        and type(pin["product_tests"]) is int
+        and pin["product_tests"] > 0,
+        "INVALID_ALPHA_PIN",
+    )
+    return pin
+
+
+def frozen_profile(action):
+    if action == "run-031":
+        pin = alpha_pin()
+        return ALPHA_SCHEMA, pin["product_commit"], pin["qa_wheel_sha256"], pin["product_tests"]
+    return FROZEN.get(action)
 
 
 def now():
@@ -596,11 +622,7 @@ class Measurements:
 
 
 def plan(role, schema=SCHEMA):
-    pilot = (
-        ("registered_pilot",)
-        if schema in {RC4_SCHEMA, RC6_SCHEMA} and role in {"mac", "desktop"}
-        else ()
-    )
+    pilot = ("registered_pilot",) if schema in FROZEN_SCHEMAS and role in {"mac", "desktop"} else ()
     return BASE + pilot + (DESKTOP if role == "desktop" else ())
 
 
@@ -670,7 +692,7 @@ class ReportFile:
 
 
 def verify(args, dest):
-    frozen = FROZEN.get(getattr(args, "action", None))
+    frozen = frozen_profile(getattr(args, "action", None))
     schema = frozen[0] if frozen else SCHEMA
     stages = {k: {"status": "NOT_TESTED"} for k in plan(args.role, schema)}
     report = {
@@ -710,7 +732,7 @@ def verify(args, dest):
             if frozen:
                 report["inputs"] = inputs
                 dest.save(report)
-                if schema == RC6_SCHEMA:
+                if schema in QA_SCHEMAS:
                     required(
                         sys.implementation.name == "cpython"
                         and struct.calcsize("P") == 8
@@ -718,8 +740,10 @@ def verify(args, dest):
                         "UNSUPPORTED_CPYTHON_ABI",
                     )
                     required(
-                        args.wheel.is_file() and sha(args.wheel) == RC6_WHEEL,
-                        "RC6_QA_WHEEL_REQUIRED",
+                        args.wheel.is_file() and sha(args.wheel) == frozen[2],
+                        "RC6_QA_WHEEL_REQUIRED"
+                        if schema == RC6_SCHEMA
+                        else "ALPHA_QA_WHEEL_REQUIRED",
                     )
                 if args.role == "ubuntu-vm":
                     required(args.msi_host_attested, "MSI_HOST_ATTESTATION_REQUIRED")
@@ -739,7 +763,7 @@ def verify(args, dest):
                 if prerequisite:
                     stages[stage] = prerequisite
                 elif (
-                    stage in BASE[1:] or (schema == RC6_SCHEMA and stage != "install")
+                    stage in BASE[1:] or (schema in QA_SCHEMAS and stage != "install")
                 ) and stages["install"]["status"] != "PASSED":
                     stages[stage] = {"status": "BLOCKED", "reason": "INSTALL_REQUIRED"}
                 else:
@@ -752,11 +776,13 @@ def verify(args, dest):
                         if frozen and stage == "regression_suite" and value.get("ran") != frozen[3]:
                             value.update(
                                 status="FAILED",
-                                reason="RC6_SUITE_COUNT_MISMATCH"
-                                if schema == RC6_SCHEMA
-                                else "RC4_SUITE_COUNT_MISMATCH",
+                                reason={
+                                    RC4_SCHEMA: "RC4_SUITE_COUNT_MISMATCH",
+                                    RC6_SCHEMA: "RC6_SUITE_COUNT_MISMATCH",
+                                    ALPHA_SCHEMA: "ALPHA_SUITE_COUNT_MISMATCH",
+                                }[schema],
                             )
-                        if schema == RC6_SCHEMA and stage in {"sample", "stdio", "rest", "http"}:
+                        if schema in QA_SCHEMAS and stage in {"sample", "stdio", "rest", "http"}:
                             value["data_source"] = "stored_qa_snapshot"
                         stages[stage] = value
                         if checks.bootstrap_only:
@@ -799,7 +825,7 @@ def compare(files):
         report = json.loads(path.read_bytes())
         role, stages = report.get("role"), report.get("stages")
         required(
-            report.get("schema") in {SCHEMA, RC4_SCHEMA, RC6_SCHEMA}
+            report.get("schema") in {SCHEMA, *FROZEN_SCHEMAS}
             and role in ROLES
             and role not in devices
             and report.get("status") in STATUSES
@@ -818,10 +844,12 @@ def compare(files):
         )
         schema = schema or report["schema"]
         required(report["schema"] == schema, "DIFFERENT_DEVICE_REPORT_SCHEMAS")
-        if schema in {RC4_SCHEMA, RC6_SCHEMA}:
+        if schema in FROZEN_SCHEMAS:
+            action = {RC4_SCHEMA: "run-rc4", RC6_SCHEMA: "run-rc6", ALPHA_SCHEMA: "run-031"}[schema]
+            _, expected_commit, expected_wheel, expected_tests = frozen_profile(action)
             scripts = report.get("quality_tools")
             required(
-                report["commit"] == (RC6_PRODUCT if schema == RC6_SCHEMA else RC4_PRODUCT)
+                report["commit"] == expected_commit
                 and isinstance(scripts, dict)
                 and set(scripts) == {"verify_device.py", "rc4_collection_probe.py"}
                 and all(re.fullmatch(r"[a-f0-9]{64}", d) for d in scripts.values())
@@ -840,7 +868,7 @@ def compare(files):
             and all(isinstance(x, dict) and x.get("status") in STATUSES for x in stages.values()),
             "INCOMPLETE_STAGE_RECORD",
         )
-        if schema == RC6_SCHEMA:
+        if schema in QA_SCHEMAS:
             for stage in ("sample", "stdio", "rest", "http"):
                 if stages[stage]["status"] == "PASSED":
                     required(
@@ -853,7 +881,12 @@ def compare(files):
                         stages[stage].get("mode") == "direct_https", "UNIDENTIFIED_DIRECT_CAPTURE"
                     )
             if stages["regression_suite"]["status"] == "PASSED":
-                required(stages["regression_suite"].get("ran") == 540, "RC6_SUITE_COUNT_MISMATCH")
+                required(
+                    stages["regression_suite"].get("ran") == expected_tests,
+                    "RC6_SUITE_COUNT_MISMATCH"
+                    if schema == RC6_SCHEMA
+                    else "ALPHA_SUITE_COUNT_MISMATCH",
+                )
         host = report.get("host", {})
         if report["status"] == "PASSED":
             required(
@@ -862,7 +895,7 @@ def compare(files):
                 and all(
                     x["status"] == "PASSED"
                     or (
-                        schema in {RC4_SCHEMA, RC6_SCHEMA}
+                        schema in FROZEN_SCHEMAS
                         and stage.startswith("direct_")
                         and report.get("expansion_requested") is False
                         and x.get("status") == "NOT_TESTED"
@@ -878,8 +911,11 @@ def compare(files):
                 isinstance(wheel_sha, str) and re.fullmatch(r"[0-9a-f]{64}", wheel_sha),
                 "INSTALLED_WHEEL_HASH_MISSING",
             )
-            if schema == RC6_SCHEMA:
-                required(wheel_sha == RC6_WHEEL, "RC6_QA_WHEEL_REQUIRED")
+            if schema in QA_SCHEMAS:
+                required(
+                    wheel_sha == expected_wheel,
+                    "RC6_QA_WHEEL_REQUIRED" if schema == RC6_SCHEMA else "ALPHA_QA_WHEEL_REQUIRED",
+                )
             wheels.add(wheel_sha)
         devices[role] = {
             "status": report["status"],
@@ -912,7 +948,7 @@ def main(argv=None):
     run.add_argument("--lock-sha256")
     run.add_argument("--soak-hours", type=int, choices=range(1, 25), metavar="1..24")
     frozen_commands = []
-    for action in FROZEN:
+    for action in (*FROZEN, "run-031"):
         cmd = commands.add_parser(action, help="Measure a fresh snapshot of the pinned product")
         frozen_commands.append(cmd)
         cmd.add_argument(
@@ -920,7 +956,7 @@ def main(argv=None):
         )
         cmd.add_argument("--role", required=True, choices=ROLES)
         cmd.add_argument(
-            "--wheel", type=Path, required=action == "run-rc6", help="Original QA wheel"
+            "--wheel", type=Path, required=action != "run-rc4", help="Original QA wheel"
         )
         cmd.add_argument("--wheelhouse", type=Path)
         cmd.add_argument("--lock-sha256")
@@ -938,8 +974,13 @@ def main(argv=None):
             "--output", type=Path, required=True, help="New JSON path outside checkout"
         )
     args = parser.parse_args(argv)
-    if args.action in FROZEN:
-        _, args.commit, wheel_sha, _ = FROZEN[args.action]
+    if args.action in {*FROZEN, "run-031"}:
+        try:
+            _, args.commit, wheel_sha, _ = frozen_profile(args.action)
+        except (OSError, ValueError, KeyError, TypeError, CheckError):
+            parser.error(
+                "The validation checkout or device kit is missing its verified product pin"
+            )
         args.source = args.source.expanduser().resolve(strict=True)
         args.wheel_sha256 = wheel_sha if args.wheel else None
         if args.expand and args.role != "desktop":

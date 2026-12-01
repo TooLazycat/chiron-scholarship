@@ -39,7 +39,12 @@ class ReleaseAcquisitionTests(unittest.TestCase):
             size=self.archive.stat().st_size,
             digest="sha256:" + self.sha,
         )
-        self.release = {"tag_name": self.tag, "draft": False, "assets": [self.asset]}
+        self.release = {
+            "tag_name": self.tag,
+            "draft": False,
+            "prerelease": True,
+            "assets": [self.asset],
+        }
 
     def simulate(self, commit):
         def api(endpoint):
@@ -63,6 +68,22 @@ class ReleaseAcquisitionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fetch.fetch(self.destination)
             self.assertEqual(existing.read_bytes(), b"user file")
+
+    def test_explicit_prerelease_tag_and_maturity_come_from_github(self):
+        tag = "v12.3.4"
+        self.release["tag_name"] = tag
+        self.asset["name"] = f"project-chiron-{tag}.zip"
+        api, download = self.simulate(self.commit)
+        with api, download:
+            result = fetch.fetch(self.destination, tag=tag)
+            self.assertEqual(result["tag"], tag)
+            self.assertIs(result["prerelease"], True)
+            del self.release["prerelease"]
+            with self.assertRaisesRegex(ValueError, "maturity"):
+                fetch.fetch(self.destination, tag=tag)
+        with patch.object(fetch, "github") as api, self.assertRaisesRegex(ValueError, "exact"):
+            fetch.fetch(self.destination, tag="latest")
+        api.assert_not_called()
 
     def test_tag_mismatch_leaves_no_download(self):
         api, download = self.simulate("b" * 40)

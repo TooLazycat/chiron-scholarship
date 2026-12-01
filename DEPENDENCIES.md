@@ -1,5 +1,9 @@
 # 환경과 의존성
 
+## v0.3.1 공개 알파
+
+새 런타임 의존성은 없다. 2026년 12월 2일 Mac용 잠금 목록의 Python 배포판 30개를 PyPA 권고 DB 커밋 `4ce8decc63bec36f165a8e1ff3293f2db708c4e9`와 대조했다. 해당 패키지의 공지 134개 중 133개는 고정 버전이 명시된 영향 범위 밖이었고 한 건은 철회 상태였다. 이 수치는 해당 DB와 배포판 범위의 결과다. [패키지별 검사](verification/v031/dependency-audit.json), [SBOM](configs/release-sbom.cdx.json)
+
 설치 에이전트는 기존 Git 또는 GitHub CLI로 승인된 소스를 확보합니다. 저장소의 릴리스 다운로드 도구를 사용할 때에는 `gh`가 필요합니다. 팀에서 보낸 ZIP은 별도로 받은 해시와 대조해 오프라인으로 설치할 수 있습니다. Python 직접 연결과 Node 기반 플러그인의 전제는 [설치 안내](docs/INSTALLATION.md)에 있습니다.
 
 v0.3.0의 로컬 상태와 휴대용 파일에는 Python 표준 라이브러리의 SQLite, JSON과 파일 기능을 사용합니다. 기존 MCP SDK와 텍스트 PDF 파서를 재사용합니다. 장학금 정답지는 MCP 시험에 포함된 `jsonschema`로 검사합니다. 구형 HWP는 운영체제별 성능과 라이선스를 검토할 후속 파서 후보입니다. [데이터 구조 ADR](docs/decisions/0005-shared-local-memory.md), [첨부 자료 처리](docs/modules/collection-portability.md)

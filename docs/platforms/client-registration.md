@@ -1,6 +1,6 @@
 # Codex, Claude Code, Gemini CLI에 CHIRON 연결
 
-실행 명령과 인증 방식은 아래 절차를 따릅니다. v0.3.0rc1에서 실제 호출을 확인한 클라이언트는 M1의 Codex CLI입니다. 새 설치는 [에이전트 설치](../AGENT-INSTALL.md), 공급업체별 플러그인과 Antigravity는 [앱 연결](../NATIVE-AI-CONNECTION.md)을 따릅니다. 다른 운영체제와 클라이언트는 [실기 판정과 JSON 생성](../CLIENT-VERIFICATION.md)을 사용합니다.
+실행 명령과 인증 방식은 아래 절차를 따릅니다. 공개 알파와 이전 후보의 직접 호출 기록은 [장비별 클라이언트 검증](../CLIENT-VERIFICATION.md)에서 확인합니다. 새 설치는 [에이전트 설치](../AGENT-INSTALL.md), 공급업체별 플러그인과 Antigravity는 [앱 연결](../NATIVE-AI-CONNECTION.md)을 따릅니다. 다른 운영체제와 클라이언트는 [실기 판정과 JSON 생성](../CLIENT-VERIFICATION.md)을 사용합니다.
 
 CHIRON을 MCP 선택 의존성까지 설치한 Python을 사용합니다. 아래 명령의 `python`은 그 환경의 실행 파일입니다. `register`는 `chiron-mcp`라는 공개 stdio 서버를 등록합니다. 서버에는 공고 검색, 상세, 근거, 이력과 출처 조회를 위한 도구 7개가 있습니다. 설치 관리자가 등록한 항목은 해당 관리자의 업데이트, 제거 명령으로 관리하세요. 같은 설치 접두 경로에 기록한 소유권과 복구 상태를 재사용합니다.
 

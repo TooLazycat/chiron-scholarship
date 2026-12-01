@@ -1,50 +1,58 @@
 %% Generated from system.svg. Edit the SVG, then run scripts/render_architecture.py.
 flowchart TD
-    subgraph collection["공개 공고 수집"]
-        %% HTTPS, robots 확인
+    subgraph collection["공개 출처와 공고 저장소"]
+        %% HTTPS, robots 정책
         official["공식 게시판"]
         %% 인하대, 교외 공고
         legacy["기존 공개 MCP"]
-        %% M01~M07  수집, 표제와 항목의 범위 검증
-        collector["공고 추출과 근거 검증"]
-        %% public.sqlite3 / 공고 ID, 문서 지문, 노드별 인용과 위치
+        %% 검증한 규칙으로 목록과 상세 조회 / 실패 원인과 재검증 범위 기록
+        collector["M01–M03  발견, 수집, 복구"]
+        %% 목록, 표, 프로그램별 조건과 일정 / 문서 버전, 인용, 위치 대조
+        evidence["M04–M07  문서와 근거 검증"]
+        %% public.sqlite3 / 공고와 근거, 출처, 수집 및 정정 이력
         store["공개 공고 SQLite"]
     end
-    subgraph service["AI 클라이언트와 공통 서비스"]
-        %% Codex, Claude, Gemini 계열 어댑터
-        stdio["로컬 AI  /  stdio"]
-        %% 공개 조회 기본, 개인 경로는 별도 구성
-        http["선택 연결  /  Streamable HTTP"]
-        %% 같은 Core의 도구 계약
-        gateway["공통 MCP Gateway"]
-        %% 공고, 근거, 출처, 조회 범위
+    subgraph service["사용자의 AI 클라이언트와 공통 서비스"]
+        %% Codex, Claude Code, Gemini CLI 등
+        clients["GPT, Claude, Gemini 계열"]
+        %% loopback 전용 WSGI
+        rest["REST"]
+        %% 로컬 stdio 기본, Streamable HTTP 선택
+        gateway["MCP Gateway"]
+        %% 공개 조회와 승인된 개인 요청 처리
+        core["CHIRON Core"]
+        %% 공고, 근거, 이력, 조회 범위
         read["공개 조회"]
-        %% 로컬 권한 또는 원격 요청별 인증
-        grant["개인 접근 검사"]
-        %% M08, M10~M15 / 조건별 판정, 원문 확인과 사용자 질문
-        personal["자격, 추천, 지원 준비"]
-        %% M09  /  private.sqlite3 / 확인한 사실, 지원 이력, 인수인계
-        memory["개인 커리어 메모리"]
+        %% 로컬 권한 또는 요청별 인증과 scope
+        grant["개인 데이터 접근 검사"]
+        %% 자격, 추천, 금액과 지급 조건 / 문항별 경험, 사실 검토와 일정
+        personal["M08, M10–M15  Scholarship Mode"]
+        %% private.sqlite3 / 프로필, 경험, 지원 이력과 인수인계
+        memory["M09  사용자 커리어 메모리"]
     end
-    official -->|"목록과 상세"| collector
-    legacy -->|"공개 응답"| collector
-    collector -->|"근거와 관측 이력 저장"| store
-    stdio -->|"기본"| gateway
-    http -->|"선택"| gateway
-    gateway -->|"공개"| read
-    gateway -->|"개인"| grant
-    read -->|"조회"| store
-    grant -->|"승인 범위"| personal
-    personal -->|"공고와 근거 조회"| store
-    personal -->|"권한별 읽기와 쓰기"| memory
-    %% 검증 범위
-    %% rc4 실기와 rc6 개발 표본의 검증 범위
-    %% rc4 Mac 실기
-    %% Mac 설치, 두 MCP 전송, loopback REST
-    %% 네이티브 도구 호출은 Mac Codex에서 검증
-    %% 17개 엔진 모두 부분 구현
-    %% M16 외부 기술 탐색, M17 평가는 개발 도구에 포함
-    %% rc6는 목록과 조건별 근거를 개발 표본에서 검증
-    %% 후속 검증
-    %% 봉인된 장학금 20건, Windows와 Ubuntu 실기
-    %% 공모전 빌더의 실제 연결은 사양 확인 후 시험
+    subgraph evaluation["운영자의 기술 검토와 팀 독립 평가"]
+        %% 실패 유형에 맞는 기술 후보 조회 / 도입 전 라이선스와 의존성 검토
+        skills["M16  외부 기술 검토"]
+        %% 공개 원문, 첨부, 합성 프로필 고정 / 규칙, 모델 단독, 하이브리드 비교
+        predictions["M17  고정된 제품으로 예측"]
+        %% 예측 해시를 받은 뒤 별도 채점 / 근거, 재현율, 오판, 유보를 분리
+        scoring["독립 정답 보관자 채점"]
+    end
+    official -->|"허용된 직접 HTTPS"| collector
+    collector -->|"상세 본문과 첨부"| evidence
+    evidence -->|"공고 ID와 원문 근거"| store
+    legacy -->|"출처별 공개 관측값"| store
+    clients -->|"지원되는 어댑터"| gateway
+    gateway -->|"공통 도구 계약"| core
+    rest -->|"독립 WSGI 진입점"| core
+    core -->|"공개 요청"| read
+    core -->|"개인 요청"| grant
+    read -->|"공고와 관측 범위 조회"| store
+    grant -->|"승인한 범위"| personal
+    personal -->|"공고별 자격과 근거 조회"| store
+    personal -->|"허용된 읽기와 쓰기"| memory
+    predictions -->|"예측을 먼저 봉인"| scoring
+    %% 공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.
+    %% 검증 범위와 다음 단계
+    %% rc6 실기 기준  |  M1 설치, REST, 두 MCP 전송. 네이티브 L3는 Mac Codex 1/9, 네이티브 L4는 0/9.
+    %% 후속 검증  |  Windows와 Ubuntu 실기, 직접 HTTPS 수집, 독립 장학금 20건. 이후 인턴십, 채용, 공모전과 대외활동으로 확대.

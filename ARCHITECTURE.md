@@ -1,46 +1,37 @@
-# CHIRON 아키텍처
+# PROJECT CHIRON v0.3.1 아키텍처
 
-## 문서에서 자격 판정까지
+CHIRON은 공고와 개인 기록을 사용자 컴퓨터의 서로 다른 SQLite 파일에 보관합니다. 같은 OS 사용자가 Codex에서 경험을 등록하고 다른 승인된 AI 클라이언트에서 그 기록을 읽을 수 있습니다. 각 클라이언트가 실행하는 MCP 서버 프로세스는 달라도 서비스 코드와 데이터 경로는 같습니다. 기록의 기준 원본은 로컬 SQLite입니다. [공용 저장소 ADR](docs/decisions/0005-shared-local-memory.md), [파일 형식과 인수인계](docs/LOCAL-MEMORY.md)
 
-공식 문서에서 보이는 표제와 자식 항목을 읽고, 표제가 지정한 논리 연산과 각 항목의 인용을 공개 공고에 연결한다. 자격 엔진은 해당 공고의 현재 문서 지문, 항목 수, 적용 범위와 목록 경계를 검사한 뒤 승인된 프로필과 대조한다. 해석할 수 있는 원문, 확보해야 할 첨부, 사용자에게 물을 정보를 구분한다. [rc6 검증 범위](docs/RELEASE-0.3.0rc6.md)
+## 공개 공고에서 개인의 지원 판단까지
 
-## 자격 판정에서 공개 공고와 개인 기록이 만나는 지점
+![v0.3.1의 수집, 저장, 접근 권한, 개인 지원 판단 및 별도 독립 채점 경로](docs/architecture/system.svg)
 
-수집기는 공식 상세 본문의 필수 요건과 목록의 범위를 각각 기록한다. 같은 공고의 출처, URL, 문서 지문으로 두 근거가 연결될 때 자격 엔진이 목록 전체를 확인할 수 있다. 개인 MCP 도구는 이 결과를 해당 사용자가 확인한 프로필과 대조한다. 원문을 다시 확인할 항목과 사용자에게 물을 항목은 따로 반환한다. 장학금 목록은 자격과 접수 가능 시점을 각각 확인한다. [자격 알고리즘](docs/modules/eligibility-algorithm.md), [rc5 검증](verification/v030rc5/README.md)
+| 경로 | 요청을 처리하는 곳 | 사용자에게 돌아오는 정보 |
+|---|---|---|
+| 실제 수집 | `refresh-public`이 서울대 지구환경과학부 게시판에서 robots 정책을 확인한 뒤 목록 한 페이지와 상세 최대 세 건을 요청한다. 이 초기 수집 명령의 첨부 요청 한도는 0이다. | 출처, 확인 시각, 수집 상태와 첫 실패 지점. 목록을 열지 못하면 게시물 수는 미확인이다. [수집 계약](docs/modules/collection-engine.md) |
+| 기존 공개 MCP | 인하대 및 교외 공고의 어댑터가 공개 응답을 출처별 관측과 근거로 변환한다. 보관 자료를 재생한 경우 해당 방식이 이력에 남는다. | 저장된 공고와 마지막으로 확인한 범위. 직접 HTTPS 조회와 외부 MCP 관측은 각각 집계한다. [출처 및 수집 경계](docs/decisions/0002-collection-engine.md) |
+| 공개 질의 | stdio와 Streamable HTTP는 `create_mcp()`에서 등록한 같은 공개 도구를 쓴다. loopback REST는 WSGI 진입점에서 서비스를 호출한다. | 공고, 근거, 정정 이력, 출처 상태. 공개 질의 경로는 개인 DB를 열지 않는다. [원격 MCP](docs/REMOTE-MCP.md), [REST 및 공통 계약](docs/modules/interfaces.md) |
+| 개인 요청 | 로컬에서는 클라이언트 권한을 검사한다. 별도 구성한 원격 개인 경로는 요청마다 토큰과 scope를 확인한다. 자격 엔진에서 공고 조건을 승인된 사용자의 값과 대조한다. | 적격, 부적격, 추가 확인 또는 근거 충돌에 해당하는 사유, 확인할 정보, 연결한 원문. 지원서 준비에는 확인된 경험과 문항을 연결한다. [자격 판정](docs/modules/eligibility-algorithm.md), [접근 경계](docs/AUTHENTICATION.md) |
 
-## 현재 공고와 과거 근거의 경계
+### 공고 조건을 다시 검증하는 시점
 
-장학금 자격, 마감과 중복 수혜 판단은 공통 Core에서 계산합니다. 조회 시 현재 관측의 URL과 문서 지문을 확인하고 과거 근거는 이력에서 보존합니다. 개인 프로필을 모델 추출 입력에 보내지 않습니다. [엔진별 실제 구현](docs/modules/rc4-implementation-audit.md), [조합 판정 계약](docs/modules/financial-combinations.md)
+문서 파서는 표제, 목록 항목과 표의 위치를 읽습니다. 원문에서 확인한 연산과 적용 범위가 맞으면 M05가 조건을 구조화합니다. M07은 공고 ID, 문서 지문, 인용 위치와 목록의 끝을 대조합니다. 소속 프로그램이 다르거나 필수 첨부를 확보하지 못하면 전체 조건의 완전성은 미확인으로 남습니다. 원문을 고친 후에는 새 문서 버전에 연결된 근거로 판정하고 이전 관측은 이력에서 조회합니다. [문서 구조](docs/modules/document-structure.md), [근거 검증](docs/modules/evidence-algorithm.md)
 
-공개 도구는 공고와 필드 근거를 공개 SQLite에서 읽습니다. 사용자 프로필을 이용한 자격 판정과 추천은 해당 사용자가 권한을 준 연결에서 진행합니다. AI가 제안한 규칙은 공식 원문과 같은 공고의 같은 문서 버전에서 다시 대조합니다. 수집 실패, 조건 충돌과 근거 부족을 보존합니다. [M01~M17 알고리즘과 평가](docs/modules/intelligence-engines.md), [근거 검증](docs/modules/evidence-algorithm.md)
+모델은 공식 공고의 해석 후보를 제안할 수 있습니다. 제품이 원문의 연산, 항목과 근거를 확인한 경우에만 제안이 개인 판정에 쓰입니다. 공개 원문을 모델에 전달하는 경로에는 사용자 프로필이 필요하지 않습니다. 반대로 승인된 개인 도구가 기록 일부를 AI에 반환하면 연결한 서비스가 그 내용을 처리할 수 있습니다. [추출 계약](benchmarks/scholarship/EXTRACTION-CONTRACT.md), [개인정보 경계](SECURITY.md)
 
-설치 요청은 [설치 스킬](plugins/chiron/skills/chiron-install/SKILL.md)이 받아 사용 중인 앱의 등록 범위를 정합니다. 설치 관리자는 한 런타임을 준비하고 앱별 어댑터가 그 실행 파일을 가리키게 합니다. 재설치와 앱 전환 뒤에도 같은 사용자 데이터 경로를 재사용합니다. [설치와 배포 계약](docs/modules/distribution.md)
+### 사용자 런타임과 평가 환경
 
-공고와 커리어 자료는 하나의 Core가 처리합니다. `create_mcp()`가 로컬 stdio와 HTTP의 공개 도구를 등록합니다. `remote_mcp`는 전송을, `remote_guard`와 `remote_auth`는 네트워크 경계와 요청별 권한을 맡습니다. `chiron.operations`는 공개 상태와 SQLite 백업을 제공합니다. `scripts/install.py`와 `chiron.client_config`가 설치와 클라이언트 설정을 관리합니다. 기존 loopback REST는 독립 WSGI 진입점입니다. [원격 MCP ADR](docs/decisions/0004-remote-mcp.md), [인증 계약](docs/AUTHENTICATION.md), [설치 ADR](docs/decisions/0003-portable-distribution.md)
+- **설치와 갱신.** 에이전트는 설치 스킬을 통해 요청한 앱 하나를 선택합니다. 설치 관리자가 런타임과 등록 정보를 갱신하며, 다시 설치하거나 앱을 추가할 때에도 같은 데이터 경로를 사용합니다. 공개 패키지의 합성 공고와 내부 QA의 218건을 별도 배포물로 관리합니다. [설치와 배포](docs/modules/distribution.md)
+- **수집 운영.** 수집 규칙의 생성, 시험, 활성화와 롤백은 출처별로 기록합니다. 운영자 CLI가 범위를 관리하고, 작업 종료 시 수집 결과와 체크포인트가 같은 트랜잭션에 반영됩니다. M16의 외부 기술 탐색은 운영자가 활성화한 경우 공개 기술 메타데이터를 읽어 후보로 제시합니다. [발견과 복구](docs/modules/discovery-and-recovery-algorithms.md), [외부 기술 검토](docs/skills-v02.md)
+- **M17 독립 평가.** 제품 설치와 분리한 임시 환경에서 공고, 첨부와 합성 프로필을 고정합니다. 예측 담당자는 정답 지문만 받아 예측을 봉인하고, 별도의 정답 담당자가 이를 채점합니다. 실험에는 개인 Career Memory가 필요하지 않습니다. [평가 방법](benchmarks/scholarship/README.md)
+- **구현과 검증의 범위.** M01~M17은 한 모듈러 모놀리스 안의 책임 단위와 개발 도구입니다. Scholarship Mode가 먼저 사용하며 향후 인턴십과 채용, 교외 활동으로 지원 과정을 넓힙니다. OS 설치, 프로토콜, 실제 AI 연결과 자연어 도구 선택은 별도 시험입니다. [엔진별 실제 구현](docs/modules/intelligence-engines.md), [현재 검증 결과](docs/CURRENT_STATE.md), [후속 목표](ROADMAP.md)
 
-새 정보원을 찾을 때는 공식 디렉터리와 학교 홈페이지에서 게시판 후보를 고릅니다. 사용자가 초기 수집을 요청하면 `refresh-public`은 서울대 지구환경과학부 게시판 한 곳에서 목록 한 페이지와 상세 최대 세 건을 조회합니다. `PublicHTTPS`가 robots와 접근 범위를 확인하며, `collectors.runtime`이 HTML에서 공고와 근거를 추출합니다. 기존 인하대 및 교외 공고 MCP의 응답은 별도 어댑터로 받아 공개 DB에 저장합니다. 수집 경로는 관측값과 함께 기록합니다. [수집 모듈 계약](docs/modules/collection-engine.md), [수집 규칙과 저장 경계](docs/decisions/0002-collection-engine.md)
+### 구조도 관리
 
-수집 규칙은 생성, 테스트, 검증 또는 거부, 활성화, 성능 저하, 사용 종료, 롤백 이력을 기록합니다. 검증한 주소와 신뢰 범위를 버전에 묶습니다. 운영자는 로컬 CLI에서만 규칙과 예약을 변경할 수 있습니다. 작업 종료, 공고 저장과 체크포인트는 한 트랜잭션으로 반영됩니다.
+[SVG 원본](docs/architecture/system.svg)에서 노드와 연결선을 수정합니다. 다음 명령은 원본에서 [Mermaid](docs/architecture/system.mmd)와 [2640 × 2260 PNG](docs/architecture/system.png)를 생성합니다. 생성에는 `rsvg-convert` 또는 Node.js와 `sharp`가 필요합니다. `--check`는 Python 표준 라이브러리로 Mermaid의 노드와 연결선, PNG 크기와 청크, 원본 지문을 대조합니다.
 
-Core는 Python 모듈러 모놀리스로 실행합니다. 기존 두 MCP는 독립 프로세스와 스키마를 유지하고 CHIRON이 그 결과를 정규화합니다. HTTP, stdio, CLI는 같은 애플리케이션 서비스 메서드를 호출합니다.
-
-v0.3.0의 기본 연결은 로컬 stdio입니다. 같은 OS 사용자 안에서 GPT 계열, Claude와 Google 계열의 승인한 클라이언트는 같은 데이터 폴더와 하나의 Core를 씁니다. 가입 절차나 중앙 사용자 DB 없이 동작합니다. 공개 전송과 기존 요청별 OAuth 경계는 별도로 유지합니다. [공용 로컬 저장소 ADR](docs/decisions/0005-shared-local-memory.md)
-
-## 시스템 구조도
-
-![공식 게시판과 기존 공개 MCP의 수집 경로, 공통 Gateway에서 갈라지는 공개 조회와 권한별 개인 기능](docs/architecture/system.svg)
-
-그림에서 왼쪽 화살표는 공고와 근거가 저장되는 경로, 오른쪽 화살표는 클라이언트가 호출하는 서비스와 그 서비스가 읽거나 쓰는 저장소를 가리킵니다. M01~M17은 모두 부분 구현 상태입니다. 각 엔진에서 실제 동작하는 기능과 평가가 필요한 범위는 [엔진 감사표](docs/modules/rc4-implementation-audit.md)에 있습니다. Mac의 설치와 통신, 네이티브 Codex 호출 및 Work 터미널 중계 기록은 [rc4 검증 기록](verification/v030rc4/README.md)에서 각각 확인할 수 있습니다.
-
-구조가 바뀌면 [SVG 원본](docs/architecture/system.svg)의 노드와 연결선을 수정합니다. 아래 명령은 같은 원본에서 [Mermaid](docs/architecture/system.mmd)와 [고해상도 PNG](docs/architecture/system.png)를 다시 만듭니다. 그림을 내보내는 장비에 `rsvg-convert` 또는 Node.js와 `sharp`가 필요합니다.
-
-```bash
+```sh
 python scripts/render_architecture.py
-```
-
-다음 명령은 Python 표준 라이브러리로 Mermaid 내용, PNG 크기와 청크 무결성, PNG에 기록된 SVG 원본 지문을 검사합니다.
-
-```bash
 python scripts/render_architecture.py --check
 ```
 

@@ -1,12 +1,10 @@
-# Install PROJECT CHIRON v0.3.0rc2
+# PROJECT CHIRON Public Alpha installation
 
-For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For the fixed rc4 device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
+For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For a frozen device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
 
-## Fetch a first official notice with the rc6 candidate
+## Install or update through your AI client
 
-From the installed kit, run `sh install.sh refresh-public` on macOS or Linux, or `py -3 scripts/install.py refresh-public` on Windows. The operation records its source and first failed stage. A fresh public install starts with one fictional notice. [Source and limits](../LIVE-COLLECTION.md)
-
-The v0.3.0rc6 candidate is available as a locally built ZIP. Verify it against the supplied SHA-256 before following the installation steps below. The published GitHub prerelease is v0.3.0rc2.
+For a v0.3.1 install, first confirm that the tag has a published GitHub prerelease and ten assets. Only then download from that tag. If it is unavailable, keep the existing installation or explicitly select the earlier v0.3.0rc2 release. The public ZIP starts with one synthetic scholarship. The similarly named internal QA ZIP contains the historical validation cohort.
 
 Send this to the AI agent you already use on your computer:
 
@@ -15,7 +13,13 @@ https://github.com/jhchoi0309/Project-CHIRON
 Install the CHIRON skill and MCP from this repository. Configure it for my current AI client and verify that it works.
 ```
 
-The agent needs permission to read files and run local commands. It checks the release, picks the current client and previews the change. From a checkout of the release tag, run `python scripts/fetch_release.py --output-dir ./chiron-download` to verify the public installation ZIP. For offline use, verify the supplied ZIP against a separately trusted SHA-256 and extract it. The full QA kit retains the historical benchmark data. [Official download](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2) Use existing Git or GitHub CLI credentials for private mirrors. [Agent procedure](../AGENT-INSTALL.md), [release report](../RELEASE-0.3.0rc2.md)
+For an update, send the same repository URL and this request.
+
+```text
+Update CHIRON to v0.3.1 Public Alpha. Preserve my personal data and existing client settings, then verify my installed connection.
+```
+
+The agent needs permission to read files and run local commands. It checks the release, picks the current client and previews the change. From a checkout of the release tag, run `python scripts/fetch_release.py --tag v0.3.1 --output-dir ./chiron-download` to verify the public installation ZIP. For offline use, verify the supplied ZIP against a separately trusted SHA-256 and extract it. The full QA kit retains the historical benchmark data. Use existing Git or GitHub CLI credentials for private mirrors. [Agent procedure](../AGENT-INSTALL.md), [published files and release notes](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)
 
 ## Local installation
 
@@ -31,6 +35,10 @@ If the active session is ambiguous, use its confirmed client name: `codex`, `cla
 Alternatively, install the managed runtime and select your native plugin under `dist/plugins/`. Use one MCP registration method per client. Claude Desktop uses the MCPB and asks for confirmation inside the app. The MCPB delivers an MCP launcher. Check support for standalone skills separately. If the plugin needs a Node launcher, check the host's own runtime or the [official Node.js distribution](https://nodejs.org/en/download). Browser or mobile chat without a local shell requires a supported desktop host or a separately approved remote connection. [Client packages](../PLUGIN-DEVELOPMENT.md), [account and app limits](../NATIVE-AI-CONNECTION.md)
 
 On **Apple Silicon macOS with CPython 3.14**, the release ZIP has a matching wheelhouse. From the extracted directory run `python3.14 scripts/install.py install --offline --client auto --scope user --yes` (use the known client name when needed). Other offline targets need wheels for the matching OS, CPU and Python ABI. Use the separately supplied lock hash and `--offline --wheelhouse "path to wheelhouse" --lock-sha256 HASH`. Use `--profile core` only for the standalone core. The MCP profile installs the server and SDK. [Device verification](../DEVICE-VERIFICATION.md)
+
+## Fetch a first official notice
+
+From the installed kit, run `sh install.sh refresh-public` on macOS or Linux, or `py -3 scripts/install.py refresh-public` on Windows. The operation records its source and first failed stage. A fresh public install starts with one fictional notice. [Source and limits](../LIVE-COLLECTION.md)
 
 ## Verify the installation and keep your data
 

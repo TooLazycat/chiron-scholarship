@@ -29,6 +29,44 @@ class PublicRefreshTests(unittest.TestCase):
         self.store = OpportunityStore(self.root)
         self.service = Chiron(self.root)
 
+    def test_installation_fixture_is_searchable_but_never_a_scholarship_candidate(self):
+        owner = self.service.memory.create_account()["token"]
+        sample_page = self.service.search_opportunities(keyword="장학")
+        self.assertEqual(len(sample_page["items"]), 1)
+        self.assertEqual(sample_page["items"][0]["freshness"]["data_origin"], "synthetic_example")
+        self.assertEqual(sample_page["coverage"]["publisher_observations"], 0)
+        self.assertEqual(sample_page["coverage"]["publisher_sources_with_scan"], 0)
+        self.assertEqual(
+            sample_page["coverage"]["public_refresh_board"]["listing_url"], BOARD.listing_url
+        )
+        self.assertFalse(self.service.search_opportunities(mode="scholarship")["items"])
+        self.assertEqual(
+            len(
+                self.service.search_opportunities(mode="scholarship", source_id="fixture:install")[
+                    "items"
+                ]
+            ),
+            1,
+        )
+        for mode in ("ranked", "eligibility"):
+            result = self.service.recommendations(owner, mode=mode)
+            self.assertEqual(result["items"], [])
+            self.assertEqual(result["opportunities_considered"], 0)
+        self.assertFalse(any(self.service.scholarships(owner)["counts"].values()))
+        with patch(
+            "chiron.collectors.public_refresh.PublicHTTPS",
+            return_value=MemoryFetch({BOARD.listing_url: ChironError("DNS_ERROR", "test network")}),
+        ):
+            execute(self.options)
+        failed = self.service.search_opportunities(mode="scholarship")
+        self.assertFalse(failed["items"])
+        scope = failed["coverage"]
+        self.assertEqual(scope["publisher_sources_with_scan"], 1)
+        self.assertEqual(scope["publisher_observation_status"], "no_publisher_observations")
+        board = next(src for src in scope["sources"] if src["id"] == BOARD.id)
+        self.assertEqual(board["failure_code"], "DNS_ERROR")
+        self.assertIsNotNone(board["observed_at"])
+
     def test_official_refresh_twice_then_outage_preserves_scope_and_fixture(self):
         item = "https://sees.snu.ac.kr/community/notice?bbsidx=12345"
         title = "합성 검증용 장학 지원 안내"

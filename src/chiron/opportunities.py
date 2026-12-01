@@ -21,6 +21,7 @@ from .core import (
     json_text,
     now,
 )
+from .directory import PUBLIC_REFRESH_BOARD
 from .document_certificate import MARKER, NODE_PREFIX
 from .hybrid_extraction import (
     check_decision_sources,
@@ -387,7 +388,22 @@ class OpportunityStore:
             )
             if row[0]
         }
+        publisher_count = connection.execute(
+            "SELECT count(DISTINCT opportunity_id) FROM observations "
+            "WHERE json_extract(fields,'$.mode') IN ('live','live_snapshot')"
+        ).fetchone()[0]
         return {
+            "publisher_observations": publisher_count,
+            "publisher_observation_status": (
+                "stored_publisher_observations" if publisher_count else "no_publisher_observations"
+            ),
+            "publisher_sources_with_scan": sum(
+                src.get("mode") in {"live", "live_snapshot"} for src in sources
+            ),
+            "public_refresh_board": {
+                "source_id": PUBLIC_REFRESH_BOARD.id,
+                "listing_url": PUBLIC_REFRESH_BOARD.listing_url,
+            },
             "universities_with_validated_rules": len(validated),
             "catalog_candidates": connection.execute(
                 "SELECT count(*) FROM university_candidates"
@@ -546,6 +562,13 @@ class OpportunityStore:
         with self.db.transaction() as connection:
             real_partition = self._real_partition(connection, requested_source)
             partition = "(json_extract(fields,'$.mode')<>'fixture') = ?"
+            if not real_partition and not requested_source:
+                # Disabled synthetic sources serve installation checks. An explicitly
+                # seeded, enabled demo can still exercise the full recommendation flow.
+                partition += (
+                    " AND source_id IN (SELECT id FROM sources "
+                    "WHERE json_extract(config,'$.enabled')=1)"
+                )
             total = connection.execute(
                 f"SELECT count(DISTINCT opportunity_id) FROM observations WHERE {partition}",
                 (real_partition,),
@@ -694,6 +717,9 @@ class OpportunityStore:
             "modes": modes,
             "freshness": {
                 "read_from": "stored_observations",
+                "data_origin": "synthetic_example"
+                if modes == ["fixture"]
+                else "publisher_observation",
                 "checked_live_for_this_request": False,
                 "current_recruitment_status_confirmed": False,
                 "latest_source_scans": latest_by_source,

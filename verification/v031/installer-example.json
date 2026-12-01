@@ -1,0 +1,70 @@
+{
+  "schema": "chiron.installation-example-separation/1",
+  "baseline_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "test": "tests.test_public_refresh.PublicRefreshTests.test_installation_fixture_is_searchable_but_never_a_scholarship_candidate",
+  "fixture_accounts": 1,
+  "stored_seed_per_run": 1,
+  "source_count_per_run": 1,
+  "source_mode": "fixture",
+  "prior": {
+    "plain_search_titles": [
+      "[합성 예시] 장학금 검색 연습"
+    ],
+    "install_fixture_origin": [
+      "fixture"
+    ],
+    "install_search_scope": "stored_observations",
+    "checked_publisher_coverage": null,
+    "stored_guidance_status": null,
+    "official_links": [],
+    "attempted_sources": 1,
+    "scholarship_search": 1,
+    "recommendations": {
+      "ranked": 1,
+      "eligibility": 1
+    },
+    "scholarship_counts": {
+      "eligible": 0,
+      "needs_verification": 1,
+      "excluded": 0,
+      "loans": 0
+    },
+    "publisher_sources_with_scan": null,
+    "official_next_board": null,
+    "item_origin": null,
+    "actual_external_requests": 0
+  },
+  "alpha": {
+    "plain_search_titles": [
+      "[합성 예시] 장학금 검색 연습"
+    ],
+    "install_fixture_origin": [
+      "fixture"
+    ],
+    "install_search_scope": "stored_observations",
+    "checked_publisher_coverage": 0,
+    "stored_guidance_status": "no_publisher_observations",
+    "official_links": [],
+    "attempted_sources": 1,
+    "scholarship_search": 0,
+    "recommendations": {
+      "ranked": 0,
+      "eligibility": 0
+    },
+    "scholarship_counts": {
+      "eligible": 0,
+      "needs_verification": 0,
+      "excluded": 0,
+      "loans": 0
+    },
+    "publisher_sources_with_scan": 0,
+    "official_next_board": {
+      "source_id": "snu-sees-notices",
+      "listing_url": "https://sees.snu.ac.kr/community/notice?page=0"
+    },
+    "item_origin": "synthetic_example",
+    "actual_external_requests": 0
+  },
+  "product_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "observed_at": "2026-12-01T16:45:11.022567+00:00"
+}

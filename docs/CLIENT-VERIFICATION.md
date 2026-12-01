@@ -2,21 +2,29 @@
 
 MacBook Air M1, Ryzen 데스크톱의 Windows 11, MSI PS63 안의 Ubuntu에서 각각 세 CLI를 시험한다. MSI의 네이티브 Windows에서도 같은 절차로 별도 신규 설치 결과를 남길 수 있다. 두 Windows 기기는 호환성 표에서 Windows 한 칸에 기기별 시도로 표시된다. WSL, Windows Server, CI, Claude 또는 Gemini의 데스크톱 앱은 해당 실기 수에 포함되지 않는다.
 
-rc6 제품 `5f52167`에서 Mac Codex의 공개 도구 직접 호출을 확인했다. 이 실행에서 모델에 자연어 요청을 보낸 횟수는 0회다. 아래 명령은 rc6를 사용한다. [Codex 실행 기록](../verification/v030rc6/codex.json), [rc4 당시 실행 명령](https://github.com/jhchoi0309/Project-CHIRON/blob/b08e18703de026c4d1f7b39dbf9b6dd0386a0c42/docs/CLIENT-VERIFICATION.md)
+## v0.3.1 실측
+
+2026년 12월 2일 MacBook Air M1에서 제품 `13a8d81`을 격리해 검증했다. Codex CLI 0.171.0이 공개 도구 7개를 모두 호출했고 내부 QA 공고 218개의 ID와 URL이 일치했다. Claude Code와 Gemini CLI는 이 기기의 실행 경로에서 찾지 못했다. Windows와 Ubuntu에서 받은 이번 버전의 실행 기록은 없다. 세 운영체제와 세 CLI 조합 중 **L3는 1/9, L4는 0/9**다. [Codex 원본](../verification/v031/codex.json) · [기기별 결과](../verification/v031/matrix.json)
+
+별도 임시 프로필에서 Antigravity CLI 1.4.12로 공개 플러그인을 엄격 검사하고 설치했다. CLI를 다시 실행해 등록을 확인했다. 이 과정에서 자연어 요청이나 공고 조회는 실행하지 않았다. [Antigravity 및 데스크톱 앱 기록](../verification/v031/alternative-clients.json)
+
+## 이전 후보의 기록
+
+rc6 제품 `5f52167`에서 Mac Codex의 공개 도구 직접 호출을 확인했다. 이 실행에서 모델에 자연어 요청을 보낸 횟수는 0회다. [Codex 실행 기록](../verification/v030rc6/codex.json), [rc4 당시 실행 명령](https://github.com/jhchoi0309/Project-CHIRON/blob/b08e18703de026c4d1f7b39dbf9b6dd0386a0c42/docs/CLIENT-VERIFICATION.md)
 
 2026년 12월 1일, rc4 제품 커밋 `1069369`의 MacBook Air M1에서 Codex CLI 0.171.0 공개 RPC를 다시 실행했다. 목표 9개 조합 중 L3 통과는 Mac Codex 1/9, L4 통과는 0/9다. Mac에서 Claude Code와 Gemini CLI를 찾지 못했고 Windows와 Ubuntu 여섯 칸은 이번 실행에서 미검증이다. Antigravity의 도구 목록 조회와 Work 터미널 중계의 자연어 도구 선택 1건은 별도로 기록한다. [rc4 기기별 원본 및 평가표](../verification/rc4-quality/native-matrix.json) / [추가 앱에서 관측한 결과](NATIVE-AI-CONNECTION.md) / [기존 rc1 평가표](../verification/v030rc1/client-matrix.json)
 
 공개 표본 218건을 임시 폴더에 복원한다. 클라이언트가 공식 MCP 프로토콜로 CHIRON을 호출한 증거가 있어야 L3를 통과한다. L4 실기에서 사용할 문항은 저장된 장학 공고 하나를 검색하고 상세와 원문 근거를 읽어 ID와 공식 URL을 답하는 것이다. 모델이 실제로 받은 공고와 최종 답변이 일치해야 통과한다. 개인 모드나 7개 자연어 시나리오 전체에 관한 판정은 별도 평가 대상이다. [전체 시나리오](NATURAL-LANGUAGE-EVALUATION.md)
 
-## 1. rc6 장비별 실행 환경
+## 1. 공개 알파 장비별 실행 환경
 
-[공통 장비 검사](DEVICE-VERIFICATION.md)를 마치면 아래 명령을 새 터미널에서 실행한다. 검증 전용 폴더에 rc6 제품 커밋을 따로 꺼내고 같은 OS와 CPU, 같은 Python으로 의존성과 해시 목록을 준비한다. 장비나 계정의 기본 MCP 설정을 바꿀 필요가 없다. Windows와 Ubuntu도 GitHub와 PyPI에 접근할 수 있으면 시작할 수 있다. Git, CPython 3.12 이상, venv와 시험할 실제 CLI가 필요하다.
+[공통 장비 검사](DEVICE-VERIFICATION.md)를 마치면 아래 명령을 새 터미널에서 실행한다. 검증 전용 폴더에 게시된 v0.3.1 태그의 제품을 따로 꺼내고 같은 OS와 CPU, 같은 Python으로 의존성과 해시 목록을 준비한다. 장비나 계정의 기본 MCP 설정을 바꿀 필요가 없다. Windows와 Ubuntu도 GitHub와 PyPI에 접근할 수 있으면 시작할 수 있다. Git, CPython 3.12 이상, venv와 시험할 실제 CLI가 필요하다.
 
 **macOS 또는 Ubuntu**
 
 ```sh
-chiron_rev=5f521673f6cac8a7c589b3e29e54101fb37fbc8b
-chiron_lab=$(mktemp -d "$HOME/CHIRON-rc6-client.XXXXXX") || exit 1
+chiron_tag=v0.3.1
+chiron_lab=$(mktemp -d "$HOME/CHIRON-alpha-client.XXXXXX") || exit 1
 case "$(uname -s)" in
   Darwin) chiron_py=python3.14; chiron_device=macbook-m1 ;;
   Linux)  chiron_py=python3.12; chiron_device=msi-ubuntu-vm ;;
@@ -24,6 +32,7 @@ case "$(uname -s)" in
 esac
 git clone --no-checkout https://github.com/jhchoi0309/Project-CHIRON.git "$chiron_lab/checkout" || exit 1
 cd "$chiron_lab/checkout" || exit 1
+chiron_rev=$(git rev-parse --verify "refs/tags/${chiron_tag}^{commit}") || exit 1
 git checkout --detach "$chiron_rev" || exit 1
 chiron_wc="$chiron_lab/native-wheelhouse"
 "$chiron_py" -m venv "$chiron_lab/client-env" || exit 1
@@ -43,15 +52,17 @@ Linux 명령은 MSI PS63에서 연 Ubuntu x64 VM에서 실행한다. macOS에서
 
 ```powershell
 $ChironDevice = 'windows-desktop' # PS63의 Windows에서는 'windows-laptop'
-$ChironRev = '5f521673f6cac8a7c589b3e29e54101fb37fbc8b'
-$ChironLab = Join-Path $HOME ("CHIRON-rc6-client-" + [guid]::NewGuid().ToString('N'))
+$ChironTag = 'v0.3.1'
+$ChironLab = Join-Path $HOME ("CHIRON-alpha-client-" + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $ChironLab -ErrorAction Stop
 $ChironCheckout = Join-Path $ChironLab 'checkout'
 git clone --no-checkout https://github.com/jhchoi0309/Project-CHIRON.git $ChironCheckout
 if ($LASTEXITCODE -ne 0) { throw 'GitHub 복제 실패' }
 Set-Location -LiteralPath $ChironCheckout
+$ChironRev = git rev-parse --verify "refs/tags/${ChironTag}^{commit}"
+if ($LASTEXITCODE -ne 0) { throw '게시된 알파 태그를 찾지 못했습니다' }
 git checkout --detach $ChironRev
-if ($LASTEXITCODE -ne 0) { throw 'rc6 제품 커밋 확인 실패' }
+if ($LASTEXITCODE -ne 0) { throw '제품 커밋 확인 실패' }
 $ChironEnv = Join-Path $ChironLab 'client-env'
 $ChironHouse = Join-Path $ChironLab 'native-wheelhouse'
 py -3.12 -m venv $ChironEnv
@@ -66,9 +77,9 @@ foreach ($c in 'codex','claude','gemini') {
 }
 ```
 
-오프라인 환경에서는 위 `git clone`의 URL을 검증 키트의 `source.git` 경로로 바꾼다. 준비자가 전달한 OS 및 Python ABI용 wheelhouse와 별도 lock 해시를 대조한 뒤 해당 폴더를 `chiron_wc` 또는 `$ChironHouse`에 지정한다. 이때 `prepare_wheelhouse.py` 한 줄과 해당 실패 검사는 생략하고 해시 검증 설치부터 이어간다.
+단일 커밋만 담은 내부 키트는 공개 태그를 포함하지 않을 수 있다. 이 경우 태그 조회 대신 키트와 별도로 받은 제품 SHA-1 40자리를 `chiron_rev` 또는 `$ChironRev`로 지정하고 checkout에서 읽은 `HEAD`와 대조한다. 오프라인 환경에서는 위 `git clone`의 URL을 검증 키트의 `source.git` 경로로 바꾼다. 준비자가 전달한 OS 및 Python ABI용 wheelhouse와 별도 lock 해시를 대조한 뒤 해당 폴더를 `chiron_wc` 또는 `$ChironHouse`에 지정한다. 이때 `prepare_wheelhouse.py` 한 줄과 해당 실패 검사는 생략하고 해시 검증 설치부터 이어간다.
 
-공식 CLI 연결 사양을 2026년 11월 29일 KST에 확인했다. 기본 명령으로 Codex는 계정 없이 임시 설정에서 실제 app-server를 실행한다. 로컬 모델 주소를 비활성 루프백으로 지정하고 모델 턴 호출 없이 한국어 검색, 원문, 변경 이력 등 공개 도구 7개를 호출한다. 218개 ID와 대표 URL, 접근 차단된 출처의 상태도 대조한다. Claude Code와 Gemini CLI에서는 네이티브 실행 파일 버전을 읽는다. `NATIVE_TOOL_TURN_REQUIRED`는 별도 실제 도구 호출이 필요하다는 뜻이다. `CLI_NOT_FOUND`는 현재 터미널의 `PATH`에서 해당 CLI를 실행할 수 없다는 뜻이다. 차단 결과는 JSON에 기록하고 종료 코드 1을 반환한다.
+공식 CLI 연결 사양은 2026년 12월 2일 KST에 다시 대조했다. 기본 명령으로 Codex는 계정 없이 임시 설정에서 실제 app-server를 실행한다. 로컬 모델 주소를 비활성 루프백으로 지정하고 모델 턴 호출 없이 한국어 검색, 원문, 변경 이력 등 공개 도구 7개를 호출한다. 218개 ID와 대표 URL, 접근 차단된 출처의 상태도 대조한다. Claude Code와 Gemini CLI에서는 네이티브 실행 파일 버전을 읽는다. `NATIVE_TOOL_TURN_REQUIRED`는 별도 실제 도구 호출이 필요하다는 뜻이다. `CLI_NOT_FOUND`는 현재 터미널의 `PATH`에서 해당 CLI를 실행할 수 없다는 뜻이다. 차단 결과는 JSON에 기록하고 종료 코드 1을 반환한다.
 
 필요한 CLI가 없으면 해당 기기에서 공식 설치 방법과 지원 OS를 확인하고 사용자가 선택한 CLI만 설치한다. 버전 확인은 `codex --version`, `claude --version`, `gemini --version`이다. [Codex](https://developers.openai.com/codex/cli/) / [Claude Code](https://code.claude.com/docs/en/setup) / [Gemini CLI](https://geminicli.com/docs/get-started/installation/)
 
