@@ -1,0 +1,67 @@
+{
+  "schema": "chiron.public-release-redownload/1",
+  "observed_at": "2026-12-01T16:51:48.160588+00:00",
+  "repository": "jhchoi0309/Project-CHIRON",
+  "release_id": 465084826,
+  "url": "https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1",
+  "tag": "v0.3.1",
+  "product_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "prerelease": true,
+  "draft": false,
+  "published_at": "2026-12-01T16:51:12Z",
+  "fresh_download": "gh release download v0.3.1 into a new empty directory",
+  "assets_verified_against_github_and_build": 10,
+  "verified_zip_members": 152,
+  "assets": {
+    "chiron-antigravity-0.3.1.zip": {
+      "sha256": "5ef3e26655602aee45520b1817499c36664acb2f94933650820519a865e72945",
+      "bytes": 12638,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-antigravity-0.3.1.zip"
+    },
+    "chiron-claude-code-0.3.1.zip": {
+      "sha256": "a99fc3240a58201207f0aac3fa5581d11fa28fc001ded0d034391093a9485adb",
+      "bytes": 13040,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-claude-code-0.3.1.zip"
+    },
+    "chiron-claude-desktop-0.3.1.mcpb": {
+      "sha256": "781d16b07ea43f6ad054c268fe15f202c79bbbf38978350f1fb8384e40295148",
+      "bytes": 7231,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-claude-desktop-0.3.1.mcpb"
+    },
+    "chiron-codex-marketplace-0.3.1.zip": {
+      "sha256": "6a249be0252a9ade0e5ea7bb001a5832c9667ad2ad8a3a2a5b9179c3f18b197b",
+      "bytes": 14191,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-codex-marketplace-0.3.1.zip"
+    },
+    "chiron-gemini-0.3.1.zip": {
+      "sha256": "aa8c169cd6cd0a83c187697011d45d44dbdd6543abb4c6cfd1a1a7798e74dbe9",
+      "bytes": 12726,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-gemini-0.3.1.zip"
+    },
+    "chiron-installer-skill-0.3.1.zip": {
+      "sha256": "04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88",
+      "bytes": 4454,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-installer-skill-0.3.1.zip"
+    },
+    "chiron-openai-0.3.1.zip": {
+      "sha256": "0dc8aee4bf1a0c87201bac6b45fc338af655ab718f48e134ec3b3a111750d9c2",
+      "bytes": 13507,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-openai-0.3.1.zip"
+    },
+    "project-chiron-v0.3.1.zip": {
+      "sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+      "bytes": 9577386,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/project-chiron-v0.3.1.zip"
+    },
+    "project_chiron-0.3.1-py3-none-any.whl": {
+      "sha256": "c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934",
+      "bytes": 285995,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/project_chiron-0.3.1-py3-none-any.whl"
+    },
+    "checksums.json": {
+      "sha256": "68fd081fb2b32d452f8d292bbab33349d388452b20691b4ac54a203c257e68b8",
+      "bytes": 1501,
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/checksums.json"
+    }
+  }
+}

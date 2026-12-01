@@ -1,0 +1,49 @@
+{
+  "documents": 120,
+  "local_links": 1309,
+  "installer_command_examples": 67,
+  "example_script_paths": 91,
+  "json_configuration_or_example_files": 23,
+  "external_links_inventory_only": 239,
+  "code_blocks": [
+    {
+      "language": "json",
+      "check": "syntax_checked",
+      "count": 5
+    },
+    {
+      "language": "powershell",
+      "check": "interpreter_unavailable",
+      "count": 14
+    },
+    {
+      "language": "python",
+      "check": "syntax_checked",
+      "count": 1
+    },
+    {
+      "language": "sh",
+      "check": "syntax_checked",
+      "count": 117
+    },
+    {
+      "language": "shell",
+      "check": "syntax_checked",
+      "count": 2
+    },
+    {
+      "language": "text",
+      "check": "display_only",
+      "count": 7
+    }
+  ],
+  "errors": [],
+  "base": "cc2b4fda073a9242999e139936ba585f33ad95ec",
+  "source": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "markdown_changes": {
+    "M": 33,
+    "A": 4
+  },
+  "scope": "All version-controlled Markdown files, local links, JSON references, code syntax when available and installer command signatures. External links counted only. See separate executed installation and device reports.",
+  "diagram": "system.svg / system.mmd / system.png  2640 x 2260  aaf8e3a2d59f652ba523e4c41975c14b64feb6fc826d4ac5486a798f57ecbcf9"
+}

@@ -27,9 +27,13 @@ macOS arm64와 CPython 3.14.7에서 제품 시험 554개 중 552개가 통과했
 
 On the M1 Mac, 552 of 554 product tests passed. Two OS-specific tests were skipped and none failed. The QA installation restored all 218 canonical IDs and URLs, reached three REST endpoints and called seven public tools on each MCP transport. Native Codex tool invocation was verified on one of nine target environments. Native model-selected tool use and the 20-notice blind evaluation remain unmeasured. The Mac's direct official-board run stopped during DNS resolution for the robots check.
 
+GitHub 공개 시각은 2026년 12월 2일 01:51:12 KST이다. 게시한 설치 파일을 새 Mac 사용자 환경에서 시험했다. 설치는 한 번의 측정에서 9.444초가 걸렸고 Codex를 재시작한 후에도 한글 검색과 근거 조회가 동작했다. [설치 후 재시작 시험](../verification/v031/published-install.json) [게시 기록](../verification/v031/github-publication.json), [작업 보고서와 장비별 후속 검사](../verification/v031/README.md)
+
+저장소 링크와 요청 한 문장으로 시작한 독립 Mac 설치는 4분 32초가 걸렸다. 한 익명 환경에서 Python의 GitHub 인증서 확인이 실패해 시스템 TLS 검증을 사용하는 curl과 태그의 해시 검증기로 설치를 완료했다. [측정 결과](../verification/v031/blind-install.json), [검증한 대체 절차](TROUBLESHOOTING.md)
+
 ## 공개 파일과 제품 소스
 
-제품 커밋은 `13a8d814a75d58b34c5c038f580eb86c543a6747`이다. Apple Silicon에서 독립된 두 체크아웃으로 빌드해 공개 패키지와 내부 QA 패키지의 바이트를 각각 대조했다. 공개 파일 열 개의 이름, 크기와 SHA-256은 아래와 같다. GitHub가 태그에서 별도로 만드는 소스 아카이브는 이 표의 설치 파일에 포함되지 않는다.
+제품 커밋은 `13a8d814a75d58b34c5c038f580eb86c543a6747`이다. Apple Silicon에서 독립된 두 체크아웃으로 빌드해 공개 패키지와 내부 QA 패키지의 바이트를 각각 대조했다. 공개된 파일 열 개를 다시 내려받아 각 파일의 크기와 SHA-256, 설치 ZIP 내부 파일 152개를 대조했다. [게시 후 다운로드 검사](../verification/v031/postpublication-distribution.json) GitHub가 태그에서 별도로 만드는 소스 아카이브는 이 표의 설치 파일에 포함되지 않는다.
 
 | 파일 | 바이트 | SHA-256 |
 |---|---:|---|

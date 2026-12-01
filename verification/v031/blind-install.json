@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "scope": "Independent first-time setup by an AI agent using only the public repository and its release; isolated temporary macOS user scope",
+  "started_at": "2026-12-01T16:51:51+00:00",
+  "finished_at": "2026-12-01T16:56:23+00:00",
+  "wall_seconds": 272,
+  "platform": {
+    "os": "macOS 27.2.1 arm64",
+    "codex_cli": "0.171.0",
+    "python": "3.14.7",
+    "mcp_sdk": "1.30.0"
+  },
+  "release": {
+    "repository": "https://github.com/jhchoi0309/Project-CHIRON",
+    "tag": "v0.3.1",
+    "prerelease": true,
+    "git_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+    "zip_size": 9577386,
+    "zip_sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+    "wheel_sha256": "c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934",
+    "verified_files": 152,
+    "distribution": "public-synthetic"
+  },
+  "instructions": [
+    "README.md",
+    "docs/AGENT-INSTALL.md",
+    "official GitHub v0.3.1 prerelease",
+    "scripts/verify_release.py",
+    "install.sh",
+    "scripts/install_skill.py",
+    "docs/CLIENT-VERIFICATION.md",
+    "benchmarks/compatibility/probe_codex.py"
+  ],
+  "installation": {
+    "version": "0.3.1",
+    "registration": "registered",
+    "client_config": "$CODEX_HOME/config.toml",
+    "runtime": "$HOME/Library/Application Support/CHIRON-runtime",
+    "data": "$HOME/Library/Application Support/CHIRON",
+    "skill_root": "$HOME/.agents/skills",
+    "init_mode": "offline, bundled Apple Silicon CPython 3.14 wheelhouse; MCP stdio; user scope",
+    "installed_skills": [
+      "chiron-install",
+      "chiron-opportunities"
+    ],
+    "codex_skills_list_enabled": {
+      "chiron-install": true,
+      "chiron-opportunities": true
+    },
+    "doctor": "installed",
+    "mcp_name": "chiron-mcp",
+    "codex_mcp_list_enabled": true
+  },
+  "L2": {
+    "passed": true,
+    "tools_called": 7,
+    "protocol": "2025-11-25"
+  },
+  "L3": {
+    "passed": true,
+    "mechanism": "Codex CLI app-server mcpServer/tool/call",
+    "calls_per_launch": 7,
+    "launches": 2,
+    "successful_calls": 14,
+    "tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "reopened_same_project": true,
+    "query": "장학",
+    "fixture": {
+      "id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "title": "[합성 예시] 장학금 검색 연습",
+      "canonical_url": "https://example.org/chiron/fixture/scholarship",
+      "official_url": null,
+      "source_ids": [
+        "fixture:install"
+      ],
+      "stored_notices": 1,
+      "detail_and_evidence_match": true
+    }
+  },
+  "L4": {
+    "status": "not_run",
+    "model_turns": 0,
+    "reason": "No-login and no-paid-model scope. Tool calls explicit; skills discovered and enabled, no model-driven skill invocation."
+  },
+  "friction": [
+    "An environment stripped of its network proxy could not resolve GitHub. Preserving the existing proxy allowed public git clone and curl without login.",
+    "scripts/fetch_release.py reported unavailable metadata. The same CPython urllib request failed TLS certificate validation in this environment. Public curl retrieved the official release and the tagged verifier validated the checksum and manifest, without disabling TLS verification.",
+    "Default Python was 3.15.2. Explicitly selected installed CPython 3.14.7 to use the bundled wheelhouse."
+  ]
+}

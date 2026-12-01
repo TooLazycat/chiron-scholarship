@@ -1,0 +1,55 @@
+{
+  "tag": "v0.3.1",
+  "release_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1",
+  "release_id": 465084826,
+  "prerelease": true,
+  "draft": false,
+  "git_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "published_at": "2026-12-01T16:51:12Z",
+  "public_assets": {
+    "checksums.json": {
+      "bytes": 1501,
+      "sha256": "68fd081fb2b32d452f8d292bbab33349d388452b20691b4ac54a203c257e68b8"
+    },
+    "chiron-antigravity-0.3.1.zip": {
+      "bytes": 12638,
+      "sha256": "5ef3e26655602aee45520b1817499c36664acb2f94933650820519a865e72945"
+    },
+    "chiron-claude-code-0.3.1.zip": {
+      "bytes": 13040,
+      "sha256": "a99fc3240a58201207f0aac3fa5581d11fa28fc001ded0d034391093a9485adb"
+    },
+    "chiron-claude-desktop-0.3.1.mcpb": {
+      "bytes": 7231,
+      "sha256": "781d16b07ea43f6ad054c268fe15f202c79bbbf38978350f1fb8384e40295148"
+    },
+    "chiron-codex-marketplace-0.3.1.zip": {
+      "bytes": 14191,
+      "sha256": "6a249be0252a9ade0e5ea7bb001a5832c9667ad2ad8a3a2a5b9179c3f18b197b"
+    },
+    "chiron-gemini-0.3.1.zip": {
+      "bytes": 12726,
+      "sha256": "aa8c169cd6cd0a83c187697011d45d44dbdd6543abb4c6cfd1a1a7798e74dbe9"
+    },
+    "chiron-installer-skill-0.3.1.zip": {
+      "bytes": 4454,
+      "sha256": "04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88"
+    },
+    "chiron-openai-0.3.1.zip": {
+      "bytes": 13507,
+      "sha256": "0dc8aee4bf1a0c87201bac6b45fc338af655ab718f48e134ec3b3a111750d9c2"
+    },
+    "project-chiron-v0.3.1.zip": {
+      "bytes": 9577386,
+      "sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735"
+    },
+    "project_chiron-0.3.1-py3-none-any.whl": {
+      "bytes": 285995,
+      "sha256": "c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934"
+    }
+  },
+  "prior_tag": "v0.3.0rc2",
+  "prior_tag_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "release_name": "PROJECT CHIRON v0.3.1 \u2014 Local-first Career Intelligence",
+  "notes_normalized_utf8_sha256": "c32c0a0964550f9924bffc818c362aa6f76b97694d0f7bd1505ab44b6fa1bf33"
+}
