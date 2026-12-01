@@ -1,5 +1,9 @@
 # 플랫폼별 연결 범위
 
+## v0.3.0 로컬 연결
+
+2026년 12월 1일 기준 ChatGPT와 Codex, Claude Desktop과 웹, Gemini CLI와 Antigravity의 공식 연결 경로를 갱신했습니다. 로컬 개인 사용은 클라이언트별 키와 하나의 데이터 폴더를 사용합니다. 승인된 시제품 연결과 실제 계정의 자연어 사용 증거는 별도로 기록합니다. [앱 연결 절차](NATIVE-AI-CONNECTION.md), [개인 권한](LOCAL-MEMORY.md)
+
 ## v0.2.2rc2 실기
 
 M1에서 Codex CLI 0.171.0이 실제 공개 MCP 도구를 호출했습니다. 같은 장비의 Claude Code와 Gemini CLI는 실행 파일을 찾지 못했고, Windows와 Ubuntu 클라이언트 및 실제 자연어 모델은 시험을 기다립니다. 현재의 9개 조합은 [실기 검증표](TESTING-MATRIX.md)에 있습니다.

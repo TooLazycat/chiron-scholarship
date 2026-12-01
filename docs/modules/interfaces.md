@@ -15,6 +15,9 @@
 | `integrations/rest.py`, `integrations/mcp_server.py` | 구조화 입력 → JSON 또는 MCP 도구 응답 | `service.py`에 위임. 운영 기능은 사용자 gateway 밖에 배치 | 입력 제한, 권한과 계약. `tests.test_personal`, `tests.test_mcp` |
 | `integrations/remote_mcp.py`, `remote_guard.py`, `remote_auth.py` | SDK의 HTTP 요청과 선택형 보호 정책 → 같은 공개 도구와 요청자에게 허용한 개인 도구 | 전송, 요청 제한, 토큰 검증, 계정 동의를 분리. [전송 계약](../REMOTE-MCP.md), [인증 계약](../AUTHENTICATION.md) | `tests.test_remote_mcp`, `tests.test_remote_auth`. 기본 공개 경로는 준비한 공개 DB를 읽기 전용으로 연다. |
 | `operations.py`, `recruitment_snapshot.py` | 로컬 데이터 디렉터리와 명시적으로 선택한 작업 → 운영 상태, 새 경로의 검증 백업 또는 추가 공고 수 | 백업은 SQLite, 추가 공고는 해시로 고정한 공개 자료를 사용. 수집 실패와 마지막 관측을 보관 | [운영 절차](../OPERATIONS.md), [표본 검산](../LIVE-COLLECTION.md) |
+| `notice_semantics.py`, `eligibility.py` | 공고의 근거와 프로그램 범위, 확인된 개인 정보 → 구조화한 조건과 판단 | 명시한 범위와 연결어를 분석합니다. 문장 범위가 불명확하면 미확인 조건을 반환합니다. | [조건과 검증](../SCHOLARSHIP-MVP.md), `tests.test_core_intelligence` |
+| `career_documents.py`, `local_memory.py` | 근거가 있는 구조화 문서, 버전과 권한 → 확인한 사실, 휴대용 기억과 인수인계 | 원문 위치와 해시를 쓰며, 반영할 JSON과 Markdown은 사용자가 확인합니다. | `VERSION_REQUIRED`, `VERSION_CONFLICT`, `EXPORT_SCHEMA`. `tests.test_shared_local_memory` |
+| `scholarship.py`, `financial_opportunities.py` | 공개 공고와 승인된 개인 자료 → 유형, 적격, 금액, 준비 자료와 남은 확인 | 기존 공통 스키마를 재사용합니다. 금액, 시간, 상태의 근거를 포함합니다. | `NOT_APPLICABLE`, `NEEDS_VERIFICATION`, `CONFLICTING_EVIDENCE`는 운영 장애와 별도 상태입니다. |
 
 ## REST v1
 

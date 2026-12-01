@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "id": "synthetic-grant-one",
+      "official_url": "https://example.edu/notice/grant-one",
+      "title": "[합성] 학업 장학금 모집",
+      "body": "[합성] 학업 장학금 모집\n신청 마감: 2026.12.16 18:00\n지원 자격: 학부 3,4학년 재학생\n장학금액: 학기당 50만원"
+    }
+  ],
+  "synthetic_profiles": {
+    "year1": {"education_level":"undergraduate","year":1,"enrollment":"enrolled"},
+    "year3": {"education_level":"undergraduate","year":3,"enrollment":"enrolled"}
+  }
+}

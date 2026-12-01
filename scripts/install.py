@@ -561,8 +561,8 @@ def _schema(program, action, data):
     return json.loads(_python_cmd(program, [ROOT / "scripts/install_data.py", action, data]).stdout)
 
 
-def _activate_data(program, data, profile):
-    _schema(program, "migrate", data)
+def _activate_data(program, data, profile, *, rehearsal=False):
+    _schema(program, "rehearse" if rehearsal else "migrate", data)
     _chiron(program, data, ["init-sample"])
     flags = ["doctor", "--json"]
     if profile != "core":
@@ -726,7 +726,7 @@ def _rehearse(prefix, program, data, name, profile, plan):
                 shutil.copyfile(backup, trial / "public.sqlite3")
             if private_upgrade:
                 _sqlite_backup(data / "private.sqlite3", trial / "private.sqlite3")
-            _activate_data(program, trial, profile)
+            _activate_data(program, trial, profile, rehearsal=True)
     return backup
 
 

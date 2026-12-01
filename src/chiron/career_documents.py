@@ -1,0 +1,127 @@
+"""Validate structured client analyses against text explicitly supplied by the owner."""
+
+import re
+import unicodedata
+
+from .core import cleaned, digest, json_text
+
+DOCUMENT_KINDS = frozenset({"resume", "cover_letter", "portfolio", "credentials"})
+_EXPERIENCE_FIELDS = {
+    "title",
+    "project",
+    "role",
+    "context",
+    "task",
+    "action",
+    "individual_result",
+    "team_result",
+    "tags",
+    "competencies",
+}
+_ENROLLMENT_LABELS = {
+    "enrolled": ("재학생", "재학 중", "enrolled"),
+    "leave": ("휴학생", "휴학 중", "leave of absence"),
+    "graduated": ("졸업생", "graduated"),
+}
+_EDUCATION_LABELS = {
+    "undergraduate": ("학부", "undergraduate"),
+    "graduate": ("대학원", "graduate student"),
+}
+_TEAM_SUBJECT = re.compile(r"(?:팀(?:이|은|의|\s+전체)|\bthe team\b|\bour team\b)", re.I)
+
+
+def _normalized(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def _literal_in(value: str, quote: str) -> bool:
+    needle = _normalized(value)
+    pattern = re.escape(needle)
+    if needle[0].isdigit():
+        pattern = r"(?<!\d)" + pattern
+    if needle[-1].isdigit():
+        pattern += r"(?!\d)"
+    return bool(re.search(pattern, _normalized(quote)))
+
+
+def _supported(field: str, value, quote: str) -> bool:
+    if field == "year":
+        return type(value) is int and bool(re.search(rf"(?<!\d){value}\s*학년", _normalized(quote)))
+    if field in {"enrollment", "education_level"} and isinstance(value, str):
+        labels = _ENROLLMENT_LABELS if field == "enrollment" else _EDUCATION_LABELS
+        return any(_literal_in(label, quote) for label in labels.get(value, ()))
+    if field == "individual_result" and _TEAM_SUBJECT.search(_normalized(quote)):
+        return False
+    values = value if isinstance(value, list) else [value]
+    return 0 < len(values) <= 30 and all(
+        isinstance(item, str) and item.strip() and _literal_in(item, quote) for item in values
+    )
+
+
+def _checked_facts(facts: dict, source: str) -> tuple[dict, dict]:
+    if not isinstance(facts, dict) or len(facts) > 20:
+        raise ValueError("Expected at most 20 quoted facts")
+    fields, evidence = {}, {}
+    for field, fact in facts.items():
+        if not isinstance(fact, dict) or fact.keys() != {"value", "quote"}:
+            raise ValueError("Each fact needs a value and an exact quote")
+        quote = cleaned(fact["quote"], 1600)
+        offset = source.find(quote)
+        if offset < 0 or not _supported(field, fact["value"], quote):
+            raise ValueError("A fact or its quote could not be traced to the supplied text")
+        fields[field] = fact["value"]
+        evidence[field] = {"quote": quote, "start": offset, "end": offset + len(quote)}
+    return fields, evidence
+
+
+def document_fields(
+    kind, title, source_text, profile, experiences, retain_source, *, validate_profile, validate_exp
+) -> dict:
+    if kind not in DOCUMENT_KINDS or type(retain_source) is not bool:
+        raise ValueError("Unknown document kind or retention choice")
+    source = cleaned(source_text, 64_000)
+    profile_values, profile_evidence = _checked_facts({} if profile is None else profile, source)
+    profile_values = validate_profile(profile_values)
+    if experiences is None:
+        experiences = []
+    if not isinstance(experiences, list) or len(experiences) > 20:
+        raise ValueError("Expected at most 20 experience analyses")
+    entries = []
+    for facts in experiences:
+        if not isinstance(facts, dict) or facts.keys() - _EXPERIENCE_FIELDS:
+            raise ValueError("Unsupported experience analysis fields")
+        values, evidence = _checked_facts(facts, source)
+        entries.append({"fields": validate_exp(values), "evidence": evidence})
+    if not entries and not profile_values and not retain_source:
+        raise ValueError("Supply quoted facts or opt in to keeping the source text")
+    document = {
+        "kind": kind,
+        "title": cleaned(title, 200),
+        "source_sha256": digest(source),
+        "source_length": len(source),
+        "profile": {"fields": profile_values, "evidence": profile_evidence},
+        "experiences": entries,
+        "status": "proposed",
+    }
+    if retain_source:
+        document["source_text"] = source
+    if len(json_text(document).encode()) > 320_000:
+        raise ValueError("Structured document exceeds the storage limit")
+    return document
+
+
+def duplicate_candidates(candidate: dict, experiences: list[dict]) -> tuple[str | None, list[str]]:
+    ignored = {"id", "version", "status", "evidence_ref"}
+
+    def comparable(fields):
+        return {key: value for key, value in fields.items() if key not in ignored}
+
+    title, action = _normalized(candidate["title"]), _normalized(candidate["action"])
+    exact, possible = None, []
+    for existing in experiences:
+        if comparable(existing) == comparable(candidate):
+            exact = existing["id"]
+            break
+        if title == _normalized(existing["title"]) or action == _normalized(existing["action"]):
+            possible.append(existing["id"])
+    return exact, possible

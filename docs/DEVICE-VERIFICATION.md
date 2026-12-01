@@ -1,5 +1,9 @@
 # CHIRON 실장비 검증
 
+## 개발 장비 운영
+
+MacBook Air M1이 v0.3.0 공통 코드의 주 개발 환경입니다. 8GB 메모리를 고려해 개발, 회귀, Git과 패키징을 Mac에서 순서대로 진행합니다. Ryzen Windows 데스크톱은 실제 HTTPS와 REST, MCP, 장시간 운영 및 복구 검증에 씁니다. MSI PS63의 Windows와 Ubuntu VM은 신규 설치와 운영체제별 제약을 검증합니다. 같은 커밋과 평가 자료를 사용해 공개 또는 합성 JSON 결과를 비교합니다. 운영체제별 Core를 따로 관리하지 않습니다. 아래 고정 명령은 보존한 rc2 검증 절차입니다.
+
 개발과 실기 검증은 비공개 소스의 같은 커밋에서 진행합니다. Mac에서 만든 검증 키트와 공개 평가 자료를 각 장비에 전달합니다. GitHub 접속, PC 간 원격 접속, 계정 또는 DB 복사 없이 실행할 수 있습니다.
 
 키트의 `START-HERE.md`로 처음 복제했다면 아래에서 만든 `checkout/docs/DEVICE-VERIFICATION.md`를 여세요. 클라이언트별 절차는 같은 폴더의 `CLIENT-VERIFICATION.md`에 있습니다.

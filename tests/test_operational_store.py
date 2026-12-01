@@ -48,7 +48,7 @@ class OperationalStoreTests(WorkspaceTest):
         self.assertEqual(self.store.search(limit=1)["items"][0]["freshness"], f)
         self.assertIsNone(status_report(self.location)["last_successful_live_scan"])
 
-    def test_old_matching_internship_can_enter_bounded_shortlist(self):
+    def test_old_matching_internship_is_found_across_the_full_store(self):
         older = notice("old", title="전력 인턴십")
         self.store.apply([scan(older)])
         newest = [notice(str(i), title="일반 공지") for i in range(1000)]
@@ -67,7 +67,7 @@ class OperationalStoreTests(WorkspaceTest):
                 result["opportunities_considered"],
                 result["omitted_by_candidate_limit"],
             ),
-            (1001, 1000, 1),
+            (1001, 1001, 0),
         )
 
     def test_status_and_public_backup_create_no_private_database(self):

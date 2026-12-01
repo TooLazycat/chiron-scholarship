@@ -22,11 +22,11 @@ CLAUDE = (".claude-plugin/plugin.json", ".mcp.json", SKILL, LAUNCHER)
 
 
 def plugin_version(version: str) -> str:
-    match = re.fullmatch(r"(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?", version)
+    match = re.fullmatch(r"(\d+\.\d+\.\d+)(?:(a|b|rc|\.dev)(\d+))?", version)
     if not match:
-        raise ValueError("Expected a release, alpha, beta, or RC version")
+        raise ValueError("Expected a release, development, alpha, beta, or RC version")
     base, kind, number = match.groups()
-    labels = {"a": "alpha", "b": "beta", "rc": "rc"}
+    labels = {"a": "alpha", "b": "beta", "rc": "rc", ".dev": "dev"}
     return base if kind is None else f"{base}-{labels[kind]}.{number}"
 
 

@@ -40,6 +40,7 @@ def write_managed_state(prefix, directory):
 class PluginPackageTests(unittest.TestCase):
     def test_archive_roots_checksums_and_shared_launcher(self):
         self.assertEqual(plugin_version("1.2.3rc12"), "1.2.3-rc.12")
+        self.assertEqual(plugin_version("1.2.3.dev0"), "1.2.3-dev.0")
         self.assertEqual(plugin_version("1.2.3"), "1.2.3")
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)

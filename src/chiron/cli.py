@@ -127,14 +127,47 @@ def parser() -> argparse.ArgumentParser:
     search.add_argument("--source-id", default="")
     search.add_argument("--limit", type=int, default=25)
     search.add_argument("--offset", type=int, default=0)
+    search.add_argument("--mode", choices=("all", "scholarship"), default="all")
+    search.add_argument("--closing-by", help="Last included KST date in YYYY-MM-DD")
     detail = commands.add_parser("opportunity")
     detail.add_argument("opportunity_id")
     detail.add_argument("--history", action="store_true")
 
+    commands.add_parser("local-init", help="Prepare a local owner without an online account")
+    grant = commands.add_parser("local-client-grant")
+    grant.add_argument("client_id")
+    grant.add_argument("permission", choices=("read_only", "read_write"))
+    grant.add_argument("--token-file", type=Path, required=True)
+    revoke = commands.add_parser("local-client-revoke")
+    revoke.add_argument("client_id")
+    commands.add_parser(
+        "local-export", help="Write named portable views to a new private directory"
+    )
+    verify = commands.add_parser("local-verify")
+    verify.add_argument("bundle", type=Path)
+    local_profile = commands.add_parser("local-apply-profile")
+    local_profile.add_argument("input", type=Path)
+    local_profile.add_argument("--confirm", action="store_true", required=True)
+    local_state = commands.add_parser("local-apply-state")
+    local_state.add_argument("bundle", type=Path)
+    local_state.add_argument("--confirm", action="store_true", required=True)
+    local_client = commands.add_parser("local-client-config")
+    local_client.add_argument(
+        "client_id", choices=("codex", "claude", "claude-desktop", "gemini", "antigravity")
+    )
+    local_client.add_argument("--token-file", type=Path, required=True)
+    commands.add_parser(
+        "local-migrate", help="Back up and migrate a previous Career Memory schema"
+    ).add_argument("destination", type=Path)
+    commands.add_parser("local-verify-backup").add_argument("bundle", type=Path)
+    restore = commands.add_parser("local-restore-backup")
+    restore.add_argument("bundle", type=Path)
+    restore.add_argument("destination", type=Path)
+
     for command in ("put-profile", "put-experience", "put-event", "prepare"):
         item = commands.add_parser(command)
         item.add_argument("input", type=Path)
-        if command in {"put-profile", "put-experience"}:
+        if command in {"put-profile", "put-experience", "put-event"}:
             item.add_argument("--expected-version", type=int)
         if command == "put-experience":
             item.add_argument("--experience-id")
@@ -149,6 +182,7 @@ def parser() -> argparse.ArgumentParser:
     mark.add_argument("opportunity_id")
     mark.add_argument("status")
     mark.add_argument("--confirm", action="store_true")
+    mark.add_argument("--expected-version", type=int)
     approval = commands.add_parser("approve-draft")
     approval.add_argument("opportunity_id")
     approval.add_argument("draft_id")
@@ -228,12 +262,14 @@ def _public(chiron: Chiron, options) -> dict | None:
     if command == "coverage":
         return chiron.public.coverage()
     if command == "search":
-        return chiron.public.search(
+        return chiron.search_opportunities(
             keyword=options.keyword,
             source_id=options.source_id,
             category=options.category,
             limit=options.limit,
             offset=options.offset,
+            mode=options.mode,
+            closing_by=options.closing_by,
         )
     if command == "opportunity":
         return chiron.public.get(options.opportunity_id, history=options.history)
@@ -318,11 +354,45 @@ def _personal(chiron: Chiron, options) -> dict:
     command = options.command
     if command == "account-new":
         return memory.create_account(options.token_file)
+    if command == "local-init":
+        target = chiron.data_dir / "local-owner.token"
+        if (
+            target.is_symlink()
+            or target.is_junction()
+            or (target.exists() and not target.is_file())
+        ):
+            raise ChironError("LOCAL_PATH", "Owner credential must be a regular file")
+        if target.is_file():
+            if memory.local_access(target.read_text(encoding="ascii").strip()) != "owner":
+                raise ChironError("ACCESS_DENIED", "Existing file does not authorize the owner")
+            return {"credential_file": str(target), "state": "existing"}
+        memory.create_account(target, only_if_empty=True)
+        return {"credential_file": str(target), "state": "created"}
+    if command == "local-client-config":
+        from .local_memory import client_config
+
+        return client_config(memory, options.client_id, options.token_file)
     token = _token()
     if command == "profile":
         return memory.read(token)
     if command == "export":
         return memory.export(token)
+    if command == "local-client-grant":
+        return memory.grant_client(token, options.client_id, options.permission, options.token_file)
+    if command == "local-client-revoke":
+        return memory.revoke_client(token, options.client_id)
+    if command == "local-export":
+        from .local_memory import export_local_files
+
+        return export_local_files(memory, token)
+    if command == "local-apply-profile":
+        from .local_memory import apply_profile_file
+
+        return apply_profile_file(memory, token, options.input, confirmed=options.confirm)
+    if command == "local-apply-state":
+        from .local_memory import apply_work_state_files
+
+        return apply_work_state_files(memory, token, options.bundle, confirmed=options.confirm)
     if command == "delete-account":
         return memory.delete_account(token)
     if command == "put-profile":
@@ -342,10 +412,19 @@ def _personal(chiron: Chiron, options) -> dict:
         return chiron.application(token, options.opportunity_id)
     if command == "mark":
         return chiron.mark_application(
-            token, options.opportunity_id, options.status, confirmed=options.confirm
+            token,
+            options.opportunity_id,
+            options.status,
+            confirmed=options.confirm,
+            expected_version=options.expected_version,
         )
     if command == "put-event":
-        return chiron.put_event(token, options.opportunity_id, _read_json(options.input, 32768))
+        return chiron.put_event(
+            token,
+            options.opportunity_id,
+            _read_json(options.input, 32768),
+            expected_version=options.expected_version,
+        )
     if command == "prepare":
         return chiron.prepare(token, options.opportunity_id, **_read_json(options.input, 32768))
     if command == "approve-draft":
@@ -355,6 +434,18 @@ def _personal(chiron: Chiron, options) -> dict:
 
 def execute(options) -> dict | list | None:
     command = options.command
+    if command in {"local-verify-backup", "local-restore-backup"}:
+        from .operations import restore_backup, verify_backup
+
+        return (
+            verify_backup(options.bundle)
+            if command == "local-verify-backup"
+            else restore_backup(options.bundle, options.destination)
+        )
+    if command == "local-verify":
+        from .local_memory import verify_local_files
+
+        return verify_local_files(options.bundle)
     if command == "demo":
         from .demo import run
 
@@ -383,6 +474,10 @@ def execute(options) -> dict | list | None:
         from .operations import backup
 
         return backup(location, options.destination, include_personal=options.include_personal)
+    if command == "local-migrate":
+        from .operations import migrate_personal
+
+        return migrate_personal(location, options.destination)
     if command == "doctor":
         from .diagnostics import doctor
 
@@ -463,8 +558,8 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.buffer.flush()
         else:
             print(output)
-    if options.command == "ops-status":
-        return 0 if result["ready"] else 1
+    if options.command in {"ops-status", "local-verify"}:
+        return 0 if result["ready" if options.command == "ops-status" else "ok"] else 1
     return 1 if options.command == "doctor" and not result["ok"] else 0
 
 

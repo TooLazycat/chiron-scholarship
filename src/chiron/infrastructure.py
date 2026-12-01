@@ -60,22 +60,37 @@ class Database:
         read_only: bool = False,
         existing_only: bool = False,
         local_private_bootstrap: bool = False,
+        compatible_read: bool = False,
     ):
+        if compatible_read and not read_only:
+            raise ValueError("Previous schemas may be opened only for backup")
         application_id = KINDS[kind]
         migrations = _migration_files(kind)
         self.kind = kind
         self.read_only = read_only
         self.existing_only = existing_only
         self.path = root / f"{kind}.sqlite3"
-        if self.path.is_symlink() or (self.path.exists() and not self.path.is_file()):
+        if (
+            self.path.is_symlink()
+            or self.path.is_junction()
+            or (self.path.exists() and not self.path.is_file())
+        ):
             raise ChironError("DB_FILE", "Database path must be a regular file")
         if self.path.is_file():
             with self.transaction() as connection:
                 current = connection.execute("PRAGMA user_version").fetchone()[0]
                 application = connection.execute("PRAGMA application_id").fetchone()[0]
             # Normal readers can open a current database while a collector owns a write reservation.
-            if current == len(migrations) and application == application_id:
-                return
+            if application == application_id:
+                if current == len(migrations) or (
+                    compatible_read and 0 < current < len(migrations)
+                ):
+                    return
+                if kind == "private" and local_private_bootstrap and 0 < current < len(migrations):
+                    raise ChironError(
+                        "PRIVATE_SCHEMA_UPGRADE",
+                        "Back up and migrate this Career Memory with chiron-core local-migrate first",
+                    )
         if self.read_only or self.existing_only:
             raise ChironError(
                 "DB_UNAVAILABLE", "A prepared database with the current schema is required"

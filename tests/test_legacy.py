@@ -111,6 +111,28 @@ class LegacyContractTests(WorkspaceTest):
         _, [scan] = normalize_snapshot("radar", snapshot, mode="fixture")
         self.assertEqual(scan.status, Health.UNVERIFIED)
 
+    def test_radar_missing_structured_label_can_keep_a_partial_body_excerpt(self):
+        snapshot = radar_snapshot()
+        row = {
+            "source_id": RADAR,
+            "opportunity_id": "radar-31",
+            "url": URL,
+            "title": "공공 데이터 인턴십",
+            "categories": ["internships"],
+        }
+        snapshot["recent"]["opportunities"].append(row)
+        detail = {"opportunity": row.copy(), "detail_text": "■ 지원 자격\n학부 3,4학년 재학생"}
+        snapshot["details"] = [detail]
+        _, [scan] = normalize_snapshot("radar", snapshot, mode="fixture")
+        [record] = scan.records
+        field = record.evidence["eligibility"]
+        self.assertEqual((field.value, field.status), ("학부 3,4학년 재학생", "PARTIAL"))
+        self.assertTrue(field.content_sha256)
+        self.assertFalse(record.requirements_complete)
+        detail["opportunity"]["url"] += "/other"
+        _, [scan] = normalize_snapshot("radar", snapshot, mode="fixture")
+        self.assertNotIn("eligibility", scan.records[0].evidence)
+
     def test_pass_through_of_failure_status(self):
         snapshot = radar_snapshot()
         result = snapshot["recent"]["source_results"][0]

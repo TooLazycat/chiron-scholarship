@@ -26,6 +26,13 @@ from ..core import (
     public_url,
     timestamp,
 )
+from ..notice_semantics import (
+    application_section,
+    common_section,
+    condition_rule,
+    conjunction,
+    scoped_field,
+)
 from .attachments import AttachmentDocument, DocumentLine
 
 MAX_HTML = 1_000_000
@@ -156,11 +163,14 @@ FOREIGN_TZ = re.compile(
 OFFSET = re.compile(r"^\s*([+-])(\d{2}):(\d{2})\b")
 ROLES = [
     ("notice_state", r"(?:모집|공고|지원|접수|진행)\s*(?:상태|현황)"),
+    ("overlap_policy", r"(?:중복\s*(?:수혜|지원|선발|지급))(?:\s*(?:여부|제한|조건))?"),
+    ("exception_conditions", r"예외\s*(?:조건|대상|사항)"),
+    ("excluded_conditions", r"(?:지원\s*제외|제외\s*대상|지원\s*불가(?:\s*대상)?)"),
     ("preferred_conditions", r"우대\s*(?:사항|조건|요건|자격|대상|자격증)?"),
     ("required_conditions", r"필수\s*(?:조건|요건|자격(?:증)?|사항)"),
     (
         "eligibility",
-        r"(?:(?:지원|응시|신청|참가|선발|모집|접수)\s*(?:대상|자격(?:\s*요건)?|요건|조건)|자격\s*요건)",
+        r"(?:(?:지원|응시|신청|참가|선발|모집|접수)\s*(?:대\s*상|자격(?:\s*요건)?|요건|조건)|자격\s*요건|대\s*상(?=\s*[:：]))",
     ),
     ("starts_at", r"(?:접수|신청|지원)\s*(?:개시|시작|오픈)(?:일(?:시)?)?"),
     (
@@ -168,32 +178,46 @@ ROLES = [
         r"(?:(?:(?:원서|온라인|서류|작품|지원서|접수|신청|응모|공모|지원|제출)\s*){0,3}(?:마감(?:일(?:시|자)?)?|기한)|(?:원서\s*)?(?:접수|신청|제출)\s*(?:종료일(?:시)?))",
     ),
     (
-        "window",
-        r"(?:(?:원서|서류|참가|사전|온라인|작품)\s*)?(?:접수|신청|지원|모집|응모|공모|제출)(?:\s*(?:기간|일정|일시|일자))?",
-    ),
-    (
         "result_at",
         r"(?:(?:최종|선정|선발|심사|합격자|합격|서류)\s*)*(?:결과\s*)?발표(?:\s*(?:일시|일자|예정일|일|일정))?",
     ),
     (
         "work_window",
-        r"(?:(?:프로그램|비교과(?:\s*프로그램)?|행사|교육|사업)\s*)?(?:운영|진행|근무|인턴|활동|실습|연수|교육|사업|행사)\s*(?:기간|일시|일정)",
+        r"(?:(?:프로그램|비교과(?:\s*프로그램)?|행사|교육|사업)\s*)?(?:운영|진행|근무|인턴|활동|실습|연수|교육|사업|행사|연구\s*참여)\s*(?:기간|일시|일정)",
     ),
     (
         "published_at",
         r"(?:작성\s*(?:날짜|일자|일)|게시\s*일(?:자)?|공고\s*게시일|등록\s*일(?:자)?)",
     ),
     ("documents", r"(?:제출|구비)\s*(?:서류|자료)"),
+    ("funding_type", r"(?:지원|장학금)\s*(?:유형|종류)"),
+    ("support_purpose", r"(?:지원|장학금|사업)\s*(?:목적|용도)"),
+    (
+        "support_amount",
+        r"(?:장학금액|지원금액|장학금\s*금액|장학금\s*지급액|지급\s*금액|지원\s*금액)",
+    ),
+    ("first_payday", r"(?:첫\s*(?:급여|지급)(?:\s*(?:일|예정일))?)"),
+    ("payment_date", r"(?:지급|입금)\s*(?:예정일|예정\s*일자|일자|일시|일)"),
+    ("payment_cycle", r"(?:지급|입금)\s*(?:주기|횟수)"),
+    ("hourly_wage", r"(?:근로\s*)?(?:시급|시간당\s*(?:단가|급여|근로장학금))"),
+    ("work_hours", r"(?:최대\s*)?근로\s*(?:가능\s*)?시간"),
+    ("repayment_conditions", r"(?:반환|환수|상환)\s*(?:조건|의무|기준)"),
+    ("application_method", r"(?:신청|접수|지원)\s*(?:방법|절차)"),
+    ("application_url", r"(?:신청|접수|지원)\s*(?:URL|링크|주소)"),
     ("organizer", r"주최(?:\s*기관)?"),
     ("operator", r"주관(?:\s*기관)?"),
     ("location", r"(?:근무지(?:역)?|활동\s*지역|근무\s*장소|장\s*소)"),
-    ("compensation", r"(?:급여|월급|활동비|장학금액|장학금\s*금액|상금)"),
+    ("compensation", r"(?:급여|월급|활동비|상금)"),
     ("headcount", r"(?:모집|선발|채용)\s*(?:인원|인수)"),
     ("fee", r"(?:참가비|응시료)"),
     ("selection", r"(?:전형|선발)\s*(?:절차|방법)"),
     (
         "question",
         r"(?:(?:자기소개서|지원서|자소서|서술형)\s*(?:문항|질문)|문항\s*(?=\d))(?:\s*\d+)?",
+    ),
+    (
+        "window",
+        r"(?:(?:원서|서류|참가|사전|온라인|작품)\s*)?(?:접수|신청|지원|모집|응모|공모|제출)(?:\s*(?:기간|일정|일시|일자))?",
     ),
 ]
 LABELS = [
@@ -477,6 +501,7 @@ def _label(line):
     text = re.sub("^" + TRIM + "+", "", line).strip()
     text = LABEL_PREFIX.sub("", text)
     text = re.sub(r"^[ㅇᄋ](?=\s|[（(])\s*", "", text)
+    text = re.sub(r"^[oO]\s+(?=[가-힣])", "", text)
     # Korean administrative PDFs often enclose the field name itself in parentheses.
     bracket = re.match(r"^[（(]([^()（）]{1,32})[)）]\s*[:：]?\s*", text)
     if bracket:
@@ -487,6 +512,16 @@ def _label(line):
         if m := pattern.match(text):
             return field, text[m.end() :].lstrip(" \t:：-~～∼")
     return None, text
+
+
+def _calendar_text(text):
+    # Repair visibly spaced year digits in date positions while storing the original string.
+    return re.sub(
+        r"(?<![\d.])(?:2[ \t]+0[ \t]*\d[ \t]*\d|20[ \t]*\d[ \t]+\d|20[ \t]+\d{2})"
+        r"(?=\s*(?:년|[./-])\s*(?:0?[1-9]|1[0-2])\b)",
+        lambda match: "".join(match[0].split()),
+        unicodedata.normalize("NFKC", text),
+    )
 
 
 def _event_date(s, year):
@@ -613,6 +648,14 @@ class _Claim:
     revision: str = ""
 
 
+@dataclass(frozen=True, slots=True)
+class _Label:
+    role: str
+    raw: str
+    line: DocumentLine
+    scope: str | None
+
+
 SCOPED = re.compile(
     r"(?:\d+\s*차|[1-9]\s*단계|일반\s*전형|특별\s*전형|전형별|[가나다]군|[가-힣A-Za-z]{1,12}\s*(?:전형|부문|트랙|캠퍼스)|(?:내국인|외국인|학부생|대학원생|개인|단체)\s*(?:전형|접수|신청)|[AB]\s*전형)"
 )
@@ -635,54 +678,71 @@ def _labelled(lines):
     boundary = re.compile(
         r"\s+[|/]\s+|[;；]\s*|\s+(?=(?:(?:접수|신청|응모)\s*(?:기간|시작|마감(?:일)?)|결과\s*발표(?:일)?|(?:활동|근무|운영|진행|교육)\s*(?:기간|일시|일정))\s*[:：])"
     )
+    marker = re.compile(
+        r"\s+(?=(?:[1-9]\d?|[가-하])[.)]\s*(?:(?:접수|신청|응모)\s*(?:기간|대상|방법|마감)"
+        r"|(?:지원|모집)\s*(?:조건|대상|자격|기간)|대\s*상)"
+        r"\s*(?:[:：]|및\s*방법))"
+    )
     for line in lines:
-        parts = boundary.split(line.text)
-        if len(parts) > 1 and all(_label(part)[0] for part in parts[1:]):
-            cells.extend(DocumentLine(line.locator, part) for part in parts if part)
-        else:
-            cells.append(line)
+        for fragment in marker.split(line.text):
+            if common_section(fragment) is not None or (
+                (section := application_section(fragment)) and section[1]
+            ):
+                cells.append(DocumentLine(line.locator, fragment))
+                continue
+            parts = boundary.split(fragment)
+            if len(parts) > 1 and all(_label(part)[0] for part in parts[1:]):
+                cells.extend(DocumentLine(line.locator, part) for part in parts if part)
+            else:
+                cells.append(DocumentLine(line.locator, fragment))
     lines = cells
     labelled = []
-    scope = False
+    scope = None
     i = 0
     while i < len(lines):
         current = lines[i]
         i += 1
-        role, raw = _label(current.text)
+        statement = current.text
+        if (common := common_section(statement)) is not None:
+            scope, statement = None, common
+        if section := application_section(statement):
+            scope, statement = section
+            if not statement and not DATE_TOKEN.search(_calendar_text(current.text)):
+                continue
+        role, raw = _label(statement)
         shared_window = re.match(
             r"^(?:공고|모집)\s*(?:및|[와·ㆍ/])\s*(?:원서\s*)?(?:접수|신청)\s*기간\s*[:：]?\s*",
-            current.text,
+            statement,
         )
         if shared_window:
-            role, raw = "window", current.text[shared_window.end() :]
-        elif re.match(r"^지원\s*기간\s*[:：]", current.text) and not re.search(
+            role, raw = "window", statement[shared_window.end() :]
+        elif re.match(r"^지원\s*기간\s*[:：]", statement) and not re.search(
             r"(?:접수|신청|응시)", raw
         ):
             role = "support_window"
-        if SCOPED.search(current.text) and (
-            APPLICATION.search(current.text) or len(current.text) <= 35
-        ):
-            scope = True
-        elif role and re.match(r"^\s*(?:전체|공통|통합)", raw):
-            scope = False
+        scoped = SCOPED.search(statement)
+        if scoped and (APPLICATION.search(statement) or len(statement) <= 35):
+            scope = scope or scoped[0]
+        elif role and (common := common_section(raw)) is not None:
+            scope, raw = None, common
+        if role == "window" and re.fullmatch(r"및\s*방법[.!]?", raw):
+            continue
         if (
             not role
-            and DATE_TOKEN.search(raw)
+            and DATE_TOKEN.search(_calendar_text(raw))
             and SUBMISSION_END.search(raw)
             and not SECONDARY_DEADLINE.search(raw)
         ):
             role = "deadline_at"
         if not role and re.fullmatch(r"(?:채용\s*시\s*마감|선착순\s*마감|상시\s*모집)[.!]?", raw):
             role = "window"
-        if (
-            (scope or SCOPED.search(current.text))
-            and DATE_TOKEN.search(current.text)
-            and (role in {"window", "deadline_at", "starts_at"} or APPLICATION.search(current.text))
-        ):
+        if scope and not role and DATE_TOKEN.search(_calendar_text(current.text)):
             role, raw = "application_schedule", current.text
         if not role:
             continue
-        if role in {"window", "deadline_at", "starts_at"} and not DATE_TOKEN.search(raw):
+        if role in {"window", "deadline_at", "starts_at"} and not DATE_TOKEN.search(
+            _calendar_text(raw)
+        ):
             # A column header may precede several independent deadlines. Keep all dated
             # rows together until an explicit field boundary, without inventing a common date.
             dated = []
@@ -691,18 +751,31 @@ def _labelled(lines):
                 j < len(lines)
                 and len(dated) < 12
                 and not _label(lines[j].text)[0]
-                and DATE_TOKEN.search(lines[j].text)
+                and not application_section(lines[j].text)
+                and DATE_TOKEN.search(_calendar_text(lines[j].text))
             ):
                 dated.append(lines[j])
                 j += 1
             if len(dated) > 1:
-                labelled.extend(("application_schedule", part.text, part) for part in dated)
+                for part in dated:
+                    first = DATE_TOKEN.search(_calendar_text(part.text))
+                    title = _calendar_text(part.text)[: first.start()].strip(" \t:：-")
+                    labelled.append(_Label("application_schedule", part.text, part, title or scope))
                 i = j
                 continue
         parts = [raw] if raw else []
         note = [current.text]
-        multi = role in {"eligibility", "required_conditions", "preferred_conditions", "documents"}
+        multi = role in {
+            "eligibility",
+            "required_conditions",
+            "excluded_conditions",
+            "exception_conditions",
+            "preferred_conditions",
+            "documents",
+        }
         while i < len(lines) and (not parts or multi) and not _label(lines[i].text)[0]:
+            if application_section(lines[i].text) or common_section(lines[i].text) is not None:
+                break
             if parts and SCOPED.search(lines[i].text) and DATE_TOKEN.search(lines[i].text):
                 break
             note.append(lines[i].text)
@@ -713,7 +786,9 @@ def _labelled(lines):
                 if i < len(lines) and not _label(lines[i].text)[0]:
                     parts.append("…")
                 break
-        labelled.append((role, " ".join(parts), DocumentLine(current.locator, " ".join(note))))
+        labelled.append(
+            _Label(role, " ".join(parts), DocumentLine(current.locator, " ".join(note)), scope)
+        )
     return labelled
 
 
@@ -723,18 +798,23 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
         prior = record.evidence.get("published_at")
         if prior and prior.status == STATUS.VERIFIED:
             reference = date.fromisoformat(prior.value[:10])
-        for role, raw, _ in labelled:
-            if role == "published_at" and (m := DATE_TOKEN.search(raw)) and m["year"]:
+        for label in labelled:
+            if (
+                label.role == "published_at"
+                and (m := DATE_TOKEN.search(_calendar_text(label.raw)))
+                and m["year"]
+            ):
                 reference = _event_date(m, None)
                 break
     claims = []
-    for role, raw, line in labelled:
+    for label in labelled:
+        role, raw, line, active_scope = label.role, label.raw, label.line, label.scope
         if not raw:
             continue
-        raw = unicodedata.normalize("NFKC", raw)
+        raw = _calendar_text(raw)
         normal_status = STATUS.VERIFIED if owned else STATUS.PARTIAL
         revision = ""
-        if role in {"deadline_at", "starts_at", "window"}:
+        if role in {"deadline_at", "starts_at", "window", "application_schedule"}:
             # Only an explicit before/after clause establishes which date was superseded.
             if changed := re.search(r"(?:변경|정정|연장)\s*후\s*[:：)]?", raw):
                 raw = raw[changed.end() :]
@@ -752,10 +832,26 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
             line=line,
             normal_status=normal_status,
             revision=revision,
+            scope=active_scope,
         ):
             if not value:
                 return
-            limited = len(value) > 1000
+            limited = len(value) > 1000 or len(line.text) > 1000
+            if scope and field in {
+                "starts_at",
+                "deadline_at",
+                "deadline_mode",
+                "eligibility",
+                "required_conditions",
+                "preferred_conditions",
+                "required_rule",
+            }:
+                encoded = json_text(
+                    {"scope": scope, "field": field, "value": value, "precision": precision}
+                )
+                if len(encoded) > 1000:
+                    return
+                field, value, precision = scoped_field(scope, field), encoded, None
             evidence = Evidence(
                 value[:1000],
                 url,
@@ -800,26 +896,36 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
             continue
         if role in {
             "window",
+            "application_schedule",
             "deadline_at",
             "starts_at",
             "work_window",
             "support_window",
             "result_at",
             "published_at",
+            "payment_date",
+            "first_payday",
         }:
             moments, is_range = _dates(raw, reference)
-            if role in {"window", "deadline_at"}:
+            if active_scope and role in {
+                "window",
+                "deadline_at",
+                "starts_at",
+                "application_schedule",
+            }:
+                add("application_schedule", line.text)
+            if role in {"window", "deadline_at", "application_schedule"}:
                 for kind, pattern in CONDITIONAL:
                     if re.search(pattern, raw):
                         add("deadline_mode", kind)
                         break
             if not moments:
                 continue
-            if role == "window" and is_range:
+            if role in {"window", "application_schedule"} and is_range:
                 add_date("starts_at", moments[0])
                 add_date("deadline_at", moments[-1])
             elif role == "window" and len(moments) == 1:
-                statement = unicodedata.normalize("NFKC", line.text)
+                statement = _calendar_text(line.text)
                 match = DATE_TOKEN.search(statement)
                 before, after = statement[: match.start()], statement[match.end() :]
                 clock = TIME_TOKEN.match(after)
@@ -839,14 +945,33 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
             elif role == "work_window" and is_range:
                 add_date("activity_starts_at", moments[0])
                 add_date("activity_ends_at", moments[-1])
-            elif role in {"published_at", "result_at", "starts_at", "deadline_at"}:
+            elif role in {
+                "published_at",
+                "result_at",
+                "starts_at",
+                "deadline_at",
+                "payment_date",
+                "first_payday",
+            }:
                 if role == "deadline_at" and is_range:
                     add_date(role, moments[-1])
                 else:
                     for moment in moments:
                         add_date(role, moment)
             continue
+        if role == "eligibility":
+            # A term-wide cohort can precede a clipped or parenthesized track note in one cell.
+            cohort = re.match(
+                r"^(20\d{2})\s*학년도\s*([12])\s*학기\s+(재학생|휴학생|대학생)\s*전체"
+                r"(?=\s*(?:\.{3}|\((?=[^)]*(?:선착순|예비\s*신청|마감))))",
+                raw,
+            )
+            if cohort:
+                add(role, f"{cohort[1]}학년도 {cohort[2]}학기 {cohort[3]} 전체", uncertain=True)
+                continue
         add(role, raw)
+        if role == "support_amount" and re.match(r"^\s*장학금\s*(?:금액|액)", line.text):
+            add("compensation", raw)
     return claims
 
 
@@ -957,6 +1082,8 @@ def _apply(record, claims):
             "eligibility",
             "required_conditions",
             "preferred_conditions",
+            "excluded_conditions",
+            "exception_conditions",
             "documents",
             "application_schedule",
         }:
@@ -998,8 +1125,30 @@ def _apply(record, claims):
             warnings.append("EVIDENCE_CONFLICT")
         else:
             fields[key] = winner
+    for field in ("deadline_at", "starts_at", "deadline_mode"):
+        prior = fields.get(field)
+        if (
+            field not in grouped
+            and prior
+            and fields.get("application_schedule")
+            and fields["application_schedule"].status == STATUS.VERIFIED
+            and any(
+                name.startswith("application_scope_")
+                and name.endswith(f"_{field}")
+                and candidate.evidence.url == prior.url
+                and candidate.evidence.method.startswith("detail-")
+                for name, candidates in grouped.items()
+                for candidate in candidates
+            )
+        ):
+            fields.pop(field)
+            for name in tuple(fields):
+                if name.startswith(f"{field}_alternative_"):
+                    fields.pop(name)
     condition = fields.get("eligibility") or fields.get("required_conditions")
-    if condition and ("eligibility" in grouped or "required_conditions" in grouped):
+    if condition and (
+        {"eligibility", "required_conditions", "excluded_conditions"} & grouped.keys()
+    ):
         if "eligibility" not in fields:
             fields["eligibility"] = condition
         combined = condition.value
@@ -1023,6 +1172,24 @@ def _apply(record, claims):
                 fields["eligibility_logic"] = replace(condition, value=logic)
         else:
             fields.pop("eligibility_logic", None)
+        mandatory_fields = [condition]
+        if mandatory and mandatory != condition:
+            mandatory_fields.append(mandatory)
+        rules = [condition_rule(item.value) for item in mandatory_fields]
+        if excluded := fields.get("excluded_conditions"):
+            mandatory_fields.append(excluded)
+            rules.append({"operator": "not", "conditions": [condition_rule(excluded.value)]})
+        tree = json_text(conjunction(rules))
+        if (
+            len(tree) <= 1000
+            and all(item.status == STATUS.VERIFIED for item in mandatory_fields)
+            and len({(item.url, item.content_sha256) for item in mandatory_fields}) == 1
+        ):
+            quote = "\n".join(dict.fromkeys(item.quote for item in mandatory_fields if item.quote))
+            if quote and len(quote) <= 1000:
+                fields["required_rule"] = replace(condition, value=tree, quote=quote)
+        else:
+            fields.pop("required_rule", None)
     return replace(
         record,
         evidence=fields,

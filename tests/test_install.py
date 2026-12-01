@@ -398,7 +398,7 @@ class LifecycleTests(unittest.TestCase):
             )
         self.assertFalse(self.runtime.exists())
 
-    def test_old_public_and_private_migration_with_original_records(self):
+    def test_public_upgrade_rehearses_private_migration_without_rewriting_original(self):
         self.data.mkdir()
         for kind, appid in [("public", 111), ("private", 222)]:
             with database(self.data / (kind + ".sqlite3")) as db:
@@ -406,6 +406,7 @@ class LifecycleTests(unittest.TestCase):
                 db.execute("PRAGMA user_version=1")
                 db.execute("CREATE TABLE sample(n INTEGER PRIMARY KEY)")
                 db.execute("INSERT INTO sample VALUES(9001)")
+        original = install_source.file_hash(self.data / "private.sqlite3")
         with patch.dict(os.environ, {"CHIRON_DATA_DIR": str(self.data)}):
             result = self.cmd(
                 "install",
@@ -418,13 +419,14 @@ class LifecycleTests(unittest.TestCase):
                 "core",
             )
         self.assertEqual(result["state"]["data_dir"], str(self.data.resolve()))
-        for kind, expected in [("public", 6), ("private", 2)]:
+        for kind, expected in [("public", 6), ("private", 1)]:
             with database(self.data / (kind + ".sqlite3")) as db:
                 self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], expected)
                 self.assertEqual(
                     db.execute("SELECT n FROM sample WHERE n=9001").fetchone(), (9001,)
                 )
         self.assertFalse(any("private" in f.name for f in (self.runtime / "backups").iterdir()))
+        self.assertEqual(install_source.file_hash(self.data / "private.sqlite3"), original)
         with database(result["public_backup"]) as old:
             self.assertEqual(old.execute("PRAGMA user_version").fetchone()[0], 1)
         self.assertTrue(self.cmd("doctor", *self.args)["ok"])

@@ -1,10 +1,10 @@
 # PROJECT CHIRON
 
-**Autonomous Career Intelligence System | v0.2.2rc2 | Collection Engine Hardening**
+**Autonomous Career Intelligence System | v0.3.0-dev | Local-first Career Intelligence**
 
 CHIRON은 대학 공지와 교외 모집 공고를 모아 검색 결과에 원문과 확인 시각을 붙입니다. 개인 모드를 연결하면 같은 컴퓨터에 저장한 커리어 기록으로 공고를 추천받고 확인한 경험을 바탕으로 지원서 초안을 만들 수 있습니다.
 
-현재 소스는 `v0.2.2rc2`입니다. 공식 게시판 구조를 옮긴 자료에서 문제를 재현하고, 순천대의 상세 필드 추출, 서울대와 국민대의 공고 식별, 중부대의 다음 페이지 탐색을 고쳤습니다. MacBook Air M1에서 새 설치, 공개 표본 218건, REST와 MCP 통신을 확인했습니다. Windows 두 대와 Ubuntu VM의 실기 시험은 남아 있습니다. [현재 개발 상태](docs/CURRENT_STATE.md), [rc2 측정값](verification/rc2/README.md), [세 장비의 실행 명령](docs/DEVICE-VERIFICATION.md)
+v0.3.0에서는 같은 컴퓨터의 여러 AI가 승인된 로컬 커리어 기억을 사용합니다. Scholarship Mode는 학적과 성적 등 확인한 조건으로 장학금, 생활비 지원, 교내 근로를 비교합니다. [개발과 검증 상태](docs/CURRENT_STATE.md), [장학금 시연](docs/SCHOLARSHIP-MVP.md), [기존 rc2 장비 결과](verification/rc2/README.md)
 
 ## 내 에이전트에 설치하기
 
@@ -27,7 +27,7 @@ rc2 배포 ZIP을 받은 Apple Silicon Mac에서는 CPython 3.14로 `python3.14 
 
 - 설치 상태와 실제 MCP 응답은 `python scripts/install.py doctor`로 확인합니다. 코어 명령을 설치한 환경에서는 `chiron-core doctor --json --probe`를 사용할 수 있습니다. [진단과 오류 해결](docs/TROUBLESHOOTING.md)
 - 플러그인 방식은 배포 ZIP의 `dist/plugins/`에서 클라이언트에 맞는 패키지를 선택합니다. 로컬 설정 등록과 플러그인 설치 중 한 방식을 선택하세요. [플랫폼별 지원과 계정 조건](docs/PLATFORM-COMPATIBILITY.md), [플러그인 패키지](docs/PLUGIN-DEVELOPMENT.md)
-- 개인 모드는 별도의 로컬 계정과 명시적인 연결을 사용합니다. 설치 업데이트와 연결 해제 후에도 데이터는 지정한 운영체제 사용자 폴더에 남습니다. [개인 모드와 개발 환경](ONBOARDING.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md)
+- 개인 모드는 사용자가 승인한 클라이언트별 키로 같은 데이터 폴더에 연결합니다. 프로필과 작업 상태는 JSON과 Markdown으로 내보내거나 확인한 버전으로 반영할 수 있습니다. [개인 저장소](docs/LOCAL-MEMORY.md), [AI 앱 연결](docs/NATIVE-AI-CONNECTION.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md)
 - 전국 대학 100곳 이상의 검증은 진행 중입니다. 대학 후보 161곳, 공식 웹 목록과 상세를 대조한 22곳, 엔진에서 직접 HTTPS 상세 수집을 확인한 학교 수를 각각 집계합니다. [수집 성능](BENCHMARK.md)
 
 게시판 수집기는 공식 HTML, 공개 API 또는 RSS에서 상세 URL을 추출합니다. 마지막 관측 후 재조회에 실패하면 검색 결과의 `freshness`에 실패 상태가 남습니다. 기본 218건과 별도로 134개 모집 공고를 가져오려면 `chiron-import-recruitment --data-dir ./chiron-data`를 실행하세요. 기존 기본 표본도 사용할 때는 같은 경로에서 먼저 `chiron-core --data-dir ./chiron-data init-sample`을 실행합니다. [수집 방법과 근거](docs/LIVE-COLLECTION.md)
@@ -40,6 +40,7 @@ rc2 배포 ZIP을 받은 Apple Silicon Mac에서는 CPython 3.14로 `python3.14 
 python run_chiron.py demo
 python run_chiron.py demo-collection
 python -m unittest discover -s tests -t .
+python -m unittest tests.test_shared_local_memory
 ```
 
 [온보딩](ONBOARDING.md), [아키텍처](ARCHITECTURE.md), [모듈 계약](docs/modules/interfaces.md), [수집기 개발](docs/modules/collection-engine.md), [협업 규칙](CONTRIBUTING.md), [문서 작성](docs/DOCUMENTATION.md), [제품 로드맵](ROADMAP.md)
