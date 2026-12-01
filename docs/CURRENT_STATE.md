@@ -2,7 +2,7 @@
 
 ## 2026년 12월 1일, v0.3.0rc2 설치 통합
 
-배포 소스가 바뀐 설치 후보에는 새 번호를 부여했습니다. 설치에 사용할 브랜치나 배포 ZIP, 각 앱에서 수행할 확인은 [현재 후보](RELEASE-0.3.0rc2.md)와 [설치 절차](AGENT-INSTALL.md)에 기록합니다. 팀의 [장학금 제안 원본](idea-money-urgent-students.md)에서 채택한 범위는 [장학금 시연](SCHOLARSHIP-MVP.md)에 있습니다.
+12월 1일 21시 27분 KST에 v0.3.0rc2를 GitHub 사전 릴리스로 게시했습니다. 태그는 검증한 소스 `3a542a6`을 가리킵니다. 배포 파일 10개를 다시 받아 모두 원본과 대조했습니다. [배포 기록](../verification/v030rc2/github-publication.json), [릴리스](RELEASE-0.3.0rc2.md), [설치 절차](AGENT-INSTALL.md) 팀의 [장학금 제안 원본](idea-money-urgent-students.md)에서 채택한 범위는 [장학금 시연](SCHOLARSHIP-MVP.md)에 있습니다.
 
 ## v0.3.0rc1 제품과 측정
 
