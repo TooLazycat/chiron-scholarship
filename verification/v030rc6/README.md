@@ -32,3 +32,5 @@
 MacBook Air M1에서 최종 제품을 격리 설치하고 소스의 회귀 540개 중 538개 통과, 다른 OS 전용 2개 생략을 확인했다. QA 표본 218개의 ID와 URL 지문이 같았다. REST 세 경로, stdio와 Streamable HTTP 각각 7개 공개 도구가 응답했다. Mac Codex의 네이티브 RPC는 L3 통과, 네이티브 모델의 자연어 선택 L4는 미실행이다. [장비 기록](mac-device.json), [Codex 기록](codex.json)
 
 공개용과 QA용을 각각 두 번 빌드해 파일별 지문이 일치했다. Mac 공개 키트 신규 설치 10.85초, rc5에서 갱신 12.102초였다. 설치, 재설치, 복구, 제거를 거치며 합성 개인 데이터와 클라이언트 권한 등 34개 검사를 통과했다. Mac에서 서울대 게시판의 robots 정책 조회 중 DNS가 실패해 목록과 상세를 직접 읽은 수는 0건이었다. [파일별 SHA-256](distribution.json), [공개 패키지 검사](public-release-content.json), [신규 설치](public-release-install.json), [업데이트와 권한 보존](public-release-update.json), [HTTPS 조회](public-refresh.json), [첫 패키징의 실패 기록](preflight-packaging.json)
+
+검증 기록 커밋 `b3d570d`에 대해 문서 110개와 내부 링크 1138개를 확인했다. 원격 통합 전 회귀 결과와 민감정보 검사의 범위를 보관했다. [품질 게이트 결과](integration-checks.json), [PR #10과 최종 main 상태](https://github.com/jhchoi0309/Project-CHIRON/pull/10)
