@@ -1,5 +1,6 @@
 """Check repository documentation without executing example commands or user input."""
 
+import argparse
 import ast
 import collections
 import json
@@ -7,10 +8,16 @@ import re
 import shutil
 import subprocess
 import sys
-import tomllib
 from functools import cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+if __package__:
+    from .documentation_contract import inspect_contract
+else:
+    if sys.flags.safe_path:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from documentation_contract import inspect_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+\"[^\"]*\")?\s*\)")
@@ -42,11 +49,13 @@ def fenced_check(language, block, shells):
 
 
 @cache
-def command_options(script):
+def command_contract(script):
     help_text = subprocess.check_output(
         [sys.executable, str(ROOT / script), "--help"], text=True, cwd=ROOT
     )
-    return set(re.findall(r"--[a-z][a-z0-9-]*", help_text))
+    choices = re.search(r"^  \{([^{}\s]+)\}\s*$", help_text, re.MULTILINE)
+    actions = set(choices[1].split(",")) if choices else set()
+    return set(re.findall(r"--[a-z][a-z0-9-]*", help_text)), actions
 
 
 def install_examples(snippet):
@@ -57,35 +66,89 @@ def install_examples(snippet):
     )
     if match:
         script = "scripts/" + (match[1] or "install") + ".py"
-        return script, set(re.findall(r"--[a-z][a-z0-9-]*", match[2]))
+        action = re.match(r"([a-z][a-z0-9-]*)(?:\s|$)", match[2])
+        return (
+            script,
+            set(re.findall(r"--[a-z][a-z0-9-]*", match[2])),
+            action[1] if action else None,
+        )
     return None
 
 
-def run():
-    paths = subprocess.check_output(
-        ["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT
-    ).decode().split("\0")
+def guide_versions(name, contents, package, published):
+    """Check installation version declarations without rewriting dated references."""
+    version = r"(\d+\.\d+\.\d+[a-z0-9.]*)"
+    labels = {
+        "README.md": [(rf"^\*\*v{version} 개발 후보", package)],
+        "docs/INSTALLATION.md": [
+            (rf"v{version}는 로컬 검증용 후보", package),
+            (rf"GitHub에 게시된 제품은 v{version}", published),
+        ],
+        "docs/installation/EN.md": [
+            (rf"The v{version} candidate", package),
+            (rf"^# Install PROJECT CHIRON v{version}", published),
+            (rf"The published GitHub prerelease is v{version}", published),
+        ],
+    }
+    if name not in labels:
+        return []
+    # Version-like words in historical comparisons have a different meaning.
+    checks = list(labels[name])
+    rc = re.search(r"rc\d+$", package)
+    if rc and name == "docs/INSTALLATION.md":
+        checks.append((r"팀이 제공한 (rc\d+) ZIP", rc[0]))
+    errors = []
+    if package not in contents:
+        errors.append(f"{name}: missing current package version {package}")
+    for expression, expected in checks:
+        for actual in re.findall(expression, contents, flags=re.MULTILINE):
+            if actual.rstrip(".") != expected:
+                errors.append(f"{name}: installation version {actual} should be {expected}")
+    return errors
+
+
+def historical(path):
+    name = path.as_posix()
+    return (
+        name.startswith(("verification/", "docs/decisions/", "docs/RELEASE-"))
+        or name == "docs/idea-money-urgent-students.md"
+    )
+
+
+def run(*, inventory=False, write_status=False):
+    paths = (
+        subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT)
+        .decode()
+        .split("\0")
+    )
     files = sorted({ROOT / path for path in paths if path and (ROOT / path).is_file()})
     documents = [p for p in files if p.suffix.lower() == ".md"]
-    errors, fragments, headings = [], [], {}
+    current, errors = inspect_contract(ROOT, files, write_status=write_status)
+    fragments, headings = [], {}
     blocks, counts = collections.Counter(), collections.Counter()
     sh, ps = shutil.which("sh"), shutil.which("pwsh")
     shells = {key: [sh, "-n"] if sh else None for key in ("sh", "shell")}
-    shells["powershell"] = [ps, "-NoProfile", "-NonInteractive", "-Command", PS_PARSE] if ps else None
+    shells["powershell"] = (
+        [ps, "-NoProfile", "-NonInteractive", "-Command", PS_PARSE] if ps else None
+    )
+
     def check_commands(snippets, name, line_no):
         for snippet in snippets:
             example = install_examples(snippet)
             if example:
-                target, options = example
+                target, options, action = example
                 counts["installer_command_examples"] += 1
                 if not (ROOT / target).is_file():
                     errors.append(f"{name}:{line_no} missing script: {target}")
                     continue
-                for option in sorted(options - command_options(target)):
+                allowed_options, actions = command_contract(target)
+                if not historical(Path(name)) and action and actions and action not in actions:
+                    errors.append(f"{name}:{line_no} unknown {target} command: {action}")
+                for option in sorted(options - allowed_options):
                     errors.append(f"{name}:{line_no} unknown {target} option: {option}")
 
     for path in documents:
-        name = str(path.relative_to(ROOT))
+        name = path.relative_to(ROOT).as_posix()
         headings[path] = set()
         fence, content, language, start = "", [], "", 0
         for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -141,20 +204,50 @@ def run():
             errors.append(f"{name}:{line} unknown heading: {target.name}#{slug}")
     for path in files:
         rel = path.relative_to(ROOT)
-        if path.suffix == ".json" and (rel.parts[0] in {"configs", "plugins"} or "example" in path.name):
+        if path.suffix == ".json" and (
+            rel.parts[0] in {"configs", "plugins"} or "example" in path.name
+        ):
             counts["json_configuration_or_example_files"] += 1
             try:
                 json.loads(path.read_bytes())
             except ValueError as exc:
                 errors.append(f"{rel}: {exc}")
-    with (ROOT / "pyproject.toml").open("rb") as stream:
-        version = tomllib.load(stream)["project"]["version"]
-    for guide in ("README.md", "docs/INSTALLATION.md", "docs/installation/EN.md"):
-        if version not in (ROOT / guide).read_text(encoding="utf-8"):
-            errors.append(f"{guide}: missing current package version {version}")
+    if current.get("package") and current.get("published_tag"):
+        for guide in ("README.md", "docs/INSTALLATION.md", "docs/installation/EN.md"):
+            errors.extend(
+                guide_versions(
+                    guide,
+                    (ROOT / guide).read_text(encoding="utf-8"),
+                    current["package"],
+                    current["published_tag"].removeprefix("v"),
+                )
+            )
+    renderer = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/render_architecture.py"), "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    current["architecture_artifacts"] = {"verified": renderer.returncode == 0}
+    if renderer.returncode:
+        errors.append("architecture export check: " + renderer.stderr.strip())
     return {
         "ok": not errors,
         "documents": len(documents),
+        "current_contract": current,
+        **(
+            {
+                "inventory": [
+                    {
+                        "path": p.relative_to(ROOT).as_posix(),
+                        "historical": historical(p.relative_to(ROOT)),
+                    }
+                    for p in documents
+                ]
+            }
+            if inventory
+            else {}
+        ),
         **counts,
         "code_blocks": [
             {"language": k[0], "check": k[1], "count": v} for k, v in sorted(blocks.items())
@@ -164,6 +257,14 @@ def run():
 
 
 if __name__ == "__main__":
-    report = run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--inventory", action="store_true", help="Include every Markdown path in the report"
+    )
+    parser.add_argument(
+        "--write-status", action="store_true", help="Update only the marked evidence table"
+    )
+    options = parser.parse_args()
+    report = run(inventory=options.inventory, write_status=options.write_status)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     sys.exit(not report["ok"])

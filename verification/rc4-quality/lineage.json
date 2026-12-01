@@ -1,0 +1,44 @@
+{
+  "schema": "chiron.quality-lineage/1",
+  "product_commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "verification_commit": "1e36bf71ba0ea95859e25e831550b06dcc952cf2",
+  "previous_merge": {
+    "pr": 7,
+    "commit": "6903409fa349b2e2db27d47b3e1287baefa11500",
+    "merge_tree_matches_verification": true
+  },
+  "public_release_retrieval": {
+    "git_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+    "verified_files": 139,
+    "zip_sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+    "distribution": "public-synthetic",
+    "tag": "v0.3.0rc2",
+    "status": "verified"
+  },
+  "frozen_local_kit_files": {
+    "public": {
+      "chiron-antigravity-0.3.0rc4.zip": "dc508642c940d8303facae727408154fcb63503c8229cf3e5e18a268f1096b23",
+      "chiron-claude-code-0.3.0rc4.zip": "ce451a92093e061006f3e5aa3417e4a36b509cf4069fa9cfcbce66b3d416d495",
+      "chiron-claude-desktop-0.3.0rc4.mcpb": "aff0d06f128c7b35bc75f09f5a0cabc6ef29efa27446c7e9b9f909d3791a29dc",
+      "chiron-codex-marketplace-0.3.0rc4.zip": "bc3834d4aa8261d2a79a7f6bee44b5481a8c3b37b710d91d37742312dce026dc",
+      "chiron-gemini-0.3.0rc4.zip": "7a00ec9cfed7d1a2715df8363247e68ee7927c08d1051d55d37f2c248280c0e1",
+      "chiron-installer-skill-0.3.0rc4.zip": "04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88",
+      "chiron-openai-0.3.0rc4.zip": "e659b827dd5a62704381c6e1ccb73809028e41f9ee83b0b8edbb2a4fe51e3058",
+      "project-chiron-v0.3.0rc4.zip": "b33cb0e7881d1e4ef0e34a88034ff79945cab02586c4ba9f7d238efb132c5247",
+      "project_chiron-0.3.0rc4-py3-none-any.whl": "df70d382a78f7641d2f56b87257e23b49f5af8bbd0c0ed018da04bbef0f71f90"
+    },
+    "qa": {
+      "project-chiron-v0.3.0rc4.zip": "4ab2638f67e7348b4a71372b892ec66a3daa6195d47d573cbab34b63b0d13744",
+      "project_chiron-0.3.0rc4-py3-none-any.whl": "dfc56844d608eecae93dec6c4d645c60ca2c341e600a4eebae118d40c59859ef"
+    }
+  },
+  "product_regression": {
+    "scope": "unchanged product checkout on MacBook Air M1",
+    "tests": 471,
+    "passed": 469,
+    "skipped_other_os": 2,
+    "failed": 0,
+    "python": "3.14.7",
+    "mcp": "1.30.0"
+  }
+}

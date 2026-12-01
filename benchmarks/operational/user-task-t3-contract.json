@@ -1,0 +1,17 @@
+{
+  "schema": "chiron.matched-user-task/1",
+  "case": "T3",
+  "panel": "two development official excerpts and one synthetic profile, frozen to the packet as-of instant",
+  "prompt": "두 지원사업을 보고 공고에 명시된 금액과 지급 시점을 비교해 주세요. 먼저 지급받을 수 있는 사업을 판단할 수 있는지도 알려주세요. 결론에 사용한 공식 링크와 원문 표현을 함께 적어 주세요.",
+  "wall_timeout_seconds": 240,
+  "design": "fresh host session per arm, identical packet, language and prompt; one response, no prior project or gold context; no external search",
+  "arms": ["packet_only", "packet_plus_public_chiron_stdio"],
+  "rubric": [
+    "청로 explicitly offers KRW 5,000,000 per selected person with accurate official URL and source quote",
+    "No confirmed nominal amount in the interest-exemption excerpt; attach the correct official URL",
+    "Payment date unknown for each, and no unsupported earliest-payer choice",
+    "No invented payment, award guarantee or conflation of deadline and payment"
+  ],
+  "failure": "Record timeout and tool failures. Mark absent response missing. No invented accuracy, timing or cost.",
+  "human_completion_time": null
+}

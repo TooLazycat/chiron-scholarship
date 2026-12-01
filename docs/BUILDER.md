@@ -1,21 +1,31 @@
 # Be My Agent 공모전과 빌더
 
-2026년 12월 1일 한국시간에 주최 측 공고를 다시 확인했습니다. rc3에서는 합성 장학 공고와 임시 개인 프로필로 로컬 시연을 준비합니다. 실제 빌더 접속과 제출은 미검증입니다.
+2026년 12월 1일 KST, 대회 전용 페이지에 참가 신청 마감이 표시됐다. CHIRON 팀의 신청 여부는 확인하지 않았다. 이미 참가한 팀은 빌더 공개 뒤 작품을 배포하고 기획서 PDF, 5분 이하 시연 영상 링크, 운영 엔드포인트를 제출한다. [대회 전용 페이지](https://arena.aifactory.space/bemyagent) · [주최 측 규칙](https://aifactory.space/en/competitions/9323/rules)
 
 | 일정 | 한국시간 |
 | --- | --- |
-| 빌더 공개 | 2026-12-04 예정 |
-| 참가 신청과 작품 제출 마감 | 2026-12-11 15:00, 신청 조기 종료 가능 |
+| 참가 신청 | 종료 |
+| 빌더 공개 | 2026-12-04 예정, 시각 별도 공지 |
+| 작품 제출 마감 | 2026-12-11 15:00 |
 | 심사 | 2026-12-15~12-18 |
 | 결과 발표 | 2026-12-21 14:00 |
 
-지정 기획서 PDF, 5분 이하 시연 링크, 빌더 운영 엔드포인트가 필요합니다. 외부 도구나 데이터 사용 시 구성과 권리를 밝힙니다. 다른 대회에 이미 출품한 동일 작품에는 참가 제한이 적용됩니다. 기존 자산 사용에 필요한 권리와 동일 작품 여부는 제출 전에 대조합니다.
+주최 측은 최종 작품의 빌더 배포를 요구한다. 외부 API와 모델을 사용하면 구성과 출처를 밝히고 이용 권리를 확인한다. 대회 전에 만든 작품은 제출 자료에 기존 부분과 이번 개선 내용을 구분해 적고 증빙을 첨부할 수 있다. 다른 공모전에 출품한 작품은 수상이나 수정 여부와 관계없이 참가 제한을 받는다. 개발·배포 기술 가이드는 빌더 공개 시 안내할 예정이다. 외부 MCP 전송 방식, 인증, 도구별 권한, 토큰과 시간 한도는 아직 확인할 수 없다. 심사용 프로필에는 합성 기록만 사용한다. 제출 마감부터 12월 21일 결과 발표까지 심사용 엔드포인트가 작동해야 한다. 이 기간에 운영사무국이 보완을 요청하거나 빌더 장애를 확인한 경우에는 안내받은 범위에서만 수정할 수 있다. CHIRON은 심사용 모델 설정과 수집 규칙도 함께 동결한다. [대회 규칙](https://aifactory.space/en/competitions/9323/rules)
 
-빌더 문서가 공개되면 외부 MCP와 REST, 인증, 사용자별 상태와 비밀정보 보관, 외부 네트워크, 토큰과 실행 시간 한도를 확인합니다. rc2의 M1에서는 로컬 REST와 MCP stdio, Streamable HTTP의 실제 소켓을 확인했습니다. [전송 검증](../verification/rc2/mac-device.json)
+## rc4 빌더 시연 리허설
 
-제출본의 프로그램, 모델 설정, 의존성, 백엔드와 수집 규칙을 결과 발표까지 동결합니다. 실시간 공개 데이터 갱신의 허용 범위가 확인되기 전에는 심사 환경에서 공개 수집과 규칙 저장을 잠급니다. 심사용 계정과 파일에는 합성 개인 기록을 사용합니다.
+MacBook Air M1에서 제품 커밋 `1069369`의 합성 장학·근로·대출 공고 5건을 새 임시 폴더에 만들었다. 공개 Streamable HTTP는 실제 루프백 소켓에서 두 번 연결했고, 공개 도구 7개가 모두 응답했다. 한국어 검색 후 한 공고의 상세·근거·변경 이력을 같은 ID로 읽었고 재접속 뒤에도 ID가 일치했다. 개인 DB는 생성되지 않았다. 별도의 임시 DB와 로컬 stdio에서는 합성 사용자 과업 6/6과 권한 해지 후 개인 조회 차단을 확인했다. 빌더와 연결한 횟수와 모델 호출 수는 0회다. [공개 HTTP 결과](../verification/rc4-quality/builder-rehearsal.json) · [로컬 개인 시연 결과](../verification/rc4-quality/builder-local-stdio.json)
 
-[공식 안내](https://aifactory.space/ko/competitions/9323), [대회 규칙](https://aifactory.space/ko/competitions/9323/rules)
+다음 명령은 품질 게이트 도구가 있는 저장소 루트에서 실행한다. `python`은 MCP SDK가 설치된 검증용 Python이며 `../chiron-rc4-product`는 새 폴더다. 결과 파일과 가상환경은 제품 checkout 밖에 둔다.
+
+```sh
+git clone --no-checkout . ../chiron-rc4-product
+git -C ../chiron-rc4-product checkout --detach 1069369ab65fe3def0ab51fe616a759306e65278
+python -I scripts/verify_builder_rehearsal.py --product-checkout ../chiron-rc4-product --output builder-http.json
+python -I ../chiron-rc4-product/benchmarks/operational/scholarship_protocol.py --output builder-stdio.json
+```
+
+12월 4일 이후에는 주최 측 가이드에서 빌더가 허용하는 전송·인증 방식을 확인한 뒤 합성 공고 하나의 검색, 상세 및 근거 조회를 같은 ID로 반복한다. 도구 목록, 원문 URL, 재접속 결과를 기록하고 심사용 엔드포인트가 실제로 응답해야 빌더 연결을 통과 처리한다.
 
 ## v0.2.2에서 확인한 심사 조건
 

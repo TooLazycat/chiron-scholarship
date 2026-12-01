@@ -18,6 +18,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "chiron.device/1"
+RC4_SCHEMA = "chiron.device/2"
+RC4_PRODUCT = "1069369ab65fe3def0ab51fe616a759306e65278"
+RC4_MAC_LOCK = "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255"
+RC4_WHEEL = "dfc56844d608eecae93dec6c4d645c60ca2c341e600a4eebae118d40c59859ef"
 ROLES = ("mac", "desktop", "laptop", "ubuntu-vm")
 INPUTS = (
     "benchmarks/hardening_022/panel.json",
@@ -499,6 +503,19 @@ class Measurements:
             unexpected_skips=result["unexpected_skips"],
         )
 
+    def registered_pilot(self):
+        probe = Path(__file__).with_name("rc4_collection_probe.py")
+        code, payload = execute(
+            self.python if self.python.exists() else sys.executable,
+            probe,
+            ["--product", self.tree],
+            self.tree,
+            self.env,
+            timeout=150,
+        )
+        required(code == 0 and payload.get("mode") == "direct_https", "PILOT_REPORT_INVALID")
+        return payload
+
     def panel(self, name):
         output = self.work / (name + ".json")
         code, result = self.call(
@@ -569,8 +586,40 @@ class Measurements:
         }
 
 
-def plan(role):
-    return BASE + (DESKTOP if role == "desktop" else ())
+def plan(role, schema=SCHEMA):
+    pilot = ("registered_pilot",) if schema == RC4_SCHEMA and role in {"mac", "desktop"} else ()
+    return BASE + pilot + (DESKTOP if role == "desktop" else ())
+
+
+def check_native_lock(directory, lock_sha):
+    required(sha(directory / "requirements.lock") == lock_sha, "WHEELHOUSE_LOCK_MISMATCH")
+    target = directory / "target.json"
+    if target.is_file():
+        meta = json.loads(target.read_bytes())
+        matches = (
+            isinstance(meta, dict)
+            and meta.get("lock_sha256") == lock_sha
+            and meta.get("os") == platform.system()
+            and str(meta.get("architecture")).lower() == platform.machine().lower()
+            and tuple(str(meta.get("python")).split(".")[:2]) == platform.python_version_tuple()[:2]
+        )
+    else:
+        # The sealed rc4 Mac kit predates target.json. Only this measured lock/ABI is exempt.
+        matches = (
+            lock_sha == RC4_MAC_LOCK
+            and platform.system() == "Darwin"
+            and platform.machine() == "arm64"
+            and sys.implementation.cache_tag == "cpython-314"
+        )
+    required(matches, "NATIVE_WHEELHOUSE_TARGET_MISMATCH")
+
+
+def panel_prerequisite(stages, expand):
+    if not expand:
+        return {"status": "NOT_TESTED", "reason": "EXPANSION_NOT_REQUESTED"}
+    if stages["registered_pilot"]["status"] != "PASSED":
+        return {"status": "BLOCKED", "reason": "REGISTERED_PILOT_INCOMPLETE"}
+    return None
 
 
 def verdict(states):
@@ -608,9 +657,11 @@ class ReportFile:
 
 
 def verify(args, dest):
-    stages = {k: {"status": "NOT_TESTED"} for k in plan(args.role)}
+    rc4 = getattr(args, "action", None) == "run-rc4"
+    schema = RC4_SCHEMA if rc4 else SCHEMA
+    stages = {k: {"status": "NOT_TESTED"} for k in plan(args.role, schema)}
     report = {
-        "schema": SCHEMA,
+        "schema": schema,
         "role": args.role,
         "commit": args.commit,
         "started_at": now(),
@@ -621,7 +672,18 @@ def verify(args, dest):
     }
     dest.save(report)
     try:
-        report["inputs"] = pin(ROOT, args.commit)
+        if not rc4:
+            report["inputs"] = pin(ROOT, args.commit)
+        else:
+            report["quality_tools"] = {
+                name: sha(Path(__file__).with_name(name))
+                for name in ("verify_device.py", "rc4_collection_probe.py")
+            }
+            report["python_abi"] = sys.implementation.cache_tag
+            report["expansion_requested"] = args.expand
+            report["package_input"] = (
+                "recorded_qa_wheel" if args.wheel else "build_from_product_commit"
+            )
         required(os.environ.get("CHIRON_FREEZE") != "1", "VERIFICATION_FROZEN")
         host = report["host"] = machine(args.role)
         dest.save(report)
@@ -630,13 +692,28 @@ def verify(args, dest):
         )
         with tempfile.TemporaryDirectory(prefix="chiron-device-") as folder:
             work = Path(folder)
-            tree = isolated_tree(ROOT, work, args.commit)
-            required(pin(tree, args.commit) == report["inputs"], "INPUT_DIGEST_MISMATCH")
+            tree = isolated_tree(args.source if rc4 else ROOT, work, args.commit)
+            inputs = pin(tree, args.commit)
+            if rc4:
+                report["inputs"] = inputs
+                if args.role == "ubuntu-vm":
+                    required(args.msi_host_attested, "MSI_HOST_ATTESTATION_REQUIRED")
+                if args.wheelhouse:
+                    check_native_lock(args.wheelhouse, args.lock_sha256)
+            else:
+                required(inputs == report["inputs"], "INPUT_DIGEST_MISMATCH")
             checks = Measurements(args, work, tree)
-            for stage in plan(args.role):
+            for stage in stages:
                 tick = time.monotonic()
                 checks.bootstrap_only = stages["install"]["status"] == "FAILED"
-                if stage in BASE[1:] and stages["install"]["status"] != "PASSED":
+                prerequisite = (
+                    panel_prerequisite(stages, args.expand)
+                    if rc4 and stage.startswith("direct_")
+                    else None
+                )
+                if prerequisite:
+                    stages[stage] = prerequisite
+                elif stage in BASE[1:] and stages["install"]["status"] != "PASSED":
                     stages[stage] = {"status": "BLOCKED", "reason": "INSTALL_REQUIRED"}
                 else:
                     try:
@@ -645,6 +722,8 @@ def verify(args, dest):
                         else:
                             value = getattr(checks, stage)()
                         required(value.get("status") in STATUSES, "INVALID_STAGE_STATUS")
+                        if rc4 and stage == "regression_suite" and value.get("ran") != 471:
+                            value.update(status="FAILED", reason="RC4_SUITE_COUNT_MISMATCH")
                         stages[stage] = value
                         if checks.bootstrap_only:
                             stages[stage]["interpreter"] = "bootstrap_after_install_failure"
@@ -661,7 +740,13 @@ def verify(args, dest):
                 stages[stage]["seconds"] = round(time.monotonic() - tick, 3)
                 print(f"{stage}: {stages[stage]['status']}", file=sys.stderr, flush=True)
                 dest.save(report)
-        report["status"] = verdict([it["status"] for it in stages.values()])
+        report["status"] = verdict(
+            [
+                it["status"]
+                for it in stages.values()
+                if it.get("reason") != "EXPANSION_NOT_REQUESTED"
+            ]
+        )
         if host["hardware_match"] == "UNVERIFIED" and report["status"] == "PASSED":
             report.update(status="PARTIAL", reason="DEVICE_MODEL_UNCONFIRMED")
     except (CheckError, OSError, ValueError, subprocess.SubprocessError) as exc:
@@ -675,12 +760,12 @@ def verify(args, dest):
 
 
 def compare(files):
-    devices, commit, inputs, wheels = {}, None, None, set()
+    devices, commit, inputs, wheels, schema, quality_tools = {}, None, None, set(), None, None
     for path in files:
         report = json.loads(path.read_bytes())
         role, stages = report.get("role"), report.get("stages")
         required(
-            report.get("schema") == SCHEMA
+            report.get("schema") in {SCHEMA, RC4_SCHEMA}
             and role in ROLES
             and role not in devices
             and report.get("status") in STATUSES
@@ -697,6 +782,19 @@ def compare(files):
             ),
             "REPORT_HAS_NO_VERIFIED_PIN",
         )
+        schema = schema or report["schema"]
+        required(report["schema"] == schema, "DIFFERENT_DEVICE_REPORT_SCHEMAS")
+        if schema == RC4_SCHEMA:
+            scripts = report.get("quality_tools")
+            required(
+                report["commit"] == RC4_PRODUCT
+                and isinstance(scripts, dict)
+                and set(scripts) == {"verify_device.py", "rc4_collection_probe.py"}
+                and all(re.fullmatch(r"[a-f0-9]{64}", d) for d in scripts.values())
+                and (quality_tools is None or scripts == quality_tools),
+                "DIFFERENT_QUALITY_TOOLS",
+            )
+            quality_tools = scripts
         commit = commit or report["commit"]
         inputs = inputs or report["inputs"]
         required(
@@ -704,7 +802,7 @@ def compare(files):
         )
         required(
             isinstance(stages, dict)
-            and set(stages) == set(plan(role))
+            and set(stages) == set(plan(role, schema))
             and all(isinstance(x, dict) and x.get("status") in STATUSES for x in stages.values()),
             "INCOMPLETE_STAGE_RECORD",
         )
@@ -713,7 +811,17 @@ def compare(files):
             required(
                 host.get("os_matches") is True
                 and host.get("hardware_match") in {"MATCH", "GUEST_VERIFIED_HOST_OPERATOR_ATTESTED"}
-                and all(x["status"] == "PASSED" for x in stages.values()),
+                and all(
+                    x["status"] == "PASSED"
+                    or (
+                        schema == RC4_SCHEMA
+                        and stage.startswith("direct_")
+                        and report.get("expansion_requested") is False
+                        and x.get("status") == "NOT_TESTED"
+                        and x.get("reason") == "EXPANSION_NOT_REQUESTED"
+                    )
+                    for stage, x in stages.items()
+                ),
                 "UNSUPPORTED_PASS",
             )
         if stages["install"]["status"] == "PASSED":
@@ -753,14 +861,36 @@ def main(argv=None):
     run.add_argument("--wheelhouse", type=Path)
     run.add_argument("--lock-sha256")
     run.add_argument("--soak-hours", type=int, choices=range(1, 25), metavar="1..24")
+    rc4 = commands.add_parser("run-rc4", help="Fresh snapshot of the frozen rc4 product")
+    rc4.add_argument(
+        "--source",
+        type=Path,
+        default=ROOT,
+        help="Local Git clone (or device kit source.git) containing the frozen product",
+    )
+    rc4.add_argument("--role", required=True, choices=ROLES)
+    rc4.add_argument("--wheel", type=Path, help="Optional original rc4 development QA wheel")
+    rc4.add_argument("--wheelhouse", type=Path)
+    rc4.add_argument("--lock-sha256")
+    rc4.add_argument("--expand", action="store_true", help="Desktop panels after a complete pilot")
+    rc4.add_argument(
+        "--msi-host-attested", action="store_true", help="Owner verified this VM runs on PS63"
+    )
+    rc4.add_argument("--soak-hours", type=int, choices=range(1, 25), metavar="1..24")
     merge = commands.add_parser("compare")
     merge.add_argument("reports", type=Path, nargs="+")
-    for cmd in (run, merge):
+    for cmd in (run, rc4, merge):
         cmd.add_argument(
             "--output", type=Path, required=True, help="New JSON path outside checkout"
         )
     args = parser.parse_args(argv)
-    if args.action == "run":
+    if args.action == "run-rc4":
+        args.commit = RC4_PRODUCT
+        args.source = args.source.expanduser().resolve(strict=True)
+        args.wheel_sha256 = RC4_WHEEL if args.wheel else None
+        if args.expand and args.role != "desktop":
+            parser.error("--expand is available on the Windows desktop")
+    if args.action in {"run", "run-rc4"}:
         if bool(args.wheel) != bool(args.wheel_sha256) or bool(args.wheelhouse) != bool(
             args.lock_sha256
         ):

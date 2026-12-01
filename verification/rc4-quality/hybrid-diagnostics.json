@@ -1,0 +1,221 @@
+{
+  "schema": "chiron.rc4-hybrid-contribution/1",
+  "product": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "new_model_calls": 0,
+  "synthetic_development": {
+    "source": "authored synthetic notices",
+    "model": "GPT-6 (Codex Work; routed build unexposed)",
+    "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+    "recording_sha256": "cb4d4457e0c1a945008b14c1357ec4497a67d5ec8366fa4c6e24b0b521c08a38",
+    "cases": {
+      "dev-synthetic-either": {
+        "segments": 1,
+        "trigger": false,
+        "trigger_reasons": [],
+        "blockers": [],
+        "standalone_model_returned_eligibility": true,
+        "model_proposal_claims": 1,
+        "review": "SUPPLEMENT_NOT_REQUESTED",
+        "changed_fields": [],
+        "changed_decisions": 0
+      },
+      "dev-synthetic-credits": {
+        "segments": 1,
+        "trigger": false,
+        "trigger_reasons": [],
+        "blockers": [],
+        "standalone_model_returned_eligibility": true,
+        "model_proposal_claims": 1,
+        "review": "SUPPLEMENT_NOT_REQUESTED",
+        "changed_fields": [],
+        "changed_decisions": 0
+      },
+      "dev-synthetic-or-income": {
+        "segments": 1,
+        "trigger": false,
+        "trigger_reasons": [],
+        "blockers": [],
+        "standalone_model_returned_eligibility": true,
+        "model_proposal_claims": 1,
+        "review": "SUPPLEMENT_NOT_REQUESTED",
+        "changed_fields": [],
+        "changed_decisions": 0
+      },
+      "dev-synthetic-work": {
+        "segments": 1,
+        "trigger": true,
+        "trigger_reasons": [
+          "ATTACHMENT_LISTED"
+        ],
+        "blockers": [],
+        "standalone_model_returned_eligibility": true,
+        "model_proposal_claims": 1,
+        "review": "CORROBORATED",
+        "changed_fields": [],
+        "changed_decisions": 0
+      }
+    },
+    "historical_model_batch_predictions": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null,
+    "eligibility_excerpt_strict": {
+      "rules": {
+        "applicable": 4,
+        "returned": 4,
+        "correct": 4,
+        "applicable_returned": 4,
+        "matching_evidence": 4
+      },
+      "llm": {
+        "applicable": 4,
+        "returned": 4,
+        "correct": 4,
+        "applicable_returned": 4,
+        "matching_evidence": 4
+      },
+      "hybrid": {
+        "applicable": 4,
+        "returned": 4,
+        "correct": 4,
+        "applicable_returned": 4,
+        "matching_evidence": 4
+      }
+    },
+    "decisions": {
+      "rules": {
+        "cases": 12,
+        "correct": 12,
+        "false_eligible": 0,
+        "eligible_expected": 0,
+        "eligible_missed": 0
+      },
+      "llm": {
+        "cases": 12,
+        "correct": 12,
+        "false_eligible": 0,
+        "eligible_expected": 0,
+        "eligible_missed": 0
+      },
+      "hybrid": {
+        "cases": 12,
+        "correct": 12,
+        "false_eligible": 0,
+        "eligible_expected": 0,
+        "eligible_missed": 0
+      }
+    }
+  },
+  "observed_development": {
+    "source": "contact-redacted Inha MCP development replay; ascending notice ID, first two of eleven",
+    "model": "GPT-6 (Codex Work; routed build unexposed)",
+    "input_sha256": "7a867690f882fdddf068e721c5ad74aae8cf4d26ce3243fd58031c0fbc4511fd",
+    "recording_sha256": "1f3282dedcfb2ab560b56f588c7ee62151cab64197da807442476b84dbcb8281",
+    "cases": {
+      "inha-scholarship:46108": {
+        "segments": 0,
+        "trigger": false,
+        "trigger_reasons": [],
+        "blockers": [
+          "REQUIRED_EXCERPT_UNAVAILABLE",
+          "UNBOUND_SOURCE_SEGMENT"
+        ],
+        "standalone_model_returned_eligibility": true,
+        "model_proposal_claims": 0,
+        "review": "SUPPLEMENT_NOT_REQUESTED",
+        "changed_fields": [],
+        "changed_decisions": 0
+      },
+      "inha-scholarship:46077": {
+        "segments": 0,
+        "trigger": false,
+        "trigger_reasons": [],
+        "blockers": [
+          "REQUIRED_EXCERPT_UNAVAILABLE",
+          "UNBOUND_SOURCE_SEGMENT"
+        ],
+        "standalone_model_returned_eligibility": true,
+        "model_proposal_claims": 0,
+        "review": "SUPPLEMENT_NOT_REQUESTED",
+        "changed_fields": [],
+        "changed_decisions": 0
+      }
+    },
+    "historical_model_batch_predictions": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null,
+    "eligibility_excerpt_strict": {
+      "rules": {
+        "applicable": 2,
+        "returned": 2,
+        "correct": 0,
+        "applicable_returned": 2,
+        "matching_evidence": 0
+      },
+      "llm": {
+        "applicable": 2,
+        "returned": 2,
+        "correct": 0,
+        "applicable_returned": 2,
+        "matching_evidence": 0
+      },
+      "hybrid": {
+        "applicable": 2,
+        "returned": 2,
+        "correct": 0,
+        "applicable_returned": 2,
+        "matching_evidence": 0
+      }
+    },
+    "decisions": {
+      "rules": {},
+      "llm": {},
+      "hybrid": {}
+    }
+  },
+  "forced_verifier_controls": [
+    {
+      "control": "unaltered_attachment_claim",
+      "development_notice": "dev-synthetic-work",
+      "production_would_request": true,
+      "status": "CORROBORATED",
+      "requirements_complete": false
+    },
+    {
+      "control": "wrong_status_on_exact_quote",
+      "development_notice": "dev-synthetic-work",
+      "production_would_request": true,
+      "status": "CONFLICTING_EVIDENCE",
+      "requirements_complete": false
+    },
+    {
+      "control": "scope_reassigned_on_exact_quote",
+      "development_notice": "dev-synthetic-work",
+      "production_would_request": true,
+      "status": "INVALID_EVIDENCE",
+      "requirements_complete": null
+    },
+    {
+      "control": "missing_required_attachment_clause",
+      "development_notice": "dev-synthetic-work",
+      "production_would_request": true,
+      "status": "NEEDS_VERIFICATION",
+      "requirements_complete": false
+    },
+    {
+      "control": "equivalent_or_in_reverse_order",
+      "development_notice": "dev-synthetic-either",
+      "production_would_request": false,
+      "status": "CORROBORATED",
+      "requirements_complete": false
+    },
+    {
+      "control": "one_alternative_omitted",
+      "development_notice": "dev-synthetic-or-income",
+      "production_would_request": false,
+      "status": "CONFLICTING_EVIDENCE",
+      "requirements_complete": false
+    }
+  ]
+}

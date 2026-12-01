@@ -1,0 +1,76 @@
+{
+  "schema": "chiron.scholarship-gold/1",
+  "partition": "synthetic",
+  "cases": [
+    {
+      "id": "gate-living",
+      "official_url": "https://example.edu/gate/living",
+      "fields": {
+        "eligibility": {
+          "value": "재학생 또는 휴학생",
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "enrolled"
+              },
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          },
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "ELIGIBLE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "gate-labour",
+      "official_url": "https://example.edu/gate/labour",
+      "fields": {
+        "eligibility": {
+          "value": "재학생",
+          "quote": "지원 자격: 재학생",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "지원 자격: 재학생",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "INELIGIBLE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "gate-conflict",
+      "official_url": "https://example.edu/gate/foundation",
+      "fields": {},
+      "decisions": {
+        "student": "CONFLICTING_EVIDENCE",
+        "leave": "CONFLICTING_EVIDENCE",
+        "graduate": "CONFLICTING_EVIDENCE",
+        "unspecified": "CONFLICTING_EVIDENCE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "chiron.scholarship-predictions/1",
+  "mode": "captured_body_replay",
+  "method": "llm",
+  "model_calls": 1,
+  "model_recording": {
+    "provenance": "host_model",
+    "model": "GPT-6 (Codex Work; routed build unexposed)",
+    "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+    "settings": {
+      "host": "ChatGPT Work, model-authored tool session",
+      "source_scope": "frozen supplied documents and identical attachment text",
+      "repetitions": 1,
+      "sampling_parameters": null,
+      "routed_model_snapshot": null
+    },
+    "usage": {
+      "model_calls": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null
+    }
+  },
+  "attachment_replay": null,
+  "elapsed_seconds": 0.001164,
+  "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "working_engine_changes": false,
+  "records": {
+    "gate-living": {
+      "official_url": "https://example.edu/gate/living",
+      "fields": {
+        "eligibility": {
+          "value": "재학생 또는 휴학생",
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "url": "https://example.edu/gate/living",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "enrolled"
+              },
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          },
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "url": "https://example.edu/gate/living",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "ELIGIBLE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "NEEDS_VERIFICATION"
+      },
+      "attachments": {}
+    },
+    "gate-labour": {
+      "official_url": "https://example.edu/gate/labour",
+      "fields": {
+        "eligibility": {
+          "value": "재학생",
+          "quote": "지원 자격: 재학생",
+          "url": "https://example.edu/gate/labour",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "지원 자격: 재학생",
+          "url": "https://example.edu/gate/labour",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "INELIGIBLE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "NEEDS_VERIFICATION"
+      },
+      "attachments": {}
+    },
+    "gate-conflict": {
+      "official_url": "https://example.edu/gate/foundation",
+      "fields": {},
+      "decisions": {
+        "student": "CONFLICTING_EVIDENCE",
+        "leave": "CONFLICTING_EVIDENCE",
+        "graduate": "CONFLICTING_EVIDENCE",
+        "unspecified": "CONFLICTING_EVIDENCE"
+      },
+      "attachments": {
+        "https://example.edu/gate/foundation/qualifications.txt": "qualifications.txt"
+      }
+    }
+  },
+  "experiment_id": "rc4-gate-supplement",
+  "run": {
+    "recorded_at_utc": "2026-12-01T14:13:20.033765+00:00",
+    "os": "Darwin",
+    "os_version": "27.2.0",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "tool_revision": "6903409fa349b2e2db27d47b3e1287baefa11500",
+    "tool_sha256": {
+      "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+      "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+    },
+    "settings_sha256": "9a123d65def5df8741474b76e323b65cbf64ac6d86b4509f5ff47cf2c58eb9f2",
+    "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+    "model_cost_usd": null,
+    "model_input_tokens": null,
+    "model_output_tokens": null
+  },
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "recording_sha256": "49577d0e2e824193c857e412f745767921de6f6cfbf7283feb4e769d6ca8862b",
+  "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9"
+}

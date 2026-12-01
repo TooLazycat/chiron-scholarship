@@ -1,0 +1,31 @@
+{
+  "schema": "chiron.builder-rehearsal/1",
+  "product_commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "observed_at": "2026-12-01T14:10:45.737674+00:00",
+  "fixture_source": "fixture:campus-support",
+  "synthetic_records": 5,
+  "private_db_created": false,
+  "http": {
+    "status": "PASSED",
+    "scope": "tcp_loopback",
+    "graceful_shutdown": true,
+    "protocol_version": "2025-11-25",
+    "server_version": "0.3.0rc4",
+    "tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "initialized_clients": 2,
+    "stateless": true,
+    "same_notice_after_reconnect": true,
+    "unicode_matches_in_first_page": 1,
+    "stored_unique_opportunities": 5
+  },
+  "builder_connection": "NOT_TESTED",
+  "model_turns": 0
+}

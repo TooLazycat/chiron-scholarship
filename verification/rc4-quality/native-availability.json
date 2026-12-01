@@ -1,0 +1,53 @@
+{
+  "schema": "chiron.native-availability/1",
+  "product_commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "observed_at": "2026-12-01T14:12:13.706493+00:00",
+  "environment": "macOS 27.2.1 arm64, MacBook Air M1",
+  "model_turns": 0,
+  "existing_client_settings_modified": false,
+  "native_matrix": "native-matrix.json",
+  "products": {
+    "codex": {
+      "version": "0.171.0",
+      "login_status": "authenticated_via_chatgpt",
+      "native_rpc": "native-codex-mac.json",
+      "host_get_usage_limits_error_code": -32000,
+      "native_subscription_rpc_initialize": "process_exited_before_reply",
+      "included_capacity_verified": false,
+      "l4_attempt": "BLOCKED"
+    },
+    "chatgpt_desktop": {
+      "version": "26.1120.50957",
+      "observed_surface": "active ChatGPT Work tool inventory",
+      "chiron_tool_exposed": false,
+      "l4_attempt": "BLOCKED"
+    },
+    "claude_desktop": {
+      "version": "6.28899.6",
+      "observed_surface": "new chat, plugins menu search by name",
+      "chiron_plugin_search_results": 0,
+      "configured_chiron_local_mcp_server": false,
+      "isolated_authenticated_desktop_profile_verified": false,
+      "l4_attempt": "BLOCKED",
+      "next_step": "On a dedicated test OS account or machine, sign in with an authorized account, install the RC4 public MCPB, then run the public search and evidence scenario."
+    },
+    "claude_code": {
+      "l3_receipt": "native-claude-mac.json",
+      "l4_attempt": "BLOCKED"
+    },
+    "antigravity_cli": {
+      "version": "1.4.12",
+      "preflight": "antigravity-mac.json",
+      "l4_attempt": "BLOCKED"
+    },
+    "gemini_cli": {
+      "l3_receipt": "native-gemini-mac.json",
+      "l4_attempt": "BLOCKED"
+    }
+  },
+  "historical_work_terminal_model_tool_selection": {
+    "successful_observations": 1,
+    "native_app_matrix_member": false,
+    "source": "../v030rc4/README.md"
+  }
+}

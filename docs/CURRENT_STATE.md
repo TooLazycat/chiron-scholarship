@@ -1,5 +1,23 @@
 # CHIRON 현재 상태와 착수 조사
 
+<!-- chiron:verified-state:start -->
+## 검증 기록에서 읽은 현재 상태
+
+| 항목 | 관측값 |
+|---|---|
+| 현재 소스 패키지 | `0.3.0rc4` |
+| 공개 배포 | [v0.3.0rc2](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2) |
+| 검증한 제품 | `0.3.0rc4`, `1069369ab65fe3def0ab51fe616a759306e65278` |
+| Mac 회귀 시험 | 471개 중 469개 통과, 2개 생략, 실패 0개 |
+| 복원된 공고 | ID와 대표 URL 218쌍 |
+| 실제 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
+| 네이티브 Codex Mac | L3 PASSED, L4 NOT_TESTED |
+| 인하대 장학 개발 자료 | 게시일 포함 마감 11/11, VERIFIED 3건, PARTIAL 8건. 본문만으로 7/11 |
+| M01~M17 명세 전체의 판정 | 부분 구현 17개 |
+
+[Mac 실측](../verification/v030rc4/mac-device.json), [Codex](../verification/v030rc4/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v030rc4/distribution.json)
+<!-- chiron:verified-state:end -->
+
 ## rc4 개발 후보
 
 학생이 확인할 수 있는 변화는 정정 전 자격에 의한 오판 수정, 마감 판단, 동시 신청과 수혜 구분, 확인된 경험 검색입니다. [후보 보고서](RELEASE-0.3.0rc4.md), [구현 상태표](modules/rc4-implementation-audit.md)

@@ -1,0 +1,77 @@
+{
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "notices": [
+    {
+      "id": "gate-living",
+      "title": "[합성] 생활비 모집",
+      "official_url": "https://example.edu/gate/living",
+      "body": "[합성] 생활비 모집\n지원 자격: 재학생 또는 휴학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+      "attachments": [],
+      "task_sha256": "224e9375222b9e5542cb0a890f5abe4d3d22c60ffdbd0c99be5fda2b074b5c59",
+      "segments": [
+        {
+          "segment_id": "fc1df7ab3bc91b3dc6518b69",
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "locator": "text line 2",
+          "url": "https://example.edu/gate/living",
+          "role": "required",
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "gate-labour",
+      "title": "[합성] 교내 행정 근로",
+      "official_url": "https://example.edu/gate/labour",
+      "body": "[합성] 교내 행정 근로\n지원 자격: 재학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+      "attachments": [],
+      "task_sha256": "ae52fcf56426b809ab7c7bba6f4c714fe2166c04ff0ad67a85423b000fbd8385",
+      "segments": [
+        {
+          "segment_id": "6e80e69cf637fc1f38e36ea9",
+          "quote": "지원 자격: 재학생",
+          "locator": "text line 2",
+          "url": "https://example.edu/gate/labour",
+          "role": "required",
+          "program": null
+        }
+      ]
+    },
+    {
+      "id": "gate-conflict",
+      "title": "[합성] 지역재단 공고",
+      "official_url": "https://example.edu/gate/foundation",
+      "body": "<html><head><title>[합성] 지역재단 공고</title></head><body><h1>[합성] 지역재단 공고</h1><p>지원 자격: 재학생만 지원 가능</p><p>본문과 첨부는 같은 날짜에 공고되었으며 같은 장학사업에 적용됩니다.</p><a href=\"https://example.edu/gate/foundation/qualifications.txt\">qualifications.txt</a></body></html>",
+      "attachments": [
+        {
+          "filename": "qualifications.txt",
+          "url": "https://example.edu/gate/foundation/qualifications.txt",
+          "lines": [
+            {
+              "locator": "text line 1",
+              "text": "지역재단 장학사업 자격 안내"
+            },
+            {
+              "locator": "text line 2",
+              "text": "지원 자격: 휴학생만 지원 가능"
+            }
+          ]
+        }
+      ],
+      "task_sha256": "64c9158aabe56727f1c4e896f6f1b198ce07a0e11e7c78349d977a341d8670b7",
+      "segments": []
+    }
+  ],
+  "synthetic_profiles": {
+    "student": {
+      "enrollment": "enrolled"
+    },
+    "leave": {
+      "enrollment": "leave"
+    },
+    "graduate": {
+      "enrollment": "graduated"
+    },
+    "unspecified": {}
+  }
+}

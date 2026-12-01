@@ -11,12 +11,14 @@ import zipfile
 from pathlib import Path
 
 if __package__:
+    from .verify_device import RC4_PRODUCT
     from .verify_release import MANIFEST, PREFIX, verify
 else:
+    from verify_device import RC4_PRODUCT
     from verify_release import MANIFEST, PREFIX, verify
 
 ROOT = Path(__file__).resolve().parents[1]
-BRANCH = "verify/v0.2.2rc2-collection"
+BRANCH = "verify/frozen-product"
 KIT = "macos-arm64-cp314"
 
 
@@ -88,8 +90,18 @@ def package(release, expected, target):
                 if lock in files
                 else None,
             }
+            if commit == RC4_PRODUCT:
+                tools = ("scripts/verify_device.py", "scripts/rc4_collection_probe.py")
+                for tool in tools:
+                    files["quality/" + tool] = (ROOT / tool).read_bytes()
+                receipt["quality_tools"] = {
+                    Path(tool).name: hashlib.sha256(files["quality/" + tool]).hexdigest()
+                    for tool in tools
+                }
+                files["START-HERE.md"] = (ROOT / "docs/DEVICE-VERIFICATION.md").read_bytes()
+            else:
+                files["START-HERE.md"] = src.read(PREFIX + "docs/DEVICE-VERIFICATION.md")
             files["DEVICE-KIT.json"] = (json.dumps(receipt, indent=2) + "\n").encode()
-            files["START-HERE.md"] = src.read(PREFIX + "docs/DEVICE-VERIFICATION.md")
         for entry in folder.rglob("*"):
             if entry.is_file():
                 files[entry.relative_to(stage).as_posix()] = entry.read_bytes()

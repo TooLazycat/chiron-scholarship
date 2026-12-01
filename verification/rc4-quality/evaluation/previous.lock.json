@@ -1,0 +1,42 @@
+{
+  "schema": "chiron.rc4-independent-gate/1",
+  "experiment_id": "rc4-gate-previous",
+  "partition": "synthetic",
+  "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+  "packet_sha256": "9fed970bc1135a3d9e34cab46ab2627c0f20c46493c72910e2dd64958b526390",
+  "custodian_gold_sha256": "686bf1cbf6fef6a16c7794b4e2190bc48a7587e275223301fbf7ac4ea5336c93",
+  "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+  "model_control": {
+    "model": "GPT-6 (Codex Work; routed build unexposed)",
+    "settings": {
+      "host": "ChatGPT Work, model-authored tool session",
+      "source_scope": "frozen supplied documents and identical attachment text",
+      "repetitions": 1,
+      "sampling_parameters": null,
+      "routed_model_snapshot": null
+    }
+  },
+  "products": {
+    "3a542a6292ec788a05c3b5a1be05a11e50616dc4": "9b6bc4fcea9caaae554b389a3d30f4e51be8b74828a96bfab30cf9c28f155e13",
+    "1069369ab65fe3def0ab51fe616a759306e65278": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9"
+  },
+  "scorer": {
+    "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+    "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "rc4_gate.py": "b648f9c09b0577632800195672631496b4a5a0f6f3ebb92b3d2f768fbc8cd3c7",
+    "rc4_measures.py": "a21f63f139428b1ca46b61842845282f12aaa52a42338ea21ba3692629862124",
+    "gold.schema.json": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+    "prepare_host_packet.py": "3f3779c8b9f061445f9c63b78a804290d751381e648c6124ddf538f4e822348a"
+  },
+  "cohort": {
+    "notices": 4,
+    "attachment_files": 1,
+    "profiles": 3
+  },
+  "required_classes": [
+    "CONFLICTING_EVIDENCE",
+    "ELIGIBLE",
+    "INELIGIBLE",
+    "NEEDS_VERIFICATION"
+  ]
+}

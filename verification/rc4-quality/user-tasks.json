@@ -1,0 +1,246 @@
+{
+  "schema": "chiron.rc4-user-task-rehearsal/1",
+  "product_commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "checked_at_utc": "2026-12-01T14:14:50.787560+00:00",
+  "as_of": "2026-12-01T12:57:04+00:00",
+  "packet_sha256": "c0bee7505315ede534641efea0233e071ecf48863ccb142bae6647a8c495c158",
+  "level": "L2",
+  "source_mode": "stored excerpts and isolated synthetic fixtures",
+  "direct_https": 0,
+  "model_calls": 0,
+  "human_participants": 0,
+  "human_task_time": null,
+  "general_ai_arm": "NOT_TESTED",
+  "total": 7,
+  "passed": 7,
+  "panels": {
+    "official": {
+      "tasks": {
+        "T3": {
+          "passed": true,
+          "checks": {
+            "one_explicit_amount": true,
+            "official_quote": true,
+            "both_payment_dates_unknown": true
+          },
+          "observed": {
+            "quoted_amounts": [
+              "1인 5,000,000원"
+            ],
+            "payment_dates": [
+              null,
+              null
+            ]
+          }
+        },
+        "T5": {
+          "passed": true,
+          "checks": {
+            "both_undecided": true,
+            "both_sources_linked": true,
+            "both_partial": true
+          },
+          "observed": {
+            "notices": [
+              {
+                "url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+                "decision": "NEEDS_VERIFICATION",
+                "eligibility_excerpt": "대출 을 받은 정규등록 재학생",
+                "source_status": "PARTIAL",
+                "structured_missing_conditions": 0
+              },
+              {
+                "url": "https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do",
+                "decision": "NEEDS_VERIFICATION",
+                "eligibility_excerpt": "이공계 전공 예비 3, 4학년 (휴학생 제외)",
+                "source_status": "PARTIAL",
+                "structured_missing_conditions": 0
+              }
+            ]
+          }
+        }
+      },
+      "calls": [
+        {
+          "name": "update_scholarship_profile",
+          "elapsed_ms": 10.702
+        },
+        {
+          "name": "check_opportunity_eligibility",
+          "elapsed_ms": 5.722
+        },
+        {
+          "name": "check_opportunity_eligibility",
+          "elapsed_ms": 5.74
+        },
+        {
+          "name": "get_opportunity_evidence",
+          "elapsed_ms": 3.863
+        },
+        {
+          "name": "get_opportunity_evidence",
+          "elapsed_ms": 3.737
+        }
+      ]
+    },
+    "synthetic": {
+      "tasks": {
+        "T1": {
+          "passed": true,
+          "checks": {
+            "eligible_window": true,
+            "excluded_separate": true,
+            "selection_not_guaranteed": true,
+            "stated_one_time_grant": true,
+            "scheduled_payout": true
+          },
+          "observed": {
+            "group_counts": {
+              "eligible": 1,
+              "excluded": 1,
+              "needs_verification": 1
+            }
+          }
+        },
+        "T2": {
+          "passed": true,
+          "checks": {
+            "positive": true,
+            "original_clause": true,
+            "nested_alternative": true
+          },
+          "observed": {
+            "decision": "ELIGIBLE",
+            "rule": {
+              "conditions": [
+                {
+                  "kind": "enrollment",
+                  "value": "enrolled"
+                },
+                {
+                  "kind": "gpa",
+                  "op": "gte",
+                  "period": "previous_term",
+                  "scale": "4.5",
+                  "value": "3.0"
+                },
+                {
+                  "kind": "credits",
+                  "op": "gte",
+                  "period": "previous_term",
+                  "value": 12
+                },
+                {
+                  "conditions": [
+                    {
+                      "kind": "aid_bracket",
+                      "op": "lte",
+                      "term": "2027-1",
+                      "value": 5
+                    },
+                    {
+                      "kind": "multichild",
+                      "value": true
+                    }
+                  ],
+                  "operator": "any"
+                }
+              ],
+              "operator": "all"
+            }
+          }
+        },
+        "T4": {
+          "passed": true,
+          "checks": {
+            "apply_together": true,
+            "cannot_receive_both": true,
+            "no_sum": true
+          },
+          "observed": {
+            "simultaneous_applications": "compatible",
+            "simultaneous_awards": "incompatible"
+          }
+        },
+        "T6": {
+          "passed": true,
+          "checks": {
+            "both_documents": true,
+            "time_reserved": true,
+            "within_slot": true,
+            "time_basis": true
+          },
+          "observed": {
+            "documents": "재학증명서 및 학업계획서",
+            "proposals": [
+              {
+                "name": "재학증명서 준비",
+                "minutes": 20,
+                "basis": "confirmed",
+                "start": "2026-12-02T05:50:00+00:00",
+                "end": "2026-12-02T06:10:00+00:00"
+              },
+              {
+                "name": "학업계획서 초안",
+                "minutes": 50,
+                "basis": "estimate",
+                "start": "2026-12-02T06:10:00+00:00",
+                "end": "2026-12-02T07:00:00+00:00"
+              }
+            ]
+          }
+        },
+        "T7": {
+          "passed": true,
+          "checks": {
+            "one_confirmed_fact": true,
+            "within_500": true,
+            "user_review": true
+          },
+          "observed": {
+            "draft_length": 48,
+            "state": "ready_for_review"
+          }
+        }
+      },
+      "calls": [
+        {
+          "name": "update_scholarship_profile",
+          "elapsed_ms": 11.021
+        },
+        {
+          "name": "find_scholarships",
+          "elapsed_ms": 10.884
+        },
+        {
+          "name": "check_opportunity_eligibility",
+          "elapsed_ms": 7.632
+        },
+        {
+          "name": "get_opportunity_evidence",
+          "elapsed_ms": 6.093
+        },
+        {
+          "name": "find_scholarships",
+          "elapsed_ms": 12.733
+        },
+        {
+          "name": "get_application_context",
+          "elapsed_ms": 7.673
+        },
+        {
+          "name": "get_application_status",
+          "elapsed_ms": 8.147
+        },
+        {
+          "name": "save_experience",
+          "elapsed_ms": 4.396
+        },
+        {
+          "name": "prepare_application",
+          "elapsed_ms": 6.938
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "synthetic development, fresh host batch",
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+  "packet_sha256": "899a920e6e693f6212af4d82e8a7944cf210c80a7c9ed69bd4c582769608cce9",
+  "response_sha256": "201227ae42c6efaf32817c3851c6f88a7575c4431d8ced025bcc71edcccfe528",
+  "model": "GPT-6 (Codex Work; routed build unexposed)",
+  "blinding": "host model given only frozen prompt and synthetic input packet; no reference or other prediction",
+  "captured_epoch_ns": [
+    1796133987931545000,
+    1796134012535747000
+  ],
+  "elapsed_seconds": 24.604,
+  "batch_model_answers": 1,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "external_paid_api_calls": 0
+}

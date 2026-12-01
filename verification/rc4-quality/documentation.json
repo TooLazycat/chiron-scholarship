@@ -1,0 +1,520 @@
+{
+  "ok": true,
+  "documents": 99,
+  "current_contract": {
+    "package": "0.3.0rc4",
+    "tested_product": "1069369ab65fe3def0ab51fe616a759306e65278",
+    "tested_version": "0.3.0rc4",
+    "published_tag": "v0.3.0rc2",
+    "public_tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "engines": {
+      "M01": "부분 구현",
+      "M02": "부분 구현",
+      "M03": "부분 구현",
+      "M04": "부분 구현",
+      "M05": "부분 구현",
+      "M06": "부분 구현",
+      "M07": "부분 구현",
+      "M08": "부분 구현",
+      "M09": "부분 구현",
+      "M10": "부분 구현",
+      "M11": "부분 구현",
+      "M12": "부분 구현",
+      "M13": "부분 구현",
+      "M14": "부분 구현",
+      "M15": "부분 구현",
+      "M16": "부분 구현",
+      "M17": "부분 구현"
+    },
+    "regression": {
+      "ran": 471,
+      "passed": 469,
+      "skipped": 2,
+      "failures": []
+    },
+    "public_identity": {
+      "records": 218,
+      "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8"
+    },
+    "native_codex": {
+      "l3": "PASSED",
+      "l4": "NOT_TESTED"
+    },
+    "development_deadline": {
+      "body_only": {
+        "applicable": 11,
+        "uncontested": 7,
+        "correct": 7
+      },
+      "with_posted_date": {
+        "applicable": 11,
+        "uncontested": 11,
+        "correct": 11
+      },
+      "verification_levels": {
+        "PARTIAL": 8,
+        "VERIFIED": 3
+      }
+    },
+    "schema_files": [
+      "benchmarks/scholarship/gold.schema.json",
+      "benchmarks/scholarship/proposal.schema.json",
+      "docs/modules/local-memory.schema.json"
+    ],
+    "schema_references": {
+      "local": 13
+    },
+    "architecture_artifacts": {
+      "verified": true
+    }
+  },
+  "inventory": [
+    {
+      "path": ".github/workflows/README.md",
+      "historical": false
+    },
+    {
+      "path": "AGENTS.md",
+      "historical": false
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "historical": false
+    },
+    {
+      "path": "BENCHMARK.md",
+      "historical": false
+    },
+    {
+      "path": "CHANGELOG.md",
+      "historical": false
+    },
+    {
+      "path": "CHECKPOINT.md",
+      "historical": false
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "historical": false
+    },
+    {
+      "path": "DEPENDENCIES.md",
+      "historical": false
+    },
+    {
+      "path": "DEVELOPMENT_LOG.md",
+      "historical": false
+    },
+    {
+      "path": "KNOWN_ISSUES.md",
+      "historical": false
+    },
+    {
+      "path": "ONBOARDING.md",
+      "historical": false
+    },
+    {
+      "path": "README.md",
+      "historical": false
+    },
+    {
+      "path": "ROADMAP.md",
+      "historical": false
+    },
+    {
+      "path": "SECURITY.md",
+      "historical": false
+    },
+    {
+      "path": "SKILL_REGISTRY.md",
+      "historical": false
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/compatibility/independent_verification.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/evaluation/README.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/fieldwork/README.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/hardening_022/INDEPENDENT-EVALUATION.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/operational/BASELINE.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/scholarship/EXTRACTION-CONTRACT.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/scholarship/HOST-STUDY.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/scholarship/RC4-INDEPENDENT.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/scholarship/README.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/scholarship/host-study-prompt.md",
+      "historical": false
+    },
+    {
+      "path": "distribution/PUBLIC-README.md",
+      "historical": false
+    },
+    {
+      "path": "docs/AGENT-INSTALL.md",
+      "historical": false
+    },
+    {
+      "path": "docs/AUTHENTICATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/BUILDER.md",
+      "historical": false
+    },
+    {
+      "path": "docs/CLIENT-VERIFICATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "historical": false
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "historical": false
+    },
+    {
+      "path": "docs/DETAIL-HARDENING.md",
+      "historical": false
+    },
+    {
+      "path": "docs/DEVICE-VERIFICATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/DOCUMENTATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/INHA-DEVELOPMENT-REPLAY.md",
+      "historical": false
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/LIVE-COLLECTION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/LOCAL-MEMORY.md",
+      "historical": false
+    },
+    {
+      "path": "docs/NATIVE-AI-CONNECTION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/NATURAL-LANGUAGE-EVALUATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "historical": false
+    },
+    {
+      "path": "docs/PAGINATION-HARDENING.md",
+      "historical": false
+    },
+    {
+      "path": "docs/PLATFORM-COMPATIBILITY.md",
+      "historical": false
+    },
+    {
+      "path": "docs/PLUGIN-DEVELOPMENT.md",
+      "historical": false
+    },
+    {
+      "path": "docs/RELEASE-0.2.0rc1.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.2.1.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.2.2.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.2.2rc2.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.3.0rc1.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.3.0rc2.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.3.0rc3.md",
+      "historical": true
+    },
+    {
+      "path": "docs/RELEASE-0.3.0rc4.md",
+      "historical": true
+    },
+    {
+      "path": "docs/REMOTE-MCP.md",
+      "historical": false
+    },
+    {
+      "path": "docs/SCHOLARSHIP-MVP.md",
+      "historical": false
+    },
+    {
+      "path": "docs/SCHOLARSHIP-SOURCES-rc3.md",
+      "historical": false
+    },
+    {
+      "path": "docs/TESTING-MATRIX.md",
+      "historical": false
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "historical": false
+    },
+    {
+      "path": "docs/UPDATE-AND-UNINSTALL.md",
+      "historical": false
+    },
+    {
+      "path": "docs/USER-TASK-EVALUATION.md",
+      "historical": false
+    },
+    {
+      "path": "docs/collection-jobs.md",
+      "historical": false
+    },
+    {
+      "path": "docs/collector-evaluation-022.md",
+      "historical": false
+    },
+    {
+      "path": "docs/decisions/0001-modular-core.md",
+      "historical": true
+    },
+    {
+      "path": "docs/decisions/0002-collection-engine.md",
+      "historical": true
+    },
+    {
+      "path": "docs/decisions/0003-portable-distribution.md",
+      "historical": true
+    },
+    {
+      "path": "docs/decisions/0004-remote-mcp.md",
+      "historical": true
+    },
+    {
+      "path": "docs/decisions/0005-shared-local-memory.md",
+      "historical": true
+    },
+    {
+      "path": "docs/idea-money-urgent-students.md",
+      "historical": true
+    },
+    {
+      "path": "docs/installation/EN.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/collection-engine.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/collection-portability.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/discovery-and-recovery-algorithms.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/distribution.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/eligibility-algorithm.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/evidence-algorithm.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/financial-combinations.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/intelligence-engines.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/interfaces.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/personal-intelligence-algorithms.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/rc4-implementation-audit.md",
+      "historical": false
+    },
+    {
+      "path": "docs/modules/retrieval-and-ranking-algorithms.md",
+      "historical": false
+    },
+    {
+      "path": "docs/platforms/ci.md",
+      "historical": false
+    },
+    {
+      "path": "docs/platforms/client-registration.md",
+      "historical": false
+    },
+    {
+      "path": "docs/platforms/legacy.md",
+      "historical": false
+    },
+    {
+      "path": "docs/skills-v02.md",
+      "historical": false
+    },
+    {
+      "path": "plugins/chiron/GEMINI.md",
+      "historical": false
+    },
+    {
+      "path": "plugins/chiron/skills/chiron-install/SKILL.md",
+      "historical": false
+    },
+    {
+      "path": "plugins/chiron/skills/chiron-opportunities/SKILL.md",
+      "historical": false
+    },
+    {
+      "path": "verification/NOTICE.md",
+      "historical": true
+    },
+    {
+      "path": "verification/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/rc2/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/rc4-quality/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/run-46162002022.md",
+      "historical": true
+    },
+    {
+      "path": "verification/v030rc1/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/v030rc2/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/v030rc3/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/v030rc4/README.md",
+      "historical": true
+    },
+    {
+      "path": "verification/v030rc4/host-model/chat-answer.md",
+      "historical": true
+    }
+  ],
+  "local_links": 1003,
+  "example_script_paths": 77,
+  "external_links_inventory_only": 203,
+  "installer_command_examples": 65,
+  "json_configuration_or_example_files": 21,
+  "code_blocks": [
+    {
+      "language": "bash",
+      "check": "display_only",
+      "count": 2
+    },
+    {
+      "language": "json",
+      "check": "syntax_checked",
+      "count": 4
+    },
+    {
+      "language": "powershell",
+      "check": "interpreter_unavailable",
+      "count": 7
+    },
+    {
+      "language": "python",
+      "check": "syntax_checked",
+      "count": 1
+    },
+    {
+      "language": "sh",
+      "check": "syntax_checked",
+      "count": 92
+    },
+    {
+      "language": "shell",
+      "check": "syntax_checked",
+      "count": 2
+    },
+    {
+      "language": "text",
+      "check": "display_only",
+      "count": 6
+    }
+  ],
+  "errors": []
+}

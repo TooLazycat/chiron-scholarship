@@ -1,0 +1,44 @@
+{
+  "revoked_open_session_denied": true,
+  "schema": "chiron.scholarship-protocol/1",
+  "version": "0.3.0rc4",
+  "started_utc": "2026-12-01T14:10:55.647495+00:00",
+  "transport": "local_stdio",
+  "level": "L2",
+  "sample": "synthetic",
+  "source": "fixture:campus-support",
+  "notices": 5,
+  "model_turns": 0,
+  "external_api_calls": 0,
+  "tool_calls": [
+    "update_scholarship_profile",
+    "find_scholarships",
+    "check_opportunity_eligibility",
+    "check_opportunity_eligibility",
+    "check_opportunity_eligibility",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity",
+    "get_application_context",
+    "prepare_application",
+    "save_experience",
+    "prepare_application"
+  ],
+  "scenarios": {
+    "living_support_this_month": true,
+    "no_major_restriction": true,
+    "academic_and_aid_conditions": true,
+    "concurrent_award": true,
+    "open_now_and_documents": true,
+    "application_context_and_review": true
+  },
+  "passed": 6,
+  "total": 6,
+  "notes": [
+    "Preselected tool calls; no natural-language tool selection.",
+    "The living grant and work notice open on the same day. Payment date does not rank application start.",
+    "The empty profile requires review. After recording one confirmed action, the draft cites only that action."
+  ],
+  "git_head": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "tracked_changes": false
+}
