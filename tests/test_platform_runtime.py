@@ -13,7 +13,8 @@ from unittest.mock import patch
 
 from chiron import __version__
 from chiron.cli import execute, parser
-from chiron.diagnostics import _server_command, doctor, probe_stdio
+from chiron.core import ChironError
+from chiron.diagnostics import _notice_evidence, _server_command, doctor, probe_stdio
 from chiron.integrations.mcp_server import PUBLIC_TOOLS
 from chiron.platform_runtime import data_directory, platform_directory
 from chiron.service import Chiron
@@ -96,6 +97,22 @@ class PlatformPaths(TestCase):
             self.assertFalse(root.exists())
 
 
+class PublicCitation(WorkspaceTest):
+    def test_matching_ids_alone_do_not_verify_a_notice_or_its_source(self):
+        self.store.apply([scan(notice(title="장학 지원"))])
+        item = self.store.search(keyword="장학")["items"][0]
+        detail = self.store.get(item["id"], history=True)
+        proof = {"id": item["id"], "evidence": detail["evidence"]}
+        wrong = notice("other").url
+        with self.assertRaises(ChironError) as caught:
+            _notice_evidence(item | {"canonical_url": wrong}, detail, proof, detail)
+        self.assertEqual(caught.exception.code, "MCP_DATA")
+        detail["evidence"]["title"]["url"] = wrong
+        with self.assertRaises(ChironError) as caught:
+            _notice_evidence(item, detail, proof, detail)
+        self.assertEqual(caught.exception.code, "MCP_EVIDENCE")
+
+
 @skipUnless(SDK, "Install the optional MCP SDK for subprocess protocol checks")
 class PlatformProtocol(WorkspaceTest):
     @staticmethod
@@ -143,6 +160,11 @@ class PlatformProtocol(WorkspaceTest):
         self.assertEqual(report["probe"]["initialized_sessions"], 2)
         self.assertTrue(report["probe"]["same_notice_after_reconnect"])
         self.assertGreater(report["probe"]["unicode_matches_in_first_page"], 0)
+        citation = report["probe"]["notice_verification"]
+        self.assertTrue(citation["canonical_url_matches"])
+        self.assertTrue(citation["title_evidence_matches_history"])
+        self.assertFalse(citation["checked_live"])
+        self.assertEqual(report["probe"]["verification_level"], "L2")
         self.assertFalse((target / "private.sqlite3").exists())
 
     def test_empty_store_probe_marks_unexercised_record_lookups(self):
@@ -153,6 +175,16 @@ class PlatformProtocol(WorkspaceTest):
             set(report["called_tools"]), {"search_opportunities", "list_sources", "get_coverage"}
         )
         self.assertEqual(len(report["skipped_no_records"]), 4)
+        self.assertFalse((self.location / "private.sqlite3").exists())
+
+    def test_nonempty_store_without_scholarship_reports_fallback_as_partial(self):
+        self.store.apply([scan(notice(title="인턴 모집"))])
+        report = asyncio.run(probe_stdio(self.location))
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["status"], "partial_no_scholarship")
+        self.assertEqual(set(report["called_tools"]), PUBLIC_TOOLS)
+        self.assertEqual(report["unicode_matches_in_first_page"], 0)
+        self.assertEqual(report["notice_verification"]["opportunity_id"], notice().key)
         self.assertFalse((self.location / "private.sqlite3").exists())
 
     def test_unicode_probe_checks_the_matching_observation_of_a_shared_notice(self):

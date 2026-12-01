@@ -11,7 +11,7 @@ from importlib import metadata
 from pathlib import Path
 
 from . import __version__
-from .core import ChironError
+from .core import ChironError, canonical_url
 from .infrastructure import KINDS, installed_schema_version
 from .integrations.mcp_server import PUBLIC_TOOLS
 
@@ -109,6 +109,43 @@ async def _call(client, name, args):
     return result.structuredContent
 
 
+def _notice_evidence(item, detail, proof, history):
+    """Cross-check one public search hit, its detail, and the stored title citation."""
+    key = item["id"]
+    if any(response.get("id") != key for response in (detail, proof, history)):
+        raise ChironError("MCP_DATA", "Linked public results disagree on notice identity")
+    url = item.get("canonical_url")
+    versions = history.get("versions")
+    if not url or detail.get("canonical_url") != url or not isinstance(versions, list):
+        raise ChironError("MCP_DATA", "Linked public results disagree on the notice URL or history")
+    title = proof.get("evidence", {}).get("title", {})
+    if (
+        not title.get("url")
+        or not title.get("observed_at")
+        or title.get("value") != detail.get("title")
+        or title != detail.get("evidence", {}).get("title")
+    ):
+        raise ChironError("MCP_EVIDENCE", "The notice title lacks a consistent stored citation")
+    for version in versions:
+        record = version["fields"]["record"]
+        observation = record.get("evidence", {}).get("title", {})
+        if (
+            canonical_url(record.get("official_url") or record["url"]) == url
+            and observation.get("value") == title["value"]
+            and observation.get("url") == title["url"]
+        ):
+            # A citation can point to an attachment or a different observation URL.
+            # Keep public URLs and query parameters out of shareable doctor reports.
+            return {
+                "opportunity_id": key,
+                "canonical_url_matches": True,
+                "title_evidence_matches_history": True,
+                "evidence_status": title["status"],
+                "checked_live": False,
+            }
+    raise ChironError("MCP_EVIDENCE", "The cited title has no matching stored observation")
+
+
 async def probe_stdio(directory: Path) -> dict:
     directory = directory.absolute()
     completed = []
@@ -139,22 +176,14 @@ async def probe_stdio(directory: Path) -> dict:
             else:
                 skipped.append("get_source_status")
             key = None
+            citation = None
             if search["items"]:
                 key = search["items"][0]["id"]
                 args = {"opportunity_id": key}
                 original = await _call(client, "get_opportunity", args)
                 proof = await _call(client, "get_opportunity_evidence", args)
                 history = await _call(client, "get_opportunity_history", args)
-                if (
-                    original["id"] != key
-                    or proof["id"] != key
-                    or history["id"] != key
-                    or not isinstance(proof["evidence"], dict)
-                    or not isinstance(history["versions"], list)
-                ):
-                    raise ChironError(
-                        "MCP_DATA", "Linked public results disagree on notice identity or schema"
-                    )
+                citation = _notice_evidence(search["items"][0], original, proof, history)
                 # Search considers all source observations of the canonical notice. The
                 # merged title may come from another source with different wording.
                 if unicode_matches and not any(
@@ -179,22 +208,32 @@ async def probe_stdio(directory: Path) -> dict:
                 )
             if key:
                 record = await _call(again, "get_opportunity", {"opportunity_id": key})
-                if record["id"] != key:
+                if record["id"] != key or record["canonical_url"] != original["canonical_url"]:
                     raise ChironError(
                         "MCP_RECONNECT", "Stored notice identity changed after reconnect"
                     )
                 with closing(
                     sqlite3.connect((directory / "public.sqlite3").as_uri() + "?mode=ro", uri=True)
                 ) as db:
-                    if not db.execute("SELECT 1 FROM opportunities WHERE id=?", (key,)).fetchone():
+                    row = db.execute(
+                        "SELECT canonical_url FROM opportunities WHERE id=?", (key,)
+                    ).fetchone()
+                    if row != (record["canonical_url"],):
                         raise ChironError(
                             "MCP_DATA", "MCP notice was not present in the selected local database"
                         )
             else:
                 await _call(again, "get_coverage", {})
+    status = "passed"
+    if skipped:
+        status = "partial_empty_data"
+    elif not unicode_matches:
+        status = "partial_no_scholarship"
     return {
         "ok": True,
-        "status": "passed" if not skipped else "partial_empty_data",
+        "status": status,
+        "verification_level": "L2",
+        "notice_verification": citation,
         "transport": "stdio",
         "server": handshake.serverInfo.name,
         "server_version": handshake.serverInfo.version,

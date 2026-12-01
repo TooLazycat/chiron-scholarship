@@ -1,6 +1,6 @@
 # CHIRON HTTP 운영 절차
 
-rc2의 M1에서는 실제 loopback 소켓과 stdio에서 공개 도구를 호출했습니다. 공인 주소와 운영 TLS, 실제 OAuth 발급자, 외부 AI 클라이언트의 접속은 배포 환경에서 확인해야 합니다. [전송 계약과 실측](REMOTE-MCP.md), [플랫폼별 상태](PLATFORM-COMPATIBILITY.md)
+v0.2.2rc2의 M1에서는 실제 loopback 소켓과 stdio에서 공개 도구를 호출했습니다. 공인 주소와 운영 TLS, 실제 OAuth 발급자, 외부 AI 클라이언트의 접속은 배포 환경에서 확인해야 합니다. [전송 계약과 실측](REMOTE-MCP.md), [플랫폼별 상태](PLATFORM-COMPATIBILITY.md)
 
 ## 데이터 준비와 기동
 

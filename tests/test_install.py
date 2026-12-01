@@ -343,7 +343,7 @@ class LifecycleTests(unittest.TestCase):
         ):
             plan = self.cmd("install", *self.args, "--client", "all", "--dry-run")
         self.assertEqual(
-            plan["client_detection"], {"codex": False, "claude": True, "gemini": False}
+            plan["client_detection"], {"codex": False, "claude": True, "gemini": False, "antigravity": False}
         )
         self.assertEqual([entry["client"] for entry in plan["clients"]], ["claude"])
         self.assertFalse(self.runtime.exists())
@@ -362,6 +362,52 @@ class LifecycleTests(unittest.TestCase):
         unrelated.write_text("kept")
         self.cmd("install", *self.args, "--source", self.wheel, ok=False)
         self.assertEqual(unrelated.read_text(), "kept")
+
+    def test_auto_selects_one_session_and_does_not_guess_from_installed_programs(self):
+        home = self.root / "isolated home"
+        home.mkdir()
+        command = ["install", *self.args, "--client-home", home, "--client", "auto", "--scope", "user"]
+        for marker, value, client in [
+            ("CLAUDECODE", "1", "claude"),
+            ("GEMINI_CLI", "1", "gemini"),
+            ("CODEX_THREAD_ID", "synthetic-session", "codex"),
+        ]:
+            with self.subTest(client=client), patch.dict(os.environ, {marker: value}, clear=True):
+                plan = self.cmd(*command, "--dry-run")
+                self.assertEqual(plan["client_detection"], {client: True})
+                self.assertEqual([entry["client"] for entry in plan["clients"]], [client])
+                self.assertNotIn(value, json.dumps(plan["client_detection"]))
+                self.assertTrue(Path(plan["clients"][0]["config_path"]).is_relative_to(home.resolve()))
+                self.assertFalse(plan["clients"][0]["collision"])
+                self.assertEqual(plan["clients"][0]["status"], "absent")
+        for environment in [
+            {"CODEX_HOME": str(self.root), "GEMINI_CLI": "false"},
+            {"CODEX_SESSION_ID": "synthetic", "CLAUDECODE": "1"},
+        ]:
+            with patch.dict(os.environ, environment, clear=True), patch.object(
+                install.shutil, "which", return_value="/mock"
+            ):
+                self.assertIn("Cannot identify", self.cmd(*command, ok=False)["message"])
+        self.assertIn("alone", self.cmd(*command, "--client", "claude", ok=False)["message"])
+        self.assertFalse(self.runtime.exists())
+        self.assertFalse(self.data.exists())
+
+    def test_repair_uses_legacy_adapter_for_an_already_managed_registration(self):
+        entry = {"client": "codex", "scope": "user"}
+        record = {"client_changes": []}
+        results = [{"status": "managed", "config_path": "known"},
+                   {"status": "already_registered", "changed": False}]
+        with patch.object(install, "_client", side_effect=results) as adapter:
+            install._apply_clients(self.runtime, "python", self.data, record, [entry], "repair")
+        self.assertEqual([call.args[1] for call in adapter.call_args_list], ["probe", "register"])
+
+    def test_repeat_user_registration_from_another_checkout_shares_one_receipt(self):
+        user = {"client": "antigravity", "scope": "user", "config_path": "common", "project_dir": "one"}
+        later = {**user, "project_dir": "two"}
+        self.assertEqual(install._entries_union([user], [later]), [user])
+        local = {**user, "client": "claude", "scope": "local"}
+        newer = {**local, "project_dir": "two"}
+        self.assertEqual(install._entries_union([local], [newer]), [local, newer])
 
     def test_concurrent_maintenance_and_staged_failure_do_not_activate(self):
         with install._lock(self.runtime):

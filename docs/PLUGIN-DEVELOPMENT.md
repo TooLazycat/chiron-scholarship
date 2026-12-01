@@ -4,7 +4,7 @@
 
 ## 배포본 선택
 
-배포본은 소스 ZIP의 `dist/plugins/`에 들어 있습니다. 파일명은 프로젝트 버전을, manifest는 SemVer를 사용합니다. 예를 들어 `0.2.2rc2` 플러그인의 manifest에는 `0.2.2-rc.2`가 들어갑니다. [실제 클라이언트 검증 범위](TESTING-MATRIX.md)
+배포본은 소스 ZIP의 `dist/plugins/`에 들어 있습니다. 파일명은 프로젝트 버전을, manifest는 SemVer를 사용합니다. 이번 후보 `0.3.0rc2`의 manifest에는 `0.3.0-rc.2`가 들어갑니다. [실제 클라이언트 검증 범위](TESTING-MATRIX.md)
 
 | 대상 | 파일 형식 | 사용 방법 |
 | --- | --- | --- |
@@ -13,6 +13,8 @@
 | Claude Code | `chiron-claude-code-<version>.zip` | 숨김 파일까지 풀고 그 폴더에서 `claude plugin marketplace add .` 후 `claude plugin install chiron@chiron-local`. |
 | Claude Desktop | `chiron-claude-desktop-<version>.mcpb` | 파일을 그대로 둔 채 Settings → Desktop app → Extensions의 Manage → Advanced settings → Install Extension에서 선택합니다. 사용자 지정 확장 허용 여부는 관리 정책에 따릅니다. |
 | Gemini CLI | `chiron-gemini-<version>.zip` | 압축을 푼 폴더를 `gemini extensions install /absolute/path/to/extension`의 인수로 지정합니다. 계정별 서비스 조건은 [호환성 표](PLATFORM-COMPATIBILITY.md)를 확인하세요. |
+| Antigravity App, CLI, IDE | `chiron-antigravity-<version>.zip` | 압축을 푼 폴더 안에서 `agy plugin validate --strict .`와 `agy plugin install .`을 실행합니다. |
+| 설치 스킬 | `chiron-installer-skill-<version>.zip` | 설치 절차가 들어 있는 `chiron-install/SKILL.md`를 제공합니다. MCP 프로세스는 별도 런타임에서 시작합니다. |
 
 코드 저장소의 루트도 Codex와 Claude Code용 로컬 마켓플레이스이므로 해당 소스에서 직접 등록할 수 있습니다. 패키지 파일을 추가했을 때는 클라이언트를 다시 열어 도구를 확인합니다. Claude Desktop은 내장 Node 런타임을 사용합니다. 다른 클라이언트에서 `node`를 찾지 못하면 관리자가 제공하는 네이티브 Python stdio 경로를 사용하거나 해당 클라이언트에 Node.js 실행 경로를 제공하세요. 로컬 확장 사용에 따른 CHIRON 측 API 요금은 없습니다. 호스트 앱의 모델 요금이나 계정 자격은 해당 업체 정책을 따릅니다.
 
@@ -50,9 +52,13 @@ python -m unittest tests.test_client_plugins -v
 | `plugins/chiron/manifest.json` | Claude Desktop MCPB 0.3 manifest와 Node 진입점 |
 | `plugins/chiron/gemini-extension.json`, `GEMINI.md` | Gemini CLI 진입점과 공개 공고 조회 안내 |
 | `scripts/build_plugins.py`, `tests/test_client_plugins.py` | 패키지 구성, 버전 및 로컬 경로 검증, 재현 빌드, 경계별 SDK 프로토콜 시험 |
+| `plugins/chiron/.antigravity-plugin/plugin.json`, `mcp_config.json` | 전용 ZIP에는 루트 manifest를 두고 `${PLUGIN_ROOT}`로 같은 런처를 지정합니다. |
+| `plugins/chiron/skills/chiron-install/SKILL.md`, `scripts/install_skill.py` | 설치 안내 원본 한 개를 클라이언트 패키지와 단독 스킬 ZIP에 담습니다. 관리형 MCP로 연결할 때는 이 스크립트가 선택한 클라이언트에 설치 스킬과 공고 검색 스킬을 함께 등록합니다. |
+
+설치 스킬과 공고 검색 스킬은 OpenAI portable, Codex, Claude Code, Gemini CLI, Antigravity 패키지에 모두 들어 있습니다. OpenAI 패키지의 `onboardingSkill`은 설치 스킬을 가리킵니다. Claude Desktop 확장은 MCPB 규격의 서버와 런처만 담습니다. 플러그인을 이미 적용한 앱에는 별도의 관리형 MCP 설정이 필요하지 않습니다. [공식 OpenAI 규격](https://developers.openai.com/plugins/build/plugins), [Claude Code 구성](https://code.claude.com/docs/en/plugins), [Gemini CLI 확장](https://geminicli.com/docs/extensions/reference/), [Antigravity 패키지](https://antigravity.google/docs/build-plugins/)
 
 공개 도구가 바뀌면 MCP 서버의 공개 도구 계약과 스킬 안내를 함께 수정합니다. 배포 명세나 OS 경로가 바뀌면 각 패키지의 경로 변수를 그대로 유지한 채 공통 런처를 점검합니다. 프로젝트 버전을 올릴 때 정적 manifest의 SemVer도 함께 갱신합니다. 예를 들어 `0.2.1rc1`은 `0.2.1-rc.1`입니다. 이 검증에는 MCP SDK가 설치된 Python과 Node.js가 필요합니다. 기본 Python만 있는 환경에서는 패키지 검사를 수행하고 선택 의존성에 해당하는 테스트를 건너뜁니다.
 
 ## 연결 해제
 
-Codex와 Claude Code는 각각 `codex plugin remove chiron@chiron-local`, `claude plugin uninstall chiron@chiron-local`로 확장을 제거할 수 있습니다. Gemini CLI는 `gemini extensions uninstall chiron`, Claude Desktop은 Extensions의 관리 화면을 사용합니다. 마켓플레이스 등록도 해제할 경우 앱의 marketplace remove 명령에 `chiron-local`을 지정합니다. CHIRON의 데이터와 관리 런타임은 별도 수명주기로 관리합니다.
+Codex와 Claude Code는 각각 `codex plugin remove chiron@chiron-local`, `claude plugin uninstall chiron@chiron-local`로 확장을 제거할 수 있습니다. Gemini CLI는 `gemini extensions uninstall chiron`, Antigravity는 `agy plugin uninstall chiron`, Claude Desktop은 Extensions의 관리 화면을 사용합니다. 마켓플레이스 등록도 해제할 경우 앱의 marketplace remove 명령에 `chiron-local`을 지정합니다. CHIRON의 데이터와 관리 런타임은 별도 수명주기로 관리합니다.

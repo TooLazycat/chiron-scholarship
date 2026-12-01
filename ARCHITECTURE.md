@@ -1,5 +1,7 @@
 # CHIRON 아키텍처
 
+설치 요청은 [설치 스킬](plugins/chiron/skills/chiron-install/SKILL.md)이 받아 사용 중인 앱의 등록 범위를 정합니다. 설치 관리자는 한 런타임을 준비하고 앱별 어댑터가 그 실행 파일을 가리키게 합니다. 재설치와 앱 전환 뒤에도 같은 사용자 데이터 경로를 재사용합니다. [설치와 배포 계약](docs/modules/distribution.md)
+
 공고와 커리어 자료는 하나의 Core가 처리합니다. `create_mcp()`가 로컬 stdio와 HTTP의 공개 도구를 등록합니다. `remote_mcp`는 전송을, `remote_guard`와 `remote_auth`는 네트워크 경계와 요청별 권한을 맡습니다. `chiron.operations`는 공개 상태와 SQLite 백업을 제공합니다. `scripts/install.py`와 `chiron.client_config`가 설치와 클라이언트 설정을 관리합니다. 기존 loopback REST는 독립 WSGI 진입점입니다. [원격 MCP ADR](docs/decisions/0004-remote-mcp.md), [인증 계약](docs/AUTHENTICATION.md), [설치 ADR](docs/decisions/0003-portable-distribution.md)
 
 공개 수집은 공식 학교 디렉터리에서 시작합니다. `PublicHTTPS`가 접근 정책을 확인한 뒤 목록과 상세 HTML을 읽습니다. `collectors.factory`의 규칙으로 글을 찾으면 상세 추출기가 원문 근거를 만들고, 수집 작업이 공통 DB에 저장합니다. rc2는 상세 표제, 페이지 식별과 새 공고 검증을 보강했습니다. 개인 기능은 공고가 저장된 뒤 서비스 인터페이스로 연결합니다. [수집 모듈 계약](docs/modules/collection-engine.md), [수집 규칙과 저장 경계](docs/decisions/0002-collection-engine.md)

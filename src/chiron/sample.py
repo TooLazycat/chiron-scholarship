@@ -220,6 +220,59 @@ def identity(path: Path) -> tuple[int, str]:
         return count, digest_pairs.hexdigest()
 
 
+def _public_kit() -> bool:
+    marker = config_path("site.example.json").with_name("public-sample.json")
+    if not marker.is_file():
+        return False
+    if json.loads(marker.read_bytes()) != {"schema": 1, "sample": "chiron-authored-fixture"}:
+        raise ChironError("SAMPLE_MISMATCH", "Unrecognized bundled sample profile")
+    return True
+
+
+_FIXTURE_URL = "https://example.org/chiron/fixture/scholarship"
+_FIXTURE_KEY = digest(_FIXTURE_URL)[:32]
+_FIXTURE_IDENTITY = (1, digest(f"{_FIXTURE_KEY}\t{_FIXTURE_URL}\n"))
+
+
+def _seed_public_kit(stage: Path) -> None:
+    title = "[합성 예시] 장학금 검색 연습"
+    source = Source(
+        "fixture:install",
+        "CHIRON 합성 설치 예제",
+        "external",
+        _FIXTURE_URL,
+        "fixture",
+        enabled=False,
+    )
+    item = Record(
+        "install-scholarship",
+        _FIXTURE_URL,
+        title,
+        ("scholarship",),
+        evidence={
+            "title": Evidence(
+                title,
+                _FIXTURE_URL,
+                "synthetic title",
+                "authored install fixture",
+                EvidenceStatus.UNVERIFIED,
+            )
+        },
+    )
+    OpportunityStore(stage).apply(
+        [
+            Scan(
+                source,
+                Health.UNVERIFIED,
+                "2026-12-01T00:00:00+00:00",
+                (item,),
+                window="Synthetic installer exercise; no publisher was queried",
+                mode="fixture",
+            )
+        ]
+    )
+
+
 def initialize(data_dir: Path) -> dict:
     """Publish a fully checked snapshot once. Never merge into an existing public DB."""
     if os.environ.get("CHIRON_FREEZE") == "1":
@@ -229,13 +282,18 @@ def initialize(data_dir: Path) -> dict:
     target = data_dir / "public.sqlite3"
     if target.is_symlink():
         raise ChironError("DB_FILE", "Refusing a symbolic link for the public database")
+    synthetic = _public_kit()
+    expected = _FIXTURE_IDENTITY if synthetic else SAMPLE_IDENTITY
     created = False
     if not target.exists():
         with tempfile.TemporaryDirectory(prefix=".sample-", dir=data_dir) as stage:
             staged = Path(stage) / target.name
-            replay_observations(Path(stage), include_legacy=True)
-            apply_reviewed_fields(Path(stage))
-            if identity(staged) != SAMPLE_IDENTITY:
+            if synthetic:
+                _seed_public_kit(Path(stage))
+            else:
+                replay_observations(Path(stage), include_legacy=True)
+                apply_reviewed_fields(Path(stage))
+            if identity(staged) != expected:
                 raise ChironError("SAMPLE_MISMATCH", "Public sample identifiers or URLs changed")
             try:
                 os.link(staged, target)
@@ -254,7 +312,9 @@ def initialize(data_dir: Path) -> dict:
         "status": "sample_initialized" if created else "existing_database_preserved",
         "stored_unique_opportunities": count,
         "identity_sha256": checksum,
-        "sample_matches": (count, checksum) == SAMPLE_IDENTITY,
-        "sample_mode": "live_snapshot",
+        "sample_matches": (count, checksum) == expected,
+        "sample_mode": ("fixture" if synthetic else "live_snapshot")
+        if (count, checksum) == expected
+        else "existing_store",
         "direct_https_requests": 0,
     }

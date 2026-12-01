@@ -35,6 +35,6 @@
 | POST `/v1/drafts/{opportunity_id}/{draft_id}` | Bearer. `{"approve":true}` |
 | GET `/v1/account/export` / DELETE `/v1/account` | Bearer. 계정 내보내기와 삭제 |
 
-`local STDIO`는 기본적으로 `search_opportunities`, `get_opportunity`, `get_coverage`를 제공합니다. 개인 세션은 프로필, 경험, 추천 및 초안 도구를 추가합니다. 계정 생성, 규칙 활성화 및 공식 출처 신규 실행은 CLI 경계에 있습니다.
+설치 관리자는 `mcp --collection`을 등록해 공개 도구 7개를 연결합니다. 레거시 옵션 없는 `mcp` 호출은 `search_opportunities`, `get_opportunity`, `get_coverage`를 제공합니다. 개인 세션은 프로필, 경험, 추천 및 초안 도구를 추가합니다. 계정 생성, 규칙 활성화 및 공식 출처 신규 실행은 CLI 경계에 있습니다.
 
 v0.2 수집 모듈, 새 공개 조회 경로와 운영자 명령은 [수집 엔진 모듈 계약](collection-engine.md), [정기 수집](../collection-jobs.md), [온보딩](../../ONBOARDING.md)에 있습니다. 기존 MCP stdio 도구 목록은 기본 설정으로 그대로 호출할 수 있습니다.

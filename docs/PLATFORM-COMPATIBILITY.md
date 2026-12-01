@@ -2,6 +2,8 @@
 
 ## v0.3.0 로컬 연결
 
+설치 방식과 제품 호출 기록은 각각 [v0.3.0rc2 설치](INSTALLATION.md)와 [후보 검증](RELEASE-0.3.0rc2.md)에 있습니다. Codex, Claude Code, Gemini CLI 9개 조합의 분모는 유지합니다. Claude Desktop, ChatGPT Desktop과 Work, Antigravity App, CLI와 IDE 결과는 별도로 기록합니다.
+
 2026년 12월 1일 기준 ChatGPT와 Codex, Claude Desktop과 웹, Gemini CLI와 Antigravity의 공식 연결 경로를 갱신했습니다. 로컬 개인 사용은 클라이언트별 키와 하나의 데이터 폴더를 사용합니다. 승인된 시제품 연결과 실제 계정의 자연어 사용 증거는 별도로 기록합니다. [앱 연결 절차](NATIVE-AI-CONNECTION.md), [개인 권한](LOCAL-MEMORY.md)
 
 ## v0.2.2rc2 실기

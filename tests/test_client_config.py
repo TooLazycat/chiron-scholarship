@@ -45,6 +45,8 @@ class ClientConfigTests(unittest.TestCase):
             ("claude", "user"): self.home / ".claude.json",
             ("gemini", "project"): self.project / ".gemini/settings.json",
             ("gemini", "user"): self.home / ".gemini/settings.json",
+            ("antigravity", "project"): self.project / ".agents/mcp_config.json",
+            ("antigravity", "user"): self.home / ".gemini/config/mcp_config.json",
         }
         for (name, scope), path in expected.items():
             with self.subTest(name=name, scope=scope):
@@ -127,6 +129,39 @@ class ClientConfigTests(unittest.TestCase):
                 self.apply("restore", name)
                 self.assertIn(b"one = true" if name == "codex" else b"vendor", path.read_bytes())
                 self.assertEqual(self.apply("probe", name)["status"], "managed")
+
+    def test_repair_recreates_only_missing_owned_entry_and_keeps_manual_changes(self):
+        result = self.apply("register", "antigravity", "user")
+        config = Path(result["config_path"])
+        config.write_text('{"mcpServers":{"other":{"command":"vendor"}}}')
+        self.assertEqual(self.apply("probe", "antigravity", "user")["status"], "conflict")
+        self.assertEqual(self.apply("repair", "antigravity", "user")["status"], "registered")
+        self.assertEqual(self.apply("repair", "antigravity", "user")["status"], "already_registered")
+        entries = json.loads(config.read_bytes())["mcpServers"]
+        self.assertEqual(entries["other"], {"command": "vendor"})
+        entries[clients.NAME]["command"] = "user-modified"
+        content = json.dumps({"mcpServers": entries}).encode()
+        config.write_bytes(content)
+        with self.assertRaises(clients.ClientConfigError):
+            self.apply("repair", "antigravity", "user")
+        self.assertEqual(config.read_bytes(), content)
+
+    def test_custom_gemini_home_overrides_only_user_scope_without_explicit_home(self):
+        custom = self.root / "alternate"
+        with patch.dict(os.environ, {"GEMINI_CLI_HOME": str(custom)}):
+            self.assertEqual(
+                Path(self.apply("plan", "gemini", "user", home=None)["config_path"]),
+                custom / ".gemini/settings.json",
+            )
+            self.assertEqual(
+                Path(self.apply("plan", "gemini", "user")["config_path"]),
+                self.home / ".gemini/settings.json",
+            )
+            self.assertEqual(
+                Path(self.apply("plan", "gemini", "project", home=None)["config_path"]),
+                self.project / ".gemini/settings.json",
+            )
+        self.assertFalse(custom.exists())
 
     def test_foreign_and_modified_targets_are_preserved(self):
         path = self.project / ".mcp.json"
@@ -392,9 +427,13 @@ class ClientConfigTests(unittest.TestCase):
     def test_safe_argument_vectors_scope_and_missing_interpreter(self):
         for name in clients.CLIENTS:
             plan = self.apply("plan", name, "user")
-            self.assertIsInstance(plan["native_add_argv"], list)
-            self.assertIn(clients.NAME, plan["native_remove_argv"])
-            self.assertNotIn("--trust", plan["native_add_argv"])
+            if name == "antigravity":
+                self.assertIsNone(plan["native_add_argv"])
+                self.assertIsNone(plan["native_remove_argv"])
+            else:
+                self.assertIsInstance(plan["native_add_argv"], list)
+                self.assertIn(clients.NAME, plan["native_remove_argv"])
+                self.assertNotIn("--trust", plan["native_add_argv"])
         self.assertIsNone(self.apply("plan", "codex", "project")["native_add_argv"])
         with self.assertRaises(clients.ClientConfigError) as caught:
             self.apply("register", "gemini", python=self.root / "missing")

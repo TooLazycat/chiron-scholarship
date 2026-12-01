@@ -4,7 +4,7 @@
 
 HTTP 변경은 `tests.test_remote_mcp`와 `tests.test_remote_auth`에서 공개 DB 생성 여부, 도구 계약, 스코프와 계정 간 격리를 확인합니다. 외부 접속 검증에는 네이티브 TCP 결과와 직접 HTTPS 단계 기록을 남깁니다. 독립 평가용 대학과 정답은 개발 입력에서 제외합니다. [검증 게이트](docs/RELEASE-0.2.2.md)
 
-설치 요청은 [자연어 설치 절차](docs/AGENT-INSTALL.md)와 [설치 안내](docs/INSTALLATION.md)를 따릅니다. 사용자가 선택한 클라이언트에만 공개 모드로 연결합니다. 소스 또는 ZIP, 패키지 해시, 설치 범위와 실제 도구 호출 결과를 구분해 보고합니다.
+링크와 설치 요청을 받으면 [설치 스킬](plugins/chiron/skills/chiron-install/SKILL.md)과 [에이전트 설치 절차](docs/AGENT-INSTALL.md)를 읽습니다. 신뢰한 후보 checkout에서 `scripts/fetch_release.py`로 공개 GitHub Release ZIP을 받아 검증합니다. 태그가 없으면 같은 버전의 공개용 ZIP과 별도 해시를 받아 사용합니다. 소스 전체와 내부 QA 키트의 설치 범위는 별도 승인에서 확인합니다. 현재 세션의 앱 하나를 선택해 스킬과 공개 MCP를 설치합니다. 먼저 설정 범위를 미리 보고, 한글 검색과 상세, 원문 근거를 호출한 결과를 기록합니다. 다른 앱과 개인 권한은 사용자가 따로 요청할 때 연결합니다.
 
 - 제품 범위는 [ROADMAP.md](ROADMAP.md), 동작과 제약은 [ARCHITECTURE.md](ARCHITECTURE.md)와 [SECURITY.md](SECURITY.md)를 참조합니다.
 - 작업 전에 Git 상태와 해당 모듈의 테스트를 확인합니다. 기존 MCP 도구와 원본 체크아웃의 호환성을 유지합니다.
@@ -16,7 +16,7 @@ HTTP 변경은 `tests.test_remote_mcp`와 `tests.test_remote_auth`에서 공개 
 - 수집 분모에 등록 후보, 웹 원문 대조, 엔진 직접 HTTPS 성공을 각각 기록합니다. 평가용 정답 파일은 수집 및 학습 경로에 읽어들이지 않습니다. 피드백에 사용한 표본의 사후 점수와 새 대학 확인 점수를 구분합니다.
 - 운영자 CLI, 예약 모드, 공개 DB의 동결 경계를 유지합니다. 출처의 신뢰 범위를 바꾼 뒤 규칙을 재사용하려면 독립 원문에서 다시 검증합니다.
 
-v0.3.0 Local-first Career Intelligence 작업은 별도 개발 브랜치에서 진행합니다. 개발 패키지의 버전은 `0.3.0.dev0`으로 시작하고 구현과 회귀를 확인하면 `0.3.0rc1` 후보로 묶습니다. 이전 rc2 제품 커밋, 평가 자료와 원본 JSON을 검증 기준으로 보존합니다. [버전과 진행 상태](ROADMAP.md)
+v0.3.0 Local-first Career Intelligence 작업은 별도 개발 브랜치에서 진행합니다. 개발 패키지는 `0.3.0.dev0`에서 시작했습니다. 배포 소스가 바뀔 때에는 기존 후보와 검증 이력을 보존하고 새 후보 번호를 부여합니다. 현재 설치 변경의 Python 버전은 `0.3.0rc2`, 플러그인은 `0.3.0-rc.2`입니다. 이전 v0.2.2rc2 제품 커밋, 평가 자료와 원본 JSON을 검증 기준으로 보존합니다. [버전과 진행 상태](ROADMAP.md)
 
 MacBook Air M1에서 신규 코드, 버그 수정, 회귀, 문서와 패키징을 관리합니다. 8GB 실기에서는 단시간 시험을 순차적으로 실행합니다. Ryzen Windows 데스크톱은 직접 HTTPS, 장애 복구와 장시간 운영을 검증합니다. MSI PS63의 Windows와 Ubuntu VM은 새 설치와 호환성을 시험합니다. 장비는 같은 커밋과 합성 또는 공개 자료를 사용하고 결과를 JSON으로 남깁니다. [장비 역할과 실행 명령](docs/DEVICE-VERIFICATION.md)
 

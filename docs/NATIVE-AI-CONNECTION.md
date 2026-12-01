@@ -1,24 +1,30 @@
 # AI 앱에서 CHIRON 연결하기
 
-2026년 12월 1일 KST 공식 문서 기준입니다. 우선 설치 관리자에서 CHIRON MCP 런타임을 설치하고 `chiron-core doctor --json --probe`로 응답을 확인하세요. 배포 ZIP의 `dist/plugins/` 아래에 같은 런처를 쓰는 다섯 가지 패키지가 있습니다. 일반 공개 플러그인에는 공고 검색과 근거 조회 권한을 부여합니다. 개인 기록을 공유하려면 [클라이언트 키를 각각 등록](LOCAL-MEMORY.md)합니다. [설치 관리자](INSTALLATION.md)
+2026년 12월 1일 KST 공식 문서 기준입니다. 우선 설치 관리자에서 CHIRON MCP 런타임을 설치하고 `chiron-core doctor --json --probe`로 응답을 확인하세요. 배포 ZIP의 `dist/plugins/` 아래에 같은 런처를 쓰는 클라이언트 패키지 6종과 설치 스킬 ZIP 1종이 있습니다. 일반 공개 플러그인에는 공고 검색과 근거 조회 권한을 부여합니다. 개인 기록을 공유하려면 [클라이언트 키를 각각 등록](LOCAL-MEMORY.md)합니다. [설치 관리자](INSTALLATION.md)
 
 ## ChatGPT와 Codex
 
 ChatGPT 데스크톱에서 로컬로 실행할 수 있는 계정과 세션이라면 `chiron-codex-marketplace-*.zip`을 푼 프로젝트를 엽니다. 그 루트의 `.agents/plugins/marketplace.json`에 `chiron`이 있습니다. 앱의 플러그인 화면에서 이 로컬 마켓플레이스 항목을 설치한 뒤 로컬 스레드에서 CHIRON으로 공고 검색을 요청합니다. Codex에서는 공식 MCP 등록으로 같은 로컬 서버를 연결할 수 있습니다. 플러그인의 공개 디렉터리 제출은 승인된 파트너에게만 열려 있습니다. [로컬 마켓플레이스](https://developers.openai.com/plugins/build/plugins), [데스크톱 전용 플러그인](https://developers.openai.com/plugins/deploy/desktop-only), [Codex MCP](https://developers.openai.com/codex/mcp/)
 
+Mac의 Codex CLI 0.171.0에서는 로컬 마켓플레이스 패키지를 새 임시 프로필에 설치했습니다. 실제 Codex 프로세스에서 공개 도구 7개를 찾고 장학 공고를 검색한 뒤 같은 공고 ID의 상세와 원문 근거를 확인했습니다. 이 시험에서는 모델 대화를 시작하지 않았습니다.
+
 ChatGPT 웹에서 사용자 지정 MCP를 사용할 수 있는 계정은 **Plugins → Add custom MCP server**를 엽니다. 승인된 HTTPS의 `/mcp` 주소 또는 해당 워크스페이스에서 권한이 부여된 Secure MCP Tunnel을 선택합니다. 테스트 플러그인 설치를 마쳤으면 새 대화에서 `@CHIRON`을 선택합니다. 포트와 Host, Origin, 도구 범위는 [원격 MCP](REMOTE-MCP.md)의 공개 정책을 따릅니다. 이번 검증에는 터널과 원격 주소가 필요 없는 로컬 서버를 사용했습니다. [사용자 지정 MCP 설명](https://developers.openai.com/plugins/build/app-quickstart), [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)
 
 ## Claude Desktop과 Claude 웹
 
-Claude Desktop 설정의 **Extensions → Advanced settings → Install Extension**에서 배포 ZIP의 `chiron-claude-desktop-*.mcpb`를 열고 앱을 다시 시작합니다. 공개 검색을 확인한 뒤 개인 모드가 필요하면 `local-client-config claude-desktop`이 출력한 JSON의 서버 하나를 Desktop의 개발자 MCP 설정에 추가합니다. Claude Code에서는 기존 플러그인과 `claude mcp`를 사용할 수 있습니다. [Desktop 확장 설치](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop), [Claude Code MCP](https://code.claude.com/docs/en/mcp)
+Claude Desktop 설정의 **Desktop app → Extensions → Manage → Advanced settings → Install Extension**에서 배포 ZIP의 `chiron-claude-desktop-*.mcpb`를 열고 앱을 다시 시작합니다. MCPB는 공개 MCP 서버를 등록합니다. 설치 스킬 파일은 별도 ZIP에 들어 있으며 Desktop 확장 설치 결과만으로 스킬 등록을 확인할 수 없습니다. 공개 검색을 확인한 뒤 개인 모드가 필요하면 `local-client-config claude-desktop`이 출력한 JSON의 서버 하나를 Desktop의 개발자 MCP 설정에 추가합니다. Claude Code에서는 기존 플러그인과 `claude mcp`를 사용할 수 있습니다. [Desktop 확장 설치](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop), [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 
 Claude 웹의 **Customize → Connectors → Add custom connector**는 Anthropic에서 접근 가능한 승인된 원격 MCP를 사용합니다. 공개 도구부터 확인하세요. 로컬 사용자 단위의 키를 웹 커넥터 인증에 재사용하지 않습니다. [원격 커넥터](https://support.claude.com/en/articles/11175166-about-custom-connectors-using-remote-mcp), [Desktop과 웹 연결 구분](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors)
 
 ## Gemini와 Google Antigravity
 
-Gemini CLI의 확장은 `chiron-gemini-*.zip`을 푼 디렉터리를 `gemini extensions install "폴더"`로 지정합니다. 개인 Google 계정의 기존 Gemini CLI 로그인 경로는 Google이 2026년 6월 18일부터 전환 대상으로 안내합니다. 사용할 수 있는 인증 경로는 제품과 계정 유형을 확인하세요. [Gemini 확장](https://geminicli.com/docs/extensions/reference/), [Google 개인 계정 정책](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)
+Gemini CLI의 확장은 `chiron-gemini-*.zip`을 푼 디렉터리를 `gemini extensions install "폴더"`로 지정합니다. Google은 2026년 6월 18일부터 Gemini Code Assist 개인용, Google AI Pro와 Ultra 사용자의 Gemini CLI에서 기존 Google 로그인 방식의 요청 처리를 종료했습니다. 사용할 수 있는 인증 경로는 제품과 계정 유형을 확인하세요. [Gemini 확장](https://geminicli.com/docs/extensions/reference/), [Google 개인 계정 정책](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)
 
-Antigravity IDE의 **MCP Servers → Manage MCP Servers → View raw config**에서 `mcpServers` 아래에 CHIRON을 추가합니다. Antigravity CLI에서는 `/mcp`에서 상태를 확인합니다. 공식 파일 위치는 전역 `~/.gemini/config/mcp_config.json` 또는 프로젝트 `.agents/mcp_config.json`입니다. 로컬은 `command`와 `args`, 원격은 `serverUrl`을 사용합니다. [Antigravity MCP](https://antigravity.google/docs/mcp)
+Antigravity 플러그인을 연결할 때는 런타임만 설치하고 `chiron-antigravity-0.3.0rc2.zip`을 별도 폴더에 풉니다. 그 폴더에서 `agy plugin validate --strict .`, `agy plugin install .`, `agy plugin list` 순서로 확인하세요. 설정 스킬과 검색 스킬, 공개 stdio 서버가 함께 등록됩니다. App에서는 **Customizations → Installed → MCP Servers**에서 서버를 확인합니다. [Antigravity 플러그인](https://antigravity.google/docs/build-plugins/)
+
+직접 등록 경로를 선택한 경우 Antigravity IDE의 **MCP Servers → Manage MCP Servers → View raw config**에서 `mcpServers` 아래에 CHIRON을 추가합니다. Antigravity CLI에서는 `/mcp`에서 상태를 확인합니다. 공식 파일 위치는 전역 `~/.gemini/config/mcp_config.json` 또는 프로젝트 `.agents/mcp_config.json`입니다. 로컬은 `command`와 `args`, 원격은 `serverUrl`을 사용합니다. [Antigravity MCP](https://antigravity.google/docs/mcp)
+
+MacBook Air M1에서 Antigravity CLI 1.4.12로 전용 ZIP을 검사하고 임시 사용자 경로에 설치했습니다. 플러그인 목록에서 스킬 2개와 서버 1개를 확인하고 제거 후 빈 목록까지 확인했습니다. 이 시험에서는 Antigravity가 도구를 호출하는 단계와 자연어 대화를 검증하지 못했습니다.
 
 Gemini 웹과 모바일의 맞춤 Connected Apps는 미국 내 만 18세 이상, 개인 Google 계정, 기록 설정과 영어 사용 조건의 공식 문서가 있습니다. 한국 계정의 웹과 모바일 연결은 해당 문서의 지원 범위 밖에 있습니다. [Gemini Connected Apps](https://support.google.com/gemini/answer/17209137)
 
