@@ -1,0 +1,188 @@
+{
+  "schema": "chiron.scholarship-predictions/1",
+  "mode": "captured_body_replay",
+  "method": "rules",
+  "model_calls": 0,
+  "model_recording": null,
+  "attachment_replay": {
+    "attempted": 0,
+    "text_extracted": 0
+  },
+  "elapsed_seconds": 0.006228,
+  "engine_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+  "working_engine_changes": true,
+  "records": {
+    "dev-synthetic-either": {
+      "official_url": "https://example.edu/rc3/either",
+      "fields": {
+        "title": {
+          "value": "[합성] 생활비 지원 연습",
+          "url": "https://example.edu/rc3/either",
+          "locator": "detail title",
+          "method": "listing-detail-title-match",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "[합성] 생활비 지원 연습",
+          "content_sha256": "86340ffa5dacc73cb3021d76a8ba7b08e08cf06e2c672c0fbdbb921bd63e7776"
+        },
+        "eligibility": {
+          "value": "재학생 또는 휴학생",
+          "url": "https://example.edu/rc3/either",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "content_sha256": "86340ffa5dacc73cb3021d76a8ba7b08e08cf06e2c672c0fbdbb921bd63e7776"
+        },
+        "deadline_at": {
+          "value": "2026-12-15T09:00:00+00:00",
+          "url": "https://example.edu/rc3/either",
+          "locator": "text line 3",
+          "method": "detail-labelled-text-KST",
+          "status": "VERIFIED",
+          "precision": "datetime",
+          "quote": "신청 마감: 2026.12.15 18:00",
+          "content_sha256": "86340ffa5dacc73cb3021d76a8ba7b08e08cf06e2c672c0fbdbb921bd63e7776"
+        },
+        "eligibility_logic": {
+          "value": "{\"conditions\":[{\"kind\":\"enrollment\",\"value\":\"enrolled\"},{\"kind\":\"enrollment\",\"value\":\"leave\"}],\"operator\":\"any\"}",
+          "url": "https://example.edu/rc3/either",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "content_sha256": "86340ffa5dacc73cb3021d76a8ba7b08e08cf06e2c672c0fbdbb921bd63e7776"
+        },
+        "required_rule": {
+          "value": "{\"conditions\":[{\"kind\":\"enrollment\",\"value\":\"enrolled\"},{\"kind\":\"enrollment\",\"value\":\"leave\"}],\"operator\":\"any\"}",
+          "url": "https://example.edu/rc3/either",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "content_sha256": "86340ffa5dacc73cb3021d76a8ba7b08e08cf06e2c672c0fbdbb921bd63e7776"
+        }
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "incomplete": "NEEDS_VERIFICATION"
+      },
+      "identity_confirmed": true,
+      "warnings": [],
+      "attachments": {}
+    },
+    "dev-synthetic-credits": {
+      "official_url": "https://example.edu/rc3/credits",
+      "fields": {
+        "title": {
+          "value": "[합성] 학업 지원 연습",
+          "url": "https://example.edu/rc3/credits",
+          "locator": "detail title",
+          "method": "listing-detail-title-match",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "[합성] 학업 지원 연습",
+          "content_sha256": "e4c1a921d5db13a8e5f82f101d105631af00befdd841c46f745ef9d1953e88bb"
+        },
+        "eligibility": {
+          "value": "직전 학기 12학점 이상 이수자",
+          "url": "https://example.edu/rc3/credits",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 직전 학기 12학점 이상 이수자",
+          "content_sha256": "e4c1a921d5db13a8e5f82f101d105631af00befdd841c46f745ef9d1953e88bb"
+        },
+        "deadline_at": {
+          "value": "2026-12-15T09:00:00+00:00",
+          "url": "https://example.edu/rc3/credits",
+          "locator": "text line 3",
+          "method": "detail-labelled-text-KST",
+          "status": "VERIFIED",
+          "precision": "datetime",
+          "quote": "신청 마감: 2026.12.15 18:00",
+          "content_sha256": "e4c1a921d5db13a8e5f82f101d105631af00befdd841c46f745ef9d1953e88bb"
+        },
+        "required_rule": {
+          "value": "{\"kind\":\"credits\",\"op\":\"gte\",\"period\":\"previous_term\",\"value\":12}",
+          "url": "https://example.edu/rc3/credits",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 직전 학기 12학점 이상 이수자",
+          "content_sha256": "e4c1a921d5db13a8e5f82f101d105631af00befdd841c46f745ef9d1953e88bb"
+        }
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "INELIGIBLE",
+        "incomplete": "NEEDS_VERIFICATION"
+      },
+      "identity_confirmed": true,
+      "warnings": [],
+      "attachments": {}
+    },
+    "dev-synthetic-or-income": {
+      "official_url": "https://example.edu/rc3/or-income",
+      "fields": {
+        "title": {
+          "value": "[합성] 생활비 보조 연습",
+          "url": "https://example.edu/rc3/or-income",
+          "locator": "detail title",
+          "method": "listing-detail-title-match",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "[합성] 생활비 보조 연습",
+          "content_sha256": "3abc93a8695c5ed343812d5c55910e27b6636f6640033d828de4ff20c826bf80"
+        },
+        "eligibility": {
+          "value": "2026년 2학기 학자금 지원구간 8구간 이하 또는 다자녀 가구",
+          "url": "https://example.edu/rc3/or-income",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 2026년 2학기 학자금 지원구간 8구간 이하 또는 다자녀 가구",
+          "content_sha256": "3abc93a8695c5ed343812d5c55910e27b6636f6640033d828de4ff20c826bf80"
+        },
+        "deadline_at": {
+          "value": "2026-12-15T09:00:00+00:00",
+          "url": "https://example.edu/rc3/or-income",
+          "locator": "text line 3",
+          "method": "detail-labelled-text-KST",
+          "status": "VERIFIED",
+          "precision": "datetime",
+          "quote": "신청 마감: 2026.12.15 18:00",
+          "content_sha256": "3abc93a8695c5ed343812d5c55910e27b6636f6640033d828de4ff20c826bf80"
+        },
+        "required_rule": {
+          "value": "{\"conditions\":[{\"kind\":\"aid_bracket\",\"op\":\"lte\",\"term\":\"2026-2\",\"value\":8},{\"kind\":\"multichild\",\"value\":true}],\"operator\":\"any\"}",
+          "url": "https://example.edu/rc3/or-income",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 2026년 2학기 학자금 지원구간 8구간 이하 또는 다자녀 가구",
+          "content_sha256": "3abc93a8695c5ed343812d5c55910e27b6636f6640033d828de4ff20c826bf80"
+        }
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "incomplete": "NEEDS_VERIFICATION"
+      },
+      "identity_confirmed": true,
+      "warnings": [],
+      "attachments": {}
+    }
+  },
+  "input_sha256": "385130b3a74ad2d1d8c200649fce8b85147d0d57e748aae56d5691768cb3a914",
+  "recording_sha256": null,
+  "engine_source_sha256": "9c06ba3bd1da984f16aab6f7b6c47afb7a0fb405513a12c75159fe144fecaf2e"
+}

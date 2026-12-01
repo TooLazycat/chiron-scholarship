@@ -1,0 +1,22 @@
+{
+  "schema": "chiron.scholarship-gold/1",
+  "partition": "synthetic",
+  "cases": [
+    {
+      "id": "synthetic-recall-v1",
+      "official_url": "https://example.edu/rc3/synthetic-recall-v1",
+      "fields": {
+        "eligibility": {
+          "value": "재학생",
+          "quote": "지원 자격: 재학생",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "enrolled": "ELIGIBLE",
+        "on_leave": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    }
+  ]
+}

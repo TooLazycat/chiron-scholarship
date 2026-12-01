@@ -11,7 +11,7 @@ import subprocess
 import sys
 import zipfile
 import zlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory, TemporaryFile
 from time import monotonic, sleep
@@ -20,6 +20,7 @@ from xml.parsers import expat
 
 from ..core import ChironError, digest
 from . import pdf_worker
+from .office_rows import DocumentLine, sheet_lines, word_lines
 
 MAX_INPUT = 2_000_000
 MAX_UNPACKED = 8_000_000
@@ -27,12 +28,6 @@ MAX_TEXT = 180_000
 MAX_MEMBERS = 180
 MAX_SECONDS = 4
 MAX_LINES = 4000
-
-
-@dataclass(frozen=True, slots=True)
-class DocumentLine:
-    locator: str
-    text: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,38 +140,15 @@ def _archive(data: bytes, suffix: str, deadline: float):
                     else []
                 )
                 for sheet in sheets:
-                    for number, row in enumerate(root(sheet).iter("row"), start=1):
-                        cells = []
-                        chars = 0
-                        for cell in row.findall("c"):
-                            if (
-                                cell.find("f") is not None
-                            ):  # Calculated or external formula values are not source text.
-                                continue
-                            value = cell.findtext("v", "")
-                            if cell.get("t") == "s":
-                                if (
-                                    not value.isdecimal()
-                                    or len(value) > 6
-                                    or int(value) >= len(shared)
-                                ):
-                                    raise _fail("ATTACHMENT_INVALID")
-                                value = shared[int(value)]
-                            elif cell.get("t") == "inlineStr":
-                                value = _runs(cell)
-                            if value:
-                                chars += len(value) + 1
-                                if chars > MAX_TEXT:
-                                    raise _fail("ATTACHMENT_LIMIT")
-                                cells.append(value)
-                        label = row.get("r") or str(number)
-                        if not re.fullmatch(r"[1-9][0-9]{0,6}", label):
-                            raise _fail("ATTACHMENT_INVALID")
-                        yield DocumentLine(f"{sheet} row {label}", " ".join(cells))
+                    yield from sheet_lines(root(sheet), sheet, shared, _fail, MAX_TEXT)
             else:
                 for part in hwpx if kind == "hwpx" else ["word/document.xml"]:
-                    for number, paragraph in enumerate(root(part).iter("p"), start=1):
-                        yield DocumentLine(f"{part} p{number}", _runs(paragraph))
+                    yield from word_lines(root(part), part, _fail)
+                if kind == "docx":
+                    for note in ("word/footnotes.xml", "word/endnotes.xml"):
+                        if note in names:
+                            for line in word_lines(root(note), note, _fail):
+                                yield replace(line, review=True)
 
         return kind, _limited(rows(), deadline)
 
@@ -192,7 +164,7 @@ def _limited(rows, deadline):
             total += len(text)
             if total > MAX_TEXT or len(selected) >= MAX_LINES:
                 raise _fail("ATTACHMENT_LIMIT")
-            selected.append(DocumentLine(row.locator, text))
+            selected.append(replace(row, text=text))
     if not selected:
         raise _fail("ATTACHMENT_NO_TEXT")
     return tuple(selected)

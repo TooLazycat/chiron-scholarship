@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+    "observed_at": "2026-12-01T12:50:26.875901+00:00",
+    "transport": "chiron.collectors.network.PublicHTTPS",
+    "status": "failed",
+    "code": "ROBOTS_UNVERIFIED",
+    "underlying": "DNS_ERROR"
+  },
+  {
+    "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21508",
+    "observed_at": "2026-12-01T12:50:26.883387+00:00",
+    "transport": "chiron.collectors.network.PublicHTTPS",
+    "status": "failed",
+    "code": "ROBOTS_UNVERIFIED",
+    "underlying": "DNS_ERROR"
+  },
+  {
+    "url": "https://www.data.go.kr/data/15028252/fileData.do",
+    "observed_at": "2026-12-01T12:50:26.889886+00:00",
+    "transport": "chiron.collectors.network.PublicHTTPS",
+    "status": "failed",
+    "code": "ROBOTS_UNVERIFIED",
+    "underlying": "DNS_ERROR"
+  }
+]

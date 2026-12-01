@@ -1,0 +1,62 @@
+{
+  "schema": "chiron.scholarship-predictions/1",
+  "mode": "captured_body_replay",
+  "method": "rules",
+  "model_calls": 0,
+  "model_recording": null,
+  "attachment_replay": {
+    "attempted": 0,
+    "text_extracted": 0
+  },
+  "elapsed_seconds": 0.005373,
+  "engine_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+  "working_engine_changes": true,
+  "records": {
+    "synthetic-recall-v1": {
+      "official_url": "https://example.edu/rc3/synthetic-recall-v1",
+      "fields": {
+        "title": {
+          "value": "[합성] 재학생 생활비 지원",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "detail title",
+          "method": "listing-detail-title-match",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "[합성] 재학생 생활비 지원",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        },
+        "eligibility": {
+          "value": "재학생\n위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        },
+        "required_rule": {
+          "value": "{\"kind\":\"unparsed\",\"value\":\"재학생\\n위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다\"}",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        }
+      },
+      "decisions": {
+        "enrolled": "NEEDS_VERIFICATION",
+        "on_leave": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "identity_confirmed": true,
+      "warnings": [],
+      "attachments": {}
+    }
+  },
+  "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+  "recording_sha256": null,
+  "engine_source_sha256": "9c06ba3bd1da984f16aab6f7b6c47afb7a0fb405513a12c75159fe144fecaf2e"
+}

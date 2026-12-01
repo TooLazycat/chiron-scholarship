@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "synthetic-recall-v1",
+      "official_url": "https://example.edu/rc3/synthetic-recall-v1",
+      "title": "[합성] 재학생 생활비 지원",
+      "body": "[합성] 재학생 생활비 지원\n지원 자격: 재학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다."
+    }
+  ],
+  "synthetic_profiles": {
+    "enrolled": {
+      "enrollment": "enrolled"
+    },
+    "on_leave": {
+      "enrollment": "leave"
+    },
+    "unknown": {}
+  }
+}

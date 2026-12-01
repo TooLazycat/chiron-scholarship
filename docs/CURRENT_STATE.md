@@ -1,5 +1,9 @@
 # CHIRON 현재 상태와 착수 조사
 
+## 2026년 12월 1일, rc3 개발 후보
+
+현재 개발판은 공고 자격과 추천 후보를 별도로 평가합니다. 공식 장학금 관측 33건을 기존 개발 관측 4건에 더했습니다. 새로운 33건 중 게시된 접수 기간 안에 든 항목은 확인 시점에 10건이었습니다. 직접 수집과 실제 앱 검증은 아래 버전별 기록을 따릅니다. [rc3 개발 결과](RELEASE-0.3.0rc3.md), [검증 범위](../verification/v030rc3/README.md)
+
 ## 2026년 12월 1일, v0.3.0rc2 설치 통합
 
 12월 1일 21시 27분 KST에 v0.3.0rc2를 GitHub 사전 릴리스로 게시했습니다. 태그는 검증한 소스 `3a542a6`을 가리킵니다. 배포 파일 10개를 다시 받아 모두 원본과 대조했습니다. [배포 기록](../verification/v030rc2/github-publication.json), [릴리스](RELEASE-0.3.0rc2.md), [설치 절차](AGENT-INSTALL.md) 팀의 [장학금 제안 원본](idea-money-urgent-students.md)에서 채택한 범위는 [장학금 시연](SCHOLARSHIP-MVP.md)에 있습니다.

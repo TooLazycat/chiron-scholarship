@@ -1,0 +1,88 @@
+{
+  "schema": "chiron.eligibility-host-review-verification/1",
+  "scope": "two synthetic public notices, simulated host proposals, local SQLite and deterministic judgments, not independent evaluation",
+  "baseline_product": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "server_model_calls": 0,
+  "external_provider_calls": 0,
+  "model_cost": 0,
+  "model_usage_unit": "paid API calls",
+  "baseline": {
+    "enumerated_any": {
+      "case": "enumerated_any",
+      "official_citation_is_synthetic": true,
+      "test_clause": "지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생",
+      "notice_id": "cd64fb5202e52e094d0cf94606116674",
+      "collected_fields": [
+        "eligibility",
+        "required_rule",
+        "title"
+      ],
+      "decision_before_review": "NEEDS_VERIFICATION"
+    },
+    "missed_heading": {
+      "case": "missed_heading",
+      "official_citation_is_synthetic": true,
+      "test_clause": "신청할 수 있는 학생: 휴학생",
+      "notice_id": "cd64fb5202e52e094d0cf94606116674",
+      "collected_fields": [
+        "title"
+      ],
+      "decision_before_review": "NEEDS_VERIFICATION"
+    }
+  },
+  "candidate": {
+    "enumerated_any": {
+      "case": "enumerated_any",
+      "official_citation_is_synthetic": true,
+      "test_clause": "지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생",
+      "notice_id": "cd64fb5202e52e094d0cf94606116674",
+      "collected_fields": [
+        "eligibility",
+        "required_rule",
+        "title"
+      ],
+      "decision_before_review": "NEEDS_VERIFICATION",
+      "segment_basis": "labelled",
+      "source_sha256": "6cc5a6c95502d83b9fb4a53684f9b582518942a2c39911446009952ac8fb88a5",
+      "proposal_status": "CORROBORATED",
+      "explicit_operator_storage": "stored",
+      "decision_after_review": "INELIGIBLE",
+      "eligible_profile_completeness_gate": "NEEDS_VERIFICATION"
+    },
+    "missed_heading": {
+      "case": "missed_heading",
+      "official_citation_is_synthetic": true,
+      "test_clause": "신청할 수 있는 학생: 휴학생",
+      "notice_id": "cd64fb5202e52e094d0cf94606116674",
+      "collected_fields": [
+        "eligibility_excerpt_b787e0a48071f159323fada5",
+        "title"
+      ],
+      "decision_before_review": "NEEDS_VERIFICATION",
+      "segment_basis": "candidate",
+      "source_sha256": "fa0e8f13d50456b5aecc90e4141d69b304b46a077dccb1c8fcd4777153caeb2f",
+      "proposal_status": "CORROBORATED",
+      "explicit_operator_storage": "stored",
+      "decision_after_review": "INELIGIBLE",
+      "eligible_profile_completeness_gate": "NEEDS_VERIFICATION"
+    }
+  },
+  "regression_cases": "tests.test_hybrid_extraction",
+  "upgrade_check": {
+    "previous_public_schema": 6,
+    "current_public_schema": 7,
+    "synthetic_public_observations": 1,
+    "same_public_observations": true,
+    "same_private_db_bytes": true,
+    "source": "rc2 runtime opened a synthetic database then rc3 runtime migrated the public schema"
+  },
+  "fresh_stdio_sessions": {
+    "negotiated_protocol": "2025-11-25",
+    "public_tools": 7,
+    "public_read_only_preview": true,
+    "restarted_process_persisted_source_rule": true,
+    "private_db_created": false,
+    "user_qualification_complete": false,
+    "model_calls": 0
+  }
+}

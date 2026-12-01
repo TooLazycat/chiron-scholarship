@@ -1,0 +1,34 @@
+{
+  "schema": "chiron.scholarship-recording/1",
+  "input_sha256": "3c87f89201e2bf91c68f336650448ca3f02ab3c9a6e7cf95689ee4785c021278",
+  "provenance": "synthetic_response",
+  "model": "handwritten-example",
+  "prompt_sha256": "23f18337655093ec93a683a372dc0085af5bf91100213e8ca9ac19dcd9f7daac",
+  "settings": {
+    "scope": "supplied text only",
+    "repetitions": 1
+  },
+  "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0
+  },
+  "records": {
+    "synthetic-grant-one": {
+      "official_url": "https://example.edu/notice/grant-one",
+      "fields": {
+        "eligibility": {
+          "value": "학부 3,4학년 재학생",
+          "quote": "지원 자격: 학부 3,4학년 재학생",
+          "url": "https://example.edu/notice/grant-one",
+          "locator": "text line 3"
+        }
+      },
+      "decisions": {
+        "year1": "INELIGIBLE",
+        "year3": "NEEDS_VERIFICATION"
+      }
+    }
+  }
+}

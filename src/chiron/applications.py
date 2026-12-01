@@ -10,6 +10,13 @@ FIELD_LABELS = {
     "individual_result": "개인 성과는 다음과 같습니다.",
     "team_result": "팀 전체 성과는 다음과 같습니다.",
 }
+FIELD_OWNERSHIP = {
+    "context": "context",
+    "task": "individual",
+    "action": "individual",
+    "individual_result": "individual",
+    "team_result": "team",
+}
 QUESTION_CUES = {
     "motivation": ("지원동기", "지원 동기", "지원 이유", "신청 사유"),
     "study_plan": ("학업계획", "학업 계획", "성장 계획", "계획"),
@@ -24,6 +31,7 @@ def _claim(experience: dict, field: str) -> dict:
     value = experience[field]
     return {
         "fact_id": f"{experience['id']}@{experience['version']}:{field}",
+        "source_version": experience["version"],
         "experience_id": experience["id"],
         "experience_title": experience["title"],
         "field": field,
@@ -43,8 +51,14 @@ def validate_claims(claims: list, experiences: dict) -> bool:
             or experience["status"] != "user_confirmed"
             or field not in FIELD_LABELS
             or not experience.get(field)
-            or claim != _claim(experience, field)
         ):
+            return False
+        expected = _claim(experience, field)
+        if "source_version" not in claim:  # Older drafts already encode the revision in fact_id.
+            expected.pop("source_version")
+        elif type(claim["source_version"]) is not int:
+            return False
+        if claim != expected:
             return False
     return True
 
@@ -103,8 +117,7 @@ def _select(opportunity, question, experiences, experience_ids, limit):
 def writing_context(opportunity, question, experiences, experience_ids=None) -> dict:
     relevant = _select(opportunity, question, experiences, experience_ids, 5)
     facts = [
-        _claim(experience, field)
-        | {"ownership": "team" if field == "team_result" else "individual"}
+        _claim(experience, field) | {"ownership": FIELD_OWNERSHIP[field]}
         for experience in relevant
         for field in FIELD_LABELS
         if experience.get(field)
@@ -132,23 +145,44 @@ def writing_context(opportunity, question, experiences, experience_ids=None) -> 
 
 def _edited_claims(text, facts):
     known = {}
+    team_values = {}
     for claim in facts:
         known.setdefault(claim["sentence"], []).append(claim)
-        if claim["field"] != "team_result":
+        if claim["field"] == "team_result":
+            team_values.setdefault(claim["value"], []).append(claim)
+        else:
             known.setdefault(claim["value"], []).append(claim)
-    accepted, uncovered = [], []
+    accepted, reviews, unknown_numbers = [], [], set()
     for line, paragraph in enumerate(text.splitlines(), 1):
         if span := paragraph.strip():
             # A sourced fact can itself span lines. Its canonical legacy rendering remains valid
             # there, but the stricter edit format asks the user to choose an atomic field.
             candidates = known.get(span, [])
-            if len(candidates) == 1:
+            team = team_values.get(span, [])
+            if len(candidates) == 1 and not team:
                 accepted.extend(candidates)
-            else:
-                uncovered.append(
-                    {"line": line, "reason": "ambiguous_fact" if candidates else "unverified_text"}
+                claim = candidates[0]
+                reviews.append(
+                    {
+                        "line": line,
+                        "status": "matched",
+                        "fact_id": claim["fact_id"],
+                        "source_version": claim.get("source_version"),
+                        "field": claim["field"],
+                    }
                 )
-    return accepted, uncovered
+            else:
+                if team and not candidates:
+                    reason = "team_attribution_required"
+                elif candidates:
+                    reason = "ambiguous_fact"
+                else:
+                    reason = "unverified_text"
+                    unknown_numbers.update(number.strip() for number in _NUMBERS.findall(span))
+                reviews.append(
+                    {"line": line, "status": reason, "fact_id": None, "source_version": None}
+                )
+    return accepted, reviews, sorted(unknown_numbers)
 
 
 def revised_draft(opportunity, question, experiences, text, *, revises=None) -> dict:
@@ -160,14 +194,13 @@ def revised_draft(opportunity, question, experiences, text, *, revises=None) -> 
         for field in FIELD_LABELS
         if experience.get(field)
     ]
-    claims, uncovered = _edited_claims(text, facts)
+    claims, reviews, unknown_numbers = _edited_claims(text, facts)
+    uncovered = [
+        {"line": row["line"], "reason": row["status"]}
+        for row in reviews
+        if row["status"] != "matched"
+    ]
     length = _measure(text, question.unit)
-    supported_numbers = {
-        number.strip() for item in facts for number in _NUMBERS.findall(item["value"])
-    }
-    unknown_numbers = sorted(
-        {value.strip() for value in _NUMBERS.findall(text)} - supported_numbers
-    )
     warnings = []
     if question.limit is not None and (length is None or length > question.limit):
         warnings.append("Length limit is exceeded or its unit has not been confirmed.")
@@ -184,6 +217,7 @@ def revised_draft(opportunity, question, experiences, text, *, revises=None) -> 
         "length": length,
         "warnings": warnings,
         "uncovered_lines": uncovered,
+        "claim_reviews": reviews,
         "unverified_numbers": unknown_numbers,
         "format": "verified_lines",
     }
@@ -198,13 +232,14 @@ def verify_draft(draft_record: dict, experiences: dict) -> bool:
         return False
     if draft_record.get("format") == "verified_lines":
         question = Question(**draft_record["question"])
-        selected, uncovered = _edited_claims(draft_record["text"], claims)
+        selected, reviews, _ = _edited_claims(draft_record["text"], claims)
         length = _measure(draft_record["text"], question.unit)
         return (
             draft_record["state"] == "ready_for_review"
             and bool(claims)
             and selected == claims
-            and not uncovered
+            and all(row["status"] == "matched" for row in reviews)
+            and draft_record.get("claim_reviews", reviews) == reviews
             and len({claim["fact_id"] for claim in claims}) == len(claims)
             and any(claim["field"] == "action" for claim in claims)
             and (question.limit is None or (length is not None and length <= question.limit))

@@ -1,0 +1,40 @@
+{
+  "schema": "chiron.local-security-checks/1",
+  "case_scope": "Focused existing tests with synthetic clients, accounts and files. The recorded working tree was under development.",
+  "baseline_commit": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+  "started_utc": "2026-12-01T12:56:45+00:00",
+  "finished_utc": "2026-12-01T12:56:52+00:00",
+  "input_sha256": {
+    "scripts/install.py": "5d175d1bf43d183f2f6b7e06dab2ec7cca1ec6385db22fa623c527538ab424d3",
+    "src/chiron/career_memory.py": "58807055b81c5f2f5d99b32adc297a73b6d1ed0df6c3ea2669b364727a13ee5f",
+    "src/chiron/client_permissions.py": "64f954544623e97d6c6375990d72bce3d37308153a1e1ca33681051d77d0d8a4",
+    "src/chiron/infrastructure.py": "f272b23c70e7ac8bfdaa703e570d418a5539ff53df2eb2ef0a0d8e07c410efc2",
+    "src/chiron/integrations/mcp_server.py": "2f8265bfb5f5242ec2c86cb6ce974cf4eb1296572588faeb4cde72447c70d990",
+    "src/chiron/integrations/remote_auth.py": "946b1cc1a0d9d850bc27c34adad10fbe2b8dadb9de7a123e4248ac237bf300cb",
+    "tests/test_install.py": "40ae6e42ffb02bfcbed5100f4fef9d22645760b29124b4e8261886fa9b88c7b6",
+    "tests/test_operational_store.py": "38c73daf7c20f1dd928f63297ebd3b49a9c27f410cca5c8ca7c4a959270201e3",
+    "tests/test_remote_auth.py": "5b1394305d032ff13d8583464118f3ec5976545045ed52658b071c6391e47afa",
+    "tests/test_shared_local_memory.py": "b0e29d578f4e0375b3299c89f3c5f903d537d6e13dda20f5330eb90d20197853"
+  },
+  "tests": {
+    "tests.test_shared_local_memory.SharedMemoryTests.test_simultaneous_writes_have_one_winner_and_no_overwrite": "PASSED",
+    "tests.test_shared_local_memory.SharedMemoryTests.test_scopes_revocation_and_other_owner_are_enforced_in_storage": "PASSED",
+    "tests.test_shared_local_memory.SharedMemoryTests.test_setup_panels_pin_the_same_path_and_only_show_grant_filename": "PASSED",
+    "tests.test_shared_local_memory.SharedMemoryTests.test_exports_detect_edits_and_restore_verified_backup_independently": "PASSED",
+    "tests.test_shared_local_memory.SharedClientProtocolTests.test_native_stdio_sessions_share_state_memory_and_application_context": "PASSED",
+    "tests.test_remote_auth.RequestAuthorizationTests.test_unknown_account_local_grants_operator_and_user_revocation": "PASSED",
+    "tests.test_remote_auth.RequestAuthorizationTests.test_binding_store_keeps_private_bytes_and_excludes_credentials": "PASSED",
+    "tests.test_remote_auth.RequestAuthorizationTests.test_three_users_thread_handoff_scope_specific_listing_and_no_id_parameters": "PASSED",
+    "tests.test_operational_store.OperationalStoreTests.test_status_and_public_backup_create_no_private_database": "PASSED",
+    "tests.test_install.LifecycleTests.test_real_engine_previous_schema_and_private_byte_identity": "FAILED",
+    "tests.test_install.LifecycleTests.test_public_upgrade_rehearses_private_migration_without_rewriting_original": "PASSED",
+    "tests.test_install.SourceTests.test_installer_subprocess_does_not_inherit_credentials": "PASSED"
+  },
+  "tests_run": 12,
+  "passes": 11,
+  "limits": [
+    "Same-OS user processes with filesystem access fall under the OS account boundary.",
+    "Legacy local get_profile returns experiences along with basic profile; financial_context is removed. Scoped tools return facts required for each operation.",
+    "No real user data or server deployment involved."
+  ]
+}

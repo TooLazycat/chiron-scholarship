@@ -1,0 +1,118 @@
+{
+  "rc2": {
+    "partition": "synthetic_development",
+    "documents": 1,
+    "input_sha256": "c48549a8273d65f41c580fee06d7ba5aa0901ca7e9de8766e6afc385c7df591e",
+    "correct": 2,
+    "roles": 7,
+    "rows": [
+      {
+        "role": "deadline_at",
+        "expected": "2026-12-11T09:00:00+00:00",
+        "returned": "2026-12-11T09:00:00+00:00",
+        "precision": "datetime",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "document_deadline",
+        "expected": "2026-12-12",
+        "returned": null,
+        "precision": null,
+        "correct_role_value_quote": false
+      },
+      {
+        "role": "interview_at",
+        "expected": "2026-12-14T00:00:00+00:00",
+        "returned": null,
+        "precision": null,
+        "correct_role_value_quote": false
+      },
+      {
+        "role": "activity_starts_at",
+        "expected": "2026-12-20",
+        "returned": null,
+        "precision": null,
+        "correct_role_value_quote": false
+      },
+      {
+        "role": "activity_ends_at",
+        "expected": "2027-01-20",
+        "returned": null,
+        "precision": null,
+        "correct_role_value_quote": false
+      },
+      {
+        "role": "first_payday",
+        "expected": "2027-01-15",
+        "returned": null,
+        "precision": null,
+        "correct_role_value_quote": false
+      },
+      {
+        "role": "payment_date",
+        "expected": "2027-02-01",
+        "returned": "2027-02-01",
+        "precision": "date",
+        "correct_role_value_quote": true
+      }
+    ]
+  },
+  "rc3": {
+    "partition": "synthetic_development",
+    "documents": 1,
+    "input_sha256": "c48549a8273d65f41c580fee06d7ba5aa0901ca7e9de8766e6afc385c7df591e",
+    "correct": 7,
+    "roles": 7,
+    "rows": [
+      {
+        "role": "deadline_at",
+        "expected": "2026-12-11T09:00:00+00:00",
+        "returned": "2026-12-11T09:00:00+00:00",
+        "precision": "datetime",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "document_deadline",
+        "expected": "2026-12-12",
+        "returned": "2026-12-12",
+        "precision": "date",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "interview_at",
+        "expected": "2026-12-14T00:00:00+00:00",
+        "returned": "2026-12-14T00:00:00+00:00",
+        "precision": "datetime",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "activity_starts_at",
+        "expected": "2026-12-20",
+        "returned": "2026-12-20",
+        "precision": "date",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "activity_ends_at",
+        "expected": "2027-01-20",
+        "returned": "2027-01-20",
+        "precision": "date",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "first_payday",
+        "expected": "2027-01-15",
+        "returned": "2027-01-15",
+        "precision": "date",
+        "correct_role_value_quote": true
+      },
+      {
+        "role": "payment_date",
+        "expected": "2027-02-01",
+        "returned": "2027-02-01",
+        "precision": "date",
+        "correct_role_value_quote": true
+      }
+    ]
+  }
+}

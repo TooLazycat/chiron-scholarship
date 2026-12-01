@@ -6,19 +6,17 @@ from pathlib import Path
 from .applications import draft, revised_draft, writing_context
 from .career_memory import CareerMemory
 from .collectors.legacy import inventory, normalize_snapshot
-from .core import ChironError, Question, cleaned, identifier
-from .financial_opportunities import financial_view, funding_kind
+from .core import ChironError, Question, cleaned, hangul_spacing_key, identifier
+from .financial_opportunities import financial_view, funding_classification, possibly_funding
 from .matching import (
-    MATCH_FIELDS,
     deadline_state,
     eligibility,
     preference_matcher,
     recommend,
-    relevance_score,
 )
 from .opportunities import OpportunityStore
 from .scheduler import schedule
-from .scholarship import closing_between, compare_support, possibly_funding
+from .scholarship import closing_between, compare_support
 
 
 class Chiron:
@@ -56,7 +54,15 @@ class Chiron:
         }
 
     def recommendations(
-        self, token: str, limit: int = 15, *, category="", keyword="", clock=None
+        self,
+        token: str,
+        limit: int = 15,
+        *,
+        category="",
+        keyword="",
+        clock=None,
+        mode="ranked",
+        after_id="",
     ) -> dict:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("Limit must be 1–100")
@@ -64,31 +70,53 @@ class Chiron:
         category = cleaned(category, 100, required=False)
         keyword = cleaned(keyword, 200, required=False).casefold()
         matches = preference_matcher(user["profile"], user["experiences"])
-        with self.public.recommendation_pool(
-            lambda title, categories, details: relevance_score(matches(title, categories, details)),
-            evidence_fields=MATCH_FIELDS,
-        ) as (items, total):
-            filtered = (
-                item
-                for item in items
-                if (not category or category in item["categories"])
-                and (not keyword or keyword in item["title"].casefold())
-            )
+        if mode not in {"ranked", "eligibility"} or (after_id and mode != "eligibility"):
+            raise ValueError("after_id is only valid in eligibility mode")
+        if after_id:
+            identifier(after_id)
+            if len(after_id) != 32 or any(c not in "0123456789abcdef" for c in after_id):
+                raise ValueError("Expected an opportunity ID cursor")
+        with self.public.recommendation_pool(after_id=after_id) as (items, total):
+            scanned = 0
+
+            def scoped():
+                nonlocal scanned
+                for item in items:
+                    scanned += 1
+                    if category and category not in item["categories"]:
+                        continue
+                    if not keyword or keyword in item["title"].casefold():
+                        yield item
+
             results = recommend(
-                filtered,
+                scoped(),
                 user["profile"],
                 user["experiences"],
                 clock=clock,
                 matches=matches,
-                limit=limit,
+                limit=limit + (mode == "eligibility"),
+                mode=mode,
             )
+        page = results[:limit]
         return {
-            "items": results,
-            "opportunities_considered": total,
+            "items": page,
+            "eligible": [
+                row["opportunity"]["id"]
+                for row in page
+                if row["eligibility"]["decision"] == "ELIGIBLE"
+            ],
+            "needs_verification": [
+                row["opportunity"]["id"]
+                for row in page
+                if row["eligibility"]["status"] == "needs_review"
+            ],
+            "mode": mode,
+            "next_after_id": page[-1]["opportunity"]["id"] if len(results) > limit else None,
+            "opportunities_considered": scanned,
             "input_truncated": False,
             "stored_opportunities": total,
             "omitted_by_candidate_limit": 0,
-            "candidate_selection": "all",
+            "candidate_selection": "all" if mode == "ranked" else "id_cursor",
             "coverage": self.public.coverage(),
         }
 
@@ -101,6 +129,7 @@ class Chiron:
         limit=25,
         offset=0,
         mode="all",
+        title_match="literal",
         closing_by=None,
         clock=None,
     ):
@@ -111,32 +140,33 @@ class Chiron:
                 source_id=source_id,
                 limit=limit,
                 offset=offset,
+                title_match=title_match,
             )
         if mode not in {"all", "scholarship"} or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("Invalid search mode or limit")
         if type(offset) is not int or not 0 <= offset <= 100000:
             raise ValueError("Invalid search offset")
         category = cleaned(category, 100, required=False)
-        keyword = cleaned(keyword, 200, required=False).casefold()
+        if title_match not in {"literal", "hangul_spacing"}:
+            raise ValueError("Invalid title match mode")
+        normalize = hangul_spacing_key if title_match == "hangul_spacing" else str.casefold
+        keyword = normalize(cleaned(keyword, 200, required=False))
         if source_id:
             identifier(source_id)
         end = date.fromisoformat(closing_by) if closing_by else None
         clock = clock or datetime.now(UTC)
 
-        def matches(title, categories, details):
-            return mode == "all" or possibly_funding(title, categories, details)
-
-        with self.public.recommendation_pool(matches, evidence_fields=("funding_type",)) as (
-            items,
-            _,
-        ):
+        with self.public.recommendation_pool(
+            possibly_funding if mode == "scholarship" else None,
+            field_presence=("funding_type", "support_purpose"),
+        ) as (items, _):
             accepted = (
                 item
                 for item in items
                 if (not category or category in item["categories"])
                 and (not source_id or source_id in item["source_ids"])
-                and (not keyword or keyword in item["title"].casefold())
-                and (mode == "all" or funding_kind(item))
+                and (not keyword or keyword in normalize(item["title"]))
+                and (mode == "all" or funding_classification(item)["status"] != "not_applicable")
                 and (end is None or closing_between(item, clock, end))
             )
             page = list(islice(accepted, offset, offset + limit + 1))
@@ -150,14 +180,21 @@ class Chiron:
             "coverage": self.public.coverage(),
         }
 
-    def scholarships(self, token, *, limit=10, urgent=False, clock=None):
+    def scholarships(self, token, *, limit=10, urgent=False, clock=None, group="all", after_id=""):
         if type(limit) is not int or not 1 <= limit <= 20 or type(urgent) is not bool:
             raise ValueError("Scholarship limit must be 1–20")
         profile = self.memory.read(token)["profile"]
+        if group not in {"all", "eligible", "needs_verification", "loans", "excluded"} or (
+            after_id and group == "all"
+        ):
+            raise ValueError("Select a specific scholarship group when using after_id")
+        anchor = self.public.get(after_id) if after_id else None
         with self.public.recommendation_pool(
-            possibly_funding, evidence_fields=("funding_type",)
+            possibly_funding, field_presence=("funding_type", "support_purpose")
         ) as (items, total):
-            result = compare_support(items, profile, limit=limit, urgent=urgent, clock=clock)
+            result = compare_support(
+                items, profile, limit=limit, urgent=urgent, clock=clock, group=group, anchor=anchor
+            )
         return result | {"stored_opportunities": total, "coverage": self.public.coverage()}
 
     def prepare(
@@ -204,7 +241,7 @@ class Chiron:
         )
         context = writing_context(opportunity, selected, user["experiences"], experience_ids)
         context["schedule"] = schedule(opportunity, self.memory.application(token, key))
-        if funding_kind(opportunity):
+        if funding_classification(opportunity)["status"] != "not_applicable":
             context["financial"] = financial_view(opportunity)
             context["eligibility"] = eligibility(opportunity, user["profile"])
         return context
@@ -248,19 +285,23 @@ class Chiron:
         return {
             "id": key,
             "title": opportunity["title"],
-            "official_url": opportunity["canonical_url"],
+            "official_url": opportunity["official_url"],
+            "canonical_url": opportunity["canonical_url"],
+            "last_observed_at": opportunity["last_observed_at"],
             "eligibility": eligibility(opportunity, user["profile"]),
             "availability": deadline_state(opportunity, clock),
             "notice_analysis": opportunity.get("notice_analysis"),
-            "financial": financial_view(opportunity) if funding_kind(opportunity) else None,
+            "financial": financial_view(opportunity)
+            if funding_classification(opportunity)["status"] != "not_applicable"
+            else None,
         }
 
-    def application(self, token: str, key: str, *, clock=None) -> dict:
+    def application(self, token: str, key: str, *, clock=None, preparation=None) -> dict:
         application = self.memory.application(token, key)
         opportunity = self.public.get(key)
         return {
             "application": application,
-            "schedule": schedule(opportunity, application, clock=clock),
+            "schedule": schedule(opportunity, application, clock=clock, preparation=preparation),
         }
 
     def mark_application(

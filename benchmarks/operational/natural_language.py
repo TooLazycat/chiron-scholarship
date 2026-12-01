@@ -142,17 +142,18 @@ class Fixture:
 class ScenarioService(Chiron):
     """Use the scenario date for domain decisions when the suite is run in a later year."""
 
-    def recommendations(self, token, limit=15, *, category="", keyword="", clock=None):
+    def recommendations(self, token, limit=15, *, clock=None, **filters):
         return super().recommendations(
             token,
             limit,
-            category=category,
-            keyword=keyword,
             clock=clock or datetime.fromisoformat(DEMO_NOW),
+            **filters,
         )
 
-    def application(self, token, key, *, clock=None):
-        return super().application(token, key, clock=clock or datetime.fromisoformat(DEMO_NOW))
+    def application(self, token, key, *, clock=None, **options):
+        return super().application(
+            token, key, clock=clock or datetime.fromisoformat(DEMO_NOW), **options
+        )
 
 
 def apple_binary(work):

@@ -1,0 +1,1100 @@
+{
+  "schema_version": 2,
+  "partition": "development",
+  "observed_at": "2026-12-01T12:57:04+00:00",
+  "source": "Reviewed official source text. Window labels refer only to the observation date in Asia/Seoul. Unreviewed conditions are unknown.",
+  "notices": [
+    {
+      "id": "inha-scholarship:46243",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+      "title": "[학부-교외장학] 2027년도 관정재단 국내대학 장학생 선발 안내(기간연장)",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "관정-인하-2027",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "f500d7e693cc6545b9a22c39697bec81faac083d35adc6dc4e365586010bae0a",
+        "listed_attachments": 2
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-27T15:00:00+09:00",
+          "quote": "2026년 11월 27일 (금) 15:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "학부 1~3학기 총 평균평점이 4.0/4.5 이상인 자",
+          "quote": "학부 1~3학기 총 평균평점이 4.0/4.5 이상인 자",
+          "locator": "본문, 자격 요건"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46229",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+      "title": "[학부-교내장학] 2026-2학기 학자금대출이자면제장학금 신청 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "인하-대출이자면제-2026-2",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "095e3d00a29aee9ea320a035e520cd1d3190797f4627a446c8a9e71c7e5120b2",
+        "listed_attachments": 0
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-25T09:00:00+09:00",
+          "quote": "2026. 11. 25.(수 ) 09:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-12-10T18:00:00+09:00",
+          "quote": "12. 10.(목 ) 18:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "대출 을 받은 정규등록 재학생",
+          "quote": "대출 을 받은 정규등록 재학생",
+          "locator": "본문, 자격 요건"
+        },
+        "documents": {
+          "value": "추가 제출서류는 없음",
+          "quote": "추가 제출서류는 없음",
+          "locator": "본문, 신청 절차"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46194",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46194/artclView.do",
+      "title": "[학부·대학원-교외장학] 2027학년도 오픈월드 글로벌 유학생 교육비 지원사업 대상자 모집 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "오픈월드-교육비-2027",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "89c056c39320aed0fd40774d02b7c25761b6e2f4aa9f123fe57d46af83efa586",
+        "listed_attachments": 4
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-10",
+          "quote": "2026년 11월 10일 (화)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-11-22",
+          "quote": "2026년 11월 22일 (일)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "대한민국 소재 대학교 또는 대학원에 재학 또는 휴학 중인 학생",
+          "quote": "대한민국 소재 대학교 또는 대학원에 재학 또는 휴학 중인 학생",
+          "locator": "본문, 자격 요건"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46184",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do",
+      "title": "[학부-교외장학] 2026학년도 (재)청로장학재단 제7기 장학생 선발 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "청로-7기",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "da6f0a638f496e60658d8178a61065c9577a8aadacc2446645c3b4614025f8b0",
+        "listed_attachments": 1
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-12",
+          "quote": "2026년 11월 12일 (목)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-03",
+          "quote": "2026년 12월 3일 (목)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "이공계 전공 예비 3, 4학년 (휴학생 제외)",
+          "quote": "이공계 전공 예비 3, 4학년 (휴학생 제외)",
+          "locator": "본문, 자격 요건"
+        },
+        "support_amount": {
+          "value": "5,000,000원",
+          "quote": "1인 5,000,000원",
+          "locator": "본문, 장학 금액"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46174",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46174/artclView.do",
+      "title": "[학부-교외장학] 2026학년도 미래의동반자재단 CHUBB Innovation Fund 7기 장학생 선발 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "CHUBB-7기",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "313e4c12701d7cd66a15a9a11d036af0bba4775279ea4eaedee4522b60c574da",
+        "listed_attachments": 1
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-23T17:00:00+09:00",
+          "quote": "2026년 11월 23일 (월) 17:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "총 평균 평점 3.0/4.5 이상",
+          "quote": "총 평균 평점 3.0/4.5 이상",
+          "locator": "본문, 자격 요건"
+        },
+        "support_amount": {
+          "value": "2,000,000원",
+          "quote": "2,000,000원 (※ 생활비성 장학금)",
+          "locator": "본문, 장학 금액"
+        },
+        "support_purpose": {
+          "value": "생활비성 장학금",
+          "quote": "생활비성 장학금",
+          "locator": "본문, 지급 용도"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46173",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46173/artclView.do",
+      "title": "[학부-교외장학] 2026학년도 후기 양천장학회 학업지원 특별장학금 장학생 선발 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "양천-학업지원-2026후기",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "8d0dd2b8b2472723c11ff22cc6fb029890d565abff20006f14e1c39a5a6173e1",
+        "listed_attachments": 2
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-20T15:00:00+09:00",
+          "quote": "26. 11. 20. (금) 15:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "2026-2학기 장학금 수혜 이력이 없는 학생",
+          "quote": "2026-2학기 장학금 수혜 이력이 없는 학생",
+          "locator": "본문, 자격 요건"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46166",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46166/artclView.do",
+      "title": "[학부-국가장학] 2026년 국가우수 (이공계) 장학금 일시 지원 장학생 선발",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "국가우수-이공계-인하-2026-2",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "74b8d674cfdd0f45821e5d2a947d4bb346bfea00e3ac230cbd9cbd64df50d15c",
+        "listed_attachments": 1
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-20T15:00:00+09:00",
+          "quote": "2026. 11. 20. (금) 15:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "국가우수장학생 (이공계)으로 선발된 이력이 없는 자연과학 및 공학계열 3학년 재학생",
+          "quote": "국가우수장학생 (이공계)으로 선발된 이력이 없는 자연과학 및 공학계열 3학년 재학생",
+          "locator": "본문, 자격 요건"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46131",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46131/artclView.do",
+      "title": "[학부-교외장학] 2026학년도 한국건설교통신기술협회 미래 건설교통신기술인 장학사업 장학생 모집 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "건설교통신기술인-2026",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "24242cd98975c200c943eb192d57cf29c1c5c2a915c201aa813c7cc6825c12a6",
+        "listed_attachments": 2
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-05",
+          "quote": "2026년 11월 5일 (목)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-11-19T00:00:00+09:00",
+          "quote": "11월 18일 (수) 24:00 (자정)",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "건설교통관련 학과 학부 재학생",
+          "quote": "건설교통관련 학과 학부 재학생",
+          "locator": "본문, 자격 요건"
+        },
+        "overlap_policy": {
+          "value": "타 장학금 중복수혜 가능",
+          "quote": "타 장학금 중복수혜 가능",
+          "locator": "본문, 중복 수혜"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46112",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46112/artclView.do",
+      "title": "[학부-교외장학] 2027년 1학기 삼성꿈장학재단 글로벌 희망장학생 선발 공고",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "삼성꿈-글로벌희망-인하-2027-1",
+      "window_at_review": "needs_verification",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "6ba8175c88584ee0a332d7e27753a26548c1770453930e2d0191cc1db7c07850",
+        "listed_attachments": 4
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-12-24T16:00:00+09:00",
+          "quote": "26. 12. 24. (목) 16:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "GKS 장학금을 수혜 중인 자 (지원불가)",
+          "quote": "GKS 장학금을 수혜 중인 자 (지원불가)",
+          "locator": "본문, 자격 요건"
+        },
+        "support_amount": {
+          "value": "학기당 4,800,000원",
+          "quote": "학기당 4,800,000원",
+          "locator": "본문, 장학 금액"
+        },
+        "support_purpose": {
+          "value": "생활비성 장학금",
+          "quote": "생활비성 장학금",
+          "locator": "본문, 지급 용도"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46108",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46108/artclView.do",
+      "title": "[학부-교외장학] 한국고등교육재단 문우림 제6기 장학생 모집 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "문우림-6기",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "c78f8f7bd86b3901024d8fc07ae0e299d069ad79d790d3d29f47c85aa37fd351",
+        "listed_attachments": 2
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-09",
+          "quote": "2026. 11. 9.(월)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-11",
+          "quote": "2026. 12. 11.(금)",
+          "locator": "본문, 신청 일정",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "평균 학점 3.5 이상인 자 (4.5 만점 기준)",
+          "quote": "평균 학점 3.5 이상인 자 (4.5 만점 기준)",
+          "locator": "본문, 자격 요건"
+        },
+        "support_amount": {
+          "value": "연간 800만원",
+          "quote": "연간 800만원",
+          "locator": "본문, 장학 금액"
+        }
+      }
+    },
+    {
+      "id": "inha-scholarship:46077",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46077/artclView.do",
+      "title": "[학부-교외장학] 2026학년도 2학기 IBK기업은행 장학금 장학생 선발 안내",
+      "publisher": "인하대학교 장학 공지",
+      "category": "scholarship",
+      "program_key": "IBK-인하-2026-2",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "inha_mcp_detail",
+        "representation": "mcp_notice_content_utf8",
+        "source_text_sha256": "fdacf102a52b77b1ab0231a6e8a174763054053b46aaf689d74156f6ee5c0f57",
+        "listed_attachments": 2
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-11T17:00:00+09:00",
+          "quote": "26. 11. 11. (수) 17:00",
+          "locator": "본문, 신청 일정",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "직전 정규학기 평점평균 4.0 이상인 학생",
+          "quote": "직전 정규학기 평점평균 4.0 이상인 학생",
+          "locator": "본문, 자격 요건"
+        },
+        "support_amount": {
+          "value": "100만원",
+          "quote": "인당 100만원",
+          "locator": "본문, 장학 금액"
+        },
+        "support_purpose": {
+          "value": "생활비성 장학금",
+          "quote": "생활비성 장학금",
+          "locator": "본문, 지급 용도"
+        }
+      }
+    },
+    {
+      "id": "review-8bb7b6ca3b65a959",
+      "url": "https://www.ansan.ac.kr/www/boardview/13/858",
+      "publisher": "안산대학교",
+      "title": "2026학년도 동계방학 국가근로장학생 선발 공고 (2026.11.27. 교내 근로지 추가)",
+      "category": "student_work",
+      "program_key": "안산대학교|2026학년도 동계방학 국가근로장학생 선발 공고 (2026.11.27. 교내 근로지 추가)",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "d6e364caed090e068805c52f4b083cf40c85224a79ff5cff5225d4091e9a1d7f"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-26",
+          "quote": "2026.11.26.(목)",
+          "locator": "공식 게시 본문 L298",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-04T15:00:00+09:00",
+          "quote": "2026.12.04.(금) 15시",
+          "locator": "공식 게시 본문 L298",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "2 학기 국가근로장학금 신청자 중 방학 중 근로장학 을 희망하는 학생",
+          "quote": "2 학기 국가근로장학금 신청자 중 방학 중 근로장학 을 희망하는 학생",
+          "locator": "공식 게시 본문 L327"
+        }
+      }
+    },
+    {
+      "id": "review-ed9592d9f00d3ccd",
+      "url": "https://www.yonsei.ac.kr/bbs/wj/104/944745/artclView.do",
+      "publisher": "연세대학교 미래캠퍼스",
+      "title": "2026년 동계방학 교내/외 희망근로지 신청 안내(12/3~12/6)",
+      "category": "student_work",
+      "program_key": "연세대학교 미래캠퍼스|2026년 동계방학 교내/외 희망근로지 신청 안내(12/3~12/6)",
+      "window_at_review": "upcoming",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "13ff24cf3bf3f32d04a30fc0c6ea87bec2808df02a5782cc322ebeb94ce76efb"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-12-03",
+          "quote": "2026. 12. 3.(목)",
+          "locator": "공식 게시 본문 L22",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-06",
+          "quote": "2026. 12. 6.(일)",
+          "locator": "공식 게시 본문 L22",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "소득분위 9분위 이하 재학생 중, 국가근로 희망기관(근로지) 신청자",
+          "quote": "소득분위 9분위 이하 재학생 중, 국가근로 희망기관(근로지) 신청자",
+          "locator": "공식 게시 본문 L16"
+        },
+        "overlap_policy": {
+          "value": "다문화·탈북 멘토링과 중복 불가",
+          "quote": "다문화·탈북 멘토링과 중복 불가",
+          "locator": "공식 게시 본문 L18"
+        }
+      }
+    },
+    {
+      "id": "review-a7fab3a1de162830",
+      "url": "https://aicollege.knu.ac.kr/bbs/board.php?bo_table=sub6_3_a&page=1&sod=desc&sop=and&sst=wr_name&wr_id=278",
+      "publisher": "경북대학교 컴퓨터학부",
+      "title": "[근로] 2026학년도 2학기 동계방학 중 교내 근로장학생 모집 안내",
+      "category": "student_work",
+      "program_key": "경북대학교 컴퓨터학부|[근로] 2026학년도 2학기 동계방학 중 교내 근로장학생 모집 안내",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "03db423cd013313d91b725e33d7788ec681d004160446b199b7b631a01adea28"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-26T10:00:00+09:00",
+          "quote": "2026. 11. 26.(목) 10:00",
+          "locator": "공식 게시 본문 L240",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-12-01T17:00:00+09:00",
+          "quote": "12. 1.(화) 17:00",
+          "locator": "공식 게시 본문 L240",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "2026. 2학기 학부 재학생",
+          "quote": "2026. 2학기 학부 재학생",
+          "locator": "공식 게시 본문 L250"
+        }
+      }
+    },
+    {
+      "id": "review-28db02127b317b78",
+      "url": "https://edulife.kmcu.ac.kr/kr/index.php?CgCode=003&idx=312660&mode=view&pCode=noticeIn&pg=1",
+      "publisher": "계명문화대학교",
+      "title": "[교내근로] 2026학년도 동계방학 교내 국가근로장학생 모집 안내",
+      "category": "student_work",
+      "program_key": "계명문화대학교|[교내근로] 2026학년도 동계방학 교내 국가근로장학생 모집 안내",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "9588ee54f88b2f9a961aa4f946162171ec003267717a268fad64c653b2cb28c1"
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-30",
+          "quote": "2026.11.30.(월) 까지",
+          "locator": "공식 게시 본문 L294",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "2026학년도 2학기 국가근로장학금 신청자 중 다음 요건을 충족한 재학생",
+          "quote": "2026학년도 2학기 국가근로장학금 신청자 중 다음 요건을 충족한 재학생",
+          "locator": "공식 게시 본문 L296"
+        }
+      }
+    },
+    {
+      "id": "review-ccf29ee783466f6f",
+      "url": "https://www.sangmyung.ac.kr/kor/life/notice.do?articleNo=770333&attachNo=564000&mode=download#page=1",
+      "publisher": "상명대학교",
+      "title": "(2026-동계) 근로장학생 선발(학생신청) 안내",
+      "category": "student_work",
+      "program_key": "상명대학교|(2026-동계) 근로장학생 선발(학생신청) 안내",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "8f1b1545376dc6152eedfc91c8b9828816fbeb373aa6041f5aec068a2200eec5"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-25T14:00:00+09:00",
+          "quote": "2026.11.25.(수) 14:00",
+          "locator": "첨부 문서 표시 본문 L4",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-11-25T15:00:00+09:00",
+          "quote": "14:00~15:00",
+          "locator": "첨부 문서 표시 본문 L4",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "교내 행정부서 등에서 성실히 근로할 수 있는 재학생",
+          "quote": "교내 행정부서 등에서 성실히 근로할 수 있는 재학생",
+          "locator": "첨부 문서 표시 본문 L2"
+        },
+        "headcount": {
+          "value": "42명",
+          "quote": "총 42명",
+          "locator": "첨부 문서 표시 본문 L6"
+        }
+      }
+    },
+    {
+      "id": "review-a2f190b328a1b2a3",
+      "url": "https://www.ptu.ac.kr/www/410/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGd3d3JTJGMzEzJTJGMzM1NTUlMkZhcnRjbFZpZXcuZG8lM0Y%3D",
+      "publisher": "평택대학교",
+      "title": "2026학년도 동계방학 근로장학생 선발 안내",
+      "category": "student_work",
+      "program_key": "평택대학교|2026학년도 동계방학 근로장학생 선발 안내",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "05f2584ea49b78e918c39757715abdc7b431426765881f458607c67a5110c397"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-25",
+          "quote": "2026. 11. 25(수)",
+          "locator": "공식 게시 본문 L332",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-11-27",
+          "quote": "11. 27(금)",
+          "locator": "공식 게시 본문 L332",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "2026학년도 동계방학 근로를 희망하는 재학생",
+          "quote": "2026학년도 동계방학 근로를 희망하는 재학생",
+          "locator": "공식 게시 본문 L318"
+        }
+      }
+    },
+    {
+      "id": "review-0855e8e0f66f20a2",
+      "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015543/download.do#page=1",
+      "publisher": "연세대학교 게시, 강남장학회",
+      "title": "2027학년도 강남장학회 장학생 선발 공고",
+      "category": "scholarship",
+      "program_key": "연세대학교 게시, 강남장학회|2027학년도 강남장학회 장학생 선발 공고",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "28fd595679f62cd9aa2ffd39d17ce23c131cadf7fa7853ed9cdc8bb9aad2f085"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-23",
+          "quote": "2026년 11월 23일(월)",
+          "locator": "첨부 문서 표시 본문 L12",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-13T22:00:00+09:00",
+          "quote": "12월 13일(일) 22:00까지",
+          "locator": "첨부 문서 표시 본문 L12",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "서울대학교(학부·대학원) 및 서울·경기 소재의 사립대학교 (학부·대학원)",
+          "quote": "서울대학교(학부·대학원) 및 서울·경기 소재의 사립대학교 (학부·대학원)",
+          "locator": "첨부 문서 표시 본문 L16"
+        }
+      }
+    },
+    {
+      "id": "review-11e4fc658a1ae1d1",
+      "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=30291&BOARD_SEQ=4&MENU_ID=100&SITE_NO=2",
+      "publisher": "중앙대학교",
+      "title": "2026학년도 하반기 인석장학회 장학생 선발 공고",
+      "category": "scholarship",
+      "program_key": "중앙대학교|2026학년도 하반기 인석장학회 장학생 선발 공고",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "eb68ce4d8605eced583a90b7c3bba7b6871e7c1978659f8a7c4b4dabbe2f18d5"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-18T10:00:00+09:00",
+          "quote": "2026. 11. 18.(수) 오전 10시",
+          "locator": "공식 게시 본문 L421",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-11-26T16:00:00+09:00",
+          "quote": "2026. 11. 26.(목) 오후 4시",
+          "locator": "공식 게시 본문 L421",
+          "precision": "datetime"
+        },
+        "support_amount": {
+          "value": "연간 400만원",
+          "quote": "연간 400만원",
+          "locator": "공식 게시 본문 L425"
+        }
+      }
+    },
+    {
+      "id": "review-c896449cf9430a55",
+      "url": "https://www.dongduk.ac.kr/www/contents/kor-noti.do?gotoMenuNo=kor-noti&id=92470&schM=view",
+      "publisher": "동덕여자대학교",
+      "title": "2027학년도 1학기 학장추천 장학금 신청 및 선발 공고",
+      "category": "scholarship",
+      "program_key": "동덕여자대학교|2027학년도 1학기 학장추천 장학금 신청 및 선발 공고",
+      "window_at_review": "needs_verification",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "a6202a73697963c5438e80cd1f21ef06bee58d26348a247de90c9298f6644c92"
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-12-03T16:00:00+09:00",
+          "quote": "2026. 12. 03.(목) 16:00",
+          "locator": "공식 게시 본문 L106",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "2026 학년도 2 학기 재학생만 신청 가능",
+          "quote": "2026 학년도 2 학기 재학생만 신청 가능",
+          "locator": "공식 게시 본문 L133"
+        }
+      }
+    },
+    {
+      "id": "review-1f879027ee98e139",
+      "url": "https://medix.hanyang.ac.kr/-05-1?_kr_ac_hanyang_bbs_web_portlet_BbsPortlet_action=view_message&_kr_ac_hanyang_bbs_web_portlet_BbsPortlet_messageId=238809&p_p_id=kr_ac_hanyang_bbs_web_portlet_BbsPortlet&p_p_lifecycle=0&redirect=%2Fhome%3Flang%3Dko",
+      "publisher": "한양대학교 의과대학",
+      "title": "2027학년도 한독제석재단 신규 장학생 추천 안내",
+      "category": "scholarship",
+      "program_key": "한양대학교 의과대학|2027학년도 한독제석재단 신규 장학생 추천 안내",
+      "window_at_review": "needs_verification",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "acb0404fb581cfd74019774e6262eeb88bf6625a2e7ac2dab22df122b91a29fd"
+      },
+      "fields": {
+        "eligibility": {
+          "value": "27년 본과 2학년 진학 예정자",
+          "quote": "27년 본과 2학년 진학 예정자",
+          "locator": "공식 게시 본문 L47"
+        },
+        "support_amount": {
+          "value": "등록금 전액",
+          "quote": "등록금 전액",
+          "locator": "공식 게시 본문 L44"
+        }
+      },
+      "scope_note": "게시일은 2026년 11월, 본문의 제출기한 연도는 2025년이다. 정정 또는 담당부서 확인 전 마감일을 보류했다."
+    },
+    {
+      "id": "review-c9e9b74f649a04e5",
+      "url": "https://ie.snu.ac.kr/notice/?mod=document&uid=6534",
+      "publisher": "서울대학교 산업공학과",
+      "title": "2027학년도 공과대학 DN문화재단 장학생 신청안내(기한연장)",
+      "category": "scholarship",
+      "program_key": "서울대학교 산업공학과|2027학년도 공과대학 DN문화재단 장학생 신청안내(기한연장)",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "67693f0dd2fc09d1b99ea04d1f49d705424b65d06dcd1e013b57592b50cd1d9e"
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-11-05",
+          "quote": "2026. 11. 5.(목)까지",
+          "locator": "공식 게시 본문 L102",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "생산·제조 분야에 관심있는 학부 재학생",
+          "quote": "생산·제조 분야에 관심있는 학부 재학생",
+          "locator": "공식 게시 본문 L108"
+        }
+      }
+    },
+    {
+      "id": "review-6978c44c5320f9be",
+      "url": "https://knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=1&btin.appl_no=000000&btin.bbs_cde=1&btin.doc_no=1338536&menu_idx=67",
+      "publisher": "경북대학교",
+      "title": "2027학년도 STX장학재단 신규 장학생 선발 안내",
+      "category": "scholarship",
+      "program_key": "경북대학교|2027학년도 STX장학재단 신규 장학생 선발 안내",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "86d889b5a649726cf03f019396355a1a1e837dc1e174f7cb75ae3721515546c1"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-02T10:00:00+09:00",
+          "quote": "2026. 11. 2.(월) 오전 10시",
+          "locator": "공식 게시 본문 L495",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-11-16T17:00:00+09:00",
+          "quote": "11. 16.(월) 오후 5시까지",
+          "locator": "공식 게시 본문 L495",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "국내 4년제 대학교 3학년 1학기(5학기) 진학 예정자",
+          "quote": "국내 4년제 대학교 3학년 1학기(5학기) 진학 예정자",
+          "locator": "공식 게시 본문 L497"
+        }
+      }
+    },
+    {
+      "id": "review-f0dbaea04224bcd3",
+      "url": "https://home.sch.ac.kr/_custom/sch/_common/board/download.jsp?attach_no=20261019102743288046#page=1",
+      "publisher": "순천향대학교 게시, 두산연강재단",
+      "title": "2027년도 두산연강재단 장학생 선발 공고",
+      "category": "scholarship",
+      "program_key": "순천향대학교 게시, 두산연강재단|2027년도 두산연강재단 장학생 선발 공고",
+      "window_at_review": "closed",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "d972582e3f6c2b8844fe1356584d1009960b2622d4472a5e9090685fe32646f1"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-10-14T09:00:00+09:00",
+          "quote": "2026년 10월 14일(수) 09시",
+          "locator": "첨부 문서 표시 본문 L51",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-11-13T18:00:00+09:00",
+          "quote": "11월 13일(금) 18시",
+          "locator": "첨부 문서 표시 본문 L51",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "한국장학재단 소득분위(2026년 2학기 기준) 6분위 이내인 자",
+          "quote": "한국장학재단 소득분위(2026년 2학기 기준) 6분위 이내인 자",
+          "locator": "첨부 문서 표시 본문 L11"
+        }
+      }
+    },
+    {
+      "id": "review-5576b8fd3544605e",
+      "url": "https://honour.mju.ac.kr/mjukr/259/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGbWp1a3IlMkYxNDUlMkYyMzc1NDAlMkZhcnRjbFZpZXcuZG8lM0Y%3D",
+      "publisher": "명지대학교 자연캠퍼스",
+      "title": "[자연캠퍼스-교내근로] 2026학년도 동계방학 국가근로장학생 선발 안내",
+      "category": "student_work",
+      "program_key": "명지대학교 자연캠퍼스|[자연캠퍼스-교내근로] 2026학년도 동계방학 국가근로장학생 선발 안내",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "26ef39ec5c273933ba504af625a9086e3f9ae24712be386015b1d0db15ae77b8"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-27",
+          "quote": "2026. 11. 27. (금)",
+          "locator": "공식 게시 본문 L431",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-02T15:00:00+09:00",
+          "quote": "2026. 12. 2. (수) 15:00까지",
+          "locator": "공식 게시 본문 L431",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "2026학년도 2학기 정규학기 재학생",
+          "quote": "2026학년도 2학기 정규학기 재학생",
+          "locator": "공식 게시 본문 L452"
+        }
+      }
+    },
+    {
+      "id": "review-1c60496e6955f3c8",
+      "url": "https://young.jinju.go.kr/young/board/notice/read/434",
+      "publisher": "진주시 청년온라인플랫폼",
+      "title": "2027년 겨울방학 대학생 행정인턴 모집",
+      "category": "student_work",
+      "program_key": "진주시 청년온라인플랫폼|2027년 겨울방학 대학생 행정인턴 모집",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "bde56d077baaaca9495cc5ffc4492a07d8569a4c0a0156115585d6d7eb24c250"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-27T09:00:00+09:00",
+          "quote": "2026. 11. 27.(금) 09:00",
+          "locator": "공식 게시 본문 L88",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2026-12-06T18:00:00+09:00",
+          "quote": "12. 6.(일) 18:00",
+          "locator": "공식 게시 본문 L88",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "진주시에 주소를 두고 있는 대학교 재학생",
+          "quote": "진주시에 주소를 두고 있는 대학교 재학생",
+          "locator": "공식 게시 본문 L97"
+        }
+      },
+      "scope_note": "지자체 대학생 근로 모집. 근로 대가와 무상 지원금을 합산하지 않는다."
+    },
+    {
+      "id": "review-46d92f4f80648d3f",
+      "url": "https://biosci.snu.ac.kr/board/scholarship?bbsidx=25673&bm=v&page=1",
+      "publisher": "서울대학교 생명과학부",
+      "title": "2027학년도 1학기 교내장학금 신청 안내",
+      "category": "scholarship",
+      "program_key": "서울대학교 생명과학부|2027학년도 1학기 교내장학금 신청 안내",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "a8d989afa0da16f6b20b7c80c3881461e95fa8359db8cb59aa6cddd9d70eee58"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-23",
+          "quote": "2026. 11. 23.(월)",
+          "locator": "공식 게시 본문 L50",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-11T18:00:00+09:00",
+          "quote": "12. 11.(금) 18:00",
+          "locator": "공식 게시 본문 L50",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "value": "교내장학금을 받고자 하는 학부 및 대학원 등록대상자",
+          "quote": "교내장학금을 받고자 하는 학부 및 대학원 등록대상자",
+          "locator": "공식 게시 본문 L49"
+        }
+      }
+    },
+    {
+      "id": "review-53eb678c81a97931",
+      "url": "https://biosci.snu.ac.kr/board/scholarship?bbsidx=25680&bm=v&page=1",
+      "publisher": "서울대학교 생명과학부",
+      "title": "2026년도 ANCHOR사업단 이공계 외국인 대학원생 학업연구지원금 및 성적 우수 장학금 지원 안내",
+      "category": "scholarship",
+      "program_key": "서울대학교 생명과학부|2026년도 ANCHOR사업단 이공계 외국인 대학원생 학업연구지원금 및 성적 우수 장학금 지원 안내",
+      "window_at_review": "needs_verification",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "00a1f7f104734e5aafbf74ee396dccedf5faf756d102d36b805a84b4bba71ad8"
+      },
+      "fields": {
+        "eligibility": {
+          "value": "이공계 외국인 대학원 재학생(석사, 박사, 석박통합)",
+          "quote": "이공계 외국인 대학원 재학생(석사, 박사, 석박통합)",
+          "locator": "공식 게시 본문 L50"
+        }
+      },
+      "scope_note": "학업연구지원금과 성적우수 장학의 접수 마감이 서로 달라 공고 전체 마감은 보류했다."
+    },
+    {
+      "id": "review-1cd3769d756ace94",
+      "url": "https://www.kwu.ac.kr/mod/board/view.do?DOC_NO=179573655771179&MID=KWU_B06010401&page=1",
+      "publisher": "광주여자대학교",
+      "title": "2026학년도 3학기 경제사정 곤란 대학생 장학금 신청",
+      "category": "scholarship",
+      "program_key": "광주여자대학교|2026학년도 3학기 경제사정 곤란 대학생 장학금 신청",
+      "window_at_review": "needs_verification",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "775c0824f9a2669e12f87c9e028d1edd42cfefd30da5f9cdaf9073ec22a035e7"
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-12-03T18:00:00+09:00",
+          "quote": "2026년 12월 3일(목) 18시 까지",
+          "locator": "공식 게시 본문 L39",
+          "precision": "datetime"
+        },
+        "support_amount": {
+          "value": "등록금 범위내 10% 지원",
+          "quote": "등록금 범위내 10% 지원",
+          "locator": "공식 게시 본문 L38"
+        },
+        "documents": {
+          "value": "공통서류: 주민등록등본 또는 가족관계증명서",
+          "quote": "공통서류: 주민등록등본 또는 가족관계증명서",
+          "locator": "공식 게시 본문 L33"
+        }
+      },
+      "scope_note": "지원구간 10구간 예외가 있어 소득 상한을 확정하지 않았다."
+    },
+    {
+      "id": "review-d192753b3e249a3b",
+      "url": "https://www.kwu.ac.kr/mod/board/view.do?DOC_NO=179609237606563&MID=KWU_B06010401&page=1",
+      "publisher": "광주여자대학교",
+      "title": "2027년도 1학기 신·편입생 및 재학생 교내장학금 신청안내",
+      "category": "scholarship",
+      "program_key": "광주여자대학교|2027년도 1학기 신·편입생 및 재학생 교내장학금 신청안내",
+      "window_at_review": "needs_verification",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "85bfa4471b223f76c412b13755fe440b119be86a8a04dabcc74b94c293591427"
+      },
+      "fields": {
+        "deadline_at": {
+          "value": "2026-12-31",
+          "quote": "2026 년 12 월 31 일(목)까지",
+          "locator": "공식 게시 본문 L46",
+          "precision": "date"
+        },
+        "application_method": {
+          "value": "방문제출 또는 등기",
+          "quote": "방문제출 또는 등기",
+          "locator": "공식 게시 본문 L50"
+        }
+      },
+      "scope_note": "방문 마감은 17시, 등기 제출은 당일 소인이다. 모든 전형에 하나의 시각이나 금액을 적용하지 않는다."
+    },
+    {
+      "id": "review-9575ab0d17c6e747",
+      "url": "https://www.kwu.ac.kr/mod/board/view.do?DOC_NO=179601509862818&MID=KWU_B06010401&page=1",
+      "publisher": "광주여자대학교 게시, 협성문화재단",
+      "title": "2027년 협성장학생 선발 안내",
+      "category": "scholarship",
+      "program_key": "광주여자대학교 게시, 협성문화재단|2027년 협성장학생 선발 안내",
+      "window_at_review": "upcoming",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "8183665723cf3df0dcf2d4dc88beec714af9124c2f6e21bb4fa8bd2e15250c23"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-12-14",
+          "quote": "2026년 12월 14일(월)",
+          "locator": "공식 게시 본문 L37",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2027-01-04",
+          "quote": "2027년 1월 4일(월)",
+          "locator": "공식 게시 본문 L37",
+          "precision": "date"
+        },
+        "support_amount": {
+          "value": "등록금 및 매 학기 학업보조금(생활비) 50만원",
+          "quote": "등록금 및 매 학기 학업보조금(생활비) 50만원",
+          "locator": "공식 게시 본문 L35"
+        }
+      },
+      "scope_note": "두 전형의 지원 대상은 달라 공통 자격을 확정하지 않았다."
+    },
+    {
+      "id": "review-988c4f86b5838c1b",
+      "url": "https://mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU4MjQwOSUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+      "publisher": "농림축산식품부",
+      "title": "2027년 1학기 청년창업농 대학장학금 신청하세요!",
+      "category": "scholarship",
+      "program_key": "농림축산식품부|2027년 1학기 청년창업농 대학장학금 신청하세요!",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "f71ca05439d3896af3b40d6bf903b728aa263f7d713933cce910ac310df1bdac"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-12-01T10:00:00+09:00",
+          "quote": "2026 년 12 월 1 일 10 시",
+          "locator": "공식 게시 본문 L435",
+          "precision": "datetime"
+        },
+        "deadline_at": {
+          "value": "2027-01-05T17:00:00+09:00",
+          "quote": "2027 년 1 월 5 일 17 시까지",
+          "locator": "공식 게시 본문 L435",
+          "precision": "datetime"
+        },
+        "support_amount": {
+          "value": "등록금 전액과 학업장려금 250 만 원",
+          "quote": "등록금 전액과 학업장려금 250 만 원",
+          "locator": "공식 게시 본문 L421"
+        }
+      },
+      "scope_note": "졸업 이후 수혜기간에 상응하는 의무종사가 있다. 전형에 따른 전체 요건은 원문을 확인한다."
+    },
+    {
+      "id": "review-d5b1efc7673ff86f",
+      "url": "https://mirae.yonsei.ac.kr/bbs/sc/58/944761/artclView.do",
+      "publisher": "연세대학교 게시, 운해장학재단",
+      "title": "2027년도 제14기 운해장학생 선발 안내",
+      "category": "scholarship",
+      "program_key": "연세대학교 게시, 운해장학재단|2027년도 제14기 운해장학생 선발 안내",
+      "window_at_review": "within_published_window",
+      "provenance": {
+        "method": "official_web_detail",
+        "representation": "retrieved_display_lines_utf8_v1",
+        "source_text_sha256": "26d3e07d6349c196b77c5d3feb68e9b0cdbb00af265dd7da64c1642af6822245"
+      },
+      "fields": {
+        "starts_at": {
+          "value": "2026-11-30",
+          "quote": "2026.11.30.(월)",
+          "locator": "공식 게시 본문 L32",
+          "precision": "date"
+        },
+        "deadline_at": {
+          "value": "2026-12-28",
+          "quote": "2026.12.28.(월)",
+          "locator": "공식 게시 본문 L32",
+          "precision": "date"
+        },
+        "eligibility": {
+          "value": "2026년 12월 31일 기준 만 27세 미만인 자",
+          "quote": "2026년 12월 31일 기준 만 27세 미만인 자",
+          "locator": "공식 게시 본문 L26"
+        },
+        "support_purpose": {
+          "value": "학업장려비(생활지원비) 지원",
+          "quote": "학업장려비(생활지원비) 지원",
+          "locator": "공식 게시 본문 L17"
+        }
+      }
+    }
+  ]
+}

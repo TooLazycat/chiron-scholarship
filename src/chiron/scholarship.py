@@ -3,7 +3,8 @@
 from datetime import UTC, date, datetime
 
 from .core import KST, EvidenceStatus
-from .financial_opportunities import SCHOLARSHIP_CATEGORIES, financial_view
+from .financial_opportunities import financial_view
+from .financial_opportunities import possibly_funding as possibly_funding
 from .matching import deadline_state, eligibility
 
 
@@ -25,7 +26,6 @@ def _rank(item, goal, urgent):
     kind_matches = (
         goal == "any"
         or (goal == "work" and financial["kind"] == "work")
-        or (goal == "living" and financial["kind"] == "grant")
         or goal == financial["purpose"]
     )
     payment = financial["payment"] or {}
@@ -37,9 +37,13 @@ def _rank(item, goal, urgent):
         documentation["required_documents"] is None,
         documentation["official_questions"],
     )
+    known_amount = bool(financial["amount"] or financial["hourly_wage"])
+    overlap = financial["overlap"]["status"]
+    restrictions = overlap in {"restricted", "conflicting_evidence"}
+    preference = (not kind_matches, restrictions)
     if urgent:
-        return (not kind_matches, *payment_priority, *preparation_priority, item["id"])
-    return (not kind_matches, *preparation_priority, *payment_priority, item["id"])
+        return (*preference, *payment_priority, *preparation_priority, not known_amount, item["id"])
+    return (*preference, *preparation_priority, *payment_priority, not known_amount, item["id"])
 
 
 def _bounded_add(bucket, item, *, key, limit):
@@ -52,32 +56,43 @@ def _bounded_add(bucket, item, *, key, limit):
 
 def assess_support(opportunity, profile, clock):
     financial = financial_view(opportunity)
-    if financial["kind"] is None:
+    classification = financial["classification"]["status"]
+    if classification == "not_applicable":
         return {"decision": "NOT_APPLICABLE"}
     decision = eligibility(opportunity, profile)
     window = application_window(opportunity, clock)
-    if decision["decision"] == "INELIGIBLE":
+    if window in {"closed", "expired"}:
+        reason, group = "closed_or_expired", "excluded"
+    elif classification != "classified":
+        reason, group = "funding_classification_needs_verification", "needs_verification"
+    elif decision["decision"] == "INELIGIBLE":
         reason = "required_condition_unmet"
         group = "excluded"
-    elif window in {"closed", "expired"}:
-        reason, group = "closed_or_expired", "excluded"
     elif (
         financial["kind"] == "work"
         and profile.get("financial_context", {}).get("work_available") is False
     ):
         reason, group = "work_preference", "excluded"
+    elif window == "not_open_yet":
+        reason, group = "application_not_open_yet", "needs_verification"
     elif window != "published_window":
         reason, group = "application_window_needs_verification", "needs_verification"
     elif decision["decision"] != "ELIGIBLE":
         reason, group = "eligibility_needs_verification", "needs_verification"
-    elif financial["overlap"]["status"] in {"restricted", "conflicting_evidence"}:
+    elif financial["overlap"]["status"] in {"restricted", "conflicting_evidence"} or (
+        financial["overlap"]["status"] == "unknown"
+        and profile.get("financial_context", {}).get("prior_awards")
+    ):
         reason, group = "overlap_requires_confirmation", "needs_verification"
     else:
         reason, group = "confirmed_conditions_and_published_window", "eligible"
     return {
         "id": opportunity["id"],
         "title": opportunity["title"],
-        "official_url": opportunity["official_url"] or opportunity["canonical_url"],
+        "official_url": opportunity["official_url"],
+        "canonical_url": opportunity["canonical_url"],
+        "last_observed_at": opportunity["last_observed_at"],
+        "starts_at": opportunity["evidence"].get("starts_at"),
         "decision": decision["decision"],
         "eligibility": decision,
         "group": group,
@@ -94,31 +109,55 @@ def assess_support(opportunity, profile, clock):
     }
 
 
-def compare_support(opportunities, profile, *, limit=10, urgent=False, clock=None):
+def compare_support(
+    opportunities, profile, *, limit=10, urgent=False, clock=None, group="all", anchor=None
+):
     clock = clock or datetime.now(UTC)
     goal = profile.get("financial_context", {}).get("support_goal", "any")
     buckets = {key: [] for key in ("eligible", "needs_verification", "excluded", "loans")}
+    after_key = None
+    if anchor is not None:
+        previous = assess_support(anchor, profile, clock)
+        if (
+            previous["decision"] == "NOT_APPLICABLE"
+            or ("loans" if previous["financial"]["kind"] == "loan" else previous["group"]) != group
+        ):
+            raise ValueError("Cursor does not belong to this scholarship group")
+        after_key = _rank(previous, goal, urgent)
     counts = dict.fromkeys(buckets, 0)
-    nominal, uncertain, restricted, paid_when, wage_estimates = 0, 0, 0, 0, 0
+    nominal, uncertain, restricted, paid_when, wage_estimates, unclassified = 0, 0, 0, 0, 0, 0
     for opportunity in opportunities:
         item = assess_support(opportunity, profile, clock)
         if item["decision"] == "NOT_APPLICABLE":
             continue
         financial = item["financial"]
-        group = "loans" if financial["kind"] == "loan" else item["group"]
-        counts[group] += 1
-        _bounded_add(buckets[group], item, key=_rank(item, goal, urgent), limit=limit)
-        if group in {"eligible", "needs_verification"}:
-            nominal += financial["amount"] is not None
+        bucket = "loans" if financial["kind"] == "loan" else item["group"]
+        counts[bucket] += 1
+        if group in {"all", bucket}:
+            key = _rank(item, goal, urgent)
+            if after_key is None or key > after_key:
+                _bounded_add(buckets[bucket], item, key=key, limit=limit + 1)
+        if bucket in {"eligible", "needs_verification"}:
+            if financial["classification"]["status"] != "classified":
+                unclassified += financial["amount_evidence"] is not None
+                continue
+            nominal += (
+                financial["kind"] in {"scholarship", "grant"} and financial["amount"] is not None
+            )
             uncertain += financial["amount"] is None and financial["hourly_wage"] is None
             restricted += financial["overlap"]["status"] in {"restricted", "conflicting_evidence"}
             paid_when += financial["payment"] is not None
             wage_estimates += financial["earnings_estimate"] is not None
     return {
-        **{name: [item for _, item in bucket] for name, bucket in buckets.items()},
+        **{name: [item for _, item in bucket[:limit]] for name, bucket in buckets.items()},
+        "next_after_id": {
+            name: bucket[limit - 1][1]["id"] if len(bucket) > limit else None
+            for name, bucket in buckets.items()
+        },
         "counts": counts,
         "value_summary": {
             "observed_award_amounts": nominal,
+            "unclassified_amount_observations": unclassified,
             "amounts_needing_verification": uncertain,
             "restricted_or_conflicting_awards": restricted,
             "observed_payment_dates": paid_when,
@@ -144,13 +183,3 @@ def closing_between(opportunity, clock, closing_by):
         else date.fromisoformat(value)
     )
     return clock.astimezone(KST).date() <= day <= closing_by
-
-
-def possibly_funding(title, categories, details=()):
-    if SCHOLARSHIP_CATEGORIES.intersection(categories):
-        return True
-    return any(
-        word in text
-        for text in (title, *details)
-        for word in ("장학", "생활비", "생활 지원금", "근로학생", "학자금")
-    )

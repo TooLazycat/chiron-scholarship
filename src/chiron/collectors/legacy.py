@@ -224,6 +224,29 @@ def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -
         fields,
     )
     if (
+        provider == "inha"
+        and same
+        and own
+        and detail.get("title") == raw["title"]
+        and not detail.get("detail_failure")
+        and isinstance(body, str)
+        and 0 < len(body) <= 24_000
+    ):
+        result = extract_detail(
+            record, raw["title"] + "\n" + body, source=source, content_type="text/plain"
+        )
+        additions = {}
+        for key in ("eligibility", "starts_at", "deadline_at", "support_amount"):
+            hint = result.record.evidence.get(key)
+            if (
+                key not in fields
+                and hint
+                and hint.status == EvidenceStatus.PARTIAL
+                and hint.method.startswith("numbered-text-excerpt")
+            ):
+                additions[key] = replace(hint, method="legacy-inha-" + hint.method)
+        return replace(record, evidence=fields | additions)
+    if (
         provider == "radar"
         and same
         and full["title"] == raw["title"]
@@ -350,7 +373,9 @@ def normalize_snapshot(
     for result in snapshot.get("details", []):
         detail = result.get(details_key, {})
         if detail.get(id_key):
-            body = result.get("detail_text") if result.get("detail_truncated") is not True else None
+            body = None
+            if not result.get("detail_truncated") and not detail.get("content_truncated"):
+                body = detail.get("content") if provider == "inha" else result.get("detail_text")
             details[(detail.get(source_key), detail[id_key])] = detail, body
     grouped = defaultdict(list)
     rejected: Counter = Counter()

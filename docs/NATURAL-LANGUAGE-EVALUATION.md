@@ -2,6 +2,10 @@
 
 v0.2.2rc2와 v0.3.0rc1에서 실제 Codex CLI의 공개 도구 호출(L3)을 확인했다. 모델이 한국어 요청을 받아 스스로 도구를 고르는 L4는 9개 조합 중 실행한 곳이 없다. 다음 모델 시험은 [클라이언트별 재현 절차](CLIENT-VERIFICATION.md)를 따르며, 전체 질문은 아래에 둔다.
 
+2026년 12월 1일 M1에서 rc2 태그를 새로 설치하고 Codex CLI 0.171.0의 직접 호출을 다시 확인했습니다. 같은 기기의 Apple 기본 모델도 합성 질문 7개로 시험했습니다. 모델 상태 조회는 사용 가능으로 응답했지만 일곱 번 모두 첫 생성에서 오류가 나 도구 선택 0/7, 답변 0/7이었습니다. Apple 모델은 9개 상용 클라이언트 조합 밖의 추가 관측입니다. [Codex 실측](../verification/v030rc3/baseline-rc2-codex.json), [기기 모델 측정](../verification/v030rc3/baseline-rc2-on-device-model.json)
+
+상용 앱의 L4 시험에는 실제 모델이 호출을 선택한 기록, 호출에 성공한 공고 ID, 최종 답변의 같은 ID와 근거가 필요합니다. 이 Mac에는 Claude Desktop과 Gemini 데스크톱 앱이 설치돼 있고, Claude Code와 Gemini CLI 실행 파일은 PATH에서 찾지 못했습니다. Antigravity CLI 1.4.12는 MCP 설정과 플러그인 관리를 지원합니다. 명령 목록에 모델 없이 CHIRON 도구를 호출하는 경로는 없었습니다. [Codex MCP](https://developers.openai.com/codex/mcp/), [Claude Desktop 설치 승인](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop), [Claude Code MCP](https://code.claude.com/docs/en/mcp), [Google 계정 적용 범위](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals), [Antigravity MCP](https://antigravity.google/docs/mcp)
+
 2026년 11월 28일 합성 질문 7개를 검사했습니다. 지정된 모범 호출을 실제 CHIRON MCP 함수에 적용한 결과는 **7/7 통과**입니다. 별도 기기 내 모델은 7회 모두 생성 오류로 끝났습니다. 따라서 실제 모델이 고른 도구와 자연어 답변의 정확도는 현재 계산할 수 없습니다. [모범 호출 결과](../benchmarks/operational/language_reference.json), [기기 내 모델 결과](../benchmarks/operational/language_macos.json)
 
 | 질문 | 관측 대상 |

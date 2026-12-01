@@ -509,7 +509,15 @@ class LifecycleTests(unittest.TestCase):
             capture_output=True,
             check=True,
         )
-        self.assertEqual(json.loads(proc.stdout)["public"]["current"], 6)
+        from chiron.infrastructure import installed_schema_version
+
+        self.assertEqual(
+            json.loads(proc.stdout)["public"]["current"], installed_schema_version("public")
+        )
+        with database(self.data / "public.sqlite3") as db:
+            self.assertEqual(
+                db.execute("SELECT COUNT(*) FROM eligibility_supplements").fetchone()[0], 0
+            )
         self.assertEqual(before, install_source.file_hash(self.data / "private.sqlite3"))
         with database(self.data / "public.sqlite3") as db:
             self.assertEqual(

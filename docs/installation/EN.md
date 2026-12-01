@@ -1,5 +1,7 @@
 # Install PROJECT CHIRON v0.3.0rc2
 
+The v0.3.0rc3 candidate is available as a locally built ZIP. Verify it against the supplied SHA-256 before following the installation steps below. The published GitHub prerelease is v0.3.0rc2.
+
 Send this to the AI agent you already use on your computer:
 
 ```text

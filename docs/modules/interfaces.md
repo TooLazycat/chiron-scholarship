@@ -28,7 +28,7 @@
 | GET/PUT `/v1/profile` | Bearer. PUT은 전체 프로필과 선택 `expected_version` |
 | POST `/v1/experiences` | Bearer. 경험 구조 데이터 |
 | PUT/DELETE `/v1/experiences/{experience_id}` | Bearer. 소유자 경험만 변경 |
-| GET `/v1/recommendations` | Bearer. 선택 `limit` |
+| GET `/v1/recommendations` | Bearer. 선택 인자 `limit`, `category`, `keyword`, `mode`, `after_id`. 자격 전체 조회는 `mode=eligibility`와 이전 응답의 `next_after_id`를 사용합니다. |
 | GET/PUT `/v1/applications/{opportunity_id}` | Bearer. `status` 및 실제 결과를 기록할 때 `confirmed: true` |
 | PUT `/v1/applications/{opportunity_id}/events` | Bearer. `kind`, `value`, `precision`, 선택 `id` |
 | POST `/v1/drafts/{opportunity_id}` | Bearer. `question_id` 또는 `question`, 선택 `experience_ids` |
@@ -38,3 +38,17 @@
 설치 관리자는 `mcp --collection`을 등록해 공개 도구 7개를 연결합니다. 레거시 옵션 없는 `mcp` 호출은 `search_opportunities`, `get_opportunity`, `get_coverage`를 제공합니다. 개인 세션은 프로필, 경험, 추천 및 초안 도구를 추가합니다. 계정 생성, 규칙 활성화 및 공식 출처 신규 실행은 CLI 경계에 있습니다.
 
 v0.2 수집 모듈, 새 공개 조회 경로와 운영자 명령은 [수집 엔진 모듈 계약](collection-engine.md), [정기 수집](../collection-jobs.md), [온보딩](../../ONBOARDING.md)에 있습니다. 기존 MCP stdio 도구 목록은 기본 설정으로 그대로 호출할 수 있습니다.
+
+## rc3 추천 조회
+
+개인 MCP의 `recommend_opportunities`에서 `ranked`는 관련도가 있는 공고에 우선순위를 두고, 관심사 점수가 0인 장학금과 지원금, 학생 근로도 후보로 살펴봅니다. `eligibility`는 관심사 점수에 관계없이 요청한 범위에서 필수 조건을 평가합니다. 적격과 확인이 필요한 공고는 응답의 `eligible`와 `needs_verification`에 ID로 나뉘며, 각 ID의 판정 근거와 모집 시기는 같은 페이지의 `items`에 있습니다. 종료가 확인된 공고와 필수 자격 미충족 공고는 추천 범위에서 빠집니다.
+
+개인 MCP의 `find_scholarships`는 지원 금액과 지급 일정, 제출 서류를 함께 보여 줍니다. 한 그룹의 다음 결과는 `group`을 지정하고 `next_after_id[group]` 값을 `after_id`로 넘겨 조회합니다. 공개 검색에서 찾은 지원 유형의 근거가 부족하면 개인 조회에서도 확인 필요 목록에 남습니다. `official_url`이 비어 있을 때 관측 주소는 `canonical_url`에서 확인합니다. [합성 추천 결함 재현](../../benchmarks/scholarship/recommendation_trace.py)
+
+공개 검색의 `title_match=hangul_spacing`은 붙여 쓰거나 띄어 쓴 한글 제목을 함께 찾습니다. 기본값 `literal`은 기존 검색을 유지합니다. 후보 이름, 개인 경험 ID와 관련도 점수를 반환하는 추천에서는 `relevance_components`로 단어, 선호 범주, 확인한 경험과 진로가 몇 점씩 반영됐는지 확인할 수 있습니다. 자격과 접수 가능 시기는 이 점수와 별도로 반환합니다.
+
+지원서의 `review_application_draft`는 수정한 글을 줄 단위로 확인합니다. `claim_reviews`에서 확인된 줄에는 `fact_id`, `source_version`, 경험 필드 이름이 담깁니다. 어떤 사실에 해당하는지 특정하지 못하면 사실 ID와 버전은 비워 두고 이유를 돌려줍니다. 팀 성과에는 팀 성과임을 밝히는 문구가 필요합니다. 문맥이 바뀐 수치는 같은 숫자가 다른 경험에 있어도 확인을 요청합니다. 확인한 경험이 수정되면 이전 초안은 승인할 때 다시 대조합니다.
+
+이력서·포트폴리오 분석 결과를 가져올 때는 같은 문장에서 팀 주어를 잘라 낸 인용과 수치 단위를 잘라 낸 인용을 거절합니다. 같은 인용이 여러 곳에 나오면 개인 행동이나 성과의 위치를 특정할 수 있도록 더 긴 인용이 필요합니다. 확인된 사실을 자유롭게 바꿔 쓴 문장은 사용자가 검토할 수 있게 원래 표현 그대로 돌려줍니다. [출처와 편집 회귀 시험](../../tests/test_application_provenance.py)
+
+[제목 검색과 추천 알고리즘, 비용 및 검증 결과](retrieval-and-ranking-algorithms.md)

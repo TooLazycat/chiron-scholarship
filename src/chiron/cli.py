@@ -118,6 +118,10 @@ def parser() -> argparse.ArgumentParser:
             item.add_argument("--collection", action="store_true")
         elif command == "recommend":
             item.add_argument("--limit", type=int, default=15)
+            item.add_argument("--mode", choices=("ranked", "eligibility"), default="ranked")
+            item.add_argument("--category", default="")
+            item.add_argument("--keyword", default="")
+            item.add_argument("--after-id", default="")
         elif command == "delete-account":
             item.add_argument("--confirm", required=True, action="store_true")
 
@@ -128,10 +132,18 @@ def parser() -> argparse.ArgumentParser:
     search.add_argument("--limit", type=int, default=25)
     search.add_argument("--offset", type=int, default=0)
     search.add_argument("--mode", choices=("all", "scholarship"), default="all")
+    search.add_argument("--title-match", choices=("literal", "hangul_spacing"), default="literal")
     search.add_argument("--closing-by", help="Last included KST date in YYYY-MM-DD")
     detail = commands.add_parser("opportunity")
     detail.add_argument("opportunity_id")
     detail.add_argument("--history", action="store_true")
+
+    review = commands.add_parser(
+        "apply-eligibility-proposal", help="Store a corroborated public rule"
+    )
+    review.add_argument("opportunity_id")
+    review.add_argument("proposal", type=Path)
+    review.add_argument("--confirm", required=True, action="store_true")
 
     commands.add_parser("local-init", help="Prepare a local owner without an online account")
     grant = commands.add_parser("local-client-grant")
@@ -270,6 +282,12 @@ def _public(chiron: Chiron, options) -> dict | None:
             offset=options.offset,
             mode=options.mode,
             closing_by=options.closing_by,
+            title_match=options.title_match,
+        )
+    if command == "apply-eligibility-proposal":
+        _ensure_mutable()
+        return chiron.public.apply_eligibility_proposal(
+            options.opportunity_id, _read_json(options.proposal, 128_000)
         )
     if command == "opportunity":
         return chiron.public.get(options.opportunity_id, history=options.history)
@@ -407,7 +425,14 @@ def _personal(chiron: Chiron, options) -> dict:
     if command == "delete-experience":
         return memory.delete_experience(token, options.experience_id)
     if command == "recommend":
-        return chiron.recommendations(token, options.limit)
+        return chiron.recommendations(
+            token,
+            options.limit,
+            mode=options.mode,
+            category=options.category,
+            keyword=options.keyword,
+            after_id=options.after_id,
+        )
     if command == "application":
         return chiron.application(token, options.opportunity_id)
     if command == "mark":

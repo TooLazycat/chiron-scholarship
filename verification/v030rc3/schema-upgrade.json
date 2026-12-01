@@ -1,0 +1,45 @@
+{
+  "schema": "chiron.release-schema-check/1",
+  "partition": "synthetic_local_development",
+  "recorded_at": "2026-12-01T13:07:58.769997+00:00",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.7",
+  "sqlite": "3.50.4",
+  "rc2_product_source": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "rc2_checkout": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+  "rc3_source_sha256": {
+    "src/chiron/infrastructure.py": "f272b23c70e7ac8bfdaa703e570d418a5539ff53df2eb2ef0a0d8e07c410efc2",
+    "src/chiron/migrations/public_007.sql": "5c39a6ad04152ac58b3738834550829347db3ce564e1a6b54c3f1234e1242100",
+    "scripts/install_data.py": "794f83bba1feee2813d2940405f0b02ad5fbb2887b664597c6f012270203b470"
+  },
+  "fixture": "New temporary directory, one tests.support.notice published by rc2 and one synthetic account. No profile, credential or database copied into receipts.",
+  "schema_before": {
+    "public": {
+      "current": 6,
+      "expected": 7
+    },
+    "private": {
+      "current": 3,
+      "expected": 3
+    }
+  },
+  "schema_after": {
+    "public": {
+      "current": 7,
+      "expected": 7
+    },
+    "private": {
+      "current": 3,
+      "expected": 3
+    }
+  },
+  "outdated_read_only_error": "DB_UNAVAILABLE",
+  "frozen_migration_blocked": true,
+  "both_database_hashes_unchanged_when_frozen": true,
+  "private_sha256_unchanged_by_migration": true,
+  "synthetic_accounts_after_migration": 1,
+  "opportunity_key_unchanged": true,
+  "official_url_unchanged": true,
+  "frozen_read_equals_post_migration_read": true
+}

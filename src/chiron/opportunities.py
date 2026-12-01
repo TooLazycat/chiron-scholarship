@@ -15,10 +15,12 @@ from .core import (
     Source,
     canonical_url,
     digest,
+    hangul_spacing_key,
     identifier,
     json_text,
     now,
 )
+from .hybrid_extraction import extraction_task, review_proposal, supplemental_field
 from .infrastructure import Database
 from .notice_semantics import application_tracks, structured_evidence
 
@@ -192,17 +194,41 @@ class OpportunityStore:
                 and claim.status == EvidenceStatus.VERIFIED
                 and source.owns(claim.url)
             }
+            mandatory_changed = any(
+                current[name] != prior.evidence.get(name)
+                for name in (
+                    "eligibility",
+                    "required_conditions",
+                    "excluded_conditions",
+                    "exception_conditions",
+                )
+                if name in current
+            )
+            old_attestation = prior.evidence.get("requirements_attestation")
+            detail = current.get("title")
+            reviewed_scope_changed = bool(
+                old_attestation
+                and (
+                    mandatory_changed
+                    or detail.method == "listing-detail-title-match"
+                    and detail.status == EvidenceStatus.VERIFIED
+                    or any(
+                        name.startswith(
+                            ("attachment_", "application_scope_", "eligibility_excerpt_")
+                        )
+                        or name in {"overlap_policy", "detail_table_review"}
+                        for name in current
+                    )
+                )
+            )
             for field, evidence in prior.evidence.items():
                 incoming = current.get(field)
+                if field == "requirements_attestation" and not incoming and reviewed_scope_changed:
+                    continue
                 if (
-                    field == "required_rule"
+                    mandatory_changed
+                    and field in {"required_rule", "eligibility_logic"}
                     and not incoming
-                    and any(
-                        (claim := current.get(name))
-                        and claim.value != getattr(prior.evidence.get(name), "value", None)
-                        and claim.status in {EvidenceStatus.VERIFIED, EvidenceStatus.CONFLICT}
-                        for name in ("eligibility", "required_conditions")
-                    )
                 ):
                     continue
                 if not incoming and (
@@ -232,6 +258,8 @@ class OpportunityStore:
             if (
                 prior.requirements_complete
                 and not record.requirements_complete
+                and not mandatory_changed
+                and not reviewed_scope_changed
                 and current.get("eligibility") == prior.evidence.get("eligibility")
             ):
                 record = replace(
@@ -376,6 +404,7 @@ class OpportunityStore:
         limit: int = 25,
         offset: int = 0,
         include_coverage: bool = True,
+        title_match: str = "literal",
     ) -> dict:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("Limit must be 1–100")
@@ -383,15 +412,21 @@ class OpportunityStore:
             raise ValueError("Offset must be 0–100000")
         if len(keyword) > 200 or len(category) > 100:
             raise ValueError("Search filter is too long")
+        if title_match not in {"literal", "hangul_spacing"}:
+            raise ValueError("Invalid title match mode")
         if source_id:
             identifier(source_id)
         with self.db.transaction() as connection:
+            normalizer = "lower"
+            if title_match == "hangul_spacing":
+                normalizer = "chiron_hangul"
+                connection.create_function(normalizer, 1, hangul_spacing_key, deterministic=True)
             rows = connection.execute(
-                """
+                f"""
                 SELECT opportunity_id, MAX(observed_at) AS latest
                 FROM observations
                 WHERE (? = '' OR source_id = ?)
-                  AND (? = '' OR instr(lower(json_extract(fields,'$.record.title')),lower(?)) > 0)
+                  AND (? = '' OR instr({normalizer}(json_extract(fields,'$.record.title')),{normalizer}(?)) > 0)
                   AND (? = '' OR EXISTS (
                     SELECT 1 FROM json_each(fields,'$.record.categories') WHERE value = ?
                   ))
@@ -410,19 +445,30 @@ class OpportunityStore:
             return response
 
     @contextmanager
-    def recommendation_pool(self, matches, *, evidence_fields=()):
-        """Examine every ID in one snapshot, hydrating only potentially relevant records."""
+    def recommendation_pool(
+        self, matches=None, *, evidence_fields=(), field_presence=(), after_id=""
+    ):
+        """Read one snapshot in ID order. Preference scores are never required for admission."""
         with self.db.transaction() as connection:
             total = connection.execute("SELECT count(*) FROM opportunities").fetchone()[0]
+            if matches is None:
+                rows = connection.execute(
+                    "SELECT id FROM opportunities WHERE id > ? ORDER BY id", (after_id,)
+                )
+                yield (self._get(connection, row[0]) for row in rows), total
+                return
             rows = connection.execute(
-                "SELECT opportunity_id, json_extract(fields,'$.record') AS record "
-                "FROM observations ORDER BY opportunity_id"
+                "SELECT opportunity_id, json_extract(fields,'$.record') AS record"
+                " FROM observations WHERE opportunity_id > ? ORDER BY opportunity_id",
+                (after_id,),
             )
 
             def relevant(records):
                 for row in records:
                     record = json.loads(row["record"])
                     evidence = record["evidence"]
+                    if any(key in evidence for key in field_presence):
+                        return True
                     details = [
                         value
                         for key in ("title", *evidence_fields)
@@ -440,7 +486,7 @@ class OpportunityStore:
             yield candidates, total
 
     @staticmethod
-    def _get(connection, key: str) -> dict:
+    def _get(connection, key: str, *, with_supplement=True) -> dict:
         rows = connection.execute(
             "SELECT o.*, s.config, p.canonical_url, q.observed_at AS scan_at, "
             "json_extract(q.report,'$.mode') AS scan_mode, "
@@ -530,6 +576,34 @@ class OpportunityStore:
             and fields.get("eligibility", {}).get("status") == EvidenceStatus.VERIFIED,
             "questions": [asdict(item) for item in main.questions],
         }
+        if result["requirements_complete"] and "requirements_attestation" in main.evidence:
+            proof = fields.get("requirements_attestation", {})
+            source_fields = [
+                fields.get(name, {}) for name in ("title", "eligibility", "required_rule")
+            ]
+            if "required_conditions" in fields:
+                source_fields.append(fields["required_conditions"])
+            result["requirements_complete"] = bool(
+                proof.get("status") == EvidenceStatus.VERIFIED
+                and proof.get("content_sha256")
+                and all(
+                    ev.get("status") == EvidenceStatus.VERIFIED
+                    and ev.get("url") == proof.get("url")
+                    and ev.get("content_sha256") == proof["content_sha256"]
+                    for ev in source_fields
+                )
+                and not any(
+                    name.startswith(("attachment_", "application_scope_", "eligibility_excerpt_"))
+                    or name
+                    in {
+                        "exception_conditions",
+                        "excluded_conditions",
+                        "overlap_policy",
+                        "detail_table_review",
+                    }
+                    for name in fields
+                )
+            )
         tracks = application_tracks(fields)
         rule = structured_evidence(fields.get("required_rule", {}), verified=True)
         if tracks or rule is not None:
@@ -538,7 +612,44 @@ class OpportunityStore:
                 "required_rule": rule,
                 "preferred_conditions": fields.get("preferred_conditions"),
             }
+        if (
+            with_supplement
+            and connection.execute(
+                "SELECT 1 FROM eligibility_supplements WHERE opportunity_id=? LIMIT 1", (key,)
+            ).fetchone()
+        ):
+            snapshot = extraction_task(result)["task_sha256"]
+            stored = connection.execute(
+                "SELECT evidence,reviewed_at FROM eligibility_supplements "
+                "WHERE opportunity_id=? AND task_sha256=?",
+                (key, snapshot),
+            ).fetchone()
+            if stored:
+                analysis = result.setdefault("notice_analysis", {"tracks": tracks})
+                analysis["original_required_rule"] = fields.get("required_rule")
+                fields["required_rule"] = json.loads(stored["evidence"])
+                analysis["required_rule"] = structured_evidence(fields["required_rule"])
+                analysis["reviewed_at"] = stored["reviewed_at"]
+                result["requirements_complete"] = False
         return result
+
+    def apply_eligibility_proposal(self, key: str, proposal: dict) -> dict:
+        """Local operator only. Recheck against the current public capture while holding its lock."""
+        identifier(key)
+        with self.db.transaction(write=True) as connection:
+            source = self._get(connection, key, with_supplement=False)
+            review = review_proposal(source, proposal)
+            task = extraction_task(source)
+            field = supplemental_field(source, task, review)
+            inserted = connection.execute(
+                "INSERT OR IGNORE INTO eligibility_supplements VALUES(?,?,?,?)",
+                (key, task["task_sha256"], json_text(field), now()),
+            ).rowcount
+            return {
+                "opportunity_id": key,
+                "task_sha256": task["task_sha256"],
+                "status": "stored" if inserted else "already_stored",
+            }
 
     def get(self, key: str, *, history: bool = False) -> dict:
         identifier(key)

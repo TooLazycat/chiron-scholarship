@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, replace
+from dataclasses import field as dataclass_field
 from datetime import UTC, date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from time import monotonic
@@ -31,9 +33,13 @@ from ..notice_semantics import (
     common_section,
     condition_rule,
     conjunction,
+    exclusion_rule,
     scoped_field,
 )
 from .attachments import AttachmentDocument, DocumentLine
+from .connector_sections import numbered_sections
+from .eligibility_excerpts import capture_excerpts
+from .office_rows import TableCell
 
 MAX_HTML = 1_000_000
 SKIP = {
@@ -172,6 +178,13 @@ ROLES = [
         "eligibility",
         r"(?:(?:지원|응시|신청|참가|선발|모집|접수)\s*(?:대\s*상|자격(?:\s*요건)?|요건|조건)|자격\s*요건|대\s*상(?=\s*[:：]))",
     ),
+    (
+        "document_deadline",
+        r"(?:(?:추가|증빙|보완|필수)\s*)?(?:서류|증빙자료)\s*제출\s*(?:마감(?:일시|일)?|기한|종료일)",
+    ),
+    ("interview_at", r"면접(?:\s*(?:전형|심사))?\s*(?:일시|예정일|일자|일정|일)"),
+    ("activity_starts_at", r"(?:활동|근무|실습)\s*(?:시작|개시)일(?:시)?"),
+    ("activity_ends_at", r"(?:활동|근무|실습)\s*종료일(?:시)?"),
     ("starts_at", r"(?:접수|신청|지원)\s*(?:개시|시작|오픈)(?:일(?:시)?)?"),
     (
         "deadline_at",
@@ -196,8 +209,8 @@ ROLES = [
         "support_amount",
         r"(?:장학금액|지원금액|장학금\s*금액|장학금\s*지급액|지급\s*금액|지원\s*금액)",
     ),
-    ("first_payday", r"(?:첫\s*(?:급여|지급)(?:\s*(?:일|예정일))?)"),
-    ("payment_date", r"(?:지급|입금)\s*(?:예정일|예정\s*일자|일자|일시|일)"),
+    ("first_payday", r"첫\s*(?:근로\s*)?(?:급여|임금)(?:\s*지급)?\s*(?:예정일|일시|일)"),
+    ("payment_date", r"(?:첫\s*)?(?:지급|입금)\s*(?:예정일|예정\s*일자|일자|일시|일)"),
     ("payment_cycle", r"(?:지급|입금)\s*(?:주기|횟수)"),
     ("hourly_wage", r"(?:근로\s*)?(?:시급|시간당\s*(?:단가|급여|근로장학금))"),
     ("work_hours", r"(?:최대\s*)?근로\s*(?:가능\s*)?시간"),
@@ -254,6 +267,16 @@ class _FormTable:
 
 
 @dataclass(slots=True)
+class _GridRow:
+    table: int
+    number: int
+    start: int
+    cells: list[TableCell] = dataclass_field(default_factory=list)
+    end: int = 0
+    nested: bool = False
+
+
+@dataclass(slots=True)
 class _Tag:
     name: str
     scope: int
@@ -264,6 +287,9 @@ class _Tag:
     form_table: _FormTable | None = None
     view_header: bool = False
     pending_title: str | None = None
+    grid: int = 0
+    grid_row: _GridRow | None = None
+    span: str = ""
 
     def visible(self):
         return not self.skipped and (
@@ -304,6 +330,8 @@ class _Reader(HTMLParser):
         self.titles = []
         self.links = []
         self.fragments = []
+        self.grid_count = 0
+        self.grid_rows = defaultdict(list)
         self.line_no = 1
         self.scope = 0
         self.regions = defaultdict(int)
@@ -383,15 +411,34 @@ class _Reader(HTMLParser):
         elif tag in {"td", "th"} and self.fragments:
             self.fragments.append(" ")
         anchor = None
-        if not skipped and (form_label or (form_readable and (tag == "a" or heading))):
+        if not skipped and (
+            form_label or (form_readable and (tag in {"a", "td", "th"} or heading))
+        ):
             label = attrs.get("download") or attrs.get("title") or ""
             anchor = ((attrs.get("href") or "") if tag == "a" else "", label, [])
         if tag not in VOID:
             if len(self.stack) > 160:
                 raise ChironError("DETAIL_PARSE_FAILED", "Detail HTML exceeds nesting limit")
-            self.stack.append(
-                _Tag(tag, scope, skipped, heading, anchor, in_form, table, "view-thead" in classes)
+            node = _Tag(
+                tag, scope, skipped, heading, anchor, in_form, table, "view-thead" in classes
             )
+            node.grid, node.grid_row = parent.grid, parent.grid_row
+            if tag == "table" and not skipped:
+                self.grid_count += 1
+                node.grid, node.grid_row = self.grid_count, None
+                if parent.grid_row:
+                    parent.grid_row.nested = True
+            elif tag == "tr" and node.grid and not skipped:
+                rows = self.grid_rows[node.grid]
+                node.grid_row = _GridRow(node.grid, len(rows) + 1, len(self.lines))
+                rows.append(node.grid_row)
+            elif tag in {"th", "td"} and not skipped:
+                node.span = ",".join(
+                    f"{k}={attrs[k]}"
+                    for k in ("rowspan", "colspan")
+                    if k in attrs and attrs[k] != "1"
+                )
+            self.stack.append(node)
 
     def _form_title(self, node, index, label):
         table = node.form_table
@@ -417,6 +464,9 @@ class _Reader(HTMLParser):
             return
         href, fallback, parts = node.anchor
         label = _norm("".join(parts)) or fallback
+        if node.name in {"th", "td"} and node.grid_row and node.visible():
+            row = node.grid_row
+            row.cells.append(TableCell(f"R{row.number}C{len(row.cells) + 1}", label, node.span))
         if node.in_form and node.form_table is not None and not node.form_table.confirmed:
             self._form_title(node, index, label)
         elif node.heading and label and node.visible():
@@ -444,6 +494,9 @@ class _Reader(HTMLParser):
                     self._flush()
                 for index in range(i, len(self.stack)):
                     self._finish_label(self.stack[index], index)
+                for node in self.stack[i:]:
+                    if node.name == "tr" and node.grid_row:
+                        node.grid_row.end = len(self.lines)
                 del self.stack[i:]
                 break
 
@@ -472,6 +525,34 @@ class _Reader(HTMLParser):
         self.close()
         self.handle_endtag("html")
         self._flush()
+        self._preserve_table_rows()
+
+    def _preserve_table_rows(self):
+        replace_at, skip = {}, set()
+        for number, rows in self.grid_rows.items():
+            data_rows = [r for r in rows if len(r.cells) > 1 or any(c.span for c in r.cells)]
+            if not data_rows:
+                continue  # Many bulletin boards wrap the entire article in one layout cell.
+            located = []
+            for row in rows:
+                if row.end <= row.start:
+                    continue
+                scope, start = self.lines[row.start]
+                text = " ".join(c.text for c in row.cells if c.text)
+                line = DocumentLine(
+                    f"{start.locator} table {number} row {row.number}",
+                    text or start.text,
+                    f"HTML table {number}",
+                    tuple(row.cells),
+                )
+                located.append((row, scope, line))
+            form = bool(located) and all(not r.nested and _form_row(line) for r, _, line in located)
+            for row, scope, line in located:
+                if row.start in skip:
+                    continue
+                replace_at[row.start] = (scope, replace(line, review=not form))
+                skip.update(range(row.start + 1, row.end))
+        self.lines = [replace_at.get(i, item) for i, item in enumerate(self.lines) if i not in skip]
 
 
 def _confirmed_title(reader, expected):
@@ -497,9 +578,43 @@ def _confirmed_title(reader, expected):
     return None
 
 
+# A statement that declares a closed list is itself evidence, distinct from the
+# requirements it describes. Its count is never inferred from the extracted tree.
+_COUNTS = {"한": 1, "두": 2, "세": 3, "네": 4}
+_EXHAUSTIVE = re.compile(
+    r"(?:지원|신청)\s*(?:자격|요건)(?:은|는)\s*(?:위|상기)\s*"
+    r"(?P<count>[1-8]|한|두|세|네)\s*(?:가지|개)(?:가|의\s*요건이)\s*(?:전부|모두)이며[,，]?\s*"
+    r"(?P<absent>.+?)(?:은|는|이|가)\s*(?:없습니다|없음|없다)[.]?"
+)
+_ABSENT = {
+    "추가요건": "extra",
+    "추가조건": "extra",
+    "추가자격": "extra",
+    "제외기준": "exclusion",
+    "제외조건": "exclusion",
+    "제외대상": "exclusion",
+    "첨부서류": "attachment",
+    "첨부자료": "attachment",
+    "첨부파일": "attachment",
+}
+
+
+def _exhaustive_count(text):
+    matched = _EXHAUSTIVE.fullmatch(text)
+    if not matched:
+        return None
+    parts = re.split(r"\s*(?:[,，]|및|와|과)\s*", matched["absent"])
+    absent = {_ABSENT.get("".join(part.split())) for part in parts}
+    if absent == {"extra", "exclusion", "attachment"}:
+        return _COUNTS.get(matched["count"]) or int(matched["count"])
+    return None
+
+
 def _label(line):
     text = re.sub("^" + TRIM + "+", "", line).strip()
     text = LABEL_PREFIX.sub("", text)
+    if count := _exhaustive_count(text):
+        return "requirements_declaration", str(count)
     text = re.sub(r"^[ㅇᄋ](?=\s|[（(])\s*", "", text)
     text = re.sub(r"^[oO]\s+(?=[가-힣])", "", text)
     # Korean administrative PDFs often enclose the field name itself in parentheses.
@@ -684,6 +799,9 @@ def _labelled(lines):
         r"\s*(?:[:：]|및\s*방법))"
     )
     for line in lines:
+        if line.table or line.review:
+            cells.append(line)
+            continue
         for fragment in marker.split(line.text):
             if common_section(fragment) is not None or (
                 (section := application_section(fragment)) and section[1]
@@ -702,6 +820,8 @@ def _labelled(lines):
     while i < len(lines):
         current = lines[i]
         i += 1
+        if current.review:
+            continue
         statement = current.text
         if (common := common_section(statement)) is not None:
             scope, statement = None, common
@@ -749,6 +869,7 @@ def _labelled(lines):
             j = i
             while (
                 j < len(lines)
+                and not (current.table or lines[j].table or lines[j].review)
                 and len(dated) < 12
                 and not _label(lines[j].text)[0]
                 and not application_section(lines[j].text)
@@ -774,6 +895,8 @@ def _labelled(lines):
             "documents",
         }
         while i < len(lines) and (not parts or multi) and not _label(lines[i].text)[0]:
+            if current.table or lines[i].table or lines[i].review:
+                break
             if application_section(lines[i].text) or common_section(lines[i].text) is not None:
                 break
             if parts and SCOPED.search(lines[i].text) and DATE_TOKEN.search(lines[i].text):
@@ -792,8 +915,9 @@ def _labelled(lines):
     return labelled
 
 
-def _claims(record, lines, *, url, owned, content_hash, method, reference):
-    labelled = _labelled(lines)
+def _claims(record, lines, *, url, owned, content_hash, method, reference, labelled=None):
+    if labelled is None:
+        labelled = _labelled(lines)
     if reference is None:
         prior = record.evidence.get("published_at")
         if prior and prior.status == STATUS.VERIFIED:
@@ -809,7 +933,7 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
     claims = []
     for label in labelled:
         role, raw, line, active_scope = label.role, label.raw, label.line, label.scope
-        if not raw:
+        if not raw or role == "requirements_declaration":
             continue
         raw = _calendar_text(raw)
         normal_status = STATUS.VERIFIED if owned else STATUS.PARTIAL
@@ -841,9 +965,36 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
                 "starts_at",
                 "deadline_at",
                 "deadline_mode",
+                "result_at",
+                "interview_starts_at",
+                "interview_ends_at",
+                "funding_type",
+                "support_purpose",
+                "support_amount",
+                "payment_cycle",
+                "overlap_policy",
+                "hourly_wage",
+                "work_hours",
+                "repayment_conditions",
+                "compensation",
+                "documents",
+                "headcount",
+                "fee",
+                "application_url",
+                "application_method",
+                "document_deadline",
+                "interview_at",
+                "activity_starts_at",
+                "activity_ends_at",
+                "support_starts_at",
+                "support_ends_at",
+                "payment_date",
+                "first_payday",
                 "eligibility",
                 "required_conditions",
                 "preferred_conditions",
+                "excluded_conditions",
+                "exception_conditions",
                 "required_rule",
             }:
                 encoded = json_text(
@@ -904,6 +1055,10 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
             "result_at",
             "published_at",
             "payment_date",
+            "document_deadline",
+            "interview_at",
+            "activity_starts_at",
+            "activity_ends_at",
             "first_payday",
         }:
             moments, is_range = _dates(raw, reference)
@@ -939,6 +1094,9 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
                     r"^" + DAY_OF_WEEK + r"\s*(?:까지|마감)", tail
                 ):
                     add_date("deadline_at", moments[0])
+            elif role == "interview_at" and is_range:
+                add_date("interview_starts_at", moments[0])
+                add_date("interview_ends_at", moments[-1])
             elif role == "support_window" and is_range:
                 add_date("support_starts_at", moments[0])
                 add_date("support_ends_at", moments[-1])
@@ -951,9 +1109,15 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference):
                 "starts_at",
                 "deadline_at",
                 "payment_date",
+                "document_deadline",
+                "interview_at",
+                "activity_starts_at",
+                "activity_ends_at",
                 "first_payday",
             }:
                 if role == "deadline_at" and is_range:
+                    if method == "numbered-text-excerpt":
+                        add_date("starts_at", moments[0])
                     add_date(role, moments[-1])
                 else:
                     for moment in moments:
@@ -1178,7 +1342,9 @@ def _apply(record, claims):
         rules = [condition_rule(item.value) for item in mandatory_fields]
         if excluded := fields.get("excluded_conditions"):
             mandatory_fields.append(excluded)
-            rules.append({"operator": "not", "conditions": [condition_rule(excluded.value)]})
+            rules.append(exclusion_rule(excluded.value))
+        # The old tree belongs to the previous set of mandatory evidence.
+        fields.pop("required_rule", None)
         tree = json_text(conjunction(rules))
         if (
             len(tree) <= 1000
@@ -1186,10 +1352,11 @@ def _apply(record, claims):
             and len({(item.url, item.content_sha256) for item in mandatory_fields}) == 1
         ):
             quote = "\n".join(dict.fromkeys(item.quote for item in mandatory_fields if item.quote))
-            if quote and len(quote) <= 1000:
+            if (
+                all(item.quote and item.content_sha256 for item in mandatory_fields)
+                and len(quote) <= 1000
+            ):
                 fields["required_rule"] = replace(condition, value=tree, quote=quote)
-        else:
-            fields.pop("required_rule", None)
     return replace(
         record,
         evidence=fields,
@@ -1222,6 +1389,79 @@ def _attachment_links(reader, record_url, rank):
         )
         links.setdefault(address, AttachmentLink(address, label[:200]))
     return tuple(links.values())[:30]
+
+
+def _attest_requirements(record, lines, url, sha):
+    """Accept a closed list only when the whole captured body has a narrow known shape."""
+    if not record.official_url or canonical_url(record.official_url) != canonical_url(url):
+        return record
+    fields = record.evidence
+    if any(
+        name.startswith(("attachment_", "application_scope_", "eligibility_excerpt_"))
+        or "_alternative_" in name
+        or name
+        in {"exception_conditions", "excluded_conditions", "overlap_policy", "detail_table_review"}
+        for name in fields
+    ):
+        return record
+    declaration = None
+    requirements = []
+    for line in lines:
+        role, value = _label(line.text)
+        if role == "requirements_declaration" and requirements and declaration is None:
+            declaration = (line, int(value))
+        elif role in {"eligibility", "required_conditions"} and value and declaration is None:
+            if role in requirements:
+                return record
+            requirements.append(role)
+        else:
+            # Unlabelled prose, an extra program, or a later potential restriction
+            # prevents a claim of completeness, even when one line calls the list closed.
+            return record
+    if not declaration:
+        return record
+    rule = fields.get("required_rule")
+    required = [fields.get(name) for name in (*requirements, "title", "required_rule")]
+    if not all(
+        ev
+        and ev.quote
+        and ev.status == STATUS.VERIFIED
+        and ev.url == url
+        and ev.content_sha256 == sha
+        for ev in required
+    ):
+        return record
+    tree = json.loads(rule.value)
+    nodes = tree["conditions"] if tree.get("operator") == "all" else [tree]
+    if len(nodes) != declaration[1] or len({json_text(node) for node in nodes}) != len(nodes):
+        return record
+    context = {
+        "age": ("as_of",),
+        "residency_months": ("as_of", "region"),
+        "gpa": ("scale", "period"),
+        "aid_bracket": ("term",),
+        "prior_award": ("term",),
+        "prior_award_type": ("term",),
+    }
+    for node in nodes:
+        kind = node.get("kind")
+        if kind in (None, "unparsed") or not all(key in node for key in context.get(kind, ())):
+            return record
+    line, count = declaration
+    attestation = Evidence(
+        str(count),
+        url,
+        line.locator,
+        "detail-exhaustive-statement",
+        STATUS.VERIFIED,
+        quote=line.text,
+        content_sha256=sha,
+    )
+    return replace(
+        record,
+        requirements_complete=True,
+        evidence=fields | {"requirements_attestation": attestation},
+    )
 
 
 def extract_detail(
@@ -1262,7 +1502,7 @@ def extract_detail(
         rank = 4 if body_selector else max((r for r, _ in reader.lines), default=0)
         if reader.regions[rank] > 1:
             return DetailResult(record, False, False, warnings=("DETAIL_BODY_AMBIGUOUS",))
-        title_keys = {_key(title) for title in reader.titles}
+        title_keys = {_key(title) for title in reader.titles if _same_title(title, record.title)}
         lines = [
             line for r, line in reader.lines if r == rank and _key(line.text) not in title_keys
         ]
@@ -1285,16 +1525,45 @@ def extract_detail(
         return DetailResult(record, True, False, warnings=("DETAIL_BODY_MISSING",))
     owned = source.owns(url)
     sha = digest(raw)
-    claims = _claims(
-        record,
-        lines,
-        url=url,
-        owned=owned,
-        content_hash=sha,
-        method="detail-labelled-text",
-        reference=reference_date,
-    )
+    sections = numbered_sections(lines[0]) if mime == "text/plain" and len(lines) == 1 else None
+    if sections is None:
+        claims = _claims(
+            record,
+            lines,
+            url=url,
+            owned=owned,
+            content_hash=sha,
+            method="detail-labelled-text",
+            reference=reference_date,
+        )
+    else:
+        # Connector transcripts may lose line breaks. Preserve a bounded quote for
+        # each field and never mark these excerpts as independently verified.
+        labels = [_Label(item.role, item.raw, item.line, None) for item in sections]
+        claims = _claims(
+            record,
+            (),
+            url=url,
+            owned=False,
+            content_hash=sha,
+            method="numbered-text-excerpt",
+            reference=reference_date,
+            labelled=labels,
+        )
     fields = dict(record.evidence)
+    if fields.pop("requirements_attestation", None):
+        record = replace(record, requirements_complete=False)
+    unresolved_table = next((line for line in lines if line.review), None)
+    if unresolved_table:
+        fields["detail_table_review"] = Evidence(
+            "table_or_note_scope_unconfirmed",
+            url,
+            unresolved_table.locator[:160],
+            "detail-table-layout",
+            STATUS.PARTIAL,
+            quote=unresolved_table.text[:1000],
+            content_sha256=sha,
+        )
     fields["title"] = Evidence(
         record.title,
         url,
@@ -1316,7 +1585,32 @@ def extract_detail(
                 content_sha256=sha,
             )
     updated, warnings = _apply(replace(record, evidence=fields), claims)
+    if sections is not None:
+        # A bounded excerpt carries no assurance that other requirements are absent.
+        updated = replace(updated, requirements=record.requirements, requirements_complete=False)
+    if owned:
+        updated = _attest_requirements(updated, lines, url, sha)
+        updated = capture_excerpts(updated, lines, url, sha)
+    if unresolved_table:
+        updated = replace(updated, requirements_complete=False)
+        warnings = (*warnings, "DETAIL_TABLE_SCOPE_UNCONFIRMED")
     return DetailResult(updated, True, True, links, warnings)
+
+
+def _form_row(line: DocumentLine) -> bool:
+    if line.review or len(line.cells) != 2 or any(cell.span for cell in line.cells):
+        return False
+    label, value = line.cells
+    role, rest = _label(label.text)
+    if not role or rest or not value.text or _label(value.text)[0]:
+        return False
+    # Only adjacent leading columns can be treated as an unambiguous label/value form.
+    return bool(
+        re.fullmatch(r"A[1-9]\d*", label.address)
+        and value.address == "B" + label.address[1:]
+        or re.fullmatch(r"R[1-9]\d*C1", label.address)
+        and value.address == label.address[:-1] + "2"
+    )
 
 
 def extract_attachment(
@@ -1336,15 +1630,87 @@ def extract_attachment(
     owned = source.owns(url) and any(
         v.status == STATUS.VERIFIED and source.owns(v.url) for v in observed
     )
-    claims = _claims(
-        record,
-        document.lines,
-        url=url,
-        owned=owned,
-        content_hash=document.content_sha256,
-        method=f"attachment-{document.format}-text"
-        + (f"-{document.parser}" if document.parser else ""),
-        reference=reference_date,
+    method = f"attachment-{document.format}-text" + (
+        f"-{document.parser}" if document.parser else ""
     )
+    claims = []
+
+    def collect(lines):
+        claims.extend(
+            _claims(
+                record,
+                lines,
+                url=url,
+                owned=owned,
+                content_hash=document.content_sha256,
+                method=method,
+                reference=reference_date,
+            )
+        )
+
+    table_lines = [line for line in document.lines if line.table or line.review]
+    pending = None
+    if not table_lines:
+        collect(document.lines)
+    else:
+        # A self-contained two-column form is the only table we lift to the whole notice.
+        # Labels at the end of a row must never consume a value from the next row.
+        whole_form = (
+            len(table_lines) == len(document.lines)
+            and len({line.table for line in table_lines}) == 1
+            and all(_form_row(line) for line in table_lines)
+        )
+        paragraph_run = []
+        for line in document.lines:
+            if not (line.table or line.review):
+                paragraph_run.append(line)
+                continue
+            if paragraph_run:
+                collect(paragraph_run)
+                paragraph_run = []
+            if whole_form:
+                pair = ",".join(cell.address for cell in line.cells)
+                collect([DocumentLine(f"{line.locator} [{pair}]", line.text)])
+            elif pending is None:
+                pending = line
+        if paragraph_run:
+            collect(paragraph_run)
     updated, warnings = _apply(record, claims)
+    if owned:
+        updated = capture_excerpts(updated, document.lines, url, document.content_sha256)
+        fields = dict(updated.evidence)
+        title = record.evidence.get("title")
+        if (
+            title
+            and title.status == STATUS.VERIFIED
+            and title.content_sha256
+            and any(
+                link.status == STATUS.VERIFIED
+                and link.url == title.url
+                and link.content_sha256 == title.content_sha256
+                for link in observed
+            )
+        ):
+            fields["attachment_capture_" + digest(url)[:16]] = Evidence(
+                title.content_sha256,
+                url,
+                "linked attachment document",
+                "linked-attachment-version",
+                STATUS.VERIFIED,
+                content_sha256=document.content_sha256,
+            )
+        updated = replace(updated, evidence=fields)
+    if pending is not None:
+        fields = dict(updated.evidence)
+        fields["attachment_table_review"] = Evidence(
+            "table_or_note_scope_unconfirmed",
+            url,
+            pending.locator[:160],
+            method,
+            STATUS.PARTIAL,
+            quote=pending.text[:1000],
+            content_sha256=document.content_sha256,
+        )
+        updated = replace(updated, evidence=fields, requirements_complete=False)
+        warnings = (*warnings, "ATTACHMENT_SCOPE_UNCONFIRMED")
     return DetailResult(updated, True, True, warnings=warnings)

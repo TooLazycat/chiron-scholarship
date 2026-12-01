@@ -1,6 +1,8 @@
 # PROJECT CHIRON
 
-**v0.3.0rc2 | Local-first Career Intelligence**
+**v0.3.0rc3 개발 후보 | Eligibility & Recommendation Intelligence**
+
+현재 GitHub에서 내려받을 수 있는 사전 릴리스는 v0.3.0rc2입니다. 이 브랜치에서 자격 판정과 장학금 추천을 시험하려면 팀에서 제공한 rc3 ZIP과 SHA-256을 사용하세요. [개발 범위와 검증](docs/RELEASE-0.3.0rc3.md)
 
 Autonomous Career Intelligence System
 

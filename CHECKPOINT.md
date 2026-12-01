@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## v0.3.0rc3 로컬 작업
+
+개발 브랜치는 `develop/eligibility-recommendation`입니다. 이전 릴리스 태그의 소스는 `3a542a6`이고 게시 검증까지 합친 출발점은 `0cf8cb8`입니다. 원격에 공개된 설치 버전은 rc2입니다. rc3의 입력 지문, 시험 결과 및 미실행 항목은 [후보 검증 기록](verification/v030rc3/README.md)에 모읍니다. 독립 정답 20건은 팀원이 보관합니다.
+
 현재 설치 통합은 [v0.3.0rc2 릴리스](docs/RELEASE-0.3.0rc2.md)와 [설치 절차](docs/AGENT-INSTALL.md)에서 이어갑니다. 이전 v0.3.0rc1의 제품 커밋은 `6ac0df6`, 검증 기록 커밋은 `fa735cc`입니다. [rc1 원본](verification/v030rc1/README.md)
 
 v0.2.2rc2 실장비 검증의 고정 소스는 `0c9a6a15eb250beec8d815efc9e9e1ddac21fd3b`입니다. GitHub의 개발 이력에는 이 커밋과 그 뒤의 문서 및 시험 기록이 함께 있습니다. 장비 결과를 비교할 때는 이 커밋과 ZIP의 SHA-256을 맞추세요. [키트 해시와 M1 측정](verification/rc2/README.md), [Windows 데스크톱의 다음 시험](docs/DEVICE-VERIFICATION.md)
@@ -27,3 +31,18 @@ python benchmarks/fieldwork/replay.py --include-legacy --data-dir data/public-sa
 python run_chiron.py --data-dir data/public-sample search --keyword 장학 --limit 5
 python -m unittest discover -s tests -t .
 ```
+
+### v0.3.0rc3 단계별 재개 위치
+
+| 단계 | 보존한 결과와 남은 일 |
+| --- | --- |
+| 0 기준선 | rc2 태그 전체 시험과 공고 ID/URL 218쌍 지문 확보 |
+| 1 후보와 순위 | DB 후보 6개부터 관련도 0점 장학금 1개의 MCP 반환까지 추적. 신규 정답 순위 평가는 대기 |
+| 2 의미와 시간 | 20개 조건, 7개 시간 역할, 프로그램별 범위와 표의 근거 시험 |
+| 3 보완 추출 | 명시적 MCP 읽기와 로컬 승인 저장, 문서 변경 시 이전 제안 거절 |
+| 4 평가 | 합성 개발 비교와 팀 보관 독립 평가 분리. 같은 입력 바이트로 예측과 SHA-256 생성 |
+| 5 공고 확보 | 공고 33건의 수동 검토와 실제 본문 11건의 자동 판독을 별도 기록. 내장 직접 HTTPS는 실패 |
+| 6 사용자 흐름 | 합성 프로필의 자격 확인, 서류, 지원서, 준비 일정, 클라이언트 권한 시험 |
+| 7 패키징 | 로컬 후보와 배포용 합성 표본, 정확한 제품 커밋을 사용하는 장비별 검증 |
+
+[버전별 증거와 검증 상태](verification/v030rc3/README.md)

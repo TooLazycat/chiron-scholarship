@@ -1,0 +1,207 @@
+{
+  "partition": "synthetic",
+  "profiles": {
+    "academic": {
+      "year": 2,
+      "enrollment": "enrolled",
+      "major": "환경공학과",
+      "institution": "가상대학교",
+      "institution_id": "synthetic:college",
+      "campus": "동부캠퍼스",
+      "financial_context": {
+        "gpa": {
+          "previous_term": {
+            "value": "3.2",
+            "scale": "4.5"
+          }
+        },
+        "credits": {
+          "previous_term": 13,
+          "cumulative": 60
+        },
+        "aid_bracket": {
+          "value": 6,
+          "term": "2030-2"
+        },
+        "residence": {
+          "region": "가상시",
+          "since": "2028-12-03",
+          "basis": "resident_registration"
+        },
+        "age_at_date": {
+          "value": 21,
+          "as_of": "2030-03-01"
+        },
+        "multichild": false
+      }
+    },
+    "graduating": {
+      "year": 2,
+      "enrollment": "expected_graduate",
+      "major": "환경공학과",
+      "institution": "가상대학교",
+      "institution_id": "synthetic:college",
+      "campus": "동부캠퍼스",
+      "financial_context": {
+        "gpa": {
+          "previous_term": {
+            "value": "3.2",
+            "scale": "4.5"
+          }
+        },
+        "credits": {
+          "previous_term": 13,
+          "cumulative": 60
+        },
+        "aid_bracket": {
+          "value": 6,
+          "term": "2030-2"
+        },
+        "residence": {
+          "region": "가상시",
+          "since": "2028-12-03",
+          "basis": "resident_registration"
+        },
+        "age_at_date": {
+          "value": 21,
+          "as_of": "2030-03-01"
+        },
+        "multichild": false
+      }
+    },
+    "previous_credits_only": {
+      "financial_context": {
+        "credits": {
+          "previous_term": 70
+        }
+      }
+    },
+    "without_campus": {
+      "enrollment": "enrolled",
+      "major": "환경공학과",
+      "institution": "가상대학교"
+    }
+  },
+  "cases": [
+    {
+      "id": "credits_applicant",
+      "clause": "직전 학기 12학점 이상 이수자",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "academic_periods",
+      "clause": "직전 학기 평점 3.0 이상(4.5 만점)이며 누적 이수학점 65학점 이상",
+      "profile": "academic",
+      "expected": "unmet"
+    },
+    {
+      "id": "academic_no_scale",
+      "clause": "직전 학기 GPA 3.0 이상이며 5구간 이하인 학생",
+      "profile": "academic",
+      "expected": "unknown"
+    },
+    {
+      "id": "short_or",
+      "clause": "8구간 이하 또는 다자녀 가구",
+      "profile": "academic",
+      "expected": "unknown"
+    },
+    {
+      "id": "explicit_bracket_term",
+      "clause": "2030년 2학기 학자금 지원구간 7구간 이하",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "aid_wrong_term",
+      "clause": "2031년 1학기 학자금 지원구간 7구간 이하",
+      "profile": "academic",
+      "expected": "unknown"
+    },
+    {
+      "id": "group_connective",
+      "clause": "재학생 또는 휴학생",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "school_campus_major",
+      "clause": "가상대학교 동부캠퍼스 환경공학과 재학생",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "different_campus",
+      "clause": "가상대학교 서부캠퍼스 환경공학과 재학생",
+      "profile": "academic",
+      "expected": "unmet"
+    },
+    {
+      "id": "postfix_exclusion",
+      "clause": "재학생 중 환경공학과 제외",
+      "profile": "academic",
+      "expected": "unmet"
+    },
+    {
+      "id": "age_cutoff",
+      "clause": "2030년 3월 1일 기준 만 19세 이상 24세 이하",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "no_age_cutoff",
+      "clause": "만 24세 이하",
+      "profile": "academic",
+      "expected": "unknown"
+    },
+    {
+      "id": "residence_anniversary",
+      "clause": "2029년 12월 2일 기준 가상시에 주민등록을 두고 1년 이상 거주한 학생",
+      "profile": "academic",
+      "expected": "unmet"
+    },
+    {
+      "id": "residence_anniversary_met",
+      "clause": "2029년 12월 3일 기준 가상시에 주민등록을 두고 1년 이상 거주한 학생",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "exception_mixed",
+      "clause": "졸업예정자는 제외하되 특정 학기에 한하여 허용",
+      "profile": "graduating",
+      "expected": "unknown"
+    },
+    {
+      "id": "mixed_scope",
+      "clause": "재학생 및 휴학생 또는 수료생",
+      "profile": "academic",
+      "expected": "unknown"
+    },
+    {
+      "id": "academic_wrong_period",
+      "clause": "누적 이수 학점 65학점 이상",
+      "profile": "previous_credits_only",
+      "expected": "unknown"
+    },
+    {
+      "id": "negative_group",
+      "clause": "재학생 및 (휴학생 제외 또는 다자녀 가구)",
+      "profile": "academic",
+      "expected": "met"
+    },
+    {
+      "id": "negative_award_evidence_absent",
+      "clause": "다른 생활비 장학금을 받는 학생 제외",
+      "profile": "academic",
+      "expected": "unknown"
+    },
+    {
+      "id": "campus_unknown",
+      "clause": "가상대학교 동부캠퍼스 환경공학과 재학생",
+      "profile": "without_campus",
+      "expected": "unknown"
+    }
+  ]
+}

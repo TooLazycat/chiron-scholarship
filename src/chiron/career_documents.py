@@ -28,20 +28,44 @@ _EDUCATION_LABELS = {
     "graduate": ("대학원", "graduate student"),
 }
 _TEAM_SUBJECT = re.compile(r"(?:팀(?:이|은|의|\s+전체)|\bthe team\b|\bour team\b)", re.I)
+_SENTENCE_BREAK = re.compile(r"\n|(?<=[.!?。！？])[ \t]+")
+_QUANTITY = re.compile(
+    r"[+-]?\d+(?:[.,]\d+)*(?:[ \t]*(?:%p|%|퍼센트포인트|퍼센트|만원|억원|천원|원|학점|점|건|명|개|개월|년|배|시간|회))?",
+    re.I,
+)
 
 
 def _normalized(text: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
+def _whole_quantities(text: str, start: int, end: int) -> bool:
+    if not any(ch.isdigit() for ch in text[start:end]):
+        return True
+    return all(
+        not (match.start() < start < match.end() or match.start() < end < match.end())
+        for match in _QUANTITY.finditer(text)
+    )
+
+
 def _literal_in(value: str, quote: str) -> bool:
-    needle = _normalized(value)
-    pattern = re.escape(needle)
-    if needle[0].isdigit():
-        pattern = r"(?<!\d)" + pattern
-    if needle[-1].isdigit():
-        pattern += r"(?!\d)"
-    return bool(re.search(pattern, _normalized(quote)))
+    text = _normalized(quote)
+    return any(
+        _whole_quantities(text, match.start(), match.end())
+        for match in re.finditer(re.escape(_normalized(value)), text)
+    )
+
+
+def _sentence_context(source: str, start: int, end: int) -> str:
+    left = 0
+    right = len(source)
+    for separator in _SENTENCE_BREAK.finditer(source):
+        if separator.end() <= start:
+            left = separator.end()
+        elif separator.start() >= end:
+            right = separator.start()
+            break
+    return source[left:right]
 
 
 def _supported(field: str, value, quote: str) -> bool:
@@ -50,8 +74,6 @@ def _supported(field: str, value, quote: str) -> bool:
     if field in {"enrollment", "education_level"} and isinstance(value, str):
         labels = _ENROLLMENT_LABELS if field == "enrollment" else _EDUCATION_LABELS
         return any(_literal_in(label, quote) for label in labels.get(value, ()))
-    if field == "individual_result" and _TEAM_SUBJECT.search(_normalized(quote)):
-        return False
     values = value if isinstance(value, list) else [value]
     return 0 < len(values) <= 30 and all(
         isinstance(item, str) and item.strip() and _literal_in(item, quote) for item in values
@@ -67,10 +89,22 @@ def _checked_facts(facts: dict, source: str) -> tuple[dict, dict]:
             raise ValueError("Each fact needs a value and an exact quote")
         quote = cleaned(fact["quote"], 1600)
         offset = source.find(quote)
-        if offset < 0 or not _supported(field, fact["value"], quote):
+        end = offset + len(quote)
+        if (
+            offset < 0
+            or not _whole_quantities(source, offset, end)
+            or not _supported(field, fact["value"], quote)
+        ):
             raise ValueError("A fact or its quote could not be traced to the supplied text")
+        if field in {"action", "individual_result"} and (
+            source.find(quote, offset + 1) >= 0
+            or _TEAM_SUBJECT.search(_normalized(_sentence_context(source, offset, end)))
+        ):
+            raise ValueError(
+                "Individual attribution could not be traced to a unique source sentence"
+            )
         fields[field] = fact["value"]
-        evidence[field] = {"quote": quote, "start": offset, "end": offset + len(quote)}
+        evidence[field] = {"quote": quote, "start": offset, "end": end}
     return fields, evidence
 
 
