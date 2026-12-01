@@ -1,5 +1,9 @@
 # 운영체제와 AI 클라이언트 검증
 
+## rc6 고정 소스의 장비별 상태
+
+제품 `5f52167`의 M1 실측은 회귀 538개 통과, 다른 OS 전용 2개 생략, 공고 ID와 URL 218/218쌍 보존, REST 3/3, stdio와 Streamable HTTP 각각 7/7이다. Codex에서 직접 RPC를 호출한 L3는 통과했다. 네이티브 모델의 자연어 선택 L4, Ryzen과 PS63 Windows, PS63의 Ubuntu VM은 대기 중이다. [Mac 실측](../verification/v030rc6/mac-device.json), [rc6 장비별 요청과 명령](DEVICE-VERIFICATION.md)
+
 ## rc4 고정 소스의 장비별 결과
 
 MacBook Air M1에서 설치, REST 3개 경로, stdio와 Streamable HTTP 각각 7개 공개 도구, Codex CLI 실제 호출을 다시 확인했다. Windows 데스크톱, MSI PS63 및 Ubuntu VM은 실행 대기다. Antigravity의 도구 열람과 Work 터미널 중계는 9개 네이티브 조합 밖에 기록한다. [네이티브 매트릭스](../verification/rc4-quality/native-matrix.json), [실장비 다시 실행하기](DEVICE-VERIFICATION.md)

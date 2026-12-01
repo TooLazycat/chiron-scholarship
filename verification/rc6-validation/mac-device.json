@@ -1,0 +1,206 @@
+{
+  "schema": "chiron.device/3",
+  "role": "mac",
+  "commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "started_at": "2026-12-01T16:15:14+00:00",
+  "status": "PARTIAL",
+  "host": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "os_version": "27.2.1",
+    "os_matches": true,
+    "hardware_match": "MATCH",
+    "kind": "macos_native"
+  },
+  "inputs": {
+    "benchmarks/hardening_022/panel.json": "6d614223a358f8cdc7ac858363c9eba8e3e59d68c3584beb8b38d39a810db678",
+    "benchmarks/hardening_022/regression.json": "5a018819e491f03b3fe5078f37c7fd314a84d8ef6b4c5ff900e2cdac4e7b69c8",
+    "benchmarks/hardening_022/field_excerpts.json": "44860af3660814d6b39953b5598b50081cb1e534c61ccd68800bff167d235a40",
+    "benchmarks/operational/university_holdout.json": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+    "benchmarks/compatibility/public_identity_218.json": "73b331119c43d615025c455785d818ec8a2857c0e71aa88ad966a1b88cbbdcc6"
+  },
+  "stages": {
+    "install": {
+      "profile": "mcp",
+      "version": "0.3.0rc6",
+      "sha256": "592c67d0a2b88b98652a79ed8c91cc8d81489e3c37d4fe6150650acab6742788",
+      "offline": true,
+      "status": "PASSED",
+      "clean_temp_prefix": true,
+      "lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+      "seconds": 10.775
+    },
+    "sample": {
+      "status": "PASSED",
+      "records": 218,
+      "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "data_source": "stored_qa_snapshot",
+      "seconds": 0.031
+    },
+    "stdio": {
+      "status": "PASSED",
+      "transport": "stdio",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "sessions": 2,
+      "protocol": "2025-11-25",
+      "sample_records": 218,
+      "same_id_on_reconnect": true,
+      "mcp_sdk": "1.30.0",
+      "data_source": "stored_qa_snapshot",
+      "seconds": 1.936
+    },
+    "rest": {
+      "status": "PASSED",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "matched": true
+        },
+        "search": {
+          "http_status": 200,
+          "matched": true
+        },
+        "live_detail_id": {
+          "http_status": 200,
+          "matched": true
+        }
+      },
+      "data_source": "stored_qa_snapshot",
+      "seconds": 0.361
+    },
+    "http": {
+      "status": "PASSED",
+      "transport": "tcp_loopback",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "sessions": 2,
+      "protocol": "2025-11-25",
+      "sample_records": 218,
+      "same_id_on_reconnect": true,
+      "data_source": "stored_qa_snapshot",
+      "seconds": 0.884
+    },
+    "regression_suite": {
+      "status": "PASSED",
+      "ran": 540,
+      "passed": 538,
+      "skipped": 2,
+      "failures": [],
+      "unexpected_skips": [],
+      "seconds": 61.094
+    },
+    "registered_pilot": {
+      "status": "BLOCKED",
+      "mode": "direct_https",
+      "cohort": "previously_registered",
+      "source_id": "snu-sees-notices",
+      "official_board": "https://sees.snu.ac.kr/community/notice?page=0",
+      "observed_at": "2026-12-01T16:16:40.046139+00:00",
+      "stages": {
+        "dns": {
+          "status": "FAILED"
+        },
+        "tls": {
+          "status": "NOT_VERIFIED"
+        },
+        "robots": {
+          "status": "ROBOTS_UNVERIFIED",
+          "resource_decisions": [
+            {
+              "stage": "listing",
+              "code": "ROBOTS_UNVERIFIED",
+              "cause": "DNS_ERROR"
+            }
+          ]
+        },
+        "listing": {
+          "status": "UNVERIFIED",
+          "rows": null
+        },
+        "pagination": {
+          "status": "UNVERIFIED",
+          "pages": []
+        },
+        "detail": {
+          "status": "UNVERIFIED",
+          "attempted": 0,
+          "verified_ids": []
+        },
+        "attachment": {
+          "status": "NOT_TESTED",
+          "discovered": 0,
+          "attempted": 0,
+          "parsed": 0
+        },
+        "field_extraction": {
+          "status": "NOT_TESTED",
+          "fields_by_id": {},
+          "verified_same_record_ids": []
+        },
+        "sqlite": {
+          "status": "NO_VERIFIED_DETAIL",
+          "verified_records": 0
+        },
+        "mcp_stdio": {
+          "status": "NOT_ATTEMPTED"
+        }
+      },
+      "first_failure": {
+        "stage": "listing",
+        "code": "ROBOTS_UNVERIFIED",
+        "resource": "513cb7690185618edf5d6a75",
+        "cause": "DNS_ERROR"
+      },
+      "failures": [
+        {
+          "stage": "listing",
+          "code": "ROBOTS_UNVERIFIED",
+          "resource": "513cb7690185618edf5d6a75",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "transport_events": [
+        {
+          "stage": "robots",
+          "host": "sees.snu.ac.kr",
+          "resource_sha256": "59eac668a460f0289e977f46b4b6345b6304ea773f4b82cf151c871fd5da88bc",
+          "code": "DNS_ERROR",
+          "elapsed_ms": 1.02
+        }
+      ],
+      "requests": 1,
+      "scope": {
+        "boards": 1,
+        "max_pages": 2,
+        "max_details": 3,
+        "max_attachments": 2
+      },
+      "seconds": 0.192
+    }
+  },
+  "quality_tools": {
+    "verify_device.py": "bc449560bb571b8580b6aaed6c6cf89ff98cfd3c29f24d1d3595d846f90f8854",
+    "rc4_collection_probe.py": "6d700dd9d59d02a639558cc312716a78d181a9a29470d045262a0766eea3b6d3"
+  },
+  "python_abi": "cpython-314",
+  "expansion_requested": false,
+  "package_input": "recorded_qa_wheel",
+  "finished_at": "2026-12-01T16:16:40+00:00"
+}

@@ -21,6 +21,10 @@ AI에 “서울대 지구환경과학부 출처에서 장학 공고를 찾아 �
 
 서울대 게시판의 동봉 규칙은 과거에 서로 다른 두 목록에서 검사했습니다. 작업본의 전송 시도와 설치본 비교 결과를 함께 확인할 수 있습니다. [규칙 검증 기록](../verification/snu_validated_rule.json), [공개 설치본 갱신 시험](../verification/v030rc4/public-refresh.json)
 
+## rc6 직접 수집과 기존 자료 재생
+
+Windows 데스크톱에서는 고정 rc6 제품으로 등록된 공식 게시판 한 곳부터 조회한다. 목록이나 상세에 도달하지 못하면 처음 멈춘 단계와 조회 범위를 기록한다. 공개 DB의 218건, MCP의 저장 응답, 보관 HTML을 재생한 결과는 직접 HTTPS 수집 건수에서 제외한다. [실장비 명령과 결과 형식](DEVICE-VERIFICATION.md), [Mac에서 DNS가 막힌 기록](../verification/v030rc6/public-refresh.json)
+
 ## rc4 장비별 검증
 
 [실장비 검증](DEVICE-VERIFICATION.md)의 `run-rc4`는 등록된 공식 게시판 한 곳의 두 목록 페이지, 상세 본문, 필드 근거, SQLite 및 실제 stdio 조회를 측정한다. Windows 데스크톱에서 `--expand`를 지정하면 이 시험을 모두 통과한 경우에만 기존 대학과 신규 대학 패널을 실행한다.

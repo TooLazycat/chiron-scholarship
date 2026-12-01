@@ -6,6 +6,8 @@
 
 에이전트는 공식 GitHub Releases에서 게시된 정식판을 먼저 조회합니다. 제공되는 것이 사전 릴리스뿐이면 해당 표시, 버전과 검증 상태를 알려 줍니다. 릴리스의 태그를 새 폴더에 받아 그 버전의 `scripts/fetch_release.py`로 ZIP과 파일 지문, ZIP이 가리키는 Git 커밋을 확인합니다. 검증한 ZIP으로 같은 prefix에서 update를 미리 보고 실행한 뒤 doctor, 실제 공고 조회와 데이터 보존을 확인합니다. 개인 데이터 이관이 필요하면 기존 백업 및 소유자 승인 절차를 따릅니다. 기본 설치는 저장소 main을 주기적으로 내려받거나 설치된 사용자를 다른 후보로 강제 전환하지 않습니다. [공식 릴리스 목록](https://github.com/jhchoi0309/Project-CHIRON/releases)
 
+현재 게시된 버전은 `v0.3.0rc2`입니다. rc6의 기능 동결과 검증 도구 병합 이후에도 일반 업데이트 대상은 rc2입니다. [공개 상태 및 후보별 설치 기준](RC6-PRERELEASE.md)
+
 
 설치에 사용한 `scripts/install.py`와 같은 `--prefix`를 사용하세요. Windows에서는 아래 `python`을 `py -3`으로 바꿀 수 있습니다. 새 릴리스는 팀에서 승인한 배포 경로나 기존 권한이 있는 Git 저장소에서 받습니다.
 
