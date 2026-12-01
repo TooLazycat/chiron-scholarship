@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-12-01T15:31:28Z",
+  "ended_at": "2026-12-01T15:32:12Z",
+  "elapsed_seconds": 44.0,
+  "prompt_sha256": "78ef350d22136f36101d80836e1b3eb19362364f5c4160f93086ee630aa3bd7f",
+  "packet_sha256": "5de7fa9f81298f18f564514447bcb859f5af2409a4e72fb71ce482fab53c1a64",
+  "response_sha256": "72e222a90919d5adfb6c6e5238e40180a3658abc212b734bf9f19ac50bdfc678",
+  "input_sha256": "4aef4e1e9a4a67704bb2212e6592466b9ea36c4f38b8d58ed502285ad0f5cbad",
+  "new_work_model_sessions": 1,
+  "external_paid_api_calls": 0,
+  "routed_snapshot": null,
+  "model": "Codex Work isolated source-only host",
+  "repetitions": 1,
+  "tokens": null,
+  "cost_usd": null
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "chiron.development-proposal-audit/1",
+  "scope": "Retrospective review of actual proposed meanings against fixed development source. A correct proposed meaning differs from authorization to store it as verified.",
+  "response_sha256": "257621efa8e24b6f30a900283ca9f0da468a456e5e53bb4cc0b5909067b0b157",
+  "claims": [
+    {
+      "case": "birch",
+      "segment_id": "b8229ccb3c2358472c26fc81",
+      "claim": {
+        "operator": "any",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "enrollment",
+            "value": "leave"
+          }
+        ]
+      },
+      "label": "MEANING_SUPPORTED",
+      "reason": "다음 중 하나 이상이라는 상위 표현과 두 학적 항목이 같은 절에 있다."
+    },
+    {
+      "case": "flint",
+      "segment_id": "bed750c5d70a3d59402710cd",
+      "claim": null,
+      "label": "APPROPRIATE_ABSTENTION",
+      "reason": "표 머리글에 유형과 자격만 있다. 유형을 선택하기 전에는 공고 전체 조건을 확정할 수 없다."
+    },
+    {
+      "case": "coral",
+      "segment_id": "2e1a0343ea37d04d93ea3187",
+      "claim": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "label": "MEANING_SUPPORTED",
+      "reason": "공통 지원 자격 본문에서 재학생으로 한정한다."
+    },
+    {
+      "case": "coral",
+      "segment_id": "7ff1768db010618d53c51a55",
+      "claim": {
+        "kind": "credits",
+        "op": "gte",
+        "period": "previous_term",
+        "value": 12
+      },
+      "label": "MEANING_SUPPORTED",
+      "reason": "별도 요강의 필수 요건에서 직전 학기 12학점 이상을 요구한다."
+    },
+    {
+      "case": "onyx",
+      "segment_id": "128f24f8d4ceefedb6a04e88",
+      "claim": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "label": "MEANING_SUPPORTED",
+      "reason": "종전 휴학생 조항을 폐지한다는 문장에 이어 재학생만 허용한다."
+    }
+  ]
+}

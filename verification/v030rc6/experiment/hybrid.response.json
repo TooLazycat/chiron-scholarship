@@ -1,0 +1,97 @@
+{
+  "new:birch": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "d1d0e006900eba03d62221e87bad63fb",
+    "official_url": "https://example.edu/rc6/birch",
+    "task_sha256": "e7c0364c766c5b863125df40339b54f47b35bd8224f438cf8bdd3055bf8d3f11",
+    "claims": [
+      {
+        "segment_id": "b8229ccb3c2358472c26fc81",
+        "role": "required",
+        "program": null,
+        "locator": "HTML line 1",
+        "quote": "지원 자격 다음 중 하나 이상을 충족해야 합니다. 재학생 휴학생 추가 지원 요건이나 제외 사항은 없습니다.",
+        "rule": {
+          "operator": "any",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "new:flint": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "b9e7a0aef87217a9bb50ff5bdae10ea5",
+    "official_url": "https://example.edu/rc6/flint",
+    "task_sha256": "f02f7004f3b49d95e5b503139a49a679919c8f3c4d134a9ebf4faabaa27fc8fa",
+    "claims": [
+      {
+        "segment_id": "bed750c5d70a3d59402710cd",
+        "role": "context",
+        "program": null,
+        "locator": "HTML line 1 table 1 row 1",
+        "quote": "유형 자격",
+        "rule": null
+      }
+    ]
+  },
+  "new:coral": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "7fa6a88798b0140b00da621bf9fc7e90",
+    "official_url": "https://example.edu/rc6/coral",
+    "task_sha256": "bb440fb60c5ce927c043067bd22fcffeddca8a81022b43d088b2b7d90d8a0d49",
+    "claims": [
+      {
+        "segment_id": "2e1a0343ea37d04d93ea3187",
+        "role": "required",
+        "program": null,
+        "locator": "HTML line 1",
+        "quote": "공통 지원 자격 재학생 첨부 요강의 필수 요건도 모두 충족해야 합니다. 예외와 다른 조건은 없습니다. 공식 요강",
+        "rule": {
+          "kind": "enrollment",
+          "value": "enrolled"
+        }
+      },
+      {
+        "segment_id": "7ff1768db010618d53c51a55",
+        "role": "required",
+        "program": null,
+        "locator": "text line 2",
+        "quote": "필수 요건: 직전 학기 12학점 이상",
+        "rule": {
+          "kind": "credits",
+          "op": "gte",
+          "period": "previous_term",
+          "value": 12
+        }
+      }
+    ]
+  },
+  "new:onyx": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "18c32a16322c7eef58ab294800ec91ee",
+    "official_url": "https://example.edu/rc6/onyx",
+    "task_sha256": "7fcc4f2a195ad9447827b1dccc1d0bbb2fd7e7a4ce3b2cdbef01c15b4a082863",
+    "claims": [
+      {
+        "segment_id": "128f24f8d4ceefedb6a04e88",
+        "role": "required",
+        "program": null,
+        "locator": "text line 2",
+        "quote": "지원 자격(구 공고): 휴학생 최종 정정 사항: 종전 학적 요건을 폐지하고 재학생만 허용합니다. 정정 기준은 이 공고 전체에 적용되며 추가 조건은 없습니다.",
+        "rule": {
+          "kind": "enrollment",
+          "value": "enrolled"
+        }
+      }
+    ]
+  }
+}
