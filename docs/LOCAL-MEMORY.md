@@ -12,7 +12,7 @@
 
 ## 클라이언트에 권한 주기
 
-설치한 환경의 `chiron-core`로 실행합니다. macOS 기본 경로의 예시이며, Linux에서는 첫 줄을 `data="${XDG_DATA_HOME:-$HOME/.local/share}/chiron"`으로 바꿉니다.
+wheel을 가상환경에 설치했다면 그 환경의 `chiron-core`로 실행합니다. 설치 관리자로 설치했다면 설치 결과 JSON의 `python`을 사용해 각 줄의 `chiron-core`를 `"/설치 경로/venv/bin/python" -I -m chiron`으로 바꿉니다. 이 런처는 업데이트 뒤에도 같은 경로를 사용합니다. 아래는 macOS 기본 경로 예시이며, Linux에서는 첫 줄을 `data="${XDG_DATA_HOME:-$HOME/.local/share}/chiron"`으로 바꿉니다.
 
 ```sh
 data="$HOME/Library/Application Support/CHIRON"
@@ -24,7 +24,7 @@ chiron-core --data-dir "$data" local-client-grant antigravity read_only --token-
 chiron-core --data-dir "$data" local-client-config codex --token-file "$data/codex.token"
 ```
 
-Windows PowerShell에서 쓰는 명령입니다.
+Windows PowerShell에서 설치 관리자의 런처를 쓰려면 `& "$ChironPython" -I -m chiron`으로 시작합니다. `$ChironPython`에는 설치 결과 JSON의 `python` 경로를 지정합니다.
 
 ```powershell
 $data = Join-Path $env:LOCALAPPDATA 'CHIRON'

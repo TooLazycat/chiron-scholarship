@@ -24,15 +24,15 @@
 
 | 범위 | 판정 |
 | --- | --- |
-| MacBook Air M1의 기존 회귀와 추가 시험 | 개발 빌드 `2dff6e3`에서 전체 358개 중 356개 통과, 실패 0개. Windows DACL과 Linux 전용 검사 2개를 생략했습니다. |
+| MacBook Air M1의 기존 회귀와 추가 시험 | 깨끗한 후보 설치 환경에서 전체 358개 중 356개 통과, 실패 0개. Windows DACL과 Linux 전용 검사 2개를 생략했습니다. |
 | MCP stdio 세 클라이언트 세션 | `PASSED`. SDK 프로세스별 키로 문서 입력과 확인, 추천과 지원 상태, 권한 제한, 버전 충돌과 재시작을 시험했습니다. |
 | M1 로컬 REST와 Streamable HTTP | `PASSED`. 루프백의 실제 소켓에서 확인했습니다. |
 | 대학 원문 발췌 회귀 | 마감 정확 4/4, 제공 4/4. 자격 정확 3/3, 제공 3/4. 이미 개발에 사용한 다섯 대학 표본입니다. |
 | 새 장학금 원문 추출과 실제 자격 | `PARTIAL`. 공식 웹 관측값 4건과 합성 5건의 흐름을 확인했습니다. 독립 정답 20건은 아직 없습니다. |
-| 실제 AI 클라이언트 | 개발 빌드의 Mac Codex CLI 0.171.0 공개 도구 RPC는 L3 `PASSED`. 모델의 L4 호출은 미실행입니다. |
+| 실제 AI 클라이언트 | 후보의 Mac Codex CLI 0.171.0 공개 도구 RPC는 L3 `PASSED`. 모델의 L4 호출은 미실행입니다. |
 | 직접 HTTPS | `BLOCKED`. M1의 서울대 표본은 DNS와 robots 확인에서, 한국장학재단은 robots 확인에서 멈췄습니다. |
 | Claude Desktop 설치 UI | `BLOCKED`. 이 Mac의 4.29.0 앱이 로그인 완료를 요구합니다. MCPB 런처는 SDK로 따로 시험했습니다. |
 | 다른 OS와 상용 모델의 자연어 도구 선택 | `NOT_TESTED`. 승인된 운영체제 장비와 계정의 검증을 기다립니다. |
 | 카카오 빌더 | `NOT_TESTED`. 공식 빌더 공개 후 외부 MCP와 인증 범위를 확인합니다. |
 
-rc2 장비 설정, 수집 결과와 품질 목표를 보존합니다. [차이와 재현](../BENCHMARK.md), [장비 검증](DEVICE-VERIFICATION.md), [앱별 연결](NATIVE-AI-CONNECTION.md), [남은 검증](../KNOWN_ISSUES.md)
+rc2 장비 설정, 수집 결과와 품질 목표를 보존합니다. [후보의 실측 기록과 파일 해시](../verification/v030rc1/README.md), [차이와 재현](../BENCHMARK.md), [장비 검증](DEVICE-VERIFICATION.md), [앱별 연결](NATIVE-AI-CONNECTION.md), [남은 검증](../KNOWN_ISSUES.md)

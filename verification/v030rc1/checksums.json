@@ -1,0 +1,14 @@
+{
+  "commit": "6ac0df6c7726f175fae2bdb4c17f7b67c693d09e",
+  "version": "0.3.0rc1",
+  "files": {
+    "project_chiron-0.3.0rc1-py3-none-any.whl": {
+      "sha256": "577a93b70b2f8d859868f24932aff39f0b8bdcad5f41220f1d70ba973a1c6f12",
+      "bytes": 269379
+    },
+    "project-chiron-v0.3.0rc1.zip": {
+      "sha256": "e43bd6019f4f1c6e6840c5d31b4212e03fd75a22604ad708c4b1b35a1866700f",
+      "bytes": 10554554
+    }
+  }
+}
