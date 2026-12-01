@@ -6,6 +6,10 @@
 
 제품 후보는 `13a8d81`이다. 공식 알파 ZIP의 SHA-256은 `6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735`이다. [품질 검사, 장비와 독립 평가 인수인계](verification/v031/README.md)
 
+[PR #12](https://github.com/jhchoi0309/Project-CHIRON/pull/12)의 병합 커밋은 `10c349a`다. `v0.3.1`은 12월 2일 01:51 KST에 [GitHub Pre-release](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)로 공개됐다. [제품 태그 및 공개 파일 10개](verification/v031/github-publication.json)
+
+게시 후 검증 커밋 `14b3144`에서 공개 파일 10개 재다운로드, 실제 Codex 신규 설치와 업데이트, 새 에이전트의 4분 32초 설치를 확인했다. 이 기록을 올리는 [PR #13](https://github.com/jhchoi0309/Project-CHIRON/pull/13)에서 병합 결과를 확인할 수 있다. 다음 담당자는 [Windows 및 Ubuntu 장비](docs/DEVICE-VERIFICATION.md)와 [봉인된 독립 평가](benchmarks/scholarship/PUBLIC-ALPHA-INDEPENDENT.md)를 진행한다.
+
 ## rc6 동결 검증 인수인계
 
 제품은 `5f521673f6cac8a7c589b3e29e54101fb37fbc8b`, 준비 작업의 기준 main은 `b08e187`이다. 실장비 담당자는 격리 설치와 공식 게시판 수집을, 정답 담당자는 장학금 20건의 독립 채점을 맡는다. 둘 다 같은 제품을 사용한다. [검증 순서와 대기 항목](verification/rc6-validation/README.md)

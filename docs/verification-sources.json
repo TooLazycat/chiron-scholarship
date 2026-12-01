@@ -1,7 +1,7 @@
 {
   "evidence": "verification/v031",
   "development_deadline_evidence": "verification/v030rc4",
-  "publication": "verification/v030rc2/github-publication.json",
+  "publication": "verification/v031/github-publication.json",
   "engine_audit": "docs/modules/public-alpha-engine-audit.md",
   "engine_entry_points": {
     "M01": "src/chiron/collectors/discovery.py:discover_boards",

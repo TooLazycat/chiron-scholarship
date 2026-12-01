@@ -27,3 +27,10 @@
 `python benchmarks/operational/tls_environment.py`는 주소나 인증정보를 출력하지 않고 로컬 CA 개수, 호스트명 검증, 프록시 설정 여부를 알려 줍니다. `collector_trust_store_counts`를 봅니다. 설정한 `SSL_CERT_FILE`이나 `SSL_CERT_DIR`이 있다면 조직에서 받은 신뢰 파일 경로를 확인하세요. 이 진단은 외부 TLS 연결을 시도하지 않습니다. DNS, robots, 실제 상세와 첨부 결과는 [수집 검증](LIVE-COLLECTION.md)에 따로 기록합니다.
 
 GitHub 메타데이터 조회에서 인증서 검증이 실패하면 설치에 쓰는 Python이 해당 기기의 신뢰 인증서를 읽는지 확인하세요. 이번 Mac의 프록시 환경에서는 다운로드 명령 한 번에만 `SSL_CERT_FILE=/etc/ssl/cert.pem`을 지정해 시스템에 설치된 CA로 HTTPS를 검증했습니다. 다른 기기에서는 해당 운영체제나 조직이 관리하는 CA 경로를 사용하세요.
+
+공개 알파 익명 설치 시험에서 Python HTTPS 클라이언트가 인증서를 검증하지 못한 사례가 한 번 있었다. 이 Mac에서는 기존 프록시와 시스템 신뢰 저장소를 사용하는 curl로 공식 파일을 받을 수 있었다. 다음 명령은 신뢰한 `v0.3.1` 태그의 새 체크아웃에서 실행한다. 빈 다운로드 경로를 사용하고, 검증 결과의 제품 커밋이 `13a8d814a75d58b34c5c038f580eb86c543a6747`인지 확인한 뒤 설치한다. [공개 파일의 SHA-256](RELEASE-0.3.1.md), [실제 독립 설치](../verification/v031/blind-install.json)
+
+```sh
+curl --fail --location --proto '=https' --proto-redir '=https' --output project-chiron-v0.3.1.zip https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/project-chiron-v0.3.1.zip
+python3 scripts/verify_release.py project-chiron-v0.3.1.zip --sha256 6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735
+```

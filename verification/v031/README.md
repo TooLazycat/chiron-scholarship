@@ -31,3 +31,23 @@ rc6를 새로 설치하고 설치용 합성 공고 한 건만 두면 장학금 �
 4. 실제 앱과 허가된 계정에서 자연어 도구 선택을 측정하고, 빌더가 공개되면 공식 규격으로 Streamable HTTP 시연을 검증한다.
 
 [장비별 요청과 명령](../../docs/DEVICE-VERIFICATION.md), [팀 내부 키트의 무결성](device-kit.json), [장기 로드맵](../../ROADMAP.md)
+
+## GitHub 통합과 배포
+
+[PR #12](https://github.com/jhchoi0309/Project-CHIRON/pull/12)가 1차 검증 커밋 `9915c43`을 main `10c349a`에 통합했다. 제품 커밋 `13a8d81`로 만든 알파는 2026년 12월 2일 01:51:12 KST에 공개됐다. GitHub의 새 태그는 그 제품 커밋을 가리킨다. 기존 rc2 태그는 `3a542a6`에 남아 있다. 공개용 열 개 파일의 이름, 크기, SHA-256을 초안과 공개 상태에서 확인했다. [제품 및 검사 커밋의 품질 게이트](prepublication-integration.json), [GitHub 게시 기록](github-publication.json), [다운로드 페이지](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)
+
+공개 설치 ZIP은 9,577,386바이트다. 게시 후 열 개 파일 전체를 새로 내려받아 GitHub가 보고한 해시, 보관한 두 빌드와 대조했다. 설치 ZIP의 내부 파일 152개도 일치했다. [다운로드 파일, 바이트, 해시와 공개 주소](postpublication-distribution.json)
+
+제품 태그에서 실행한 설치 관리자가 같은 ZIP을 다시 내려받아 새 환경에 설치하는 데 9.444초가 걸렸다. 이는 다운로드 시간을 제외한 한 번의 측정이다. 두 스킬을 등록하고 로컬 진단을 통과했다. 다시 설치해도 설정이 동일했고 재시작한 Codex 프로세스가 한글 공고 검색, 상세, 근거에서 같은 합성 공고 ID를 읽었다. [공식 다운로드 경로 확인](published-downloads.json), [새 설치와 재시작](published-install.json)
+
+공개 rc2에서 게시한 v0.3.1로 기존 Codex 연결 하나만 업데이트하는 데 11.249초가 걸렸다. 기존 설정이 바이트 단위로 같았고 스킬 두 개, MCP 일곱 도구와 재접속을 확인했다. 별도 합성 개인 DB를 둔 업데이트는 11.324초가 걸렸고 설치 수명주기 31/31, 개인 기록과 권한 8/8 검사를 통과했다. [게시본으로 재실행한 업데이트](published-update.json)
+
+## 문서와 구조도
+
+기존 main과 비교한 Markdown 변경 수, 저장소 전체의 내부 링크, 설치 명령 예시와 구문 검사를 별도 파일로 남겼다. Mac에 PowerShell이 없어 해당 예시의 구문 검사는 Windows 실기로 넘겼다. [문서 검사 범위](documentation.json), [Mermaid 원본](../../docs/architecture/system.mmd), [SVG](../../docs/architecture/system.svg), [고해상도 PNG](../../docs/architecture/system.png)
+
+## 저장소 링크로 시작한 독립 설치
+
+사전 프로젝트 설명 없이 저장소 링크와 한국어 요청 한 문장을 받은 에이전트가 01:51:51부터 01:56:23 KST까지 4분 32초 만에 설치를 마쳤다. 기본 Python 3.15 대신 동봉 wheel을 쓸 수 있는 CPython 3.14.7을 골랐다. 이 익명 환경에서 Python의 TLS 인증서 검증은 실패했다. 시스템 인증서를 검증하는 curl로 공개 파일을 받고 태그의 검증기로 내부 152개 파일과 해시를 확인했다. Codex에서 두 스킬이 활성화됐고, 앱을 다시 시작해 공개 도구 7종을 총 14회 호출했다. 모델의 자연어 도구 선택은 시험하지 않았다. [독립 설치 원본](blind-install.json), [설치 문제 해결](../../docs/TROUBLESHOOTING.md)
+
+게시 후 검증 커밋은 `14b3144`다. 이 커밋에서 통합 시험 556개 중 554개가 통과하고 다른 OS 전용 2개를 생략했다. 제품과 검증 자료의 원격 병합 결과는 [PR #13](https://github.com/jhchoi0309/Project-CHIRON/pull/13)에서 확인할 수 있다.

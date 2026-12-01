@@ -1,0 +1,70 @@
+{
+  "base": "cc2b4fda073a9242999e139936ba585f33ad95ec",
+  "head": "9915c43b8566a0ea2755610c2abfd41aa20e9d73",
+  "tree": "3fbaf502fa2cc2d01a9a7804273c7d0db860b9b8",
+  "suite": {
+    "ok": true,
+    "ran": 556,
+    "passed": 554,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  },
+  "documents": 120,
+  "local_links": 1284,
+  "scanned_new_blobs": 96,
+  "ruff": "ruff 0.16.10",
+  "exact_committed_docs": {
+    "ok": true,
+    "documents": 120,
+    "local_links": 1282,
+    "example_script_paths": 90,
+    "installer_command_examples": 67,
+    "code_blocks": [
+      {
+        "language": "json",
+        "check": "syntax_checked",
+        "count": 5
+      },
+      {
+        "language": "powershell",
+        "check": "interpreter_unavailable",
+        "count": 14
+      },
+      {
+        "language": "python",
+        "check": "syntax_checked",
+        "count": 1
+      },
+      {
+        "language": "sh",
+        "check": "syntax_checked",
+        "count": 116
+      },
+      {
+        "language": "shell",
+        "check": "syntax_checked",
+        "count": 2
+      },
+      {
+        "language": "text",
+        "check": "display_only",
+        "count": 7
+      }
+    ]
+  },
+  "note": "A concurrent two-link documentation addition was separately preserved for the publication report. exact_committed_docs is a separate rerun on the clean PR head.",
+  "pr": 12,
+  "merge_commit": "10c349a4b6ae15d1e67047563303a8cd1da6ec52"
+}
