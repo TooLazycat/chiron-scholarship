@@ -1,0 +1,27 @@
+{
+  "schema": "chiron.alternative-client-preflight/1",
+  "observed_at": "2026-12-01T16:44:17.211354+00:00",
+  "product_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "platform": "macOS arm64",
+  "binary": "1.4.12",
+  "plugin_sha256": "5ef3e26655602aee45520b1817499c36664acb2f94933650820519a865e72945",
+  "profiles": "isolated temporary home",
+  "registered_public_servers": [
+    "chiron"
+  ],
+  "native_rpc_calls": 0,
+  "model_turns": 0,
+  "strict_validation": "PASSED",
+  "package_install": "PASSED",
+  "fresh_process_listing": "PASSED",
+  "l3": "NOT_TESTED",
+  "l4": "NOT_TESTED",
+  "approved_test_account": "NOT_PROVIDED",
+  "desktop_bundle_versions": {
+    "ChatGPT": "26.1120.50957",
+    "Claude": "6.28899.6",
+    "Gemini": "1.138.0.1315",
+    "Antigravity": null
+  },
+  "desktop_chat_verification": "NOT_TESTED"
+}

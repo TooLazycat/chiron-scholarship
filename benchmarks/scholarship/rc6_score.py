@@ -195,7 +195,25 @@ def grade(args):
             continue
         pred = predictions[arm]
         evaluate.verified_inputs(data, lock["input_sha256"], pred, gold, lock["input_sha256"])
+        receipt = args.run / f"{arm}-receipt.json"
+        cost = {"model_calls": 0, "input_tokens": None, "output_tokens": None, "cost_usd": None}
+        elapsed = None
+        if (
+            receipt.exists()
+            and arm in {"C", "D"}
+            and pred["provenance"] != "no_supplement_requested"
+        ):
+            observation = evaluate.read(receipt)
+            cost = observation["usage"]
+            elapsed = observation["elapsed_seconds"]
+        # The legacy field scorer expects an input-mode label. Completeness is a
+        # notice-level judgment, scored separately against its annotated source.
+        fields = evaluate.score(dict(pred, mode=lock["partition"]), gold)["rates_rc3"]["fields"]
+        fields.pop(COMPLETE, None)
         arms[arm] = {
+            "field_rates": fields,
+            "observed_model_usage": cost,
+            "observed_model_seconds": elapsed,
             "status": arm_status(arm, pred["provenance"], lock["partition"]),
             "provenance": pred["provenance"],
             "measures": score(pred, data, gold),
@@ -203,6 +221,8 @@ def grade(args):
     return {
         "schema": "chiron.rc6-independent-score/1",
         "partition": gold["partition"],
+        "release": lock.get("release", "0.3.0rc6"),
+        "product_commit": rc6_gate.target_from_lock(lock),
         "lock_sha256": args.lock_sha256,
         "predictions_sha256": args.predictions_sha256,
         "gold_sha256": fingerprint,

@@ -4,6 +4,8 @@
 
 2026년 12월 2일 01:32 KST에 PR #11의 main `cc2b4fd`에서 `release/public-alpha-031` 작업을 시작했다. 기준 제품은 `5f52167`이다. 패키지 해시를 확정한 뒤 해당 커밋으로 Windows, Ubuntu 및 독립 공고 평가를 인계한다. [릴리스 안내](docs/RELEASE-0.3.1.md)
 
+제품 후보는 `13a8d81`이다. 공식 알파 ZIP의 SHA-256은 `6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735`이다. [품질 검사, 장비와 독립 평가 인수인계](verification/v031/README.md)
+
 ## rc6 동결 검증 인수인계
 
 제품은 `5f521673f6cac8a7c589b3e29e54101fb37fbc8b`, 준비 작업의 기준 main은 `b08e187`이다. 실장비 담당자는 격리 설치와 공식 게시판 수집을, 정답 담당자는 장학금 20건의 독립 채점을 맡는다. 둘 다 같은 제품을 사용한다. [검증 순서와 대기 항목](verification/rc6-validation/README.md)

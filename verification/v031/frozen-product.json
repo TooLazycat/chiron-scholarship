@@ -1,0 +1,9 @@
+{
+  "version": "0.3.1",
+  "product_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "product_tests": 554,
+  "qa_zip_sha256": "a907e8fd6f292ce46f7d6e94956abc4214b2bdf14652b631ebf461a57078ab7e",
+  "qa_wheel_sha256": "95a36bc42569ff2feebde5a664be8698a8eb3877212e15d9c844f5c7107e6a3e",
+  "public_zip_sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+  "public_wheel_sha256": "c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934"
+}

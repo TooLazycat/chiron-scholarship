@@ -22,3 +22,26 @@ The frozen rc6 development panel found 3/12 eligible cases with rules and made 0
 ## 검증 기록
 
 설치, 통신 및 게시 후 검사는 제품 커밋과 배포 해시에 연결합니다. 장비 또는 정답지가 필요한 단계는 각 표의 대기 상태로 남깁니다. [현재 상태와 검증 원본](CURRENT_STATE.md), [기능별 로드맵](../ROADMAP.md)
+
+macOS arm64와 CPython 3.14.7에서 제품 시험 554개 중 552개가 통과했다. Linux와 Windows에만 해당하는 두 시험을 생략했고 실패는 0개였다. 별도 설치한 QA wheel에서 공고 ID와 URL 218/218쌍, REST 3/3경로, MCP stdio와 Streamable HTTP의 공개 도구 각각 7/7을 대조했다. 네이티브 Codex 도구 호출은 9개 환경 중 1개, 실제 모델의 자연어 도구 선택은 0개다. 서울대 공식 게시판의 직접 수집은 robots 확인에 필요한 DNS 조회에서 멈췄고 새로 저장한 공고는 0건이었다. [Mac 실행 결과](../verification/v031/mac-device.json), [9개 환경](../verification/v031/matrix.json)
+
+On the M1 Mac, 552 of 554 product tests passed. Two OS-specific tests were skipped and none failed. The QA installation restored all 218 canonical IDs and URLs, reached three REST endpoints and called seven public tools on each MCP transport. Native Codex tool invocation was verified on one of nine target environments. Native model-selected tool use and the 20-notice blind evaluation remain unmeasured. The Mac's direct official-board run stopped during DNS resolution for the robots check.
+
+## 공개 파일과 제품 소스
+
+제품 커밋은 `13a8d814a75d58b34c5c038f580eb86c543a6747`이다. Apple Silicon에서 독립된 두 체크아웃으로 빌드해 공개 패키지와 내부 QA 패키지의 바이트를 각각 대조했다. 공개 파일 열 개의 이름, 크기와 SHA-256은 아래와 같다. GitHub가 태그에서 별도로 만드는 소스 아카이브는 이 표의 설치 파일에 포함되지 않는다.
+
+| 파일 | 바이트 | SHA-256 |
+|---|---:|---|
+| [checksums.json](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/checksums.json) | 1,501 | `68fd081fb2b32d452f8d292bbab33349d388452b20691b4ac54a203c257e68b8` |
+| [chiron-antigravity-0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-antigravity-0.3.1.zip) | 12,638 | `5ef3e26655602aee45520b1817499c36664acb2f94933650820519a865e72945` |
+| [chiron-claude-code-0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-claude-code-0.3.1.zip) | 13,040 | `a99fc3240a58201207f0aac3fa5581d11fa28fc001ded0d034391093a9485adb` |
+| [chiron-claude-desktop-0.3.1.mcpb](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-claude-desktop-0.3.1.mcpb) | 7,231 | `781d16b07ea43f6ad054c268fe15f202c79bbbf38978350f1fb8384e40295148` |
+| [chiron-codex-marketplace-0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-codex-marketplace-0.3.1.zip) | 14,191 | `6a249be0252a9ade0e5ea7bb001a5832c9667ad2ad8a3a2a5b9179c3f18b197b` |
+| [chiron-gemini-0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-gemini-0.3.1.zip) | 12,726 | `aa8c169cd6cd0a83c187697011d45d44dbdd6543abb4c6cfd1a1a7798e74dbe9` |
+| [chiron-installer-skill-0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-installer-skill-0.3.1.zip) | 4,454 | `04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88` |
+| [chiron-openai-0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/chiron-openai-0.3.1.zip) | 13,507 | `0dc8aee4bf1a0c87201bac6b45fc338af655ab718f48e134ec3b3a111750d9c2` |
+| [project-chiron-v0.3.1.zip](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/project-chiron-v0.3.1.zip) | 9,577,386 | `6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735` |
+| [project_chiron-0.3.1-py3-none-any.whl](https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.3.1/project_chiron-0.3.1-py3-none-any.whl) | 285,995 | `c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934` |
+
+[엔진별 감사](modules/public-alpha-engine-audit.md), [공개 및 내부 빌드 원본](../verification/v031/distribution.json), [대상 장비별 절차](DEVICE-VERIFICATION.md)

@@ -1,0 +1,152 @@
+{
+  "schema": "chiron.alpha-development-replay/1",
+  "source_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "source_sha256": "0ccca114dcf863f1f33afb517f6bca31a5893e96f897a26dbc94adb6f72f918f",
+  "dirty_source": false,
+  "measured_at_utc": "2026-12-01T16:37:10.841700+00:00",
+  "partition": "known_synthetic_development",
+  "rule_and_hybrid_predictions": "fresh parser, isolated SQLite capture and deterministic eligibility for all four profiles",
+  "model_proposal_source": "replay_of_recorded_development_responses",
+  "new_model_calls": 0,
+  "independent_cases_read": 0,
+  "frozen_artifacts_sha256": {
+    "proposals.json": "f9261b4a3f30b6bcafdc9f46122216767cc1c0e2c664eaf680901b0eae9849c1",
+    "original.proposals.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "neutral.response.json": "72e222a90919d5adfb6c6e5238e40180a3658abc212b734bf9f19ac50bdfc678",
+    "neutral.batch.json": "2f5a000b3f9f23b5ea7e4e4128caaf0191b6f26b1bd5d1fe6addba3eccd449d2",
+    "hybrid.response.json": "257621efa8e24b6f30a900283ca9f0da468a456e5e53bb4cc0b5909067b0b157",
+    "hybrid.batch.json": "9d8bf0c983ad75e9b99ac556e2dfcad6f8a53947f063ee4120ef0a09d035d33f",
+    "freeze.json": "0335d91848656396fab91d57de11ee19f67ded6fd191ce51bbc4542d95f992c8",
+    "claim-adjudication.json": "6adb3b768ac8265902ce592ba325eb2fffcd79f6bc6f7e8345b6c0cc163554d0"
+  },
+  "panels": {
+    "36": {
+      "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+      "gold_sha256": "47bf8171a720310026385a3dd667b4ed22631f08f48aaa8d59dad06393ca02df",
+      "capture_duration_seconds": 0.061994,
+      "capture_prediction_count": 36,
+      "metrics": {
+        "candidate_rules": {
+          "decision_accuracy": {
+            "numerator": 32,
+            "denominator": 36
+          },
+          "eligible_recall": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 30
+          },
+          "false_ineligible": {
+            "numerator": 0,
+            "denominator": 26
+          }
+        },
+        "candidate_hybrid_replayed_proposals": {
+          "decision_accuracy": {
+            "numerator": 32,
+            "denominator": 36
+          },
+          "eligible_recall": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 30
+          },
+          "false_ineligible": {
+            "numerator": 0,
+            "denominator": 26
+          }
+        },
+        "historical_model_response_rescored": {
+          "decision_accuracy": {
+            "numerator": 35,
+            "denominator": 36
+          },
+          "eligible_recall": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 30
+          },
+          "false_ineligible": {
+            "numerator": 1,
+            "denominator": 26
+          }
+        }
+      },
+      "same_scores_as_frozen_rc6": true
+    },
+    "52": {
+      "input_sha256": "4aef4e1e9a4a67704bb2212e6592466b9ea36c4f38b8d58ed502285ad0f5cbad",
+      "gold_sha256": "2fdd242583482136d5bfe1039fd88d3c0504b51ac96cc8603f4ea027c649d531",
+      "capture_duration_seconds": 0.087962,
+      "capture_prediction_count": 52,
+      "reference_structure_sha256": "24699a145e6e1dcb281dd855b5d9d16e5c9bd7a04b496cb90b2fb8c93a4f215d",
+      "metrics": {
+        "candidate_rules": {
+          "decision_accuracy": {
+            "numerator": 30,
+            "denominator": 52
+          },
+          "eligible_recall": {
+            "numerator": 3,
+            "denominator": 12
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 40
+          },
+          "false_ineligible": {
+            "numerator": 0,
+            "denominator": 36
+          }
+        },
+        "candidate_hybrid_replayed_proposals": {
+          "decision_accuracy": {
+            "numerator": 30,
+            "denominator": 52
+          },
+          "eligible_recall": {
+            "numerator": 3,
+            "denominator": 12
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 40
+          },
+          "false_ineligible": {
+            "numerator": 0,
+            "denominator": 36
+          }
+        },
+        "historical_model_response_rescored": {
+          "decision_accuracy": {
+            "numerator": 46,
+            "denominator": 52
+          },
+          "eligible_recall": {
+            "numerator": 12,
+            "denominator": 12
+          },
+          "false_eligible": {
+            "numerator": 2,
+            "denominator": 40
+          },
+          "false_ineligible": {
+            "numerator": 0,
+            "denominator": 36
+          }
+        }
+      },
+      "decisions_corrected_by_hybrid": 0,
+      "same_scores_as_frozen_rc6": true
+    }
+  }
+}

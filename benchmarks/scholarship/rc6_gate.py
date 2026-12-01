@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 if __package__:
@@ -99,6 +100,22 @@ def check_product(root, expected, source_sha):
     )
 
 
+def target_revision(release):
+    if release == "0.3.0rc6":
+        return RC6
+    require(release == "0.3.1", "Unsupported evaluation release")
+    pin = evaluate.read(evaluate.ROOT / "verification/v031/frozen-product.json")
+    require(
+        pin["version"] == release and re.fullmatch(r"[a-f0-9]{40}", pin["product_commit"]),
+        "Invalid Public Alpha validation pin",
+    )
+    return pin["product_commit"]
+
+
+def target_from_lock(lock):
+    return target_revision(lock.get("release", "0.3.0rc6"))
+
+
 def freeze(args):
     data, digest = evaluate.read_snapshot(args.input)
     dimensions = rc4_gate.cohort(data)
@@ -137,12 +154,14 @@ def freeze(args):
                 "Invalid attachment identity",
             )
             base64.b64decode(attachment["bytes_b64"], validate=True)
-    products = {r: source_fingerprint(evaluate.ROOT, r) for r in (RC2, RC6)}
-    for path, revision in [(args.rc2, RC2), (args.rc6, RC6)]:
+    target = target_revision(args.release)
+    products = {r: source_fingerprint(evaluate.ROOT, r) for r in (RC2, target)}
+    for path, revision in [(args.rc2, RC2), (args.product, target)]:
         check_product(path, revision, products[revision])
     lock = {
         "schema": "chiron.rc6-independent/1",
         "experiment_id": args.experiment,
+        "release": args.release,
         "partition": args.partition,
         "input_sha256": digest,
         "custodian_gold_sha256": args.gold_sha256,
@@ -173,7 +192,7 @@ def locked(input_path, run, lock_sha):
         file_hashes([HERE / n for n in HARNESS]) == lock["harness"]
         and {k: evaluate.sha(HERE / n) for k, n in PROMPTS.items()} == lock["prompts"]
         and environment() == lock["runtime"]
-        and source_fingerprint(evaluate.ROOT) == lock["products"][RC6],
+        and source_fingerprint(evaluate.ROOT) == lock["products"][target_from_lock(lock)],
         "Use the locked harness, source parser and runtime",
     )
     return data, lock
@@ -207,14 +226,15 @@ def neutral(case):
     return obj
 
 
-def capture(engine, revision, data, proposals):
+def capture(engine, revision, data, proposals, release):
     """Run in a fresh interpreter. Only the temporary public store receives captured records."""
     sys.path.insert(0, str(engine.resolve() / "src"))
     from chiron.core import ChironError
     from chiron.matching import eligibility
     from chiron.opportunities import OpportunityStore
 
-    require(revision in (RC2, RC6), "Unexpected engine revision")
+    target = target_revision(release)
+    require(revision in (RC2, target), "Unexpected engine revision")
     docs, tasks, records = [], {}, {}
     with tempfile.TemporaryDirectory(prefix="chiron-rc6-panel-") as folder:
         store = OpportunityStore(Path(folder))
@@ -228,7 +248,7 @@ def capture(engine, revision, data, proposals):
                 "requirements_complete": None,
             }
             records[key] = record
-            if revision == RC6:
+            if revision == target:
                 doc = neutral(case)
                 docs.append(doc)
             try:
@@ -238,7 +258,7 @@ def capture(engine, revision, data, proposals):
                 record["capture_status"] = getattr(exc, "code", "SOURCE_CAPTURE_FAILED")
                 continue
             source = store.get(ids[key])
-            if revision == RC6:
+            if revision == target:
                 from chiron.hybrid_extraction import extraction_task, review_proposal
 
                 task = extraction_task(source)
@@ -289,7 +309,7 @@ def capture(engine, revision, data, proposals):
 
 
 def worker(args, data, lock, revision, proposals=None):
-    engine = args.rc2 if revision == RC2 else args.rc6
+    engine = args.rc2 if revision == RC2 else args.product
     check_product(engine, revision, lock["products"][revision])
     result = subprocess.run(
         [
@@ -301,6 +321,8 @@ def worker(args, data, lock, revision, proposals=None):
             str(engine),
             "--revision",
             revision,
+            "--release",
+            lock.get("release", "0.3.0rc6"),
         ],
         input=json.dumps([data, proposals]).encode(),
         stdout=subprocess.PIPE,
@@ -315,7 +337,7 @@ def prediction(arm, records, lock, provenance):
         "arm": arm,
         "experiment_id": lock["experiment_id"],
         "method": {"A": "rules", "B": "rules", "C": "llm", "D": "hybrid"}[arm],
-        "engine_revision": RC2 if arm == "A" else RC6,
+        "engine_revision": RC2 if arm == "A" else target_from_lock(lock),
         "input_sha256": lock["input_sha256"],
         "provenance": provenance,
         "records": records,
@@ -338,8 +360,11 @@ def publish_files(run, items):
 def predict(args):
     data, lock = locked(args.input, args.run, args.lock_sha256)
     require(not (args.run / "predictions.lock.json").exists(), "Predictions already sealed")
+    started = time.perf_counter()
     a = worker(args, data, lock, RC2)
-    b = worker(args, data, lock, RC6)
+    finished_a = time.perf_counter()
+    b = worker(args, data, lock, target_from_lock(lock))
+    finished_b = time.perf_counter()
     items = {
         "A.json": prediction("A", a["records"], lock, "product_replay"),
         "B.json": prediction("B", b["records"], lock, "product_replay"),
@@ -357,6 +382,7 @@ def predict(args):
     return {
         "requests": file_hashes([args.run / "C-request.json", args.run / "D-request.json"]),
         "supplements_requested": len(b["tasks"]),
+        "product_replay_seconds": {"A": finished_a - started, "B": finished_b - finished_a},
     }
 
 
@@ -413,7 +439,8 @@ def record(args):
     data, lock = locked(args.input, args.run, args.lock_sha256)
     require(not (args.run / "predictions.lock.json").exists(), "Predictions already sealed")
     arm = args.arm
-    check_product(args.rc6, RC6, lock["products"][RC6])
+    target = target_from_lock(lock)
+    check_product(args.product, target, lock["products"][target])
     raw, raw_hash = evaluate.read_snapshot(args.response)
     meta = evaluate.read(args.receipt)
     require(
@@ -422,7 +449,7 @@ def record(args):
     )
     receipt_ok(meta, arm, lock, args.run, args.response)
     # Reissue source-only packets from the fixed input before using recorded model data.
-    replay = worker(args, data, lock, RC6, raw if arm == "D" else None)
+    replay = worker(args, data, lock, target, raw if arm == "D" else None)
     packet = (
         {
             "input_sha256": lock["input_sha256"],
@@ -509,7 +536,7 @@ def manifest(data, lock, run, lock_sha):
             p["arm"] == arm
             and p["input_sha256"] == lock["input_sha256"]
             and p["experiment_id"] == lock["experiment_id"]
-            and p["engine_revision"] == (RC2 if arm == "A" else RC6)
+            and p["engine_revision"] == (RC2 if arm == "A" else target_from_lock(lock))
             and p["records"].keys() == metrics.unique_cases(data).keys(),
             "Prediction provenance or dimensions differ",
         )
@@ -578,7 +605,8 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     child = sub.add_parser("_capture", help=argparse.SUPPRESS)
     child.add_argument("--engine", type=Path, required=True)
-    child.add_argument("--revision", required=True, choices=(RC2, RC6))
+    child.add_argument("--revision", required=True)
+    child.add_argument("--release", choices=("0.3.0rc6", "0.3.1"), required=True)
     for name in ("freeze", "predict", "record", "seal"):
         p = sub.add_parser(name)
         p.add_argument("--input", required=True, type=Path)
@@ -586,8 +614,9 @@ def main():
         if name in ("freeze", "predict"):
             p.add_argument("--rc2", type=Path, required=True)
         if name in ("freeze", "predict", "record"):
-            p.add_argument("--rc6", type=Path, required=True)
+            p.add_argument("--product", "--rc6", dest="product", type=Path, required=True)
         if name == "freeze":
+            p.add_argument("--release", choices=("0.3.0rc6", "0.3.1"), default="0.3.0rc6")
             p.add_argument("--model-config", type=Path, required=True)
             p.add_argument("--gold-sha256", required=True)
             p.add_argument("--experiment", required=True)
@@ -601,7 +630,7 @@ def main():
     args = cli.parse_args()
     if args.action == "_capture":
         data, proposals = json.load(sys.stdin.buffer)
-        result = capture(args.engine, args.revision, data, proposals)
+        result = capture(args.engine, args.revision, data, proposals, args.release)
     else:
         result = {"freeze": freeze, "predict": predict, "record": record, "seal": seal}[
             args.action

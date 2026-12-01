@@ -1,0 +1,60 @@
+{
+  "schema": "chiron.public-install/1",
+  "observed_at": "2026-12-01T16:44:39.983222+00:00",
+  "product_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "version": "0.3.1",
+  "archive_sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+  "archive_members_checked": 152,
+  "platform": "Darwin 27.2.1 arm64",
+  "python": "3.14.7",
+  "codex_version": "codex-cli 0.171.0",
+  "first_install_seconds": 13.345,
+  "existing_user_paths_accessed_for_configuration": false,
+  "registered_skills": [
+    "chiron-install",
+    "chiron-opportunities"
+  ],
+  "reinstall_preserved_client_configuration": true,
+  "installed_stdio_sessions": 2,
+  "native_public_tool_names": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "native_restarts_checked": 1,
+  "native_sessions": [
+    {
+      "id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "fixture_url": "https://example.org/chiron/fixture/scholarship",
+      "calls": {
+        "get_coverage": 1,
+        "search_opportunities": 1,
+        "get_opportunity": 1,
+        "get_opportunity_evidence": 1
+      }
+    },
+    {
+      "id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "fixture_url": "https://example.org/chiron/fixture/scholarship",
+      "calls": {
+        "get_coverage": 1,
+        "search_opportunities": 1,
+        "get_opportunity": 1,
+        "get_opportunity_evidence": 1
+      }
+    }
+  ],
+  "public_seed": {
+    "count": 1,
+    "type": "synthetic",
+    "live_checked": false
+  },
+  "native_model_turns": 0,
+  "external_model_api_calls": 0,
+  "private_db_created": false,
+  "doctor": "PASSED"
+}

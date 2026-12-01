@@ -1,0 +1,26 @@
+{
+  "scope": "Public Alpha explicit upgrade of only the already selected Codex MCP and skills; isolated synthetic home, no vendor model",
+  "version": "0.3.1",
+  "source_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "measured_at_utc": "2026-12-01T16:46:36.971920+00:00",
+  "previous_archive": {
+    "git_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+    "verified_files": 139,
+    "zip_sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+    "distribution": "public-synthetic"
+  },
+  "updated_archive": {
+    "git_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+    "verified_files": 152,
+    "zip_sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+    "distribution": "public-synthetic"
+  },
+  "existing_codex_registration_byte_identical": true,
+  "only_requested_client": true,
+  "installed_skills": 2,
+  "skill_status": "already_installed",
+  "public_mcp_tools": 7,
+  "same_notice_after_restart": true,
+  "no_private_db": true,
+  "model_turns": 0
+}

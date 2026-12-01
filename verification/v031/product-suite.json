@@ -1,0 +1,26 @@
+{
+  "schema": "chiron.public-alpha-source-suite/1",
+  "source_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "measured_at_utc": "2026-12-01T16:45:28.413330+00:00",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.7",
+  "runtime": "isolated Mac home, frozen clean Git clone, existing dev MCP and PDF dependencies",
+  "ok": true,
+  "ran": 554,
+  "passed": 552,
+  "skipped": [
+    {
+      "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+      "reason": "Linux extended attribute test"
+    },
+    {
+      "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+      "reason": "Windows DACL test"
+    }
+  ],
+  "unexpected_skips": [],
+  "failures": [],
+  "expected_failures": [],
+  "unexpected_successes": []
+}

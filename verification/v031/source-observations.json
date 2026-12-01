@@ -1,0 +1,60 @@
+{
+  "schema": "chiron.alpha-source-observations/1",
+  "date_kst": "2026-12-02",
+  "scope": "external read-only MCP observations and public metadata; no CHIRON HTTPS requests or public package rows",
+  "public_bundle_rows_from_observations": 0,
+  "independent_evaluation_rows": 0,
+  "inha": {
+    "connector": "Inha Public Notice Reader",
+    "registered_sources": 17,
+    "requested_source": "inha-scholarship",
+    "listed_rows_sample": 3,
+    "http_status": 200,
+    "search_keyword": "장학",
+    "search_limit": 2,
+    "search_rows": 2,
+    "detail_by_canonical_url": "INVALID_ARGUMENT",
+    "detail_by_returned_id": "SUCCESS",
+    "id": "inha-scholarship:46243",
+    "official_url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+    "detail_chars": 2439,
+    "attachments_metadata": 2,
+    "attachments_downloaded": 0,
+    "reported_deadline": "2026-11-27T15:00:00+09:00",
+    "current_funding_status": "NOT_VERIFIED",
+    "last_success_at": "2026-12-02T01:34:24.237125+09:00"
+  },
+  "radar": {
+    "connector": "Opportunity Radar",
+    "registered_sources": 151,
+    "requested_sources": [
+      "youthcenter"
+    ],
+    "observed_at": "2026-12-01T16:34:24.426919+00:00",
+    "status": "DEGRADED",
+    "listing_fetch": "SUCCESS",
+    "listing_parse": "SUCCESS",
+    "pages_scanned": 1,
+    "selected": 10,
+    "limit_applied": true,
+    "sampled_details": 1,
+    "detail_fetch": "SUCCESS",
+    "detail_parse": "SUCCESS",
+    "sample_url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20240109005400100001",
+    "sample_deadline": null,
+    "sample_is_scholarship": false,
+    "current_funding_status": "NOT_VERIFIED"
+  },
+  "kosaf": {
+    "source": "https://www.data.go.kr/data/15028252/fileData.do",
+    "method": "official metadata page",
+    "updated_on": "2026-11-18",
+    "type": "CSV",
+    "columns": 22,
+    "frequency": "monthly",
+    "cost": "free",
+    "use_conditions": "이용허락범위 제한 없음",
+    "rows_downloaded": 0,
+    "official_notice_dates_reverified": 0
+  }
+}

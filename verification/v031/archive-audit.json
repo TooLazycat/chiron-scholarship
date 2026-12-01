@@ -1,0 +1,33 @@
+{
+  "public": {
+    "git_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+    "verified_files": 152,
+    "zip_sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+    "distribution": "public-synthetic",
+    "git_source_members_verified": 113,
+    "project_members_scanned_including_nested": 242,
+    "plugin_archives": 7,
+    "third_party_wheels_verified": 30,
+    "third_party_wheels_with_license": 30,
+    "matched_secret_patterns": 0,
+    "matched_machine_paths": 0,
+    "personal_databases": 0,
+    "independent_gold": 0,
+    "scope": "Project-owned Git members, generated project wheel and plugins; vendor wheel digests and license files checked against inventory."
+  },
+  "qa": {
+    "git_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+    "verified_files": 824,
+    "zip_sha256": "a907e8fd6f292ce46f7d6e94956abc4214b2bdf14652b631ebf461a57078ab7e",
+    "git_source_members_verified": 785,
+    "project_members_scanned_including_nested": 921,
+    "plugin_archives": 7,
+    "third_party_wheels_verified": 30,
+    "third_party_wheels_with_license": 30,
+    "matched_secret_patterns": 0,
+    "matched_machine_paths": 0,
+    "personal_databases": 0,
+    "independent_gold": 0,
+    "scope": "Project-owned Git members, generated project wheel and plugins; vendor wheel digests and license files checked against inventory."
+  }
+}

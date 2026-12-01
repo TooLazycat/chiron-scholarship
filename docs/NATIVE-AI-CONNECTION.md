@@ -1,6 +1,19 @@
 # AI 앱에서 CHIRON 연결하기
 
-2026년 12월 1일 KST 공식 문서 기준입니다. 우선 설치 관리자에서 CHIRON MCP 런타임을 설치하고 `chiron-core doctor --json --probe`로 응답을 확인하세요. 배포 ZIP의 `dist/plugins/` 아래에 같은 런처를 쓰는 클라이언트 패키지 6종과 설치 스킬 ZIP 1종이 있습니다. 일반 공개 플러그인에는 공고 검색과 근거 조회 권한을 부여합니다. 개인 기록을 공유하려면 [클라이언트 키를 각각 등록](LOCAL-MEMORY.md)합니다. [설치 관리자](INSTALLATION.md)
+2026년 12월 2일 KST에 OpenAI, Anthropic, Google의 공식 설치 및 지원 문서를 대조했습니다. 우선 설치 관리자에서 CHIRON MCP 런타임을 설치하고 `chiron-core doctor --json --probe`로 응답을 확인하세요. 배포 ZIP의 `dist/plugins/` 아래에 같은 런처를 쓰는 클라이언트 패키지 6종과 설치 스킬 ZIP 1종이 있습니다. 일반 공개 플러그인에는 공고 검색과 근거 조회 권한을 부여합니다. 개인 기록을 공유하려면 [클라이언트 키를 각각 등록](LOCAL-MEMORY.md)합니다. [설치 관리자](INSTALLATION.md)
+
+## 공개 알파에서 연결할 위치
+
+| 사용할 앱 | v0.3.1 연결 경로 |
+|---|---|
+| Codex, ChatGPT 데스크톱의 로컬 실행 환경 | Codex 사용자 MCP 등록 또는 저장소 마켓플레이스. ChatGPT는 플러그인을 설치한 뒤 로컬 대화에서 선택한다. |
+| Claude Desktop, Claude Code | Desktop에는 MCPB를 설치한다. Code에는 Claude 플러그인 또는 stdio MCP를 등록한다. |
+| Antigravity와 Gemini CLI | Antigravity는 전용 플러그인의 로컬 서버를 활성화한다. Gemini CLI는 확장의 `mcpServers`를 사용하며 계정에 적용되는 인증 정책을 확인해야 한다. |
+| 일반 웹 또는 모바일 앱 | 해당 공급업체가 허용한 계정, 지역, 원격 MCP 연결이 필요하다. 공개 알파가 제공하는 기본 경로는 사용자 컴퓨터에서의 실행이다. |
+
+아래 공급업체별 안내에는 공식 문서와 설정 절차가 있다. 실제 RPC와 모델의 자연어 도구 선택은 [실제 클라이언트 검증](CLIENT-VERIFICATION.md)에서 구분한다.
+
+MacBook Air M1에서 v0.3.1을 시험한 결과, Codex CLI는 공개 도구 7개를 모두 호출했고 Antigravity CLI는 플러그인 규격과 설치, 재시작 후 등록을 확인했습니다. 데스크톱 채팅과 모델의 자연어 도구 선택은 이번 알파에서 미검증입니다. [Codex 원본](../verification/v031/codex.json) · [Antigravity 및 앱 식별 기록](../verification/v031/alternative-clients.json)
 
 ## rc4에서 다시 확인한 앱
 

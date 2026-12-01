@@ -7,15 +7,15 @@
 |---|---|
 | 현재 소스 패키지 | `0.3.1` |
 | 공개 배포 | [v0.3.0rc2](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2) |
-| 검증한 제품 | `0.3.0rc6`, `5f521673f6cac8a7c589b3e29e54101fb37fbc8b` |
-| Mac 회귀 시험 | 540개 중 538개 통과, 2개 생략, 실패 0개 |
+| 검증한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
+| Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
 | 복원된 공고 | ID와 대표 URL 218쌍 |
 | 실제 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
 | 네이티브 Codex Mac | L3 PASSED, L4 NOT_TESTED |
 | 인하대 장학 개발 자료 (`0.3.0rc4` 재생) | 게시일 포함 마감 11/11, VERIFIED 3건, PARTIAL 8건. 본문만으로 7/11 |
 | M01~M17 명세 전체의 판정 | 부분 구현 17개 |
 
-[Mac 실측](../verification/v030rc6/mac-device.json), [Codex](../verification/v030rc6/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v030rc6/distribution.json)
+[Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
 
 ## v0.3.1 Local-first Career Intelligence

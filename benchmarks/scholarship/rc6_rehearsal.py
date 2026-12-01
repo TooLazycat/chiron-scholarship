@@ -17,7 +17,7 @@ else:
 HERE = Path(__file__).resolve().parent
 
 
-def run(rc2, rc6):
+def run(rc2, product, release="0.3.0rc6"):
     with tempfile.TemporaryDirectory(prefix="chiron-rc6-rehearsal-") as tmp:
         folder = Path(tmp)
         run = folder / "sealed"
@@ -77,7 +77,7 @@ def run(rc2, rc6):
             return json.loads(result.stdout) if result.stdout.strip() else None
 
         common = ["--input", source, "--run", run]
-        engines = ["--rc2", rc2, "--rc6", rc6]
+        engines = ["--rc2", rc2, "--product", product]
         base = cli(
             "rc6_gate.py",
             "freeze",
@@ -87,8 +87,10 @@ def run(rc2, rc6):
             evaluate.sha(gold),
             "--partition",
             "synthetic",
+            "--release",
+            release,
             "--experiment",
-            "rc6-procedure-smoke",
+            "scholarship-procedure-smoke",
             "--model-config",
             config,
         )
@@ -158,7 +160,7 @@ def run(rc2, rc6):
             }
             receipt = folder / f"{arm}-meta.json"
             rc6_gate.write(receipt, meta)
-            cmd = ["record", *common, "--arm", arm, "--rc6", rc6, "--response", raw]
+            cmd = ["record", *common, "--arm", arm, "--product", product, "--response", raw]
             if arm == "C":
                 fake = folder / "mismatch-receipt.json"
                 rc6_gate.write(fake, meta | {"request_sha256": "0" * 64})
@@ -182,7 +184,7 @@ def run(rc2, rc6):
             case_d.get("proposal_review") != "CORROBORATED"
             or case_d["decisions"]["leave"] != "ELIGIBLE"
         ):
-            raise ValueError("Frozen rc6 did not review and use the synthetic D proposal")
+            raise ValueError("Frozen product did not review and use the synthetic D proposal")
         predicted = run / "C.json"
         stamped = evaluate.read(predicted)
         stamped["records"][key]["requirements_complete"] = True
@@ -191,12 +193,14 @@ def run(rc2, rc6):
         return {
             "schema": "chiron.rc6-rehearsal/1",
             "partition": "synthetic",
+            "release": release,
             "completed": True,
-            "products": {"A": rc6_gate.RC2, "B_D": rc6_gate.RC6},
+            "products": {"A": rc6_gate.RC2, "B_D": rc6_gate.target_revision(release)},
             "source_cases": len(data["cases"]),
             "profiles": len(data["synthetic_profiles"]),
             "attachments": sum(len(x.get("attachments", [])) for x in data["cases"]),
             "request_count_D": len(dp),
+            "product_replay_seconds": issued["product_replay_seconds"],
             "actual_model_calls": 0,
             "independent_cases_accessed": 0,
             "arm_status": {arm: entry["status"] for arm, entry in report["arms"].items()},
@@ -217,7 +221,9 @@ def run(rc2, rc6):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("rc2", "rc6", "output"):
+    p.add_argument("--product", "--rc6", dest="product", required=True, type=Path)
+    p.add_argument("--release", choices=("0.3.0rc6", "0.3.1"), default="0.3.0rc6")
+    for name in ("rc2", "output"):
         p.add_argument("--" + name, required=True, type=Path)
     a = p.parse_args()
-    rc6_gate.write(a.output, run(a.rc2.resolve(), a.rc6.resolve()))
+    rc6_gate.write(a.output, run(a.rc2.resolve(), a.product.resolve(), a.release))
