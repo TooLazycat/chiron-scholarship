@@ -36,12 +36,19 @@ def prepare(path):
                 "attachments": attachments,
                 "task_sha256": task["task_sha256"],
                 "segments": [
-                    {key: seg[key] for key in ("segment_id", "quote", "locator", "url", "role", "program")}
+                    {
+                        key: seg[key]
+                        for key in ("segment_id", "quote", "locator", "url", "role", "program")
+                    }
                     for seg in task["segments"]
                 ],
             }
         )
-    return {"input_sha256": digest, "notices": notices, "synthetic_profiles": data["synthetic_profiles"]}
+    return {
+        "input_sha256": digest,
+        "notices": notices,
+        "synthetic_profiles": data["synthetic_profiles"],
+    }
 
 
 if __name__ == "__main__":

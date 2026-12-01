@@ -462,7 +462,11 @@ def create_mcp(
             급한 경우 urgent=true로 확인한 지급 예정일을 먼저 비교합니다. 명시 금액을 실제 수령액으로 안내하지 않습니다.
             """
             return chiron.scholarships(
-                personal_token, limit=limit, urgent=urgent, group=group, after_id=after_id,
+                personal_token,
+                limit=limit,
+                urgent=urgent,
+                group=group,
+                after_id=after_id,
                 compare_ids=compare_ids,
             )
 

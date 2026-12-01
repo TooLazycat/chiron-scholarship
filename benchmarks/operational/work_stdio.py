@@ -39,7 +39,9 @@ async def request(args, data):
             error = False
         else:
             response = await client.call_tool(args.name, args.arguments)
-            result = response.structuredContent or [block.model_dump(mode="json") for block in response.content]
+            result = response.structuredContent or [
+                block.model_dump(mode="json") for block in response.content
+            ]
             error = response.isError
         encoded = json.dumps(result, ensure_ascii=False, sort_keys=True)
         entry = {

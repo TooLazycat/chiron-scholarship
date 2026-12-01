@@ -86,7 +86,9 @@ def parser() -> argparse.ArgumentParser:
     )
     sample = commands.add_parser("init-sample")
     sample.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
-    commands.add_parser("refresh-public", help="Fetch one official university board into the public DB")
+    commands.add_parser(
+        "refresh-public", help="Fetch one official university board into the public DB"
+    )
     commands.add_parser("ops-status", help="Read aggregate collection and DB readiness")
     snapshot = commands.add_parser("ops-backup", help="Verify a consistent copy in a new directory")
     snapshot.add_argument("destination", type=Path)
