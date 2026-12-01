@@ -1,6 +1,6 @@
 from functools import partial, wraps
 from inspect import signature
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from .. import __version__
 from ..core import ChironError
@@ -47,6 +47,8 @@ def create_mcp(
             )
 
     allowed_arguments = {}
+    local_arguments = {}
+    local_personal = {}
     implementation = FastMCP
     if remote_auth is not None:
         from anyio import to_thread
@@ -78,6 +80,49 @@ def create_mcp(
                     raise ToolError("PERSONAL_TOOL_FAILED") from None
 
         implementation = PersonalHTTPServer
+    elif personal_token is not None:
+        from mcp.server.fastmcp.exceptions import ToolError
+
+        class PersonalStdioServer(FastMCP):
+            async def list_tools(self):
+                try:
+                    permission = chiron.memory.local_access(personal_token)
+                except ChironError:
+                    permission = None
+                return [
+                    entry
+                    for entry in await super().list_tools()
+                    if entry.name not in local_personal
+                    or (
+                        permission is not None
+                        and (local_personal[entry.name] or permission != "read_only")
+                    )
+                ]
+
+            async def call_tool(self, name, arguments):
+                if name in local_personal:
+                    try:
+                        permission = chiron.memory.local_access(personal_token)
+                    except ChironError as error:
+                        raise ToolError(error.code) from None
+                    if permission == "read_only" and not local_personal[name]:
+                        raise ToolError("ACCESS_DENIED")
+                if name not in local_arguments:
+                    return await super().call_tool(name, arguments)
+                if not isinstance(arguments, dict) or arguments.keys() - local_arguments[name]:
+                    raise ToolError("INVALID_TOOL_ARGUMENTS")
+                try:
+                    return await super().call_tool(name, arguments)
+                except Exception as error:
+                    cause = error
+                    while cause is not None:
+                        if isinstance(cause, ChironError):
+                            raise ToolError(cause.code) from None
+                        cause = cause.__cause__
+                    # Input validation messages can include private document fragments.
+                    raise ToolError("PERSONAL_TOOL_FAILED") from None
+
+        implementation = PersonalStdioServer
 
     server = implementation(
         "chiron-mcp",
@@ -93,7 +138,7 @@ def create_mcp(
     read_only = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
     local_write = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 
-    def tool(annotations, *, personal=False):
+    def tool(annotations, *, personal=False, local_only=False):
         def register(fn):
             if remote_auth is not None and not personal:
                 return fn
@@ -108,6 +153,10 @@ def create_mcp(
                 handler = dispatch
             if personal:
                 allowed_arguments[fn.__name__] = set(signature(fn).parameters)
+            if local_only:
+                local_arguments[fn.__name__] = set(signature(fn).parameters)
+            if personal_token is not None and (personal or local_only):
+                local_personal[fn.__name__] = annotations.readOnlyHint
             server.add_tool(handler, structured_output=True, annotations=annotations)
             return fn
 
@@ -120,10 +169,21 @@ def create_mcp(
         source_id: str = "",
         limit: Annotated[int, Field(ge=1, le=100, strict=True)] = 25,
         offset: Annotated[int, Field(ge=0, le=100000, strict=True)] = 0,
+        mode: Literal["all", "scholarship"] = "all",
+        closing_by: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] | None = None,
     ) -> dict[str, Any]:
-        """Search stored public records and see the latest measured source coverage."""
-        return chiron.public.search(
-            keyword=keyword, category=category, source_id=source_id, limit=limit, offset=offset
+        """공개 공고를 검색합니다. 장학금, 생활비, 근로는 mode=scholarship을 사용합니다.
+
+        마감일 기준 검색은 closing_by에 한국 날짜를 지정합니다. 저장된 관측값과 출처 범위를 함께 반환합니다.
+        """
+        return chiron.search_opportunities(
+            keyword=keyword,
+            category=category,
+            source_id=source_id,
+            limit=limit,
+            offset=offset,
+            mode=mode,
+            closing_by=closing_by,
         )
 
     @tool(read_only)
@@ -179,7 +239,9 @@ def create_mcp(
             """Read the authorized user's profile. Local stdio also includes experiences."""
             if remote_auth is not None:
                 return chiron.memory.profile(actor("get_profile"))
-            return chiron.memory.read(personal_token)
+            result = chiron.memory.read(personal_token)
+            result["profile"].pop("financial_context", None)
+            return result
 
         if remote_auth is not None:
 
@@ -191,7 +253,9 @@ def create_mcp(
         @tool(local_write, personal=True)
         def update_profile(profile: dict, expected_version: int | None = None) -> dict[str, Any]:
             """Store a complete versioned profile for the authorized user."""
-            return chiron.memory.put_profile(actor("update_profile"), profile, expected_version)
+            result = chiron.memory.put_profile(actor("update_profile"), profile, expected_version)
+            result.pop("financial_context", None)
+            return result
 
         @tool(local_write, personal=True)
         def save_experience(
@@ -206,9 +270,15 @@ def create_mcp(
             )
 
         @tool(read_only, personal=True)
-        def recommend_opportunities(limit: int = 15) -> dict[str, Any]:
-            """Rank stored opportunities using the authorized user's verified eligibility checks."""
-            return chiron.recommendations(actor("recommend_opportunities"), limit)
+        def recommend_opportunities(
+            limit: Annotated[int, Field(ge=1, le=100, strict=True)] = 15,
+            category: Annotated[str, Field(max_length=100)] = "",
+            keyword: Annotated[str, Field(max_length=200)] = "",
+        ) -> dict[str, Any]:
+            """확인한 개인 경험과 필수 자격으로 전체 공개 DB에서 공모전, 인턴십 등 기회를 추천합니다."""
+            return chiron.recommendations(
+                actor("recommend_opportunities"), limit, category=category, keyword=keyword
+            )
 
         @tool(local_write, personal=True)
         def prepare_application(
@@ -229,7 +299,240 @@ def create_mcp(
         @tool(read_only, personal=True)
         def get_application_status(opportunity_id: str) -> dict[str, Any]:
             """Read the local application state and verified or uncertain deadline."""
-            return chiron.application(actor("get_application_status"), opportunity_id)
+            result = chiron.application(actor("get_application_status"), opportunity_id)
+            if (
+                personal_token is not None
+                and chiron.memory.local_access(personal_token) != "owner"
+                and result["application"]
+            ):
+                result["application"].pop("drafts", None)
+            return result
+
+    if personal_token is not None:
+        from pydantic import BaseModel, ConfigDict
+
+        class QuotedFact(BaseModel):
+            model_config = ConfigDict(extra="forbid", strict=True)
+            value: str | list[str] | int
+            quote: Annotated[str, Field(min_length=1, max_length=1600)]
+
+        @tool(local_write, local_only=True)
+        def import_career_document(
+            kind: Literal["resume", "cover_letter", "portfolio", "credentials"],
+            title: Annotated[str, Field(min_length=1, max_length=200)],
+            source_text: Annotated[str, Field(min_length=1, max_length=64000)],
+            profile: dict[str, QuotedFact] | None = None,
+            experiences: Annotated[list[dict[str, QuotedFact]], Field(max_length=20)] | None = None,
+            retain_source: Annotated[bool, Field(strict=True)] = False,
+            document_id: str | None = None,
+            expected_version: Annotated[int, Field(ge=0, strict=True)] | None = None,
+        ) -> dict[str, Any]:
+            """이력서, 자소서, 포트폴리오, 스펙을 로컬 확인 대기 상태로 저장합니다.
+
+            클라이언트가 읽은 원문과 각 항목의 정확한 인용을 보냅니다. 사용자가 검토할 때까지 추천과 초안에 쓰지 않습니다.
+            """
+            return chiron.memory.import_document(
+                personal_token,
+                kind,
+                title,
+                source_text,
+                profile=None
+                if profile is None
+                else {key: value.model_dump() for key, value in profile.items()},
+                experiences=None
+                if experiences is None
+                else [
+                    {key: value.model_dump() for key, value in item.items()} for item in experiences
+                ],
+                retain_source=retain_source,
+                document_id=document_id,
+                expected_version=expected_version,
+            )
+
+        @tool(local_write, local_only=True)
+        def confirm_career_document(
+            document_id: str,
+            expected_version: Annotated[int, Field(ge=1, strict=True)],
+            confirmed: Annotated[bool, Field(strict=True)],
+            expected_profile_version: Annotated[int, Field(ge=0, strict=True)] | None = None,
+        ) -> dict[str, Any]:
+            """사용자가 원문과 구조화한 값을 명시적으로 확인한 뒤에만 기억을 확정합니다."""
+            return chiron.memory.confirm_document(
+                personal_token,
+                document_id,
+                expected_version=expected_version,
+                confirmed=confirmed,
+                expected_profile_version=expected_profile_version,
+            )
+
+        @tool(read_only, local_only=True)
+        def get_career_memory(
+            document_id: str | None = None,
+            experience_id: str | None = None,
+            include_source: Annotated[bool, Field(strict=True)] = False,
+            include_history: Annotated[bool, Field(strict=True)] = False,
+            limit: Annotated[int, Field(ge=1, le=100, strict=True)] = 30,
+            offset: Annotated[int, Field(ge=0, le=100000, strict=True)] = 0,
+        ) -> dict[str, Any]:
+            """승인한 계정의 기억과 자료 목록을 읽거나, 자료 한 건의 인용과 버전을 확인합니다."""
+            if document_id and experience_id:
+                raise ValueError("Choose one memory lookup")
+            if document_id:
+                return chiron.memory.document(
+                    personal_token,
+                    document_id,
+                    include_source=include_source,
+                    include_history=include_history,
+                )
+            if experience_id:
+                return chiron.memory.experience_history(personal_token, experience_id)
+            result = chiron.memory.material_index(personal_token, limit=limit, offset=offset)
+            result["financial_fields_present"] = sorted(
+                result["profile"].pop("financial_context", {})
+            )
+            return result
+
+        @tool(local_write, local_only=True)
+        def update_scholarship_profile(
+            financial_context: dict[str, Any],
+            expected_version: Annotated[int, Field(ge=0, strict=True)],
+            confirmed: Annotated[bool, Field(strict=True)],
+            profile_patch: dict[str, Any] | None = None,
+        ) -> dict[str, Any]:
+            """사용자가 직접 확인한 장학금 자격 정보를 현재 버전에 기록합니다.
+
+            gpa, credits, aid_bracket, residence, age_at_date, prior_awards, multichild,
+            work_available, support_goal을 받습니다. 성적 만점, 학기, 날짜는 명시합니다.
+            """
+            result = chiron.memory.put_financial_context(
+                personal_token,
+                financial_context,
+                expected_version=expected_version,
+                confirmed=confirmed,
+                profile_patch=profile_patch,
+            )
+            return {
+                "version": result["profile"]["version"],
+                "financial_fields_present": sorted(financial_context),
+            }
+
+        @tool(read_only, local_only=True)
+        def find_scholarships(
+            limit: Annotated[int, Field(ge=1, le=20, strict=True)] = 10,
+            urgent: Annotated[bool, Field(strict=True)] = False,
+        ) -> dict[str, Any]:
+            """장학금, 생활비 지원, 근로를 검토해 적격, 확인 필요, 제외, 대출로 보여 줍니다.
+
+            급한 경우 urgent=true로 확인한 지급 예정일을 먼저 비교합니다. 명시 금액을 실제 수령액으로 안내하지 않습니다.
+            """
+            return chiron.scholarships(personal_token, limit=limit, urgent=urgent)
+
+        @tool(read_only, local_only=True)
+        def check_opportunity_eligibility(opportunity_id: str) -> dict[str, Any]:
+            """내 조건을 한 공고의 필수 자격과 대조하고 공식 원문, 충돌과 미확인 조건을 보여 줍니다."""
+            return chiron.verify_eligibility(personal_token, opportunity_id)
+
+        @tool(read_only, local_only=True)
+        def get_application_context(
+            opportunity_id: str,
+            question_id: str | None = None,
+            question: dict | None = None,
+            experience_ids: Annotated[list[str], Field(max_length=5)] | None = None,
+        ) -> dict[str, Any]:
+            """공고의 제출 서류, 문항, 일정과 사용자가 확인한 경험으로 작성 컨텍스트를 만듭니다."""
+            return chiron.application_context(
+                personal_token,
+                opportunity_id,
+                question_id=question_id,
+                question=question,
+                experience_ids=experience_ids,
+            )
+
+        @tool(local_write, local_only=True)
+        def review_application_draft(
+            opportunity_id: str,
+            text: Annotated[str, Field(max_length=10000)],
+            question_id: str | None = None,
+            question: dict | None = None,
+            revises: str | None = None,
+            save: Annotated[bool, Field(strict=True)] = False,
+        ) -> dict[str, Any]:
+            """사용자가 고친 초안의 문장, 숫자, 성과 주체와 길이를 확인합니다.
+
+            확인 가능한 문장만 남긴 수정본은 save=true로 새 검토본에 저장할 수 있습니다.
+            """
+            return chiron.review_application(
+                personal_token,
+                opportunity_id,
+                text,
+                question_id=question_id,
+                question=question,
+                revises=revises,
+                save=save,
+            )
+
+        @tool(local_write, local_only=True)
+        def set_application_status(
+            opportunity_id: str,
+            status: Literal[
+                "interested",
+                "drafting",
+                "review",
+                "submitted",
+                "interview",
+                "accepted",
+                "rejected",
+                "withdrawn",
+            ],
+            expected_version: Annotated[int, Field(ge=0, strict=True)],
+            confirmed: Annotated[bool, Field(strict=True)] = False,
+        ) -> dict[str, Any]:
+            """조회한 지원 기록의 버전으로 로컬 상태를 갱신합니다. 실제 접수나 전형 결과는 사용자가 확인합니다."""
+            result = chiron.mark_application(
+                personal_token,
+                opportunity_id,
+                status,
+                confirmed=confirmed,
+                expected_version=expected_version,
+            )
+            result.pop("drafts", None)
+            return result
+
+        @tool(local_write, local_only=True)
+        def save_application_event(
+            opportunity_id: str,
+            event: dict[str, Any],
+            expected_version: Annotated[int, Field(ge=0, strict=True)],
+            confirmed: Annotated[bool, Field(strict=True)],
+        ) -> dict[str, Any]:
+            """사용자가 확인한 전형 일정이나 알림을 로컬 지원 이력의 버전과 대조하여 기록합니다."""
+            if not confirmed:
+                raise ChironError("CONFIRMATION_REQUIRED", "Confirm the schedule with the user")
+            return chiron.put_event(
+                personal_token, opportunity_id, event, expected_version=expected_version
+            )
+
+        @tool(read_only, local_only=True)
+        def get_work_state(
+            task_id: str = "current",
+            include_handoff: Annotated[bool, Field(strict=True)] = False,
+        ) -> dict[str, Any]:
+            """공용 로컬 상태에서 현재 작업과 버전을 읽습니다. 이어서 작업할 때만 인수인계 내용을 요청합니다."""
+            state = chiron.memory.work_state(personal_token, task_id)
+            if not include_handoff:
+                state.pop("handoff", None)
+            return state
+
+        @tool(local_write, local_only=True)
+        def save_work_state(
+            state: dict[str, Any],
+            expected_version: Annotated[int, Field(ge=0, strict=True)],
+            task_id: str = "current",
+        ) -> dict[str, Any]:
+            """같은 로컬 저장소의 작업을 버전 확인 후 갱신합니다. task, status, handoff, related_ids를 받습니다."""
+            return chiron.memory.put_work_state(
+                personal_token, task_id, state, expected_version=expected_version
+            )
 
     return server
 

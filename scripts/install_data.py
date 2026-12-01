@@ -39,17 +39,22 @@ def maintain(action, directory):
     plan = inspect(directory)
     if action == "plan":
         return plan
-    if action != "migrate":
+    if action not in {"migrate", "rehearse"}:
         raise ValueError("Unknown schema operation")
+    selected = (
+        {"public", "private", "remote_grants"}
+        if action == "rehearse"
+        else {"public", "remote_grants"}
+    )
     if os.environ.get("CHIRON_FREEZE") == "1" and any(
-        row["current"] != row["expected"] for row in plan.values()
+        row["current"] != row["expected"] for kind, row in plan.items() if kind in selected
     ):
         raise ValueError("CHIRON_FREEZE disables schema migrations")
     for kind, values in plan.items():
-        if values["current"] != values["expected"]:
+        if kind in selected and values["current"] != values["expected"]:
             Database(directory, kind)
     final = inspect(directory)
-    if any(entry["current"] != entry["expected"] for entry in final.values()):
+    if any(row["current"] != row["expected"] for kind, row in final.items() if kind in selected):
         raise ValueError("Incomplete schema migration")
     return final
 

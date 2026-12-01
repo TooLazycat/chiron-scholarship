@@ -2,7 +2,7 @@
 
 설치에 사용한 `scripts/install.py`와 같은 `--prefix`를 사용하세요. Windows에서는 아래 `python`을 `py -3`으로 바꿀 수 있습니다. 새 릴리스는 팀에서 승인한 배포 경로나 기존 권한이 있는 Git 저장소에서 받습니다.
 
-장비 검증에서는 rc2 키트의 격리된 설치 경로를 사용하세요. 기존 설치를 업데이트했다면 `doctor`를 실행하고 등록한 클라이언트에서 샘플 공고를 다시 검색합니다. [배포 ZIP과 검증 키트](INSTALLATION.md), [실측 범위](TESTING-MATRIX.md)
+v0.2.2rc2 장비 검증에서는 당시 키트의 격리된 설치 경로를 사용하세요. 기존 설치를 업데이트했다면 `doctor`를 실행하고 등록한 클라이언트에서 샘플 공고를 다시 검색합니다. [배포 ZIP과 검증 키트](INSTALLATION.md), [실측 범위](TESTING-MATRIX.md)
 
 | 작업 | 명령 | 확인할 결과 |
 | --- | --- | --- |
@@ -14,6 +14,18 @@
 | 제거 | `python scripts/install.py uninstall --dry-run`, 그다음 `python scripts/install.py uninstall --yes` | CHIRON이 등록한 항목과 소유 파일을 정리. 기존 사용자 파일과 커리어 DB 유지 |
 
 새 버전에서 처음 읽는 기존 DB는 스키마와 백업을 확인하세요. 스키마가 달라진 후 실행 파일만 되돌려도 DB까지 과거 시점으로 복원되지는 않습니다. 자동 업데이트는 꺼져 있습니다. 수동으로 클라이언트 자체에서 설치한 플러그인은 해당 클라이언트에서 제거합니다. 서로 다른 등록 방법의 이력은 각 소유자가 관리합니다.
+
+v0.3.0으로 업데이트할 때 이전 개인 DB는 설치 단계에서 사본으로만 스키마 변환을 시험합니다. 개인 모드를 계속 쓰려면 클라이언트를 종료하고 `local-migrate`로 검증 백업을 만든 다음 변환합니다. 앱 설정을 다시 만들 때도 같은 데이터 폴더를 사용합니다. [이관과 복원](LOCAL-MEMORY.md)
+
+런타임과 별도 등록한 `chiron-install`과 `chiron-opportunities`는 같은 클라이언트 이름과 범위로 관리합니다. Codex 사용자 설치의 예시는 다음과 같습니다. 다른 앱에서는 실제 등록명으로 바꾸고, 프로젝트에 설치했다면 원래의 `--scope project --project-dir PATH`를 사용하세요.
+
+```sh
+python scripts/install_skill.py status --client codex --scope user
+python scripts/install_skill.py install --client codex --scope user --yes
+python scripts/install_skill.py uninstall --client codex --scope user --yes
+```
+
+첫 줄은 각 스킬의 `skills[]` 항목에서 위치, 등록 상태와 소스 일치 여부를 확인합니다. 둘째 줄은 검증한 새 소스로 스킬을 갱신하고 셋째 줄은 선택한 클라이언트의 스킬 등록을 해제합니다. 설치 권한을 여러 앱이 공유하는 경로에서는 남은 등록을 확인합니다. 앱의 플러그인 관리 화면에서 등록한 확장은 같은 화면에서 해제합니다.
 
 ## 기존 v0.2.0rc1 데이터 사용
 

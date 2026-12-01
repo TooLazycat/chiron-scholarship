@@ -15,6 +15,9 @@
 | `integrations/rest.py`, `integrations/mcp_server.py` | 구조화 입력 → JSON 또는 MCP 도구 응답 | `service.py`에 위임. 운영 기능은 사용자 gateway 밖에 배치 | 입력 제한, 권한과 계약. `tests.test_personal`, `tests.test_mcp` |
 | `integrations/remote_mcp.py`, `remote_guard.py`, `remote_auth.py` | SDK의 HTTP 요청과 선택형 보호 정책 → 같은 공개 도구와 요청자에게 허용한 개인 도구 | 전송, 요청 제한, 토큰 검증, 계정 동의를 분리. [전송 계약](../REMOTE-MCP.md), [인증 계약](../AUTHENTICATION.md) | `tests.test_remote_mcp`, `tests.test_remote_auth`. 기본 공개 경로는 준비한 공개 DB를 읽기 전용으로 연다. |
 | `operations.py`, `recruitment_snapshot.py` | 로컬 데이터 디렉터리와 명시적으로 선택한 작업 → 운영 상태, 새 경로의 검증 백업 또는 추가 공고 수 | 백업은 SQLite, 추가 공고는 해시로 고정한 공개 자료를 사용. 수집 실패와 마지막 관측을 보관 | [운영 절차](../OPERATIONS.md), [표본 검산](../LIVE-COLLECTION.md) |
+| `notice_semantics.py`, `eligibility.py` | 공고의 근거와 프로그램 범위, 확인된 개인 정보 → 구조화한 조건과 판단 | 명시한 범위와 연결어를 분석합니다. 문장 범위가 불명확하면 미확인 조건을 반환합니다. | [조건과 검증](../SCHOLARSHIP-MVP.md), `tests.test_core_intelligence` |
+| `career_documents.py`, `local_memory.py` | 근거가 있는 구조화 문서, 버전과 권한 → 확인한 사실, 휴대용 기억과 인수인계 | 원문 위치와 해시를 쓰며, 반영할 JSON과 Markdown은 사용자가 확인합니다. | `VERSION_REQUIRED`, `VERSION_CONFLICT`, `EXPORT_SCHEMA`. `tests.test_shared_local_memory` |
+| `scholarship.py`, `financial_opportunities.py` | 공개 공고와 승인된 개인 자료 → 유형, 적격, 금액, 준비 자료와 남은 확인 | 기존 공통 스키마를 재사용합니다. 금액, 시간, 상태의 근거를 포함합니다. | `NOT_APPLICABLE`, `NEEDS_VERIFICATION`, `CONFLICTING_EVIDENCE`는 운영 장애와 별도 상태입니다. |
 
 ## REST v1
 
@@ -32,6 +35,6 @@
 | POST `/v1/drafts/{opportunity_id}/{draft_id}` | Bearer. `{"approve":true}` |
 | GET `/v1/account/export` / DELETE `/v1/account` | Bearer. 계정 내보내기와 삭제 |
 
-`local STDIO`는 기본적으로 `search_opportunities`, `get_opportunity`, `get_coverage`를 제공합니다. 개인 세션은 프로필, 경험, 추천 및 초안 도구를 추가합니다. 계정 생성, 규칙 활성화 및 공식 출처 신규 실행은 CLI 경계에 있습니다.
+설치 관리자는 `mcp --collection`을 등록해 공개 도구 7개를 연결합니다. 레거시 옵션 없는 `mcp` 호출은 `search_opportunities`, `get_opportunity`, `get_coverage`를 제공합니다. 개인 세션은 프로필, 경험, 추천 및 초안 도구를 추가합니다. 계정 생성, 규칙 활성화 및 공식 출처 신규 실행은 CLI 경계에 있습니다.
 
 v0.2 수집 모듈, 새 공개 조회 경로와 운영자 명령은 [수집 엔진 모듈 계약](collection-engine.md), [정기 수집](../collection-jobs.md), [온보딩](../../ONBOARDING.md)에 있습니다. 기존 MCP stdio 도구 목록은 기본 설정으로 그대로 호출할 수 있습니다.

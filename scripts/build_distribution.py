@@ -3,33 +3,33 @@
 import argparse
 import hashlib
 import importlib.metadata
-import io
 import json
 import os
 import subprocess
 import sys
-import tarfile
 import tempfile
 import tomllib
 from pathlib import Path
 
 if __package__:
-    from .package_release import ROOT, build
+    from .package_release import ROOT, build, git_files
 else:
-    from package_release import ROOT, build
+    from package_release import ROOT, build, git_files
 
 
-def distribution(revision, output, houses):
+def distribution(revision, output, houses, *, public=False):
     commit = subprocess.check_output(
         ["git", "rev-parse", "--verify", revision + "^{commit}"], cwd=ROOT, text=True
     ).strip()
-    archive = subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=ROOT)
+    files = git_files(commit, public=public, targets=houses)
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="chiron-build-") as tmp:
         source = Path(tmp)
-        with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
-            tree.extractall(source, filter="data")
+        for name, content in files.items():
+            target = source / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
         config = tomllib.loads((source / "pyproject.toml").read_text(encoding="utf-8"))
         for requirement in config["build-system"]["requires"]:
             name, version = requirement.split("==", 1)
@@ -61,7 +61,7 @@ def distribution(revision, output, houses):
     version = config["project"]["version"]
     wheel = output / f"project_chiron-{version}-py3-none-any.whl"
     bundle = output / f"project-chiron-v{version}.zip"
-    zip_sha = build(bundle, wheel, commit, houses)
+    zip_sha = build(bundle, wheel, commit, houses, public=public)
     return {
         "commit": commit,
         "version": version,
@@ -80,13 +80,21 @@ if __name__ == "__main__":
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--wheelhouse", action="append", default=[], metavar="TARGET=PATH")
+    parser.add_argument(
+        "--public", action="store_true", help="Bundle one authored fixture and no observed datasets"
+    )
     opts = parser.parse_args()
     selections = dict(item.split("=", 1) for item in opts.wheelhouse)
     if len(selections) != len(opts.wheelhouse):
         parser.error("Each target can occur only once")
     print(
         json.dumps(
-            distribution(opts.revision, opts.output, {k: Path(v) for k, v in selections.items()}),
+            distribution(
+                opts.revision,
+                opts.output,
+                {k: Path(v) for k, v in selections.items()},
+                public=opts.public,
+            ),
             indent=2,
         )
     )

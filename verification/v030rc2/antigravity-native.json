@@ -1,0 +1,26 @@
+{
+  "schema": "chiron.native-plugin-registration/1",
+  "source_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "os": "macOS arm64",
+  "client": "Antigravity CLI",
+  "version": "1.4.12",
+  "artifact": "chiron-antigravity-0.3.0rc2.zip",
+  "sha256": "8e19dbbd2e648656ebd70df79a8f71c41dd177ed86bdc9e05b4bd763fcdcf35c",
+  "strict_validation": "PASSED",
+  "install": "PASSED",
+  "registered_mcp_servers": [
+    "chiron"
+  ],
+  "registered_skills": [
+    "chiron-install",
+    "chiron-opportunities"
+  ],
+  "enabled": true,
+  "manifest_notes": [
+    "no logo: the plugin shows a generic icon. Add \"logo\": \"assets/logo.svg\" (a .png, .svg, .jpg, .jpeg or .webp file inside the plugin)"
+  ],
+  "uninstall": "PASSED",
+  "l3": "NOT_TESTED",
+  "l4": "NOT_TESTED",
+  "reason": "The standalone native CLI provides configuration operations; no model turn or client MCP tool call was made."
+}

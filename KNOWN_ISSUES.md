@@ -1,5 +1,17 @@
 # 남은 검증과 한계
 
+## v0.3.0rc2 설치와 계정
+
+후보 ZIP, 직접 등록한 스킬, 로컬 MCP, 앱의 플러그인은 설치 상태를 각각 확인합니다. 웹 채팅만 가능한 환경에서는 기기의 파일 쓰기와 프로세스 실행을 확인할 수 없습니다. Claude Desktop의 설치 승인, Google 계정별 사용 자격과 나머지 장비의 호출은 [앱 안내](docs/NATIVE-AI-CONNECTION.md)와 [릴리스 판정](docs/RELEASE-0.3.0rc2.md)에 기록합니다.
+
+## v0.3.0 Local-first Career Intelligence
+
+- 팀의 실제 장학금 정답 30건과 그중 독립 20건은 아직 들어오지 않았습니다. 필드 제공률, 잘못된 적격 판정, 사용자 시간과 비용을 실제 장학금에서 비교하는 시험은 미측정입니다.
+- 실데이터의 모든 조건과 첨부 범위를 확인하기 전에는 `NEEDS_VERIFICATION`을 유지합니다. 자동 파서가 거주지, 기준일, 예외와 표의 각주에 있는 조건 전체를 해석하지는 못합니다. 구형 HWP 및 이미지 OCR도 후속 과제입니다. [정답지 작성](benchmarks/scholarship/README.md)
+- 기기를 옮길 때는 파일의 버전을 대조해 반영하거나 백업을 새 폴더에 복원합니다. 기기 간 자동 병합은 미구현입니다.
+- ChatGPT와 Claude 웹의 원격 연결, Claude Desktop 설치 UI의 실제 호출, Google Antigravity와 AI 모델의 도구 선택은 프로토콜 시험과 별개로 남았습니다. 다른 OS 사용자 계정의 파일 ACL 실기는 각 OS에서 확인합니다. [앱 연결](docs/NATIVE-AI-CONNECTION.md)
+- 직접 HTTPS, Ryzen의 장애 복구와 24시간 운영, MSI Windows와 Ubuntu 실기, 기존 9개 클라이언트 조합 및 전국 100개교 목표를 계속 추적합니다.
+
 ## v0.2.2rc2
 
 - 독립 표본에서 공고 전체의 마감이 없는 글에 개별 프로그램의 마감을 붙였습니다. 마감 제공률과 반환값 정확도는 각각 3/4로, 목표 85%와 98%에 미달했습니다. 지원 자격의 제공은 2/4였고 반환한 2개 중 1개가 정확했습니다. [독립 평가 자료](benchmarks/hardening_022/INDEPENDENT-EVALUATION.md)

@@ -1,6 +1,7 @@
+import re
 from dataclasses import asdict
 
-from .core import ChironError, Question, digest, json_text, terms
+from .core import ChironError, Question, cleaned, digest, json_text, terms
 
 FIELD_LABELS = {
     "context": "당시 상황은 다음과 같습니다.",
@@ -9,6 +10,14 @@ FIELD_LABELS = {
     "individual_result": "개인 성과는 다음과 같습니다.",
     "team_result": "팀 전체 성과는 다음과 같습니다.",
 }
+QUESTION_CUES = {
+    "motivation": ("지원동기", "지원 동기", "지원 이유", "신청 사유"),
+    "study_plan": ("학업계획", "학업 계획", "성장 계획", "계획"),
+    "contribution": ("기여", "역할", "협업"),
+    "challenge": ("문제", "해결", "어려움"),
+    "results": ("성과", "결과", "배운"),
+}
+_NUMBERS = re.compile(r"[+-]?\d+(?:[,.]\d+)*(?:%p|%|\s*(?:건|명|개|원|개월|년|점|학점))?")
 
 
 def _claim(experience: dict, field: str) -> dict:
@@ -50,17 +59,12 @@ def _measure(text: str, unit: str | None) -> int | None:
     return None
 
 
-def draft(
-    opportunity: dict,
-    question: Question,
-    experiences: list[dict],
-    experience_ids: list[str] | None = None,
-) -> dict:
+def _select(opportunity, question, experiences, experience_ids, limit):
     if experience_ids is not None and (
         not isinstance(experience_ids, list) or len(experience_ids) > 5
     ):
         raise ValueError("Choose at most five experiences")
-    keywords = terms(f"{question.prompt} {opportunity['title']}")
+    keywords = terms(f"{question.prompt if question else ''} {opportunity['title']}")
     confirmed = {e["id"]: e for e in experiences if e["status"] == "user_confirmed"}
     selected = []
     if experience_ids is not None:
@@ -71,12 +75,150 @@ def draft(
     else:
         ranked = sorted(
             (
-                (len(keywords & terms(" ".join([e["title"], *e["tags"], e["action"]]))), e["id"])
+                (
+                    len(
+                        keywords
+                        & terms(
+                            " ".join(
+                                [
+                                    e["title"],
+                                    *e["tags"],
+                                    *e.get("competencies", []),
+                                    e.get("role", ""),
+                                    e["action"],
+                                ]
+                            )
+                        )
+                    ),
+                    e["id"],
+                )
                 for e in confirmed.values()
             ),
             reverse=True,
         )
-        selected = [confirmed[key] for score, key in ranked[:1] if score > 0]
+        selected = [confirmed[key] for score, key in ranked[:limit] if score > 0]
+    return selected
+
+
+def writing_context(opportunity, question, experiences, experience_ids=None) -> dict:
+    relevant = _select(opportunity, question, experiences, experience_ids, 5)
+    facts = [
+        _claim(experience, field)
+        | {"ownership": "team" if field == "team_result" else "individual"}
+        for experience in relevant
+        for field in FIELD_LABELS
+        if experience.get(field)
+    ]
+    fields = opportunity["evidence"]
+    return {
+        "opportunity": {
+            "id": opportunity["id"],
+            "title": opportunity["title"],
+            "url": opportunity["canonical_url"],
+        },
+        "question": asdict(question) if question else None,
+        "question_focus": [
+            name
+            for name, phrases in QUESTION_CUES.items()
+            if question and any(phrase in question.prompt for phrase in phrases)
+        ],
+        "facts": facts,
+        "documents": fields.get("documents"),
+        "deadline": fields.get("deadline_at"),
+        "official_questions": opportunity["questions"],
+        "mode": "confirmed_facts_only",
+    }
+
+
+def _edited_claims(text, facts):
+    known = {}
+    for claim in facts:
+        known.setdefault(claim["sentence"], []).append(claim)
+        if claim["field"] != "team_result":
+            known.setdefault(claim["value"], []).append(claim)
+    accepted, uncovered = [], []
+    for line, paragraph in enumerate(text.splitlines(), 1):
+        if span := paragraph.strip():
+            # A sourced fact can itself span lines. Its canonical legacy rendering remains valid
+            # there, but the stricter edit format asks the user to choose an atomic field.
+            candidates = known.get(span, [])
+            if len(candidates) == 1:
+                accepted.extend(candidates)
+            else:
+                uncovered.append(
+                    {"line": line, "reason": "ambiguous_fact" if candidates else "unverified_text"}
+                )
+    return accepted, uncovered
+
+
+def revised_draft(opportunity, question, experiences, text, *, revises=None) -> dict:
+    text = cleaned(text, 10_000, required=False)
+    facts = [
+        _claim(experience, field)
+        for experience in experiences
+        if experience["status"] == "user_confirmed"
+        for field in FIELD_LABELS
+        if experience.get(field)
+    ]
+    claims, uncovered = _edited_claims(text, facts)
+    length = _measure(text, question.unit)
+    supported_numbers = {
+        number.strip() for item in facts for number in _NUMBERS.findall(item["value"])
+    }
+    unknown_numbers = sorted(
+        {value.strip() for value in _NUMBERS.findall(text)} - supported_numbers
+    )
+    warnings = []
+    if question.limit is not None and (length is None or length > question.limit):
+        warnings.append("Length limit is exceeded or its unit has not been confirmed.")
+    if not claims or not any(claim["field"] == "action" for claim in claims):
+        warnings.append("Include a confirmed individual action.")
+    if len({claim["fact_id"] for claim in claims}) != len(claims):
+        warnings.append("The same verified fact appears more than once.")
+    state = "needs_review" if uncovered or unknown_numbers or warnings else "ready_for_review"
+    result = {
+        "question": asdict(question),
+        "text": text,
+        "claims": claims,
+        "state": state,
+        "length": length,
+        "warnings": warnings,
+        "uncovered_lines": uncovered,
+        "unverified_numbers": unknown_numbers,
+        "format": "verified_lines",
+    }
+    if revises is not None:
+        result["revises"] = revises
+    return {"id": digest(json_text([opportunity["id"], result]))[:32], **result}
+
+
+def verify_draft(draft_record: dict, experiences: dict) -> bool:
+    claims = draft_record["claims"]
+    if not validate_claims(claims, experiences):
+        return False
+    if draft_record.get("format") == "verified_lines":
+        question = Question(**draft_record["question"])
+        selected, uncovered = _edited_claims(draft_record["text"], claims)
+        length = _measure(draft_record["text"], question.unit)
+        return (
+            draft_record["state"] == "ready_for_review"
+            and bool(claims)
+            and selected == claims
+            and not uncovered
+            and len({claim["fact_id"] for claim in claims}) == len(claims)
+            and any(claim["field"] == "action" for claim in claims)
+            and (question.limit is None or (length is not None and length <= question.limit))
+        )
+    return draft_record["text"] == "\n".join(claim["sentence"] for claim in claims)
+
+
+def draft(
+    opportunity: dict,
+    question: Question,
+    experiences: list[dict],
+    experience_ids: list[str] | None = None,
+) -> dict:
+    selected = _select(opportunity, question, experiences, experience_ids, 1)
 
     claims = []
     warnings = []
@@ -102,7 +244,7 @@ def draft(
         warnings.append("The official length unit needs confirmation.")
     if omitted:
         warnings.append("Some evidence was left out to stay within the length limit.")
-    if not validate_claims(claims, confirmed):
+    if not validate_claims(claims, {exp["id"]: exp for exp in selected}):
         raise ChironError("DRAFT_CONFLICT", "Draft claims lack confirmed evidence")
     result = {
         "question": asdict(question),

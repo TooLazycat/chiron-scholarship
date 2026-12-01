@@ -1,23 +1,34 @@
 # CHIRON 설치
 
-v0.2.2rc2는 로컬 stdio를 기본으로 설치합니다. MCP 환경에서 `chiron-remote-mcp`와 `chiron-remote-grant`도 사용할 수 있습니다. M1에서는 새 설치와 공개 DB의 HTTP 조회를 확인했습니다. [로컬 HTTP 사용법](REMOTE-MCP.md), [장비별 실측](TESTING-MATRIX.md)
+v0.3.0rc2는 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
 
-Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 공개 공고 스냅샷으로 시작합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
+Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 설치한 배포본의 표본으로 시작합니다. 공개 배포본은 장학금 합성 예시 1건을, 전체 검증 키트는 과거 공고 218건을 사용합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
 
 ## 빠른 시작
 
-공식 배포 ZIP의 SHA-256을 배포자가 별도로 제공한 값과 비교한 뒤 압축을 풉니다. 프로젝트 디렉터리에서 아래 명령을 실행합니다. Windows에서 PowerShell 프로필이 로컬 스크립트 실행을 제한하는 경우 Python 경로를 사용할 수 있습니다.
+파일과 터미널을 사용할 수 있는 AI에 저장소 링크와 요청 한 문장을 보내세요.
 
-| 환경 | 설치 | 확인 |
+```text
+https://github.com/jhchoi0309/Project-CHIRON
+이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘.
+```
+
+에이전트는 원하는 버전이 게시됐는지 확인합니다. GitHub Release를 사용할 수 있으면 신뢰한 후보 checkout에서 `python scripts/fetch_release.py --output-dir ./chiron-download`를 실행합니다. 원격에 해당 태그와 파일이 없으면 팀에서 받은 같은 버전의 공개용 ZIP과 별도 SHA-256이 필요합니다. 검증된 ZIP을 풀어 설치 명령을 실행하세요. checkout 및 내부 QA ZIP에서 전체 표본을 설치하려면 팀의 승인이 필요합니다. 비공개 사본은 기존 Git 또는 GitHub CLI의 접근 권한을 이용하세요. [에이전트용 지침](AGENT-INSTALL.md), [English installation](installation/EN.md)
+
+**설치 관리자 경로.** 현재 앱 하나에 공개 MCP와 설치 스킬을 연결합니다. 먼저 아래 미리보기로 대상 앱과 범위를 확인합니다. 일반적인 개인 설치는 사용자 범위를 선택합니다. 프로젝트에만 연결할 때는 `--scope project --project-dir "프로젝트 경로"`를 사용하세요.
+
+| 환경 | 미리보기 | MCP 설치 |
 | --- | --- | --- |
-| macOS, Linux | `sh ./install.sh install` | `sh ./install.sh doctor` |
-| Windows PowerShell | `.\install.ps1 install` | `.\install.ps1 doctor` |
-| Windows Python Launcher | `py -3 scripts/install.py install` | `py -3 scripts/install.py doctor` |
-| 특정 Python | `python3.14 scripts/install.py install` | `python3.14 scripts/install.py doctor` |
+| macOS, Linux | `sh install.sh install --client auto --scope user --dry-run` | `sh install.sh install --client auto --scope user --yes` |
+| Windows PowerShell | `py -3 scripts/install.py install --client auto --scope user --dry-run` | `py -3 scripts/install.py install --client auto --scope user --yes` |
 
-`install.sh`와 `install.ps1`에서 사용할 Python은 `CHIRON_INSTALL_PYTHON`에 인터프리터의 절대 경로를 지정해 고를 수 있습니다. 같은 설치의 유지보수는 최초 설치에 사용한 Python 주, 부 버전과 아키텍처로 실행합니다.
+세션에서 앱을 판별할 수 없으면 에이전트가 자신의 실행 환경을 확인해 `--client codex`, `--client claude`, `--client gemini` 또는 `--client antigravity`를 지정합니다. 설치 스킬 `chiron-install`과 공고 사용 스킬 `chiron-opportunities`는 한 명령으로 등록합니다. MCP와 같은 클라이언트 이름과 범위를 사용하세요. 예를 들어 Codex라면 `python scripts/install_skill.py install --client codex --scope user --yes`입니다. Windows에서 `python` 대신 `py -3`를 사용할 수 있습니다. 스킬은 별도로 `python scripts/install_skill.py status --client codex --scope user`에서 확인합니다.
 
-결과의 `python`은 버전을 바꿔도 유지되는 실행 경로입니다. `doctor`가 `ok: true`를 반환하면 선택한 데이터 디렉터리의 DB를 열고 MCP 클라이언트가 실제 stdio 서버에 연결한 것입니다. `diagnostic.probe.called_tools`에 호출한 공개 도구 목록이 있습니다. 코어 프로필의 진단은 공개 DB와 런타임 무결성을 검사합니다.
+**앱의 플러그인 경로.** 지원되는 앱은 배포 ZIP의 `dist/plugins/`에서 자신의 패키지를 선택할 수 있습니다. 먼저 관리 런타임을 설치하고 동일 앱의 MCP를 두 번 등록하지 않도록 한 방식을 선택합니다. Claude Desktop 확장에는 MCP 런처가 들어가며 앱 내 승인 절차가 있습니다. 다른 앱의 스킬 설치 실적은 따로 확인합니다. [앱별 연결](NATIVE-AI-CONNECTION.md), [패키지 목록](PLUGIN-DEVELOPMENT.md)
+
+런타임 선택에는 `CHIRON_INSTALL_PYTHON`에 사용할 Python의 절대 경로를 지정할 수 있습니다. Python 3.12 이상이 없으면 사용자용 [Python 배포](https://www.python.org/downloads/)를 안내합니다. Node 런처가 필요한 플러그인에서는 호스트 제공 런타임을 확인한 뒤 필요한 경우 [Node.js 배포](https://nodejs.org/en/download)로 연결합니다. PowerShell 스크립트 사용이 제한된 장비는 위 Python 명령으로 실행할 수 있습니다.
+
+설치 뒤 `python scripts/install.py doctor`로 공개 DB와 stdio 연결을 점검합니다. 앱을 다시 열고 한글 '장학'으로 검색한 공고의 ID와 URL을 상세와 근거에서 대조하세요. 공개 키트의 공고 상세에서는 `source_ids`의 `fixture:install`과 `official_url=null`을 확인합니다. `sample_mode`는 초기화 결과에서 확인합니다. example.org 주소는 시험에만 사용합니다. 실제 공고의 출처 URL과 관측 시각은 그 공식 기관의 원문과 함께 확인합니다. SDK의 호출, 앱이 수행한 직접 호출, 실제 모델이 선택한 도구를 따로 기록합니다. [사용 앱 검증](CLIENT-VERIFICATION.md)
 
 ## 저장 위치와 자료 보존
 
@@ -29,7 +40,7 @@ Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필�
 
 Linux에서 절대 경로인 `XDG_DATA_HOME`이 비어 있으면 `~/.local/share`를 사용합니다. `--prefix`로 실행 환경을, `--data-dir`로 공개, 개인 DB의 상위 디렉터리를 지정할 수 있습니다. 새 설치에서 데이터 경로의 우선순위는 `--data-dir`, `CHIRON_DATA_DIR`, OS 기본 경로입니다. 기존 설치는 저장된 경로를 재사용합니다. 두 디렉터리는 서로 독립된 경로여야 합니다. 다른 파일이 있는 미관리 실행 폴더는 설치 대상으로 사용하지 않습니다.
 
-첫 실행 시 기본 공개 공고를 가져오는 원본은 배포본에 포함된 관측 스냅샷입니다. 기존 공개 DB는 식별자와 스키마를 확인합니다. 버전 전환 시 공개 DB를 SQLite의 온라인 백업 방식으로 `<prefix>/backups`에 보관하고 복사본에서 마이그레이션을 시험합니다. 기존 개인 DB에 스키마 변경이 필요하면 권한이 제한된 임시 디렉터리에서 그 변경도 점검합니다. 실제 마이그레이션은 각 DB에서 트랜잭션으로 수행합니다. 외부 서비스로 자료를 전송하지 않습니다.
+첫 실행의 표본은 배포본에 따라 다릅니다. 합성 자료나 과거 관측을 현재 신청할 수 있는 공고로 안내하지 않습니다. 설치 관리자는 기존 공개 DB의 식별자와 스키마를 확인하고 전환 시 `<prefix>/backups`에 복사본을 두고 검사합니다. 이전 개인 DB의 스키마 전환은 사본에서 먼저 검증합니다. 소유자가 개인 모드를 계속 쓰려면 `local-migrate`로 백업과 전환을 실행합니다. [개인 DB 이관](LOCAL-MEMORY.md)
 
 ## 설치 소스와 프로필
 
@@ -52,7 +63,7 @@ Linux에서 절대 경로인 `XDG_DATA_HOME`이 비어 있으면 `~/.local/share
 
 ## 오프라인 설치
 
-배포본에 사용할 환경의 wheelhouse가 들어 있으면 `--offline`으로 설치할 수 있습니다. rc2 배포 ZIP에는 Apple Silicon macOS의 CPython 3.14용 `wheelhouses/macos-arm64-cp314`가 들어 있습니다. 이전 후보에서 검증한 CPython 3.12와 3.15용 Mac wheelhouse는 각 배포본의 manifest에서 확인하세요. 장비 검증 키트는 ZIP 안의 `START-HERE.md`부터 실행합니다. [실장비 절차](DEVICE-VERIFICATION.md)
+오프라인 의존성이 들어 있는 배포본에는 `--offline`을 사용합니다. 이 후보 ZIP에는 Apple Silicon macOS의 CPython 3.14용 `wheelhouses/macos-arm64-cp314`가 들어 있습니다. v0.2.2rc2 장비 검증 키트의 대상과 해시는 `START-HERE.md`에서 찾을 수 있습니다. [실장비 절차](DEVICE-VERIFICATION.md)
 
 다른 플랫폼이나 별도 키트에는 대상 Python, OS, CPU용 wheelhouse와 별도로 확인한 lock 해시를 지정합니다.
 
@@ -66,14 +77,13 @@ python3.14 scripts/install.py install --offline \
 
 ## AI 클라이언트 등록
 
-프로젝트 범위의 원하는 클라이언트만 선택합니다. `--client`는 반복할 수 있습니다.
+사용자가 여러 앱을 요청한 경우에만 `--client`를 반복해 지정합니다. 예를 들어 Codex와 Claude Code를 특정 프로젝트에서 함께 사용하려면 다음 명령으로 대상 경로부터 확인합니다.
 
 ```sh
-sh ./install.sh install --client codex --client claude --client gemini \
-  --scope project --project-dir "/path/to/my/project"
+sh install.sh install --client codex --client claude --scope project --project-dir "/path/to/my/project" --dry-run
 ```
 
-`--client all --dry-run`을 사용하면 현재 PATH에서 발견한 세 CLI와 들어갈 경로를 볼 수 있습니다. 같은 명령에서 `--dry-run`을 빼면 발견한 클라이언트만 등록하고 `client_detection`에 결과를 남깁니다. GUI만 설치한 경우에는 `--client`로 클라이언트를 직접 지정할 수 있습니다. 전역 사용자 설정을 선택하려면 `--scope user`를 명시합니다. Claude Code는 `--scope local`도 지원합니다. 임시 프로필의 설정은 `--client-home /absolute/test/home`으로 분리합니다.
+`--client all`은 여러 앱 연결을 명시적으로 요청했을 때 선택할 수 있습니다. 임시 시험에는 `--client-home /absolute/test/home`, 별도 런타임과 데이터 경로를 사용합니다. 실제 여러 앱에서 개인 자료를 함께 쓰려면 각각 권한을 부여해야 합니다. [클라이언트별 권한](LOCAL-MEMORY.md)
 
 등록 결과의 실행 파일은 설치 결과의 `python`입니다. 인수는 `-I -m chiron --data-dir <절대 경로> mcp --collection`입니다. 클라이언트를 다시 시작한 뒤 `chiron-mcp` 도구 목록에서 공개 공고를 조회합니다. 클라이언트가 표시하는 작업 폴더 신뢰, 서버 사용 확인 등은 해당 클라이언트에서 결정합니다. 개인 메모리 접근에는 별도 승인과 인증이 필요합니다.
 

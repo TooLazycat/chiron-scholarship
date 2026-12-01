@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "commit": "6ac0df6c7726f175fae2bdb4c17f7b67c693d09e",
+  "mac_offline": true,
+  "source": "verified_release_zip",
+  "mcp_public_tools": 7,
+  "sdk_version": "1.30.0",
+  "public_install_created_private_db": false,
+  "personal_cli_created_local_owner": true,
+  "scoped_config_used_stable_launcher": true,
+  "projections_schema_validated": 3,
+  "architecture": "arm64"
+}

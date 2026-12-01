@@ -1,8 +1,10 @@
 # 온보딩
 
-코드를 개발할 때는 비공개 저장소의 `main`에서 브랜치를 시작합니다. 이미 실행한 실기 결과와 비교하려면 장비 키트의 `0c9a6a1`을 사용하세요. Mac의 개발 가상환경은 `.venv`입니다. 아래 단계로 준비한 뒤 `.venv/bin/python -m unittest discover -s tests -t .`를 실행합니다. [장비별 재현](docs/DEVICE-VERIFICATION.md), [실제 클라이언트 시험](docs/CLIENT-VERIFICATION.md)
+v0.3.0에서는 여러 AI 클라이언트를 하나의 런타임에 연결합니다. [공용 메모리](docs/LOCAL-MEMORY.md)의 절차로 합성 계정의 권한과 인수인계를 시험합니다. 공고와 자격 평가를 맡는 팀원은 [장학금 정답지](benchmarks/scholarship/README.md)에서 개발용 자료와 독립 정답의 관리 절차를 확인하세요.
 
-운영 담당자는 [로컬 HTTP 기동](docs/REMOTE-MCP.md), 계정 담당자는 [인증과 동의](docs/AUTHENTICATION.md), 수집 담당자는 [원문과 재생](docs/LIVE-COLLECTION.md)과 [대학 평가 재현](docs/collector-evaluation-022.md)부터 시작합니다. 빈 데이터 폴더에서 `chiron-core init-sample`을 실행하면 218개 기본 공고가 준비됩니다. `chiron-core ops-status`로 공개 DB와 워커 상태를 확인할 수 있습니다.
+일반 개발은 저장소의 최신 검토 기준에서 브랜치를 시작합니다. 릴리스를 재현할 때는 배포 manifest가 가리키는 제품 커밋을 체크아웃합니다. 이미 실행한 실기 결과와 비교하려면 장비 키트의 `0c9a6a1`을 사용하세요. Mac의 개발 가상환경은 `.venv`입니다. 아래 단계로 준비한 뒤 `.venv/bin/python -m unittest discover -s tests -t .`를 실행합니다. [장비별 재현](docs/DEVICE-VERIFICATION.md), [실제 클라이언트 시험](docs/CLIENT-VERIFICATION.md)
+
+운영 담당자는 [로컬 HTTP 기동](docs/REMOTE-MCP.md), 계정 담당자는 [인증과 동의](docs/AUTHENTICATION.md), 수집 담당자는 [원문과 재생](docs/LIVE-COLLECTION.md)과 [대학 평가 재현](docs/collector-evaluation-022.md)부터 시작합니다. 빈 데이터 폴더에서 `chiron-core init-sample`을 실행하면 해당 배포본의 표본을 준비합니다. 과거 공고 218개 복원은 팀의 전체 검증 키트에서 재현합니다. `chiron-core ops-status`로 공개 DB와 워커 상태를 확인할 수 있습니다.
 
 사용자는 [한국어 설치](docs/INSTALLATION.md) 또는 [English installation](docs/installation/EN.md)에서 시작하세요. 팀원은 설치/어댑터, 프로토콜/메모리, 수집/근거 중 담당 모듈을 선택하고 [모듈별 시험](docs/modules/distribution.md)과 [기존 수집 계약](docs/modules/collection-engine.md)을 실행합니다. 개인 계정 생성 시 `chiron-core account-new --token-file "/개인/폴더/chiron.token"`을 사용하면 새 파일에 토큰을 저장합니다. 승인한 클라이언트에만 이 파일 경로를 설정합니다.
 
@@ -56,7 +58,11 @@ python run_chiron.py application OPPORTUNITY_ID
 4. `python benchmarks/fieldwork/verify.py`, `python benchmarks/evaluation/run.py --panel fieldwork`, `python benchmarks/evaluation/faults.py`로 이전 고정 자료를 재현합니다. rc2의 상세와 페이지 이동은 `python -m unittest tests.test_notice_details tests.test_pagination_rc2 -v`로 확인합니다. 공식 게시판 직접 요청은 [장비별 평가](docs/DEVICE-VERIFICATION.md)를 따릅니다.
 5. 로컬 공개 REST의 추가 경로는 `/v1/sources`, `/v1/sources/{source_id}`, `/v1/opportunities/{id}/evidence`와 `/v1/opportunities/{id}/history`입니다. 기존 MCP 목록에 이 조회를 더하려면 `chiron-mcp --collection`을 사용합니다. 운영자 변경은 로컬 CLI에서 실행합니다.
 
-## 소스에서 릴리스 재현
+## 현재 후보의 빌드 검증
+
+출력 폴더를 두 곳 준비하고 동일한 제품 커밋, Python과 wheelhouse로 `scripts/build_distribution.py`를 두 번 실행합니다. 배포 파일의 SHA-256과 ZIP 내부 목록을 대조한 뒤 빈 경로에 설치합니다. 해당 후보의 커밋과 결과는 [현재 릴리스](docs/RELEASE-0.3.0rc2.md)에 있습니다.
+
+## v0.2.2rc2 검증 키트 재현
 
 릴리스 ZIP을 검사하면 Git 커밋, 확인한 파일 수와 ZIP 전체의 SHA-256이 출력됩니다. `EXPECTED_SHA256`은 배포자가 따로 전달한 값으로 바꿉니다. 장비 검증 ZIP의 해시 확인 방법은 [장비 안내](docs/DEVICE-VERIFICATION.md)에 있습니다.
 

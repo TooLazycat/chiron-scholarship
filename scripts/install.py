@@ -43,6 +43,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "org.project-chiron.installer/1"
+CLIENT_BINARIES = {"codex": "codex", "claude": "claude", "gemini": "gemini", "antigravity": "agy"}
+CLIENT_HOME_VARS = ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "GEMINI_CLI_HOME", "HOME", "USERPROFILE")
 GEN = re.compile(r"[a-f0-9]{32}\Z")
 ROUTER_CODE = """import json, os, re, site, sys
 from pathlib import Path
@@ -219,7 +221,7 @@ def _owned_remove(root, inventory):
 def _python_cmd(python, args, *, allow_fail=False, cwd=None, timeout=180, client_scope=None):
     env = local_environment(client=True)
     if client_scope is not None:
-        for key in ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "HOME", "USERPROFILE"):
+        for key in CLIENT_HOME_VARS:
             env.pop(key, None)
             if client_scope.get(key):
                 env[key] = client_scope[key]
@@ -263,8 +265,8 @@ def _verify_stage(python, profile, data, *, probe=True):
         raise ValueError("Fresh installation did not return a sample notice")
     if profile != "core" and probe:
         doctor = json.loads(_chiron(python, data, ["doctor", "--json", "--probe"]).stdout)
-        if doctor.get("ok") is not True:
-            raise ValueError("MCP protocol doctor did not pass")
+        if doctor.get("ok") is not True or doctor.get("probe", {}).get("status") != "passed":
+            raise ValueError("The staged MCP runtime failed its public scholarship search and evidence check")
     return version
 
 
@@ -415,7 +417,7 @@ def _prepare(prefix, selected_wheel, args):
         raise
 
 
-def _client(program, action, entry, prefix, data):
+def _client(program, action, entry, prefix, data, *, preview=False):
     call = [
         "-m",
         "chiron.client_config",
@@ -434,33 +436,70 @@ def _client(program, action, entry, prefix, data):
     ]
     if entry.get("home"):
         call += ["--home", entry["home"]]
-    result = json.loads(_python_cmd(program, call, client_scope=entry.get("client_scope")).stdout)
+    if preview:
+        # The managed runtime need not exist yet. Use the same read-only planner
+        # shipped beside this installer without importing code from the caller's cwd.
+        call = [
+            "-c",
+            "import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); "
+            "runpy.run_module('chiron.client_config',run_name='__main__')",
+            str(ROOT / "src"),
+            *call[2:],
+        ]
+    process = _python_cmd(program, call, client_scope=entry.get("client_scope"), allow_fail=True)
+    if process.returncode:
+        try:
+            failure = json.loads(process.stderr)
+        except ValueError:
+            failure = {}
+        code = failure.get("error") if isinstance(failure, dict) else None
+        safe_code = code if isinstance(code, str) and re.fullmatch("[A-Z_]{1,64}", code) else "CHECK_FAILED"
+        raise ValueError(f"{entry['client']} client {action} failed ({safe_code})")
+    result = json.loads(process.stdout)
     if entry.get("config_path") and result["config_path"] != entry["config_path"]:
         raise ValueError("Client configuration location changed since registration")
     return result
 
 
 def _detection(requested):
-    if "all" not in (requested or []):
-        return {}
-    return {client: shutil.which(client) is not None for client in ("codex", "claude", "gemini")}
+    if "auto" in (requested or []):
+        if requested != ["auto"]:
+            raise ValueError("--client auto must identify exactly one client; use it alone")
+        # Installation paths and credentials do not identify the calling AI session.
+        sessions = {
+            "codex": bool(os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")),
+            "claude": os.environ.get("CLAUDECODE", "").lower() in {"1", "true"},
+            "gemini": os.environ.get("GEMINI_CLI", "").lower() in {"1", "true"},
+        }
+        active = [name for name, found in sessions.items() if found]
+        if len(active) != 1:
+            raise ValueError(
+                "Cannot identify one current AI client. Supply --client codex, claude, "
+                "gemini or antigravity for the active local client. Desktop plugin installs "
+                "use the desktop package; a web chat needs a local execution environment."
+            )
+        return {active[0]: True}
+    if "all" in (requested or []):
+        found = {name: shutil.which(binary) is not None for name, binary in CLIENT_BINARIES.items()}
+        if not any(found.values()) and requested == ["all"]:
+            raise ValueError("No supported client CLI found on PATH; select the intended client")
+        return found
+    return {}
 
 
 def _clients(args):
     available = getattr(args, "client_detection", {})
-    names = [name for name in args.client or [] if name != "all"]
-    if args.scope == "local" and "all" in (args.client or []):
-        raise ValueError(
-            "Choose --scope project or user for all clients; only Claude supports local scope"
-        )
+    names = [name for name in args.client or [] if name not in {"all", "auto"}]
     names += [name for name, present in available.items() if present]
+    if args.scope == "local" and any(name != "claude" for name in names):
+        raise ValueError("Only Claude Code supports local scope; select --scope project or user")
     return [
         {
             "client": value,
             "scope": args.scope,
             "client_scope": {
                 k: os.environ.get(k)
-                for k in ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "HOME", "USERPROFILE")
+                for k in CLIENT_HOME_VARS
             }
             if not args.client_home
             else {},
@@ -507,11 +546,15 @@ def _python_for(prefix, state):
 
 
 def _entries_union(old, more):
-    result = list(old)
-    for entry in more:
-        if entry not in result:
-            result.append(entry)
-    return result
+    result = {}
+    for entry in [*old, *more]:
+        # A user-scoped registration has one target regardless of the checkout
+        # the agent was working in when the user requested installation again.
+        key = (entry["client"], entry["scope"], entry["config_path"])
+        if entry["scope"] == "local":
+            key = (*key, entry["project_dir"])
+        result.setdefault(key, entry)
+    return list(result.values())
 
 
 def _cleanup_generation(prefix, name):
@@ -561,8 +604,8 @@ def _schema(program, action, data):
     return json.loads(_python_cmd(program, [ROOT / "scripts/install_data.py", action, data]).stdout)
 
 
-def _activate_data(program, data, profile):
-    _schema(program, "migrate", data)
+def _activate_data(program, data, profile, *, rehearsal=False):
+    _schema(program, "rehearse" if rehearsal else "migrate", data)
     _chiron(program, data, ["init-sample"])
     flags = ["doctor", "--json"]
     if profile != "core":
@@ -570,6 +613,7 @@ def _activate_data(program, data, profile):
     report = json.loads(_chiron(program, data, flags).stdout)
     if report.get("ok") is not True:
         raise ValueError("The active runtime could not verify the selected data")
+    return report
 
 
 def _commit_record(prefix, record):
@@ -624,7 +668,7 @@ def _recover(prefix, *, resume=True):
         elif op["changed"] is None:
             # If a process stopped inside the adapter, inspect its durable receipt first.
             current = _client(program, "probe", op["entry"], prefix, (after or before)["data_dir"])
-            target = "managed" if op["action"] == "register" else "absent"
+            target = "absent" if op["action"] == "unregister" else "managed"
             if current["status"] == "recovery_pending":
                 changed = _client(
                     program, op["action"], op["entry"], prefix, (after or before)["data_dir"]
@@ -656,10 +700,14 @@ def _apply_clients(prefix, program, data, record, entries, action):
     for entry in entries:
         current = _client(program, "probe", entry, prefix, data)
         entry = {**entry, "config_path": current["config_path"]}
-        op = {"entry": entry, "action": action, "previous": current["status"], "changed": None}
+        # Older adapters already handle healthy and absent registrations through
+        # register. A missing entry with a surviving ownership receipt needs repair.
+        operation = "register" if action == "repair" and current["status"] != "conflict" else action
+        op = {"entry": entry, "action": operation, "previous": current["status"], "changed": None}
         record["client_changes"].append(op)
         _save(prefix / "pending.json", record)
-        result = _client(program, action, entry, prefix, data)
+        result = _client(program, operation, entry, prefix, data)
+        op["status"] = result["status"]
         op["changed"] = bool(result.get("changed"))
         _save(prefix / "pending.json", record)
         if result["status"] in {"registered", "already_registered"}:
@@ -726,7 +774,7 @@ def _rehearse(prefix, program, data, name, profile, plan):
                 shutil.copyfile(backup, trial / "public.sqlite3")
             if private_upgrade:
                 _sqlite_backup(data / "private.sqlite3", trial / "private.sqlite3")
-            _activate_data(program, trial, profile)
+            _activate_data(program, trial, profile, rehearsal=True)
     return backup
 
 
@@ -777,6 +825,24 @@ def _status(prefix, doctor, args):
         tested = _chiron(stable, data, ["doctor", "--json", "--probe"], allow_fail=True)
         result["ok"] = not tested.returncode
         result["diagnostic"] = json.loads(tested.stdout or "{}")
+    registrations = []
+    for entry in state["clients"]:
+        try:
+            inspected = _client(stable, "probe", entry, prefix, data)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            inspected = {"status": "unreadable"}
+        valid = inspected["status"] == "managed" and not inspected.get("other_scope_conflicts")
+        registrations.append(
+            {
+                "client": entry["client"],
+                "scope": entry["scope"],
+                "ok": valid,
+                "status": inspected["status"],
+                "cli_on_path": inspected.get("client_available"),
+            }
+        )
+    result["registrations"] = registrations
+    result["ok"] = result["ok"] and all(row["ok"] for row in registrations)
     return (int(not result["ok"]), result)
 
 
@@ -792,6 +858,10 @@ def _rollback(prefix, previous, data):
         raise ValueError("Previous generation failed its integrity check")
     if old["profile"] == "core" and previous["clients"]:
         raise ValueError("A core-only rollback cannot serve the registered MCP clients")
+    for entry in previous["clients"]:
+        # A newer adapter such as Antigravity may not exist in a prior wheel.
+        # Verify that the restored runtime can maintain every retained registration.
+        _client(_python_for(prefix, old), "probe", entry, prefix, data)
     schemas = _schema(_python_for(prefix, old), "plan", data)
     if any(entry["current"] != entry["expected"] for entry in schemas.values()):
         raise ValueError("The previous runtime cannot read the current public and private schemas")
@@ -827,6 +897,9 @@ def _rollback(prefix, previous, data):
 
 def _managed(args):
     args.client_detection = _detection(args.client)
+    requested = _clients(args)
+    if args.client and args.action in {"uninstall", "rollback", "status", "doctor"}:
+        raise ValueError("This runtime-wide operation does not accept a client filter")
     default_runtime, default_data = default_locations()
     if os.environ.get("CHIRON_DATA_DIR", "").strip():
         default_data = Path(os.environ["CHIRON_DATA_DIR"])
@@ -862,13 +935,22 @@ def _managed(args):
     if initial and data != Path(initial["data_dir"]):
         raise ValueError("The existing installation uses a different data directory")
     if args.dry_run:
+        targets = requested
+        if initial and args.action in {"repair", "uninstall"} and not requested:
+            targets = initial["clients"]
+        client_plans = []
+        for entry in targets:
+            plan = _client(Path(sys.executable), "plan", entry, prefix, data, preview=True)
+            client_plans.append(
+                {**entry, **{key: plan[key] for key in ("config_path", "status", "collision")}}
+            )
         return 0, {
             "status": "planned",
             "action": args.action,
             "prefix": str(prefix),
             "data_dir": str(data),
             "profile": args.profile or (initial["profile"] if initial else "mcp"),
-            "clients": _clients(args),
+            "clients": client_plans,
             "client_detection": args.client_detection,
             "source": str(args.source or (initial["source"] if initial else ROOT)),
             "python": str(executable(prefix / "venv")),
@@ -930,7 +1012,6 @@ def _managed(args):
                 "Run maintenance with the installation's Python major/minor and architecture"
             )
         args.profile = args.profile or (previous["profile"] if previous else "mcp")
-        requested = _clients(args)
         if args.profile == "core" and (requested or (previous and previous["clients"])):
             raise ValueError("Client registration requires an MCP-enabled profile")
         if args.action == "repair" and previous:
@@ -1026,7 +1107,11 @@ def _managed(args):
         backup = None
         try:
             launcher_backup = _router(prefix, repair=args.action == "repair" or not previous)
-            confirmed = _apply_clients(prefix, program, data, record, requested, "register")
+            if args.action == "repair":
+                targets = requested or current["clients"]
+                confirmed = _apply_clients(prefix, program, data, record, targets, "repair")
+            else:
+                confirmed = _apply_clients(prefix, program, data, record, requested, "register")
             current["clients"] = _entries_union(current["clients"], confirmed)
             _save(prefix / "pending.json", record)
             plan = _schema(program, "plan", data)
@@ -1040,7 +1125,7 @@ def _managed(args):
             _python_cmd(stable, ["-m", "chiron", "--version"])
             record["phase"] = "applying_data"
             _save(prefix / "pending.json", record)
-            _activate_data(stable, data, args.profile)
+            diagnostic = _activate_data(stable, data, args.profile)
             _commit_record(prefix, record)
         except BaseException:
             _recover(prefix, resume=False)
@@ -1049,6 +1134,19 @@ def _managed(args):
             "operation": args.action,
             "launcher_backup": str(launcher_backup) if launcher_backup else None,
             "client_detection": args.client_detection,
+            "registrations": [
+                {
+                    "client": op["entry"]["client"],
+                    "scope": op["entry"]["scope"],
+                    "status": op["status"],
+                    "changed": op["changed"],
+                }
+                for op in record["client_changes"]
+            ],
+            "public_mcp_probe": diagnostic.get("probe", {"status": "not_requested"}),
+            "mcp_sdk_version": diagnostic.get("checks", {}).get("mcp_sdk", {}).get("installed"),
+            "skill_status": "not_checked",
+            "client_e2e": "not_tested",
             "public_backup": str(backup) if backup else None,
         }
 
@@ -1096,7 +1194,7 @@ def main(argv=None):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--project-dir", type=Path, default=Path.cwd())
     parser.add_argument("--profile", choices=("core", "mcp", "dev"))
-    parser.add_argument("--client", action="append", choices=("codex", "claude", "gemini", "all"))
+    parser.add_argument("--client", action="append", choices=(*CLIENT_BINARIES, "auto", "all"))
     parser.add_argument("--scope", choices=("project", "user", "local"), default="project")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--sha256", help="Expected archive, directory manifest, or wheel SHA-256")

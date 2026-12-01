@@ -1,7 +1,9 @@
 import json
 import logging
 from collections import Counter
+from contextlib import contextmanager
 from dataclasses import asdict, replace
+from itertools import groupby
 from pathlib import Path
 
 from .core import (
@@ -18,6 +20,7 @@ from .core import (
     now,
 )
 from .infrastructure import Database
+from .notice_semantics import application_tracks, structured_evidence
 
 LOG = logging.getLogger("chiron.opportunities")
 EVIDENCE_RANK = {
@@ -191,9 +194,20 @@ class OpportunityStore:
             }
             for field, evidence in prior.evidence.items():
                 incoming = current.get(field)
+                if (
+                    field == "required_rule"
+                    and not incoming
+                    and any(
+                        (claim := current.get(name))
+                        and claim.value != getattr(prior.evidence.get(name), "value", None)
+                        and claim.status in {EvidenceStatus.VERIFIED, EvidenceStatus.CONFLICT}
+                        for name in ("eligibility", "required_conditions")
+                    )
+                ):
+                    continue
                 if not incoming and (
                     (
-                        field == "deadline_at"
+                        field in {"deadline_at", "starts_at"}
                         and official_dates & {"deadline_mode", "application_schedule"}
                     )
                     or (
@@ -395,28 +409,35 @@ class OpportunityStore:
                 response["coverage"] = self._coverage(connection)
             return response
 
-    def recommendation_pool(self, score) -> tuple[list[dict], int]:
-        """Select bounded full records in one read snapshot; private terms stay in memory."""
-        limit = 1000
+    @contextmanager
+    def recommendation_pool(self, matches, *, evidence_fields=()):
+        """Examine every ID in one snapshot, hydrating only potentially relevant records."""
         with self.db.transaction() as connection:
             total = connection.execute("SELECT count(*) FROM opportunities").fetchone()[0]
-            if total <= limit:
-                rows = connection.execute("SELECT id FROM opportunities ORDER BY id")
-            else:
-                connection.create_function(
-                    "chiron_relevance",
-                    2,
-                    lambda title, categories: score(title, json.loads(categories)),
-                    deterministic=True,
-                )
-                rows = connection.execute(
-                    "SELECT opportunity_id FROM observations GROUP BY opportunity_id "
-                    "ORDER BY max(chiron_relevance(json_extract(fields,'$.record.title'), "
-                    "json_extract(fields,'$.record.categories'))) DESC, max(observed_at) DESC, "
-                    "opportunity_id LIMIT ?",
-                    (limit,),
-                )
-            return [self._get(connection, row[0]) for row in rows], total
+            rows = connection.execute(
+                "SELECT opportunity_id, json_extract(fields,'$.record') AS record "
+                "FROM observations ORDER BY opportunity_id"
+            )
+
+            def relevant(records):
+                for row in records:
+                    record = json.loads(row["record"])
+                    evidence = record["evidence"]
+                    details = [
+                        value
+                        for key in ("title", *evidence_fields)
+                        if (value := evidence.get(key, {}).get("value"))
+                    ]
+                    if matches(record["title"], record["categories"], details):
+                        return True
+                return False
+
+            candidates = (
+                self._get(connection, key)
+                for key, records in groupby(rows, lambda row: row["opportunity_id"])
+                if relevant(records)
+            )
+            yield candidates, total
 
     @staticmethod
     def _get(connection, key: str) -> dict:
@@ -479,7 +500,7 @@ class OpportunityStore:
             }
             for row in rows
         }
-        return {
+        result = {
             "id": key,
             "canonical_url": rows[0]["canonical_url"],
             "official_url": next(
@@ -509,6 +530,15 @@ class OpportunityStore:
             and fields.get("eligibility", {}).get("status") == EvidenceStatus.VERIFIED,
             "questions": [asdict(item) for item in main.questions],
         }
+        tracks = application_tracks(fields)
+        rule = structured_evidence(fields.get("required_rule", {}), verified=True)
+        if tracks or rule is not None:
+            result["notice_analysis"] = {
+                "tracks": tracks,
+                "required_rule": rule,
+                "preferred_conditions": fields.get("preferred_conditions"),
+            }
+        return result
 
     def get(self, key: str, *, history: bool = False) -> dict:
         identifier(key)

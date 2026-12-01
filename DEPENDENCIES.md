@@ -1,5 +1,9 @@
 # 환경과 의존성
 
+설치 에이전트는 기존 Git 또는 GitHub CLI로 승인된 소스를 확보합니다. 저장소의 릴리스 다운로드 도구를 사용할 때에는 `gh`가 필요합니다. 팀에서 보낸 ZIP은 별도로 받은 해시와 대조해 오프라인으로 설치할 수 있습니다. Python 직접 연결과 Node 기반 플러그인의 전제는 [설치 안내](docs/INSTALLATION.md)에 있습니다.
+
+v0.3.0의 로컬 상태와 휴대용 파일에는 Python 표준 라이브러리의 SQLite, JSON과 파일 기능을 사용합니다. 기존 MCP SDK와 텍스트 PDF 파서를 재사용합니다. 장학금 정답지는 MCP 시험에 포함된 `jsonschema`로 검사합니다. 구형 HWP는 운영체제별 성능과 라이선스를 검토할 후속 파서 후보입니다. [데이터 구조 ADR](docs/decisions/0005-shared-local-memory.md), [첨부 자료 처리](docs/modules/collection-portability.md)
+
 ## v0.2.2rc2
 
 rc2의 수집 변경과 문서 작성 규칙은 새 런타임 의존성을 추가하지 않습니다. 새로 설치한 M1 검증 키트는 CPython 3.14와 MCP SDK 1.30.0을 사용했습니다. 두 Windows 장비와 Ubuntu VM의 의존성은 각각 해당 운영체제와 Python ABI에서 wheelhouse를 준비한 뒤 확인합니다. [설치와 wheelhouse](docs/INSTALLATION.md), [검증 패키지의 해시](verification/rc2/kit-reproduction.json)

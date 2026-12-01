@@ -1,14 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chiron",
-  "version": "0.2.2-rc.2",
+  "version": "0.3.0-rc.2",
   "description": "Search locally stored career opportunities and inspect the original source, evidence and collection coverage.",
   "author": {
     "name": "PROJECT CHIRON"
   },
   "extensions": {
     "com.openai": {
-      "requires_local_executor": true
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/chiron-install/SKILL.md"
     }
   }
 }

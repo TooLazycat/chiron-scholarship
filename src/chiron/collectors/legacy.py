@@ -1,6 +1,7 @@
 import re
 from collections import Counter, defaultdict
 from contextlib import suppress
+from dataclasses import replace
 from datetime import datetime
 
 from ..core import (
@@ -16,6 +17,7 @@ from ..core import (
     now,
     timestamp,
 )
+from .extraction import extract_detail
 
 NAMESPACES = {"inha", "radar"}
 FIRST_PARTY_RADAR = {
@@ -153,7 +155,7 @@ def _add_date(
         )
 
 
-def _record(provider: str, raw: dict, detail: dict, source: Source) -> Record:
+def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -> Record:
     own = source.owns(raw["url"])
     same = detail.get("url") == raw["url"]
     full = (raw | detail) if same else raw
@@ -213,7 +215,7 @@ def _record(provider: str, raw: dict, detail: dict, source: Source) -> Record:
             )
         categories = full["categories"]
         external_id = full["opportunity_id"]
-    return Record(
+    record = Record(
         external_id,
         url,
         full["title"],
@@ -221,6 +223,32 @@ def _record(provider: str, raw: dict, detail: dict, source: Source) -> Record:
         url if own else None,
         fields,
     )
+    if (
+        provider == "radar"
+        and same
+        and full["title"] == raw["title"]
+        and "eligibility" not in fields
+        and isinstance(body, str)
+        and 0 < len(body) <= 32_000
+    ):
+        result = extract_detail(
+            record,
+            full["title"] + "\n" + body,
+            source=source,
+            content_type="text/plain",
+        )
+        if result.identity_confirmed and (hint := result.record.evidence.get("eligibility")):
+            # An upstream transcript can reveal missing labels, but cannot confirm the publisher.
+            return replace(
+                record,
+                evidence=fields
+                | {
+                    "eligibility": replace(
+                        hint, status=EvidenceStatus.PARTIAL, method="legacy-radar-body"
+                    ),
+                },
+            )
+    return record
 
 
 def _count(value):
@@ -322,7 +350,8 @@ def normalize_snapshot(
     for result in snapshot.get("details", []):
         detail = result.get(details_key, {})
         if detail.get(id_key):
-            details[(detail.get(source_key), detail[id_key])] = detail
+            body = result.get("detail_text") if result.get("detail_truncated") is not True else None
+            details[(detail.get(source_key), detail[id_key])] = detail, body
     grouped = defaultdict(list)
     rejected: Counter = Counter()
     checked_details: Counter = Counter()
@@ -333,9 +362,9 @@ def normalize_snapshot(
         key = raw.get(source_key)
         if key not in sources or key not in declared:
             raise ChironError("LEGACY_SCOPE", "Legacy record is outside the requested source set")
-        detail = details.get((key, raw.get(id_key)), {})
+        detail, body = details.get((key, raw.get(id_key)), ({}, None))
         try:
-            grouped[key].append(_record(provider, raw, detail, sources[key]))
+            grouped[key].append(_record(provider, raw, detail, sources[key], body))
             checked_details[key] += int(bool(detail) and detail.get("url") == raw.get("url"))
         except (KeyError, TypeError, ValueError):
             rejected[key] += 1

@@ -1,0 +1,361 @@
+"""Evidence-bound rule evaluation shared by all opportunity modes."""
+
+import re
+import unicodedata
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+PERIODS = {"previous_term", "cumulative"}
+COUNTS = {"credits": 500, "aid_bracket": 10, "age": 120, "residency_months": 1440}
+TEXT_KINDS = {
+    "enrollment",
+    "education_level",
+    "major",
+    "institution",
+    "campus",
+    "region",
+    "credential",
+    "skill",
+    "prior_award",
+    "graduation_by",
+    "unparsed",
+}
+BOOL_KINDS = {"multichild", "work_available"}
+FINANCIAL_FIELDS = frozenset(
+    {
+        "gpa",
+        "credits",
+        "aid_bracket",
+        "residence",
+        "age_at_date",
+        "prior_awards",
+        "multichild",
+        "work_available",
+        "support_goal",
+    }
+)
+
+
+def _key(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def decimal(value, max_value):
+    if type(value) not in (str, int, float) or not re.fullmatch(
+        r"\d{1,4}(?:\.\d{1,4})?",
+        str(value),
+    ):
+        raise ValueError("Expected a finite, nonnegative decimal")
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation as error:
+        raise ValueError("Invalid decimal") from error
+    if not 0 <= number <= max_value:
+        raise ValueError("Decimal exceeds its supported range")
+    return number
+
+
+def _integer(value, max_value):
+    if type(value) is not int or not 0 <= value <= max_value:
+        raise ValueError("Integer exceeds its supported range")
+    return value
+
+
+def _date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError("Use an ISO calendar date")
+    return date.fromisoformat(value)
+
+
+def _term(value):
+    if not isinstance(value, str) or not re.fullmatch(r"20\d{2}-[12]", value):
+        raise ValueError("Use an academic term such as 2027-1")
+    return value
+
+
+def _dict(value, keys):
+    if not isinstance(value, dict) or value.keys() != set(keys):
+        raise ValueError("Unexpected profile or rule fields")
+    return value
+
+
+def _name(value):
+    if not isinstance(value, str) or not 1 <= len(value.strip()) <= 120 or not value.isprintable():
+        raise ValueError("Invalid short label")
+    return value.strip()
+
+
+def private_financial_profile(data):
+    """Accept only facts used in eligibility or scheduling; dates are explicit."""
+    if not isinstance(data, dict) or data.keys() - FINANCIAL_FIELDS:
+        raise ValueError("Unexpected financial profile fields")
+    result = {}
+    for key, value in data.items():
+        if key in {"gpa", "credits"}:
+            if not isinstance(value, dict) or not value or value.keys() - PERIODS:
+                raise ValueError("Use previous_term or cumulative for academic values")
+            rows = {}
+            for period, item in value.items():
+                if key == "gpa":
+                    _dict(item, ("value", "scale"))
+                    scale = decimal(item["scale"], 10)
+                    if scale == 0:
+                        raise ValueError("GPA scale must be positive")
+                    rows[period] = {
+                        "value": str(decimal(item["value"], scale)),
+                        "scale": str(scale),
+                    }
+                else:
+                    rows[period] = _integer(item, COUNTS["credits"])
+            result[key] = rows
+        elif key == "aid_bracket":
+            _dict(value, ("value", "term"))
+            result[key] = {"value": _integer(value["value"], 10), "term": _term(value["term"])}
+        elif key == "residence":
+            if (
+                not isinstance(value, dict)
+                or "region" not in value
+                or value.keys() - {"region", "since"}
+            ):
+                raise ValueError("Use a region and an optional residence start date")
+            result[key] = {"region": _name(value["region"])}
+            if "since" in value:
+                result[key]["since"] = _date(value["since"]).isoformat()
+        elif key == "age_at_date":
+            _dict(value, ("value", "as_of"))
+            result[key] = {
+                "value": _integer(value["value"], 120),
+                "as_of": _date(value["as_of"]).isoformat(),
+            }
+        elif key == "prior_awards":
+            if not isinstance(value, list) or len(value) > 30:
+                raise ValueError("Expected at most 30 prior awards")
+            result[key] = [
+                {"name": _name(item["name"]), "term": _term(item["term"])}
+                for row in value
+                if (item := _dict(row, ("name", "term")))
+            ]
+        elif key in BOOL_KINDS:
+            if type(value) is not bool:
+                raise ValueError("Expected a Boolean declaration")
+            result[key] = value
+        elif key == "support_goal":
+            if value not in ("tuition", "living", "work", "any"):
+                raise ValueError("Unknown support goal")
+            result[key] = value
+    return result
+
+
+def validate_rule(rule):
+    """Validate the bounded JSON tree without interpreting a notice as executable code."""
+    remaining = 50
+
+    def visit(node, depth):
+        nonlocal remaining
+        remaining -= 1
+        if remaining < 0 or depth > 7 or not isinstance(node, dict):
+            raise ValueError("Invalid qualification expression")
+        if "operator" in node:
+            _dict(node, ("operator", "conditions"))
+            operator, children = node["operator"], node["conditions"]
+            if (
+                operator not in ("all", "any", "not")
+                or not isinstance(children, list)
+                or not children
+            ):
+                raise ValueError("Invalid logical operator")
+            if operator == "not" and len(children) != 1:
+                raise ValueError("NOT requires one condition")
+            for child in children:
+                visit(child, depth + 1)
+            return
+        kind, operand = node.get("kind"), node.get("value")
+        contextual = {
+            "gpa": {"period", "scale"},
+            "credits": {"period"},
+            "aid_bracket": {"term"},
+            "residency_months": {"as_of", "region"},
+            "age": {"as_of"},
+            "prior_award": {"term"},
+        }
+        if not isinstance(kind, str) or node.keys() - (
+            {"kind", "value", "op"} | contextual.get(kind, set())
+        ):
+            raise ValueError("Unsupported qualification field")
+        if kind in COUNTS or kind == "gpa":
+            op = node.get("op")
+            if op not in ("eq", "gte", "lte", "between"):
+                raise ValueError("Unknown numeric comparison")
+            scale = decimal(node["scale"], 10) if kind == "gpa" and "scale" in node else None
+            if scale == 0:
+                raise ValueError("GPA scale must be positive")
+            values = operand if op == "between" else [operand]
+            if not isinstance(values, list) or len(values) != (2 if op == "between" else 1):
+                raise ValueError("Invalid numeric operands")
+            values = [
+                decimal(value, scale or 10) if kind == "gpa" else _integer(value, COUNTS[kind])
+                for value in values
+            ]
+            if values != sorted(values):
+                raise ValueError("Invalid comparison range")
+            if kind in ("gpa", "credits") and node.get("period") not in (
+                "previous_term",
+                "cumulative",
+            ):
+                raise ValueError("Academic criteria require a named period")
+            if "term" in node:
+                _term(node["term"])
+            if "region" in node:
+                _name(node["region"])
+            if "as_of" in node:
+                _date(node["as_of"])
+        elif kind == "year_in":
+            if (
+                not isinstance(operand, list)
+                or not operand
+                or not all(type(year) is int and 1 <= year <= 8 for year in operand)
+            ):
+                raise ValueError("Invalid academic years")
+        elif kind in BOOL_KINDS:
+            if type(operand) is not bool:
+                raise ValueError("Boolean requirement must be explicit")
+        elif kind in TEXT_KINDS:
+            if kind == "unparsed":
+                if not isinstance(operand, str) or len(operand) > 240:
+                    raise ValueError("Invalid unresolved requirement")
+            else:
+                _name(operand)
+            if kind == "graduation_by":
+                _date(operand)
+            if "term" in node:
+                _term(node["term"])
+        else:
+            raise ValueError("Unknown qualification kind")
+        if kind not in COUNTS and kind != "gpa" and "op" in node:
+            raise ValueError("Use structured boolean operators for nonnumeric predicates")
+
+    visit(rule, 0)
+    return rule
+
+
+def _comparison(value, operand, op):
+    if value is None:
+        return None
+    if op == "between":
+        return operand[0] <= value <= operand[1]
+    if op == "gte":
+        return value >= operand
+    if op == "lte":
+        return value <= operand
+    return value == operand
+
+
+def _numeric_condition(node, financial) -> bool | None:
+    kind, expected, op = node["kind"], node["value"], node["op"]
+    actual = None
+    if kind == "gpa":
+        if (reported := financial.get("gpa", {}).get(node["period"])) and "scale" in node:
+            scale = decimal(node["scale"], 10)
+            if decimal(reported["scale"], 10) == scale:
+                actual = decimal(reported["value"], scale)
+            expected = (
+                [decimal(v, scale) for v in expected]
+                if op == "between"
+                else decimal(expected, scale)
+            )
+    elif kind == "credits":
+        actual = financial.get("credits", {}).get(node["period"])
+    elif kind == "aid_bracket":
+        reported = financial.get("aid_bracket", {})
+        if node.get("term") and reported.get("term") == node["term"]:
+            actual = reported["value"]
+    elif kind == "age":
+        reported = financial.get("age_at_date", {})
+        if node.get("as_of") and reported.get("as_of") == node["as_of"]:
+            actual = reported["value"]
+    else:
+        reported = financial.get("residence", {})
+        target, since = node.get("as_of"), reported.get("since")
+        if target and since and node.get("region"):
+            if _key(reported["region"]) != _key(node["region"]):
+                return False
+            start, end = _date(since), _date(target)
+            if end < start:
+                return False
+            actual = (end.year - start.year) * 12 + end.month - start.month - (end.day < start.day)
+    return _comparison(actual, expected, op)
+
+
+def check_condition(node, profile) -> str:
+    kind, expected = node["kind"], node["value"]
+    financial = profile.get("financial_context", {})
+    if kind in COUNTS or kind == "gpa":
+        matched = _numeric_condition(node, financial)
+    elif kind in BOOL_KINDS:
+        matched = None if kind not in financial else financial[kind] is expected
+    elif kind == "prior_award":
+        history = financial.get("prior_awards")
+        matched = (
+            None
+            if history is None or "term" not in node
+            else any(
+                _key(record["name"]) == _key(expected) and record["term"] == node["term"]
+                for record in history
+            )
+        )
+    elif kind in {"credential", "skill"}:
+        keys = ("skills", "certifications") if kind == "skill" else ("certifications",)
+        declared = [profile[key] for key in keys if key in profile]
+        matched = (
+            any(_key(expected) == _key(item) for values in declared for item in values)
+            if declared
+            else None
+        )
+    elif kind == "unparsed":
+        matched = None
+    else:
+        lookup = {
+            "graduation_by": "graduation_date",
+            "institution": "institution_id",
+            "year_in": "year",
+        }
+        value = (
+            financial.get("residence", {}).get("region")
+            if kind == "region"
+            else profile.get(lookup.get(kind, kind))
+        )
+        matched = (
+            None
+            if value is None
+            else (
+                _date(value) <= _date(expected)
+                if kind == "graduation_by"
+                else value in expected
+                if kind == "year_in"
+                else _key(value) == _key(expected)
+            )
+        )
+    return "unknown" if matched is None else "met" if matched else "unmet"
+
+
+def evaluate_rule(rule, profile) -> tuple[str, list[dict]]:
+    try:
+        validate_rule(rule)
+    except ValueError:
+        return "unknown", []
+
+    def visit(node):
+        operator = node.get("operator")
+        if not operator:
+            status = check_condition(node, profile)
+            return status, [{**node, "status": status}]
+        results = [visit(child) for child in node["conditions"]]
+        if operator == "not":
+            state, checks = results[0]
+            return {"met": "unmet", "unmet": "met"}.get(state, "unknown"), checks
+        states = {state for state, _ in results}
+        decisive, other = ("unmet", "met") if operator == "all" else ("met", "unmet")
+        state = decisive if decisive in states else "unknown" if "unknown" in states else other
+        return state, [check for _, checks in results for check in checks]
+
+    return visit(rule)

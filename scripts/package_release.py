@@ -15,15 +15,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def git_files(commit: str, *, public=False, targets=()) -> dict[str, bytes]:
+    blob = subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(blob)) as archive:
+        files = {part.name: archive.extractfile(part).read() for part in archive if part.isfile()}
+    if public:
+        if __package__:
+            from .public_distribution import public_files
+        else:
+            from public_distribution import public_files
+        return public_files(files, commit, targets)
+    return files
+
+
 def build(
-    output: Path, wheel: Path, revision: str, wheelhouses: dict[str, Path] | None = None
+    output: Path,
+    wheel: Path,
+    revision: str,
+    wheelhouses: dict[str, Path] | None = None,
+    *,
+    public=False,
 ) -> str:
     commit = subprocess.check_output(
         ["git", "rev-parse", "--verify", revision + "^{commit}"], cwd=ROOT, text=True
     ).strip()
-    blob = subprocess.check_output(["git", "archive", "--format=tar", commit], cwd=ROOT)
-    with tarfile.open(fileobj=io.BytesIO(blob)) as archive:
-        files = {part.name: archive.extractfile(part).read() for part in archive if part.isfile()}
+    files = git_files(commit, public=public, targets=wheelhouses or ())
     for name in files:
         parts = Path(name).parts
         if (
@@ -120,7 +136,13 @@ def build(
         name: hashlib.sha256(contents).hexdigest() for name, contents in sorted(files.items())
     }
     files["RELEASE-MANIFEST.json"] = (
-        json.dumps({"git_commit": commit, "files": checksums}, indent=2, ensure_ascii=False) + "\n"
+        json.dumps(
+            {"git_commit": commit, "files": checksums}
+            | ({"distribution": "public-synthetic"} if public else {}),
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n"
     ).encode()
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:

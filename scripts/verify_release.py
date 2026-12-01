@@ -46,7 +46,12 @@ def verify(path: Path, *, expected_sha256: str | None = None) -> dict:
                 with bundle.open(PREFIX + name) as member:
                     if hashlib.file_digest(member, "sha256").hexdigest() != expected:
                         raise ValueError(f"File SHA-256 mismatch: {name}")
-    return {"git_commit": commit, "verified_files": len(files), "zip_sha256": archive_sha}
+    return {
+        "git_commit": commit,
+        "verified_files": len(files),
+        "zip_sha256": archive_sha,
+        **({"distribution": manifest["distribution"]} if "distribution" in manifest else {}),
+    }
 
 
 if __name__ == "__main__":

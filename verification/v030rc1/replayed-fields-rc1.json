@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "method": "offline_rendered_text_projection",
+  "measured_at": "2026-12-01T10:12:32.576796+00:00",
+  "engine_commit": "6ac0df6c7726f175fae2bdb4c17f7b67c693d09e",
+  "working_engine_changes": false,
+  "extraction_py_sha256": "0e75c56c6914454c3d5892c32198cddab028988fb0be8cdf935cdb6f64b4e19b",
+  "panel_sha256": "6d614223a358f8cdc7ac858363c9eba8e3e59d68c3584beb8b38d39a810db678",
+  "excerpts_sha256": "44860af3660814d6b39953b5598b50081cb1e534c61ccd68800bff167d235a40",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.7",
+  "metrics": {
+    "deadline": {
+      "provision": {
+        "numerator": 4,
+        "denominator": 4,
+        "ratio": 1.0
+      },
+      "accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "ratio": 1.0
+      },
+      "absent_but_returned": 0,
+      "ungraded_returns": 0
+    },
+    "eligibility": {
+      "provision": {
+        "numerator": 3,
+        "denominator": 4,
+        "ratio": 0.75
+      },
+      "accuracy": {
+        "numerator": 3,
+        "denominator": 3,
+        "ratio": 1.0
+      },
+      "absent_but_returned": 0,
+      "ungraded_returns": 0
+    }
+  },
+  "observations": [
+    {
+      "school": "동아대학교",
+      "record_key": "f4c57cc9771b4b8caa1edd70785d6e31",
+      "excerpt_sha256": "b594f9f560d410679ab40fa77a51fa99bde02a01076b8d92f7bda9f05628d96c",
+      "fields": {
+        "deadline": {
+          "reference": "absent_from_visible_html",
+          "provided": false,
+          "correct": null,
+          "outcome": "ABSENCE_CONSISTENT"
+        },
+        "eligibility": {
+          "reference": "absent_from_visible_html",
+          "provided": false,
+          "correct": null,
+          "outcome": "ABSENCE_CONSISTENT"
+        }
+      }
+    },
+    {
+      "school": "세종대학교",
+      "record_key": "37306c23ed256384c22bcbb6c163a5f0",
+      "excerpt_sha256": "48b9c660425cf2d136fe2782e59b2252da23b92ab5e63b9d4ead3e38c77ce469",
+      "fields": {
+        "deadline": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "VERIFIED",
+          "value_sha256": "1630c263a1ca99d273e4319092f2eb6bc265dc208988f8d49db60a24ebed4d42",
+          "source_url_sha256": "37306c23ed256384c22bcbb6c163a5f02dd9f61efdd42b1c6a73cb584affde76",
+          "document_sha256": "48b9c660425cf2d136fe2782e59b2252da23b92ab5e63b9d4ead3e38c77ce469",
+          "excerpt_sha256": "dceb7f9b5a4070d16e877b044a51ac0e0d6804d95e6007738890d54e73649e12",
+          "locator": "text line 3",
+          "value": "2026-11-27",
+          "precision": "date"
+        },
+        "eligibility": {
+          "reference": "present",
+          "provided": false,
+          "correct": null,
+          "outcome": "PRESENT_NOT_EXTRACTED"
+        }
+      }
+    },
+    {
+      "school": "우송대학교",
+      "record_key": "992b6ebc7d3cee2a1b9097b06e7acca9",
+      "excerpt_sha256": "8587fdab10080a02b147ede3476284d8c1f7c39c41c785e12013ea20f89e8bac",
+      "fields": {
+        "deadline": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "VERIFIED",
+          "value_sha256": "8cf7e84e772af381bbdb0fbfa849bc4a11aa576b02ba494abe2a71c4cfafad12",
+          "source_url_sha256": "992b6ebc7d3cee2a1b9097b06e7acca92152ac726dedbd6d4034c08ec3e05047",
+          "document_sha256": "8587fdab10080a02b147ede3476284d8c1f7c39c41c785e12013ea20f89e8bac",
+          "excerpt_sha256": "a45d3e830788abcc607b2d39cf7bfcc7165390a77910ab41cb659d3f263c28fd",
+          "locator": "text line 2",
+          "value": "2026-12-11",
+          "precision": "date"
+        },
+        "eligibility": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "PARTIAL",
+          "value_sha256": "7a26811f5df4e0f0cbd72452c817164485bd5775d84137ed44b53cbd3b91d680",
+          "source_url_sha256": "992b6ebc7d3cee2a1b9097b06e7acca92152ac726dedbd6d4034c08ec3e05047",
+          "document_sha256": "8587fdab10080a02b147ede3476284d8c1f7c39c41c785e12013ea20f89e8bac",
+          "excerpt_sha256": "b3296b1b730b30cd78d87dac7db20d57c3c11b46f8fb4b08f43e331b755c9704",
+          "locator": "text line 2"
+        }
+      }
+    },
+    {
+      "school": "포항공과대학교",
+      "record_key": "ce05e21be7108bb8f64fee3e32d589e3",
+      "excerpt_sha256": "a5baa5ae700e18b72e9f01434488bf6f80a7d5606d59a241f7433305ea9d2054",
+      "fields": {
+        "deadline": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "VERIFIED",
+          "value_sha256": "87069b0c5b390896ef8fa40ad644380a3e4210a0f0bc17df665b64431599ed14",
+          "source_url_sha256": "ce05e21be7108bb8f64fee3e32d589e386565dcf1f8665e65c1a7b151860b6cb",
+          "document_sha256": "a5baa5ae700e18b72e9f01434488bf6f80a7d5606d59a241f7433305ea9d2054",
+          "excerpt_sha256": "2fe66e42fa3b73a5a6e51b6ea062152dc9cb784ec50d583161adf951e55f982a",
+          "locator": "text line 4",
+          "value": "2026-11-20",
+          "precision": "date"
+        },
+        "eligibility": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "VERIFIED",
+          "value_sha256": "853ed25e105523121a8ea162fe29c968ef62b27f9252bc595c9d207989de72f9",
+          "source_url_sha256": "ce05e21be7108bb8f64fee3e32d589e386565dcf1f8665e65c1a7b151860b6cb",
+          "document_sha256": "a5baa5ae700e18b72e9f01434488bf6f80a7d5606d59a241f7433305ea9d2054",
+          "excerpt_sha256": "ed0f9be2e3c941aee05ab751ca092db782dd5e233e11449fe0d2776f4b2b6b21",
+          "locator": "text line 2"
+        }
+      }
+    },
+    {
+      "school": "영산대학교",
+      "record_key": "7039dbf3690b260a47279f16ef2d7184",
+      "excerpt_sha256": "d1dd00403d912e02f02c53020865c167504da181ce1262143fd447631d2aa2c0",
+      "fields": {
+        "deadline": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "VERIFIED",
+          "value_sha256": "ee35909b4ea1d39907c22add2aae52838ecee063bf1322db8c366d37c8360040",
+          "source_url_sha256": "7039dbf3690b260a47279f16ef2d718433cda5dcafae5bafdaaaa761c27816ba",
+          "document_sha256": "d1dd00403d912e02f02c53020865c167504da181ce1262143fd447631d2aa2c0",
+          "excerpt_sha256": "0165b4b0e24e1cf1aa78a45c573e26da7625d3e8c9a14dca8c828276e457804f",
+          "locator": "text line 2",
+          "value": "2027-01-07T09:00:00+00:00",
+          "precision": "datetime"
+        },
+        "eligibility": {
+          "reference": "present",
+          "provided": true,
+          "correct": true,
+          "outcome": "RETURNED",
+          "source_evidence": true,
+          "status": "VERIFIED",
+          "value_sha256": "5235bba584770643f6e541fe78c7387a933771ba54c58d2ac5de0b7005e55c11",
+          "source_url_sha256": "7039dbf3690b260a47279f16ef2d718433cda5dcafae5bafdaaaa761c27816ba",
+          "document_sha256": "d1dd00403d912e02f02c53020865c167504da181ce1262143fd447631d2aa2c0",
+          "excerpt_sha256": "4612d3d25bacd21fae029600fd689a6712af3e76d3174e11d8ccb65b370365f4",
+          "locator": "text line 3"
+        }
+      }
+    }
+  ],
+  "scope": "Five human-identified text/plain bulletin excerpts. The listing title and surfaced text are inputs. No discovery, original HTML layout, TLS, robots, database, MCP, or source-wide recall is tested."
+}

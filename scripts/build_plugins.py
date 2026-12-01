@@ -16,17 +16,19 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "plugins/chiron/"
 LAUNCHER = "server/launch.cjs"
-SKILL = "skills/chiron-opportunities/SKILL.md"
-OPENAI = ("plugin.json", "mcp.json", ".codex-plugin/plugin.json", "codex-mcp.json", SKILL, LAUNCHER)
-CLAUDE = (".claude-plugin/plugin.json", ".mcp.json", SKILL, LAUNCHER)
+OPPORTUNITIES = "skills/chiron-opportunities/SKILL.md"
+INSTALL_SKILL = "skills/chiron-install/SKILL.md"
+SKILLS = (OPPORTUNITIES, INSTALL_SKILL)
+OPENAI = ("plugin.json", "mcp.json", ".codex-plugin/plugin.json", "codex-mcp.json", *SKILLS, LAUNCHER)
+CLAUDE = (".claude-plugin/plugin.json", ".mcp.json", *SKILLS, LAUNCHER)
 
 
 def plugin_version(version: str) -> str:
-    match = re.fullmatch(r"(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?", version)
+    match = re.fullmatch(r"(\d+\.\d+\.\d+)(?:(a|b|rc|\.dev)(\d+))?", version)
     if not match:
-        raise ValueError("Expected a release, alpha, beta, or RC version")
+        raise ValueError("Expected a release, development, alpha, beta, or RC version")
     base, kind, number = match.groups()
-    labels = {"a": "alpha", "b": "beta", "rc": "rc"}
+    labels = {"a": "alpha", "b": "beta", "rc": "rc", ".dev": "dev"}
     return base if kind is None else f"{base}-{labels[kind]}.{number}"
 
 
@@ -43,8 +45,13 @@ def source_members():
         "claude-code": claude,
         "claude-desktop": {name: PLUGIN + name for name in ("manifest.json", LAUNCHER)},
         "gemini": {
-            name: PLUGIN + name for name in ("gemini-extension.json", "GEMINI.md", LAUNCHER)
+            name: PLUGIN + name for name in ("gemini-extension.json", "GEMINI.md", *SKILLS, LAUNCHER)
         },
+        "antigravity": {
+            "plugin.json": PLUGIN + ".antigravity-plugin/plugin.json",
+            **{name: PLUGIN + name for name in ("mcp_config.json", *SKILLS, LAUNCHER)},
+        },
+        "installer-skill": {"chiron-install/SKILL.md": PLUGIN + INSTALL_SKILL},
     }
 
 
@@ -59,6 +66,7 @@ def validate_source(root: Path, version: str) -> None:
         ".codex-plugin/plugin.json",
         ".claude-plugin/plugin.json",
         "manifest.json",
+        ".antigravity-plugin/plugin.json",
         "gemini-extension.json",
     ):
         manifest = data(filename)
@@ -67,6 +75,7 @@ def validate_source(root: Path, version: str) -> None:
     for filename, variable in (
         ("mcp.json", "${PLUGIN_ROOT}"),
         ("codex-mcp.json", "${PLUGIN_ROOT}"),
+        ("mcp_config.json", "${PLUGIN_ROOT}"),
         (".mcp.json", "${CLAUDE_PLUGIN_ROOT}"),
         ("gemini-extension.json", "${extensionPath}"),
     ):
@@ -80,6 +89,9 @@ def validate_source(root: Path, version: str) -> None:
         raise ValueError("Portable plugin requires stdio")
     if data(".codex-plugin/plugin.json")["mcpServers"] != "./codex-mcp.json":
         raise ValueError("Invalid Codex manifest reference")
+    for manifest in (data("plugin.json")["extensions"]["com.openai"], data(".codex-plugin/plugin.json")):
+        if manifest.get("onboardingSkill") != "./" + INSTALL_SKILL:
+            raise ValueError("The OpenAI onboarding skill must reference the packaged install skill")
     desktop = data("manifest.json")["server"]
     if desktop != {
         "type": "node",

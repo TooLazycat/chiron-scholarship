@@ -1,0 +1,71 @@
+{
+  "git_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "verified_files": 139,
+  "zip_sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+  "distribution": "public-synthetic",
+  "wheel_sha256": "a9bc3002d37f6a452bdfa0eaa2a1d9fd94c16ed95566f8cc03ad9c804ce853a4",
+  "dependency_wheels": 30,
+  "supplier_license_present": 30,
+  "plugins": 7,
+  "observed_datasets": 0,
+  "project_data_files": 3,
+  "forbidden_project_path_secret_pattern_hits": 0,
+  "inspected_project_members_including_nested": 207,
+  "fresh_mac_install": {
+    "status": "PASSED",
+    "target": "macOS arm64",
+    "scope": "isolated_user",
+    "offline": true,
+    "detected_client": "codex",
+    "mcp_sdk": "1.30.0",
+    "skills": [
+      "chiron-install",
+      "chiron-opportunities"
+    ],
+    "private_db_created": false,
+    "level": "L2",
+    "public_mcp_probe": {
+      "ok": true,
+      "status": "passed",
+      "verification_level": "L2",
+      "notice_verification": {
+        "opportunity_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+        "canonical_url_matches": true,
+        "title_evidence_matches_history": true,
+        "evidence_status": "UNVERIFIED",
+        "checked_live": false
+      },
+      "transport": "stdio",
+      "server": "chiron-mcp",
+      "server_version": "0.3.0rc2",
+      "route": "installed_module",
+      "protocol_version": "2025-11-25",
+      "initialized_sessions": 2,
+      "tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "skipped_no_records": [],
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1,
+      "stored_unique_opportunities": 1,
+      "same_notice_after_reconnect": true,
+      "public_only": true,
+      "reconnected": true
+    }
+  }
+}

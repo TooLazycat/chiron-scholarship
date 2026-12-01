@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CHIRON independent scholarship gold/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "partition",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "chiron.scholarship-gold/1"
+    },
+    "partition": {
+      "enum": [
+        "development",
+        "independent",
+        "synthetic"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "official_url",
+          "fields",
+          "decisions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$"
+          },
+          "official_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "value",
+                    "quote",
+                    "locator"
+                  ],
+                  "properties": {
+                    "value": {},
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "attachment": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "decisions": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "ELIGIBLE",
+                "INELIGIBLE",
+                "NEEDS_VERIFICATION",
+                "CONFLICTING_EVIDENCE",
+                "NOT_APPLICABLE"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

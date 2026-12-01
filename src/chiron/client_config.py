@@ -20,8 +20,9 @@ CLIENTS = {
     "codex": ("project", "user"),
     "claude": ("project", "local", "user"),
     "gemini": ("project", "user"),
+    "antigravity": ("project", "user"),
 }
-ACTIONS = ("probe", "plan", "register", "unregister", "restore")
+ACTIONS = ("probe", "plan", "register", "repair", "unregister", "restore")
 MAX_CONFIG = 32 * 1024 * 1024
 BEGIN = "# BEGIN CHIRON managed public MCP server\n"
 END = "# END CHIRON managed public MCP server\n"
@@ -49,10 +50,16 @@ def _location(client, scope, project, home, use_environment):
             root = _path(os.environ["CODEX_HOME"])
         return root / "config.toml", ("mcp_servers", NAME)
     if client == "gemini":
-        return (project if scope == "project" else home) / ".gemini" / "settings.json", (
+        root = project if scope == "project" else home
+        if scope == "user" and use_environment and os.environ.get("GEMINI_CLI_HOME"):
+            root = _path(os.environ["GEMINI_CLI_HOME"])
+        return root / ".gemini" / "settings.json", (
             "mcpServers",
             NAME,
         )
+    if client == "antigravity":
+        root = project / ".agents" if scope == "project" else home / ".gemini" / "config"
+        return root / "mcp_config.json", ("mcpServers", NAME)
     if scope == "project":
         return project / ".mcp.json", ("mcpServers", NAME)
     if use_environment and os.environ.get("CLAUDE_CONFIG_DIR"):
@@ -391,6 +398,9 @@ def _save(path, obj):
 
 
 def _native(client, scope, spec):
+    if client == "antigravity":
+        # Antigravity documents JSON registration and the interactive /mcp manager.
+        return None, None
     if client == "codex":
         if scope == "project":
             return None, None
@@ -470,11 +480,19 @@ def _apply(action, receipt_path, path, client, keys, desired, result, overlaps):
     owner = receipt["owned"]
     spec = desired(owner)
     existing = _get(_parse(data, client)[1], keys)
+    # Only an explicit repair can recreate a missing entry from our receipt.
+    # A changed or foreign value belongs to the user and must survive repair.
+    if owner and existing is None:
+        if action == "repair":
+            owner = None
+        elif action == "unregister":
+            _save(receipt_path, {"owned": None, "undo": None})
+            return {**result, "status": "already_absent", "changed": False}
     if owner and owner["entry"] != existing:
         raise ClientConfigError(
             "CONFIG_CONFLICT", "The tracked CHIRON entry changed. Review it before continuing"
         )
-    if action == "register":
+    if action in {"register", "repair"}:
         _check_overlap(overlaps, spec)
         if existing == spec:
             return {
@@ -565,7 +583,7 @@ def manage_client(
         "scope": scope,
         "config_path": str(path),
         "server": NAME,
-        "client_available": shutil.which(client) is not None,
+        "client_available": shutil.which("agy" if client == "antigravity" else client) is not None,
     }
     if action in ("plan", "probe"):
         overlaps, unreadable = _overlaps(client, scope, project, profile, home is None)

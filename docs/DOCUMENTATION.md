@@ -1,5 +1,7 @@
 # CHIRON 문서 작성 기준
 
+저장소 루트에서 `python scripts/verify_docs.py`를 실행하면 Markdown 문서 수, 내부 링크 대상, 코드 블록 종류별 문법 검사 및 참조 스크립트 유무가 JSON으로 나옵니다. PowerShell이 없는 환경에서는 해당 블록을 미검증으로 표시합니다. 실제 설치와 장비별 실행 결과는 후보 보고서에 따로 남깁니다.
+
 이 기준은 README, 사용 안내, 모듈 설명, 변경 이력과 시험 보고서를 포함한 저장소의 한국어 문서에 적용합니다. 관련 문서를 고칠 때마다 적용합니다.
 
 1. 코드를 읽고 측정 기록을 확인한 다음 사실을 고칩니다. 시도한 일, 통과한 범위, 남은 시험을 문장에 드러냅니다. 수치를 넣을 때에는 분자와 분모, 자료, 실행 환경과 기준 커밋을 함께 확인합니다.
@@ -11,7 +13,7 @@
 
 | 판단에 사용할 기준 | 문서 |
 | --- | --- |
-| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [rc2 측정 기록](../verification/rc2/README.md) |
+| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [현재 설치 후보](RELEASE-0.3.0rc2.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
 | 사용자 설치와 진단 | [설치](INSTALLATION.md), [장비 검증](DEVICE-VERIFICATION.md), [클라이언트 검증](CLIENT-VERIFICATION.md) |
 | 구조와 작업 범위 | [아키텍처](../ARCHITECTURE.md), [개발 로드맵](../ROADMAP.md), [보안](../SECURITY.md) |
 | 지난 버전에서 관측한 결과 | [변경 이력](../CHANGELOG.md), [성능평가](../BENCHMARK.md), [이전 CI 기록](../verification/README.md) |

@@ -1,0 +1,17 @@
+{
+  "schema": "chiron.scholarship-gold/1",
+  "partition": "synthetic",
+  "cases": [
+    {
+      "id": "synthetic-grant-one",
+      "official_url": "https://example.edu/notice/grant-one",
+      "fields": {
+        "deadline_at": {"value":"2026-12-16T09:00:00+00:00","quote":"신청 마감: 2026.12.16 18:00","locator":"text line 2"},
+        "eligibility": {"value":"학부 3,4학년 재학생","quote":"지원 자격: 학부 3,4학년 재학생","locator":"text line 3"},
+        "support_amount": {"value":"학기당 50만원","quote":"장학금액: 학기당 50만원","locator":"text line 4"},
+        "hourly_wage": null
+      },
+      "decisions": {"year1":"INELIGIBLE","year3":"NEEDS_VERIFICATION"}
+    }
+  ]
+}

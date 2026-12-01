@@ -1,0 +1,41 @@
+{
+  "schema": "chiron.scholarship-score/1",
+  "partition": "synthetic",
+  "notice_count": 1,
+  "fields": {
+    "deadline_at": {
+      "applicable": 1,
+      "returned": 1,
+      "correct": 1,
+      "applicable_returned": 1,
+      "matching_evidence": 1
+    },
+    "eligibility": {
+      "applicable": 1,
+      "returned": 1,
+      "correct": 1,
+      "applicable_returned": 1,
+      "matching_evidence": 1
+    },
+    "support_amount": {
+      "applicable": 1,
+      "returned": 1,
+      "correct": 1,
+      "applicable_returned": 1,
+      "matching_evidence": 1
+    },
+    "hourly_wage": {
+      "applicable": 0,
+      "returned": 0
+    }
+  },
+  "eligibility": {
+    "cases": 2,
+    "correct": 2,
+    "false_eligible": 0,
+    "eligible_expected": 0,
+    "eligible_missed": 0
+  },
+  "discovery_rate": null,
+  "scope": "captured_body_replay"
+}

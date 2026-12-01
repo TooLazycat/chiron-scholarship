@@ -1,5 +1,9 @@
 # 운영체제와 AI 클라이언트 검증
 
+현재 v0.3.0rc2의 새 설치와 SDK 결과는 [후보 검증](RELEASE-0.3.0rc2.md)에 기록합니다. v0.3.0rc1의 M1 결과에서는 L1과 L2 통과, 실제 Codex L3 1/9, 모델 L4 0/9였습니다. Claude Desktop과 Google Antigravity는 이 세 CLI 분모와 별개로 [앱별 연결 범위](NATIVE-AI-CONNECTION.md)에서 추적합니다. [rc1 9개 조합 JSON](../verification/v030rc1/client-matrix.json)
+
+## v0.2.2rc2의 고정 장비 결과
+
 2026년 11월 29일 KST에 검증 키트의 `0c9a6a1`을 MacBook Air M1의 새 경로에 설치했습니다. 필수 실기 운영체제 3개 중 설치와 프로토콜을 모두 확인한 곳은 Mac 1곳입니다. 실제 클라이언트 호출 L3는 1/9, 모델의 자연어 도구 선택 L4는 0/9입니다. [장비 보고서](../verification/rc2/device-comparison.json), [클라이언트 보고서](../verification/rc2/client-matrix.json)
 
 | 단계 | 통과에 필요한 관측 |

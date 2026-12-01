@@ -13,7 +13,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from chiron.integrations.mcp_server import PUBLIC_TOOLS
-from scripts.build_plugins import build_plugins, plugin_version
+from scripts.build_plugins import INSTALL_SKILL, SKILLS, build_plugins, plugin_version
 
 from .support import WorkspaceTest, notice, scan
 
@@ -26,6 +26,7 @@ SPECS = (
     ("claude-code", "plugins/chiron", ".mcp.json", "${CLAUDE_PLUGIN_ROOT}"),
     ("claude-desktop", "", "manifest.json", "${__dirname}"),
     ("gemini", "", "gemini-extension.json", "${extensionPath}"),
+    ("antigravity", "", "mcp_config.json", "${PLUGIN_ROOT}"),
 )
 
 
@@ -40,13 +41,21 @@ def write_managed_state(prefix, directory):
 class PluginPackageTests(unittest.TestCase):
     def test_archive_roots_checksums_and_shared_launcher(self):
         self.assertEqual(plugin_version("1.2.3rc12"), "1.2.3-rc.12")
+        self.assertEqual(plugin_version("1.2.3.dev0"), "1.2.3-dev.0")
         self.assertEqual(plugin_version("1.2.3"), "1.2.3")
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)
             first = build_plugins(ROOT, output / "a")
             second = build_plugins(ROOT, output / "b")
             self.assertEqual(first, second)
-            for record, (target, base, manifest, variable) in zip(first, SPECS, strict=True):
+            by_target = {record["target"]: record for record in first}
+            self.assertEqual(set(by_target), {"installer-skill", *(s[0] for s in SPECS)})
+            skill = (ROOT / "plugins/chiron" / INSTALL_SKILL).read_bytes()
+            with ZipFile(output / "a" / by_target["installer-skill"]["file"]) as archive:
+                self.assertEqual(archive.namelist(), ["chiron-install/SKILL.md"])
+                self.assertEqual(archive.read("chiron-install/SKILL.md"), skill)
+            for target, base, manifest, variable in SPECS:
+                record = by_target[target]
                 with self.subTest(target=target):
                     self.assertEqual(record["target"], target)
                     with ZipFile(output / "a" / record["file"]) as archive:
@@ -55,6 +64,12 @@ class PluginPackageTests(unittest.TestCase):
                             archive.read(str(Path(base, "server/launch.cjs").as_posix())),
                             (ROOT / "plugins/chiron/server/launch.cjs").read_bytes(),
                         )
+                        if target != "claude-desktop":
+                            for path in SKILLS:
+                                self.assertEqual(
+                                    archive.read(Path(base, path).as_posix()),
+                                    (ROOT / "plugins/chiron" / path).read_bytes(),
+                                )
                         data = json.loads(archive.read(Path(base, manifest).as_posix()))
                         server = (
                             data["server"]["mcp_config"]

@@ -2,7 +2,7 @@
 
 MacBook Air M1, Ryzen 데스크톱의 Windows 11, MSI PS63 안의 Ubuntu에서 각각 세 CLI를 시험한다. MSI의 네이티브 Windows에서도 같은 절차로 별도 신규 설치 결과를 남길 수 있다. 두 Windows 기기는 호환성 표에서 Windows 한 칸에 기기별 시도로 표시된다. WSL, Windows Server, CI, Claude 또는 Gemini의 데스크톱 앱은 해당 실기 수에 포함되지 않는다.
 
-현재 결과는 Codex CLI의 M1 공개 호출 L3 통과 1/9다. Mac에서 Claude Code와 Gemini CLI 실행 파일을 찾지 못했다. L4와 Windows 및 Ubuntu의 클라이언트 시험은 남아 있다. [2026년 11월 29일 장비별 결과](../verification/rc2/client-matrix.json)
+v0.3.0rc1에서 Codex CLI의 M1 공개 호출 L3은 1/9였다. 설치 통합 후보는 [별도 보고서](RELEASE-0.3.0rc2.md), 이전 후보는 [v0.3.0rc1 JSON](../verification/v030rc1/client-matrix.json)에서 확인한다. Mac에서 Claude Code와 Gemini CLI 실행 파일을 찾지 못했다. L4와 Windows 및 Ubuntu의 클라이언트 시험은 남아 있다. [2026년 11월 29일 장비별 결과](../verification/rc2/client-matrix.json)
 
 공개 표본 218건을 임시 폴더에 복원한다. 클라이언트가 공식 MCP 프로토콜로 CHIRON을 호출한 증거가 있어야 L3를 통과한다. L4의 이번 시험 문항은 저장된 장학 공고 하나를 검색하고 상세와 원문 근거를 읽어 ID와 공식 URL을 답하는 것이다. 모델이 실제로 받은 공고와 최종 답변이 일치해야 통과한다. 개인 모드나 7개 자연어 시나리오 전체에 관한 판정은 별도 평가 대상이다. [전체 시나리오](NATURAL-LANGUAGE-EVALUATION.md)
 

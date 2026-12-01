@@ -1,0 +1,37 @@
+{
+  "independent_build_directories": 2,
+  "byte_comparisons": [
+    "wheel",
+    "zip"
+  ],
+  "match": true,
+  "verified_files": 139,
+  "public": {
+    "commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+    "version": "0.3.0rc2",
+    "files": {
+      "project_chiron-0.3.0rc2-py3-none-any.whl": {
+        "sha256": "a9bc3002d37f6a452bdfa0eaa2a1d9fd94c16ed95566f8cc03ad9c804ce853a4",
+        "bytes": 221158
+      },
+      "project-chiron-v0.3.0rc2.zip": {
+        "sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+        "bytes": 9447723
+      }
+    }
+  },
+  "internal_qa": {
+    "commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+    "version": "0.3.0rc2",
+    "files": {
+      "project_chiron-0.3.0rc2-py3-none-any.whl": {
+        "sha256": "1da93d21b7ce995aa2b64ad767b77057aec0a89c02111a60e5d2c590675f1585",
+        "bytes": 270824
+      },
+      "project-chiron-v0.3.0rc2.zip": {
+        "sha256": "21994913cc1a86061f1a879b95ddf7d1d227f0c506efec53025b3ceee74331c7",
+        "bytes": 10623473
+      }
+    }
+  }
+}
