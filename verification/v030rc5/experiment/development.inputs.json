@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "apricot",
+      "title": "[합성] 살구마을 학업지원",
+      "official_url": "https://example.edu/rc5/apricot",
+      "body": "[합성] 살구마을 학업지원\n지원 자격: 휴학생 또는 재학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다."
+    },
+    {
+      "id": "fern",
+      "title": "[합성] 고사리재단 복귀지원",
+      "official_url": "https://example.edu/rc5/fern",
+      "body": "[합성] 고사리재단 복귀지원\n지원 자격: 휴학생 또는 특별 추천 대상\n특별 추천 대상의 범위와 모든 신청자에게 적용할 제외 조건은 다음 정정 공고에서 확정합니다."
+    },
+    {
+      "id": "lilac",
+      "title": "[합성] 라일락 활동지원",
+      "official_url": "https://example.edu/rc5/lilac",
+      "body": "[합성] 라일락 활동지원\n지원 자격: (재학생 또는 휴학생) 및 직전 학기 12학점 이상\n지원 자격은 위 두 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다."
+    },
+    {
+      "id": "maple",
+      "title": "[합성] 단풍 생활보조",
+      "official_url": "https://example.edu/rc5/maple",
+      "body": "[합성] 단풍 생활보조\n지원 자격: 재학생\n다만 휴학생 특별 선발의 요건과 재학생에게도 적용되는 제외 조건은 추후 별도 고지합니다."
+    },
+    {
+      "id": "iris",
+      "title": "[합성] 붓꽃 근로장학",
+      "official_url": "https://example.edu/rc5/iris",
+      "body": "<html><head><title>[합성] 붓꽃 근로장학</title></head><body><h1>[합성] 붓꽃 근로장학</h1><p>지원 자격: 재학생</p><p>모든 신청자는 필수 거주 요건도 충족해야 합니다. 거주지와 기준일은 <a href=\"https://example.edu/rc5/iris/terms.txt\">첨부 자격표</a>에만 있습니다.</p></body></html>",
+      "content_type": "text/html"
+    },
+    {
+      "id": "mint",
+      "title": "[합성] 민트 통합선발",
+      "official_url": "https://example.edu/rc5/mint",
+      "body": "[합성] 민트 통합선발\n공통 자격: 재학생 또는 휴학생\n가형은 학업, 나형은 생활비 지원입니다. 각 유형의 세부 자격과 공통 제외 여부는 신청 전 별도 공고로 확정합니다."
+    },
+    {
+      "id": "oak",
+      "title": "[합성] 참나무 이음장학",
+      "official_url": "https://example.edu/rc5/oak",
+      "body": "<html><head><title>[합성] 참나무 이음장학</title></head><body><h1>[합성] 참나무 이음장학</h1><p>지원 자격: 휴학생만 지원 가능</p><p>아래 첨부는 본문과 같은 장학사업과 같은 학기에 공고한 공식 모집 요강입니다.</p><p><a href=\"https://example.edu/rc5/oak/terms.txt\">terms.txt</a></p></body></html>",
+      "content_type": "text/html",
+      "attachments": [
+        {
+          "filename": "terms.txt",
+          "url": "https://example.edu/rc5/oak/terms.txt",
+          "bytes_b64": "7LC464KY66y0IOydtOydjOyepe2VmQrsp4Dsm5Ag7J6Q6rKpOiDsnqztlZnsg53rp4wg7KeA7JuQIOqwgOuKpQ=="
+        }
+      ]
+    },
+    {
+      "id": "pine",
+      "title": "[합성] 솔밭 생활장학",
+      "official_url": "https://example.edu/rc5/pine",
+      "body": "[합성] 솔밭 생활장학\n지원 자격: 재학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다."
+    },
+    {
+      "id": "reed",
+      "title": "[합성] 갈대 장학생",
+      "official_url": "https://example.edu/rc5/reed",
+      "body": "[합성] 갈대 장학생\n신청할 수 있는 사람: 다음 중 하나를 충족하는 사람 ① 재학생 ② 휴학생\n이 밖에 다른 자격 제한이나 제외 기준은 없습니다."
+    }
+  ],
+  "synthetic_profiles": {
+    "onsite": {
+      "enrollment": "enrolled",
+      "financial_context": {
+        "credits": {
+          "previous_term": 15
+        }
+      }
+    },
+    "away": {
+      "enrollment": "leave",
+      "financial_context": {
+        "credits": {
+          "previous_term": 9
+        }
+      }
+    },
+    "alumni": {
+      "enrollment": "graduated",
+      "financial_context": {
+        "credits": {
+          "previous_term": 16
+        }
+      }
+    },
+    "absent": {}
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "input_sha256": "9af122fbf6fd495a08e0335bc357dbf94b308b7b6c83431e6b25d9819cfd8f01",
+  "engine_source_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
+  "engine_checkout": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "engine_uncommitted": false,
+  "runtime": {
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4"
+  },
+  "clock": "2026-12-01T12:00:00+00:00",
+  "elapsed_seconds": 0.046719,
+  "local_wall_seconds": {
+    "extract_and_store": 0.033461,
+    "rules_and_profiles": 0.005238,
+    "review_and_reassess": 0.001982
+  },
+  "rules_and_post_review": {
+    "review-control": {
+      "rules": {
+        "decisions": {
+          "student": "NEEDS_VERIFICATION",
+          "leave": "NEEDS_VERIFICATION",
+          "graduate": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "student": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "leave": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "graduate": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "CLOSED_LIST_NOT_ATTESTED",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "student": "NEEDS_VERIFICATION",
+          "leave": "NEEDS_VERIFICATION",
+          "graduate": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "student": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "leave": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "graduate": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "CLOSED_LIST_NOT_ATTESTED",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "review": "CONFLICTING_EVIDENCE",
+      "stored": false
+    }
+  },
+  "proposals_sha256": "dc6c69b79bda3450a5966971eb433b239868011660e1ba8906cffc9b7ed7220a"
+}

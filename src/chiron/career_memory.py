@@ -320,11 +320,14 @@ class CareerMemory:
         )
         return [_fields(row) | {"id": row["id"]} for row in rows]
 
-    def profile(self, account: LinkedCareerAccount) -> dict:
+    def profile(
+        self, account: str | LinkedCareerAccount, *, include_financial: bool = False
+    ) -> dict:
         with self.db.transaction() as connection:
             owner = self._actor(connection, account)
             profile = _fields(self._current_profile(connection, owner))
-            profile.pop("financial_context", None)
+            if not include_financial or isinstance(account, LinkedCareerAccount):
+                profile.pop("financial_context", None)
             return {"profile": profile}
 
     def experiences(self, account: LinkedCareerAccount) -> dict:

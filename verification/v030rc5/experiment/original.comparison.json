@@ -1,0 +1,172 @@
+{
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "synthetic_gold_sha256": "81fd011c1001c847f6696f21041e910347cf201b1a0db2c3405b21d014dd128d",
+  "arms": {
+    "rc4_rules": {
+      "decision_accuracy": {
+        "numerator": 10,
+        "denominator": 12,
+        "value": 0.8333333333333334
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 8,
+        "denominator": 12,
+        "value": 0.6666666666666666
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "NEEDS_VERIFICATION": 2,
+          "ELIGIBLE": 1
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 3
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 4
+        }
+      },
+      "request_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "rc5_rules": {
+      "decision_accuracy": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 6,
+        "denominator": 12,
+        "value": 0.5
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "ELIGIBLE": 3
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 3
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 4
+        }
+      },
+      "request_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "rc5_hybrid": {
+      "decision_accuracy": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 6,
+        "denominator": 12,
+        "value": 0.5
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "ELIGIBLE": 3
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 3
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 4
+        }
+      },
+      "request_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "llm_only": {
+      "decision_accuracy": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 5,
+        "denominator": 12,
+        "value": 0.4166666666666667
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "ELIGIBLE": 3
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 3
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 2
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 3,
+          "INELIGIBLE": 1
+        }
+      }
+    }
+  },
+  "changed_after_review": [],
+  "improved_after_review": [],
+  "worsened_after_review": [],
+  "model_proposals_reviewed": 0,
+  "proposals_actually_replayed": false
+}

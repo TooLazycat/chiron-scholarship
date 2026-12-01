@@ -1,0 +1,105 @@
+{
+  "fern": {
+    "id": "fern",
+    "title": "[합성] 고사리재단 복귀지원",
+    "official_url": "https://example.edu/rc5/fern",
+    "body": "[합성] 고사리재단 복귀지원\n지원 자격: 휴학생 또는 특별 추천 대상\n특별 추천 대상의 범위와 모든 신청자에게 적용할 제외 조건은 다음 정정 공고에서 확정합니다.",
+    "content_type": "text/plain",
+    "body_locator": "text line N (one-based newline count in body)",
+    "attachments": [],
+    "notice_id": "bd66c0f938de1c8a2605d7d2c3effd2e",
+    "task_sha256": "951907260f0811b7b70b5338250dc944869465c1b8a6d10ab2e8936daddde110",
+    "segments": [
+      {
+        "segment_id": "d1b5024103a34b1ff8cfa8fb",
+        "role": "required",
+        "program": null,
+        "quote": "지원 자격: 휴학생 또는 특별 추천 대상 특별 추천 대상의 범위와 모든 신청자에게 적용할 제외 조건은 다음 정정 공고에서 확정합니다.",
+        "locator": "text line 2",
+        "url": "https://example.edu/rc5/fern"
+      }
+    ],
+    "request_reasons": [
+      "RULE_UNPARSED",
+      "UNPARSED_CLAUSE"
+    ]
+  },
+  "maple": {
+    "id": "maple",
+    "title": "[합성] 단풍 생활보조",
+    "official_url": "https://example.edu/rc5/maple",
+    "body": "[합성] 단풍 생활보조\n지원 자격: 재학생\n다만 휴학생 특별 선발의 요건과 재학생에게도 적용되는 제외 조건은 추후 별도 고지합니다.",
+    "content_type": "text/plain",
+    "body_locator": "text line N (one-based newline count in body)",
+    "attachments": [],
+    "notice_id": "4120179b8df1092b7d9d19e36694a0a0",
+    "task_sha256": "0d8c023b7eadc241afc7b9093924d020dd6531cf4c1229d263322e1275ecc4b6",
+    "segments": [
+      {
+        "segment_id": "b7e97568567b27cc079cb8ec",
+        "role": "required",
+        "program": null,
+        "quote": "지원 자격: 재학생 다만 휴학생 특별 선발의 요건과 재학생에게도 적용되는 제외 조건은 추후 별도 고지합니다.",
+        "locator": "text line 2",
+        "url": "https://example.edu/rc5/maple"
+      }
+    ],
+    "request_reasons": [
+      "EXCEPTION_UNRESOLVED",
+      "RULE_UNPARSED",
+      "UNPARSED_CLAUSE"
+    ]
+  },
+  "reed": {
+    "id": "reed",
+    "title": "[합성] 갈대 장학생",
+    "official_url": "https://example.edu/rc5/reed",
+    "body": "[합성] 갈대 장학생\n신청할 수 있는 사람: 다음 중 하나를 충족하는 사람 ① 재학생 ② 휴학생\n이 밖에 다른 자격 제한이나 제외 기준은 없습니다.",
+    "content_type": "text/plain",
+    "body_locator": "text line N (one-based newline count in body)",
+    "attachments": [],
+    "notice_id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+    "task_sha256": "b66778b2977aa65f38b177e9509a6c5ab99c7ca3d613b5035eae501490c75e3b",
+    "segments": [
+      {
+        "segment_id": "fcc83fff1689721a8739f904",
+        "role": "required",
+        "program": null,
+        "quote": "신청할 수 있는 사람: 다음 중 하나를 충족하는 사람 ① 재학생 ② 휴학생",
+        "locator": "text line 2",
+        "url": "https://example.edu/rc5/reed"
+      }
+    ],
+    "request_reasons": [
+      "REQUIRED_RULE_UNAVAILABLE",
+      "UNCLASSIFIED_ELIGIBILITY_TEXT",
+      "UNPARSED_CLAUSE"
+    ]
+  },
+  "review-control": {
+    "id": "review-control",
+    "title": "[합성] 별도 작동 확인용 장학금",
+    "official_url": "https://example.edu/rc5/review-control",
+    "body": "[합성] 별도 작동 확인용 장학금\n지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+    "content_type": "text/plain",
+    "body_locator": "text line N (one-based newline count in body)",
+    "attachments": [],
+    "notice_id": "f2613bfdb7e57a49012838a40e73fdfd",
+    "task_sha256": "bd07e252503ac2e963a4d1f1bad0d9d9e3278241b6b8d1af80a97022ddf175d0",
+    "segments": [
+      {
+        "segment_id": "c037d1537e81649f4d0fd6ea",
+        "role": "required",
+        "program": null,
+        "quote": "지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생",
+        "locator": "text line 2",
+        "url": "https://example.edu/rc5/review-control"
+      }
+    ],
+    "request_reasons": [
+      "CLOSED_LIST_NOT_ATTESTED",
+      "RULE_UNPARSED",
+      "UNPARSED_CLAUSE"
+    ]
+  }
+}

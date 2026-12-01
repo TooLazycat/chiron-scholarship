@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## rc5 자격 판단과 추천
+
+작업 브랜치는 `develop/adaptive-eligibility`, 기준 main은 PR #8의 `890f2d9`, 고정 제품은 `a803006`이다. 실험과 장비 검증 커밋은 `16cf64e`이며 통합 상태와 최종 main 커밋은 [PR #9](https://github.com/jhchoi0309/Project-CHIRON/pull/9)에 기록한다. Mac의 제품 회귀 511건 중 509건이 통과했고 OS 전용 2건을 생략했다. 고정 rc4 소스와 같은 공고에서 누락을 재현한 뒤 조건의 완전성, 보완 요청, 사용자에게 물을 내용, 추천 분류를 수정했다. [후보 소스와 검증 자료](verification/v030rc5/README.md). 다음 실기 검증은 Ryzen에서의 공식 게시판 직접 수집, 팀원이 보관한 장학금 20건의 독립 채점이다.
+
 ## rc4 실장비 품질 게이트
 
 고정 제품은 `1069369`, 최초 검증 기록은 `1e36bf7`이다. [PR #7](https://github.com/jhchoi0309/Project-CHIRON/pull/7)이 두 커밋을 `6903409`에서 main에 통합했다. 후속 작업 브랜치는 `integration/rc4-quality-gate`다. [PR #8](https://github.com/jhchoi0309/Project-CHIRON/pull/8)에 통합 대상 커밋과 실제 병합 상태가 남는다. 첫 검증 커밋 `dd08b26`에서 기존 회귀와 신규 검사를 합쳐 486개 중 484개 통과, OS 전용 2개 생략을 확인했다. [병합 전 검사 원본](verification/rc4-quality/integration-checks.json) 검증 도구와 문서만 바뀌었고 제품 버전은 rc4다.

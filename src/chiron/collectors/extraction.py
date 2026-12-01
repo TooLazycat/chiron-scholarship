@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 from time import monotonic
 from urllib.parse import unquote, urljoin, urlsplit
 
+from ..completeness import rule_gaps
 from ..core import (
     KST,
     ChironError,
@@ -31,6 +32,7 @@ from ..core import (
 from ..notice_semantics import (
     application_section,
     common_section,
+    condition_rule,
     mandatory_rule,
     scoped_field,
 )
@@ -1436,13 +1438,80 @@ def _attachment_links(reader, record_url, rank):
     return tuple(links.values())[:30]
 
 
+# A separate numeric application window adds no eligibility clause. Prose, footnotes,
+# or a restriction appended to that same field remain outside this recognition.
+_PLAIN_SCHEDULE = re.compile(
+    r"(?:[0-9\s.:~/～–—()\-]|년|월|일|시|분|오전|오후|부터|까지|[화수목금토]|KST)+"
+)
+_REVIEW_CUES = {
+    "attachment": (
+        "ATTACHMENT_UNVERIFIED",
+        re.compile(
+            r"(?:자격|요건|제외).{0,35}(?:첨부|붙임).{0,15}(?:참조|참고|확인)|(?:첨부|붙임).{0,16}(?:자격|요건).{0,10}(?:참조|참고|확인)"
+        ),
+    ),
+    "correction": (
+        "CORRECTION_UNCONFIRMED",
+        re.compile(
+            r"(?:자격|요건).{0,20}(?:추후.{0,10}(?:정정|변경)|(?:정정|변경)\s*예정)|(?:정정|변경)\s*공고.{0,10}(?:참조|참고|확인)"
+        ),
+    ),
+    "exception": ("EXCEPTION_UNRESOLVED", re.compile(r"(?:^|\s)(?:단서|예외|다만|단\s*[,，])")),
+}
+
+
+def _review_cues(lines, url, sha):
+    result = {}
+    has_no_exclusions = any(_label(line.text)[0] == "requirements_declaration" for line in lines)
+    for line in lines:
+        role, _ = _label(line.text)
+        if has_no_exclusions and (
+            role == "excluded_conditions"
+            or (
+                role in {"eligibility", "required_conditions"}
+                and re.search(
+                    r"제외하되|(?:자|생|학생|대상|경우)(?:은|는)?\s*(?:제외|지원\s*불가)", line.text
+                )
+            )
+        ):
+            result["requirements_review_contradiction"] = Evidence(
+                "EVIDENCE_CONFLICT",
+                url,
+                line.locator[:160],
+                "detail-scope-review",
+                STATUS.PARTIAL,
+                content_sha256=sha,
+            )
+        if role == "requirements_declaration":
+            continue
+        for field, (reason, pattern) in _REVIEW_CUES.items():
+            key = "requirements_review_" + field
+            if key in result or (
+                field == "exception" and role in {"preferred_conditions", "exception_conditions"}
+            ):
+                continue
+            if pattern.search(line.text):
+                # Store only the public flag and location. Free prose may contain contact data.
+                result[key] = Evidence(
+                    reason,
+                    url,
+                    line.locator[:160],
+                    "detail-scope-review",
+                    STATUS.PARTIAL,
+                    content_sha256=sha,
+                )
+    return result
+
+
 def _attest_requirements(record, lines, url, sha):
-    """Accept a closed list only when the whole captured body has a narrow known shape."""
+    """Match the publisher's closed-list statement to the source clause(s), then to the tree."""
     if not record.official_url or canonical_url(record.official_url) != canonical_url(url):
         return record
     fields = record.evidence
     if any(
-        name.startswith(("attachment_", "application_scope_", "eligibility_excerpt_"))
+        name.startswith(
+            ("attachment_", "application_scope_", "eligibility_excerpt_", "requirements_review_")
+        )
         or "_alternative_" in name
         or name
         in {"exception_conditions", "excluded_conditions", "overlap_policy", "detail_table_review"}
@@ -1450,22 +1519,25 @@ def _attest_requirements(record, lines, url, sha):
     ):
         return record
     declaration = None
-    requirements = []
+    requirements = {}
     for line in lines:
         role, value = _label(line.text)
+        if (
+            role in {"window", "starts_at", "deadline_at"}
+            and DATE_TOKEN.search(value)
+            and _PLAIN_SCHEDULE.fullmatch(value)
+        ):
+            continue
         if role == "requirements_declaration" and requirements and declaration is None:
             declaration = (line, int(value))
         elif role in {"eligibility", "required_conditions"} and value and declaration is None:
             if role in requirements:
                 return record
-            requirements.append(role)
+            requirements[role] = value
         else:
-            # Unlabelled prose, an extra program, or a later potential restriction
-            # prevents a claim of completeness, even when one line calls the list closed.
             return record
     if not declaration:
         return record
-    rule = fields.get("required_rule")
     required = [fields.get(name) for name in (*requirements, "title", "required_rule")]
     if not all(
         ev
@@ -1476,23 +1548,34 @@ def _attest_requirements(record, lines, url, sha):
         for ev in required
     ):
         return record
-    tree = json.loads(rule.value)
-    nodes = tree["conditions"] if tree.get("operator") == "all" else [tree]
-    if len(nodes) != declaration[1] or len({json_text(node) for node in nodes}) != len(nodes):
-        return record
-    context = {
-        "age": ("as_of",),
-        "residency_months": ("as_of", "region"),
-        "gpa": ("scale", "period"),
-        "aid_bracket": ("term",),
-        "prior_award": ("term",),
-        "prior_award_type": ("term",),
-    }
-    for node in nodes:
-        kind = node.get("kind")
-        if kind in (None, "unparsed") or not all(key in node for key in context.get(kind, ())):
-            return record
     line, count = declaration
+    rule = json.loads(fields["required_rule"].value)
+    # Reparse the actual source spans; the field extractor may have normalized or
+    # truncated a captured value. A subset that happens to have the right size is insufficient.
+    source_rule = mandatory_rule(
+        requirements.get("eligibility") or requirements["required_conditions"],
+        requirements.get("required_conditions"),
+    )
+    if source_rule != rule:
+        return record
+    clauses = [condition_rule(value) for value in requirements.values()]
+    if len({json_text(clause) for clause in clauses}) != len(clauses):
+        return record
+    if len(clauses) > 1 and any(
+        clause.get("operator") == "any" and not (value.startswith("(") and value.endswith(")"))
+        for value, clause in zip(requirements.values(), clauses, strict=True)
+    ):
+        # A separate heading after an ungrouped alternative does not specify
+        # whether that heading applies to one alternative or to all of them.
+        return record
+    # Also support a single labelled sequence with an explicit count of conjunctions.
+    if count != len(clauses) and (
+        len(clauses) != 1
+        or rule.get("operator") != "all"
+        or len(rule["conditions"]) != count
+        or len({json_text(n) for n in rule["conditions"]}) != count
+    ):
+        return record
     attestation = Evidence(
         str(count),
         url,
@@ -1502,6 +1585,21 @@ def _attest_requirements(record, lines, url, sha):
         quote=line.text,
         content_sha256=sha,
     )
+    gaps = rule_gaps(rule)
+    if gaps:
+        # This proves the extent of the text, not the meaning of the clause. The
+        # independent proposal reviewer may later corroborate the original wording.
+        if list(requirements) == ["eligibility"] and count == 1 and gaps == {"RULE_UNPARSED"}:
+            return replace(
+                record,
+                evidence=fields
+                | {
+                    "requirements_declaration": replace(
+                        attestation, method="detail-closed-required-list"
+                    )
+                },
+            )
+        return record
     return replace(
         record,
         requirements_complete=True,
@@ -1598,6 +1696,13 @@ def extract_detail(
             labelled=labels,
         )
     fields = dict(record.evidence)
+    fields = {
+        k: v
+        for k, v in fields.items()
+        if k != "requirements_declaration" and not k.startswith("requirements_review_")
+    }
+    if owned:
+        fields.update(_review_cues(lines, url, sha))
     if fields.pop("requirements_attestation", None):
         record = replace(record, requirements_complete=False)
     unresolved_table = next((line for line in lines if line.review), None)

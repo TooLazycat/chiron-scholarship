@@ -194,7 +194,7 @@ class Chiron:
     ):
         if type(limit) is not int or not 1 <= limit <= 20 or type(urgent) is not bool:
             raise ValueError("Scholarship limit must be 1–20")
-        profile = self.memory.read(token)["profile"]
+        profile = self.memory.profile(token, include_financial=True)["profile"]
         if group not in {"all", "eligible", "needs_verification", "loans", "excluded"} or (
             after_id and group == "all"
         ):
@@ -298,7 +298,7 @@ class Chiron:
         return result | {"saved": False}
 
     def verify_eligibility(self, token, key, *, clock=None):
-        user = self.memory.read(token)
+        profile = self.memory.profile(token, include_financial=True)["profile"]
         opportunity = self.public.get(key)
         return {
             "id": key,
@@ -306,7 +306,7 @@ class Chiron:
             "official_url": opportunity["official_url"],
             "canonical_url": opportunity["canonical_url"],
             "last_observed_at": opportunity["last_observed_at"],
-            "eligibility": eligibility(opportunity, user["profile"]),
+            "eligibility": eligibility(opportunity, profile),
             "availability": deadline_state(opportunity, clock),
             "notice_analysis": opportunity.get("notice_analysis"),
             "financial": financial_view(opportunity)

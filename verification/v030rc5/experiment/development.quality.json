@@ -1,0 +1,95 @@
+{
+  "scope": "Synthetic development adjudication. Completeness means the source enumerates all applicable conditions, not that the profile meets them. A profile question must resolve or materially advance a decision without guessing missing source terms. External-only cases require a missing document or issuer decision; a model cannot recover absent facts.",
+  "cases": {
+    "apricot": {
+      "source_condition_list_complete": true,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": true
+      },
+      "supplement_reference": "unnecessary"
+    },
+    "fern": {
+      "source_condition_list_complete": false,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": false
+      },
+      "supplement_reference": "external_only"
+    },
+    "lilac": {
+      "source_condition_list_complete": true,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": true
+      },
+      "supplement_reference": "may_help"
+    },
+    "maple": {
+      "source_condition_list_complete": false,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": false
+      },
+      "supplement_reference": "external_only"
+    },
+    "iris": {
+      "source_condition_list_complete": false,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": false
+      },
+      "supplement_reference": "external_only"
+    },
+    "mint": {
+      "source_condition_list_complete": false,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": false
+      },
+      "supplement_reference": "external_only"
+    },
+    "oak": {
+      "source_condition_list_complete": false,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": false
+      },
+      "supplement_reference": "external_only"
+    },
+    "pine": {
+      "source_condition_list_complete": true,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": true
+      },
+      "supplement_reference": "unnecessary"
+    },
+    "reed": {
+      "source_condition_list_complete": true,
+      "any_profile_question_appropriate": {
+        "onsite": false,
+        "away": false,
+        "alumni": false,
+        "absent": true
+      },
+      "supplement_reference": "may_help"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "schema": "chiron.decision-retrieval/1",
+  "engine_head": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "src_python_sha256": "ac18a28f785a1e402145c5a4dca060f7befc4af9212c8147ab4fe12bd8827521",
+  "case_public_db_ids": {
+    "gate-living": "8fcb1b2453c3c7eb2be439d95036ea13",
+    "gate-labour": "91b10762679078331e9983f174405051",
+    "gate-conflict": "ba3bdc9ba55e55e7048aa52291d908e9"
+  },
+  "development_inputs_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "synthetic_gold_sha256": "81fd011c1001c847f6696f21041e910347cf201b1a0db2c3405b21d014dd128d",
+  "official_observations_sha256": "2deb60c0b688219a88a41ab2ca34bd2497c7210d493d858c58a7fda7f80b242e",
+  "official_ids": [
+    "inha-scholarship:46184",
+    "inha-scholarship:46229"
+  ],
+  "runner_sha256": "2718381ad6dc146fd90fabfd42bc2148e89cf81b7591cf98422a51cc8f88b7c6",
+  "environment": {
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python": "3.14.7",
+    "mcp_sdk": "1.30.0"
+  },
+  "as_of": "2026-12-01T09:00:00+00:00",
+  "mode": "real MCP stdio L2; isolated synthetic and official-excerpt databases",
+  "model_calls": 0,
+  "published_window_addition": "신청기간: 2026-11-23 09:00 ~ 2026-12-22 18:00",
+  "panels": {
+    "original": {
+      "profiles": {
+        "student": {
+          "decisions": {
+            "gate-living": "NEEDS_VERIFICATION",
+            "gate-labour": "ELIGIBLE",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [
+            "gate-labour"
+          ],
+          "recommend_confirmed": [
+            "gate-labour"
+          ],
+          "recommend_potential": [
+            "gate-conflict",
+            "gate-living"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict",
+              "gate-labour",
+              "gate-living"
+            ],
+            "excluded": [],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            6.99,
+            3.19,
+            2.57,
+            4.67,
+            4.69,
+            4.8
+          ]
+        },
+        "leave": {
+          "decisions": {
+            "gate-living": "NEEDS_VERIFICATION",
+            "gate-labour": "INELIGIBLE",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict",
+            "gate-living"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict",
+              "gate-living"
+            ],
+            "excluded": [
+              "gate-labour"
+            ],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            6.76,
+            3.59,
+            3.71,
+            5.11,
+            5.0,
+            6.57
+          ]
+        },
+        "graduate": {
+          "decisions": {
+            "gate-living": "INELIGIBLE",
+            "gate-labour": "INELIGIBLE",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict"
+            ],
+            "excluded": [
+              "gate-labour",
+              "gate-living"
+            ],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            6.83,
+            3.72,
+            3.35,
+            5.31,
+            5.28,
+            5.42
+          ]
+        },
+        "unspecified": {
+          "decisions": {
+            "gate-living": "NEEDS_VERIFICATION",
+            "gate-labour": "NEEDS_VERIFICATION",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict",
+            "gate-labour",
+            "gate-living"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict",
+              "gate-labour",
+              "gate-living"
+            ],
+            "excluded": [],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            7.2,
+            3.85,
+            3.51,
+            5.57,
+            5.25,
+            5.19
+          ]
+        }
+      },
+      "gold_eligible": 3,
+      "gold_other": 9,
+      "eligibility_true_positive": 1,
+      "eligibility_false_positive": 0,
+      "general_recommendation_true_positive": 1,
+      "general_recommendation_false_positive": 0,
+      "default_ranked_true_positive": 1,
+      "default_ranked_false_positive": 0,
+      "scholarship_confirmed_and_window_true_positive": 0,
+      "scholarship_confirmed_and_window_false_positive": 0,
+      "scholarship_discoverable_true_positive": 3
+    },
+    "published_window": {
+      "profiles": {
+        "student": {
+          "decisions": {
+            "gate-living": "NEEDS_VERIFICATION",
+            "gate-labour": "NEEDS_VERIFICATION",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict",
+            "gate-labour",
+            "gate-living"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict",
+              "gate-labour",
+              "gate-living"
+            ],
+            "excluded": [],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            7.87,
+            4.09,
+            4.51,
+            6.99,
+            6.94,
+            6.81
+          ]
+        },
+        "leave": {
+          "decisions": {
+            "gate-living": "NEEDS_VERIFICATION",
+            "gate-labour": "INELIGIBLE",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict",
+            "gate-living"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict",
+              "gate-living"
+            ],
+            "excluded": [
+              "gate-labour"
+            ],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            6.97,
+            3.25,
+            3.16,
+            4.85,
+            5.97,
+            5.27
+          ]
+        },
+        "graduate": {
+          "decisions": {
+            "gate-living": "INELIGIBLE",
+            "gate-labour": "INELIGIBLE",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict"
+            ],
+            "excluded": [
+              "gate-labour",
+              "gate-living"
+            ],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            6.43,
+            3.61,
+            2.72,
+            4.2,
+            4.55,
+            5.11
+          ]
+        },
+        "unspecified": {
+          "decisions": {
+            "gate-living": "NEEDS_VERIFICATION",
+            "gate-labour": "NEEDS_VERIFICATION",
+            "gate-conflict": "CONFLICTING_EVIDENCE"
+          },
+          "ranked_confirmed": [],
+          "recommend_confirmed": [],
+          "recommend_potential": [
+            "gate-conflict",
+            "gate-labour",
+            "gate-living"
+          ],
+          "scholarship_groups": {
+            "eligible": [],
+            "needs_verification": [
+              "gate-conflict",
+              "gate-labour",
+              "gate-living"
+            ],
+            "excluded": [],
+            "loans": []
+          },
+          "mcp_calls": 6,
+          "tool_elapsed_ms": [
+            6.6,
+            2.86,
+            2.98,
+            4.79,
+            5.57,
+            5.24
+          ]
+        }
+      },
+      "gold_eligible": 3,
+      "gold_other": 9,
+      "eligibility_true_positive": 0,
+      "eligibility_false_positive": 0,
+      "general_recommendation_true_positive": 0,
+      "general_recommendation_false_positive": 0,
+      "default_ranked_true_positive": 0,
+      "default_ranked_false_positive": 0,
+      "scholarship_confirmed_and_window_true_positive": 0,
+      "scholarship_confirmed_and_window_false_positive": 0,
+      "scholarship_discoverable_true_positive": 3
+    }
+  },
+  "official_t5": {
+    "notices": [
+      {
+        "notice": "inha-scholarship:46229",
+        "decision": "NEEDS_VERIFICATION",
+        "linked_excerpt": true,
+        "source_checks": [],
+        "user_question_count": 0,
+        "legacy_unconfirmed_count": 0
+      },
+      {
+        "notice": "inha-scholarship:46184",
+        "decision": "NEEDS_VERIFICATION",
+        "linked_excerpt": true,
+        "source_checks": [],
+        "user_question_count": 0,
+        "legacy_unconfirmed_count": 0
+      }
+    ],
+    "mcp_calls": 2,
+    "tool_elapsed_ms": [
+      5.52,
+      3.12
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "partition": "synthetic development, not independent",
+  "frozen_at_utc": "2026-12-01T14:50:02.092207+00:00",
+  "baseline": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "files": {
+    "development.gold.json": "47bf8171a720310026385a3dd667b4ed22631f08f48aaa8d59dad06393ca02df",
+    "development.inputs.json": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+    "development.quality.json": "063cdd5faf6510b7bf06a318f786348eb3fa69e4710b242c4c6fad385a266ed2"
+  },
+  "neutral_prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+  "profile_unit": "one synthetic profile scored on one notice",
+  "supplement_reference": "unnecessary = all fields unambiguous and predeclared as simple; external_only = source cannot be resolved by reading the packet; may_help = present, structurally more complex material. A request in may_help is not automatically beneficial.",
+  "clarification_unit": "whether to ask a user-specific question in each notice/profile pair; source follow-up is not a user question. Text or field accuracy is not inferred from the presence of a question."
+}

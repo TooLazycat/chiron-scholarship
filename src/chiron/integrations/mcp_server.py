@@ -457,7 +457,8 @@ def create_mcp(
         ) -> dict[str, Any]:
             """장학금, 생활비 지원, 근로를 검토해 적격, 확인 필요, 제외, 대출로 보여 줍니다.
 
-            그룹별 다음 페이지의 group과 next_after_id를 지정하면 이후 공고를 읽습니다.
+            접수 기간과 자격이 확인된 공고는 eligible에서, 확인 후 신청할 수 있는 후보는 needs_verification에서 읽습니다.
+            각 행에 자격, 공식 근거, 금액과 지급 일정이 있습니다. 다음 페이지에는 group과 next_after_id를 지정하세요.
             compare_ids에 장학금이나 지원금 ID 2~5개를 넣으면 동시 신청과 동시 수혜 조건을 따로 확인합니다.
             급한 경우 urgent=true로 확인한 지급 예정일을 먼저 비교합니다. 명시 금액을 실제 수령액으로 안내하지 않습니다.
             """
@@ -472,7 +473,9 @@ def create_mcp(
 
         @tool(read_only, local_only=True)
         def check_opportunity_eligibility(opportunity_id: str) -> dict[str, Any]:
-            """내 조건을 한 공고의 필수 자격과 대조하고 공식 원문, 충돌과 미확인 조건을 보여 줍니다."""
+            """한 공고의 필수 자격을 내 프로필과 대조합니다. 판정, 원문 발췌, 공식 URL,
+            확인할 조건과 필요한 질문을 함께 반환합니다. 금액과 지급 시점은 financial에서 확인하세요.
+            """
             return chiron.verify_eligibility(personal_token, opportunity_id)
 
         @tool(read_only, local_only=True)

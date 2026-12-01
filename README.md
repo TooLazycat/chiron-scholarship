@@ -1,8 +1,8 @@
 # PROJECT CHIRON
 
-**v0.3.0rc4 개발 후보 | Eligibility & Recommendation Intelligence**
+**v0.3.0rc5 개발 후보 | Adaptive Eligibility Reasoning & Decision Intelligence**
 
-현재 GitHub에서 내려받을 수 있는 사전 릴리스는 v0.3.0rc2입니다. rc4에서는 지난 공고의 자격과 마감이 정정됐는지 확인하고, 장학금 두 개 이상에 함께 신청하거나 함께 받을 수 있는지 따로 보여 줍니다. rc4를 시험할 때는 고정 제품 커밋 `1069369`과 검증 기록 `1e36bf7`을 사용하세요. [장비별 시작 요청](docs/DEVICE-VERIFICATION.md) [개발 범위와 검증](docs/RELEASE-0.3.0rc4.md) [실장비와 자격 판정 실측](verification/rc4-quality/README.md)
+공개 설치 버전은 v0.3.0rc2입니다. rc5 개발 후보는 장학금의 필수 조건을 원문에서 어디까지 확인했는지 표시합니다. 지원 판단에 정보가 더 필요하면 어떤 원문을 다시 볼지, 사용자가 무엇을 확인해 줄 수 있는지 알려 줍니다. [rc5 변경과 검증](docs/RELEASE-0.3.0rc5.md) [공개 설치 방법](docs/AGENT-INSTALL.md) [기존 rc4 실장비 결과](verification/rc4-quality/README.md)
 
 Autonomous Career Intelligence System
 
@@ -18,7 +18,7 @@ https://github.com/jhchoi0309/Project-CHIRON
 이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘.
 ```
 
-이미 설치한 경우에는 같은 저장소 링크와 함께 “CHIRON을 최신 검증 버전으로 업데이트해 줘. 기존 개인 데이터를 보존하고 정상 작동 여부까지 확인해 줘.”라고 요청하세요. 에이전트는 기존 설치를 확인한 뒤 공식 릴리스를 선택합니다. 개발 후보를 검증할 때는 “rc4를 별도 환경에서 검증해 줘”라고 명시하세요. [버전 선택과 데이터 보존](docs/UPDATE-AND-UNINSTALL.md)
+이미 설치한 경우에는 같은 저장소 링크와 함께 “CHIRON을 최신 검증 버전으로 업데이트해 줘. 기존 개인 데이터를 보존하고 정상 작동 여부까지 확인해 줘.”라고 요청하세요. 에이전트는 기존 설치를 확인한 뒤 공식 릴리스를 선택합니다. 개발 후보를 검증할 때는 “rc5 개발 후보를 별도 환경에서 검증해 줘”라고 명시하세요. [버전 선택과 데이터 보존](docs/UPDATE-AND-UNINSTALL.md)
 
 **English:** “Install the CHIRON skill and MCP from this repository. Configure it for my current AI client and verify that it works.” [English installation](docs/installation/EN.md)
 

@@ -1,0 +1,24 @@
+{
+  "scope": "One synthetic operator-reviewed public SQLite rule; offline",
+  "reproduce": "python verification/v030rc5/review-reuse.py --rc4 ../chiron-rc4-gate",
+  "writer_commit": "bd45ad9403846f6a640ea1cee78071a5a2adb687",
+  "writer": {
+    "version": "0.3.0rc4",
+    "id": "cd64fb5202e52e094d0cf94606116674",
+    "task_sha256": "d22b1c115e17d8b4553e4df23b607f5b654e220ff6209e741adee8401e88bd4e",
+    "stored": "stored"
+  },
+  "reader": {
+    "version": "0.3.0rc5",
+    "id": "cd64fb5202e52e094d0cf94606116674",
+    "task_sha256": "d22b1c115e17d8b4553e4df23b607f5b654e220ff6209e741adee8401e88bd4e",
+    "stored_sha256": "d22b1c115e17d8b4553e4df23b607f5b654e220ff6209e741adee8401e88bd4e",
+    "complete": false
+  },
+  "reader_source_sha256": {
+    "hybrid_extraction.py": "8be066cef91a1ddffc11693905a96cfa03f5ee585d7fac937cc2e4cd2d27bd2a",
+    "opportunities.py": "574a6363f3df8948b366ba43ecf9b52a8ddd42e7e4d4cc9fbe1030ffa910afd1",
+    "completeness.py": "feb3ce13aa58a83c2ac995ca5424b94cc7ce8f0b150ee1c25a16ed3c3807b141"
+  },
+  "passed": true
+}

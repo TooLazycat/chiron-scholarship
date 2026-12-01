@@ -1,0 +1,14 @@
+{
+  "start_utc": "2026-12-01 14:51:17+00:00",
+  "end_utc": "2026-12-01 14:52:17+00:00",
+  "elapsed_seconds": 60.0,
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+  "request_sha256": "1cb5c04f195baa183dead8ad106b1d1cbb82e9eedc4f283d06ef92d2e3cfd673",
+  "response_sha256": "dac5b22fef602ad4a594cf02c34a6560d13c48280b3b4fb8dad5ce8198d11538",
+  "actual_new_model_batches": 1,
+  "external_paid_api_calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null
+}

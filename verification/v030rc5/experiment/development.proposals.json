@@ -1,0 +1,62 @@
+{
+  "fern": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "bd66c0f938de1c8a2605d7d2c3effd2e",
+    "official_url": "https://example.edu/rc5/fern",
+    "task_sha256": "951907260f0811b7b70b5338250dc944869465c1b8a6d10ab2e8936daddde110",
+    "claims": [
+      {
+        "segment_id": "d1b5024103a34b1ff8cfa8fb",
+        "role": "required",
+        "program": null,
+        "locator": "text line 2",
+        "quote": "지원 자격: 휴학생 또는 특별 추천 대상 특별 추천 대상의 범위와 모든 신청자에게 적용할 제외 조건은 다음 정정 공고에서 확정합니다.",
+        "rule": null
+      }
+    ]
+  },
+  "maple": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "4120179b8df1092b7d9d19e36694a0a0",
+    "official_url": "https://example.edu/rc5/maple",
+    "task_sha256": "0d8c023b7eadc241afc7b9093924d020dd6531cf4c1229d263322e1275ecc4b6",
+    "claims": [
+      {
+        "segment_id": "b7e97568567b27cc079cb8ec",
+        "role": "required",
+        "program": null,
+        "locator": "text line 2",
+        "quote": "지원 자격: 재학생 다만 휴학생 특별 선발의 요건과 재학생에게도 적용되는 제외 조건은 추후 별도 고지합니다.",
+        "rule": null
+      }
+    ]
+  },
+  "reed": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "6ea00456a7edf3fb6d7e9ccc055853c0",
+    "official_url": "https://example.edu/rc5/reed",
+    "task_sha256": "b66778b2977aa65f38b177e9509a6c5ab99c7ca3d613b5035eae501490c75e3b",
+    "claims": [
+      {
+        "segment_id": "fcc83fff1689721a8739f904",
+        "role": "required",
+        "program": null,
+        "locator": "text line 2",
+        "quote": "신청할 수 있는 사람: 다음 중 하나를 충족하는 사람 ① 재학생 ② 휴학생",
+        "rule": {
+          "operator": "any",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
