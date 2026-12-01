@@ -45,8 +45,25 @@ def clean():
 
 def review_path(name):
     path = PurePosixPath(name)
-    if DATABASE.search(path.name) or path.name == ".env" or ".ssh" in path.parts:
+    environment_file = path.name == ".env" or (
+        path.name.startswith(".env.") and path.name not in {".env.example", ".env.sample"}
+    )
+    if DATABASE.search(path.name) or environment_file or ".ssh" in path.parts:
         raise ValueError(f"Private runtime path in proposed history: {name}")
+
+
+def guard_gold(name, content):
+    # Checked without logging case bodies, fields, or decisions.
+    if not re.search(rb'"partition"\s*:\s*"independent"', content):
+        return
+    try:
+        document = json.loads(content)
+    except (UnicodeDecodeError, ValueError):
+        return
+    if isinstance(document, dict) and str(document.get("schema", "")).startswith(
+        "chiron.scholarship-gold/"
+    ):
+        raise ValueError(f"Custodian-only independent gold in {name}; contents withheld")
 
 
 def scan_history(base, head):
@@ -61,6 +78,7 @@ def scan_history(base, head):
         content = subprocess.check_output(["git", "cat-file", "blob", oid], cwd=ROOT)
         if content.startswith(b"SQLite format 3\x00") or SECRET.search(content):
             raise ValueError(f"Review sensitive data in {name}; contents withheld")
+        guard_gold(name, content)
         count += 1
     # A renamed old object may already be reachable from the base.
     paths = subprocess.check_output(
@@ -73,20 +91,26 @@ def scan_history(base, head):
 
 
 def current_target():
-    require(
-        git("config", "--get", "remote.origin.url").removesuffix(".git")
-        in (f"https://github.com/{REPO}", f"git@github.com:{REPO}", f"ssh://git@github.com/{REPO}"),
-        "Expected the CHIRON GitHub origin",
-    )
+    allowed = {
+        f"https://github.com/{REPO}",
+        f"git@github.com:{REPO}",
+        f"ssh://git@github.com/{REPO}",
+    }
+    for options in ((), ("--push",)):
+        urls = git("remote", "get-url", "--all", *options, "origin").splitlines()
+        require(
+            len(urls) == 1 and urls[0].removesuffix(".git") in allowed,
+            "Expected the CHIRON GitHub fetch and push destination",
+        )
     run("git", "fetch", "--no-tags", "origin", "main")
-    return git("rev-parse", "origin/main")
+    return git("rev-parse", "FETCH_HEAD^{commit}")
 
 
 def local_gate(base, head, ruff):
     require(git("merge-base", base, head) == base, "Integrate the current main and retest")
     run("git", "diff", "--check", base, head)
     scanned = scan_history(base, head)
-    run(ruff, "check", ".")
+    subprocess.run([ruff, "check", "."], cwd=ROOT, check=True)
     docs = json.loads(run(sys.executable, "scripts/verify_docs.py", "--inventory"))
     require(docs["ok"], "Documentation validation failed")
     with tempfile.TemporaryDirectory(prefix="chiron-integration-") as tmp:

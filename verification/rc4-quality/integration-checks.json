@@ -1,0 +1,32 @@
+{
+  "schema": "chiron.pr-quality-gate/1",
+  "purpose": "pre-publication local gate for first reviewed commit in PR 8",
+  "pr": "https://github.com/jhchoi0309/Project-CHIRON/pull/8",
+  "github_actions_dispatched": false,
+  "base": "6903409fa349b2e2db27d47b3e1287baefa11500",
+  "head": "dd08b262ae3e9456b84a55f066f282a4ec26ef93",
+  "tree": "111820a69d68f32d4df91778679aee8b3d306188",
+  "suite": {
+    "ok": true,
+    "ran": 486,
+    "passed": 484,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  },
+  "documents": 99,
+  "local_links": 1003,
+  "scanned_new_blobs": 89,
+  "ruff": "ruff 0.16.10"
+}

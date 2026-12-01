@@ -1,0 +1,10 @@
+{
+  "schema": "chiron.rc4-standalone-comparison-lock/1",
+  "base_sha256": "1b949c83f595166f4872000165d7b07d88d0bc2314bd5a750e02a1d93858dba8",
+  "standalone_packet_sha256": "9f6cea690f4da6e06ecb2cb36a106a9a584caa53558d08da52d90537893fd389",
+  "standalone_prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+  "harness_sha256": {
+    "blind_gate.py": "98f2b9d39941cf7b40ac0caa6a0eb42a800d85725eaab08ad35505dea8030c3e",
+    "neutral_packet.py": "a357d66df0a9c0c0fe466c3835eadac439e7f5a0c1a82a28e83dad99182b4751"
+  }
+}

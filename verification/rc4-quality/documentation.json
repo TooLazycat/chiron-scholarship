@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "documents": 99,
+  "documents": 100,
   "current_contract": {
     "package": "0.3.0rc4",
     "tested_product": "1069369ab65fe3def0ab51fe616a759306e65278",
@@ -179,6 +179,10 @@
     },
     {
       "path": "benchmarks/scholarship/host-study-prompt.md",
+      "historical": false
+    },
+    {
+      "path": "benchmarks/scholarship/neutral-model-prompt.md",
       "historical": false
     },
     {
@@ -474,15 +478,15 @@
       "historical": true
     }
   ],
-  "local_links": 1003,
+  "local_links": 1010,
   "example_script_paths": 77,
-  "external_links_inventory_only": 203,
+  "external_links_inventory_only": 204,
   "installer_command_examples": 65,
   "json_configuration_or_example_files": 21,
   "code_blocks": [
     {
       "language": "bash",
-      "check": "display_only",
+      "check": "syntax_checked",
       "count": 2
     },
     {

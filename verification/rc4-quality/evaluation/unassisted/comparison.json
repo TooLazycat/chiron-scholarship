@@ -1,0 +1,642 @@
+{
+  "schema": "chiron.rc4-standalone-comparison/1",
+  "partition": "synthetic",
+  "lock_sha256": "08d3cb55479e66f6e5464eadf48e9b4321b2bf4592c0504e46ede91db5c3f6f7",
+  "experiment_id": "rc4-gate-supplement",
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "cohort": {
+    "notices": 3,
+    "attachment_files": 1,
+    "profiles": 4
+  },
+  "gold_classes": {
+    "ELIGIBLE": 3,
+    "INELIGIBLE": 3,
+    "NEEDS_VERIFICATION": 2,
+    "CONFLICTING_EVIDENCE": 4
+  },
+  "arms": {
+    "A": {
+      "status": "MEASURED",
+      "prediction_sha256": "35c2edbbc61b5d2cd1b773b145216e2cbd0fe8493845e69a0d337785060d4911",
+      "replay_seconds": 0.01766,
+      "model_recording_sha256": null,
+      "model_recording": null,
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "exact_evidence": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            },
+            "exact_evidence": {
+              "numerator": 0,
+              "denominator": 2,
+              "ratio": 0.0
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 6,
+            "denominator": 12,
+            "ratio": 0.5
+          },
+          "eligible_missed": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": 1.0
+          },
+          "unknown_returned": {
+            "numerator": 12,
+            "denominator": 12,
+            "ratio": 1.0
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 3,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 6,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "source_locator_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "required_predicate_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "required_predicate_precision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "decision_accuracy": {
+          "numerator": 6,
+          "denominator": 12,
+          "value": 0.5
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "ELIGIBLE": {
+            "NEEDS_VERIFICATION": 3
+          },
+          "INELIGIBLE": {
+            "NEEDS_VERIFICATION": 3
+          },
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 2
+          },
+          "CONFLICTING_EVIDENCE": {
+            "CONFLICTING_EVIDENCE": 4
+          }
+        },
+        "proposal_review": {}
+      }
+    },
+    "B": {
+      "status": "MEASURED",
+      "prediction_sha256": "e132164726b303a48a238e6965a77254d4689a6dfbff692d67c157859b3f130a",
+      "replay_seconds": 0.014629,
+      "model_recording_sha256": null,
+      "model_recording": null,
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 10,
+            "denominator": 12,
+            "ratio": 0.8333333333333334
+          },
+          "eligible_missed": {
+            "numerator": 2,
+            "denominator": 3,
+            "ratio": 0.6666666666666666
+          },
+          "unknown_returned": {
+            "numerator": 8,
+            "denominator": 12,
+            "ratio": 0.6666666666666666
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 3,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 6,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "required_predicate_precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "decision_accuracy": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "ELIGIBLE": {
+            "NEEDS_VERIFICATION": 2,
+            "ELIGIBLE": 1
+          },
+          "INELIGIBLE": {
+            "INELIGIBLE": 3
+          },
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 2
+          },
+          "CONFLICTING_EVIDENCE": {
+            "CONFLICTING_EVIDENCE": 4
+          }
+        },
+        "proposal_review": {}
+      }
+    },
+    "C": {
+      "status": "MEASURED",
+      "prediction_sha256": "4ff4805ebe1312c32bc7a9de18f5478ecfc5c33f9e0607d7f2b851152d0d6f0f",
+      "replay_seconds": 0.001477,
+      "model_recording_sha256": "3068e3b5b6038fbe611adffe39d3e18ec48e7857ae71b1c9b71a3edf8f290249",
+      "model_recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 11,
+            "denominator": 12,
+            "ratio": 0.9166666666666666
+          },
+          "eligible_missed": {
+            "numerator": 0,
+            "denominator": 3,
+            "ratio": 0.0
+          },
+          "unknown_returned": {
+            "numerator": 5,
+            "denominator": 12,
+            "ratio": 0.4166666666666667
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 3,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 6,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "required_predicate_precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "decision_accuracy": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "ELIGIBLE": {
+            "ELIGIBLE": 3
+          },
+          "INELIGIBLE": {
+            "INELIGIBLE": 3
+          },
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 2
+          },
+          "CONFLICTING_EVIDENCE": {
+            "CONFLICTING_EVIDENCE": 3,
+            "INELIGIBLE": 1
+          }
+        },
+        "proposal_review": {}
+      }
+    },
+    "D": {
+      "status": "MEASURED",
+      "prediction_sha256": "f6e771cfae59da683e9c5627825cdd903e837807e96fce0cb0a152955280457b",
+      "replay_seconds": 0.013182,
+      "model_recording_sha256": "49577d0e2e824193c857e412f745767921de6f6cfbf7283feb4e769d6ca8862b",
+      "model_recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": 1.0
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 10,
+            "denominator": 12,
+            "ratio": 0.8333333333333334
+          },
+          "eligible_missed": {
+            "numerator": 2,
+            "denominator": 3,
+            "ratio": 0.6666666666666666
+          },
+          "unknown_returned": {
+            "numerator": 8,
+            "denominator": 12,
+            "ratio": 0.6666666666666666
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 3,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 6,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "required_predicate_precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "decision_accuracy": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "ELIGIBLE": {
+            "NEEDS_VERIFICATION": 2,
+            "ELIGIBLE": 1
+          },
+          "INELIGIBLE": {
+            "INELIGIBLE": 3
+          },
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 2
+          },
+          "CONFLICTING_EVIDENCE": {
+            "CONFLICTING_EVIDENCE": 4
+          }
+        },
+        "proposal_review": {
+          "SUPPLEMENT_NOT_REQUESTED": 3
+        }
+      }
+    }
+  },
+  "base_sha256": "1b949c83f595166f4872000165d7b07d88d0bc2314bd5a750e02a1d93858dba8",
+  "raw_response_sha256_by_arm": {
+    "D": "201227ae42c6efaf32817c3851c6f88a7575c4431d8ced025bcc71edcccfe528",
+    "C": "a4d6edbc9cbeb6c1cb5a674786e55ed5fc415bbc29c258edbd4968990c77303d"
+  },
+  "C": "standalone model, no selected segments or rule roles",
+  "D": "RC4 model-assisted verification, separate recording"
+}

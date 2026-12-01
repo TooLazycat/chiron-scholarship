@@ -128,6 +128,8 @@ def run(*, inventory=False, write_status=False):
     blocks, counts = collections.Counter(), collections.Counter()
     sh, ps = shutil.which("sh"), shutil.which("pwsh")
     shells = {key: [sh, "-n"] if sh else None for key in ("sh", "shell")}
+    bash = shutil.which("bash")
+    shells["bash"] = [bash, "-n"] if bash else None
     shells["powershell"] = (
         [ps, "-NoProfile", "-NonInteractive", "-Command", PS_PARSE] if ps else None
     )

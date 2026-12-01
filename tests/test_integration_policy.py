@@ -41,3 +41,23 @@ class IntegrationPolicyTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "contents withheld"),
         ):
             gate.scan_history("base", "head")
+
+    def test_independent_gold_is_private_even_when_renamed(self):
+        empty_gold = b'{"schema":"chiron.scholarship-gold/1","partition":"independent","cases":[]}'
+        with self.assertRaisesRegex(ValueError, "Custodian-only"):
+            gate.guard_gold("receipt.txt", empty_gold)
+        gate.guard_gold("synthetic.json", empty_gold.replace(b"independent", b"synthetic"))
+        gate.guard_gold("predictions.json", empty_gold.replace(b"gold/1", b"prediction/1"))
+        with self.assertRaises(ValueError):
+            gate.review_path("local/.env.production")
+        gate.review_path("local/.env.example")
+
+    def test_different_push_destination_stops_before_fetch_or_push(self):
+        origin = "https://github.com/" + gate.REPO + ".git"
+        with (
+            patch.object(gate, "git", side_effect=[origin, "https://example.org/mirror.git"]),
+            patch.object(gate, "run") as invoke,
+            self.assertRaisesRegex(ValueError, "destination"),
+        ):
+            gate.current_target()
+        invoke.assert_not_called()

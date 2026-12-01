@@ -1,11 +1,13 @@
 """RC4 qualification harness only. These are new tests, separate from the frozen product suite."""
 
 import copy
+import json
+import tempfile
 import unittest
 from argparse import Namespace
 from pathlib import Path
 
-from benchmarks.scholarship import evaluate, rc4_gate, rc4_measures
+from benchmarks.scholarship import blind_gate, evaluate, neutral_packet, rc4_gate, rc4_measures
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmarks" / "scholarship"
@@ -75,3 +77,46 @@ class Rc4Gate(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "unique"):
             rc4_gate.cohort(inputs)
+
+    def test_standalone_receives_all_source_content_without_assisted_segments(self):
+        standalone = EVIDENCE / "unassisted"
+        packet = neutral_packet.prepare(BENCH / "gate.synthetic.inputs.json")
+        assisted = evaluate.read(EVIDENCE / "supplement.synthetic.request.json")
+        self.assertEqual(packet, evaluate.read(standalone / "request.json"))
+        self.assertEqual(blind_gate.body_scope(packet), blind_gate.body_scope(assisted))
+        self.assertTrue(
+            all("segments" not in row and "task_sha256" not in row for row in packet["notices"])
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            unexpected = Path(temp) / "leaked.json"
+            packet["notices"][0]["segments"] = assisted["notices"][0]["segments"]
+            unexpected.write_text(json.dumps(packet), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "neutral"):
+                blind_gate.freeze(
+                    Namespace(
+                        input=BENCH / "gate.synthetic.inputs.json",
+                        packet=unexpected,
+                        hybrid_packet=EVIDENCE / "supplement.synthetic.request.json",
+                        base_lock=EVIDENCE / "supplement.lock.json",
+                        base_sha256=evaluate.sha(EVIDENCE / "supplement.lock.json"),
+                        prompt=BENCH / "neutral-model-prompt.md",
+                    )
+                )
+
+    def test_model_only_raw_answer_is_preserved_and_has_its_own_recording(self):
+        standalone = EVIDENCE / "unassisted"
+        report = evaluate.read(standalone / "comparison.json")
+        expected = {
+            "C": evaluate.sha(standalone / "response.json"),
+            "D": evaluate.sha(EVIDENCE / "supplement.synthetic.response.json"),
+        }
+        self.assertEqual(report["raw_response_sha256_by_arm"], expected)
+        self.assertNotEqual(
+            report["arms"]["C"]["model_recording_sha256"],
+            report["arms"]["D"]["model_recording_sha256"],
+        )
+        self.assertEqual(report["lock_sha256"], evaluate.sha(standalone / "lock.json"))
+        for key, row in evaluate.read(standalone / "response.json").items():
+            self.assertEqual(set(row), {"official_url", "fields", "decisions"})
+            pred = evaluate.read(standalone / "C.json")["records"][key]
+            self.assertEqual(row, {k: pred[k] for k in row})
