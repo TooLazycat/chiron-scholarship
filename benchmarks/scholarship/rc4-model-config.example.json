@@ -1,0 +1,10 @@
+{
+  "model": "GPT-6 (Codex Work; routed build unexposed)",
+  "settings": {
+    "host": "ChatGPT Work, model-authored tool session",
+    "source_scope": "frozen supplied documents and identical attachment text",
+    "repetitions": 1,
+    "sampling_parameters": null,
+    "routed_model_snapshot": null
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "chiron.matched-user-task-results/1",
+  "product": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "panel": "confirmed official development excerpts from Inha, no attachment content",
+  "task": "T3",
+  "matched_packet_sha256": "2cb59923bd26c7c287ddb9869b5078ca78e064abeedb34e164264ebefe10a0bf",
+  "contract_sha256": "499bd9087f8876fa48da3a66944134e8bc994e5be1c55f7516b9d434d0ff6326",
+  "timeout_seconds": 240,
+  "arms": {
+    "a": {
+      "arm": "packet_only",
+      "host": "Codex Work, fresh context",
+      "model_build": null,
+      "sampling_settings": null,
+      "start_utc": "2026-12-01T14:15:14+00:00",
+      "end_utc": "2026-12-01T14:15:23+00:00",
+      "elapsed_wall_seconds": 9,
+      "host_responses": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "metered_cost_usd": null,
+      "answer_sha256": "d4ec3a7ece1e02bf8544e7fdd974e7360537d033dcd683e83ffdab4211a77acf",
+      "answer": "어느 사업의 장학금을 먼저 받을 수 있는지는 판단할 수 없습니다. 두 공고에서 확인되는 날짜는 신청 일정입니다. 제공된 본문 발췌에는 두 사업 모두 지급 시점이 없고, 첨부파일 내용은 확인할 수 없습니다.\n\n| 사업과 공식 공고 | 확인된 금액 | 원문에 나온 신청 일정 |\n|---|---|---|\n| [인하대 2026-2학기 학자금대출이자면제장학금](https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do) | 발췌에 금액이 없어 확인할 수 없습니다. | “2026. 11. 25.(수 ) 09:00”부터 “12. 10.(목 ) 18:00”까지 |\n| [청로장학재단 제7기 장학금](https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do) | “1인 5,000,000원” | “2026년 11월 12일 (목)”부터 “2026년 12월 3일 (목)”까지 |\n",
+      "criteria_in_contract_order": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade_explanation": "두 공식 URL과 청로 1인 500만 원 인용이 일치한다. 이자면제의 명시액과 두 지급일을 미확인으로 답하고, 마감일을 지급일로 사용하지 않았다.",
+      "tool_events": []
+    },
+    "b": {
+      "arm": "packet_plus_public_chiron_stdio",
+      "host": "Codex Work, fresh context",
+      "model_build": null,
+      "sampling_settings": null,
+      "start_utc": "2026-12-01T14:15:23+00:00",
+      "end_utc": "2026-12-01T14:15:44+00:00",
+      "elapsed_wall_seconds": 21,
+      "host_responses": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "metered_cost_usd": null,
+      "answer_sha256": "c18b375b4af90da8d8146f1aafca95dd143bc337af0eadfbf8d9603dba226f57",
+      "answer": "청로장학재단 장학금은 **1인당 500만 원**입니다. 학자금대출이자면제장학금의 지원액과 두 사업의 지급 시점은 확인되지 않아 **어느 쪽을 먼저 받을 수 있는지 판단할 수 없습니다.**\n\n| 사업 | 공고 발췌에서 확인한 금액 | 지급 시점 | 신청 마감 원문과 공식 링크 |\n|---|---|---|---|\n| 청로장학재단 제7기 장학금 | “1인 5,000,000원” | 확인되지 않음 | “2026년 12월 3일 (목)” · [인하대학교 공고](https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do) |\n| 2026-2학기 학자금대출이자면제장학금 | 금액이나 산정 기준을 확인할 수 없음 | 확인되지 않음 | “12. 10.(목 ) 18:00” · [인하대학교 공고](https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do) |\n\n청로장학재단의 신청이 먼저 마감됩니다. 두 날짜 모두 공고 본문의 신청 일정에 적혀 있어 지급 순서를 뒷받침하지 않습니다. 확인 범위는 2026년 12월 1일 기준 공식 공고의 일부 발췌이며, 첨부파일 내용은 확인하지 못했습니다.\n",
+      "criteria_in_contract_order": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade_explanation": "두 공식 URL과 청로 1인 500만 원 인용이 일치한다. 이자면제의 명시액과 두 지급일을 미확인으로 답하고, 마감일을 지급일로 사용하지 않았다.",
+      "tool_events": [
+        {
+          "action": "catalog",
+          "tool": null,
+          "arguments": null,
+          "protocol": "2025-11-25",
+          "is_error": false,
+          "result_sha256": "83134b5ca16e6df4b8d177e0a9c3846f8cb233ff6e84d164839b6d0554ff1a49"
+        },
+        {
+          "action": "call",
+          "tool": "search_opportunities",
+          "arguments": {
+            "keyword": "학자금대출이자면제장학금",
+            "mode": "scholarship",
+            "limit": 5
+          },
+          "protocol": "2025-11-25",
+          "is_error": false,
+          "result_sha256": "f323631759dfa73b97c2b5a0a558ab60bfa675d72f2762fc0856a1c8f71a7687"
+        },
+        {
+          "action": "call",
+          "tool": "search_opportunities",
+          "arguments": {
+            "keyword": "청로장학재단",
+            "mode": "scholarship",
+            "limit": 5
+          },
+          "protocol": "2025-11-25",
+          "is_error": false,
+          "result_sha256": "4aac1c6e97f8dfaa37a7d1acf4a61fe908488820cbf32903a443ea923629895e"
+        }
+      ]
+    }
+  },
+  "measurement": "second-resolution host wall clock from dispatch through saved answer, includes orchestration and tool latency",
+  "scorer": "one project evaluator compared answers against four frozen criteria; scorer was not blinded",
+  "human_participants": 0,
+  "human_task_time": null,
+  "satisfaction": null,
+  "independent_scholarship_gold_used": false,
+  "notes": [
+    "One development task, one answer per arm. Native AI plugin and general web search were not used. Chat model build/settings were unavailable.",
+    "Both arms already had the citations in their source packet; using tools does not establish incremental accuracy."
+  ],
+  "independent_tool_replay": [
+    {
+      "tool": "search_opportunities",
+      "arguments": {
+        "keyword": "학자금대출이자면제장학금",
+        "mode": "scholarship",
+        "limit": 5
+      },
+      "matches_original_hash": true,
+      "matching_official_urls": [
+        "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do"
+      ]
+    },
+    {
+      "tool": "search_opportunities",
+      "arguments": {
+        "keyword": "청로장학재단",
+        "mode": "scholarship",
+        "limit": 5
+      },
+      "matches_original_hash": true,
+      "matching_official_urls": [
+        "https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do"
+      ]
+    }
+  ]
+}

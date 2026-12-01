@@ -1,0 +1,26 @@
+{
+  "gate-living": {
+    "official_url": "https://example.edu/gate/living",
+    "fields": {
+      "eligibility": {"value":"재학생 또는 휴학생","quote":"지원 자격: 재학생 또는 휴학생","url":"https://example.edu/gate/living","locator":"text line 2"},
+      "required_rule": {"value":{"operator":"any","conditions":[{"kind":"enrollment","value":"enrolled"},{"kind":"enrollment","value":"leave"}]},"quote":"지원 자격: 재학생 또는 휴학생","url":"https://example.edu/gate/living","locator":"text line 2"}
+    },
+    "decisions": {"student":"ELIGIBLE","leave":"ELIGIBLE","graduate":"INELIGIBLE","unspecified":"NEEDS_VERIFICATION"},
+    "proposal": {"schema":"chiron.eligibility-proposal/1","notice_id":"gate-living","official_url":"https://example.edu/gate/living","task_sha256":"224e9375222b9e5542cb0a890f5abe4d3d22c60ffdbd0c99be5fda2b074b5c59","claims":[{"segment_id":"fc1df7ab3bc91b3dc6518b69","role":"required","program":null,"locator":"text line 2","quote":"지원 자격: 재학생 또는 휴학생","rule":{"operator":"any","conditions":[{"kind":"enrollment","value":"enrolled"},{"kind":"enrollment","value":"leave"}]}}]}
+  },
+  "gate-labour": {
+    "official_url": "https://example.edu/gate/labour",
+    "fields": {
+      "eligibility":{"value":"재학생","quote":"지원 자격: 재학생","url":"https://example.edu/gate/labour","locator":"text line 2"},
+      "required_rule":{"value":{"kind":"enrollment","value":"enrolled"},"quote":"지원 자격: 재학생","url":"https://example.edu/gate/labour","locator":"text line 2"}
+    },
+    "decisions":{"student":"ELIGIBLE","leave":"INELIGIBLE","graduate":"INELIGIBLE","unspecified":"NEEDS_VERIFICATION"},
+    "proposal":{"schema":"chiron.eligibility-proposal/1","notice_id":"gate-labour","official_url":"https://example.edu/gate/labour","task_sha256":"ae52fcf56426b809ab7c7bba6f4c714fe2166c04ff0ad67a85423b000fbd8385","claims":[{"segment_id":"6e80e69cf637fc1f38e36ea9","role":"required","program":null,"locator":"text line 2","quote":"지원 자격: 재학생","rule":{"kind":"enrollment","value":"enrolled"}}]}
+  },
+  "gate-conflict":{
+    "official_url":"https://example.edu/gate/foundation",
+    "fields":{},
+    "decisions":{"student":"CONFLICTING_EVIDENCE","leave":"CONFLICTING_EVIDENCE","graduate":"CONFLICTING_EVIDENCE","unspecified":"CONFLICTING_EVIDENCE"},
+    "proposal":{"schema":"chiron.eligibility-proposal/1","notice_id":"gate-conflict","official_url":"https://example.edu/gate/foundation","task_sha256":"64c9158aabe56727f1c4e896f6f1b198ce07a0e11e7c78349d977a341d8670b7","claims":[]}
+  }
+}

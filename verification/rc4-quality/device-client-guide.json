@@ -1,0 +1,56 @@
+{
+  "schema": "chiron.device-client-guide/1",
+  "product": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "role": "mac",
+  "input": "offline_git_snapshot_and_frozen_macos_arm64_cp314_wheelhouse",
+  "guide": "docs/CLIENT-VERIFICATION.md",
+  "posix_setup_block_sha256": "d4fa9f0f099a04f560f443edb98466b6a68dc0768b4c44bda48a5928c84dd491",
+  "execution": "Fresh temporary lab. Used local frozen Git source and the preverified ABI lock following the documented offline procedure.",
+  "model_turns": 0,
+  "outcomes": {
+    "claude": {
+      "client": {
+        "name": "claude",
+        "version": null
+      },
+      "l3": {
+        "status": "BLOCKED",
+        "reason": "CLI_NOT_FOUND"
+      },
+      "l4": {
+        "status": "NOT_TESTED",
+        "reason": "NO_MODEL_TURN"
+      }
+    },
+    "codex": {
+      "client": {
+        "name": "codex",
+        "version": "0.171.0"
+      },
+      "l3": {
+        "status": "PASSED",
+        "reason": "NATIVE_PUBLIC_RPC"
+      },
+      "l4": {
+        "status": "NOT_TESTED",
+        "reason": "NO_MODEL_TURN"
+      }
+    },
+    "gemini": {
+      "client": {
+        "name": "gemini",
+        "version": null
+      },
+      "l3": {
+        "status": "BLOCKED",
+        "reason": "CLI_NOT_FOUND"
+      },
+      "l4": {
+        "status": "NOT_TESTED",
+        "reason": "NO_MODEL_TURN"
+      }
+    }
+  },
+  "windows_powershell": "NOT_TESTED",
+  "ubuntu": "NOT_TESTED"
+}

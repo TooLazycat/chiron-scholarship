@@ -1,5 +1,11 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## rc4 실장비 품질 게이트
+
+고정 제품은 `1069369`, 최초 검증 기록은 `1e36bf7`이다. [PR #7](https://github.com/jhchoi0309/Project-CHIRON/pull/7)이 두 커밋을 `6903409`에서 main에 통합했다. 후속 작업 브랜치는 `integration/rc4-quality-gate`다. [PR #8](https://github.com/jhchoi0309/Project-CHIRON/pull/8)에 통합 대상 커밋과 실제 병합 상태가 남는다. 첫 검증 커밋 `dd08b26`에서 기존 회귀와 신규 검사를 합쳐 486개 중 484개 통과, OS 전용 2개 생략을 확인했다. [병합 전 검사 원본](verification/rc4-quality/integration-checks.json) 검증 도구와 문서만 바뀌었고 제품 버전은 rc4다.
+
+다음 세션에서는 Windows 데스크톱에서 등록 게시판 한 곳을 끝까지 수집하고, 팀원이 잠근 조건으로 독립 공고 20건을 채점한다. [이번 변경과 원자료](verification/rc4-quality/README.md), [장비별 실행 요청](docs/DEVICE-VERIFICATION.md), [상시 병합 규정](CONTRIBUTING.md)
+
 ## rc4 인수인계
 
 기준 제품은 4d47b02, 기준 검증은 2981e21입니다. 개발 브랜치는 develop/post-rc3-intelligence입니다. 팀 독립 정답은 담당자가 보관합니다. 원문 수집이 차단된 Mac의 결과는 Windows 재검증 대상입니다. [커밋, 시험과 미완료 항목](verification/v030rc4/README.md)

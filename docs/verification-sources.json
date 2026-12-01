@@ -1,0 +1,24 @@
+{
+  "evidence": "verification/v030rc4",
+  "publication": "verification/v030rc2/github-publication.json",
+  "engine_audit": "docs/modules/rc4-implementation-audit.md",
+  "engine_entry_points": {
+    "M01": "src/chiron/collectors/discovery.py:discover_boards",
+    "M02": "src/chiron/collectors/factory.py:validate",
+    "M03": "src/chiron/collection_repair.py:investigate",
+    "M04": "src/chiron/collectors/attachments.py:parse_attachment",
+    "M05": "src/chiron/notice_semantics.py:mandatory_rule",
+    "M06": "src/chiron/collectors/connector_sections.py:anchored_dates",
+    "M07": "src/chiron/hybrid_extraction.py:review_proposal",
+    "M08": "src/chiron/eligibility.py:evaluate_rule",
+    "M09": "src/chiron/career_memory.py:CareerMemory",
+    "M10": "src/chiron/opportunities.py:OpportunityStore.recommendation_pool",
+    "M11": "src/chiron/matching.py:recommend",
+    "M12": "src/chiron/scholarship.py:assess_support",
+    "M13": "src/chiron/applications.py:writing_context",
+    "M14": "src/chiron/applications.py:verify_draft",
+    "M15": "src/chiron/scheduler.py:schedule",
+    "M16": "src/chiron/skill_discovery.py:propose_candidates",
+    "M17": "benchmarks/scholarship/evaluate.py:score"
+  }
+}

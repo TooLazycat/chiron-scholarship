@@ -4,7 +4,31 @@
 
 현재 동작을 인용할 때는 [rc4 후보 보고서](RELEASE-0.3.0rc4.md)를 사용합니다. rc2와 rc3의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
 
-저장소 루트에서 `python scripts/verify_docs.py`를 실행하면 Markdown 문서 수, 내부 링크 대상, 코드 블록 종류별 문법 검사 및 참조 스크립트 유무가 JSON으로 나옵니다. PowerShell이 없는 환경에서는 해당 블록을 미검증으로 표시합니다. 실제 설치와 장비별 실행 결과는 후보 보고서에 따로 남깁니다.
+### 문서를 고친 뒤 확인하기
+
+저장소 루트에서 다음 명령을 실행합니다. 결과 JSON에서 `ok`와 `errors`를 확인하세요.
+
+```sh
+python scripts/verify_docs.py --inventory
+```
+
+검사기는 Git이 추적하는 파일과 새로 추가할 수 있는 파일에서 Markdown 목록을 만듭니다. 각 항목에 경로와 역사 기록 여부를 남깁니다. 내부 링크와 문단 제목, 예제에 나온 스크립트 경로, 설치 명령과 옵션, 코드 블록 문법을 검사합니다. 외부 링크는 개수만 기록하고, PowerShell이 없으면 해당 구문 검사를 미실행으로 표시합니다. 실제 장비에서 실행한 결과는 장비 보고서에 기록합니다.
+
+| 확인할 내용 | 기준 자료와 검사 범위 |
+|---|---|
+| 소스와 공개 설치 버전 | [Python 패키지 선언](../pyproject.toml)과 런타임, SBOM, 플러그인 매니페스트의 버전을 대조합니다. 공개 설치 버전은 GitHub 게시 기록에서 따로 읽습니다. |
+| 회귀 시험과 공고 수 | [검증 자료 목록](verification-sources.json)에서 장비와 클라이언트, 배포 키트의 커밋을 대조합니다. 회귀 시험과 공고 수는 검증한 커밋에 귀속됩니다. |
+| MCP와 모듈 | 공개 도구 이름을 코드의 등록 선언 및 stdio, HTTP 실측 목록과 대조합니다. [M01~M17 판정](modules/rc4-implementation-audit.md)에는 각 모듈의 진입점과 미완료 범위를 둡니다. 동작과 판정의 타당성은 코드 리뷰와 실험으로 확인합니다. |
+| 스키마와 구조도 | 저장소 내 JSON Schema의 문서와 참조 위치를 확인합니다. [구조도 원본](architecture/system.svg)과 Mermaid 및 PNG 산출물이 대응하는지도 검사합니다. |
+
+검증 기준이 바뀌면 새 실행 기록을 별도 경로에 남기고 [검증 자료 목록](verification-sources.json)을 갱신합니다. 다음 명령은 [현재 상태](CURRENT_STATE.md)의 표시된 표를 재생성합니다. 변경 내용을 검토한 뒤 일반 검사도 다시 실행합니다.
+
+```sh
+python scripts/verify_docs.py --write-status
+python scripts/verify_docs.py
+```
+
+과거 릴리스, 실험 원본, ADR과 팀 제안서는 당시 기록으로 보존합니다. 검토자는 문서 목록에서 바뀐 기능과 연결된 문서를 찾아 판단의 근거, 접근 권한, 시험 환경과 미검증 항목을 확인합니다.
 
 이 기준은 README, 사용 안내, 모듈 설명, 변경 이력과 시험 보고서를 포함한 저장소의 한국어 문서에 적용합니다. 관련 문서를 고칠 때마다 적용합니다.
 
@@ -17,7 +41,7 @@
 
 | 판단에 사용할 기준 | 문서 |
 | --- | --- |
-| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [현재 설치 후보](RELEASE-0.3.0rc2.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
+| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [공개 설치 버전](RELEASE-0.3.0rc2.md), [rc4 검증 후보](RELEASE-0.3.0rc4.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
 | 사용자 설치와 진단 | [설치](INSTALLATION.md), [장비 검증](DEVICE-VERIFICATION.md), [클라이언트 검증](CLIENT-VERIFICATION.md) |
 | 구조와 작업 범위 | [아키텍처](../ARCHITECTURE.md), [개발 로드맵](../ROADMAP.md), [보안](../SECURITY.md) |
 | 지난 버전에서 관측한 결과 | [변경 이력](../CHANGELOG.md), [성능평가](../BENCHMARK.md), [이전 CI 기록](../verification/README.md) |

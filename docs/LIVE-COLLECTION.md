@@ -21,6 +21,10 @@ AI에 “서울대 지구환경과학부 출처에서 장학 공고를 찾아 �
 
 서울대 게시판의 동봉 규칙은 과거에 서로 다른 두 목록에서 검사했습니다. 작업본의 전송 시도와 설치본 비교 결과를 함께 확인할 수 있습니다. [규칙 검증 기록](../verification/snu_validated_rule.json), [공개 설치본 갱신 시험](../verification/v030rc4/public-refresh.json)
 
+## rc4 장비별 검증
+
+[실장비 검증](DEVICE-VERIFICATION.md)의 `run-rc4`는 등록된 공식 게시판 한 곳의 두 목록 페이지, 상세 본문, 필드 근거, SQLite 및 실제 stdio 조회를 측정한다. Windows 데스크톱에서 `--expand`를 지정하면 이 시험을 모두 통과한 경우에만 기존 대학과 신규 대학 패널을 실행한다.
+
 ## 이전 직접 수집 기록
 
 v0.3.0rc1에서 한국장학재단과 서울대 게시판은 DNS 또는 robots 확인 단계에서 멈췄습니다. 별도로 읽은 공식 웹 관측 4건은 [장학금 시연의 출처 표](SCHOLARSHIP-MVP.md)에서 확인할 수 있습니다. 설치 관리자의 검색 시험은 저장된 공고를 읽습니다. [M1 직접 요청 기록](../verification/v030rc1/mac-direct.json)

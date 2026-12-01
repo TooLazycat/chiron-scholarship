@@ -1,5 +1,9 @@
 # 온보딩
 
+## 팀원 첫 검증
+
+시험할 장비에서 [장비별 요청 한 문장](docs/DEVICE-VERIFICATION.md)을 현재 사용하는 AI에 전달한다. 제품 커밋, Python ABI, 자료의 SHA-256과 최초 실패 단계가 JSON에 남는다. 독립 장학금 정답은 담당자가 따로 보관하며 [평가 계약](benchmarks/scholarship/RC4-INDEPENDENT.md)에 따라 예측 이후 채점한다.
+
 ## 팀원 검증 순서
 
 초기 수집을 시험하는 팀원은 공식 목록과 상세 도달 여부를 확인하고, 평가 담당자는 고정 원문과 해시를 먼저 대조합니다. 독립 정답은 평가 담당자만 보관합니다. [첫 공식 수집](docs/LIVE-COLLECTION.md), [모델 실험 재현](benchmarks/scholarship/HOST-STUDY.md)

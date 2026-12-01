@@ -1,0 +1,93 @@
+{
+  "schema": "chiron.scholarship-recording/1",
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "provenance": "host_model",
+  "model": "GPT-6 (Codex Work; routed build unexposed)",
+  "prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+  "settings": {
+    "host": "ChatGPT Work, model-authored tool session",
+    "source_scope": "frozen supplied documents and identical attachment text",
+    "repetitions": 1,
+    "sampling_parameters": null,
+    "routed_model_snapshot": null
+  },
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null
+  },
+  "records": {
+    "gate-living": {
+      "official_url": "https://example.edu/gate/living",
+      "fields": {
+        "eligibility": {
+          "value": "재학생 또는 휴학생",
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "url": "https://example.edu/gate/living",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "enrolled"
+              },
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          },
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "url": "https://example.edu/gate/living",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "ELIGIBLE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "NEEDS_VERIFICATION"
+      }
+    },
+    "gate-labour": {
+      "official_url": "https://example.edu/gate/labour",
+      "fields": {
+        "eligibility": {
+          "value": "재학생",
+          "quote": "지원 자격: 재학생",
+          "url": "https://example.edu/gate/labour",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "지원 자격: 재학생",
+          "url": "https://example.edu/gate/labour",
+          "locator": "text line 2"
+        }
+      },
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "INELIGIBLE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "NEEDS_VERIFICATION"
+      }
+    },
+    "gate-conflict": {
+      "official_url": "https://example.edu/gate/foundation",
+      "fields": {},
+      "decisions": {
+        "student": "CONFLICTING_EVIDENCE",
+        "leave": "CONFLICTING_EVIDENCE",
+        "graduate": "INELIGIBLE",
+        "unspecified": "CONFLICTING_EVIDENCE"
+      }
+    }
+  }
+}

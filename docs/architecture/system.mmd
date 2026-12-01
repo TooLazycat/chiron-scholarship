@@ -1,0 +1,50 @@
+%% Generated from system.svg. Edit the SVG, then run scripts/render_architecture.py.
+flowchart TD
+    subgraph collection["공개 공고 수집"]
+        %% HTTPS, robots 확인
+        official["공식 게시판"]
+        %% 인하대, 교외 공고
+        legacy["기존 공개 MCP"]
+        %% M01~M07  발견, 수집, 복구, 공고 해석
+        collector["공고 추출과 근거 검증"]
+        %% public.sqlite3 / 공고 ID, 출처, 필드 근거, 관측 이력
+        store["공개 공고 SQLite"]
+    end
+    subgraph service["AI 클라이언트와 공통 서비스"]
+        %% Codex, Claude, Gemini 계열 어댑터
+        stdio["로컬 AI  /  stdio"]
+        %% 공개 조회 기본, 개인 경로는 별도 구성
+        http["선택 연결  /  Streamable HTTP"]
+        %% 같은 Core의 도구 계약
+        gateway["공통 MCP Gateway"]
+        %% 공고, 근거, 출처, 조회 범위
+        read["공개 조회"]
+        %% 로컬 권한 또는 원격 요청별 인증
+        grant["개인 접근 검사"]
+        %% M08, M10~M15 / 승인된 사용자 기록과 공고를 대조
+        personal["자격, 추천, 지원 준비"]
+        %% M09  /  private.sqlite3 / 확인한 사실, 지원 이력, 인수인계
+        memory["개인 커리어 메모리"]
+    end
+    official -->|"목록과 상세"| collector
+    legacy -->|"공개 응답"| collector
+    collector -->|"근거와 관측 이력 저장"| store
+    stdio -->|"기본"| gateway
+    http -->|"선택"| gateway
+    gateway -->|"공개"| read
+    gateway -->|"개인"| grant
+    read -->|"조회"| store
+    grant -->|"승인 범위"| personal
+    personal -->|"공고와 근거 조회"| store
+    personal -->|"권한별 읽기와 쓰기"| memory
+    %% 검증 범위
+    %% rc4 제품 1069369 기준
+    %% 실장비에서 확인
+    %% Mac 설치, 두 MCP 전송, loopback REST
+    %% 네이티브 도구 호출은 Mac Codex에서 검증
+    %% 17개 엔진 모두 부분 구현
+    %% M16 외부 기술 탐색, M17 평가는 개발 도구에 포함
+    %% 각 엔진의 미완료 범위는 구현 감사표 참조
+    %% 후속 검증
+    %% 봉인된 장학금 20건, Windows와 Ubuntu 실기
+    %% 공모전 빌더의 실제 연결은 사양 확인 후 시험

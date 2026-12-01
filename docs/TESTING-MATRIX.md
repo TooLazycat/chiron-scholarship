@@ -1,5 +1,9 @@
 # 운영체제와 AI 클라이언트 검증
 
+## rc4 고정 소스의 장비별 결과
+
+MacBook Air M1에서 설치, REST 3개 경로, stdio와 Streamable HTTP 각각 7개 공개 도구, Codex CLI 실제 호출을 다시 확인했다. Windows 데스크톱, MSI PS63 및 Ubuntu VM은 실행 대기다. Antigravity의 도구 열람과 Work 터미널 중계는 9개 네이티브 조합 밖에 기록한다. [네이티브 매트릭스](../verification/rc4-quality/native-matrix.json), [실장비 다시 실행하기](DEVICE-VERIFICATION.md)
+
 ## rc4에서 나누어 측정한 경로
 
 Mac에서 별도 Work 모델이 합성 한국어 질문을 받고 공개 MCP 도구를 선택했습니다. 로컬 stdio를 전달한 터미널 경로이며 네이티브 등록 조합은 별도 집계합니다. [채팅 검증](NATURAL-LANGUAGE-EVALUATION.md), [실장비 결과](../verification/v030rc4/README.md)

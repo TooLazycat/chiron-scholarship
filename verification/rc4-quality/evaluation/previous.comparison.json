@@ -1,0 +1,745 @@
+{
+  "schema": "chiron.rc4-quality-comparison/1",
+  "partition": "synthetic",
+  "lock_sha256": "d776a1931569f6487309d11f5b3d50676bae07c46a64ba09cfae3b1f6dfa614b",
+  "experiment_id": "rc4-gate-previous",
+  "input_sha256": "f3c45eeccefb90bef3865b0f8da0b4200f4908cfc05830e57cf0f0514257be89",
+  "cohort": {
+    "notices": 4,
+    "attachment_files": 1,
+    "profiles": 3
+  },
+  "gold_classes": {
+    "NEEDS_VERIFICATION": 10,
+    "INELIGIBLE": 2
+  },
+  "raw_response_sha256": "f451c2c2c7ea93a34b1e564d6c4ceb1a4e1e9208ef29a17153a54c0f478e2fa0",
+  "arms": {
+    "A": {
+      "status": "MEASURED",
+      "prediction_sha256": "a72fc3e5d0ed61760f3bb2d7325aeb43036c7a0d68e94a835684689ab0a9312d",
+      "replay_seconds": 0.067967,
+      "model_recording_sha256": null,
+      "model_recording": null,
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 2,
+              "denominator": 4,
+              "ratio": 0.5
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "deadline_at": {
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            }
+          },
+          "hourly_wage": {
+            "coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_evidence": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 11,
+            "denominator": 12,
+            "ratio": 0.9166666666666666
+          },
+          "eligible_missed": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "unknown_returned": {
+            "numerator": 11,
+            "denominator": 12,
+            "ratio": 0.9166666666666666
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 10,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "required_predicate_precision": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "whole_tree_accuracy": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "decision_accuracy": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 10
+          },
+          "INELIGIBLE": {
+            "NEEDS_VERIFICATION": 1,
+            "INELIGIBLE": 1
+          }
+        },
+        "proposal_review": {}
+      }
+    },
+    "B": {
+      "status": "MEASURED",
+      "prediction_sha256": "0a4e689bd28f8e4291700ff75ab7866afd5d12e51ec2663bac2d63d03973e385",
+      "replay_seconds": 0.016567,
+      "model_recording_sha256": null,
+      "model_recording": null,
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "deadline_at": {
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            }
+          },
+          "hourly_wage": {
+            "coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_evidence": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 12,
+            "denominator": 12,
+            "ratio": 1.0
+          },
+          "eligible_missed": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "unknown_returned": {
+            "numerator": 10,
+            "denominator": 12,
+            "ratio": 0.8333333333333334
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 10,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "required_predicate_precision": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "decision_accuracy": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 10
+          },
+          "INELIGIBLE": {
+            "INELIGIBLE": 2
+          }
+        },
+        "proposal_review": {}
+      }
+    },
+    "C": {
+      "status": "MEASURED",
+      "prediction_sha256": "836d96a484c24c8ac5052bd4e8a4fe099bfd5ad3a7bf4908e585441f71bc1b8b",
+      "replay_seconds": 0.002142,
+      "model_recording_sha256": "cb4d4457e0c1a945008b14c1357ec4497a67d5ec8366fa4c6e24b0b521c08a38",
+      "model_recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "deadline_at": {
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            }
+          },
+          "hourly_wage": {
+            "coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_evidence": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 12,
+            "denominator": 12,
+            "ratio": 1.0
+          },
+          "eligible_missed": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "unknown_returned": {
+            "numerator": 10,
+            "denominator": 12,
+            "ratio": 0.8333333333333334
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 10,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "required_predicate_precision": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "decision_accuracy": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 10
+          },
+          "INELIGIBLE": {
+            "INELIGIBLE": 2
+          }
+        },
+        "proposal_review": {}
+      }
+    },
+    "D": {
+      "status": "MEASURED",
+      "prediction_sha256": "d8c1571a061be0a5c9bb1031c5fb9e8bb66cad28785c766f78ef8de3f6e49966",
+      "replay_seconds": 0.023913,
+      "model_recording_sha256": "cb4d4457e0c1a945008b14c1357ec4497a67d5ec8366fa4c6e24b0b521c08a38",
+      "model_recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "historical_strict": {
+        "fields": {
+          "eligibility": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "required_rule": {
+            "coverage": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 4,
+              "denominator": 4,
+              "ratio": 1.0
+            }
+          },
+          "deadline_at": {
+            "coverage": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_accuracy": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "exact_evidence": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            }
+          },
+          "hourly_wage": {
+            "coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "exact_evidence": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "decisions": {
+          "decision_accuracy": {
+            "numerator": 12,
+            "denominator": 12,
+            "ratio": 1.0
+          },
+          "eligible_missed": {
+            "numerator": 0,
+            "denominator": 0,
+            "ratio": null
+          },
+          "unknown_returned": {
+            "numerator": 10,
+            "denominator": 12,
+            "ratio": 0.8333333333333334
+          },
+          "false_eligible": {
+            "numerator": 0,
+            "denominator": 2,
+            "ratio": 0.0
+          },
+          "unknown_marked_eligible": {
+            "numerator": 0,
+            "denominator": 10,
+            "ratio": 0.0
+          }
+        }
+      },
+      "quality_gate": {
+        "literal_excerpt_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "source_locator_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "strict_excerpt_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "required_predicate_recall": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "required_predicate_precision": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "whole_tree_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "decision_accuracy": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "eligible_notice_profile_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "incorrect_eligible_rate": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "unknown_rate": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "missing_decisions": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "confusion": {
+          "NEEDS_VERIFICATION": {
+            "NEEDS_VERIFICATION": 10
+          },
+          "INELIGIBLE": {
+            "INELIGIBLE": 2
+          }
+        },
+        "proposal_review": {
+          "SUPPLEMENT_NOT_REQUESTED": 3,
+          "CORROBORATED": 1
+        }
+      }
+    }
+  }
+}

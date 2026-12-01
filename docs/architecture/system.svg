@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="925" viewBox="0 0 1240 925" role="img" aria-labelledby="title desc">
+  <title id="title">CHIRON 시스템 아키텍처</title>
+  <desc id="desc">공개 자료는 공고 데이터베이스로 모인다. 승인된 클라이언트만 같은 운영체제 계정의 개인 메모리를 사용할 수 있다. rc4의 실제 검증 범위와 다음 평가 항목을 하단에 표시한다.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#496274"/></marker>
+  </defs>
+  <style>
+    text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","NanumGothic",Arial,sans-serif; fill:#1c3443}
+    .cap {font-size:13px; font-weight:700; letter-spacing:1px}
+    .heading {font-size:39px; font-weight:700}
+    .subtitle {font-size:18px}
+    .zone {font-size:22px; font-weight:700}
+    .n {font-size:19px; font-weight:700}
+    .body {font-size:15px}
+    .small {font-size:14px}
+    .wire {fill:none; stroke:#496274; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; marker-end:url(#tip)}
+    .public rect {fill:white;stroke:#65958d;stroke-width:1.5}
+    .client rect {fill:white;stroke:#7993a9;stroke-width:1.5}
+    .private rect {fill:#fff6df;stroke:#b98a30;stroke-width:1.5}
+  </style>
+  <rect width="1240" height="925" fill="#fbfcfa"/>
+  <text x="42" y="40" class="cap" style="fill:#326d63">PROJECT CHIRON   /   RC4</text>
+  <text x="40" y="88" class="heading">공고와 개인 기록이 만나는 곳</text>
+  <text x="42" y="121" class="subtitle">사용자 한 명의 컴퓨터에서 실행하는 공통 Core와 로컬 데이터 경로</text>
+  <rect x="33" y="151" width="391" height="547" rx="14" fill="#edf5f1" stroke="#c4d9d0"/>
+  <rect x="446" y="151" width="760" height="547" rx="14" fill="#edf2f7" stroke="#c9d5e0"/>
+  <text x="54" y="190" class="zone" data-zone-name="collection">공개 공고 수집</text>
+  <text x="469" y="190" class="zone" data-zone-name="service">AI 클라이언트와 공통 서비스</text>
+  <path class="wire" data-from="official" data-to="collector" data-label="목록과 상세" d="M142 300 V323 H163 V356"/>
+  <path class="wire" data-from="legacy" data-to="collector" data-label="공개 응답" d="M318 300 V323 H289 V356"/>
+  <path class="wire" data-from="collector" data-to="store" data-label="근거와 관측 이력 저장" d="M226 439 V528"/>
+  <path class="wire" data-from="stdio" data-to="gateway" data-label="기본" d="M631 300 V320 H729 V354"/>
+  <path class="wire" data-from="http" data-to="gateway" data-label="선택" d="M1005 300 V320 H928 V354"/>
+  <path class="wire" data-from="gateway" data-to="read" data-label="공개" d="M745 417 V434 H601 V452"/>
+  <path class="wire" data-from="gateway" data-to="grant" data-label="개인" d="M918 417 V434 H1013 V452"/>
+  <path class="wire" data-from="read" data-to="store" data-label="조회" d="M474 490 H435 V548 H388"/>
+  <path class="wire" data-from="grant" data-to="personal" data-label="승인 범위" d="M1013 528 V548 H765 V574"/>
+  <path class="wire" data-from="personal" data-to="store" data-label="공고와 근거 조회" d="M534 620 H435 V592 H388"/>
+  <path class="wire" data-from="personal" data-to="memory" data-label="권한별 읽기와 쓰기" d="M853 611 H909"/>
+  <g id="official" data-zone="collection" class="public">
+    <title>공식 게시판</title><rect x="54" y="218" width="172" height="82" rx="8"/>
+    <text x="69" y="247" class="n">공식 게시판</text>
+    <text x="69" y="271" class="body">HTTPS, robots 확인</text>
+  </g>
+  <g id="legacy" data-zone="collection" class="public">
+    <title>기존 공개 MCP</title><rect x="238" y="218" width="170" height="82" rx="8"/>
+    <text x="253" y="247" class="n">기존 공개 MCP</text>
+    <text x="253" y="271" class="body">인하대, 교외 공고</text>
+  </g>
+  <g id="collector" data-zone="collection" class="public">
+    <title>공고 추출과 근거 검증</title><rect x="68" y="356" width="320" height="83" rx="8"/>
+    <text x="83" y="385" class="n">공고 추출과 근거 검증</text>
+    <text x="83" y="409" class="body">M01~M07  발견, 수집, 복구, 공고 해석</text>
+  </g>
+  <g id="store" data-zone="collection" class="public">
+    <title>공개 공고 SQLite</title><rect x="68" y="528" width="320" height="92" rx="8"/>
+    <text x="83" y="557" class="n">공개 공고 SQLite</text>
+    <text x="83" y="581" class="body">public.sqlite3</text>
+    <text x="83" y="602" class="body">공고 ID, 출처, 필드 근거, 관측 이력</text>
+  </g>
+  <g id="stdio" data-zone="service" class="client">
+    <title>로컬 AI  /  stdio</title><rect x="472" y="218" width="319" height="82" rx="8"/>
+    <text x="487" y="247" class="n">로컬 AI  /  stdio</text>
+    <text x="487" y="271" class="body">Codex, Claude, Gemini 계열 어댑터</text>
+  </g>
+  <g id="http" data-zone="service" class="client">
+    <title>선택 연결  /  Streamable HTTP</title><rect x="827" y="218" width="358" height="82" rx="8"/>
+    <text x="842" y="247" class="n">선택 연결  /  Streamable HTTP</text>
+    <text x="842" y="271" class="body">공개 조회 기본, 개인 경로는 별도 구성</text>
+  </g>
+  <g id="gateway" data-zone="service" class="client">
+    <title>공통 MCP Gateway</title><rect x="649" y="354" width="354" height="63" rx="8"/>
+    <text x="664" y="383" class="n">공통 MCP Gateway</text>
+    <text x="664" y="407" class="body">같은 Core의 도구 계약</text>
+  </g>
+  <g id="read" data-zone="service" class="client">
+    <title>공개 조회</title><rect x="474" y="452" width="253" height="76" rx="8"/>
+    <text x="489" y="481" class="n">공개 조회</text>
+    <text x="489" y="505" class="body">공고, 근거, 출처, 조회 범위</text>
+  </g>
+  <g id="grant" data-zone="service" class="private">
+    <title>개인 접근 검사</title><rect x="841" y="452" width="344" height="76" rx="8"/>
+    <text x="856" y="481" class="n">개인 접근 검사</text>
+    <text x="856" y="505" class="body">로컬 권한 또는 원격 요청별 인증</text>
+  </g>
+  <g id="personal" data-zone="service" class="private">
+    <title>자격, 추천, 지원 준비</title><rect x="534" y="574" width="319" height="88" rx="8"/>
+    <text x="549" y="603" class="n">자격, 추천, 지원 준비</text>
+    <text x="549" y="627" class="body">M08, M10~M15</text>
+    <text x="549" y="648" class="body">승인된 사용자 기록과 공고를 대조</text>
+  </g>
+  <g id="memory" data-zone="service" class="private">
+    <title>개인 커리어 메모리</title><rect x="909" y="574" width="276" height="88" rx="8"/>
+    <text x="924" y="603" class="n">개인 커리어 메모리</text>
+    <text x="924" y="627" class="body">M09  /  private.sqlite3</text>
+    <text x="924" y="648" class="body">확인한 사실, 지원 이력, 인수인계</text>
+  </g>
+  <text x="54" y="664" class="small" style="fill:#355e54">공개 조회와 수집은 개인 DB를 열지 않습니다.</text>
+  <text x="469" y="684" class="small" style="fill:#476074">loopback REST는 별도의 서비스 진입점입니다. 개인 기록은 승인한 범위에서 파일로 내보낼 수 있습니다.</text>
+  <line x1="38" y1="734" x2="1201" y2="734" stroke="#cbd4d7"/>
+  <text data-note="true" x="42" y="772" class="zone">검증 범위</text>
+  <text data-note="true" x="42" y="798" class="small">rc4 제품 1069369 기준</text>
+  <rect x="40" y="814" width="356" height="85" fill="#e4f1eb" rx="7"/>
+  <text data-note="true" x="54" y="839" class="n">실장비에서 확인</text>
+  <text data-note="true" x="54" y="862" class="small">Mac 설치, 두 MCP 전송, loopback REST</text>
+  <text data-note="true" x="54" y="884" class="small">네이티브 도구 호출은 Mac Codex에서 검증</text>
+  <rect x="410" y="814" width="382" height="85" fill="#e7eef4" rx="7"/>
+  <text data-note="true" x="424" y="839" class="n">17개 엔진 모두 부분 구현</text>
+  <text data-note="true" x="424" y="862" class="small">M16 외부 기술 탐색, M17 평가는 개발 도구에 포함</text>
+  <text data-note="true" x="424" y="884" class="small">각 엔진의 미완료 범위는 구현 감사표 참조</text>
+  <rect x="806" y="814" width="396" height="85" fill="#f7eed6" rx="7"/>
+  <text data-note="true" x="820" y="839" class="n">후속 검증</text>
+  <text data-note="true" x="820" y="862" class="small">봉인된 장학금 20건, Windows와 Ubuntu 실기</text>
+  <text data-note="true" x="820" y="884" class="small">공모전 빌더의 실제 연결은 사양 확인 후 시험</text>
+</svg>

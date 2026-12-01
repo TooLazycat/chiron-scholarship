@@ -1,0 +1,26 @@
+{
+  "model": "GPT-6 (Codex Work; routed build unexposed)",
+  "exposure": "New Work model with no conversation inheritance, only neutral prompt and complete input packet; no answer keys, feature-selection hints, prior responses or predictions.",
+  "model_config": {
+    "host": "ChatGPT Work, model-authored tool session",
+    "source_scope": "frozen supplied documents and identical attachment text",
+    "repetitions": 1,
+    "sampling_parameters": null,
+    "routed_model_snapshot": null
+  },
+  "packet_sha256": "9f6cea690f4da6e06ecb2cb36a106a9a584caa53558d08da52d90537893fd389",
+  "prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+  "response_sha256": "a4d6edbc9cbeb6c1cb5a674786e55ed5fc415bbc29c258edbd4968990c77303d",
+  "captured_epoch_ns": [
+    1796135159372728000,
+    1796135176691373000
+  ],
+  "elapsed_seconds": 17.318645,
+  "batch_model_answers": 1,
+  "provider_request_count": null,
+  "cost_usd": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "external_paid_api_calls": 0,
+  "D": "Prior independently generated feature-assisted batch on identical source; no new inference for D."
+}

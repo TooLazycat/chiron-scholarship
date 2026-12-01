@@ -1,5 +1,7 @@
 # Install PROJECT CHIRON v0.3.0rc2
 
+For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For the fixed rc4 device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
+
 ## Fetch a first official notice with the rc4 candidate
 
 From the installed kit, run `sh install.sh refresh-public` on macOS or Linux, or `py -3 scripts/install.py refresh-public` on Windows. The operation records its source and first failed stage. A fresh public install starts with one fictional notice. [Source and limits](../LIVE-COLLECTION.md)

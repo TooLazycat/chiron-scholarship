@@ -2,49 +2,69 @@
 
 MacBook Air M1, Ryzen 데스크톱의 Windows 11, MSI PS63 안의 Ubuntu에서 각각 세 CLI를 시험한다. MSI의 네이티브 Windows에서도 같은 절차로 별도 신규 설치 결과를 남길 수 있다. 두 Windows 기기는 호환성 표에서 Windows 한 칸에 기기별 시도로 표시된다. WSL, Windows Server, CI, Claude 또는 Gemini의 데스크톱 앱은 해당 실기 수에 포함되지 않는다.
 
-v0.3.0rc1에서 Codex CLI의 M1 공개 호출 L3은 1/9였다. 설치 통합 후보는 [별도 보고서](RELEASE-0.3.0rc2.md), 이전 후보는 [v0.3.0rc1 JSON](../verification/v030rc1/client-matrix.json)에서 확인한다. Mac에서 Claude Code와 Gemini CLI 실행 파일을 찾지 못했다. L4와 Windows 및 Ubuntu의 클라이언트 시험은 남아 있다. [2026년 11월 29일 장비별 결과](../verification/rc2/client-matrix.json)
+2026년 12월 1일, rc4 제품 커밋 `1069369`의 MacBook Air M1에서 Codex CLI 0.171.0 공개 RPC를 다시 실행했다. 목표 9개 조합 중 L3 통과는 Mac Codex 1/9, L4 통과는 0/9다. Mac에서 Claude Code와 Gemini CLI를 찾지 못했고 Windows와 Ubuntu 여섯 칸은 이번 실행에서 미검증이다. Antigravity의 도구 목록 조회와 Work 터미널 중계의 자연어 도구 선택 1건은 별도로 기록한다. [rc4 기기별 원본 및 평가표](../verification/rc4-quality/native-matrix.json) / [추가 앱에서 관측한 결과](NATIVE-AI-CONNECTION.md) / [기존 rc1 평가표](../verification/v030rc1/client-matrix.json)
 
 공개 표본 218건을 임시 폴더에 복원한다. 클라이언트가 공식 MCP 프로토콜로 CHIRON을 호출한 증거가 있어야 L3를 통과한다. L4의 이번 시험 문항은 저장된 장학 공고 하나를 검색하고 상세와 원문 근거를 읽어 ID와 공식 URL을 답하는 것이다. 모델이 실제로 받은 공고와 최종 답변이 일치해야 통과한다. 개인 모드나 7개 자연어 시나리오 전체에 관한 판정은 별도 평가 대상이다. [전체 시나리오](NATURAL-LANGUAGE-EVALUATION.md)
 
 ## 1. 장비별 실행 환경
 
-먼저 같은 배포 키트의 커밋과 각 플랫폼용 wheelhouse를 준비하고 해당 장비 공통 검사를 실행한다. 아래 명령은 앞 문서에 있는 POSIX 변수 `chiron_lab`, `chiron_wc`, `chiron_rev` 또는 PowerShell 변수 `$ChironLab`, `$ChironHouse`, `$ChironPin`을 이어 쓴다. 셸을 새로 열었으면 같은 키트에서 값을 다시 읽는다. 가상환경과 결과 파일은 checkout 바깥에 둔다. [장비별 준비](DEVICE-VERIFICATION.md)
+[공통 장비 검사](DEVICE-VERIFICATION.md)를 마치면 아래 명령을 새 터미널에서 실행한다. 검증 전용 폴더에 rc4 커밋을 따로 꺼내고 같은 OS와 CPU, 같은 Python으로 의존성과 해시 목록을 준비한다. 장비나 계정의 기본 MCP 설정을 바꿀 필요가 없다. Windows와 Ubuntu도 GitHub와 PyPI에 접근할 수 있으면 시작할 수 있다. Git, CPython 3.12 이상, venv와 시험할 실제 CLI가 필요하다.
 
 **macOS 또는 Ubuntu**
 
 ```sh
-# Mac은 CPython 3.14 arm64, Ubuntu 예시는 3.12 x86_64용 wheelhouse
-chiron_py=python3.14
-chiron_device=macbook-m1
-# Ubuntu VM에서는 위 두 변수 대신 다음 두 줄을 사용
-# chiron_py=python3.12
-# chiron_device=msi-ubuntu-vm
+chiron_rev=1069369ab65fe3def0ab51fe616a759306e65278
+chiron_lab=$(mktemp -d "$HOME/CHIRON-rc4-client.XXXXXX") || exit 1
+case "$(uname -s)" in
+  Darwin) chiron_py=python3.14; chiron_device=macbook-m1 ;;
+  Linux)  chiron_py=python3.12; chiron_device=msi-ubuntu-vm ;;
+  *) exit 1 ;;
+esac
+git clone --no-checkout https://github.com/jhchoi0309/Project-CHIRON.git "$chiron_lab/checkout" || exit 1
+cd "$chiron_lab/checkout" || exit 1
+git checkout --detach "$chiron_rev" || exit 1
+chiron_wc="$chiron_lab/native-wheelhouse"
 "$chiron_py" -m venv "$chiron_lab/client-env" || exit 1
 chiron_client_py="$chiron_lab/client-env/bin/python"
+"$chiron_client_py" -I -B scripts/prepare_wheelhouse.py --profile mcp --output "$chiron_wc" || exit 1
 "$chiron_client_py" -m pip --isolated install --no-index --only-binary=:all: --require-hashes \
   --find-links "$chiron_wc" -r "$chiron_wc/requirements.lock" || exit 1
-cd "$chiron_lab/checkout" || exit 1
 for c in codex claude gemini; do
-  "$chiron_client_py" -I -X utf8 scripts/verify_client_session.py --device "$chiron_device" \
+  "$chiron_client_py" -I -B -X utf8 scripts/verify_client_session.py --device "$chiron_device" \
     --client "$c" --commit "$chiron_rev" --output "$chiron_lab/client-$chiron_device-$c.json"
 done
 ```
 
+Linux 명령은 MSI PS63에서 연 Ubuntu x64 VM에서 실행한다. macOS에서는 M1 arm64용 CPython을 쓴다. `$chiron_lab`와 `$chiron_client_py` 변수는 같은 셸의 모델 시험 및 결과 비교에서도 사용한다.
+
 **Windows PowerShell**
 
 ```powershell
-$ChironDevice = 'windows-desktop' # MSI의 네이티브 Windows는 'windows-laptop'
+$ChironDevice = 'windows-desktop' # PS63의 Windows에서는 'windows-laptop'
+$ChironRev = '1069369ab65fe3def0ab51fe616a759306e65278'
+$ChironLab = Join-Path $HOME ("CHIRON-rc4-client-" + [guid]::NewGuid().ToString('N'))
+$null = New-Item -ItemType Directory -Path $ChironLab -ErrorAction Stop
+$ChironCheckout = Join-Path $ChironLab 'checkout'
+git clone --no-checkout https://github.com/jhchoi0309/Project-CHIRON.git $ChironCheckout
+if ($LASTEXITCODE -ne 0) { throw 'GitHub 복제 실패' }
+Set-Location -LiteralPath $ChironCheckout
+git checkout --detach $ChironRev
+if ($LASTEXITCODE -ne 0) { throw 'rc4 제품 커밋 확인 실패' }
 $ChironEnv = Join-Path $ChironLab 'client-env'
+$ChironHouse = Join-Path $ChironLab 'native-wheelhouse'
 py -3.12 -m venv $ChironEnv
 if ($LASTEXITCODE -ne 0) { throw '검증 가상환경 생성 실패' }
 $ChironClientPy = Join-Path $ChironEnv 'Scripts/python.exe'
-& $ChironClientPy -m pip --isolated install --no-index --only-binary=:all: --require-hashes --find-links "$ChironHouse" -r (Join-Path $ChironHouse 'requirements.lock')
+& $ChironClientPy -I -B scripts/prepare_wheelhouse.py --profile mcp --output $ChironHouse
+if ($LASTEXITCODE -ne 0) { throw 'Windows용 의존성 확보 실패' }
+& $ChironClientPy -m pip --isolated install --no-index --only-binary=:all: --require-hashes --find-links $ChironHouse -r (Join-Path $ChironHouse 'requirements.lock')
 if ($LASTEXITCODE -ne 0) { throw '고정 SDK 설치 실패' }
-Set-Location -LiteralPath (Join-Path $ChironLab 'checkout')
 foreach ($c in 'codex','claude','gemini') {
-    & $ChironClientPy -I -X utf8 scripts/verify_client_session.py --device $ChironDevice --client $c --commit $ChironPin.commit --output (Join-Path $ChironLab "client-$ChironDevice-$c.json")
+    & $ChironClientPy -I -B -X utf8 scripts/verify_client_session.py --device $ChironDevice --client $c --commit $ChironRev --output (Join-Path $ChironLab "client-$ChironDevice-$c.json")
 }
 ```
+
+오프라인 환경에서는 위 `git clone`의 URL을 검증 키트의 `source.git` 경로로 바꾼다. 준비자가 전달한 OS 및 Python ABI용 wheelhouse와 별도 lock 해시를 대조한 뒤 해당 폴더를 `chiron_wc` 또는 `$ChironHouse`에 지정한다. 이때 `prepare_wheelhouse.py` 한 줄과 해당 실패 검사는 생략하고 해시 검증 설치부터 이어간다.
 
 공식 CLI 연결 사양을 2026년 11월 29일 KST에 확인했다. 기본 명령으로 Codex는 계정 없이 임시 설정에서 실제 app-server를 실행한다. 로컬 모델 주소를 비활성 루프백으로 지정하고 모델 턴 호출 없이 한국어 검색, 원문, 변경 이력 등 공개 도구 7개를 호출한다. 218개 ID와 대표 URL, 접근 차단된 출처의 상태도 대조한다. Claude Code와 Gemini CLI에서는 네이티브 실행 파일 버전을 읽는다. `NATIVE_TOOL_TURN_REQUIRED`는 별도 실제 도구 호출이 필요하다는 뜻이다. `CLI_NOT_FOUND`는 현재 터미널의 `PATH`에서 해당 CLI를 실행할 수 없다는 뜻이다. 차단 결과는 JSON에 기록하고 종료 코드 1을 반환한다.
 
@@ -84,7 +104,7 @@ $ChironAuth = Join-Path $ChironLab "auth-$c"
   try { $env:CLAUDE_CONFIG_DIR = $ChironAuth; claude auth login }
   finally { $env:CLAUDE_CONFIG_DIR = $old }
 }
-& $ChironClientPy -I -X utf8 scripts/verify_client_session.py --device $ChironDevice --client $c --commit $ChironPin.commit --model-session --confirm-zero-cost --auth-dir $ChironAuth --output (Join-Path $ChironLab "model-$ChironDevice-$c.json")
+& $ChironClientPy -I -X utf8 scripts/verify_client_session.py --device $ChironDevice --client $c --commit $ChironRev --model-session --confirm-zero-cost --auth-dir $ChironAuth --output (Join-Path $ChironLab "model-$ChironDevice-$c.json")
 ```
 
 Gemini의 개인 Google 로그인은 Google의 2026년 6월 18일 변경 공지 적용 대상이다. 과금 비활성 상태의 기존 AI Studio 테스트 프로젝트를 사용하도록 승인받았다면 `--client gemini`로 프로필을 만들고 모델 명령에 `--prompt-free-gemini-key`를 추가한다. 로컬 터미널의 비표시 입력에만 입력한다. 부모 셸의 API 키는 자동 상속하지 않는다. 프로젝트 결제 상태가 불명확하면 이 단계를 보류한다. [Google 계정 정책](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) / [Gemini 인증](https://geminicli.com/docs/get-started/authentication/) / [요금과 할당량](https://geminicli.com/docs/resources/quota-and-pricing/)
