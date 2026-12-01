@@ -1,0 +1,24 @@
+{
+  "start_utc": "2026-12-01T14:57:47Z",
+  "end_utc": "2026-12-01T14:57:55Z",
+  "elapsed_seconds": 8,
+  "actual_new_model_batches": 1,
+  "notices_in_batch": {
+    "original": 0,
+    "development": 3,
+    "separate_control": 1
+  },
+  "revision_scope": "Isolated Work host model; source requests and prompt only, no profiles or answer keys. Each recorded response is replayed through fresh product storage.",
+  "model": "Codex Work host model, exact routed snapshot unavailable",
+  "repetitions": 1,
+  "routed_snapshot": null,
+  "sampling": null,
+  "provider_request_count": null,
+  "external_paid_api_calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "prompt_sha256": "b700fc4f65a61414d922f84032211efcc192f5b606f2aa0beb3b8fc3864e6c07",
+  "request_sha256": "565961ce9be6d5797e7037d06b1714feda89999b8341eef38c2e96d85607a71b",
+  "response_sha256": "51b256ee18cf4e1f39f877cf8080f57cc0867572355a6ac81976aacc1bd42ed9"
+}

@@ -1,0 +1,99 @@
+{
+  "input_sha256": "9af122fbf6fd495a08e0335bc357dbf94b308b7b6c83431e6b25d9819cfd8f01",
+  "engine_source_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
+  "engine_checkout": "890f2d91930fc76fd5538ec34fa786fa869ae529",
+  "engine_uncommitted": true,
+  "runtime": {
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4"
+  },
+  "clock": "2026-12-01T12:00:00+00:00",
+  "elapsed_seconds": 0.070678,
+  "local_wall_seconds": {
+    "extract_and_store": 0.048676,
+    "rules_and_profiles": 0.00691,
+    "review_and_reassess": 0.005155
+  },
+  "rules_and_post_review": {
+    "review-control": {
+      "rules": {
+        "decisions": {
+          "student": "NEEDS_VERIFICATION",
+          "leave": "NEEDS_VERIFICATION",
+          "graduate": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "student": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "leave": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "graduate": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "CLOSED_LIST_NOT_ATTESTED",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "student": "ELIGIBLE",
+          "leave": "ELIGIBLE",
+          "graduate": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "review": "CORROBORATED",
+      "stored": true
+    }
+  },
+  "proposals_sha256": "e01dedcfa0ca4881eb819cc481632ac70f520f5e0d58472d950ab5c031943323"
+}

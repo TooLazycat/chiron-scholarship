@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "id": "review-control",
+      "official_url": "https://example.edu/rc5/review-control",
+      "title": "[합성] 별도 작동 확인용 장학금",
+      "body": "[합성] 별도 작동 확인용 장학금\n지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생\n지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다."
+    }
+  ],
+  "synthetic_profiles": {
+    "student": {"enrollment": "enrolled"},
+    "leave": {"enrollment": "leave"},
+    "graduate": {"enrollment": "graduated"},
+    "absent": {}
+  }
+}

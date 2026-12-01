@@ -1,0 +1,64 @@
+{
+  "scope": "synthetic offline SQLite revision replay",
+  "baseline": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "identity_preserved": true,
+  "steps": {
+    "original": {
+      "identity": [
+        "6192b7cb396907f28a54af74c4b28a9b",
+        "https://example.edu/rc5/persistence"
+      ],
+      "complete": false,
+      "history_count": 1,
+      "attested": false,
+      "decisions": {
+        "enrolled": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "graduated": "INELIGIBLE"
+      }
+    },
+    "reopen": {
+      "identity": [
+        "6192b7cb396907f28a54af74c4b28a9b",
+        "https://example.edu/rc5/persistence"
+      ],
+      "complete": false,
+      "history_count": 1,
+      "attested": false,
+      "decisions": {
+        "enrolled": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "graduated": "INELIGIBLE"
+      }
+    },
+    "recaptured": {
+      "identity": [
+        "6192b7cb396907f28a54af74c4b28a9b",
+        "https://example.edu/rc5/persistence"
+      ],
+      "complete": false,
+      "history_count": 1,
+      "attested": false,
+      "decisions": {
+        "enrolled": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "graduated": "INELIGIBLE"
+      }
+    },
+    "revised": {
+      "identity": [
+        "6192b7cb396907f28a54af74c4b28a9b",
+        "https://example.edu/rc5/persistence"
+      ],
+      "complete": false,
+      "history_count": 2,
+      "attested": false,
+      "decisions": {
+        "enrolled": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "graduated": "INELIGIBLE"
+      }
+    }
+  },
+  "passed": false
+}

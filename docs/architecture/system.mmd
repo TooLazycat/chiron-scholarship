@@ -7,7 +7,7 @@ flowchart TD
         legacy["기존 공개 MCP"]
         %% M01~M07  발견, 수집, 복구, 공고 해석
         collector["공고 추출과 근거 검증"]
-        %% public.sqlite3 / 공고 ID, 출처, 필드 근거, 관측 이력
+        %% public.sqlite3 / 공고 ID, 문서 지문, 조건과 범위의 근거
         store["공개 공고 SQLite"]
     end
     subgraph service["AI 클라이언트와 공통 서비스"]
@@ -21,7 +21,7 @@ flowchart TD
         read["공개 조회"]
         %% 로컬 권한 또는 원격 요청별 인증
         grant["개인 접근 검사"]
-        %% M08, M10~M15 / 승인된 사용자 기록과 공고를 대조
+        %% M08, M10~M15 / 조건별 판정, 원문 확인과 사용자 질문
         personal["자격, 추천, 지원 준비"]
         %% M09  /  private.sqlite3 / 확인한 사실, 지원 이력, 인수인계
         memory["개인 커리어 메모리"]
@@ -38,13 +38,13 @@ flowchart TD
     personal -->|"공고와 근거 조회"| store
     personal -->|"권한별 읽기와 쓰기"| memory
     %% 검증 범위
-    %% rc4 제품 1069369 기준
-    %% 실장비에서 확인
+    %% rc4 실기와 rc5 개발 표본의 검증 범위
+    %% rc4 Mac 실기
     %% Mac 설치, 두 MCP 전송, loopback REST
     %% 네이티브 도구 호출은 Mac Codex에서 검증
     %% 17개 엔진 모두 부분 구현
     %% M16 외부 기술 탐색, M17 평가는 개발 도구에 포함
-    %% 각 엔진의 미완료 범위는 구현 감사표 참조
+    %% rc5는 조건의 완전성과 추가 질문을 개발 표본에서 검증
     %% 후속 검증
     %% 봉인된 장학금 20건, Windows와 Ubuntu 실기
     %% 공모전 빌더의 실제 연결은 사양 확인 후 시험

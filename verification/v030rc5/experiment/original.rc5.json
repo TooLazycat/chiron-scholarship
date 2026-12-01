@@ -1,0 +1,249 @@
+{
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "engine_source_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
+  "engine_checkout": "890f2d91930fc76fd5538ec34fa786fa869ae529",
+  "engine_uncommitted": true,
+  "runtime": {
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4"
+  },
+  "clock": "2026-12-01T12:00:00+00:00",
+  "elapsed_seconds": 0.067141,
+  "local_wall_seconds": {
+    "extract_and_store": 0.050114,
+    "rules_and_profiles": 0.008886,
+    "review_and_reassess": 0.0
+  },
+  "rules_and_post_review": {
+    "gate-living": {
+      "rules": {
+        "decisions": {
+          "student": "ELIGIBLE",
+          "leave": "ELIGIBLE",
+          "graduate": "INELIGIBLE",
+          "unspecified": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "student": "ELIGIBLE",
+          "leave": "ELIGIBLE",
+          "graduate": "INELIGIBLE",
+          "unspecified": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "review": null,
+      "stored": false
+    },
+    "gate-labour": {
+      "rules": {
+        "decisions": {
+          "student": "ELIGIBLE",
+          "leave": "INELIGIBLE",
+          "graduate": "INELIGIBLE",
+          "unspecified": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "student": "ELIGIBLE",
+          "leave": "INELIGIBLE",
+          "graduate": "INELIGIBLE",
+          "unspecified": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "review": null,
+      "stored": false
+    },
+    "gate-conflict": {
+      "rules": {
+        "decisions": {
+          "student": "CONFLICTING_EVIDENCE",
+          "leave": "CONFLICTING_EVIDENCE",
+          "graduate": "CONFLICTING_EVIDENCE",
+          "unspecified": "CONFLICTING_EVIDENCE"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": []
+        },
+        "uncertainty_reasons": {
+          "student": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "leave": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "graduate": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "unspecified": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "CONFLICTING_EVIDENCE",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "ATTACHMENT_LISTED"
+        ],
+        "supplement_blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "CONFLICTING_EVIDENCE",
+          "EVIDENCE_CONFLICT",
+          "REQUIRED_EXCERPT_UNAVAILABLE",
+          "UNBOUND_SOURCE_SEGMENT"
+        ]
+      },
+      "post_review": {
+        "decisions": {
+          "student": "CONFLICTING_EVIDENCE",
+          "leave": "CONFLICTING_EVIDENCE",
+          "graduate": "CONFLICTING_EVIDENCE",
+          "unspecified": "CONFLICTING_EVIDENCE"
+        },
+        "user_question_fields": {
+          "student": [],
+          "leave": [],
+          "graduate": [],
+          "unspecified": []
+        },
+        "uncertainty_reasons": {
+          "student": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "leave": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "graduate": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "unspecified": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "CONFLICTING_EVIDENCE",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "ATTACHMENT_LISTED"
+        ],
+        "supplement_blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "CONFLICTING_EVIDENCE",
+          "EVIDENCE_CONFLICT",
+          "REQUIRED_EXCERPT_UNAVAILABLE",
+          "UNBOUND_SOURCE_SEGMENT"
+        ]
+      },
+      "review": null,
+      "stored": false
+    }
+  },
+  "proposals_sha256": null
+}

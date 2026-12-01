@@ -108,7 +108,9 @@ def rendered_status(root, contract):
     device = json_file(evidence / "mac-device.json")
     client = json_file(evidence / "codex.json")
     releases = json_file(evidence / "distribution.json")["kits"]
-    replay = json_file(evidence / "inha-development-replay.json")
+    replay_dir = root / contract["development_deadline_evidence"]
+    replay = json_file(replay_dir / "inha-development-replay.json")
+    replay_version = json_file(replay_dir / "mac-device.json")["stages"]["install"]["version"]
     stages = device["stages"]
     product = device["commit"]
     tested_version = stages["install"]["version"]
@@ -191,14 +193,15 @@ def rendered_status(root, contract):
         f"| 복원된 공고 | ID와 대표 URL {stages['sample']['records']}쌍 |",
         f"| 실제 stdio와 Streamable HTTP | 공개 도구 {len(stdio)}개. {', '.join(f'`{tool}`' for tool in stdio)} |",
         f"| 네이티브 Codex Mac | L3 {client['l3']['status']}, L4 {client['l4']['status']} |",
-        f"| 인하대 장학 개발 자료 | 게시일 포함 마감 {calendar['candidate']['uncontested']}/{calendar['candidate']['applicable']}, "
+        f"| 인하대 장학 개발 자료 (`{replay_version}` 재생) | 게시일 포함 마감 {calendar['candidate']['uncontested']}/{calendar['candidate']['applicable']}, "
         f"VERIFIED {level['VERIFIED']}건, PARTIAL {level['PARTIAL']}건. 본문만으로 {calendar['body_only']['uncontested']}/{calendar['body_only']['applicable']} |",
         "| M01~M17 명세 전체의 판정 | "
         + ", ".join(f"{k} {v}개" for k, v in sorted(Counter(models.values()).items()))
         + " |",
         "",
         f"[Mac 실측]({receipt_path}/mac-device.json), [Codex]({receipt_path}/codex.json), "
-        f"[인하대 재생]({receipt_path}/inha-development-replay.json), [배포 파일 지문]({receipt_path}/distribution.json)",
+        f"[인하대 재생](../{contract['development_deadline_evidence']}/inha-development-replay.json), "
+        f"[배포 파일 지문]({receipt_path}/distribution.json)",
         END,
     ]
     return "\n".join(current), {
@@ -212,6 +215,7 @@ def rendered_status(root, contract):
         "public_identity": {key: sample[key] for key in ("records", "id_url_sha256")},
         "native_codex": {key: client[key]["status"] for key in ("l3", "l4")},
         "development_deadline": {
+            "version": replay_version,
             "body_only": calendar["body_only"],
             "with_posted_date": calendar["candidate"],
             "verification_levels": level,

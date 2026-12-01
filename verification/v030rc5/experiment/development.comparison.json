@@ -1,0 +1,288 @@
+{
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "synthetic_gold_sha256": "47bf8171a720310026385a3dd667b4ed22631f08f48aaa8d59dad06393ca02df",
+  "arms": {
+    "rc4_rules": {
+      "decision_accuracy": {
+        "numerator": 26,
+        "denominator": 36,
+        "value": 0.7222222222222222
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 1,
+        "denominator": 6,
+        "value": 0.16666666666666666
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 30,
+        "denominator": 36,
+        "value": 0.8333333333333334
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "NEEDS_VERIFICATION": 5,
+          "ELIGIBLE": 1
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 5,
+          "NEEDS_VERIFICATION": 5
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 16
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 4
+        }
+      },
+      "request_rate": {
+        "numerator": 4,
+        "denominator": 9,
+        "value": 0.4444444444444444
+      },
+      "source_completeness_accuracy": {
+        "numerator": 6,
+        "denominator": 9,
+        "value": 0.6666666666666666
+      },
+      "user_question_presence_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "necessary_questions_asked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "unnecessary_questions": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "requests_by_reference": {
+        "may_help": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "unnecessary": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "external_only": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        }
+      }
+    },
+    "rc5_rules": {
+      "decision_accuracy": {
+        "numerator": 29,
+        "denominator": 36,
+        "value": 0.8055555555555556
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 27,
+        "denominator": 36,
+        "value": 0.75
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "ELIGIBLE": 4,
+          "NEEDS_VERIFICATION": 2
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 5,
+          "NEEDS_VERIFICATION": 5
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 16
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 4
+        }
+      },
+      "request_rate": {
+        "numerator": 3,
+        "denominator": 9,
+        "value": 0.3333333333333333
+      },
+      "source_completeness_accuracy": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888
+      },
+      "user_question_presence_accuracy": {
+        "numerator": 35,
+        "denominator": 36,
+        "value": 0.9722222222222222
+      },
+      "necessary_questions_asked": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "unnecessary_questions": {
+        "numerator": 0,
+        "denominator": 32,
+        "value": 0.0
+      },
+      "requests_by_reference": {
+        "may_help": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "unnecessary": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "external_only": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        }
+      }
+    },
+    "rc5_hybrid": {
+      "decision_accuracy": {
+        "numerator": 29,
+        "denominator": 36,
+        "value": 0.8055555555555556
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 27,
+        "denominator": 36,
+        "value": 0.75
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "ELIGIBLE": 4,
+          "NEEDS_VERIFICATION": 2
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 5,
+          "NEEDS_VERIFICATION": 5
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 16
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 4
+        }
+      },
+      "request_rate": {
+        "numerator": 3,
+        "denominator": 9,
+        "value": 0.3333333333333333
+      },
+      "source_completeness_accuracy": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888
+      },
+      "user_question_presence_accuracy": {
+        "numerator": 35,
+        "denominator": 36,
+        "value": 0.9722222222222222
+      },
+      "necessary_questions_asked": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "unnecessary_questions": {
+        "numerator": 0,
+        "denominator": 32,
+        "value": 0.0
+      },
+      "requests_by_reference": {
+        "may_help": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "unnecessary": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "external_only": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        }
+      }
+    },
+    "llm_only": {
+      "decision_accuracy": {
+        "numerator": 35,
+        "denominator": 36,
+        "value": 0.9722222222222222
+      },
+      "eligible_notice_profile_recall": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "incorrect_eligible_rate": {
+        "numerator": 0,
+        "denominator": 30,
+        "value": 0.0
+      },
+      "unknown_rate": {
+        "numerator": 19,
+        "denominator": 36,
+        "value": 0.5277777777777778
+      },
+      "confusion": {
+        "ELIGIBLE": {
+          "ELIGIBLE": 6
+        },
+        "INELIGIBLE": {
+          "INELIGIBLE": 10
+        },
+        "NEEDS_VERIFICATION": {
+          "NEEDS_VERIFICATION": 16
+        },
+        "CONFLICTING_EVIDENCE": {
+          "CONFLICTING_EVIDENCE": 3,
+          "INELIGIBLE": 1
+        }
+      }
+    }
+  },
+  "changed_after_review": [],
+  "improved_after_review": [],
+  "worsened_after_review": [],
+  "model_proposals_reviewed": 3,
+  "proposals_actually_replayed": true
+}

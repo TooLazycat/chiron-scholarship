@@ -412,21 +412,31 @@ def evaluate_rule(rule, profile) -> tuple[str, list[dict]]:
     except ValueError:
         return "unknown", []
 
-    def visit(node):
+    def visit(node, path, negated=None):
         operator = node.get("operator")
         if not operator:
             status = check_condition(node, profile)
-            return status, [{**node, "status": status}]
-        results = [visit(child) for child in node["conditions"]]
+            check = {**node, "status": status, "path": path}
+            if negated is not None:
+                check["under_negation"] = negated
+            return status, [check], [check] if status == "unknown" else []
+        results = [
+            visit(
+                child, f"{path}.conditions[{index}]", not negated if operator == "not" else negated
+            )
+            for index, child in enumerate(node["conditions"])
+        ]
         if operator == "not":
-            state, checks = results[0]
-            return {"met": "unmet", "unmet": "met"}.get(state, "unknown"), [
-                check | {"under_negation": not check.get("under_negation", False)}
-                for check in checks
-            ]
-        states = {state for state, _ in results}
+            state, checks, pending = results[0]
+            return {"met": "unmet", "unmet": "met"}.get(state, "unknown"), checks, pending
+        states = {state for state, _, _ in results}
         decisive, other = ("unmet", "met") if operator == "all" else ("met", "unmet")
         state = decisive if decisive in states else "unknown" if "unknown" in states else other
-        return state, [check for _, checks in results for check in checks]
+        checks = [check for _, rows, _ in results for check in rows]
+        pending = [check for _, _, rows in results for check in rows] if state == "unknown" else []
+        return state, checks, pending
 
-    return visit(rule)
+    state, checks, pending = visit(rule, "required")
+    for check in pending:
+        check["may_resolve_decision"] = True
+    return state, checks

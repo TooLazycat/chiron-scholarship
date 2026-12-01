@@ -1,0 +1,105 @@
+{
+  "schema": "chiron.scholarship-gold/1",
+  "partition": "synthetic",
+  "cases": [
+    {
+      "id": "apricot",
+      "official_url": "https://example.edu/rc5/apricot",
+      "fields": {},
+      "decisions": {
+        "onsite": "ELIGIBLE",
+        "away": "ELIGIBLE",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "fern",
+      "official_url": "https://example.edu/rc5/fern",
+      "fields": {},
+      "decisions": {
+        "onsite": "NEEDS_VERIFICATION",
+        "away": "NEEDS_VERIFICATION",
+        "alumni": "NEEDS_VERIFICATION",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "lilac",
+      "official_url": "https://example.edu/rc5/lilac",
+      "fields": {},
+      "decisions": {
+        "onsite": "ELIGIBLE",
+        "away": "INELIGIBLE",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "maple",
+      "official_url": "https://example.edu/rc5/maple",
+      "fields": {},
+      "decisions": {
+        "onsite": "NEEDS_VERIFICATION",
+        "away": "NEEDS_VERIFICATION",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "iris",
+      "official_url": "https://example.edu/rc5/iris",
+      "fields": {},
+      "decisions": {
+        "onsite": "NEEDS_VERIFICATION",
+        "away": "INELIGIBLE",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "mint",
+      "official_url": "https://example.edu/rc5/mint",
+      "fields": {},
+      "decisions": {
+        "onsite": "NEEDS_VERIFICATION",
+        "away": "NEEDS_VERIFICATION",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "oak",
+      "official_url": "https://example.edu/rc5/oak",
+      "fields": {},
+      "decisions": {
+        "onsite": "CONFLICTING_EVIDENCE",
+        "away": "CONFLICTING_EVIDENCE",
+        "alumni": "CONFLICTING_EVIDENCE",
+        "absent": "CONFLICTING_EVIDENCE"
+      }
+    },
+    {
+      "id": "pine",
+      "official_url": "https://example.edu/rc5/pine",
+      "fields": {},
+      "decisions": {
+        "onsite": "ELIGIBLE",
+        "away": "INELIGIBLE",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "reed",
+      "official_url": "https://example.edu/rc5/reed",
+      "fields": {},
+      "decisions": {
+        "onsite": "ELIGIBLE",
+        "away": "ELIGIBLE",
+        "alumni": "INELIGIBLE",
+        "absent": "NEEDS_VERIFICATION"
+      }
+    }
+  ]
+}

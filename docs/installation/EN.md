@@ -2,11 +2,11 @@
 
 For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For the fixed rc4 device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
 
-## Fetch a first official notice with the rc4 candidate
+## Fetch a first official notice with the rc5 candidate
 
 From the installed kit, run `sh install.sh refresh-public` on macOS or Linux, or `py -3 scripts/install.py refresh-public` on Windows. The operation records its source and first failed stage. A fresh public install starts with one fictional notice. [Source and limits](../LIVE-COLLECTION.md)
 
-The v0.3.0rc4 candidate is available as a locally built ZIP. Verify it against the supplied SHA-256 before following the installation steps below. The published GitHub prerelease is v0.3.0rc2.
+The v0.3.0rc5 candidate is available as a locally built ZIP. Verify it against the supplied SHA-256 before following the installation steps below. The published GitHub prerelease is v0.3.0rc2.
 
 Send this to the AI agent you already use on your computer:
 

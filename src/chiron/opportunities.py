@@ -6,6 +6,7 @@ from dataclasses import asdict, replace
 from itertools import groupby
 from pathlib import Path
 
+from .completeness import attests_reviewed_rule
 from .core import (
     ChironError,
     Evidence,
@@ -23,8 +24,7 @@ from .core import (
 from .hybrid_extraction import (
     check_decision_sources,
     extraction_task,
-    review_proposal,
-    supplemental_field,
+    review_for_storage,
 )
 from .infrastructure import Database
 from .notice_semantics import application_tracks, structured_evidence
@@ -608,6 +608,7 @@ class OpportunityStore:
         records.sort(key=lambda item: item[3], reverse=True)
         main = records[0][2]
         fields = {}
+        qualification_sources = {}
         for field in sorted({field for _, _, record, _ in records for field in record.evidence}):
             choices = []
             for row, stored, record, official in records:
@@ -616,13 +617,23 @@ class OpportunityStore:
                     rank = (stored["mode"] != "fixture", EVIDENCE_RANK[evidence.status], official)
                     choices.append((rank, stored["field_times"][field], row["source_id"], evidence))
             choices.sort(key=lambda item: (item[0], item[1]), reverse=True)
-            rank, observed_at, _, evidence = choices[0]
+            rank, observed_at, source_id, evidence = choices[0]
             same_rank = [
                 item[3].export(item[1]) | {"source_id": item[2]}
                 for item in choices[1:]
                 if item[0] == rank and item[3].value != evidence.value
             ]
             fields[field] = evidence.export(observed_at)
+            if field in {
+                "eligibility",
+                "required_rule",
+                "required_conditions",
+                "excluded_conditions",
+                "requirements_attestation",
+                "requirements_declaration",
+                "exception_conditions",
+            }:
+                qualification_sources[field] = source_id
             if same_rank:
                 fields[field].update(status=EvidenceStatus.CONFLICT, alternatives=same_rank)
         for field in (
@@ -667,6 +678,7 @@ class OpportunityStore:
                 "checked_live_for_this_request": False,
                 "current_recruitment_status_confirmed": False,
                 "latest_source_scans": latest_by_source,
+                "qualification_sources": qualification_sources,
                 "fields_requiring_review": sorted(
                     name
                     for name, field in fields.items()
@@ -729,7 +741,7 @@ class OpportunityStore:
                 "SELECT 1 FROM eligibility_supplements WHERE opportunity_id=? LIMIT 1", (key,)
             ).fetchone()
         ):
-            snapshot = extraction_task(result)["task_sha256"]
+            snapshot = extraction_task(result, include_schema=False)["task_sha256"]
             stored = connection.execute(
                 "SELECT evidence,reviewed_at FROM eligibility_supplements "
                 "WHERE opportunity_id=? AND task_sha256=?",
@@ -741,7 +753,19 @@ class OpportunityStore:
                 fields["required_rule"] = json.loads(stored["evidence"])
                 analysis["required_rule"] = structured_evidence(fields["required_rule"])
                 analysis["reviewed_at"] = stored["reviewed_at"]
-                result["requirements_complete"] = False
+                before = result["requirements_complete"]
+                result["requirements_complete"] = attests_reviewed_rule(
+                    result, analysis["required_rule"]
+                )
+                analysis["supplement_review"] = {
+                    "task_sha256": snapshot,
+                    "reviewed_at": stored["reviewed_at"],
+                    "action": "REUSED_CORROBORATED_RULE",
+                    "original_rule_field": "notice_analysis.original_required_rule",
+                    "reviewed_rule_field": "evidence.required_rule",
+                    "requirements_complete_before": before,
+                    "requirements_complete_after": result["requirements_complete"],
+                }
         return result
 
     def apply_eligibility_proposal(self, key: str, proposal: dict) -> dict:
@@ -749,9 +773,7 @@ class OpportunityStore:
         identifier(key)
         with self.db.transaction(write=True) as connection:
             source = self._get(connection, key, with_supplement=False)
-            review = review_proposal(source, proposal)
-            task = extraction_task(source)
-            field = supplemental_field(source, task, review)
+            task, review, field = review_for_storage(source, proposal)
             inserted = connection.execute(
                 "INSERT OR IGNORE INTO eligibility_supplements VALUES(?,?,?,?)",
                 (key, task["task_sha256"], json_text(field), now()),
@@ -760,6 +782,7 @@ class OpportunityStore:
                 "opportunity_id": key,
                 "task_sha256": task["task_sha256"],
                 "status": "stored" if inserted else "already_stored",
+                "decision_trace": review["decision_trace"] | {"action": "OPERATOR_STORAGE"},
             }
 
     def get(self, key: str, *, history: bool = False) -> dict:

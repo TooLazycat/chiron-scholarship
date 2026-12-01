@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="925" viewBox="0 0 1240 925" role="img" aria-labelledby="title desc">
   <title id="title">CHIRON 시스템 아키텍처</title>
-  <desc id="desc">공개 자료는 공고 데이터베이스로 모인다. 승인된 클라이언트만 같은 운영체제 계정의 개인 메모리를 사용할 수 있다. rc4의 실제 검증 범위와 다음 평가 항목을 하단에 표시한다.</desc>
+  <desc id="desc">공개 자료는 공고 데이터베이스로 모인다. 승인된 클라이언트만 같은 운영체제 계정의 개인 메모리를 사용할 수 있다. 이전 실기와 rc5 개발 검증 범위와 다음 평가 항목을 하단에 표시한다.</desc>
   <defs>
     <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#496274"/></marker>
   </defs>
@@ -19,7 +19,7 @@
     .private rect {fill:#fff6df;stroke:#b98a30;stroke-width:1.5}
   </style>
   <rect width="1240" height="925" fill="#fbfcfa"/>
-  <text x="42" y="40" class="cap" style="fill:#326d63">PROJECT CHIRON   /   RC4</text>
+  <text x="42" y="40" class="cap" style="fill:#326d63">PROJECT CHIRON   /   RC5</text>
   <text x="40" y="88" class="heading">공고와 개인 기록이 만나는 곳</text>
   <text x="42" y="121" class="subtitle">사용자 한 명의 컴퓨터에서 실행하는 공통 Core와 로컬 데이터 경로</text>
   <rect x="33" y="151" width="391" height="547" rx="14" fill="#edf5f1" stroke="#c4d9d0"/>
@@ -56,7 +56,7 @@
     <title>공개 공고 SQLite</title><rect x="68" y="528" width="320" height="92" rx="8"/>
     <text x="83" y="557" class="n">공개 공고 SQLite</text>
     <text x="83" y="581" class="body">public.sqlite3</text>
-    <text x="83" y="602" class="body">공고 ID, 출처, 필드 근거, 관측 이력</text>
+    <text x="83" y="602" class="body">공고 ID, 문서 지문, 조건과 범위의 근거</text>
   </g>
   <g id="stdio" data-zone="service" class="client">
     <title>로컬 AI  /  stdio</title><rect x="472" y="218" width="319" height="82" rx="8"/>
@@ -87,7 +87,7 @@
     <title>자격, 추천, 지원 준비</title><rect x="534" y="574" width="319" height="88" rx="8"/>
     <text x="549" y="603" class="n">자격, 추천, 지원 준비</text>
     <text x="549" y="627" class="body">M08, M10~M15</text>
-    <text x="549" y="648" class="body">승인된 사용자 기록과 공고를 대조</text>
+    <text x="549" y="648" class="body">조건별 판정, 원문 확인과 사용자 질문</text>
   </g>
   <g id="memory" data-zone="service" class="private">
     <title>개인 커리어 메모리</title><rect x="909" y="574" width="276" height="88" rx="8"/>
@@ -99,15 +99,15 @@
   <text x="469" y="684" class="small" style="fill:#476074">loopback REST는 별도의 서비스 진입점입니다. 개인 기록은 승인한 범위에서 파일로 내보낼 수 있습니다.</text>
   <line x1="38" y1="734" x2="1201" y2="734" stroke="#cbd4d7"/>
   <text data-note="true" x="42" y="772" class="zone">검증 범위</text>
-  <text data-note="true" x="42" y="798" class="small">rc4 제품 1069369 기준</text>
+  <text data-note="true" x="42" y="798" class="small">rc4 실기와 rc5 개발 표본의 검증 범위</text>
   <rect x="40" y="814" width="356" height="85" fill="#e4f1eb" rx="7"/>
-  <text data-note="true" x="54" y="839" class="n">실장비에서 확인</text>
+  <text data-note="true" x="54" y="839" class="n">rc4 Mac 실기</text>
   <text data-note="true" x="54" y="862" class="small">Mac 설치, 두 MCP 전송, loopback REST</text>
   <text data-note="true" x="54" y="884" class="small">네이티브 도구 호출은 Mac Codex에서 검증</text>
   <rect x="410" y="814" width="382" height="85" fill="#e7eef4" rx="7"/>
   <text data-note="true" x="424" y="839" class="n">17개 엔진 모두 부분 구현</text>
   <text data-note="true" x="424" y="862" class="small">M16 외부 기술 탐색, M17 평가는 개발 도구에 포함</text>
-  <text data-note="true" x="424" y="884" class="small">각 엔진의 미완료 범위는 구현 감사표 참조</text>
+  <text data-note="true" x="424" y="884" class="small">rc5는 조건의 완전성과 추가 질문을 개발 표본에서 검증</text>
   <rect x="806" y="814" width="396" height="85" fill="#f7eed6" rx="7"/>
   <text data-note="true" x="820" y="839" class="n">후속 검증</text>
   <text data-note="true" x="820" y="862" class="small">봉인된 장학금 20건, Windows와 Ubuntu 실기</text>

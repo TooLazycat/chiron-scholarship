@@ -1,0 +1,741 @@
+{
+  "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
+  "engine_source_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
+  "engine_checkout": "890f2d91930fc76fd5538ec34fa786fa869ae529",
+  "engine_uncommitted": true,
+  "runtime": {
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4"
+  },
+  "clock": "2026-12-01T12:00:00+00:00",
+  "elapsed_seconds": 0.341223,
+  "local_wall_seconds": {
+    "extract_and_store": 0.238597,
+    "rules_and_profiles": 0.068222,
+    "review_and_reassess": 0.016658
+  },
+  "rules_and_post_review": {
+    "apricot": {
+      "rules": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "ELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "ELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "review": null,
+      "stored": false
+    },
+    "fern": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE",
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE",
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "review": "NEEDS_VERIFICATION",
+      "stored": false
+    },
+    "lilac": {
+      "rules": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "review": null,
+      "stored": false
+    },
+    "maple": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "EXCEPTION_UNRESOLVED",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "EXCEPTION_UNRESOLVED",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "review": "NEEDS_VERIFICATION",
+      "stored": false
+    },
+    "iris": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "ATTACHMENT_PENDING",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "ATTACHMENT_LISTED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "ATTACHMENT_UNVERIFIED"
+        ]
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "ATTACHMENT_UNVERIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "ATTACHMENT_PENDING",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "ATTACHMENT_LISTED",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "ATTACHMENT_UNVERIFIED"
+        ]
+      },
+      "review": null,
+      "stored": false
+    },
+    "mint": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "UNKNOWN",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": [
+          "REQUIRED_EXCERPT_UNAVAILABLE"
+        ]
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "UNKNOWN",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": [
+          "REQUIRED_EXCERPT_UNAVAILABLE"
+        ]
+      },
+      "review": null,
+      "stored": false
+    },
+    "oak": {
+      "rules": {
+        "decisions": {
+          "onsite": "CONFLICTING_EVIDENCE",
+          "away": "CONFLICTING_EVIDENCE",
+          "alumni": "CONFLICTING_EVIDENCE",
+          "absent": "CONFLICTING_EVIDENCE"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "CONFLICTING_EVIDENCE",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "ATTACHMENT_LISTED"
+        ],
+        "supplement_blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "CONFLICTING_EVIDENCE",
+          "EVIDENCE_CONFLICT",
+          "REQUIRED_EXCERPT_UNAVAILABLE",
+          "UNBOUND_SOURCE_SEGMENT"
+        ]
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "CONFLICTING_EVIDENCE",
+          "away": "CONFLICTING_EVIDENCE",
+          "alumni": "CONFLICTING_EVIDENCE",
+          "absent": "CONFLICTING_EVIDENCE"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "ATTACHMENT_SCOPE_UNRESOLVED",
+            "EVIDENCE_CONFLICT",
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "CONFLICTING_EVIDENCE",
+        "supplement_requested": false,
+        "supplement_reasons": [
+          "ATTACHMENT_LISTED"
+        ],
+        "supplement_blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "CONFLICTING_EVIDENCE",
+          "EVIDENCE_CONFLICT",
+          "REQUIRED_EXCERPT_UNAVAILABLE",
+          "UNBOUND_SOURCE_SEGMENT"
+        ]
+      },
+      "review": null,
+      "stored": false
+    },
+    "pine": {
+      "rules": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "ELIGIBLE",
+          "away": "INELIGIBLE",
+          "alumni": "INELIGIBLE",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "enrollment"
+          ]
+        },
+        "uncertainty_reasons": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": [
+            "USER_FACT_MISSING"
+          ]
+        },
+        "requirements_complete": true,
+        "completeness_state": "COMPLETE",
+        "supplement_requested": false,
+        "supplement_reasons": [],
+        "supplement_blockers": []
+      },
+      "review": null,
+      "stored": false
+    },
+    "reed": {
+      "rules": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "REQUIRED_RULE_UNAVAILABLE",
+          "UNCLASSIFIED_ELIGIBILITY_TEXT",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "post_review": {
+        "decisions": {
+          "onsite": "NEEDS_VERIFICATION",
+          "away": "NEEDS_VERIFICATION",
+          "alumni": "NEEDS_VERIFICATION",
+          "absent": "NEEDS_VERIFICATION"
+        },
+        "user_question_fields": {
+          "onsite": [],
+          "away": [],
+          "alumni": [],
+          "absent": []
+        },
+        "uncertainty_reasons": {
+          "onsite": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "away": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "alumni": [
+            "SOURCE_INCOMPLETE"
+          ],
+          "absent": [
+            "SOURCE_INCOMPLETE"
+          ]
+        },
+        "requirements_complete": false,
+        "completeness_state": "PARTIAL",
+        "supplement_requested": true,
+        "supplement_reasons": [
+          "REQUIRED_RULE_UNAVAILABLE",
+          "UNCLASSIFIED_ELIGIBILITY_TEXT",
+          "UNPARSED_CLAUSE"
+        ],
+        "supplement_blockers": []
+      },
+      "review": "NEEDS_VERIFICATION",
+      "stored": false
+    }
+  },
+  "proposals_sha256": "518edf261746ed5a16b7b514b090f49d507a3c449c31a7918af75353b7a40472"
+}

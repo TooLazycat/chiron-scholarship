@@ -1,0 +1,30 @@
+{
+  "review-control": {
+    "schema": "chiron.eligibility-proposal/1",
+    "notice_id": "f2613bfdb7e57a49012838a40e73fdfd",
+    "official_url": "https://example.edu/rc5/review-control",
+    "task_sha256": "bd07e252503ac2e963a4d1f1bad0d9d9e3278241b6b8d1af80a97022ddf175d0",
+    "claims": [
+      {
+        "segment_id": "c037d1537e81649f4d0fd6ea",
+        "role": "required",
+        "program": null,
+        "locator": "text line 2",
+        "quote": "지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생",
+        "rule": {
+          "operator": "any",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

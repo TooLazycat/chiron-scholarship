@@ -68,11 +68,10 @@ def assess_support(opportunity, profile, clock):
     window = application_window(opportunity, clock)
     if window in {"closed", "expired"}:
         reason, group = "closed_or_expired", "excluded"
+    elif decision["decision"] == "INELIGIBLE":
+        reason, group = "required_condition_unmet", "excluded"
     elif classification != "classified":
         reason, group = "funding_classification_needs_verification", "needs_verification"
-    elif decision["decision"] == "INELIGIBLE":
-        reason = "required_condition_unmet"
-        group = "excluded"
     elif (
         financial["kind"] == "work"
         and profile.get("financial_context", {}).get("work_available") is False

@@ -3,8 +3,10 @@ from datetime import UTC, date, datetime
 from heapq import nsmallest
 from itertools import islice
 
+from .completeness import requirement_completeness
 from .core import KST, EvidenceStatus, terms
-from .eligibility import check_condition, evaluate_rule
+from .decision_trace import explain_decision
+from .eligibility import evaluate_rule
 from .financial_opportunities import funding_classification
 from .notice_semantics import (
     application_tracks,
@@ -77,14 +79,12 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
         if fields.get(name, {}).get("value")
         and (fields[name].get("status") != EvidenceStatus.VERIFIED or rule is None)
     ]
-    if rule is not None:
-        result, checks = evaluate_rule(rule, profile)
-    elif verified and not legacy:
-        result, checks = evaluate_rule(condition_rule(fields["eligibility"]["value"]), profile)
-    else:
-        checks = [{**item, "status": check_condition(item, profile)} for item in legacy if verified]
-        states = {item["status"] for item in checks}
-        result = "unmet" if "unmet" in states else "met" if states == {"met"} else "unknown"
+    evaluated_rule = rule
+    if evaluated_rule is None and verified:
+        evaluated_rule = (
+            conjunction(list(legacy)) if legacy else condition_rule(fields["eligibility"]["value"])
+        )
+    result, checks = evaluate_rule(evaluated_rule, profile) if evaluated_rule else ("unknown", [])
     table_review = fields.get("attachment_table_review")
     detail_table_review = fields.get("detail_table_review")
     if (
@@ -117,7 +117,8 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
         }[verdict],
         "checks": checks,
         "evidence": fields.get("eligibility"),
-        "rule": rule,
+        "rule": evaluated_rule,
+        "rule_source_field": "required_rule" if rule is not None else "eligibility",
         "confirmed_requirements": result,
         "requirements_complete": bool(complete),
         "unconfirmed_conditions": [row for row in checks if row["status"] == "unknown"],
@@ -129,9 +130,9 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
     }
 
 
-def eligibility(opportunity: dict, profile: dict) -> dict:
+def _decision(opportunity, profile, coverage):
     fields = opportunity["evidence"]
-    complete = opportunity["requirements_complete"]
+    complete = coverage["complete"]
     if opportunity.get("notice_analysis", {}).get("reviewed_at"):
         original = fields.get("eligibility") or {}
         reviewed = fields.get("required_rule") or {}
@@ -154,7 +155,62 @@ def eligibility(opportunity: dict, profile: dict) -> dict:
         verdict["scope_review"] = scoped_exceptions
         if verdict["decision"] in {"ELIGIBLE", "INELIGIBLE"}:
             verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
+    reasons = set(coverage["reasons"])
+    if "EVIDENCE_CONFLICT" in reasons:
+        verdict.update(status="needs_review", decision="CONFLICTING_EVIDENCE")
+    elif (
+        reasons.intersection(
+            {
+                "RULE_SCOPE_UNCONFIRMED",
+                "ATTACHMENT_UNVERIFIED",
+                "ATTACHMENT_SCOPE_UNRESOLVED",
+                "EXCEPTION_UNRESOLVED",
+                "PROGRAM_SCOPE_UNCLEAR",
+                "CORRECTION_UNCONFIRMED",
+                "SOURCE_STALE",
+                "TABLE_SCOPE_UNRESOLVED",
+            }
+        )
+        and verdict["decision"] == "INELIGIBLE"
+    ):
+        verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
     return verdict
+
+
+def eligibility(opportunity: dict, profile: dict) -> dict:
+    coverage = requirement_completeness(opportunity)
+    verdict = _decision(opportunity, profile, coverage)
+    explanation = explain_decision(opportunity, profile, verdict, coverage)
+    analysis = opportunity.get("notice_analysis", {})
+    review = analysis.get("supplement_review")
+    if review and "original_required_rule" in analysis:
+        # Re-evaluate the same current applicant against both public rule versions.
+        # No historical profile or earlier user decision is retained.
+        original_fields = dict(opportunity["evidence"])
+        original_rule = analysis["original_required_rule"]
+        if original_rule:
+            original_fields["required_rule"] = original_rule
+        else:
+            original_fields.pop("required_rule", None)
+        previous = opportunity | {
+            "evidence": original_fields,
+            "requirements_complete": review["requirements_complete_before"],
+            "notice_analysis": {"tracks": analysis.get("tracks", [])},
+        }
+        before = _decision(previous, profile, requirement_completeness(previous))
+        explanation["decision_trace"]["supplement_comparison"] = {
+            "basis": "same_current_profile",
+            "task_sha256": review["task_sha256"],
+            "reviewed_at": review["reviewed_at"],
+            "before": before["decision"],
+            "after": verdict["decision"],
+            "changed": before["decision"] != verdict["decision"],
+            "condition_result_before": before["confirmed_requirements"],
+            "condition_result_after": verdict["confirmed_requirements"],
+            "complete_before": before["requirements_complete"],
+            "complete_after": verdict["requirements_complete"],
+        }
+    return verdict | explanation
 
 
 def _track_verdicts(opportunity: dict, profile: dict, clock: datetime) -> list[dict]:
