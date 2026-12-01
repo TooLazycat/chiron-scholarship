@@ -31,9 +31,7 @@ from ..core import (
 from ..notice_semantics import (
     application_section,
     common_section,
-    condition_rule,
-    conjunction,
-    exclusion_rule,
+    mandatory_rule,
     scoped_field,
 )
 from .attachments import AttachmentDocument, DocumentLine
@@ -169,7 +167,7 @@ FOREIGN_TZ = re.compile(
 OFFSET = re.compile(r"^\s*([+-])(\d{2}):(\d{2})\b")
 ROLES = [
     ("notice_state", r"(?:모집|공고|지원|접수|진행)\s*(?:상태|현황)"),
-    ("overlap_policy", r"(?:중복\s*(?:수혜|지원|선발|지급))(?:\s*(?:여부|제한|조건))?"),
+    ("overlap_policy", r"(?:중복\s*(?:수혜|수령|지원|신청|선발|지급))(?:\s*(?:여부|제한|조건))?"),
     ("exception_conditions", r"예외\s*(?:조건|대상|사항)"),
     ("excluded_conditions", r"(?:지원\s*제외|제외\s*대상|지원\s*불가(?:\s*대상)?)"),
     ("preferred_conditions", r"우대\s*(?:사항|조건|요건|자격|대상|자격증)?"),
@@ -617,6 +615,14 @@ def _label(line):
         return "requirements_declaration", str(count)
     text = re.sub(r"^[ㅇᄋ](?=\s|[（(])\s*", "", text)
     text = re.sub(r"^[oO]\s+(?=[가-힣])", "", text)
+    # "신청은 휴학생도 가능합니다" widens the preceding requirement. The bare
+    # 신청 label normally starts a date window; keep this exception for review.
+    if re.fullmatch(
+        r"(?:신청|지원)은\s+.*(?:재학생|휴학생|졸업생|수료생|졸업예정자|대학원생|학부생)도\s*"
+        r"(?:신청\s*|지원\s*)?가능(?:합니다|하다|함)?[.!]?",
+        text,
+    ):
+        return "exception_conditions", text
     # Korean administrative PDFs often enclose the field name itself in parentheses.
     bracket = re.match(r"^[（(]([^()（）]{1,32})[)）]\s*[:：]?\s*", text)
     if bracket:
@@ -756,6 +762,18 @@ def _dates(text, reference):
     return output, is_range
 
 
+def single_calendar_observation(text):
+    """Return the written civil day and its parsed moment for a single explicit date."""
+    text = _calendar_text(text)
+    tokens = list(DATE_TOKEN.finditer(text))
+    if len(tokens) != 1 or not tokens[0]["year"]:
+        return None
+    moments, is_range = _dates(text, None)
+    if is_range or len(moments) != 1 or moments[0] is None:
+        return None
+    return _event_date(tokens[0], None), moments[0]
+
+
 @dataclass(frozen=True, slots=True)
 class _Claim:
     field: str
@@ -887,6 +905,7 @@ def _labelled(lines):
         parts = [raw] if raw else []
         note = [current.text]
         multi = role in {
+            "overlap_policy",
             "eligibility",
             "required_conditions",
             "excluded_conditions",
@@ -915,13 +934,22 @@ def _labelled(lines):
     return labelled
 
 
+def _publication_day(record):
+    observed = record.evidence.get("published_at")
+    if not observed or observed.status != STATUS.VERIFIED:
+        return None
+    if observed.url not in {record.url, record.official_url}:
+        return None
+    if observed.precision == "date":
+        return date.fromisoformat(observed.value[:10])
+    return datetime.fromisoformat(observed.value).astimezone(KST).date()
+
+
 def _claims(record, lines, *, url, owned, content_hash, method, reference, labelled=None):
     if labelled is None:
         labelled = _labelled(lines)
     if reference is None:
-        prior = record.evidence.get("published_at")
-        if prior and prior.status == STATUS.VERIFIED:
-            reference = date.fromisoformat(prior.value[:10])
+        reference = _publication_day(record)
         for label in labelled:
             if (
                 label.role == "published_at"
@@ -965,6 +993,8 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 "starts_at",
                 "deadline_at",
                 "deadline_mode",
+                "opportunity_status",
+                "closure_reason",
                 "result_at",
                 "interview_starts_at",
                 "interview_ends_at",
@@ -973,6 +1003,8 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 "support_amount",
                 "payment_cycle",
                 "overlap_policy",
+                "joint_application_policy",
+                "joint_award_policy",
                 "hourly_wage",
                 "work_hours",
                 "repayment_conditions",
@@ -1003,20 +1035,21 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 if len(encoded) > 1000:
                     return
                 field, value, precision = scoped_field(scope, field), encoded, None
+            evidence_method = method
+            if precision == "datetime":
+                stated_zone = (
+                    TZ.search(line.text)
+                    or OFFSET.search(line.text)
+                    or re.search(r"(?:[+-]\d{2}:\d{2}|Z)\s*$", line.text)
+                )
+                evidence_method += "-source-zone" if stated_zone else "-KST"
+            elif field in {"opportunity_status", "closure_reason"}:
+                evidence_method += "-notice-scope"
             evidence = Evidence(
                 value[:1000],
                 url,
                 line.locator[:160],
-                method
-                + (
-                    "-source-zone"
-                    if TZ.search(line.text)
-                    or OFFSET.search(line.text)
-                    or re.search(r"(?:[+-]\d{2}:\d{2}|Z)\s*$", line.text)
-                    else "-KST"
-                )
-                if precision == "datetime"
-                else method,
+                evidence_method,
                 STATUS.PARTIAL if uncertain or limited else normal_status,
                 precision,
                 quote=(quote or line.text)[:1000],
@@ -1134,6 +1167,14 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 add(role, f"{cohort[1]}학년도 {cohort[2]}학기 {cohort[3]} 전체", uncertain=True)
                 continue
         add(role, raw)
+        if role == "overlap_policy":
+            # Distinct labels can have the same value ("가능"). Keep both labelled quotes.
+            for key, pattern in (
+                ("joint_application_policy", r"중복\s*(?:지원|신청)"),
+                ("joint_award_policy", r"중복\s*(?:수혜|지급|수령|선발)"),
+            ):
+                if re.search(pattern, line.text):
+                    add(key, line.text)
         if role == "support_amount" and re.match(r"^\s*장학금\s*(?:금액|액)", line.text):
             add("compensation", raw)
     return claims
@@ -1339,13 +1380,17 @@ def _apply(record, claims):
         mandatory_fields = [condition]
         if mandatory and mandatory != condition:
             mandatory_fields.append(mandatory)
-        rules = [condition_rule(item.value) for item in mandatory_fields]
         if excluded := fields.get("excluded_conditions"):
             mandatory_fields.append(excluded)
-            rules.append(exclusion_rule(excluded.value))
         # The old tree belongs to the previous set of mandatory evidence.
         fields.pop("required_rule", None)
-        tree = json_text(conjunction(rules))
+        tree = json_text(
+            mandatory_rule(
+                condition.value,
+                mandatory.value if mandatory else None,
+                excluded.value if excluded else None,
+            )
+        )
         if (
             len(tree) <= 1000
             and all(item.status == STATUS.VERIFIED for item in mandatory_fields)
@@ -1525,7 +1570,9 @@ def extract_detail(
         return DetailResult(record, True, False, warnings=("DETAIL_BODY_MISSING",))
     owned = source.owns(url)
     sha = digest(raw)
-    sections = numbered_sections(lines[0]) if mime == "text/plain" and len(lines) == 1 else None
+    sections = None
+    if mime == "text/plain" and len(lines) == 1:
+        sections = numbered_sections(lines[0], _publication_day(record))
     if sections is None:
         claims = _claims(
             record,

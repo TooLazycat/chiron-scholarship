@@ -94,15 +94,16 @@ def _profile(data: dict) -> dict:
 
 def _experience(data: dict) -> dict:
     if not isinstance(data, dict) or data.keys() - (
-        EXPERIENCE_TEXT | {"tags", "competencies", "status"}
+        EXPERIENCE_TEXT | {"tags", "competencies", "inferred_competencies", "status"}
     ):
         raise ValueError("Invalid experience fields")
     result = {key: cleaned(data[key], 1000) for key in EXPERIENCE_TEXT if key in data}
     if "title" not in result or "action" not in result:
         raise ValueError("Experience title and individual action are required")
     result["tags"] = _string_list(data.get("tags", []))
-    if "competencies" in data:
-        result["competencies"] = _string_list(data["competencies"])
+    for name in ("competencies", "inferred_competencies"):
+        if name in data:
+            result[name] = _string_list(data[name])
     result["status"] = data.get("status", "proposed")
     if result["status"] not in EXPERIENCE_STATES:
         raise ValueError("Invalid experience confirmation status")

@@ -1,5 +1,9 @@
 # 온보딩
 
+## 팀원 검증 순서
+
+초기 수집을 시험하는 팀원은 공식 목록과 상세 도달 여부를 확인하고, 평가 담당자는 고정 원문과 해시를 먼저 대조합니다. 독립 정답은 평가 담당자만 보관합니다. [첫 공식 수집](docs/LIVE-COLLECTION.md), [모델 실험 재현](benchmarks/scholarship/HOST-STUDY.md)
+
 v0.3.0에서는 여러 AI 클라이언트를 하나의 런타임에 연결합니다. [공용 메모리](docs/LOCAL-MEMORY.md)의 절차로 합성 계정의 권한과 인수인계를 시험합니다. 공고와 자격 평가를 맡는 팀원은 [장학금 정답지](benchmarks/scholarship/README.md)에서 개발용 자료와 독립 정답의 관리 절차를 확인하세요.
 
 일반 개발은 저장소의 최신 검토 기준에서 브랜치를 시작합니다. 릴리스를 재현할 때는 배포 manifest가 가리키는 제품 커밋을 체크아웃합니다. 이미 실행한 실기 결과와 비교하려면 장비 키트의 `0c9a6a1`을 사용하세요. Mac의 개발 가상환경은 `.venv`입니다. 아래 단계로 준비한 뒤 `.venv/bin/python -m unittest discover -s tests -t .`를 실행합니다. [장비별 재현](docs/DEVICE-VERIFICATION.md), [실제 클라이언트 시험](docs/CLIENT-VERIFICATION.md)

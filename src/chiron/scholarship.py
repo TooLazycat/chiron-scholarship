@@ -5,6 +5,11 @@ from datetime import UTC, date, datetime
 from .core import KST, EvidenceStatus
 from .financial_opportunities import financial_view
 from .financial_opportunities import possibly_funding as possibly_funding
+from .financial_portfolios import (
+    compare_portfolios,
+    portfolio_member,
+    selected_ids,
+)
 from .matching import deadline_state, eligibility
 
 
@@ -110,9 +115,19 @@ def assess_support(opportunity, profile, clock):
 
 
 def compare_support(
-    opportunities, profile, *, limit=10, urgent=False, clock=None, group="all", anchor=None
+    opportunities,
+    profile,
+    *,
+    limit=10,
+    urgent=False,
+    clock=None,
+    group="all",
+    anchor=None,
+    compare_ids=None,
 ):
     clock = clock or datetime.now(UTC)
+    requested = selected_ids(compare_ids) if compare_ids is not None else set()
+    members = {}
     goal = profile.get("financial_context", {}).get("support_goal", "any")
     buckets = {key: [] for key in ("eligible", "needs_verification", "excluded", "loans")}
     after_key = None
@@ -131,6 +146,8 @@ def compare_support(
         if item["decision"] == "NOT_APPLICABLE":
             continue
         financial = item["financial"]
+        if item["id"] in requested:
+            members[item["id"]] = portfolio_member(opportunity, item)
         bucket = "loans" if financial["kind"] == "loan" else item["group"]
         counts[bucket] += 1
         if group in {"all", bucket}:
@@ -163,6 +180,7 @@ def compare_support(
             "observed_payment_dates": paid_when,
             "work_estimates": wage_estimates,
         },
+        **({"portfolios": compare_portfolios(members, requested, profile)} if requested else {}),
         "checked_at": clock.isoformat(),
         "scope": "stored_public_observations",
         "payout_total": None,

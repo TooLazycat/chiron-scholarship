@@ -453,14 +453,17 @@ def create_mcp(
             urgent: Annotated[bool, Field(strict=True)] = False,
             group: Literal["all", "eligible", "needs_verification", "excluded", "loans"] = "all",
             after_id: Annotated[str, Field(max_length=32)] = "",
+            compare_ids: Annotated[list[str], Field(min_length=2, max_length=5)] | None = None,
         ) -> dict[str, Any]:
             """장학금, 생활비 지원, 근로를 검토해 적격, 확인 필요, 제외, 대출로 보여 줍니다.
 
             그룹별 다음 페이지의 group과 next_after_id를 지정하면 이후 공고를 읽습니다.
+            compare_ids에 장학금이나 지원금 ID 2~5개를 넣으면 동시 신청과 동시 수혜 조건을 따로 확인합니다.
             급한 경우 urgent=true로 확인한 지급 예정일을 먼저 비교합니다. 명시 금액을 실제 수령액으로 안내하지 않습니다.
             """
             return chiron.scholarships(
-                personal_token, limit=limit, urgent=urgent, group=group, after_id=after_id
+                personal_token, limit=limit, urgent=urgent, group=group, after_id=after_id,
+                compare_ids=compare_ids,
             )
 
         @tool(read_only, local_only=True)

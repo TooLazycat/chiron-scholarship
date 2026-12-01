@@ -1,10 +1,12 @@
 """Financial comparisons over public evidence. Never combine prospective benefits."""
 
 import re
+import unicodedata
 from decimal import Decimal
 from urllib.parse import urlsplit
 
 from .core import EvidenceStatus, public_url
+from .financial_portfolios import split_award_evidence
 
 _AMT = r"\d{1,9}(?:,\d{3})*(?:\.\d{1,3})?\s*(?:만|천)?\s*원"
 _SINGLE = re.compile(rf"(?:(?P<bound>최소|최대|정액)\s*)?(?P<amount>{_AMT})\s*(?:/|당)?\s*$")
@@ -96,6 +98,7 @@ _CATEGORY_KINDS = {
 
 
 def _text_kinds(text):
+    text = unicodedata.normalize("NFC", text)
     kinds = set()
     if _INTEREST_SUBSIDY.search(text):
         kinds.add("grant")
@@ -112,7 +115,8 @@ def _text_kinds(text):
 def possibly_funding(title, categories, details=()):
     """Cheap title/category discovery; funding and purpose field presence also selects a row."""
     return bool(SCHOLARSHIP_CATEGORIES.intersection(categories)) or any(
-        _text_kinds(text) or _FUNDING_HINT.search(text) for text in (title, *details)
+        _text_kinds(text) or _FUNDING_HINT.search(unicodedata.normalize("NFC", text))
+        for text in (title, *details)
     )
 
 
@@ -148,9 +152,9 @@ def funding_classification(opportunity):
         kind = next(iter(kinds))
         basis = "funding_type" if trusted_type == kind else "title" if title == kind else "category"
         return {"status": "classified", "kind": kind, "basis": basis}
-    purpose = fields.get("support_purpose", {}).get("value") or ""
+    purpose = unicodedata.normalize("NFC", fields.get("support_purpose", {}).get("value") or "")
     hint = (
-        _FUNDING_HINT.search(opportunity["title"])
+        _FUNDING_HINT.search(unicodedata.normalize("NFC", opportunity["title"]))
         or declared
         or _text_kinds(purpose)
         or re.search(r"장학|학자금|생활비|등록금|주거비", purpose)
@@ -217,6 +221,8 @@ def financial_view(opportunity) -> dict:
     payment = observed(fields, "first_payday" if kind == "work" else "payment_date")
     overlap = observed(fields, "overlap_policy")
     overlap_state = _overlap_status(fields.get("overlap_policy", {}))
+    if resolved := split_award_evidence(opportunity):
+        overlap_state, overlap = resolved
     purpose = observed(fields, "support_purpose")
     value = (purpose or {}).get("value", "")
     if "등록금" in value and "생활비" not in value:
@@ -270,6 +276,9 @@ def financial_view(opportunity) -> dict:
         "earnings_estimate": earnings,
         "headcount": observed(fields, "headcount"),
         "repayment": observed(fields, "repayment_conditions"),
+        "support_period": [
+            observed(fields, key) for key in ("support_starts_at", "support_ends_at")
+        ],
         "work_period": [
             observed(fields, key) for key in ("activity_starts_at", "activity_ends_at")
         ],

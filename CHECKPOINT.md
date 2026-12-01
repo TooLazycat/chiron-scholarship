@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## rc4 인수인계
+
+기준 제품은 4d47b02, 기준 검증은 2981e21입니다. 개발 브랜치는 develop/post-rc3-intelligence입니다. 팀 독립 정답은 담당자가 보관합니다. 원문 수집이 차단된 Mac의 결과는 Windows 재검증 대상입니다. [커밋, 시험과 미완료 항목](verification/v030rc4/README.md)
+
 ## v0.3.0rc3 로컬 작업
 
 개발 브랜치는 `develop/eligibility-recommendation`입니다. 이전 릴리스 태그의 소스는 `3a542a6`이고 게시 검증까지 합친 출발점은 `0cf8cb8`입니다. 원격에 공개된 설치 버전은 rc2입니다. rc3의 입력 지문, 시험 결과 및 미실행 항목은 [후보 검증 기록](verification/v030rc3/README.md)에 모읍니다. 독립 정답 20건은 팀원이 보관합니다.

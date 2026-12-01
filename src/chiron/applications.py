@@ -78,7 +78,8 @@ def _select(opportunity, question, experiences, experience_ids, limit):
         not isinstance(experience_ids, list) or len(experience_ids) > 5
     ):
         raise ValueError("Choose at most five experiences")
-    keywords = terms(f"{question.prompt if question else ''} {opportunity['title']}")
+    question_terms = terms(question.prompt) if question else set()
+    title_terms = terms(opportunity["title"])
     confirmed = {e["id"]: e for e in experiences if e["status"] == "user_confirmed"}
     selected = []
     if experience_ids is not None:
@@ -87,30 +88,20 @@ def _select(opportunity, question, experiences, experience_ids, limit):
                 raise ChironError("NOT_FOUND", "A selected confirmed experience was not found")
             selected.append(confirmed[key])
     else:
-        ranked = sorted(
-            (
-                (
-                    len(
-                        keywords
-                        & terms(
-                            " ".join(
-                                [
-                                    e["title"],
-                                    *e["tags"],
-                                    *e.get("competencies", []),
-                                    e.get("role", ""),
-                                    e["action"],
-                                ]
-                            )
-                        )
-                    ),
-                    e["id"],
-                )
-                for e in confirmed.values()
-            ),
-            reverse=True,
-        )
-        selected = [confirmed[key] for score, key in ranked[:limit] if score > 0]
+        ranked = []
+        for experience in confirmed.values():
+            searchable = [
+                experience.get(field, "") for field in ("title", "project", "role", *FIELD_LABELS)
+            ]
+            searchable.extend(experience["tags"])
+            searchable.extend(experience.get("competencies", []))
+            words = terms(" ".join(searchable))
+            prompt_score = len(question_terms & words)
+            title_score = len(title_terms & words)
+            if prompt_score or title_score:
+                ranked.append((prompt_score, title_score, experience["id"]))
+        ranked.sort(reverse=True)
+        selected = [confirmed[key] for _, _, key in ranked[:limit]]
     return selected
 
 
@@ -143,7 +134,33 @@ def writing_context(opportunity, question, experiences, experience_ids=None) -> 
     }
 
 
-def _edited_claims(text, facts):
+_SENTENCE_GAP = re.compile(r"(?<=[.!?。！？])[^\S\n]+")
+
+
+def _review_spans(text, known, team_values, split_sentences):
+    for line, paragraph in enumerate(text.splitlines(), 1):
+        span = paragraph.strip()
+        if not span:
+            continue
+        if not split_sentences or span in known or span in team_values:
+            yield line, span, {}
+            continue
+        # A generated label and the following value comprise one attributed fact.
+        start = 0
+        indent = len(paragraph) - len(paragraph.lstrip())
+        for gap in _SENTENCE_GAP.finditer(span):
+            part = span[start : gap.start()]
+            if part in FIELD_LABELS.values():
+                continue
+            yield line, part, {"column": indent + start + 1, "end_column": indent + gap.start() + 1}
+            start = gap.end()
+        location = (
+            {"column": indent + start + 1, "end_column": indent + len(span) + 1} if start else {}
+        )
+        yield line, span[start:], location
+
+
+def _edited_claims(text, facts, *, split_sentences=False):
     known = {}
     team_values = {}
     for claim in facts:
@@ -153,35 +170,39 @@ def _edited_claims(text, facts):
         else:
             known.setdefault(claim["value"], []).append(claim)
     accepted, reviews, unknown_numbers = [], [], set()
-    for line, paragraph in enumerate(text.splitlines(), 1):
-        if span := paragraph.strip():
-            # A sourced fact can itself span lines. Its canonical legacy rendering remains valid
-            # there, but the stricter edit format asks the user to choose an atomic field.
-            candidates = known.get(span, [])
-            team = team_values.get(span, [])
-            if len(candidates) == 1 and not team:
-                accepted.extend(candidates)
-                claim = candidates[0]
-                reviews.append(
-                    {
-                        "line": line,
-                        "status": "matched",
-                        "fact_id": claim["fact_id"],
-                        "source_version": claim.get("source_version"),
-                        "field": claim["field"],
-                    }
-                )
+    for line, span, location in _review_spans(text, known, team_values, split_sentences):
+        candidates = known.get(span, [])
+        team = team_values.get(span, [])
+        if len(candidates) == 1 and not team:
+            accepted.extend(candidates)
+            claim = candidates[0]
+            reviews.append(
+                {
+                    "line": line,
+                    **location,
+                    "status": "matched",
+                    "fact_id": claim["fact_id"],
+                    "source_version": claim.get("source_version"),
+                    "field": claim["field"],
+                }
+            )
+        else:
+            if team and not candidates:
+                reason = "team_attribution_required"
+            elif candidates:
+                reason = "ambiguous_fact"
             else:
-                if team and not candidates:
-                    reason = "team_attribution_required"
-                elif candidates:
-                    reason = "ambiguous_fact"
-                else:
-                    reason = "unverified_text"
-                    unknown_numbers.update(number.strip() for number in _NUMBERS.findall(span))
-                reviews.append(
-                    {"line": line, "status": reason, "fact_id": None, "source_version": None}
-                )
+                reason = "unverified_text"
+                unknown_numbers.update(number.strip() for number in _NUMBERS.findall(span))
+            reviews.append(
+                {
+                    "line": line,
+                    **location,
+                    "status": reason,
+                    "fact_id": None,
+                    "source_version": None,
+                }
+            )
     return accepted, reviews, sorted(unknown_numbers)
 
 
@@ -194,7 +215,7 @@ def revised_draft(opportunity, question, experiences, text, *, revises=None) -> 
         for field in FIELD_LABELS
         if experience.get(field)
     ]
-    claims, reviews, unknown_numbers = _edited_claims(text, facts)
+    claims, reviews, unknown_numbers = _edited_claims(text, facts, split_sentences=True)
     uncovered = [
         {"line": row["line"], "reason": row["status"]}
         for row in reviews
@@ -219,7 +240,7 @@ def revised_draft(opportunity, question, experiences, text, *, revises=None) -> 
         "uncovered_lines": uncovered,
         "claim_reviews": reviews,
         "unverified_numbers": unknown_numbers,
-        "format": "verified_lines",
+        "format": "verified_sentences",
     }
     if revises is not None:
         result["revises"] = revises
@@ -230,9 +251,12 @@ def verify_draft(draft_record: dict, experiences: dict) -> bool:
     claims = draft_record["claims"]
     if not validate_claims(claims, experiences):
         return False
-    if draft_record.get("format") == "verified_lines":
+    draft_format = draft_record.get("format")
+    if draft_format in {"verified_lines", "verified_sentences"}:
         question = Question(**draft_record["question"])
-        selected, reviews, _ = _edited_claims(draft_record["text"], claims)
+        selected, reviews, _ = _edited_claims(
+            draft_record["text"], claims, split_sentences=draft_format == "verified_sentences"
+        )
         length = _measure(draft_record["text"], question.unit)
         return (
             draft_record["state"] == "ready_for_review"

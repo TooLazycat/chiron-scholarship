@@ -1,5 +1,9 @@
 # 자연어 도구 선택과 답변 검증
 
+## rc4의 자연어 사용 1건
+
+Work 모델에 교내 근로장학생의 시급과 첫 급여일을 물었습니다. 모델이 공개 도구 목록에서 직접 검색하고 반환된 공고 ID로 근거를 조회했습니다. 시급 12,000원과 2027년 1월 20일을 본문의 4행과 6행에 연결했습니다. Work 터미널을 통한 실제 호출이며 네이티브 플러그인 9개 조합의 L4는 별도입니다. [도구 인자와 결과 지문](../verification/v030rc4/host-model/chat-mcp.jsonl), [모델의 답변](../verification/v030rc4/host-model/chat-answer.md)
+
 v0.3.0rc3 제품 커밋 `4d47b02`에서 Mac용 Codex가 자신의 MCP 클라이언트로 7개 도구를 모두 호출했습니다. 같은 커밋의 장학금 시연은 합성 공고 5건과 개인 프로필로 구성했고, 사전에 정한 6개 과업을 모두 통과했습니다. 대화 모델이 도구를 고른 실측은 9개 조합 중 0개입니다. [Codex 도구 호출](../verification/v030rc3/codex.json), [장학금 도구 시연](../verification/v030rc3/scholarship-protocol.json)
 
 Antigravity CLI는 실제 서버에서 도구 7개를 읽은 뒤 로그인 화면에 도달했습니다. 현재 버전의 `agy mcp`는 등록·제거·목록·활성·비활성 명령을 제공합니다. 같은 기기의 Codex 기본 클라이언트는 ChatGPT 로그인을 확인했지만, 포함 사용량을 조회하는 앱 요청과 CLI의 읽기 전용 조회가 차단돼 상용 모델 호출은 보류했습니다. [Antigravity 영수증](../verification/v030rc3/antigravity-registration.json), [계정 정보 제외 진단](../verification/v030rc3/codex-model-preflight.json), [공식 사용량 설명](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans)

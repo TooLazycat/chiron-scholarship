@@ -1,5 +1,9 @@
 # 운영체제와 AI 클라이언트 검증
 
+## rc4에서 나누어 측정한 경로
+
+Mac에서 별도 Work 모델이 합성 한국어 질문을 받고 공개 MCP 도구를 선택했습니다. 로컬 stdio를 전달한 터미널 경로이며 네이티브 등록 조합은 별도 집계합니다. [채팅 검증](NATURAL-LANGUAGE-EVALUATION.md), [실장비 결과](../verification/v030rc4/README.md)
+
 v0.3.0rc3 제품 커밋 `4d47b02`의 MacBook Air M1에서 공개 공고 218개를 복원하고 Codex CLI 0.171.0이 공개 도구 7개를 모두 호출했습니다. 실제 클라이언트 호출(L3)은 1/9, 자연어 모델 검증(L4)은 0/9입니다. Mac의 Claude Code와 Gemini CLI는 실행 파일을 찾지 못했습니다. Windows와 Ubuntu 결과는 아직 없습니다. [rc3 9개 조합](../verification/v030rc3/client-matrix.json), [Mac 장비 결과](../verification/v030rc3/mac-device.json), [Codex 영수증](../verification/v030rc3/codex.json)
 
 추가 제품인 Antigravity CLI 1.4.12는 비어 있는 Mac 임시 프로필에서 서버를 등록하고 재시작한 뒤 실제 stdio로 도구 7개를 열람했습니다. 로그인 화면까지 진행했고 도구 호출 영수증은 0건입니다. 설정 조회, 도구 열람, 실제 호출을 구분해 기록했습니다. [Antigravity 측정](../verification/v030rc3/antigravity-registration.json)

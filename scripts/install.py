@@ -898,7 +898,13 @@ def _rollback(prefix, previous, data):
 def _managed(args):
     args.client_detection = _detection(args.client)
     requested = _clients(args)
-    if args.client and args.action in {"uninstall", "rollback", "status", "doctor"}:
+    if args.client and args.action in {
+        "uninstall",
+        "rollback",
+        "status",
+        "doctor",
+        "refresh-public",
+    }:
         raise ValueError("This runtime-wide operation does not accept a client filter")
     default_runtime, default_data = default_locations()
     if os.environ.get("CHIRON_DATA_DIR", "").strip():
@@ -934,6 +940,33 @@ def _managed(args):
     data = data.resolve()
     if initial and data != Path(initial["data_dir"]):
         raise ValueError("The existing installation uses a different data directory")
+    if args.action == "refresh-public":
+        if not initial or (prefix / "pending.json").exists() or (prefix / "staging.json").exists():
+            raise ValueError("Public refresh needs a completed managed installation at this prefix")
+        if args.dry_run:
+            return 0, {"status": "planned", "action": args.action, "data_dir": str(data)}
+        if os.environ.get("CHIRON_FREEZE") == "1":
+            raise ValueError("CHIRON_FREEZE disables public collection")
+        with _lock(prefix):
+            if (
+                _state(prefix) != initial
+                or (prefix / "pending.json").exists()
+                or (prefix / "staging.json").exists()
+            ):
+                raise ValueError("Installation changed. Check status before public refresh")
+            target = _generation(prefix, initial["generation"])
+            if _integrity(target, _read(prefix / "ownership" / (initial["generation"] + ".json"))):
+                raise ValueError(
+                    "Installed runtime integrity check failed. Run repair before public refresh"
+                )
+            proc = _chiron(_python_for(prefix, initial), data, ["refresh-public"], allow_fail=True)
+            try:
+                result = json.loads(proc.stdout or proc.stderr)
+            except json.JSONDecodeError:
+                raise ValueError(
+                    "The installed runtime did not return a refresh report. Check its version and update if needed"
+                ) from None
+            return proc.returncode, result
     if args.dry_run:
         targets = requested
         if initial and args.action in {"repair", "uninstall"} and not requested:
@@ -1188,7 +1221,16 @@ def main(argv=None):
         "action",
         nargs="?",
         default="install",
-        choices=("install", "update", "repair", "rollback", "status", "doctor", "uninstall"),
+        choices=(
+            "install",
+            "update",
+            "repair",
+            "rollback",
+            "status",
+            "doctor",
+            "uninstall",
+            "refresh-public",
+        ),
     )
     for name in ("source", "prefix", "data-dir", "venv", "wheelhouse", "client-home"):
         parser.add_argument("--" + name, type=Path)

@@ -27,7 +27,11 @@ _EDUCATION_LABELS = {
     "undergraduate": ("학부", "undergraduate"),
     "graduate": ("대학원", "graduate student"),
 }
-_TEAM_SUBJECT = re.compile(r"(?:팀(?:이|은|의|\s+전체)|\bthe team\b|\bour team\b)", re.I)
+_OTHER_SUBJECT = re.compile(
+    r"팀(?:이|은|의|\s+전체)|(?:팀원|동료|조원)(?:이|가|은|는|들이)|우리\s*조(?:가|는)|"
+    r"\b(?:the team|our team|my colleague|my teammate)\b",
+    re.I,
+)
 _SENTENCE_BREAK = re.compile(r"\n|(?<=[.!?。！？])[ \t]+")
 _QUANTITY = re.compile(
     r"[+-]?\d+(?:[.,]\d+)*(?:[ \t]*(?:%p|%|퍼센트포인트|퍼센트|만원|억원|천원|원|학점|점|건|명|개|개월|년|배|시간|회))?",
@@ -80,6 +84,41 @@ def _supported(field: str, value, quote: str) -> bool:
     )
 
 
+def _individual_statement(value: str, sentence: str) -> bool:
+    if not isinstance(value, str) or _OTHER_SUBJECT.search(sentence):
+        return False
+    context = _normalized(sentence).rstrip(".!?。！？")
+    claim = _normalized(value).rstrip(".!?。！？")
+    # A clipped clause can lose negation, the actor or a later qualification.
+    without_subject = re.sub(r"^(?:저는|제가|나는|내가)\s+", "", context)
+    return claim in {context, without_subject}
+
+
+def _held_credentials(values: list[str], context: str) -> bool:
+    """Accept an explicit credential list or a simple first-person acquisition statement."""
+    sentence = _normalized(context).strip().rstrip(".!?。！？")
+    names = [_normalized(value) for value in values]
+    if re.search(r"준비|예정|계획|미취득|미보유|만료|취소|불합격|pending|expired", sentence):
+        return False
+    header = re.fullmatch(
+        r"(?:보유 자격증|자격증|보유 자격|certifications|credentials)\s*:\s*(.+)", sentence
+    )
+    if header:
+        listed = [item.strip() for item in re.split(r"[,·;]", header[1])]
+        return all(name in listed for name in names)
+    if len(names) != 1:
+        return False
+    name = re.escape(names[0])
+    return bool(
+        re.fullmatch(
+            rf"(?:(?:저는|제가|나는|내가)\s+)?{name}(?:\s*자격증)?(?:을|를)?\s*"
+            r"(?:취득|획득|보유)(?:했습니다|하였습니다|했다|하고 있습니다|하고 있다|함)",
+            sentence,
+        )
+        or re.fullmatch(rf"i (?:hold|earned|obtained) (?:the )?{name}(?: certification)?", sentence)
+    )
+
+
 def _checked_facts(facts: dict, source: str) -> tuple[dict, dict]:
     if not isinstance(facts, dict) or len(facts) > 20:
         raise ValueError("Expected at most 20 quoted facts")
@@ -98,11 +137,17 @@ def _checked_facts(facts: dict, source: str) -> tuple[dict, dict]:
             raise ValueError("A fact or its quote could not be traced to the supplied text")
         if field in {"action", "individual_result"} and (
             source.find(quote, offset + 1) >= 0
-            or _TEAM_SUBJECT.search(_normalized(_sentence_context(source, offset, end)))
+            or not _individual_statement(fact["value"], _sentence_context(source, offset, end))
         ):
             raise ValueError(
                 "Individual attribution could not be traced to a unique source sentence"
             )
+        if field == "certifications" and (
+            not isinstance(fact["value"], list)
+            or source.find(quote, offset + 1) >= 0
+            or not _held_credentials(fact["value"], _sentence_context(source, offset, end))
+        ):
+            raise ValueError("Credential ownership and acquisition need explicit evidence")
         fields[field] = fact["value"]
         evidence[field] = {"quote": quote, "start": offset, "end": end}
     return fields, evidence
@@ -145,7 +190,7 @@ def document_fields(
 
 
 def duplicate_candidates(candidate: dict, experiences: list[dict]) -> tuple[str | None, list[str]]:
-    ignored = {"id", "version", "status", "evidence_ref"}
+    ignored = {"id", "version", "status", "evidence_ref", "inferred_competencies"}
 
     def comparable(fields):
         return {key: value for key, value in fields.items() if key not in ignored}

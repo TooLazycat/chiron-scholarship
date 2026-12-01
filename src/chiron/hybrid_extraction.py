@@ -11,7 +11,13 @@ from decimal import Decimal
 from .collectors.eligibility_excerpts import CONTACT, candidate
 from .core import ChironError, EvidenceStatus, canonical_url, digest, json_text
 from .eligibility import BOOL_KINDS, COUNTS, TEXT_KINDS, validate_rule
-from .notice_semantics import condition_rule, conjunction, scoped_field, structured_evidence
+from .notice_semantics import (
+    condition_rule,
+    conjunction,
+    mandatory_rule,
+    scoped_field,
+    structured_evidence,
+)
 
 ROLES = {
     "eligibility": "required",
@@ -20,6 +26,19 @@ ROLES = {
     "preferred_conditions": "preferred",
     "exception_conditions": "exception",
 }
+DECISION_FIELDS = frozenset(
+    (
+        *ROLES,
+        "required_rule",
+        "eligibility_logic",
+        "requirements_attestation",
+        "starts_at",
+        "deadline_at",
+        "deadline_mode",
+        "opportunity_status",
+        "closure_reason",
+    )
+)
 PROPOSAL = "chiron.eligibility-proposal/1"
 FINGERPRINT = re.compile(r"[a-f0-9]{64}")
 ENUMERATION = re.compile(
@@ -165,12 +184,12 @@ def _meaning(segment):
     return condition_rule(raw)
 
 
-def _scoped(name, evidence):
-    if name in ROLES:
+def _scoped(name, evidence, permitted=ROLES):
+    if name in permitted:
         return name, None, evidence.get("value")
     if name.startswith("application_scope_"):
         item = structured_evidence(evidence)
-        if item and item.get("field") in ROLES and isinstance(item.get("scope"), str):
+        if item and item.get("field") in permitted and isinstance(item.get("scope"), str):
             field, program = item["field"], item["scope"]
             if name == scoped_field(program, field):
                 return field, program, item.get("value")
@@ -197,16 +216,14 @@ def _original_rule(opportunity):
     )
 
 
-def extraction_task(opportunity):
-    fields = opportunity["evidence"]
+def _document_versions(fields, notice_title, url):
     title = fields.get("title", {})
-    url = opportunity.get("official_url")
     valid_title = bool(
         url
         and title.get("status") == EvidenceStatus.VERIFIED
         and title.get("url")
         and canonical_url(title["url"]) == canonical_url(url)
-        and title.get("value") == opportunity["title"]
+        and title.get("value") == notice_title
         and FINGERPRINT.fullmatch(title.get("content_sha256") or "")
         and title.get("method") == "listing-detail-title-match"
     )
@@ -229,6 +246,91 @@ def extraction_task(opportunity):
         and row.get("value") == title["content_sha256"]
         and FINGERPRINT.fullmatch(row.get("content_sha256") or "")
     }
+    return valid_title, attach, attachment_hashes
+
+
+def check_decision_sources(fields, notice_title, url):
+    """Rebind stored deterministic rules on read; keep the original observations in history."""
+    direct = {
+        key: row
+        for key, row in fields.items()
+        if _scoped(key, row, DECISION_FIELDS)[0]
+        and row.get("status") == EvidenceStatus.VERIFIED
+        and (
+            (url and row.get("url") and canonical_url(row["url"]) != canonical_url(url))
+            or row.get("method") == "detail-exhaustive-statement"
+            or row.get("method", "").startswith(("detail-labelled-text", "attachment-"))
+        )
+    }
+    if not direct:
+        return
+    valid_title, _, attachments = _document_versions(fields, notice_title, url)
+    has_tracks = any(key.startswith("application_scope_") for key in fields)
+    for key, row in direct.items():
+        if (
+            has_tracks
+            and key in {"opportunity_status", "closure_reason"}
+            and not row.get("method", "").endswith("-notice-scope")
+        ):
+            # Older collectors lost the program label when they stored a closure.
+            fields[key] = row | {
+                "status": EvidenceStatus.PARTIAL,
+                "review_reason": "notice_scope_unconfirmed",
+            }
+        elif not valid_title or not _bound(row, fields["title"], attachments):
+            fields[key] = row | {
+                "status": EvidenceStatus.PARTIAL,
+                "review_reason": "decision_document_version_unconfirmed",
+            }
+    stored = fields.get("required_rule", {})
+    base = fields.get("eligibility", {})
+    if (
+        "required_rule" not in direct
+        or stored.get("status") != EvidenceStatus.VERIFIED
+        or not (
+            stored.get("method") == "detail-labelled-text"
+            or stored.get("method", "").startswith("attachment-")
+        )
+    ):
+        return
+    mandatory = [
+        fields[name]
+        for name in ("eligibility", "required_conditions", "excluded_conditions")
+        if fields.get(name, {}).get("value")
+    ]
+    if not base.get("value") or not all(
+        row.get("status") == EvidenceStatus.VERIFIED
+        and row.get("url") == stored["url"]
+        and row.get("content_sha256") == stored["content_sha256"]
+        for row in mandatory
+    ):
+        fields["required_rule"] = stored | {
+            "status": EvidenceStatus.PARTIAL,
+            "review_reason": "qualification_sources_disagree",
+        }
+        return
+    # Earlier databases can hold a tree produced by a superseded parser. Reparse the
+    # original labelled clauses, preserving source observations and reviewed supplements.
+    rule = mandatory_rule(
+        base["value"],
+        fields.get("required_conditions", {}).get("value"),
+        fields.get("excluded_conditions", {}).get("value"),
+    )
+    encoded = json_text(rule)
+    if len(encoded) <= 1000:
+        fields["required_rule"] = stored | {"value": encoded}
+    else:
+        fields["required_rule"] = stored | {
+            "status": EvidenceStatus.PARTIAL,
+            "review_reason": "qualification_rule_limit",
+        }
+
+
+def extraction_task(opportunity):
+    fields = opportunity["evidence"]
+    title = fields.get("title", {})
+    url = opportunity.get("official_url")
+    valid_title, attach, attachment_hashes = _document_versions(fields, opportunity["title"], url)
     reasons = set()
     blockers = set()
     if not valid_title:

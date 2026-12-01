@@ -1,5 +1,9 @@
 # CHIRON 성능평가
 
+## 같은 자료로 대조한 rc4 결과
+
+인하대 11건의 마감은 7/11에서 11/11로 늘었습니다. 자격 발췌와 참조값의 엄격 일치는 0/10이며, 전체 필수 조건 정답은 0건입니다. 실제 모델 단독 및 하이브리드의 평가 범위와 시각 정규화 결과를 함께 기록했습니다. [인하대 공고별 측정](docs/INHA-DEVELOPMENT-REPLAY.md), [모델 비교](benchmarks/scholarship/HOST-STUDY.md)
+
 ## v0.3.0rc3 개발 비교
 
 같은 합성 자격 문장 20개의 3값 판단이 rc2 10/20에서 rc3 20/20으로 바뀌었습니다. 별도의 공고 3건에서는 조건 구조 엄격 일치 1/3 → 3/3, 사용자 판정 8/9 → 9/9였습니다. 적격자가 있는 별도 사례도 최초 결과와 오류 수정 후 결과를 보존했습니다. 제목 218건의 매칭과 색인 실험에는 사람의 순위 정답이 없어 Recall@K를 산출하지 않았습니다. [조건별 원자료](verification/v030rc3/eligibility.json), [합성 A/B](verification/v030rc3/scholarship/development.synthetic.comparison.json), [검색 실험](verification/v030rc3/title-retrieval.json)

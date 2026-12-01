@@ -97,7 +97,12 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
         verdict = "needs_review"
     elif result == "unmet" and verified:
         verdict = "ineligible"
-    elif not complete or not verified or result == "unknown":
+    elif (
+        not complete
+        or not verified
+        or result == "unknown"
+        or any(item["kind"] == "unparsed" for item in checks)
+    ):
         verdict = "needs_review"
     else:
         verdict = "eligible"
@@ -139,7 +144,17 @@ def eligibility(opportunity: dict, profile: dict) -> dict:
         ):
             fields = fields | {"eligibility": reviewed}
             complete = False
-    return _required(fields, profile, legacy=opportunity["requirements"], complete=complete)
+    verdict = _required(fields, profile, legacy=opportunity["requirements"], complete=complete)
+    scoped_exceptions = [
+        track["label"]
+        for track in opportunity.get("notice_analysis", {}).get("tracks", [])
+        if track["fields"].get("exception_conditions")
+    ]
+    if scoped_exceptions:
+        verdict["scope_review"] = scoped_exceptions
+        if verdict["decision"] in {"ELIGIBLE", "INELIGIBLE"}:
+            verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
+    return verdict
 
 
 def _track_verdicts(opportunity: dict, profile: dict, clock: datetime) -> list[dict]:

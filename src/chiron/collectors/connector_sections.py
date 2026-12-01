@@ -3,6 +3,7 @@
 import re
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 
 from .office_rows import DocumentLine
 
@@ -34,6 +35,35 @@ CONTACT = re.compile(
 OTHER_DATES = re.compile(r"면접|심사\s*일|선발\s*(?:결과|발표)|지급\s*일|(?:정정|연장)\s*전")
 
 
+SHORT_DATE = re.compile(
+    r"(?<![\d.])(?P<year>\d{2})\.\s*(?P<month>\d{1,2})\.\s*(?P<day>\d{1,2})(?!\d)"
+)
+WEEKDAY = re.compile(r"^\.?\s*[（(]\s*([월화수목금토일])(?:요일)?\s*[)）]")
+
+
+def anchored_dates(text: str, published: date | None) -> str | None:
+    """Expand a two-digit year only when publication and a written weekday corroborate it."""
+    for match in reversed(list(SHORT_DATE.finditer(text))):
+        if published is None:
+            return None
+        weekday = WEEKDAY.match(text[match.end() :])
+        years = [
+            year
+            for year in range(published.year - 1, published.year + 2)
+            if year % 100 == int(match["year"])
+        ]
+        if not years or not weekday:
+            return None
+        try:
+            day = date(years[0], int(match["month"]), int(match["day"]))
+        except ValueError:
+            return None
+        if "월화수목금토일"[day.weekday()] != weekday[1] or abs((day - published).days) > 366:
+            return None
+        text = text[: match.start()] + str(day.year) + text[match.end("year") :]
+    return text
+
+
 @dataclass(frozen=True, slots=True)
 class Section:
     role: str
@@ -41,7 +71,7 @@ class Section:
     line: DocumentLine
 
 
-def numbered_sections(line: DocumentLine) -> list[Section] | None:
+def numbered_sections(line: DocumentLine, published: date | None = None) -> list[Section] | None:
     """None denotes ordinary text. An empty list denotes an ambiguous numbered outline."""
     text = line.text
     if line.review or line.table or len(text) > 24_000:
@@ -69,12 +99,14 @@ def numbered_sections(line: DocumentLine) -> list[Section] | None:
         if ELIGIBILITY.fullmatch(name) and re.sub(r"\s+", "", name) != "선발기준":
             role = "eligibility"
         elif WINDOW.fullmatch(name):
-            # A short year is not enough to establish a century. Do not use the current year.
-            if OTHER_DATES.search(raw) or re.search(
-                r"(?<!\d)\d{2}\.\s*\d{1,2}\.\s*\d{1,2}(?!\d)", raw
-            ):
+            raw = anchored_dates(raw, published)
+            if raw is None or OTHER_DATES.search(raw):
                 continue
-            role = "window" if name.endswith("기간") else "deadline_at"
+            role = (
+                "window"
+                if name.endswith("기간") and not re.match(r"[~～∼]", raw)
+                else "deadline_at"
+            )
         elif AMOUNT.fullmatch(name) and SIMPLE_AMOUNT.fullmatch(raw):
             role = "support_amount"
         else:

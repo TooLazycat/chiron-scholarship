@@ -47,3 +47,7 @@ python run_chiron.py --data-dir devdata source-status 출처ID
 `python run_chiron.py demo-collection`은 별도 설정 없이 합성 학교에서 발견, 검증, 작업 실행, 마감 근거, 추천, 구조 변경과 롤백을 차례로 보여 줍니다. `python scripts/verify_environment.py --source 출처설정.json --strict`는 실제 HTTPS와 loopback REST 서버 수신을 확인합니다. 원문 수집 성공을 판정하려면 허용된 환경에서 별도로 `board-collect --live`까지 실행해 목록과 상세 단계를 확인합니다.
 
 [정기 수집과 재시작](../collection-jobs.md), [외부 기술 검토](../skills-v02.md), [기존 모듈 계약](interfaces.md), [실제 표본과 측정 명령](../../benchmarks/evaluation/README.md)
+
+### 인하대 공지의 접수 기간
+
+번호가 붙은 하나의 신청 기간은 원문 위치와 함께 보관합니다. 검증된 동일 공고의 게시일과 원문 요일이 맞으면 두 자리 연도를 확인할 수 있습니다. 범위의 첫 날짜를 마감으로 잘못 붙인 상류 자료는 같은 문구의 끝점까지 확인한 경우에만 바로잡습니다. 원래 관측값과 별도로 접수 시각을 보관합니다. [11건의 마감일 및 자격 발췌 검증](../INHA-DEVELOPMENT-REPLAY.md)

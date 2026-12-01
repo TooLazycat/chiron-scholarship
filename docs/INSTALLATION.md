@@ -1,6 +1,10 @@
 # CHIRON 설치
 
-v0.3.0rc3는 로컬 검증용 후보입니다. 팀이 제공한 rc3 ZIP과 독립적으로 받은 SHA-256을 확인하고 아래 설치 명령을 사용하세요. GitHub에 게시된 제품은 v0.3.0rc2입니다.
+## 설치 후 실제 공고 받기
+
+설치 예제는 합성 공고 한 건입니다. rc4 개발 키트에서 공식 게시판을 사용하려면 설치 폴더에서 `sh install.sh refresh-public`을 실행하세요. Windows 명령과 실패 시 재시도 기준은 [실시간 수집](LIVE-COLLECTION.md)에 있습니다.
+
+v0.3.0rc4는 로컬 검증용 후보입니다. 팀이 제공한 rc3 ZIP과 독립적으로 받은 SHA-256을 확인하고 아래 설치 명령을 사용하세요. GitHub에 게시된 제품은 v0.3.0rc2입니다.
 
 v0.3.0rc2는 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
 

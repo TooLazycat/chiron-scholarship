@@ -20,7 +20,12 @@ from .core import (
     json_text,
     now,
 )
-from .hybrid_extraction import extraction_task, review_proposal, supplemental_field
+from .hybrid_extraction import (
+    check_decision_sources,
+    extraction_task,
+    review_proposal,
+    supplemental_field,
+)
 from .infrastructure import Database
 from .notice_semantics import application_tracks, structured_evidence
 
@@ -148,6 +153,35 @@ class OpportunityStore:
         return results
 
     @staticmethod
+    def _stored_view(connection, ref, row):
+        """Quarantine fields that pre-rc4 merges could inherit from a fixture."""
+        stored = json.loads(row["fields"])
+        if stored["mode"] == "fixture" or stored.get("origin_isolated") is True:
+            return stored
+        fixture_history = connection.execute(
+            "SELECT 1 FROM observation_versions WHERE opportunity_id=? AND source_id=? "
+            "AND external_id=? AND version<=? AND json_extract(fields,'$.mode')='fixture' LIMIT 1",
+            (*ref, row["version"]),
+        ).fetchone()
+        if fixture_history:
+            # rc3 could carry the entire fixture evidence/requirements/questions into a
+            # real observation. Only identity and the listing's own title are recoverable.
+            record = Record.load(stored["record"])
+            title = Evidence(
+                record.title, record.url, "listing title", "stored listing", EvidenceStatus.PARTIAL
+            )
+            stored["record"] = replace(
+                record,
+                evidence={"title": title},
+                questions=(),
+                requirements=(),
+                requirements_complete=False,
+            ).storage()
+            stored["field_times"] = {"title": row["observed_at"]}
+            stored["legacy_fixture_conflict"] = True
+        return stored
+
+    @staticmethod
     def _upsert(connection, scan: Scan, record: Record) -> None:
         source = scan.source
         if record.official_url and not source.owns(record.official_url):
@@ -171,8 +205,10 @@ class OpportunityStore:
             "WHERE opportunity_id=? AND source_id=? AND external_id=?",
             ref,
         ).fetchone()
-        old = json.loads(previous["fields"]) if previous else None
-        if previous and (
+        old = OpportunityStore._stored_view(connection, ref, previous) if previous else None
+        if old and old["mode"] == "fixture" and scan.mode != "fixture":
+            old = None  # Start a fresh real revision, preserving the synthetic version in history.
+        if old and (
             previous["observed_at"] > scan.observed_at
             or (old["mode"] != "fixture" and scan.mode == "fixture")
         ):
@@ -269,13 +305,18 @@ class OpportunityStore:
                 record = replace(record, questions=prior.questions)
         record_data = replace(record, evidence=current).storage()
         # Older records predate optional evidence members. Compare their current domain form.
-        changed = old is None or json_text(prior.storage()) != json_text(record_data)
+        changed = (
+            old is None
+            or bool(old.get("legacy_fixture_conflict"))
+            or json_text(prior.storage()) != json_text(record_data)
+        )
         version = (previous["version"] if previous else 0) + int(changed)
         observation = json_text(
             {
                 "record": record_data,
                 "field_times": field_times,
                 "mode": scan.mode,
+                "origin_isolated": True,
             }
         )
         values = (*ref, version, scan.observed_at, observation)
@@ -293,9 +334,11 @@ class OpportunityStore:
         rows = connection.execute(
             "SELECT s.config, r.id AS run_id, r.report, "
             "(SELECT MAX(observed_at) FROM scans WHERE source_id=s.id "
-            "AND json_extract(report,'$.listing_parsed') = 1) AS last_listing_success_at "
+            "AND json_extract(report,'$.listing_parsed') = 1 AND "
+            "(json_extract(report,'$.mode')='fixture')=(json_extract(r.report,'$.mode')='fixture')) AS last_listing_success_at "
             "FROM sources s LEFT JOIN scans r ON r.id=(SELECT id FROM scans "
-            "WHERE source_id=s.id ORDER BY observed_at DESC, rowid DESC LIMIT 1) ORDER BY s.id"
+            "WHERE source_id=s.id ORDER BY (json_extract(report,'$.mode')='fixture'), "
+            "observed_at DESC, rowid DESC LIMIT 1) ORDER BY s.id"
         )
         sources = []
         for row in rows:
@@ -395,6 +438,19 @@ class OpportunityStore:
             "next_offset": offset + limit if len(rows) > limit else None,
         }
 
+    @staticmethod
+    def _real_partition(connection, requested_source):
+        # An explicit source may be a demo. Otherwise prefer publisher observations
+        # across the database, including for searches with zero matching real titles.
+        return (
+            connection.execute(
+                "SELECT 1 FROM observations WHERE (?='' OR source_id=?) "
+                "AND json_extract(fields,'$.mode')<>'fixture' LIMIT 1",
+                (requested_source, requested_source),
+            ).fetchone()
+            is not None
+        )
+
     def search(
         self,
         *,
@@ -417,6 +473,7 @@ class OpportunityStore:
         if source_id:
             identifier(source_id)
         with self.db.transaction() as connection:
+            real_partition = self._real_partition(connection, source_id)
             normalizer = "lower"
             if title_match == "hangul_spacing":
                 normalizer = "chiron_hangul"
@@ -425,7 +482,7 @@ class OpportunityStore:
                 f"""
                 SELECT opportunity_id, MAX(observed_at) AS latest
                 FROM observations
-                WHERE (? = '' OR source_id = ?)
+                WHERE (json_extract(fields,'$.mode')<>'fixture') = ? AND (? = '' OR source_id = ?)
                   AND (? = '' OR instr({normalizer}(json_extract(fields,'$.record.title')),{normalizer}(?)) > 0)
                   AND (? = '' OR EXISTS (
                     SELECT 1 FROM json_each(fields,'$.record.categories') WHERE value = ?
@@ -433,10 +490,23 @@ class OpportunityStore:
                 GROUP BY opportunity_id ORDER BY latest DESC, opportunity_id
                 LIMIT ? OFFSET ?
                 """,
-                (source_id, source_id, keyword, keyword, category, category, limit + 1, offset),
+                (
+                    real_partition,
+                    source_id,
+                    source_id,
+                    keyword,
+                    keyword,
+                    category,
+                    category,
+                    limit + 1,
+                    offset,
+                ),
             ).fetchall()
             response = {
-                "items": [self._get(connection, row["opportunity_id"]) for row in rows[:limit]],
+                "items": [
+                    self._get(connection, row["opportunity_id"], fixture_view=not real_partition)
+                    for row in rows[:limit]
+                ],
                 "next_offset": offset + limit if len(rows) > limit else None,
                 "scope": "stored_observations",
             }
@@ -446,26 +516,46 @@ class OpportunityStore:
 
     @contextmanager
     def recommendation_pool(
-        self, matches=None, *, evidence_fields=(), field_presence=(), after_id=""
+        self,
+        matches=None,
+        *,
+        evidence_fields=(),
+        field_presence=(),
+        after_id="",
+        requested_source="",
     ):
         """Read one snapshot in ID order. Preference scores are never required for admission."""
         with self.db.transaction() as connection:
-            total = connection.execute("SELECT count(*) FROM opportunities").fetchone()[0]
+            real_partition = self._real_partition(connection, requested_source)
+            partition = "(json_extract(fields,'$.mode')<>'fixture') = ?"
+            total = connection.execute(
+                f"SELECT count(DISTINCT opportunity_id) FROM observations WHERE {partition}",
+                (real_partition,),
+            ).fetchone()[0]
             if matches is None:
                 rows = connection.execute(
-                    "SELECT id FROM opportunities WHERE id > ? ORDER BY id", (after_id,)
+                    f"SELECT DISTINCT opportunity_id FROM observations WHERE {partition} "
+                    "AND opportunity_id > ? ORDER BY opportunity_id",
+                    (real_partition, after_id),
                 )
-                yield (self._get(connection, row[0]) for row in rows), total
+                yield (
+                    (
+                        self._get(connection, row[0], fixture_view=not real_partition)
+                        for row in rows
+                    ),
+                    total,
+                )
                 return
             rows = connection.execute(
-                "SELECT opportunity_id, json_extract(fields,'$.record') AS record"
-                " FROM observations WHERE opportunity_id > ? ORDER BY opportunity_id",
-                (after_id,),
+                "SELECT opportunity_id, source_id, external_id, version, observed_at, fields FROM observations "
+                f"WHERE {partition} AND opportunity_id > ? ORDER BY opportunity_id",
+                (real_partition, after_id),
             )
 
             def relevant(records):
                 for row in records:
-                    record = json.loads(row["record"])
+                    ref = (row["opportunity_id"], row["source_id"], row["external_id"])
+                    record = self._stored_view(connection, ref, row)["record"]
                     evidence = record["evidence"]
                     if any(key in evidence for key in field_presence):
                         return True
@@ -479,14 +569,14 @@ class OpportunityStore:
                 return False
 
             candidates = (
-                self._get(connection, key)
+                self._get(connection, key, fixture_view=not real_partition)
                 for key, records in groupby(rows, lambda row: row["opportunity_id"])
                 if relevant(records)
             )
             yield candidates, total
 
     @staticmethod
-    def _get(connection, key: str, *, with_supplement=True) -> dict:
+    def _get(connection, key: str, *, with_supplement=True, fixture_view=False) -> dict:
         rows = connection.execute(
             "SELECT o.*, s.config, p.canonical_url, q.observed_at AS scan_at, "
             "json_extract(q.report,'$.mode') AS scan_mode, "
@@ -494,6 +584,7 @@ class OpportunityStore:
             "json_extract(q.report,'$.failure_code') AS scan_error FROM observations o "
             "JOIN sources s ON s.id=o.source_id JOIN opportunities p ON p.id=o.opportunity_id "
             "LEFT JOIN scans q ON q.rowid=(SELECT rowid FROM scans WHERE source_id=o.source_id "
+            "AND (json_extract(report,'$.mode')='fixture')=(json_extract(o.fields,'$.mode')='fixture') "
             "ORDER BY observed_at DESC,rowid DESC LIMIT 1) "
             "WHERE o.opportunity_id=? ORDER BY o.observed_at DESC, o.source_id, o.external_id",
             (key,),
@@ -502,11 +593,19 @@ class OpportunityStore:
             raise ChironError("NOT_FOUND", "Opportunity not found")
         records = []
         for row in rows:
-            stored = json.loads(row["fields"])
+            stored = OpportunityStore._stored_view(
+                connection, (key, row["source_id"], row["external_id"]), row
+            )
             record = Record.load(stored["record"])
             source = Source(**json.loads(row["config"]))
             records.append((row, stored, record, source.owns(record.url)))
-        records.sort(key=lambda item: (item[1]["mode"] != "fixture", item[3]), reverse=True)
+        real = [entry for entry in records if entry[1]["mode"] != "fixture"]
+        if fixture_view:
+            records = [entry for entry in records if entry[1]["mode"] == "fixture"]
+        elif real:
+            records = real
+        rows = [entry[0] for entry in records]
+        records.sort(key=lambda item: item[3], reverse=True)
         main = records[0][2]
         fields = {}
         for field in sorted({field for _, _, record, _ in records for field in record.evidence}):
@@ -535,6 +634,12 @@ class OpportunityStore:
             "opportunity_status",
         ):
             fields.setdefault(field, {"value": None, "status": EvidenceStatus.UNVERIFIED})
+        official_url = next(
+            (record.official_url for _, _, record, _ in records if record.official_url), None
+        )
+        check_decision_sources(
+            fields, main.title, official_url or (main.url if records[0][3] else None)
+        )
         modes = sorted({item[1]["mode"] for item in records})
         # A stored field keeps its own evidence timestamp even after a later failed scan.
         latest_by_source = {
@@ -549,9 +654,7 @@ class OpportunityStore:
         result = {
             "id": key,
             "canonical_url": rows[0]["canonical_url"],
-            "official_url": next(
-                (record.official_url for _, _, record, _ in records if record.official_url), None
-            ),
+            "official_url": official_url,
             "title": fields["title"]["value"],
             "categories": sorted(
                 {category for _, _, record, _ in records for category in record.categories}
@@ -576,6 +679,8 @@ class OpportunityStore:
             and fields.get("eligibility", {}).get("status") == EvidenceStatus.VERIFIED,
             "questions": [asdict(item) for item in main.questions],
         }
+        if any(stored.get("legacy_fixture_conflict") for _, stored, _, _ in records):
+            result["freshness"]["legacy_fixture_conflict"] = True
         if result["requirements_complete"] and "requirements_attestation" in main.evidence:
             proof = fields.get("requirements_attestation", {})
             source_fields = [
@@ -606,6 +711,12 @@ class OpportunityStore:
             )
         tracks = application_tracks(fields)
         rule = structured_evidence(fields.get("required_rule", {}), verified=True)
+        if any(
+            track["fields"].keys()
+            & {"eligibility", "required_conditions", "excluded_conditions", "exception_conditions"}
+            for track in tracks
+        ):
+            result["requirements_complete"] = False
         if tracks or rule is not None:
             result["notice_analysis"] = {
                 "tracks": tracks,
@@ -663,7 +774,13 @@ class OpportunityStore:
                     (key,),
                 )
                 result["versions"] = [
-                    dict(row) | {"fields": json.loads(row["fields"])} for row in rows
+                    dict(row)
+                    | {
+                        "fields": self._stored_view(
+                            connection, (key, row["source_id"], row["external_id"]), row
+                        )
+                    }
+                    for row in rows
                 ]
             return result
 

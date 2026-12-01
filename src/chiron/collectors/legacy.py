@@ -15,9 +15,8 @@ from ..core import (
     Source,
     iso,
     now,
-    timestamp,
 )
-from .extraction import extract_detail
+from .extraction import extract_detail, single_calendar_observation
 
 NAMESPACES = {"inha", "radar"}
 FIRST_PARTY_RADAR = {
@@ -67,7 +66,7 @@ def _clock(text: str) -> tuple[int, int, int] | None:
             hour = hour % 12 + (12 if meridiem == "오후" else 0)
         if not meridiem and not colon_m and len(raw_h) == 1 and 1 <= hour <= 9:
             continue
-        if hour < 24 and minute < 60 and second < 60:
+        if minute < 60 and second < 60 and (hour < 24 or (hour, minute, second) == (24, 0, 0)):
             clocks.add((hour, minute, second))
     return next(iter(clocks)) if len(clocks) == 1 else None
 
@@ -85,14 +84,22 @@ def _inha_date(value: str | None, role: str, entries: list, official: bool) -> t
         and entry.get("raw_date_text")
         and entry.get("year_source") in {"explicit", "same_range"}
     ]
-    if role == "deadline_at" and body:
-        clocks = {_clock(span) for span in body}
-        if len(clocks) == 1 and None not in clocks:
-            h, m, s = next(iter(clocks))
-            local = datetime.fromisoformat(value).replace(
-                hour=h, minute=m, second=s, microsecond=0, tzinfo=KST
-            )
-            return timestamp(local.isoformat()), "datetime", body[0], official
+    dates = [single_calendar_observation(span) for span in body]
+    upstream_day = iso(value, "date")
+    corroborated = bool(dates) and all(
+        pair
+        and (
+            pair[0].isoformat() == upstream_day
+            or (pair[1].precision == "datetime" and pair[1].value == iso(value, "datetime"))
+        )
+        for pair in dates
+    )
+    if role == "deadline_at" and corroborated:
+        moments = {pair[1] for pair in dates}
+        if len(moments) == 1 and all(_clock(span) is not None for span in body):
+            moment = next(iter(moments))
+            if moment.precision == "datetime":
+                return moment.value, "datetime", body[0], official
     precise = any(entry.get("precision") == "datetime" for entry in related)
     if not precise:
         # Upstream uses a midnight timestamp for date-only values.
@@ -102,7 +109,7 @@ def _inha_date(value: str | None, role: str, entries: list, official: bool) -> t
             )
     precision = "datetime" if precise else "date"
     verified = official and (
-        bool(body)
+        corroborated
         or (role == "published_at" and any(e.get("source") == "structured_field" for e in related))
     )
     return iso(value, precision), precision, body[0] if body else f"upstream {role}", verified
@@ -163,7 +170,30 @@ def _date_bounds(observation):
     return datetime.combine(day, time.min, KST), datetime.combine(day, time.max, KST)
 
 
-def _with_inha_excerpt(record, body, source):
+def _upstream_selected_range_start(entries, previous, start, end):
+    # Recover a role error only when the feed itself identifies the same source span
+    # for both endpoints and explicitly leaves the second endpoint unresolved.
+    if not start or start.quote != end.quote or previous.precision != "date":
+        return False
+    if start.precision != "date" or start.value != previous.value:
+        return False
+    matches = [e for e in entries if e.get("date_role") == "deadline_at"]
+    if len(matches) != 2 or not all(e.get("source") == "detail_body" for e in matches):
+        return False
+    raw = matches[0].get("raw_date_text")
+    if not raw or raw != matches[1].get("raw_date_text"):
+        return False
+    if raw not in {end.quote, end.quote.partition("※")[0].rstrip()}:
+        return False
+    return any(
+        e.get("year_source") == "explicit"
+        and e.get("precision") == "date"
+        and iso(e.get("value"), "date") == start.value
+        for e in matches
+    ) and any(e.get("year_source") == "same_range" and e.get("value") is None for e in matches)
+
+
+def _with_inha_excerpt(record, body, source, entries):
     # Parse before reconciling. A structured field must not suppress the second observation.
     dates = ("starts_at", "deadline_at")
     context = {k: v for k, v in record.evidence.items() if k not in dates}
@@ -194,6 +224,14 @@ def _with_inha_excerpt(record, body, source):
             old_low, old_high = _date_bounds(previous)
             new_low, new_high = _date_bounds(hint)
             if old_high < new_low or new_high < old_low:
+                if key == "deadline_at" and _upstream_selected_range_start(
+                    entries, previous, result.record.evidence.get("starts_at"), hint
+                ):
+                    fields["upstream_range_start_as_deadline"] = replace(
+                        previous, status=EvidenceStatus.CONFLICT
+                    )
+                    fields[key] = hint
+                    continue
                 # The original value and locator remain visible alongside the conflicting excerpt.
                 fields[key + "_alternative_2"] = hint
                 conflict = True
@@ -284,7 +322,7 @@ def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -
         and isinstance(body, str)
         and 0 < len(body) <= 24_000
     ):
-        return _with_inha_excerpt(record, body, source)
+        return _with_inha_excerpt(record, body, source, full.get("date_evidence", []))
     if (
         provider == "radar"
         and same

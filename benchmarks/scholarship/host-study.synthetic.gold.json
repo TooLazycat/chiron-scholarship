@@ -1,0 +1,145 @@
+{
+  "schema": "chiron.scholarship-gold/1",
+  "partition": "synthetic",
+  "cases": [
+    {
+      "id": "dev-synthetic-either",
+      "official_url": "https://example.edu/rc3/either",
+      "fields": {
+        "eligibility": {
+          "value": "재학생 또는 휴학생",
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "enrolled"
+              },
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              }
+            ]
+          },
+          "quote": "지원 자격: 재학생 또는 휴학생",
+          "locator": "text line 2"
+        },
+        "deadline_at": {
+          "value": "2026-12-15T09:00:00+00:00",
+          "quote": "신청 마감: 2026.12.15 18:00",
+          "locator": "text line 3"
+        },
+        "hourly_wage": null
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "incomplete": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "dev-synthetic-credits",
+      "official_url": "https://example.edu/rc3/credits",
+      "fields": {
+        "eligibility": {
+          "value": "직전 학기 12학점 이상 이수자",
+          "quote": "지원 자격: 직전 학기 12학점 이상 이수자",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "kind": "credits",
+            "op": "gte",
+            "period": "previous_term",
+            "value": 12
+          },
+          "quote": "지원 자격: 직전 학기 12학점 이상 이수자",
+          "locator": "text line 2"
+        },
+        "deadline_at": {
+          "value": "2026-12-15T09:00:00+00:00",
+          "quote": "신청 마감: 2026.12.15 18:00",
+          "locator": "text line 3"
+        },
+        "hourly_wage": null
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "INELIGIBLE",
+        "incomplete": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "dev-synthetic-or-income",
+      "official_url": "https://example.edu/rc3/or-income",
+      "fields": {
+        "eligibility": {
+          "value": "2026년 2학기 학자금 지원구간 8구간 이하 또는 다자녀 가구",
+          "quote": "지원 자격: 2026년 2학기 학자금 지원구간 8구간 이하 또는 다자녀 가구",
+          "locator": "text line 2"
+        },
+        "required_rule": {
+          "value": {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "aid_bracket",
+                "op": "lte",
+                "value": 8,
+                "term": "2026-2"
+              },
+              {
+                "kind": "multichild",
+                "value": true
+              }
+            ]
+          },
+          "quote": "지원 자격: 2026년 2학기 학자금 지원구간 8구간 이하 또는 다자녀 가구",
+          "locator": "text line 2"
+        },
+        "deadline_at": {
+          "value": "2026-12-15T09:00:00+00:00",
+          "quote": "신청 마감: 2026.12.15 18:00",
+          "locator": "text line 3"
+        },
+        "hourly_wage": null
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "incomplete": "NEEDS_VERIFICATION"
+      }
+    },
+    {
+      "id": "dev-synthetic-work",
+      "official_url": "https://example.edu/rc4/work",
+      "fields": {
+        "eligibility": {
+          "value": "재학생",
+          "quote": "지원 자격: 재학생",
+          "locator": "text line 1",
+          "attachment": "criteria.txt"
+        },
+        "required_rule": {
+          "value": {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          "quote": "지원 자격: 재학생",
+          "locator": "text line 1",
+          "attachment": "criteria.txt"
+        },
+        "deadline_at": null
+      },
+      "decisions": {
+        "present": "NEEDS_VERIFICATION",
+        "leave": "INELIGIBLE",
+        "incomplete": "NEEDS_VERIFICATION"
+      }
+    }
+  ]
+}

@@ -86,6 +86,7 @@ def parser() -> argparse.ArgumentParser:
     )
     sample = commands.add_parser("init-sample")
     sample.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
+    commands.add_parser("refresh-public", help="Fetch one official university board into the public DB")
     commands.add_parser("ops-status", help="Read aggregate collection and DB readiness")
     snapshot = commands.add_parser("ops-backup", help="Verify a consistent copy in a new directory")
     snapshot.add_argument("destination", type=Path)
@@ -491,6 +492,10 @@ def execute(options) -> dict | list | None:
         fetcher = PublicHTTPS(hosts) if options.live else None
         return discover(_page(options.homepage, options.html, fetcher), hosts)
     location = data_directory(options.data_dir)
+    if command == "refresh-public":
+        from .collectors.public_refresh import refresh_public
+
+        return refresh_public(location)
     if command == "ops-status":
         from .operations import status_report
 
@@ -583,6 +588,8 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.buffer.flush()
         else:
             print(output)
+    if options.command == "refresh-public":
+        return 0 if result["ok"] else 1
     if options.command in {"ops-status", "local-verify"}:
         return 0 if result["ready" if options.command == "ops-status" else "ok"] else 1
     return 1 if options.command == "doctor" and not result["ok"] else 0

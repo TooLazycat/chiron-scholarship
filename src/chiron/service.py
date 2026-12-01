@@ -158,6 +158,7 @@ class Chiron:
 
         with self.public.recommendation_pool(
             possibly_funding if mode == "scholarship" else None,
+            requested_source=source_id,
             field_presence=("funding_type", "support_purpose"),
         ) as (items, _):
             accepted = (
@@ -180,7 +181,9 @@ class Chiron:
             "coverage": self.public.coverage(),
         }
 
-    def scholarships(self, token, *, limit=10, urgent=False, clock=None, group="all", after_id=""):
+    def scholarships(
+        self, token, *, limit=10, urgent=False, clock=None, group="all", after_id="", compare_ids=None
+    ):
         if type(limit) is not int or not 1 <= limit <= 20 or type(urgent) is not bool:
             raise ValueError("Scholarship limit must be 1–20")
         profile = self.memory.read(token)["profile"]
@@ -193,7 +196,8 @@ class Chiron:
             possibly_funding, field_presence=("funding_type", "support_purpose")
         ) as (items, total):
             result = compare_support(
-                items, profile, limit=limit, urgent=urgent, clock=clock, group=group, anchor=anchor
+                items, profile, limit=limit, urgent=urgent, clock=clock, group=group, anchor=anchor,
+                compare_ids=compare_ids,
             )
         return result | {"stored_opportunities": total, "coverage": self.public.coverage()}
 

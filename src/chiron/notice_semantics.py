@@ -301,6 +301,15 @@ def exclusion_rule(value: str) -> dict:
     return {"operator": "not", "conditions": [condition_rule(value)]}
 
 
+def mandatory_rule(eligibility_text, additional_text=None, excluded_text=None):
+    rules = [condition_rule(eligibility_text)]
+    if additional_text and additional_text != eligibility_text:
+        rules.append(condition_rule(additional_text))
+    if excluded_text:
+        rules.append(exclusion_rule(excluded_text))
+    return conjunction(rules)
+
+
 def _parse_rule(value: str, depth: int) -> dict:
     text = unicodedata.normalize("NFKC", value).strip().strip(" .")
     unknown = {"kind": "unparsed", "value": text[:240]}
@@ -325,26 +334,14 @@ def _parse_rule(value: str, depth: int) -> dict:
     text = re.sub(r"(?:에\s*한함|만\s*(?:신청|지원)?\s*가능)$", "", text).strip()
     text = re.sub(r"(?<=[가-힣])이거나\s+", " 또는 ", text)
     text = re.sub(r"(이상|이하|초과|미만|\))이며\s+", r"\1 및 ", text)
-    if group := _STUDENT_GROUP.fullmatch(text):
-        prefix = group["prefix"]
-        rules = [{"kind": "enrollment", "value": _ENROLLMENT[group["student"]]}]
-        if prefix:
-            # "재학생 또는 휴학생 중 …" leaves the scope of "중" unspecified.
-            if re.search(r"(?:또는|혹은|및|그리고|\bOR|\bAND)$", prefix, re.I):
-                return unknown
-            prefix = re.sub(r"(이상|이하)이며\s+", r"\1 및 ", prefix)
-            period = re.match(_ACADEMIC_CONTEXT, prefix)
-            if period:
-                prefix = re.sub(
-                    r"(\s및\s+)(?=\d{1,3}\s*학점)",
-                    lambda m: m[1] + period["period"] + " ",
-                    prefix,
-                )
-            rules.append(_parse_rule(prefix, depth + 1))
-        return conjunction([*rules, _parse_rule(group["tail"], depth + 1)])
+    group = _STUDENT_GROUP.fullmatch(text)
+    group_depth = None
+    prefix_alternative = False
     parts, operators, opened = [], set(), 0
     cursor, start, first_close = 0, 0, None
     while cursor < len(text):
+        if group and cursor == group.start("student"):
+            group_depth = opened
         char = text[cursor]
         if char == "(":
             opened += 1
@@ -357,11 +354,40 @@ def _parse_rule(value: str, depth: int) -> dict:
         elif not opened and char.isspace() and (match := _CONNECTOR.match(text, cursor)):
             parts.append(text[start:cursor].strip())
             word = match.group().strip().casefold()
-            operators.add("any" if word in {"또는", "혹은", "or"} else "all")
+            operator = "any" if word in {"또는", "혹은", "or"} else "all"
+            operators.add(operator)
+            if group and cursor < group.start("student") and operator == "any":
+                prefix_alternative = True
             cursor = start = match.end()
             continue
         cursor += 1
-    if opened or len(operators) > 1 or len(parts) >= 8:
+    if opened or len(parts) >= 8:
+        return unknown
+    if group and group_depth == 0:
+        # The scope of an unbracketed alternative before "students among" is ambiguous.
+        # A group inside parentheses is parsed only when its outer expression recurses.
+        if prefix_alternative:
+            return unknown
+        head = text[: group.end("student")]
+        subject = _condition(head)
+        if subject.get("kind") != "unparsed":
+            return conjunction([subject, _parse_rule(group["tail"], depth + 1)])
+        prefix = group["prefix"] or ""
+        if re.search(r"(?:또는|혹은|및|그리고|\bOR|\bAND)$", prefix, re.I):
+            return unknown
+        period = re.match(_ACADEMIC_CONTEXT, prefix)
+        if period:
+            prefix = re.sub(
+                r"(\s및\s+)(?=\d{1,3}\s*학점)", lambda m: m[1] + period["period"] + " ", prefix
+            )
+        return conjunction(
+            [
+                {"kind": "enrollment", "value": _ENROLLMENT[group["student"]]},
+                _parse_rule(prefix, depth + 1),
+                _parse_rule(group["tail"], depth + 1),
+            ]
+        )
+    if len(operators) > 1:
         return unknown
     exclusion = re.fullmatch(r"(.+?)(?:은|는)?\s+(?:제외|지원\s*불가)", text)
     if exclusion:
@@ -402,7 +428,12 @@ def application_tracks(evidence: dict) -> list[dict]:
             continue
         label = data.get("scope")
         kind = data.get("field")
-        if not isinstance(label, str) or not isinstance(kind, str) or "value" not in data:
+        if (
+            not isinstance(label, str)
+            or not isinstance(kind, str)
+            or "value" not in data
+            or name != scoped_field(label, kind)
+        ):
             continue
         verified_field = field | {"value": data["value"], "precision": data.get("precision")}
         tracks.setdefault(label, {"label": label, "fields": {}})["fields"][kind] = verified_field
