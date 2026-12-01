@@ -4,6 +4,8 @@
 
 제품은 `5f521673f6cac8a7c589b3e29e54101fb37fbc8b`, 준비 작업의 기준 main은 `b08e187`이다. 실장비 담당자는 격리 설치와 공식 게시판 수집을, 정답 담당자는 장학금 20건의 독립 채점을 맡는다. 둘 다 같은 제품을 사용한다. [검증 순서와 대기 항목](verification/rc6-validation/README.md)
 
+검증 브랜치 `validation/rc6-frozen`의 `49175e9`에서 552개 중 550개가 통과했고 Linux 및 Windows 전용 2개를 생략했다. 116개 문서의 링크를 검사하고 새 Git 파일 41개의 민감정보 검사를 통과했다. [병합 전 검사 원본](verification/rc6-validation/integration-checks.json), [최종 병합 커밋과 원격 상태를 확인할 PR #11](https://github.com/jhchoi0309/Project-CHIRON/pull/11)
+
 ## rc6 문서 기반 자격 판정
 
 기준 main은 PR #9의 `e03d2e6`이며 개발 브랜치는 `develop/document-grounded-reasoning`이다. 고정 제품은 `5f52167`, 장비 및 실험 검증 커밋은 `b3d570d`다. [PR #10](https://github.com/jhchoi0309/Project-CHIRON/pull/10)에서 최종 병합 커밋을 확인할 수 있다. 개발 표본 36개와 새 52개 판정, rc5 DB의 정정 및 철회, Mac 회귀 시험을 마쳤다. 다음 단계는 팀원 독립 20건과 Windows, Ubuntu 실기다. [제품 및 검증 기록](verification/v030rc6/README.md)
