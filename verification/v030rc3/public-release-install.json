@@ -1,0 +1,100 @@
+{
+  "source_commit": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+  "archive_sha256": "93bfcefdf79612c9a6ea7e875a5d72dc29494fefdb296b88e20d4d9f68b8b820",
+  "version": "0.3.0rc3",
+  "architecture": "arm64",
+  "macos": "27.2.1",
+  "python": "3.14.7",
+  "model_turns": 0,
+  "scope": "L1 isolated CP314 user install; L2 installed stdio and packaged launchers; no vendor application",
+  "fresh_install_seconds": 15.415,
+  "public_only": true,
+  "installed_skills": [
+    "chiron-install",
+    "chiron-opportunities"
+  ],
+  "sdk_probe": {
+    "protocol_version": "2025-11-25",
+    "called_tools": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "initialized_sessions": 2,
+    "same_notice_after_reconnect": true,
+    "server_version": "0.3.0rc3",
+    "notice_verification": {
+      "opportunity_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "canonical_url_matches": true,
+      "title_evidence_matches_history": true,
+      "evidence_status": "UNVERIFIED",
+      "checked_live": false
+    }
+  },
+  "sdk_version": "1.30.0",
+  "packages": {
+    "openai": {
+      "level": "L2",
+      "server_version": "0.3.0rc3",
+      "tool_count": 7,
+      "synthetic_search_hit": true,
+      "evidence_checked": true,
+      "archive_matches_reviewed_source": true
+    },
+    "codex-marketplace": {
+      "level": "L2",
+      "server_version": "0.3.0rc3",
+      "tool_count": 7,
+      "synthetic_search_hit": true,
+      "evidence_checked": true,
+      "archive_matches_reviewed_source": true
+    },
+    "claude-code": {
+      "level": "L2",
+      "server_version": "0.3.0rc3",
+      "tool_count": 7,
+      "synthetic_search_hit": true,
+      "evidence_checked": true,
+      "archive_matches_reviewed_source": true
+    },
+    "claude-desktop": {
+      "level": "L2",
+      "server_version": "0.3.0rc3",
+      "tool_count": 7,
+      "synthetic_search_hit": true,
+      "evidence_checked": true,
+      "archive_matches_reviewed_source": true
+    },
+    "gemini": {
+      "level": "L2",
+      "server_version": "0.3.0rc3",
+      "tool_count": 7,
+      "synthetic_search_hit": true,
+      "evidence_checked": true,
+      "archive_matches_reviewed_source": true
+    },
+    "antigravity": {
+      "level": "L2",
+      "server_version": "0.3.0rc3",
+      "tool_count": 7,
+      "synthetic_search_hit": true,
+      "evidence_checked": true,
+      "archive_matches_reviewed_source": true
+    },
+    "installer-skill": {
+      "scope": "instruction_only",
+      "archive_matches_reviewed_source": true
+    }
+  },
+  "offline": true,
+  "checked_archives": 7,
+  "physical_os_install": 1,
+  "plugin_launchers_at_l2": 6,
+  "public_rows": 1,
+  "uninstall_preserved_data": true,
+  "product_commit": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9"
+}

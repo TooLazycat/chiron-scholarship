@@ -1,0 +1,21 @@
+{
+  "method": "account/rateLimits/read",
+  "native_login_status": "authenticated_via_chatgpt",
+  "mode": "temporary_SQLite_state",
+  "thread_started": false,
+  "model_turns": 0,
+  "rate_read": "BLOCKED",
+  "failure_stage": "initialize",
+  "source_class": "RuntimeError",
+  "schema": "chiron.native-model-preflight/1",
+  "observed_utc": "2026-12-01T13:19:19+00:00",
+  "client": "Codex CLI 0.171.0",
+  "host_usage_endpoint": "BLOCKED",
+  "host_usage_error_code": -32000,
+  "account_details_recorded": false,
+  "commercial_model_turns": 0,
+  "current_included_allowance": "UNVERIFIED",
+  "dedicated_model_session_profile": "NOT_AVAILABLE",
+  "official_usage_info": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
+  "official_rate_limit_rpc": "https://learn.chatgpt.com/docs/app-server"
+}

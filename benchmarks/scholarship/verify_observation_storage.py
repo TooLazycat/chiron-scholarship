@@ -5,24 +5,33 @@ import asyncio
 import hashlib
 import json
 import os
+import platform
+import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-
-from chiron.service import Chiron  # noqa: E402
 
 
-async def run(cases, directory):
+async def run(cases, directory, engine_root, metadata=None):
+    sys.path.insert(0, str(engine_root / "src"))
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
+
+    from chiron.service import Chiron
 
     references = {}
     items, details = [], []
     source_id = "inha-scholarship"
+    upstream = {r["id"]: r for r in metadata or []}
+    if metadata is not None and (
+        len(metadata) != len(upstream) or set(upstream) != {row["id"] for row in cases}
+    ):
+        raise ValueError("Metadata must describe the same unique development notices")
     for case in cases:
         title, separator, text = case["body"].partition("\n")
         if not separator or title != case["title"] or case["id"] in references:
@@ -36,7 +45,10 @@ async def run(cases, directory):
             "title": title,
         }
         items.append(item)
-        details.append({"notice": item | {"content": text}})
+        extra = upstream.get(case["id"], {})
+        if extra and any(extra.get(key) != value for key, value in item.items()):
+            raise ValueError("Structured provider metadata does not match the notice")
+        details.append({"notice": item | extra | {"content": text}})
     if not references or len(references) > 100 or len(set(references.values())) != len(references):
         raise ValueError("Use a bounded development panel with distinct official URLs")
     manifest = json.loads(
@@ -69,9 +81,18 @@ async def run(cases, directory):
     )
     server = StdioServerParameters(
         command=sys.executable,
-        args=[str(ROOT / "run_chiron.py"), "--data-dir", str(directory), "mcp", "--collection"],
+        args=[
+            str(engine_root / "run_chiron.py"),
+            "--data-dir",
+            str(directory),
+            "mcp",
+            "--collection",
+        ],
     )
-    counts = Counter()
+    counts = {}
+    conflicts = []
+    calendar = []
+    external_ids = {url: key for key, url in references.items()}
     with open(os.devnull, "w") as errlog:
         async with (
             stdio_client(server, errlog=errlog) as channels,
@@ -102,33 +123,86 @@ async def run(cases, directory):
                         if ev is not None and ev["status"] != "UNVERIFIED":
                             raise ValueError("Missing field marked as confirmed")
                         continue
-                    if (
-                        ev["status"] != "PARTIAL"
-                        or not ev.get("content_sha256")
+                    if not ev.get("observed_at") or ev.get("url") != row["official_url"]:
+                        raise ValueError("Missing source or observation time")
+                    excerpt = ev["method"].startswith("legacy-inha-numbered-text-excerpt")
+                    if excerpt and (
+                        not ev.get("content_sha256")
                         or not ev.get("quote")
-                        or not ev.get("observed_at")
-                        or ev.get("url") != row["official_url"]
-                        or not ev["method"].startswith("legacy-inha-numbered-text-excerpt")
+                        or ev["status"] == "VERIFIED"
                     ):
-                        raise ValueError(f"Unbound or overclaimed {key} evidence")
-                    counts[key] += 1
+                        raise ValueError("Unbound or overclaimed transcript evidence")
+                    if metadata is None and (not excerpt or ev["status"] != "PARTIAL"):
+                        raise ValueError("Unexpected provider data in body-only replay")
+                    counts.setdefault(key, Counter())[ev["status"]] += 1
+                    if key in {"starts_at", "deadline_at"}:
+                        calendar.append(
+                            {
+                                "id": external_ids[row["official_url"]],
+                                "field": key,
+                                "value": ev["value"],
+                                "precision": ev["precision"],
+                                "status": ev["status"],
+                            }
+                        )
+                    if ev["status"] == "CONFLICT":
+                        # Only public IDs and calendar values leave this process.
+                        alternate = fields.get(key + "_alternative_2")
+                        if alternate and not (
+                            alternate.get("quote") and alternate.get("content_sha256")
+                        ):
+                            raise ValueError("Unbound conflicting excerpt")
+                        conflicts.append(
+                            {
+                                "id": external_ids[row["official_url"]],
+                                "field": key,
+                                "primary": ev["value"],
+                                "alternative": (alternate or {}).get("value"),
+                            }
+                        )
             return {
                 "public_tools_listed": len(tools),
                 "public_records_found": len(rows),
                 "sqlite_matches_stdio_evidence": len(rows),
-                "partial_fields_returned": dict(counts),
+                "fields_by_status": counts,
+                "calendar_conflicts": conflicts,
+                "calendar_observations": calendar,
             }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--engine-root", type=Path, default=ROOT)
+    parser.add_argument(
+        "--date-metadata", type=Path, help="Matching redacted provider date metadata"
+    )
     args = parser.parse_args()
+    start = time.monotonic()
+    engine_root = args.engine_root.resolve()
+    metadata = args.date_metadata.read_bytes() if args.date_metadata else None
     data = args.input.read_bytes()
     # Holds only public, pre-redacted captures. This command never opens an existing CHIRON DB.
     cases = json.loads(data)["cases"]
     with tempfile.TemporaryDirectory() as directory:
-        result = asyncio.run(run(cases, Path(directory)))
+        result = asyncio.run(
+            run(cases, Path(directory), engine_root, json.loads(metadata) if metadata else None)
+        )
+    result.update(
+        engine_revision=subprocess.check_output(
+            ["git", "-C", str(engine_root), "rev-parse", "HEAD"], text=True
+        ).strip(),
+        script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        elapsed_seconds=round(time.monotonic() - start, 6),
+        recorded_at_utc=datetime.now(UTC).isoformat(),
+        os=platform.system(),
+        python=platform.python_version(),
+        mode="fixture",
+        model_calls=0,
+        model_cost_usd=0,
+    )
+    if metadata:
+        result["metadata_sha256"] = hashlib.sha256(metadata).hexdigest()
     print(json.dumps({"input_sha256": hashlib.sha256(data).hexdigest(), **result}, indent=2))
 
 

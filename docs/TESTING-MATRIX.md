@@ -1,6 +1,10 @@
 # 운영체제와 AI 클라이언트 검증
 
-현재 v0.3.0rc2의 새 설치와 SDK 결과는 [후보 검증](RELEASE-0.3.0rc2.md)에 기록합니다. v0.3.0rc1의 M1 결과에서는 L1과 L2 통과, 실제 Codex L3 1/9, 모델 L4 0/9였습니다. Claude Desktop과 Google Antigravity는 이 세 CLI 분모와 별개로 [앱별 연결 범위](NATIVE-AI-CONNECTION.md)에서 추적합니다. [rc1 9개 조합 JSON](../verification/v030rc1/client-matrix.json)
+v0.3.0rc3 제품 커밋 `4d47b02`의 MacBook Air M1에서 공개 공고 218개를 복원하고 Codex CLI 0.171.0이 공개 도구 7개를 모두 호출했습니다. 실제 클라이언트 호출(L3)은 1/9, 자연어 모델 검증(L4)은 0/9입니다. Mac의 Claude Code와 Gemini CLI는 실행 파일을 찾지 못했습니다. Windows와 Ubuntu 결과는 아직 없습니다. [rc3 9개 조합](../verification/v030rc3/client-matrix.json), [Mac 장비 결과](../verification/v030rc3/mac-device.json), [Codex 영수증](../verification/v030rc3/codex.json)
+
+추가 제품인 Antigravity CLI 1.4.12는 비어 있는 Mac 임시 프로필에서 서버를 등록하고 재시작한 뒤 실제 stdio로 도구 7개를 열람했습니다. 로그인 화면까지 진행했고 도구 호출 영수증은 0건입니다. 설정 조회, 도구 열람, 실제 호출을 구분해 기록했습니다. [Antigravity 측정](../verification/v030rc3/antigravity-registration.json)
+
+v0.3.0rc2의 새 설치와 SDK 결과는 [rc2 검증](RELEASE-0.3.0rc2.md)에 있습니다. v0.3.0rc1에서는 M1의 L1과 L2, 실제 Codex L3 1/9, 모델 L4 0/9를 기록했습니다. [rc1 9개 조합](../verification/v030rc1/client-matrix.json), [앱별 연결 범위](NATIVE-AI-CONNECTION.md)
 
 ## v0.2.2rc2의 고정 장비 결과
 

@@ -107,3 +107,7 @@ python benchmarks/scholarship/title_retrieval.py --engine-root . --repetitions 2
 ```sh
 python benchmarks/scholarship/verify_observation_storage.py --input <local-dir>/input.json
 ```
+
+최종 제품 커밋에서 [본문 재생과 원래 MCP 날짜 필드를 함께 넣은 결과](../../verification/v030rc3/scholarship/product/inha-connector.replay.json)도 기록했습니다. 원래 MCP가 46131번 공고의 11월 5일 접수 시작을 마감일로 전달했습니다. 본문에는 접수가 11월 18일 24시에 끝난다고 적혀 있습니다. rc3는 서로 다른 두 값을 보존하고 이 공고의 접수 기간을 충돌로 표시합니다. 조회한 11건 모두 SQLite의 근거와 MCP 응답이 일치했습니다. 같은 검증에 원래 MCP의 날짜 필드를 포함하려면 `verify_observation_storage.py`에 `--date-metadata <local-date-metadata.json>`를 추가하세요.
+
+[최종 제품의 합성 개발 자료](../../verification/v030rc3/scholarship/product/development.synthetic.comparison.json)와 [적격 누락 보충 자료](../../verification/v030rc3/scholarship/product/recall-v1.synthetic.comparison.json)는 같은 입력을 제품 커밋에 다시 적용한 결과입니다.

@@ -1,0 +1,263 @@
+{
+  "schema": "chiron.scholarship-comparison/1",
+  "experiment_id": "recall-v1.synthetic-product-rc3",
+  "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+  "recorded_model_controls_equal": {},
+  "arms": {
+    "rc2": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:21:34.826988+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+      "engine_source_sha256": "9b6bc4fcea9caaae554b389a3d30f4e51be8b74828a96bfab30cf9c28f155e13",
+      "prediction_sha256": "b85d4e9e48836440e3558563b6d2578717ee59673e28244d516bfd5154dbaf69",
+      "elapsed_replay_seconds": 0.005969,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 1,
+              "denominator": 3,
+              "ratio": 0.3333333333333333
+            },
+            "eligible_missed": {
+              "numerator": 1,
+              "denominator": 1,
+              "ratio": 1.0
+            },
+            "unknown_returned": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 1,
+        "fields": {
+          "eligibility": {
+            "applicable": 1,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          }
+        },
+        "eligibility": {
+          "cases": 3,
+          "correct": 1,
+          "false_eligible": 0,
+          "eligible_expected": 1,
+          "eligible_missed": 1
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 0,
+              "quote_nested_same_location": 1
+            }
+          },
+          "decisions": {
+            "unknown_expected": 1,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 1,
+            "unknown_returned": 3,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "10a0e01621c211a365876efcfc6bde885e500abb592ced531b63e4435e7474b0",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "rules": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:21:35.066627+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+      "engine_source_sha256": "a3ddc4fc21bb7ae7faf88b39a528f4b5b33676769e4d02e4e23d89157349ccd6",
+      "prediction_sha256": "6820d30c6ba577e9c3bc246e41fdd2e2eca761504f4162084556ccb7777ee6d5",
+      "elapsed_replay_seconds": 0.007218,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            },
+            "unknown_returned": {
+              "numerator": 1,
+              "denominator": 3,
+              "ratio": 0.3333333333333333
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 1,
+        "fields": {
+          "eligibility": {
+            "applicable": 1,
+            "returned": 1,
+            "correct": 1,
+            "applicable_returned": 1,
+            "matching_evidence": 1
+          }
+        },
+        "eligibility": {
+          "cases": 3,
+          "correct": 3,
+          "false_eligible": 0,
+          "eligible_expected": 1,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 1,
+              "quote_nested_same_location": 1
+            }
+          },
+          "decisions": {
+            "unknown_expected": 1,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 1,
+            "unknown_returned": 1,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "10a0e01621c211a365876efcfc6bde885e500abb592ced531b63e4435e7474b0",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "llm": {
+      "status": "NOT_TESTED"
+    },
+    "hybrid": {
+      "status": "NOT_TESTED"
+    }
+  },
+  "scope_note": "Previously seen synthetic development regression on the fixed product source. Original first measurements and post-fix working tree runs are retained separately."
+}

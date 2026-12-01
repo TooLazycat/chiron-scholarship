@@ -1,6 +1,10 @@
 # 자연어 도구 선택과 답변 검증
 
-v0.2.2rc2와 v0.3.0rc1에서 실제 Codex CLI의 공개 도구 호출(L3)을 확인했다. 모델이 한국어 요청을 받아 스스로 도구를 고르는 L4는 9개 조합 중 실행한 곳이 없다. 다음 모델 시험은 [클라이언트별 재현 절차](CLIENT-VERIFICATION.md)를 따르며, 전체 질문은 아래에 둔다.
+v0.3.0rc3 제품 커밋 `4d47b02`에서 Mac용 Codex가 자신의 MCP 클라이언트로 7개 도구를 모두 호출했습니다. 같은 커밋의 장학금 시연은 합성 공고 5건과 개인 프로필로 구성했고, 사전에 정한 6개 과업을 모두 통과했습니다. 대화 모델이 도구를 고른 실측은 9개 조합 중 0개입니다. [Codex 도구 호출](../verification/v030rc3/codex.json), [장학금 도구 시연](../verification/v030rc3/scholarship-protocol.json)
+
+Antigravity CLI는 실제 서버에서 도구 7개를 읽은 뒤 로그인 화면에 도달했습니다. 현재 버전의 `agy mcp`는 등록·제거·목록·활성·비활성 명령을 제공합니다. 같은 기기의 Codex 기본 클라이언트는 ChatGPT 로그인을 확인했지만, 포함 사용량을 조회하는 앱 요청과 CLI의 읽기 전용 조회가 차단돼 상용 모델 호출은 보류했습니다. [Antigravity 영수증](../verification/v030rc3/antigravity-registration.json), [계정 정보 제외 진단](../verification/v030rc3/codex-model-preflight.json), [공식 사용량 설명](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans)
+
+기존 A~G 기준 시나리오는 추천 도구에 검색 모드 인자를 추가하면서 C 시나리오만 실패했습니다. 평가용 시계를 고정하는 어댑터가 새 인자를 받을 수 있도록 고친 뒤 같은 입력과 정답으로 7/7을 재현했습니다. [기준 시나리오 결과](../verification/v030rc3/reference-scenarios.json), [실제 클라이언트 재현 절차](CLIENT-VERIFICATION.md)
 
 2026년 12월 1일 M1에서 rc2 태그를 새로 설치하고 Codex CLI 0.171.0의 직접 호출을 다시 확인했습니다. 같은 기기의 Apple 기본 모델도 합성 질문 7개로 시험했습니다. 모델 상태 조회는 사용 가능으로 응답했지만 일곱 번 모두 첫 생성에서 오류가 나 도구 선택 0/7, 답변 0/7이었습니다. Apple 모델은 9개 상용 클라이언트 조합 밖의 추가 관측입니다. [Codex 실측](../verification/v030rc3/baseline-rc2-codex.json), [기기 모델 측정](../verification/v030rc3/baseline-rc2-on-device-model.json)
 

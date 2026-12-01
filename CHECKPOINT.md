@@ -46,3 +46,6 @@ python -m unittest discover -s tests -t .
 | 7 패키징 | 로컬 후보와 배포용 합성 표본, 정확한 제품 커밋을 사용하는 장비별 검증 |
 
 [버전별 증거와 검증 상태](verification/v030rc3/README.md)
+
+
+최종 로컬 제품은 `4d47b02`입니다. 새 설치에서 회귀 442개 통과, OS 전용 2개 생략, 실패 0개를 확인했습니다. 독립 정답 20건, 상용 모델 비교와 Windows 내장 HTTPS 검증은 재개할 작업입니다. [제품과 산출물](docs/RELEASE-0.3.0rc3.md)

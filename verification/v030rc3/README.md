@@ -23,3 +23,14 @@ DOCX로 만든 개발 사례에서는 A 유형 행의 ‘지원 자격’과 B �
 ## 독립성과 기기 범위
 
 모델 단독 및 하이브리드 모델의 실제 비교, 팀의 독립 장학금 정답 20건, Windows 및 Linux 실장비, 카카오 빌더 연결은 각각 별도 검증이 필요합니다. [제품별 Mac 환경](mac-client-preflight.json), [팀원용 평가 안내](../../benchmarks/scholarship/README.md), [알고리즘 명세](../../docs/modules/intelligence-engines.md)
+
+
+## 최종 제품 검증
+
+제품 커밋은 `4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9`입니다. Mac arm64에서 Python 3.12.16과 3.15.2로 각각 35개 코어 회귀 사례도 통과했습니다. [Python별 범위](core-python.json)
+
+실제 본문 재생에서 마감은 7/11, 정규화한 값은 7/7, 전체 문자열이 일치한 값은 3/7입니다. 지원 자격 부분 발췌는 10/11, 사전 선택 문장 포함은 10/10, 발췌 전체와 엄격 일치는 0/10입니다. 별도로 동일 공고 11개의 실제 구조화 날짜까지 포함해 저장하고 근거를 다시 읽었습니다. [최종 소스 재생과 충돌 측정](scholarship/product/inha-connector.replay.json), [직전 수정 단계의 측정](scholarship/inha-connector-post-fix-development.json)
+
+[배포 파일별 SHA-256과 재현 빌드](distribution.json), [공개 ZIP 내용 검사](public-release-content.json), [신규 설치](public-release-install.json), [기존 데이터 업데이트와 제거](public-release-update.json), [클라이언트 행렬](client-matrix.json), [실제 MCP 시연](scholarship-protocol.json)
+
+최종 444개 회귀 시험에서 442개가 통과했고 OS 전용 2개를 생략했습니다. 공고 식별 지문 218/218쌍, 실제 REST 3/3, stdio 7/7, Streamable HTTP 7/7을 확인했습니다. 실제 구조화 필드를 합친 11개 장학공지에서는 충돌 없는 마감 제공률 5/11 → 7/11, 반환한 값의 시간대 정규화 일치율 4/5 → 7/7입니다. 충돌 1건과 미반환 3건은 정확도 분모에서 제외하고 제공률 분모에 유지했습니다. [장비 실측](mac-device.json), [최종 소스의 합성 비교](scholarship/product/development.synthetic.comparison.json), [적격 누락 보충 사례](scholarship/product/recall-v1.synthetic.comparison.json)

@@ -1,0 +1,19 @@
+{
+  "schema": "chiron.reference-scenarios/1",
+  "product_commit": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+  "input_sha256": "e39b813068fb2c5cc1d1e695464825aa853a6bc4539d93bcbf022327e7cf54fa",
+  "provider": "scripted reference; no model",
+  "all_passed": 7,
+  "total": 7,
+  "completed_answers": 7,
+  "external_model_turns": 0,
+  "cases": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true,
+    "G": true
+  }
+}

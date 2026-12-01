@@ -1,0 +1,738 @@
+{
+  "schema": "chiron.scholarship-comparison/1",
+  "experiment_id": "inha-11-seen-post-fix-v1",
+  "input_sha256": "28591080213206bb4ee227edb20bd04075e9a99433656fdfc9a81a6bcfeb84be",
+  "recorded_model_controls_equal": {},
+  "arms": {
+    "rc2": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:17:25.533127+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "786be79b1367c3d517d82d70906b19e76d05ff3a",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+      "engine_source_sha256": "9b6bc4fcea9caaae554b389a3d30f4e51be8b74828a96bfab30cf9c28f155e13",
+      "prediction_sha256": "ae7d8d3d480daf7a804d55d7752988bef8d4af1f938c93aeb6bdb2de99eb7d7f",
+      "elapsed_replay_seconds": 0.024851,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "deadline_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 11,
+                "ratio": 0.09090909090909091
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "eligibility": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 11,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "starts_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 5,
+                "ratio": 0.2
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "documents": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "support_amount": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 5,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "support_purpose": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 3,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "overlap_policy": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "partition": "development",
+        "notice_count": 11,
+        "fields": {
+          "deadline_at": {
+            "applicable": 11,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "eligibility": {
+            "applicable": 11,
+            "returned": 0
+          },
+          "starts_at": {
+            "applicable": 5,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "documents": {
+            "applicable": 1,
+            "returned": 0
+          },
+          "support_amount": {
+            "applicable": 5,
+            "returned": 0
+          },
+          "support_purpose": {
+            "applicable": 3,
+            "returned": 0
+          },
+          "overlap_policy": {
+            "applicable": 1,
+            "returned": 0
+          }
+        },
+        "eligibility": {},
+        "diagnostics_rc3": {
+          "fields": {
+            "deadline_at": {
+              "normalized_correct": 1
+            },
+            "eligibility": {
+              "normalized_correct": 0
+            },
+            "starts_at": {
+              "normalized_correct": 1
+            },
+            "documents": {
+              "normalized_correct": 0
+            },
+            "support_amount": {
+              "normalized_correct": 0
+            },
+            "support_purpose": {
+              "normalized_correct": 0
+            },
+            "overlap_policy": {
+              "normalized_correct": 0
+            }
+          },
+          "decisions": {}
+        },
+        "input_sha256": "28591080213206bb4ee227edb20bd04075e9a99433656fdfc9a81a6bcfeb84be",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "a4b3ac97a9b9e71a216036ccfa5f12be933a6fc63a371fcf9c6c19fa502e7c2e",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "rules": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:17:25.857451+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "786be79b1367c3d517d82d70906b19e76d05ff3a",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "786be79b1367c3d517d82d70906b19e76d05ff3a",
+      "engine_source_sha256": "1f30df436a4fb6a230a1f03b17c43c7537c9a7d3e2a09a3e74d455ed5d68ecc9",
+      "prediction_sha256": "615d39f806b1e53c481f492e529fb571ba5cd473014f3e8c8c24929d3fbba44f",
+      "elapsed_replay_seconds": 0.026136,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "deadline_at": {
+              "coverage": {
+                "numerator": 7,
+                "denominator": 11,
+                "ratio": 0.6363636363636364
+              },
+              "exact_accuracy": {
+                "numerator": 3,
+                "denominator": 7,
+                "ratio": 0.42857142857142855
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 7,
+                "ratio": 0.0
+              }
+            },
+            "eligibility": {
+              "coverage": {
+                "numerator": 10,
+                "denominator": 11,
+                "ratio": 0.9090909090909091
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 10,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 10,
+                "ratio": 0.0
+              }
+            },
+            "starts_at": {
+              "coverage": {
+                "numerator": 5,
+                "denominator": 5,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 4,
+                "denominator": 5,
+                "ratio": 0.8
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 5,
+                "ratio": 0.0
+              }
+            },
+            "documents": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "support_amount": {
+              "coverage": {
+                "numerator": 2,
+                "denominator": 5,
+                "ratio": 0.4
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              }
+            },
+            "support_purpose": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 3,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "overlap_policy": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "partition": "development",
+        "notice_count": 11,
+        "fields": {
+          "deadline_at": {
+            "applicable": 11,
+            "returned": 7,
+            "correct": 3,
+            "applicable_returned": 7,
+            "matching_evidence": 0
+          },
+          "eligibility": {
+            "applicable": 11,
+            "returned": 10,
+            "correct": 0,
+            "applicable_returned": 10,
+            "matching_evidence": 0
+          },
+          "starts_at": {
+            "applicable": 5,
+            "returned": 5,
+            "correct": 4,
+            "applicable_returned": 5,
+            "matching_evidence": 0
+          },
+          "documents": {
+            "applicable": 1,
+            "returned": 0
+          },
+          "support_amount": {
+            "applicable": 5,
+            "returned": 2,
+            "correct": 0,
+            "applicable_returned": 2,
+            "matching_evidence": 0
+          },
+          "support_purpose": {
+            "applicable": 3,
+            "returned": 0
+          },
+          "overlap_policy": {
+            "applicable": 1,
+            "returned": 0
+          }
+        },
+        "eligibility": {},
+        "diagnostics_rc3": {
+          "fields": {
+            "deadline_at": {
+              "normalized_correct": 7
+            },
+            "eligibility": {
+              "normalized_correct": 0
+            },
+            "starts_at": {
+              "normalized_correct": 5
+            },
+            "documents": {
+              "normalized_correct": 0
+            },
+            "support_amount": {
+              "normalized_correct": 0
+            },
+            "support_purpose": {
+              "normalized_correct": 0
+            },
+            "overlap_policy": {
+              "normalized_correct": 0
+            }
+          },
+          "decisions": {}
+        },
+        "input_sha256": "28591080213206bb4ee227edb20bd04075e9a99433656fdfc9a81a6bcfeb84be",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "a4b3ac97a9b9e71a216036ccfa5f12be933a6fc63a371fcf9c6c19fa502e7c2e",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "llm": {
+      "status": "NOT_TESTED"
+    },
+    "hybrid": {
+      "status": "NOT_TESTED"
+    }
+  },
+  "observed_scope": {
+    "run_stage": "post-fix development regression on the previously inspected notices",
+    "initial_comparison_sha256": "888a0a5f066ce41b7c03a2adfc861dad59e42bd26ac6425dde473dcf4e832433",
+    "origin": "Inha Public Notice MCP detail, developer-reviewed official fields, contact-redacted",
+    "representation": "Separate connector title prepended to unchanged connector plain-text paragraph",
+    "independent": false,
+    "direct_chiron_https": false,
+    "synthetic_profiles": 0,
+    "fields_predeclared": 37,
+    "notices": 11,
+    "attachment_bytes_available": false,
+    "reference_scope": "37 preselected answer fields from the same 11 notices; unlabelled fields were not counted as absent. No case includes a gold eligibility decision.",
+    "evidence_alignment": "Comparison retains exact gold fields and section locators. New normalized-character offsets describe the connector transcript. Returning a whole bounded qualification section can contain the narrow gold quote without constituting a complete parsed qualification rule.",
+    "same_notice_source_span_checks": {
+      "deadline_at": 7,
+      "eligibility": 10,
+      "starts_at": 5,
+      "support_amount": 2
+    },
+    "gold_quote_substring_in_source_span": {
+      "deadline_at": 6,
+      "eligibility": 10,
+      "starts_at": 4,
+      "support_amount": 2
+    },
+    "spot_checked": [
+      {
+        "id": "inha-scholarship:46243",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46229",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "starts_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46194",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "starts_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46184",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "starts_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "support_amount": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46174",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46173",
+        "fields": {
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46166",
+        "fields": {}
+      },
+      {
+        "id": "inha-scholarship:46131",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "starts_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46112",
+        "fields": {
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46108",
+        "fields": {
+          "deadline_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": false
+          },
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "starts_at": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": false
+          }
+        }
+      },
+      {
+        "id": "inha-scholarship:46077",
+        "fields": {
+          "eligibility": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          },
+          "support_amount": {
+            "source_span_verified": true,
+            "contains_reference_excerpt": true
+          }
+        }
+      }
+    ],
+    "deadline_limits": {
+      "short_year_and_no_authoritative_century": 3,
+      "no_matching_bounded_numbered_outline": 1
+    },
+    "manual_calendar_checks": [
+      "46131 explicitly closes at 24:00; the normalized instant is 00:00 the next local day.",
+      "46108 lists the same dates twice using different source wording. The selected application deadline section agrees with the preselected schedule by date; these two literal schedule strings differ."
+    ],
+    "storage_and_mcp": {
+      "input_sha256": "28591080213206bb4ee227edb20bd04075e9a99433656fdfc9a81a6bcfeb84be",
+      "public_tools_listed": 7,
+      "public_records_found": 11,
+      "sqlite_matches_stdio_evidence": 11,
+      "partial_fields_returned": {
+        "deadline_at": 7,
+        "starts_at": 5,
+        "eligibility": 10,
+        "support_amount": 2
+      },
+      "mode": "fixture",
+      "legacy_envelope": "redacted connector title, public URL and body reassembled in the captured provider shape, prior structured dates omitted to isolate missing-field fallback",
+      "measurement_script": "benchmarks/scholarship/verify_observation_storage.py",
+      "script_sha256": "ed8d32b6eb75e9050a17558914e35462569ffc022350c8e90a2a4acf48d08a6d"
+    }
+  }
+}
