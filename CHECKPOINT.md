@@ -2,7 +2,7 @@
 
 ## rc6 문서 기반 자격 판정
 
-기준 main은 PR #9의 `e03d2e6`이며 개발 브랜치는 `develop/document-grounded-reasoning`이다. 이전 후보와 새 후보에서 번호형 선택 목록과 정정 후 철회를 비교한다. [제품 및 검증 기록](verification/v030rc6/README.md)
+기준 main은 PR #9의 `e03d2e6`이며 개발 브랜치는 `develop/document-grounded-reasoning`이다. 고정 제품은 `5f52167`이다. 개발 표본 36개와 새 52개 판정, rc5 DB의 정정 및 철회, Mac 회귀 시험을 마쳤다. 다음 단계는 팀원 독립 20건과 Windows, Ubuntu 실기다. [제품 및 검증 기록](verification/v030rc6/README.md)
 
 ## rc5 자격 판단과 추천
 

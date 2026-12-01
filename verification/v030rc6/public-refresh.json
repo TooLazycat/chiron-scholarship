@@ -1,0 +1,57 @@
+{
+  "product_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "archive_sha256": "97852f3d82d4cb478012ead9722793dae440085055a6bffd862988219817fb48",
+  "execution": "installed release ZIP via scripts/install.py refresh-public on native Mac",
+  "elapsed_seconds": 0.66,
+  "command_exit": 1,
+  "source_id": "snu-sees-notices",
+  "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+  "transport": "direct_https",
+  "observed_at": "2026-12-01T15:49:01.333104+00:00",
+  "status": "UNVERIFIED",
+  "ok": false,
+  "records_observed": 0,
+  "diagnostics": {
+    "pages_attempted": 1,
+    "pages_parsed": 0,
+    "listing_pages": [],
+    "listing_complete": false,
+    "items_seen": null,
+    "unique_records": 0,
+    "duplicate_rows": 0,
+    "invalid_rows": 0,
+    "expected_total": null,
+    "details_attempted": 0,
+    "details_parsed": 0,
+    "detail_ok_urls": [],
+    "details_unattempted": 0,
+    "attachments_discovered": 0,
+    "attachments_unattempted": 0,
+    "attachments_attempted": 0,
+    "attachments_parsed": 0,
+    "failures": [
+      {
+        "stage": "listing",
+        "code": "ROBOTS_UNVERIFIED",
+        "resource": "513cb7690185618edf5d6a75",
+        "cause": "DNS_ERROR"
+      }
+    ],
+    "failure_code": "ROBOTS_UNVERIFIED",
+    "recovery_attempts": [],
+    "requests": 1,
+    "request_count_kind": "transport",
+    "scope": "html source listing (feed document when applicable), up to 1 pages",
+    "mode": "live",
+    "field_states": {
+      "deadline_at": {},
+      "eligibility": {},
+      "published_at": {}
+    },
+    "end_reason": "ROBOTS_UNVERIFIED"
+  },
+  "public_rows_before": 1,
+  "public_rows_after": 1,
+  "previous_notice_ids_and_urls_preserved": true,
+  "unchanged_synthetic_private_database": true
+}

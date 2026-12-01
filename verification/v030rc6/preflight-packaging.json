@@ -1,0 +1,30 @@
+{
+  "schema": "chiron.rc6-preflight/1",
+  "superseded_product_commit": "b5add66caf6c603bd44c51d6f1519c70dff6dff0",
+  "successor_product_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "environment": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "os_version": "27.2.1",
+    "os_matches": true,
+    "hardware_match": "MATCH",
+    "kind": "macos_native"
+  },
+  "failed_stage": "regression_suite",
+  "result": {
+    "status": "FAILED",
+    "ran": 540,
+    "passed": null,
+    "skipped": 2,
+    "failures": [
+      "tests.test_rc6_study.DocumentStudyTests.test_bound_request_and_proposal_projections",
+      "tests.test_rc6_study.DocumentStudyTests.test_pinned_public_packet_and_reference_files"
+    ],
+    "unexpected_skips": [],
+    "seconds": 59.194
+  },
+  "cause": "An isolated checkout lacked the frozen experiment request, model response, proposal and adjudication fixtures referenced by two tests.",
+  "correction": "Included the frozen study files in the successor commit and restarted packaging, regression, native-client and synthetic upgrade gates from that revision."
+}

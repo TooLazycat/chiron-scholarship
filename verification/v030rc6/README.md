@@ -18,3 +18,17 @@
 기존 제품이 작성한 갈대 공고 DB를 열고 같은 원문을 재수집한 뒤, 첫째 선택지를 재학생에서 졸업생으로 정정하고 마지막에는 필수 조건을 철회하는 시험이다. 공고 ID와 URL, 각 판본 수, 노드별 인용이 현재 문서에서 실제로 발견되는지, 세 사람의 판정을 차례로 대조한다. [검증 실행 코드](../../benchmarks/operational/requirement_revisions.py)
 
 일반 설치용 공개 사전 릴리스는 rc2다. 이 후보와 동일한 제품의 독립 평가 및 Windows, Ubuntu 실기를 다음 검증 단위로 둔다. [장비별 실행 안내](../../docs/DEVICE-VERIFICATION.md)
+
+## 고정 제품과 평가
+
+제품은 `5f521673f6cac8a7c589b3e29e54101fb37fbc8b`이다. 같은 과거 DB와 합성 프로필을 이용한 정정 시험 5단계가 통과했다. rc5와 rc6의 실제 MCP 판정은 작업별 4개 독립 stdio 세션, 각각 36건의 자격 조회로 측정했다. [rc5 판정](rc5-stdio.json), [rc6 판정](rc6-stdio.json), [정정 및 철회](revisions.json)
+
+새 개발 표본 52건에서 판정 일치 수는 rc5 규칙 24건, rc6 규칙 30건, 실제 모델 단독 46건, rc6 하이브리드 30건이다. 공식 원문에서 단독 모델이 확인하지 못한 조건을 충족으로 간주한 사례와 모델 보완 후에도 제품이 판단을 유보한 사례를 모두 보존한다. [네 방식 비교와 분모](experiment/README.md), [고정 신규 표본의 채점 결과](experiment/comparison.json), [기존 표본 채점](experiment/original.comparison.json)
+
+첫 패키징 커밋 `b5add66`에서는 새 체크아웃에 모델 응답 원본이 빠져 출처 대조 시험 2개가 실패했다. 동결한 원본을 추가로 포함시켜 최종 제품 커밋 `5f52167`을 만들었다. 두 커밋의 제품 알고리즘 및 평가 코드는 동일하다. 최종 패키지와 실측은 후자의 커밋을 기준으로 한다.
+
+## 설치와 실장비 결과
+
+MacBook Air M1에서 최종 제품을 격리 설치하고 소스의 회귀 540개 중 538개 통과, 다른 OS 전용 2개 생략을 확인했다. QA 표본 218개의 ID와 URL 지문이 같았다. REST 세 경로, stdio와 Streamable HTTP 각각 7개 공개 도구가 응답했다. Mac Codex의 네이티브 RPC는 L3 통과, 네이티브 모델의 자연어 선택 L4는 미실행이다. [장비 기록](mac-device.json), [Codex 기록](codex.json)
+
+공개용과 QA용을 각각 두 번 빌드해 파일별 지문이 일치했다. Mac 공개 키트 신규 설치 10.85초, rc5에서 갱신 12.102초였다. 설치, 재설치, 복구, 제거를 거치며 합성 개인 데이터와 클라이언트 권한 등 34개 검사를 통과했다. Mac에서 서울대 게시판의 robots 정책 조회 중 DNS가 실패해 목록과 상세를 직접 읽은 수는 0건이었다. [파일별 SHA-256](distribution.json), [공개 패키지 검사](public-release-content.json), [신규 설치](public-release-install.json), [업데이트와 권한 보존](public-release-update.json), [HTTPS 조회](public-refresh.json), [첫 패키징의 실패 기록](preflight-packaging.json)
