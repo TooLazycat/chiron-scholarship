@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "scope": "fresh public GitHub default-branch discovery and official tagged ZIP installation in an isolated synthetic home; local Codex L3",
+  "start_utc": "2026-12-01T12:28:06+00:00",
+  "end_utc": "2026-12-01T12:32:38+00:00",
+  "elapsed_seconds": 272,
+  "repository": "https://github.com/jhchoi0309/Project-CHIRON",
+  "default_branch": "main",
+  "default_branch_head": "5b883617b1b8960fc362200073b5346092a6e7a6",
+  "release": {
+    "tag": "v0.3.0rc2",
+    "source_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+    "distribution": "public-synthetic",
+    "verified_files": 139,
+    "name": "project-chiron-v0.3.0rc2.zip",
+    "size_bytes": 9447723,
+    "sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+    "asset_digest_matched": true,
+    "fetch_mode": "anonymous HTTPS"
+  },
+  "platform": "macOS 27.2.1 arm64",
+  "python": "CPython 3.14.7",
+  "client": "Codex CLI 0.171.0",
+  "configuration": {
+    "client": "codex",
+    "scope": "user in synthetic HOME",
+    "auto_detection": "ambiguous under stripped test environment; documented explicit --client codex selected",
+    "config": "~/.codex/config.toml",
+    "data_dir": "~/Library/Application Support/CHIRON",
+    "runtime": "~/Library/Application Support/CHIRON-runtime",
+    "offline_install": true,
+    "collision": false,
+    "stdio_enabled": true
+  },
+  "installed_version": "0.3.0rc2",
+  "sdk_version": "1.30.0",
+  "doctor_ok": true,
+  "sdk": {
+    "ok": true,
+    "public_only": true,
+    "reconnected": true,
+    "stored_unique_opportunities": 1
+  },
+  "L3_native_codex": {
+    "first": {
+      "skill_paths": {
+        "chiron-install": ".agents/skills/chiron-install/SKILL.md",
+        "chiron-opportunities": ".agents/skills/chiron-opportunities/SKILL.md"
+      },
+      "public_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "calls": [
+        "search_opportunities",
+        "get_opportunity",
+        "get_opportunity_evidence"
+      ],
+      "methods": [
+        "initialize",
+        "skills/list",
+        "thread/start",
+        "mcpServerStatus/list",
+        "mcpServer/tool/call",
+        "mcpServer/tool/call",
+        "mcpServer/tool/call"
+      ],
+      "query": "장학",
+      "count": 1,
+      "record_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "title": "[합성 예시] 장학금 검색 연습",
+      "source_ids": [
+        "fixture:install"
+      ],
+      "canonical_url": "https://example.org/chiron/fixture/scholarship",
+      "official_url": null,
+      "evidence_url": "https://example.org/chiron/fixture/scholarship",
+      "evidence_observed_at": "2026-12-01T00:00:00+00:00",
+      "id_url_title_checks": true
+    },
+    "restart": {
+      "skill_paths": {
+        "chiron-install": ".agents/skills/chiron-install/SKILL.md",
+        "chiron-opportunities": ".agents/skills/chiron-opportunities/SKILL.md"
+      },
+      "public_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "calls": [
+        "search_opportunities",
+        "get_opportunity",
+        "get_opportunity_evidence"
+      ],
+      "methods": [
+        "initialize",
+        "skills/list",
+        "thread/start",
+        "mcpServerStatus/list",
+        "mcpServer/tool/call",
+        "mcpServer/tool/call",
+        "mcpServer/tool/call"
+      ],
+      "query": "장학",
+      "count": 1,
+      "record_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "title": "[합성 예시] 장학금 검색 연습",
+      "source_ids": [
+        "fixture:install"
+      ],
+      "canonical_url": "https://example.org/chiron/fixture/scholarship",
+      "official_url": null,
+      "evidence_url": "https://example.org/chiron/fixture/scholarship",
+      "evidence_observed_at": "2026-12-01T00:00:00+00:00",
+      "id_url_title_checks": true
+    }
+  },
+  "model_turns": 0,
+  "paid_requests": 0,
+  "limitations": [
+    "Isolated local Codex CLI on macOS ARM64 only; no real user configuration was modified.",
+    "Synthetic installation sample only; fixture timestamp is supplied by fixture.",
+    "No L4 model selection or live scholarship validation.",
+    "Initial unproxied Git attempt failed DNS in sandbox, then succeeded using the configured network proxy. The Python.org interpreter needed the system CA bundle SSL_CERT_FILE=/etc/ssl/cert.pem for TLS verification."
+  ]
+}

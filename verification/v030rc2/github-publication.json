@@ -1,0 +1,18 @@
+{
+  "schema": "chiron.github-publication/1",
+  "release_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2",
+  "release_id": 464739264,
+  "published_at": "2026-12-01T12:27:51Z",
+  "visibility": "public",
+  "prerelease": true,
+  "tag": "v0.3.0rc2",
+  "tag_source_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "product_pull_request": 5,
+  "product_merge_commit": "5b883617b1b8960fc362200073b5346092a6e7a6",
+  "evidence_before_publication": "06409c487cc71079bfb5a6d30eb8624274d950b4",
+  "downloaded_assets": 10,
+  "assets_matching_published_digests": 10,
+  "assets_byte_equal_to_reviewed_files": 10,
+  "public_zip_sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+  "checksums_file_sha256": "7682c2f437918ea74928d8d514480d84bf0c03d3dbdddf2f1e06d32690ff1790"
+}

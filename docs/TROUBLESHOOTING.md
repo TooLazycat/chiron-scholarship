@@ -25,3 +25,5 @@
 ## macOS에서 공식 HTTPS가 실패할 때
 
 `python benchmarks/operational/tls_environment.py`는 주소나 인증정보를 출력하지 않고 로컬 CA 개수, 호스트명 검증, 프록시 설정 여부를 알려 줍니다. `collector_trust_store_counts`를 봅니다. 설정한 `SSL_CERT_FILE`이나 `SSL_CERT_DIR`이 있다면 조직에서 받은 신뢰 파일 경로를 확인하세요. 이 진단은 외부 TLS 연결을 시도하지 않습니다. DNS, robots, 실제 상세와 첨부 결과는 [수집 검증](LIVE-COLLECTION.md)에 따로 기록합니다.
+
+GitHub 메타데이터 조회에서 인증서 검증이 실패하면 설치에 쓰는 Python이 해당 기기의 신뢰 인증서를 읽는지 확인하세요. 이번 Mac의 프록시 환경에서는 다운로드 명령 한 번에만 `SSL_CERT_FILE=/etc/ssl/cert.pem`을 지정해 시스템에 설치된 CA로 HTTPS를 검증했습니다. 다른 기기에서는 해당 운영체제나 조직이 관리하는 CA 경로를 사용하세요.

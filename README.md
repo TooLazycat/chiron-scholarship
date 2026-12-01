@@ -43,7 +43,7 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 
 ## 개발과 검증
 
-v0.3.0rc1에서 MacBook Air M1의 회귀 358개 중 356개가 통과했고 다른 OS 전용 2개를 건너뛰었습니다. Codex CLI 실제 호출은 대표 조합 9개 중 1개에서 확인했습니다. 실제 모델의 자연어 도구 선택과 독립 장학금 정답 20건 평가는 남아 있습니다. 설치 절차가 바뀐 rc2의 결과는 별도 보고서에서 확인하세요. [rc1 측정 원본](verification/v030rc1/README.md), [rc2 릴리스](docs/RELEASE-0.3.0rc2.md), [남은 검증](KNOWN_ISSUES.md)
+2026년 12월 1일 v0.3.0rc2를 GitHub 사전 릴리스로 게시했습니다. MacBook Air M1에서 회귀 시험 377개 중 375개가 통과했고, 나머지 2개는 Windows와 Linux 전용입니다. 실제 앱 호출은 9개 조합 중 macOS의 Codex CLI 한 곳에서 확인했습니다. 모델의 자연어 도구 선택과 독립 장학금 20건 평가는 남아 있습니다. [rc2 검증 결과](verification/v030rc2/README.md), [이전 후보 기록](verification/v030rc1/README.md), [남은 검증](KNOWN_ISSUES.md)
 
 핵심 엔진은 수집, 원문 근거, 자격 평가, 개인 메모리와 지원 준비를 담당합니다. 로컬 stdio와 선택형 HTTP 어댑터가 같은 기능을 호출합니다. 설치, 복구와 제거는 운영 코드에서 분리했습니다. [구조와 모듈 그림](ARCHITECTURE.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md), [개발자 온보딩](ONBOARDING.md), [기여 안내](CONTRIBUTING.md), [로드맵](ROADMAP.md)
 
