@@ -32,3 +32,5 @@ Mac arm64용 오프라인 의존성으로 공개 설치용과 내부 QA용을 �
 Mac에서는 설치한 키트로 서울대 공식 게시판 갱신을 1회 시도했다. robots 정책을 조회하는 과정에서 DNS 해석이 실패했다. 목록 파싱 0건, 상세 시도 0건이며 해당 게시판의 공고 수는 미확인이다. 이 결과는 Windows 데스크톱의 직접 수집 여부를 판정하지 않는다. [직접 HTTPS 실행 기록](public-refresh.json)
 
 MacBook Air M1의 고정 제품 회귀는 511개 중 509개 통과, Linux와 Windows 전용 2개 생략, 실패 0개였다. QA 표본의 ID와 URL 218쌍, 실제 REST 3경로, stdio와 Streamable HTTP 각각 7개 도구를 확인했다. 네이티브 Codex의 직접 호출은 L3 통과다. 이번 모델 배치는 Work 호스트 실험이며 네이티브 자연어 선택 L4는 미실행이다. [장비와 회귀](mac-device.json), [Codex 클라이언트](codex.json)
+
+제품은 `a803006`, 고정 소스의 실험과 장비 검증 기록은 `16cf64e`이다. 첫 통합 검사에서 회귀 511개, 문서 104개, 내부 링크 1,073개와 새 Git 객체 108개를 검사했다. 마지막 커밋과 main의 일치 여부는 [PR #9](https://github.com/jhchoi0309/Project-CHIRON/pull/9)에서 확인할 수 있다. [첫 통합 검사](integration-checks.json)
