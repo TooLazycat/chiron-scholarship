@@ -158,7 +158,7 @@ def fetch(directory, expected_sha=None):
         if path.is_symlink() or not path.is_file() or path.stat().st_size != size:
             raise ValueError("ZIP size or file type does not match the published asset")
         result = verify(path, expected_sha256=digest)
-        if result["distribution"] != "public-synthetic":
+        if result.get("distribution") != "public-synthetic":
             raise ValueError("Expected the public installation ZIP")
         if result["git_commit"] != commit:
             raise ValueError("The archive manifest differs from the tagged source commit")

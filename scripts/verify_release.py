@@ -50,7 +50,7 @@ def verify(path: Path, *, expected_sha256: str | None = None) -> dict:
         "git_commit": commit,
         "verified_files": len(files),
         "zip_sha256": archive_sha,
-        "distribution": manifest.get("distribution", "development"),
+        **({"distribution": manifest["distribution"]} if "distribution" in manifest else {}),
     }
 
 
