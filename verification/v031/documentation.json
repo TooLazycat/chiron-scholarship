@@ -1,10 +1,10 @@
 {
   "documents": 120,
-  "local_links": 1309,
+  "local_links": 1311,
   "installer_command_examples": 67,
   "example_script_paths": 91,
   "json_configuration_or_example_files": 23,
-  "external_links_inventory_only": 239,
+  "external_links_inventory_only": 241,
   "code_blocks": [
     {
       "language": "json",
