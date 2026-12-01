@@ -1,8 +1,8 @@
 {
   "input_sha256": "3eff2c55a455a5b52cbd393691ce6363a5b3235d9140dc9030992836dd31972d",
   "engine_source_sha256": "a7dad3faa432fc9a62c950284d8f492b5b569eeaa30f465a0a346a3d39a90b41",
-  "engine_checkout": "890f2d91930fc76fd5538ec34fa786fa869ae529",
-  "engine_uncommitted": true,
+  "engine_checkout": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "engine_uncommitted": false,
   "runtime": {
     "os": "Darwin",
     "os_version": "27.2.1",
@@ -11,11 +11,11 @@
     "sqlite": "3.50.4"
   },
   "clock": "2026-12-01T12:00:00+00:00",
-  "elapsed_seconds": 0.341223,
+  "elapsed_seconds": 0.100812,
   "local_wall_seconds": {
-    "extract_and_store": 0.238597,
-    "rules_and_profiles": 0.068222,
-    "review_and_reassess": 0.016658
+    "extract_and_store": 0.063621,
+    "rules_and_profiles": 0.023076,
+    "review_and_reassess": 0.007129
   },
   "rules_and_post_review": {
     "apricot": {

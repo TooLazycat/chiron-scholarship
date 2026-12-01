@@ -11,10 +11,10 @@
     "sqlite": "3.50.4"
   },
   "clock": "2026-12-01T12:00:00+00:00",
-  "elapsed_seconds": 0.084559,
+  "elapsed_seconds": 0.054335,
   "local_wall_seconds": {
-    "extract_and_store": 0.062771,
-    "rules_and_profiles": 0.010076,
+    "extract_and_store": 0.039277,
+    "rules_and_profiles": 0.007282,
     "review_and_reassess": 0.0
   },
   "rules_and_post_review": {

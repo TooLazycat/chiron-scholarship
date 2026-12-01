@@ -1,0 +1,18 @@
+{
+  "git_commit": "a8030068e379dba4885b11a1c6a3f74e0caa91e6",
+  "verified_files": 148,
+  "zip_sha256": "c3dfe07eb648f3f685f6d9e98396e79811cbed35a2ed05a582e71624b41742cc",
+  "distribution": "public-synthetic",
+  "public_projection_exact_git_files": 109,
+  "development_origin_markers": 66,
+  "development_origin_matches": 0,
+  "project_content_scan_scope": "project-owned text and nested CHIRON wheel/plugins; third-party wheel identity verified by lock and license presence, no guarantee against unknown secrets",
+  "wheel_sha256": "e685828e6926f34eb20e2a8b0103d59ad23caa47b40d87e5183bfe84189793a4",
+  "dependency_wheels": 30,
+  "supplier_license_present": 30,
+  "plugins": 7,
+  "observed_datasets": 0,
+  "project_data_files": 3,
+  "forbidden_project_path_secret_pattern_hits": 0,
+  "inspected_project_members_including_nested": 225
+}

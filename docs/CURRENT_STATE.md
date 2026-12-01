@@ -7,16 +7,20 @@
 |---|---|
 | 현재 소스 패키지 | `0.3.0rc5` |
 | 공개 배포 | [v0.3.0rc2](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2) |
-| 검증한 제품 | `0.3.0rc4`, `1069369ab65fe3def0ab51fe616a759306e65278` |
-| Mac 회귀 시험 | 471개 중 469개 통과, 2개 생략, 실패 0개 |
+| 검증한 제품 | `0.3.0rc5`, `a8030068e379dba4885b11a1c6a3f74e0caa91e6` |
+| Mac 회귀 시험 | 511개 중 509개 통과, 2개 생략, 실패 0개 |
 | 복원된 공고 | ID와 대표 URL 218쌍 |
 | 실제 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
 | 네이티브 Codex Mac | L3 PASSED, L4 NOT_TESTED |
 | 인하대 장학 개발 자료 (`0.3.0rc4` 재생) | 게시일 포함 마감 11/11, VERIFIED 3건, PARTIAL 8건. 본문만으로 7/11 |
 | M01~M17 명세 전체의 판정 | 부분 구현 17개 |
 
-[Mac 실측](../verification/v030rc4/mac-device.json), [Codex](../verification/v030rc4/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v030rc4/distribution.json)
+[Mac 실측](../verification/v030rc5/mac-device.json), [Codex](../verification/v030rc5/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v030rc5/distribution.json)
 <!-- chiron:verified-state:end -->
+
+## rc5 개발 후보
+
+장학금 판정은 공식 원문의 필수 조건을 모두 확인했는지 기록합니다. 판단을 유보하면 학생이 답할 질문과 공식 출처에서 더 확인할 항목을 구분합니다. 기존 합성 회귀와 별도로 준비한 새 개발 자료의 결과를 각각 기록했습니다. 팀원의 독립 평가 20건은 남아 있습니다. [판정 기준과 개발 결과](RELEASE-0.3.0rc5.md), [실험 기록](../verification/v030rc5/README.md)
 
 ## rc4 개발 후보
 
