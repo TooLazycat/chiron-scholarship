@@ -28,7 +28,7 @@ https://github.com/jhchoi0309/Project-CHIRON
 
 런타임 선택에는 `CHIRON_INSTALL_PYTHON`에 사용할 Python의 절대 경로를 지정할 수 있습니다. Python 3.12 이상이 없으면 사용자용 [Python 배포](https://www.python.org/downloads/)를 안내합니다. Node 런처가 필요한 플러그인에서는 호스트 제공 런타임을 확인한 뒤 필요한 경우 [Node.js 배포](https://nodejs.org/en/download)로 연결합니다. PowerShell 스크립트 사용이 제한된 장비는 위 Python 명령으로 실행할 수 있습니다.
 
-설치 뒤 `python scripts/install.py doctor`로 공개 DB와 stdio 연결을 점검합니다. 앱을 다시 열고 한글 '장학'으로 검색한 공고의 ID와 URL을 상세와 근거에서 대조하세요. 공개 키트에서는 `sample_mode=fixture`와 `official_url=null`을 확인합니다. example.org 주소는 시험에만 사용합니다. 실제 공고의 출처 URL과 관측 시각은 그 공식 기관의 원문과 함께 확인합니다. SDK의 호출, 앱이 수행한 직접 호출, 실제 모델이 선택한 도구를 따로 기록합니다. [사용 앱 검증](CLIENT-VERIFICATION.md)
+설치 뒤 `python scripts/install.py doctor`로 공개 DB와 stdio 연결을 점검합니다. 앱을 다시 열고 한글 '장학'으로 검색한 공고의 ID와 URL을 상세와 근거에서 대조하세요. 공개 키트의 공고 상세에서는 `source_ids`의 `fixture:install`과 `official_url=null`을 확인합니다. `sample_mode`는 초기화 결과에서 확인합니다. example.org 주소는 시험에만 사용합니다. 실제 공고의 출처 URL과 관측 시각은 그 공식 기관의 원문과 함께 확인합니다. SDK의 호출, 앱이 수행한 직접 호출, 실제 모델이 선택한 도구를 따로 기록합니다. [사용 앱 검증](CLIENT-VERIFICATION.md)
 
 ## 저장 위치와 자료 보존
 

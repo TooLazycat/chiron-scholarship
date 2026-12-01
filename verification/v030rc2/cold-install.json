@@ -1,0 +1,67 @@
+{
+  "source_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "installation_source": "staged exact local Git checkout, approved public release ZIP and trusted checksums",
+  "downloaded_from_github": false,
+  "user_prompt_languages_tested": [
+    "ko"
+  ],
+  "environment": "fresh synthetic macOS home, Python 3.14.7, Codex CLI 0.171.0",
+  "install_seconds": 9.05,
+  "skills_seconds": 0.07,
+  "doctor_seconds": 1.64,
+  "sdk_version": "1.30.0",
+  "actual_codex_sessions": 2,
+  "duration_seconds_including_reading_and_setup": 142,
+  "model_turn": false,
+  "public_zip_sha256": "0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+  "observations": {
+    "tested_at_utc": "2026-12-01T12:16:37.025974+00:00",
+    "first_and_restarted_client_match": true,
+    "run": {
+      "tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "skills": [
+        [
+          "chiron-install",
+          true
+        ],
+        [
+          "chiron-opportunities",
+          true
+        ]
+      ],
+      "keyword": "장학",
+      "count": 1,
+      "id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "title": "[합성 예시] 장학금 검색 연습",
+      "source_ids": [
+        "fixture:install"
+      ],
+      "evidence_status": "UNVERIFIED",
+      "evidence_method": "authored install fixture",
+      "sample_mode_in_mcp": false,
+      "official_url": null,
+      "evidence_url": "https://example.org/chiron/fixture/scholarship",
+      "evidence_matches": true,
+      "evidence_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+      "rpc": [
+        "initialize",
+        "skills/list",
+        "thread/start",
+        "mcpServerStatus/list",
+        "mcpServer/tool/call",
+        "mcpServer/tool/call",
+        "mcpServer/tool/call"
+      ]
+    },
+    "rpc_time_seconds": 0.73,
+    "model_turns": 0
+  }
+}
