@@ -28,6 +28,12 @@ py -3 scripts/install.py doctor
 
 MCP 등록 뒤에는 같은 앱에 스킬 두 개를 설치합니다. 예를 들어 Codex라면 `python3 scripts/install_skill.py install --client codex --scope user --yes`를 실행하세요. Windows에서는 `python3`을 `py -3`으로 바꾸고, 다른 앱에서는 MCP 설치 때 확인한 클라이언트 이름을 사용합니다. 이미 네이티브 플러그인을 설치한 앱은 패키지에 든 스킬을 사용합니다. Claude Desktop용 MCPB는 MCP 서버를 연결합니다. MCP stdio 프로세스 재접속은 AI 앱에서 모델이 도구를 선택했는지와 별도로 확인합니다. 공개 조회가 기본이며 개인 권한은 따로 선택합니다.
 
+## 공식 공고 받기
+
+설치를 마친 뒤 패키지 폴더에서 macOS와 Linux는 `sh install.sh refresh-public`, Windows는 `py -3 scripts/install.py refresh-public`을 실행하세요. 처음 설치할 때 지정한 `--prefix`가 있다면 갱신 때도 같은 값을 사용하세요. 서울대 지구환경과학부의 공식 공지 첫 페이지와 상세 최대 3건을 읽어 내 컴퓨터의 공개 DB에 저장합니다. `status`와 `diagnostics.failures`에서 확인 범위와 실패 원인을 볼 수 있습니다. AI에서 “서울대 지구환경과학부 장학 공고와 원문을 보여줘”라고 요청하세요.
+
+After installation, run the refresh command above from the extracted folder. It checks the official SNU department board on demand. Search the stored notices using `source_id="snu-sees-notices"`. The installation example remains available under `fixture:install`. [Collection and coverage](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/LIVE-COLLECTION.md)
+
 ## 자료와 권리
 
 현재 자료는 사용자 계정의 로컬 폴더에 저장합니다. 실행 중인 DB를 동기화 폴더에서 공유하지 마세요. 실제 대학 공고 원문, 팀 내부 검증 자료와 독립 평가 정답은 이 배포본에 들어 있지 않습니다. 직접 확보한 공고를 수집하는 절차는 [수집 안내](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/LIVE-COLLECTION.md)에 있습니다.

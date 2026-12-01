@@ -1,0 +1,201 @@
+{
+  "schema": "chiron.scholarship-comparison/1",
+  "input_sha256": "385130b3a74ad2d1d8c200649fce8b85147d0d57e748aae56d5691768cb3a914",
+  "recorded_model_controls_equal": {},
+  "arms": {
+    "rc2": {
+      "status": "MEASURED",
+      "engine_revision": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+      "engine_source_sha256": "9b6bc4fcea9caaae554b389a3d30f4e51be8b74828a96bfab30cf9c28f155e13",
+      "prediction_sha256": "6b9860255e669dc0df4b22d78f0087fe41f738593f9078c8549479a2216e6fc3",
+      "elapsed_replay_seconds": 0.00668,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "partition": "synthetic",
+        "notice_count": 3,
+        "fields": {
+          "eligibility": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "required_rule": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 1,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "deadline_at": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "hourly_wage": {
+            "applicable": 0,
+            "returned": 0
+          }
+        },
+        "eligibility": {
+          "cases": 9,
+          "correct": 8,
+          "false_eligible": 0,
+          "eligible_expected": 0,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3
+            },
+            "required_rule": {
+              "normalized_correct": 1,
+              "quote_nested_same_location": 3,
+              "complex_trees_expected": 2,
+              "complex_trees_correct": 1,
+              "logical_leaves_expected": 4,
+              "logical_leaves_returned": 4,
+              "logical_leaves_matching_path": 3
+            },
+            "deadline_at": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3
+            },
+            "hourly_wage": {
+              "not_applicable": 3,
+              "not_applicable_but_returned": 0
+            }
+          },
+          "decisions": {
+            "unknown_expected": 8,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 1,
+            "unknown_returned": 9,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "385130b3a74ad2d1d8c200649fce8b85147d0d57e748aae56d5691768cb3a914",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "394e6003e56609761ae4c4b59a26734c25327e8e2d676977dffefd7335d135da",
+        "scorer_sha256": {
+          "evaluate.py": "775c219a5ae5f43d8e286d18ccab9fb47adae422bcdd1aa0ac7a435b09c29932",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "rules": {
+      "status": "MEASURED",
+      "engine_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+      "engine_source_sha256": "9c06ba3bd1da984f16aab6f7b6c47afb7a0fb405513a12c75159fe144fecaf2e",
+      "prediction_sha256": "e06b7d38bd5ec3835a95f0b565cc4301d2dcd3cddb1ab5ee39c68fe0144ac8cf",
+      "elapsed_replay_seconds": 0.006228,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "partition": "synthetic",
+        "notice_count": 3,
+        "fields": {
+          "eligibility": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "required_rule": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "deadline_at": {
+            "applicable": 3,
+            "returned": 3,
+            "correct": 3,
+            "applicable_returned": 3,
+            "matching_evidence": 3
+          },
+          "hourly_wage": {
+            "applicable": 0,
+            "returned": 0
+          }
+        },
+        "eligibility": {
+          "cases": 9,
+          "correct": 9,
+          "false_eligible": 0,
+          "eligible_expected": 0,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3
+            },
+            "required_rule": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3,
+              "complex_trees_expected": 2,
+              "complex_trees_correct": 2,
+              "logical_leaves_expected": 4,
+              "logical_leaves_returned": 4,
+              "logical_leaves_matching_path": 4
+            },
+            "deadline_at": {
+              "normalized_correct": 3,
+              "quote_nested_same_location": 3
+            },
+            "hourly_wage": {
+              "not_applicable": 3,
+              "not_applicable_but_returned": 0
+            }
+          },
+          "decisions": {
+            "unknown_expected": 8,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 1,
+            "unknown_returned": 8,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "385130b3a74ad2d1d8c200649fce8b85147d0d57e748aae56d5691768cb3a914",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "394e6003e56609761ae4c4b59a26734c25327e8e2d676977dffefd7335d135da",
+        "scorer_sha256": {
+          "evaluate.py": "775c219a5ae5f43d8e286d18ccab9fb47adae422bcdd1aa0ac7a435b09c29932",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "llm": {
+      "status": "NOT_TESTED"
+    },
+    "hybrid": {
+      "status": "NOT_TESTED"
+    }
+  }
+}

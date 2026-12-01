@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-01T12:50:30+00:00",
+  "provider": "apple",
+  "os": "Darwin",
+  "os_version": "27.2.1",
+  "product": "Apple Foundation Models / SystemLanguageModel.default",
+  "reported_device_availability": "available",
+  "mode": "on_device_model",
+  "model_trials_with_tool_choice": 0,
+  "cases_with_answers": 0,
+  "cases_with_all_checks_passed": 0,
+  "case_count": 7,
+  "api_fee_usd": 0,
+  "external_api_calls_by_runner": 0,
+  "cases": [
+    {
+      "id": "A",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    },
+    {
+      "id": "B",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    },
+    {
+      "id": "C",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    },
+    {
+      "id": "D",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    },
+    {
+      "id": "E",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    },
+    {
+      "id": "F",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    },
+    {
+      "id": "G",
+      "attempts": 1,
+      "errors": [
+        "generation_error/FoundationModels.LanguageModelError/-1"
+      ],
+      "calls": 0,
+      "completed_answers": 0
+    }
+  ],
+  "runner_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "nine_vendor_matrix_member": false
+}

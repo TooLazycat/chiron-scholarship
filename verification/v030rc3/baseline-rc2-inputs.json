@@ -1,0 +1,20 @@
+{
+  "schema": "chiron.rc3-baseline-inputs/1",
+  "source_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "hash_algorithm": "sha256",
+  "hashes": {
+    "README.md": "c7e1195ce8d1ce7df2bdd9654d59890b8d726f89ab1be81318e220b8cc670399",
+    "inputs.example.json": "3c87f89201e2bf91c68f336650448ca3f02ab3c9a6e7cf95689ee4785c021278",
+    "gold.schema.json": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+    "gold.example.json": "67354b6657f60923125a8663633a4b83793d180734d3a8c99ae8e64fcd9c5313",
+    "official-observations.json": "bfdd74100a304e32e64132f6a305b1d6c0cadba2a12a011271295c50d17693a9",
+    "evaluate.py": "c35dedb329b1481ef0d0c6999ef34feaa192fced0af2a37304c83f2e81a33d0f"
+  },
+  "input_scope": "Tracked development examples, published development observations and benchmark code. Independent scholarship gold excluded.",
+  "identity_record_count": 218,
+  "sorted_id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+  "development_official_web_observations": 4,
+  "published_install_fixture_count": 1,
+  "published_fixture_count_source": "rc2 published manifest reviewed; device run used the 218-record QA wheel",
+  "independent_scholarship_evaluation": "NOT_TESTED"
+}

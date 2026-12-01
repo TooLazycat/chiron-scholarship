@@ -1,0 +1,3 @@
+{"protocol": "2025-11-25", "action": "catalog", "tool": null, "arguments": null, "is_error": false, "result_sha256": "be93ff80127f9206786799aeb8b1c025edf45e7116205f3834d2c66d0e7dd442"}
+{"protocol": "2025-11-25", "action": "call", "tool": "search_opportunities", "arguments": {"keyword": "근로", "mode": "scholarship", "limit": 10}, "is_error": false, "result_sha256": "95d280c680af86b2e2b4a4d27ababdf91528a36239b4dca5a567b800167e9048"}
+{"protocol": "2025-11-25", "action": "call", "tool": "get_opportunity_evidence", "arguments": {"opportunity_id": "0bcf4a8dd11b8845b48fb037f33b1f0a"}, "is_error": false, "result_sha256": "ddef63706e39c45f605b9a7b81bb46884a117abdb2dac092b85247431021f065"}

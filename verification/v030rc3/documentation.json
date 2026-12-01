@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "documents": 88,
+  "local_links": 837,
+  "external_links_inventory_only": 190,
+  "example_script_paths": 67,
+  "installer_command_examples": 56,
+  "json_configuration_or_example_files": 20,
+  "code_blocks": [
+    {
+      "language": "json",
+      "check": "syntax_checked",
+      "count": 4
+    },
+    {
+      "language": "mermaid",
+      "check": "display_only",
+      "count": 1
+    },
+    {
+      "language": "powershell",
+      "check": "interpreter_unavailable",
+      "count": 8
+    },
+    {
+      "language": "python",
+      "check": "syntax_checked",
+      "count": 1
+    },
+    {
+      "language": "sh",
+      "check": "syntax_checked",
+      "count": 79
+    },
+    {
+      "language": "shell",
+      "check": "syntax_checked",
+      "count": 2
+    },
+    {
+      "language": "text",
+      "check": "display_only",
+      "count": 6
+    }
+  ],
+  "errors": []
+}

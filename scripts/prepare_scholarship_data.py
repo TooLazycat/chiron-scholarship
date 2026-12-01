@@ -5,7 +5,10 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
+import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -19,13 +22,21 @@ from chiron.core import (  # noqa: E402
     Record,
     Scan,
     Source,
+    canonical_url,
     digest,
     json_text,
+    public_url,
 )
 from chiron.financial_opportunities import SCHOLARSHIP_CATEGORIES  # noqa: E402
 from chiron.service import Chiron  # noqa: E402
 
 OBSERVATIONS = ROOT / "benchmarks" / "scholarship" / "official-observations.json"
+DEVELOPMENT = OBSERVATIONS.with_name("development-observations.rc3.json")
+REPRESENTATIONS = {
+    "inha_mcp_detail": "mcp_notice_content_utf8",
+    "official_web_detail": "retrieved_display_lines_utf8_v1",
+}
+WINDOWS = {"closed", "within_published_window", "upcoming", "needs_verification"}
 FIELDS = {
     "starts_at",
     "deadline_at",
@@ -82,7 +93,68 @@ def catalog_candidates(path, *, limit):
     }
 
 
+def validate_observations(data):
+    version = data.get("schema_version")
+    if version not in (1, 2) or (version == 2 and data.get("partition") != "development"):
+        raise ValueError("Unknown observation version or partition")
+    urls, ids = set(), set()
+    for item in data["notices"]:
+        url = canonical_url(public_url(item["url"], https_only=True))
+        if item["id"] in ids or url in urls:
+            raise ValueError("Duplicate notice ID or official URL")
+        urls.add(url)
+        ids.add(item["id"])
+        if version == 2:
+            proof = item["provenance"]
+            if (
+                proof["method"] not in REPRESENTATIONS
+                or proof["representation"] != REPRESENTATIONS[proof["method"]]
+                or not re.fullmatch(r"[a-f0-9]{64}", proof["source_text_sha256"])
+                or item["window_at_review"] not in WINDOWS
+                or not item["program_key"].strip()
+            ):
+                raise ValueError("Invalid development observation provenance")
+
+
+def overlap_report(inventory, notices):
+    """Compare only public references. The custodian keeps decisions and labels separately."""
+    columns = {"id", "url", "title", "program_key", "source_text_sha256", "representation"}
+    if not isinstance(inventory, list) or any(
+        not isinstance(row, dict) or row.keys() - columns or not {"id", "url", "title"} <= row.keys()
+        for row in inventory
+    ):
+        raise ValueError("Supply a public inventory array with id, url and title only or metadata")
+
+    def title_key(value):
+        return "".join(c for c in unicodedata.normalize("NFKC", value).casefold() if c.isalnum())
+
+    matches = []
+    for row in inventory:
+        url, title = canonical_url(row["url"]), title_key(row["title"])
+        for notice in notices:
+            reasons = []
+            if url == canonical_url(notice["url"]):
+                reasons.append("official_url")
+            if row["id"] == notice["id"]:
+                reasons.append("id")
+            if row.get("program_key") and row["program_key"] == notice.get("program_key"):
+                reasons.append("program_key")
+            proof = notice.get("provenance", {})
+            if row.get("source_text_sha256") and (
+                row["source_text_sha256"] == proof.get("source_text_sha256")
+                and row.get("representation") == proof.get("representation")
+            ):
+                reasons.append("source_text_sha256")
+            if title and SequenceMatcher(None, title, title_key(notice["title"])).ratio() >= 0.85:
+                reasons.append("similar_title_review")
+            if reasons:
+                matches.append({"inventory_id": row["id"], "development_id": notice["id"],
+                                "reasons": reasons})
+    return {"inventory_rows": len(inventory), "development_rows": len(notices), "matches": matches}
+
+
 def import_official(data_dir, data):
+    validate_observations(data)
     observed = data["observed_at"]
     scans = []
     for item in data["notices"]:
@@ -98,15 +170,23 @@ def import_official(data_dir, data):
             "official-excerpt",
             official=True,
         )
-        fingerprint = digest(
-            json_text({key: value["quote"] for key, value in item["fields"].items()})
-        )
+        proof = item.get("provenance")
+        if proof:
+            method = "reviewed-" + proof["method"].replace("_", "-")
+            fingerprint = proof["source_text_sha256"]
+            stages = {**proof, "source_record_id": item["id"], "publisher": item["publisher"],
+                      "window_at_review": item["window_at_review"], "scope_note": item.get("scope_note"),
+                      "native_https": False}
+        else:
+            method = "reviewed-official-excerpt"
+            fingerprint = digest(json_text({key: value["quote"] for key, value in item["fields"].items()}))
+            stages = None
         evidence = {
             key: Evidence(
                 value["value"],
                 item["url"],
                 value["locator"],
-                "reviewed-official-excerpt",
+                method,
                 EvidenceStatus.PARTIAL if key == "eligibility" else EvidenceStatus.VERIFIED,
                 value.get("precision"),
                 quote=value["quote"],
@@ -127,10 +207,12 @@ def import_official(data_dir, data):
                 listing_parsed=False,
                 details_checked=1,
                 mode="live_snapshot",
+                stages=stages,
             )
         )
     return {
-        "method": "reviewed_official_web_excerpt",
+        "method": "reviewed_development_observations" if data["schema_version"] == 2
+        else "reviewed_official_web_excerpt",
         "native_https": False,
         "records": len(scans),
         "scans": Chiron(data_dir).public.apply(scans),
@@ -145,12 +227,22 @@ def main():
     catalog.add_argument("--limit", type=int, choices=range(1, 101), default=10)
     official = commands.add_parser("official")
     official.add_argument("--data-dir", type=Path, required=True)
+    official.add_argument("--development", action="store_true",
+                          help="Import the additional rc3 development observations")
+    overlap = commands.add_parser("overlap", help="Compare a public metadata inventory on the custodian's machine")
+    overlap.add_argument("inventory", type=Path)
     options = parser.parse_args()
     if options.command == "catalog":
         result = catalog_candidates(options.csv, limit=options.limit)
+    elif options.command == "overlap":
+        inventory = json.loads(options.inventory.read_text(encoding="utf-8"))
+        notices = [item for path in (OBSERVATIONS, DEVELOPMENT)
+                   for item in json.loads(path.read_text(encoding="utf-8"))["notices"]]
+        result = overlap_report(inventory, notices)
     else:
+        source = DEVELOPMENT if options.development else OBSERVATIONS
         result = import_official(
-            options.data_dir, json.loads(OBSERVATIONS.read_text(encoding="utf-8"))
+            options.data_dir, json.loads(source.read_text(encoding="utf-8"))
         )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

@@ -1,0 +1,689 @@
+{
+  "schema": "chiron.scholarship-comparison/1",
+  "experiment_id": "rc4-host-study-observed",
+  "input_sha256": "7a867690f882fdddf068e721c5ad74aae8cf4d26ce3243fd58031c0fbc4511fd",
+  "recorded_model_controls_equal": {
+    "model": true,
+    "prompt_sha256": true,
+    "settings": true,
+    "provenance": true
+  },
+  "arms": {
+    "rc2": {
+      "status": "NOT_TESTED"
+    },
+    "rules": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:53:19.040515+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9",
+      "prediction_sha256": "5def0b9c14366d2788a2cd91738d0aa3c1b5db51c6357adf1187f92a666b58f3",
+      "elapsed_replay_seconds": 0.005842,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "starts_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "deadline_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 2,
+                "ratio": 0.5
+              },
+              "exact_accuracy": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "eligibility": {
+              "coverage": {
+                "numerator": 2,
+                "denominator": 2,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              }
+            },
+            "support_amount": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 2,
+                "ratio": 0.5
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "support_purpose": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "partition": "development",
+        "notice_count": 2,
+        "fields": {
+          "starts_at": {
+            "applicable": 1,
+            "returned": 1,
+            "correct": 1,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "deadline_at": {
+            "applicable": 2,
+            "returned": 1,
+            "correct": 1,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "eligibility": {
+            "applicable": 2,
+            "returned": 2,
+            "correct": 0,
+            "applicable_returned": 2,
+            "matching_evidence": 0
+          },
+          "support_amount": {
+            "applicable": 2,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "support_purpose": {
+            "applicable": 1,
+            "returned": 0
+          }
+        },
+        "eligibility": {},
+        "diagnostics_rc3": {
+          "fields": {
+            "starts_at": {
+              "normalized_correct": 1
+            },
+            "deadline_at": {
+              "normalized_correct": 1
+            },
+            "eligibility": {
+              "normalized_correct": 0
+            },
+            "support_amount": {
+              "normalized_correct": 0
+            },
+            "support_purpose": {
+              "normalized_correct": 0
+            }
+          },
+          "decisions": {}
+        },
+        "input_sha256": "7a867690f882fdddf068e721c5ad74aae8cf4d26ce3243fd58031c0fbc4511fd",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "30bb6bf2359e1b97399b15e1ba571acc5806c9a39d217428acdd077c384a045d",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "llm": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:53:19.184529+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "9a123d65def5df8741474b76e323b65cbf64ac6d86b4509f5ff47cf2c58eb9f2",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "model_cost_usd": null,
+        "model_input_tokens": null,
+        "model_output_tokens": null
+      },
+      "status": "MEASURED",
+      "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9",
+      "prediction_sha256": "4c9ecd0c0141a620a265a34688e536914dcc91b046bbd31ab022dfa6d1038a1d",
+      "elapsed_replay_seconds": 0.000729,
+      "recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "model_calls": 1,
+      "recording_sha256": "1f3282dedcfb2ab560b56f588c7ee62151cab64197da807442476b84dbcb8281",
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "starts_at": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "deadline_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 2,
+                "ratio": 0.5
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "eligibility": {
+              "coverage": {
+                "numerator": 2,
+                "denominator": 2,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              }
+            },
+            "support_amount": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            },
+            "support_purpose": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "partition": "development",
+        "notice_count": 2,
+        "fields": {
+          "starts_at": {
+            "applicable": 1,
+            "returned": 0
+          },
+          "deadline_at": {
+            "applicable": 2,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "eligibility": {
+            "applicable": 2,
+            "returned": 2,
+            "correct": 0,
+            "applicable_returned": 2,
+            "matching_evidence": 0
+          },
+          "support_amount": {
+            "applicable": 2,
+            "returned": 0
+          },
+          "support_purpose": {
+            "applicable": 1,
+            "returned": 0
+          }
+        },
+        "eligibility": {},
+        "diagnostics_rc3": {
+          "fields": {
+            "starts_at": {
+              "normalized_correct": 0
+            },
+            "deadline_at": {
+              "normalized_correct": 1
+            },
+            "eligibility": {
+              "normalized_correct": 0
+            },
+            "support_amount": {
+              "normalized_correct": 0
+            },
+            "support_purpose": {
+              "normalized_correct": 0
+            }
+          },
+          "decisions": {}
+        },
+        "input_sha256": "7a867690f882fdddf068e721c5ad74aae8cf4d26ce3243fd58031c0fbc4511fd",
+        "attachment_replay": null,
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "30bb6bf2359e1b97399b15e1ba571acc5806c9a39d217428acdd077c384a045d",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "hybrid": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T13:53:19.332157+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+        "tool_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "9a123d65def5df8741474b76e323b65cbf64ac6d86b4509f5ff47cf2c58eb9f2",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "model_cost_usd": null,
+        "model_input_tokens": null,
+        "model_output_tokens": null
+      },
+      "status": "MEASURED",
+      "engine_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "engine_source_sha256": "aad847ce30078acc5fadca91695a324373c9249b1e84912763ba68988edc1cd9",
+      "prediction_sha256": "28add2888cb2289ef9abe107173252a238212bdf2e9397673c8fa8237b71eeed",
+      "elapsed_replay_seconds": 0.00653,
+      "recording": {
+        "provenance": "host_model",
+        "model": "GPT-6 (Codex Work; routed build unexposed)",
+        "prompt_sha256": "319e408b977183895aab935a649ecd4aee9594f9c53ee6e3916f8382df1f90a2",
+        "settings": {
+          "host": "ChatGPT Work, model-authored tool session",
+          "source_scope": "frozen supplied documents and identical attachment text",
+          "repetitions": 1,
+          "sampling_parameters": null,
+          "routed_model_snapshot": null
+        },
+        "usage": {
+          "model_calls": 1,
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": null
+        }
+      },
+      "model_calls": 1,
+      "recording_sha256": "1f3282dedcfb2ab560b56f588c7ee62151cab64197da807442476b84dbcb8281",
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "starts_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "deadline_at": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 2,
+                "ratio": 0.5
+              },
+              "exact_accuracy": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "eligibility": {
+              "coverage": {
+                "numerator": 2,
+                "denominator": 2,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 2,
+                "ratio": 0.0
+              }
+            },
+            "support_amount": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 2,
+                "ratio": 0.5
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            },
+            "support_purpose": {
+              "coverage": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 0,
+                "ratio": null
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_returned": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": null
+            }
+          }
+        },
+        "partition": "development",
+        "notice_count": 2,
+        "fields": {
+          "starts_at": {
+            "applicable": 1,
+            "returned": 1,
+            "correct": 1,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "deadline_at": {
+            "applicable": 2,
+            "returned": 1,
+            "correct": 1,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "eligibility": {
+            "applicable": 2,
+            "returned": 2,
+            "correct": 0,
+            "applicable_returned": 2,
+            "matching_evidence": 0
+          },
+          "support_amount": {
+            "applicable": 2,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          },
+          "support_purpose": {
+            "applicable": 1,
+            "returned": 0
+          }
+        },
+        "eligibility": {},
+        "diagnostics_rc3": {
+          "fields": {
+            "starts_at": {
+              "normalized_correct": 1
+            },
+            "deadline_at": {
+              "normalized_correct": 1
+            },
+            "eligibility": {
+              "normalized_correct": 0
+            },
+            "support_amount": {
+              "normalized_correct": 0
+            },
+            "support_purpose": {
+              "normalized_correct": 0
+            }
+          },
+          "decisions": {}
+        },
+        "input_sha256": "7a867690f882fdddf068e721c5ad74aae8cf4d26ce3243fd58031c0fbc4511fd",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "30bb6bf2359e1b97399b15e1ba571acc5806c9a39d217428acdd077c384a045d",
+        "scorer_sha256": {
+          "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    }
+  }
+}

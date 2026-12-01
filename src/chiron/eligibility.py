@@ -12,11 +12,13 @@ TEXT_KINDS = {
     "education_level",
     "major",
     "institution",
+    "institution_name",
     "campus",
     "region",
     "credential",
     "skill",
     "prior_award",
+    "prior_award_type",
     "graduation_by",
     "unparsed",
 }
@@ -115,10 +117,14 @@ def private_financial_profile(data):
             if (
                 not isinstance(value, dict)
                 or "region" not in value
-                or value.keys() - {"region", "since"}
+                or value.keys() - {"region", "since", "basis"}
             ):
                 raise ValueError("Use a region and an optional residence start date")
             result[key] = {"region": _name(value["region"])}
+            if "basis" in value:
+                if value["basis"] not in ("resident_registration", "current"):
+                    raise ValueError("Unknown residence basis")
+                result[key]["basis"] = value["basis"]
             if "since" in value:
                 result[key]["since"] = _date(value["since"]).isoformat()
         elif key == "age_at_date":
@@ -130,11 +136,19 @@ def private_financial_profile(data):
         elif key == "prior_awards":
             if not isinstance(value, list) or len(value) > 30:
                 raise ValueError("Expected at most 30 prior awards")
-            result[key] = [
-                {"name": _name(item["name"]), "term": _term(item["term"])}
-                for row in value
-                if (item := _dict(row, ("name", "term")))
-            ]
+            result[key] = []
+            for row in value:
+                if not isinstance(row, dict) or set(row) not in (
+                    {"name", "term"},
+                    {"name", "term", "purpose"},
+                ):
+                    raise ValueError("Use a named award, term and optional award purpose")
+                award = {"name": _name(row["name"]), "term": _term(row["term"])}
+                if "purpose" in row:
+                    if row["purpose"] not in ("living", "tuition"):
+                        raise ValueError("Unknown award purpose")
+                    award["purpose"] = row["purpose"]
+                result[key].append(award)
         elif key in BOOL_KINDS:
             if type(value) is not bool:
                 raise ValueError("Expected a Boolean declaration")
@@ -174,17 +188,21 @@ def validate_rule(rule):
             "gpa": {"period", "scale"},
             "credits": {"period"},
             "aid_bracket": {"term"},
-            "residency_months": {"as_of", "region"},
+            "residency_months": {"as_of", "region", "basis"},
+            "region": {"basis"},
             "age": {"as_of"},
             "prior_award": {"term"},
+            "prior_award_type": {"term"},
         }
         if not isinstance(kind, str) or node.keys() - (
             {"kind", "value", "op"} | contextual.get(kind, set())
         ):
             raise ValueError("Unsupported qualification field")
+        if "basis" in node and node["basis"] != "resident_registration":
+            raise ValueError("Unknown required residence basis")
         if kind in COUNTS or kind == "gpa":
             op = node.get("op")
-            if op not in ("eq", "gte", "lte", "between"):
+            if op not in ("eq", "gt", "lt", "gte", "lte", "between"):
                 raise ValueError("Unknown numeric comparison")
             scale = decimal(node["scale"], 10) if kind == "gpa" and "scale" in node else None
             if scale == 0:
@@ -225,6 +243,8 @@ def validate_rule(rule):
                     raise ValueError("Invalid unresolved requirement")
             else:
                 _name(operand)
+            if kind == "prior_award_type" and operand not in ("living", "tuition"):
+                raise ValueError("Unknown award purpose")
             if kind == "graduation_by":
                 _date(operand)
             if "term" in node:
@@ -243,6 +263,10 @@ def _comparison(value, operand, op):
         return None
     if op == "between":
         return operand[0] <= value <= operand[1]
+    if op == "gt":
+        return value > operand
+    if op == "lt":
+        return value < operand
     if op == "gte":
         return value >= operand
     if op == "lte":
@@ -276,13 +300,25 @@ def _numeric_condition(node, financial) -> bool | None:
     else:
         reported = financial.get("residence", {})
         target, since = node.get("as_of"), reported.get("since")
+        if node.get("basis") and reported.get("basis") != node["basis"]:
+            return None
         if target and since and node.get("region"):
             if _key(reported["region"]) != _key(node["region"]):
                 return False
             start, end = _date(since), _date(target)
             if end < start:
                 return False
-            actual = (end.year - start.year) * 12 + end.month - start.month - (end.day < start.day)
+            # Compare the as-of day to the exact anniversary. Truncating to whole
+            # months would treat the day after a one-year anniversary as exactly one year.
+            boundaries = []
+            for months in expected if op == "between" else [expected]:
+                years, month = divmod(start.month - 1 + months, 12)
+                try:
+                    boundaries.append(start.replace(year=start.year + years, month=month + 1))
+                except ValueError:
+                    # A month-end/leap-day rollover needs an explicit policy from the notice.
+                    return None
+            return _comparison(end, boundaries if op == "between" else boundaries[0], op)
     return _comparison(actual, expected, op)
 
 
@@ -293,6 +329,15 @@ def check_condition(node, profile) -> str:
         matched = _numeric_condition(node, financial)
     elif kind in BOOL_KINDS:
         matched = None if kind not in financial else financial[kind] is expected
+    elif kind == "prior_award_type":
+        history = financial.get("prior_awards")
+        matched = None
+        if history is not None and node.get("term"):
+            awards = [record for record in history if record["term"] == node["term"]]
+            if any(record.get("purpose") == expected for record in awards):
+                matched = True
+            elif all("purpose" in record for record in awards):
+                matched = False
     elif kind == "prior_award":
         history = financial.get("prior_awards")
         matched = (
@@ -311,12 +356,29 @@ def check_condition(node, profile) -> str:
             if declared
             else None
         )
+    elif kind == "major":
+        value = profile.get("major")
+        if value is None:
+            matched = None
+        else:
+            required = _key(expected).removesuffix("전공")
+            declared = _key(value).removesuffix("전공")
+            # 환경공학과 and 환경공학 differ by 과. Removing 학과 from both
+            # would also certify an unrelated or truncated label such as 환경공.
+            long, short = sorted((required, declared), key=len, reverse=True)
+            if long == short or (long.endswith("학과") and long[:-1] == short):
+                matched = True
+            elif long.endswith("학과") and long[:-2] == short:
+                matched = None
+            else:
+                matched = False
     elif kind == "unparsed":
         matched = None
     else:
         lookup = {
             "graduation_by": "graduation_date",
             "institution": "institution_id",
+            "institution_name": "institution",
             "year_in": "year",
         }
         value = (
@@ -324,6 +386,12 @@ def check_condition(node, profile) -> str:
             if kind == "region"
             else profile.get(lookup.get(kind, kind))
         )
+        if (
+            kind == "region"
+            and node.get("basis")
+            and financial.get("residence", {}).get("basis") != node["basis"]
+        ):
+            value = None
         matched = (
             None
             if value is None
@@ -352,7 +420,10 @@ def evaluate_rule(rule, profile) -> tuple[str, list[dict]]:
         results = [visit(child) for child in node["conditions"]]
         if operator == "not":
             state, checks = results[0]
-            return {"met": "unmet", "unmet": "met"}.get(state, "unknown"), checks
+            return {"met": "unmet", "unmet": "met"}.get(state, "unknown"), [
+                check | {"under_negation": not check.get("under_negation", False)}
+                for check in checks
+            ]
         states = {state for state, _ in results}
         decisive, other = ("unmet", "met") if operator == "all" else ("met", "unmet")
         state = decisive if decisive in states else "unknown" if "unknown" in states else other

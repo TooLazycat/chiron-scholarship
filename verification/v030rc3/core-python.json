@@ -1,0 +1,27 @@
+{
+  "product": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+  "modules": [
+    "tests.test_eligibility_rc3",
+    "tests.test_connector_sections",
+    "tests.test_temporal_planning_rc3",
+    "tests.test_scholarship_tables",
+    "tests.test_application_provenance"
+  ],
+  "scope": "Mac arm64 source Core regression; CLI, SDK and installation not assessed in this run",
+  "runs": {
+    "python3.12": {
+      "version": "Python 3.12.16",
+      "tests": 35,
+      "passed": true,
+      "seconds": 0.88,
+      "tail": "OK"
+    },
+    "python3.15": {
+      "version": "Python 3.15.2",
+      "tests": 35,
+      "passed": true,
+      "seconds": 0.95,
+      "tail": "OK"
+    }
+  }
+}

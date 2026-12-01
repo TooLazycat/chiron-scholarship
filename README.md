@@ -1,6 +1,8 @@
 # PROJECT CHIRON
 
-**v0.3.0rc2 | Local-first Career Intelligence**
+**v0.3.0rc4 개발 후보 | Eligibility & Recommendation Intelligence**
+
+현재 GitHub에서 내려받을 수 있는 사전 릴리스는 v0.3.0rc2입니다. rc4에서는 지난 공고의 자격과 마감이 정정됐는지 확인하고, 장학금 두 개 이상에 함께 신청하거나 함께 받을 수 있는지 따로 보여 줍니다. rc4를 시험할 때는 이 개발 브랜치의 소스 또는 같은 커밋으로 만든 공개용 ZIP과 해시를 사용하세요. [개발 범위와 검증](docs/RELEASE-0.3.0rc4.md)
 
 Autonomous Career Intelligence System
 

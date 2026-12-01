@@ -1,0 +1,24 @@
+{
+  "partition": "synthetic_development_regression",
+  "baseline": "4d47b02",
+  "probe": "tests/test_availability_revisions.py",
+  "probe_sha256": "b1a35c156ee4d75cf12892ebb1f8029e1590478c4d2ee68403bcef6e5db0b7ac",
+  "runs": {
+    "before_rc3": {
+      "executed": 3,
+      "passed": 0,
+      "failures": {
+        "test_closure_in_one_program_does_not_hide_other_programs": "'closed' != 'unknown'",
+        "test_common_closure_retains_its_scope_and_old_ambiguous_closure_needs_review": "'closed' != 'unknown'",
+        "test_corrected_window_keeps_dates_in_history_and_retracts_current_decision": "'VERIFIED' != 'PARTIAL'"
+      },
+      "errors": []
+    },
+    "after_worktree": {
+      "executed": 3,
+      "passed": 3,
+      "failures": {},
+      "errors": []
+    }
+  }
+}

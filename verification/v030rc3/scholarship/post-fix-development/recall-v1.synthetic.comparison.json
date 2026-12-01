@@ -1,0 +1,262 @@
+{
+  "schema": "chiron.scholarship-comparison/1",
+  "experiment_id": "recall-v1.synthetic-rc3-post-fix-dev",
+  "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+  "recorded_model_controls_equal": {},
+  "arms": {
+    "rc2": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T12:59:46.028053+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+        "tool_sha256": {
+          "evaluate.py": "8330c05b677ad1211eb67452aee6aec50f3b4203088b3691dc7293b9728fe088",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+      "engine_source_sha256": "9b6bc4fcea9caaae554b389a3d30f4e51be8b74828a96bfab30cf9c28f155e13",
+      "prediction_sha256": "ae23af918fcc159a7568bd4d010ca18dc6122592323d64969c5725af9f908c1d",
+      "elapsed_replay_seconds": 0.00356,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              },
+              "exact_evidence": {
+                "numerator": 0,
+                "denominator": 1,
+                "ratio": 0.0
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 1,
+              "denominator": 3,
+              "ratio": 0.3333333333333333
+            },
+            "eligible_missed": {
+              "numerator": 1,
+              "denominator": 1,
+              "ratio": 1.0
+            },
+            "unknown_returned": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 1,
+        "fields": {
+          "eligibility": {
+            "applicable": 1,
+            "returned": 1,
+            "correct": 0,
+            "applicable_returned": 1,
+            "matching_evidence": 0
+          }
+        },
+        "eligibility": {
+          "cases": 3,
+          "correct": 1,
+          "false_eligible": 0,
+          "eligible_expected": 1,
+          "eligible_missed": 1
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 0,
+              "quote_nested_same_location": 1
+            }
+          },
+          "decisions": {
+            "unknown_expected": 1,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 1,
+            "unknown_returned": 3,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "10a0e01621c211a365876efcfc6bde885e500abb592ced531b63e4435e7474b0",
+        "scorer_sha256": {
+          "evaluate.py": "8330c05b677ad1211eb67452aee6aec50f3b4203088b3691dc7293b9728fe088",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "rules": {
+      "run": {
+        "recorded_at_utc": "2026-12-01T12:59:46.175768+00:00",
+        "os": "Darwin",
+        "os_version": "27.2.0",
+        "arch": "arm64",
+        "python": "3.14.7",
+        "tool_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+        "tool_sha256": {
+          "evaluate.py": "8330c05b677ad1211eb67452aee6aec50f3b4203088b3691dc7293b9728fe088",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        },
+        "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+        "prompt_sha256": null,
+        "model_cost_usd": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0
+      },
+      "status": "MEASURED",
+      "engine_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+      "engine_source_sha256": "d2d67f4aff57dda3d6cf9a6bc2e0d2652ce5666d2960fc689603064946bdee78",
+      "prediction_sha256": "5ef8ab12a7aa40cc0c5360e90756b2819b8ae2d035f3c8c5c3d61dbf4efba3ae",
+      "elapsed_replay_seconds": 0.004495,
+      "recording": null,
+      "model_calls": 0,
+      "recording_sha256": null,
+      "scores": {
+        "schema": "chiron.scholarship-score/1",
+        "rates_rc3": {
+          "fields": {
+            "eligibility": {
+              "coverage": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_accuracy": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              },
+              "exact_evidence": {
+                "numerator": 1,
+                "denominator": 1,
+                "ratio": 1.0
+              }
+            }
+          },
+          "decisions": {
+            "decision_accuracy": {
+              "numerator": 3,
+              "denominator": 3,
+              "ratio": 1.0
+            },
+            "eligible_missed": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            },
+            "unknown_returned": {
+              "numerator": 1,
+              "denominator": 3,
+              "ratio": 0.3333333333333333
+            },
+            "false_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            },
+            "unknown_marked_eligible": {
+              "numerator": 0,
+              "denominator": 1,
+              "ratio": 0.0
+            }
+          }
+        },
+        "partition": "synthetic",
+        "notice_count": 1,
+        "fields": {
+          "eligibility": {
+            "applicable": 1,
+            "returned": 1,
+            "correct": 1,
+            "applicable_returned": 1,
+            "matching_evidence": 1
+          }
+        },
+        "eligibility": {
+          "cases": 3,
+          "correct": 3,
+          "false_eligible": 0,
+          "eligible_expected": 1,
+          "eligible_missed": 0
+        },
+        "diagnostics_rc3": {
+          "fields": {
+            "eligibility": {
+              "normalized_correct": 1,
+              "quote_nested_same_location": 1
+            }
+          },
+          "decisions": {
+            "unknown_expected": 1,
+            "unknown_marked_eligible": 0,
+            "ineligible_expected": 1,
+            "unknown_returned": 1,
+            "missing_decision": 0
+          }
+        },
+        "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+        "attachment_replay": {
+          "attempted": 0,
+          "text_extracted": 0
+        },
+        "discovery_rate": null,
+        "scope": "captured_body_replay",
+        "input_verified": true,
+        "gold_sha256": "10a0e01621c211a365876efcfc6bde885e500abb592ced531b63e4435e7474b0",
+        "scorer_sha256": {
+          "evaluate.py": "8330c05b677ad1211eb67452aee6aec50f3b4203088b3691dc7293b9728fe088",
+          "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+        }
+      }
+    },
+    "llm": {
+      "status": "NOT_TESTED"
+    },
+    "hybrid": {
+      "status": "NOT_TESTED"
+    }
+  }
+}

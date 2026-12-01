@@ -1,0 +1,176 @@
+{
+  "partition": "synthetic_development_regression",
+  "baseline_source": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "fixture": "benchmarks/scholarship/eligibility-regression.json",
+  "fixture_file_sha256": "024a202f5006f8e2077ea0a635f74f48e509bc7efdc501c99cd429beb7ccfeee",
+  "comparison_scope": "clause-level three-valued truth and scope. Source coverage, completeness, independent scholarship decisions and live notices are outside this measurement.",
+  "cases": 20,
+  "rc2_correct": 10,
+  "rc3_correct": 20,
+  "rc2_false_rejections": 2,
+  "rc3_false_rejections": 0,
+  "rows": [
+    {
+      "id": "credits_applicant",
+      "expected": "met",
+      "rc2": "unknown",
+      "rc3": "met"
+    },
+    {
+      "id": "academic_periods",
+      "expected": "unmet",
+      "rc2": "unknown",
+      "rc3": "unmet"
+    },
+    {
+      "id": "academic_no_scale",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "short_or",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "explicit_bracket_term",
+      "expected": "met",
+      "rc2": "unknown",
+      "rc3": "met"
+    },
+    {
+      "id": "aid_wrong_term",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "group_connective",
+      "expected": "met",
+      "rc2": "met",
+      "rc3": "met"
+    },
+    {
+      "id": "school_campus_major",
+      "expected": "met",
+      "rc2": "unmet",
+      "rc3": "met"
+    },
+    {
+      "id": "different_campus",
+      "expected": "unmet",
+      "rc2": "unmet",
+      "rc3": "unmet"
+    },
+    {
+      "id": "postfix_exclusion",
+      "expected": "unmet",
+      "rc2": "unknown",
+      "rc3": "unmet"
+    },
+    {
+      "id": "age_cutoff",
+      "expected": "met",
+      "rc2": "unknown",
+      "rc3": "met"
+    },
+    {
+      "id": "no_age_cutoff",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "residence_anniversary",
+      "expected": "unmet",
+      "rc2": "unknown",
+      "rc3": "unmet"
+    },
+    {
+      "id": "residence_anniversary_met",
+      "expected": "met",
+      "rc2": "unknown",
+      "rc3": "met"
+    },
+    {
+      "id": "exception_mixed",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "mixed_scope",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "academic_wrong_period",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "negative_group",
+      "expected": "met",
+      "rc2": "unknown",
+      "rc3": "met"
+    },
+    {
+      "id": "negative_award_evidence_absent",
+      "expected": "unknown",
+      "rc2": "unknown",
+      "rc3": "unknown"
+    },
+    {
+      "id": "campus_unknown",
+      "expected": "unknown",
+      "rc2": "unmet",
+      "rc3": "unknown"
+    }
+  ],
+  "additional_reproductions": {
+    "track_A_exclusion_and_exception_leaked_as_common": {
+      "rc2": true,
+      "rc3": false
+    },
+    "changed_exclusion_from_separate_document": {
+      "rc2_retained_old_rule": true,
+      "rc2_retained_old_completeness": true,
+      "rc3_retained_old_rule": false,
+      "rc3_retained_old_completeness": false
+    }
+  },
+  "tests": "tests.test_eligibility_rc3",
+  "additional_local_regressions": {
+    "qualification_declaration": {
+      "panel": "recall-v1 (synthetic development, 1 notice x 3 profiles)",
+      "rc2_or_original_rc3_correct": 1,
+      "post_repair_correct": 3,
+      "denominator": 3,
+      "receipt": "scholarship/post-fix-development/recall-v1.synthetic.comparison.json"
+    },
+    "truth_tables": {
+      "all_ordered_pairs": 9,
+      "any_ordered_pairs": 9,
+      "not_inputs": 3,
+      "strict_or_inclusive_equality_cases": 4
+    },
+    "residence_anniversary": {
+      "strict_and_inclusive_decisions_before_at_after_anniversary": 12,
+      "no_rollover_policy_unknown": 1
+    },
+    "major_label": {
+      "before": {
+        "환경공학과/환경공학": "unmet",
+        "환경공학과/환경공": "met"
+      },
+      "after": {
+        "환경공학과/환경공학": "met",
+        "환경공학과/환경공": "unknown"
+      }
+    }
+  }
+}

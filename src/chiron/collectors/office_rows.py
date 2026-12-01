@@ -1,0 +1,149 @@
+"""Keep visible office table rows and physical cells together for evidence review."""
+
+import re
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class TableCell:
+    address: str
+    text: str
+    span: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class DocumentLine:
+    locator: str
+    text: str
+    table: str = ""
+    cells: tuple[TableCell, ...] = ()
+    review: bool = False
+
+
+def _cell_text(node, nested):
+    if node.tag == "tbl":
+        nested.append(node)
+    elif node.tag == "t":
+        yield node.text or ""
+    else:
+        for child in node:
+            yield from _cell_text(child, nested)
+            if child.tag == "p":
+                yield " "
+
+
+def word_lines(root, part, fail):
+    paragraph_count = table_count = 0
+
+    def table_rows(table):
+        nonlocal table_count
+        table_count += 1
+        name = f"{part} table {table_count}"
+        caption = table.find("./tblPr/tblCaption")
+        if caption is not None and caption.get("val"):
+            yield DocumentLine(f"{name} caption", caption.get("val"), name, review=True)
+        for r, row in enumerate(table.findall("tr"), 1):
+            cells, nested = [], []
+            for c, cell in enumerate(row.findall("tc"), 1):
+                address = f"R{r}C{c}"
+                addr = cell.find("cellAddr")
+                if addr is not None:
+                    if not all(
+                        re.fullmatch(r"[0-9]{1,5}", addr.get(k, "")) for k in ("rowAddr", "colAddr")
+                    ):
+                        raise fail("ATTACHMENT_INVALID")
+                    address = f"R{int(addr.get('rowAddr')) + 1}C{int(addr.get('colAddr')) + 1}"
+                spans = []
+                for attr in ("gridSpan", "vMerge", "hMerge"):
+                    tag = cell.find(f"tcPr/{attr}")
+                    if tag is not None:
+                        spans.append(f"{attr}={tag.get('val', 'continue')}")
+                span = cell.find("cellSpan")
+                if span is not None:
+                    spans.extend(
+                        f"{k}={span.get(k)}"
+                        for k in ("rowSpan", "colSpan")
+                        if span.get(k, "1") != "1"
+                    )
+
+                value = " ".join("".join(_cell_text(cell, nested)).split())
+                cells.append(TableCell(address, value, ",".join(spans)))
+            yield DocumentLine(
+                f"{name} row {r}",
+                " ".join(cell.text for cell in cells),
+                name,
+                tuple(cells),
+                bool(nested)
+                or row.find("./trPr/gridBefore") is not None
+                or any(
+                    el.tag in {"footNote", "endNote", "footnoteReference", "endnoteReference"}
+                    for el in row.iter()
+                ),
+            )
+            for inner in nested:
+                yield from table_rows(inner)
+
+    def walk(node, buf=None, locator=""):
+        nonlocal paragraph_count
+        if node.tag in {"tbl", "p", "footNote", "endNote"}:
+            if buf:
+                yield DocumentLine(locator, "".join(buf))
+                buf.clear()
+            if node.tag == "tbl":
+                yield from table_rows(node)
+                return
+            if node.tag in {"footNote", "endNote"}:
+                text = " ".join(v.text for v in node.iter("t") if v.text)
+                yield DocumentLine(f"{part} {node.tag}", text, review=True)
+                return
+            paragraph_count += 1
+            locator, buf = f"{part} p{paragraph_count}", []
+            for child in node:
+                yield from walk(child, buf, locator)
+            if buf:
+                yield DocumentLine(locator, "".join(buf))
+            return
+        if node.tag == "t" and buf is not None:
+            buf.append(node.text or "")
+        else:
+            for child in node:
+                yield from walk(child, buf, locator)
+
+    yield from walk(root)
+
+
+def sheet_lines(sheet, name, shared, fail, text_limit):
+    merges = tuple(node.get("ref", "") for node in sheet.iter("mergeCell"))
+    if merges:
+        if any(
+            not re.fullmatch(r"[A-Z]{1,3}[1-9]\d{0,6}:[A-Z]{1,3}[1-9]\d{0,6}", ref)
+            for ref in merges
+        ):
+            raise fail("ATTACHMENT_INVALID")
+        yield DocumentLine(f"{name} merged ranges", " ".join(merges), name, review=True)
+    for idx, row in enumerate(sheet.iter("row"), 1):
+        number = row.get("r") or str(idx)
+        if not re.fullmatch(r"[1-9][0-9]{0,6}", number):
+            raise fail("ATTACHMENT_INVALID")
+        cells, chars, uncertain = [], 0, False
+        for position, cell in enumerate(row.findall("c"), 1):
+            addr = cell.get("r")
+            if addr is not None and not re.fullmatch(r"[A-Z]{1,3}" + number, addr):
+                raise fail("ATTACHMENT_INVALID")
+            if cell.find("f") is not None:
+                uncertain = True
+                continue
+            value = cell.findtext("v", "")
+            if cell.get("t") == "s":
+                if not value.isdecimal() or len(value) > 6 or int(value) >= len(shared):
+                    raise fail("ATTACHMENT_INVALID")
+                value = shared[int(value)]
+            elif cell.get("t") == "inlineStr":
+                value = "".join(child.text or "" for child in cell.iter("t"))
+            chars += len(value) + 1
+            if chars > text_limit:
+                raise fail("ATTACHMENT_LIMIT")
+            cells.append(TableCell(addr or f"R{number}C{position}", value))
+        yield DocumentLine(
+            f"{name} row {number}", " ".join(c.text for c in cells), name, tuple(cells), uncertain
+        )

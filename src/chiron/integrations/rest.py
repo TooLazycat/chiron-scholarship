@@ -61,7 +61,9 @@ def _route(chiron, env) -> dict:
     if method == "GET" and path == "/health":
         return {"status": "ok", "version": __version__}
     if method == "GET" and path == "/v1/opportunities":
-        filters = _parameters(env, {"keyword", "category", "source_id", "limit", "offset"})
+        filters = _parameters(
+            env, {"keyword", "category", "source_id", "limit", "offset", "title_match"}
+        )
         return chiron.public.search(**filters)
     if method == "GET" and path.startswith("/v1/opportunities/"):
         key, _, section = path.removeprefix("/v1/opportunities/").partition("/")
@@ -104,7 +106,9 @@ def _route(chiron, env) -> dict:
     elif path == "/v1/experiences" and method == "POST":
         return memory.put_experience(token, _body(env))
     elif path == "/v1/recommendations" and method == "GET":
-        return chiron.recommendations(token, **_parameters(env, {"limit"}))
+        return chiron.recommendations(
+            token, **_parameters(env, {"limit", "mode", "category", "keyword", "after_id"})
+        )
     elif path == "/v1/account/export" and method == "GET":
         return memory.export(token)
     elif path == "/v1/account" and method == "DELETE":

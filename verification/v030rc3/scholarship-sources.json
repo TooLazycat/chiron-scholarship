@@ -1,0 +1,88 @@
+{
+  "partition": "development",
+  "observed_at": "2026-12-01T12:57:04+00:00",
+  "manifest_sha256": "2deb60c0b688219a88a41ab2ca34bd2497c7210d493d858c58a7fda7f80b242e",
+  "new_recruitment_notices": 33,
+  "sources_by_detail_method": {
+    "inha_mcp_detail": 11,
+    "official_web_detail": 22
+  },
+  "distinct_official_hosts": 19,
+  "publication_windows_at_observation": {
+    "closed": 15,
+    "within_published_window": 10,
+    "needs_verification": 6,
+    "upcoming": 2
+  },
+  "excerpt_fields_by_type": {
+    "deadline_at": 31,
+    "eligibility": 28,
+    "starts_at": 20,
+    "documents": 2,
+    "support_amount": 10,
+    "support_purpose": 4,
+    "overlap_policy": 2,
+    "headcount": 1,
+    "application_method": 1
+  },
+  "attachment_scope": {
+    "inha_links_listed": 21,
+    "official_web_rendered_pdf_sources": 3,
+    "native_attachment_fetches": 0
+  },
+  "native_https": {
+    "successful": 0,
+    "attempted": 3,
+    "evidence": "scholarship-direct.json"
+  },
+  "opportunity_radar": {
+    "query": "장학",
+    "sources": [
+      "linkareer",
+      "wevity"
+    ],
+    "parsed_pages": [
+      2,
+      2
+    ],
+    "items_seen": [
+      48,
+      44
+    ],
+    "matches_returned": 0,
+    "coverage": "DEGRADED"
+  },
+  "public_data_lens": {
+    "dataset_id": "15028252",
+    "observed_file_suffix": "20260612",
+    "observed_rows": 1850,
+    "observed_columns": 22,
+    "sample_provenance": "UNVERIFIED_SOURCE",
+    "official_metadata_current_file_suffix": "20261110",
+    "latest_file_bytes_observed": false
+  },
+  "sqlite_replay": {
+    "legacy_rows": 4,
+    "development_rows": 33,
+    "stored_unique": 37,
+    "same_run_ids": true,
+    "single_version_new_rows": 33,
+    "private_database_created": false
+  },
+  "mcp_stdio": {
+    "server_tools": 7,
+    "verified_calls": [
+      "search_opportunities",
+      "get_opportunity",
+      "get_opportunity_evidence"
+    ],
+    "id": "03b6f121a3c1271b77ee01da68635fc3",
+    "source_id": "inha-scholarship:46131",
+    "deadline_value": "2026-11-19T00:00:00+09:00",
+    "quote_checked": true,
+    "method": "reviewed-inha-mcp-detail",
+    "client": "MCP Python SDK",
+    "native_collection": false
+  },
+  "independent_gold_used": false
+}

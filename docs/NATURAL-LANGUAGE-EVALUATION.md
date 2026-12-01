@@ -1,6 +1,18 @@
 # 자연어 도구 선택과 답변 검증
 
-v0.2.2rc2와 v0.3.0rc1에서 실제 Codex CLI의 공개 도구 호출(L3)을 확인했다. 모델이 한국어 요청을 받아 스스로 도구를 고르는 L4는 9개 조합 중 실행한 곳이 없다. 다음 모델 시험은 [클라이언트별 재현 절차](CLIENT-VERIFICATION.md)를 따르며, 전체 질문은 아래에 둔다.
+## rc4의 자연어 사용 1건
+
+Work 모델에 교내 근로장학생의 시급과 첫 급여일을 물었습니다. 모델이 공개 도구 목록에서 직접 검색하고 반환된 공고 ID로 근거를 조회했습니다. 시급 12,000원과 2027년 1월 20일을 본문의 4행과 6행에 연결했습니다. Work 터미널을 통한 실제 호출이며 네이티브 플러그인 9개 조합의 L4는 별도입니다. [도구 인자와 결과 지문](../verification/v030rc4/host-model/chat-mcp.jsonl), [모델의 답변](../verification/v030rc4/host-model/chat-answer.md)
+
+v0.3.0rc3 제품 커밋 `4d47b02`에서 Mac용 Codex가 자신의 MCP 클라이언트로 7개 도구를 모두 호출했습니다. 같은 커밋의 장학금 시연은 합성 공고 5건과 개인 프로필로 구성했고, 사전에 정한 6개 과업을 모두 통과했습니다. 대화 모델이 도구를 고른 실측은 9개 조합 중 0개입니다. [Codex 도구 호출](../verification/v030rc3/codex.json), [장학금 도구 시연](../verification/v030rc3/scholarship-protocol.json)
+
+Antigravity CLI는 실제 서버에서 도구 7개를 읽은 뒤 로그인 화면에 도달했습니다. 현재 버전의 `agy mcp`는 등록·제거·목록·활성·비활성 명령을 제공합니다. 같은 기기의 Codex 기본 클라이언트는 ChatGPT 로그인을 확인했지만, 포함 사용량을 조회하는 앱 요청과 CLI의 읽기 전용 조회가 차단돼 상용 모델 호출은 보류했습니다. [Antigravity 영수증](../verification/v030rc3/antigravity-registration.json), [계정 정보 제외 진단](../verification/v030rc3/codex-model-preflight.json), [공식 사용량 설명](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans)
+
+기존 A~G 기준 시나리오는 추천 도구에 검색 모드 인자를 추가하면서 C 시나리오만 실패했습니다. 평가용 시계를 고정하는 어댑터가 새 인자를 받을 수 있도록 고친 뒤 같은 입력과 정답으로 7/7을 재현했습니다. [기준 시나리오 결과](../verification/v030rc3/reference-scenarios.json), [실제 클라이언트 재현 절차](CLIENT-VERIFICATION.md)
+
+2026년 12월 1일 M1에서 rc2 태그를 새로 설치하고 Codex CLI 0.171.0의 직접 호출을 다시 확인했습니다. 같은 기기의 Apple 기본 모델도 합성 질문 7개로 시험했습니다. 모델 상태 조회는 사용 가능으로 응답했지만 일곱 번 모두 첫 생성에서 오류가 나 도구 선택 0/7, 답변 0/7이었습니다. Apple 모델은 9개 상용 클라이언트 조합 밖의 추가 관측입니다. [Codex 실측](../verification/v030rc3/baseline-rc2-codex.json), [기기 모델 측정](../verification/v030rc3/baseline-rc2-on-device-model.json)
+
+상용 앱의 L4 시험에는 실제 모델이 호출을 선택한 기록, 호출에 성공한 공고 ID, 최종 답변의 같은 ID와 근거가 필요합니다. 이 Mac에는 Claude Desktop과 Gemini 데스크톱 앱이 설치돼 있고, Claude Code와 Gemini CLI 실행 파일은 PATH에서 찾지 못했습니다. Antigravity CLI 1.4.12는 MCP 설정과 플러그인 관리를 지원합니다. 명령 목록에 모델 없이 CHIRON 도구를 호출하는 경로는 없었습니다. [Codex MCP](https://developers.openai.com/codex/mcp/), [Claude Desktop 설치 승인](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop), [Claude Code MCP](https://code.claude.com/docs/en/mcp), [Google 계정 적용 범위](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals), [Antigravity MCP](https://antigravity.google/docs/mcp)
 
 2026년 11월 28일 합성 질문 7개를 검사했습니다. 지정된 모범 호출을 실제 CHIRON MCP 함수에 적용한 결과는 **7/7 통과**입니다. 별도 기기 내 모델은 7회 모두 생성 오류로 끝났습니다. 따라서 실제 모델이 고른 도구와 자연어 답변의 정확도는 현재 계산할 수 없습니다. [모범 호출 결과](../benchmarks/operational/language_reference.json), [기기 내 모델 결과](../benchmarks/operational/language_macos.json)
 

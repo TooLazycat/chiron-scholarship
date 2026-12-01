@@ -1,0 +1,18 @@
+{
+  "version": "0.3.0rc3",
+  "source_checkout": "2981e218195cef4bcb68a81fdf46f8ad2ffc7be2",
+  "source_product": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+  "host": "macOS arm64",
+  "python": "3.14.7",
+  "mcp_sdk": "1.30.0",
+  "observations": [
+    "----------------------------------------------------------------------",
+    "Ran 444 tests in 49.231s",
+    "",
+    "OK (skipped=2)"
+  ],
+  "tests": 444,
+  "passed": 442,
+  "skipped": 2,
+  "failures": 0
+}

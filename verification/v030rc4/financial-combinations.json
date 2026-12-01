@@ -1,0 +1,56 @@
+{
+  "experiment_id": "financial-combinations-synthetic-rc4",
+  "observed_at": "2026-12-01T13:38:00.982355+00:00",
+  "environment": {
+    "platform": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7"
+  },
+  "baseline_product": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+  "baseline_verification": "2981e218195cef4bcb68a81fdf46f8ad2ffc7be2",
+  "baseline": {
+    "shortlist_argument": false,
+    "combination_output": false,
+    "joint_application_label_captured": false
+  },
+  "fixture": "tests/test_financial_portfolios.py:SCENARIOS",
+  "fixture_sha256": "788ab2baa1f71b6d1040b24346d8a87ea83315cdc6d10a4d4323049094ee125d",
+  "gold": "manually specified synthetic constraints independent of the parser, no team holdout used",
+  "as_of": "2026-12-01T09:00:00+00:00",
+  "notices": 5,
+  "subset_min_size": 2,
+  "subset_max_size": 5,
+  "measured": {
+    "evaluated_subsets": 26,
+    "complete_oracle_matches": 26,
+    "application_decisions": {
+      "compatible": 4,
+      "incompatible": 15,
+      "needs_verification": 7
+    },
+    "award_decisions": {
+      "incompatible": 19,
+      "compatible": 7
+    },
+    "conditional_fixed_one_off_totals": 2
+  },
+  "stdio": {
+    "tool": "find_scholarships",
+    "cases": 1,
+    "outcome": "B+C application compatible, concurrent awards incompatible",
+    "level": "L2"
+  },
+  "limits": [
+    "synthetic labelled Korean source passages only",
+    "1 confirmed simulated user with empty award history for the exhaustive oracle",
+    "shortlist of 2 to 5 grants or scholarships",
+    "no institution award, real L4, guaranteed payout or independent quality measurement"
+  ],
+  "check": "PYTHONPATH=src python -m unittest -q tests.test_financial_portfolios",
+  "revision_regression": {
+    "case": "verified old deadline retained after official page replaced dates with a pending notice",
+    "before": "row stayed eligible and allowed conditional KRW 300000",
+    "after": "both simultaneous decisions need verification; no conditional total",
+    "coverage": "updated official detail stored into the same synthetic notice id"
+  }
+}

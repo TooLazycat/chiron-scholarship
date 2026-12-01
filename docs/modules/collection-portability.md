@@ -1,5 +1,9 @@
 # 수집기 이식성과 검증 범위
 
+### 장학 공고의 행과 열
+
+DOCX, HWPX와 XLSX의 표는 행과 실제 셀 위치를 함께 읽습니다. 병합 정보, 불연속 열, 각주와 프로그램별 행을 평문으로 이어서 자격을 확정하면 다른 대상의 조건이 섞일 수 있습니다. 단순한 두 열짜리 항목표에서는 한 행 안에서만 근거를 찾습니다. 검토가 필요한 표에서는 첨부 해시, 위치와 인용을 남깁니다. 구형 HWP 후보인 pyhwp의 공개 패키지 0.1b15는 소스 배포이고 저장소 라이선스는 AGPL-3.0입니다. 이번 배포에서 새 의존성으로 채택하지 않았습니다. 이미지와 스캔 문서의 OCR은 별도 검증이 필요합니다. [pyhwp 패키지](https://pypi.org/project/pyhwp/), [원본 저장소](https://github.com/mete0r/pyhwp)
+
 ## 텍스트 PDF와 첨부
 
 `collectors.attachments.parse_attachment(data, *, filename, content_type="", pdf_backend="auto")`는 파일 형식, 위치가 붙은 텍스트 행과 입력 바이트의 SHA-256을 반환한다. `extract_attachment`는 같은 공고의 상세 본문에서 확인한 첨부 링크와 대조한 뒤 원문 URL, 페이지, 행, 인용, 해시를 필드 근거로 저장한다. 확인되지 않은 링크에서는 마감일을 생성하지 않는다.

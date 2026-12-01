@@ -1,0 +1,107 @@
+{
+  "schema": "chiron.device/1",
+  "role": "mac",
+  "commit": "4d47b0226c8c011fe7ae6d4d094bcbf3e65cdca9",
+  "started_at": "2026-12-01T13:20:49+00:00",
+  "status": "PASSED",
+  "host": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "os_version": "27.2.1",
+    "os_matches": true,
+    "hardware_match": "MATCH",
+    "kind": "macos_native"
+  },
+  "inputs": {
+    "benchmarks/hardening_022/panel.json": "6d614223a358f8cdc7ac858363c9eba8e3e59d68c3584beb8b38d39a810db678",
+    "benchmarks/hardening_022/regression.json": "5a018819e491f03b3fe5078f37c7fd314a84d8ef6b4c5ff900e2cdac4e7b69c8",
+    "benchmarks/hardening_022/field_excerpts.json": "44860af3660814d6b39953b5598b50081cb1e534c61ccd68800bff167d235a40",
+    "benchmarks/operational/university_holdout.json": "a16016ed4b073b35278e47a2b04b6c0ca4d7092362050fb27c2598fc461ddba2",
+    "benchmarks/compatibility/public_identity_218.json": "73b331119c43d615025c455785d818ec8a2857c0e71aa88ad966a1b88cbbdcc6"
+  },
+  "stages": {
+    "install": {
+      "profile": "mcp",
+      "version": "0.3.0rc3",
+      "sha256": "93e3d22822045d1c2ab44d80c42cd200d48b85e7e4233a06b8fe1fb16e82d335",
+      "offline": true,
+      "status": "PASSED",
+      "clean_temp_prefix": true,
+      "lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+      "seconds": 14.006
+    },
+    "sample": {
+      "status": "PASSED",
+      "records": 218,
+      "id_url_sha256": "95d591a202f47514676c342a0904b262b93d08509ffd2d9f228a8010e58a22a8",
+      "seconds": 0.04
+    },
+    "stdio": {
+      "status": "PASSED",
+      "transport": "stdio",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "sessions": 2,
+      "protocol": "2025-11-25",
+      "sample_records": 218,
+      "same_id_on_reconnect": true,
+      "mcp_sdk": "1.30.0",
+      "seconds": 3.205
+    },
+    "rest": {
+      "status": "PASSED",
+      "requests": {
+        "health": {
+          "http_status": 200,
+          "matched": true
+        },
+        "search": {
+          "http_status": 200,
+          "matched": true
+        },
+        "live_detail_id": {
+          "http_status": 200,
+          "matched": true
+        }
+      },
+      "seconds": 0.511
+    },
+    "http": {
+      "status": "PASSED",
+      "transport": "tcp_loopback",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "sessions": 2,
+      "protocol": "2025-11-25",
+      "sample_records": 218,
+      "same_id_on_reconnect": true,
+      "seconds": 1.347
+    },
+    "regression_suite": {
+      "status": "PASSED",
+      "ran": 444,
+      "passed": 442,
+      "skipped": 2,
+      "failures": [],
+      "unexpected_skips": [],
+      "seconds": 67.174
+    }
+  },
+  "finished_at": "2026-12-01T13:22:17+00:00"
+}

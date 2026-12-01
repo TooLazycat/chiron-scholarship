@@ -1,0 +1,29 @@
+{
+  "schema": "chiron.native-model-preflight/1",
+  "observed_utc": "2026-12-01T13:40:47.907099+00:00",
+  "client": "Codex CLI 0.171.0",
+  "native_login_status": "authenticated_via_chatgpt",
+  "sqlite_state": "temporary_directory",
+  "host_usage_rpc": "BLOCKED",
+  "host_usage_error_code": -32000,
+  "thread_started": false,
+  "model_turns": 0,
+  "api_key_used": false,
+  "account_details_recorded": false,
+  "official_usage_docs": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
+  "official_rate_rpc_docs": "https://developers.openai.com/codex/app-server/",
+  "initialize": "BLOCKED",
+  "rate_rpc": "NOT_REACHED",
+  "initialize_error_code": null,
+  "process_exited": true,
+  "subscription_capacity": "UNVERIFIED",
+  "native_codex_l4": "BLOCKED",
+  "existing_daemon_readonly_check": {
+    "observed_utc": "2026-12-01T13:41:56.366850+00:00",
+    "initialize": "BLOCKED",
+    "rate_rpc": "NOT_REACHED",
+    "subscription_capacity": "UNVERIFIED"
+  },
+  "native_startup_reason": "The native app-server exited before initialize. A second startup with temporary SQLite state and logs returned OS error 1 (operation not permitted).",
+  "model_usage_decision": "Included capacity could not be verified. No thread, model turn, credit purchase or reset was requested."
+}

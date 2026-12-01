@@ -1,0 +1,69 @@
+{
+  "scheme": "chiron.rc3-distribution/1",
+  "reproducibility": "separate temporary source build, pinned offline wheels, same git revision",
+  "platform": "macOS arm64 CPython 3.14",
+  "kits": {
+    "public": {
+      "version": "0.3.0rc4",
+      "git_commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "distribution": "public-synthetic",
+      "files": {
+        "chiron-antigravity-0.3.0rc4.zip": {
+          "sha256": "dc508642c940d8303facae727408154fcb63503c8229cf3e5e18a268f1096b23",
+          "bytes": 12643
+        },
+        "chiron-claude-code-0.3.0rc4.zip": {
+          "sha256": "ce451a92093e061006f3e5aa3417e4a36b509cf4069fa9cfcbce66b3d416d495",
+          "bytes": 13045
+        },
+        "chiron-claude-desktop-0.3.0rc4.mcpb": {
+          "sha256": "aff0d06f128c7b35bc75f09f5a0cabc6ef29efa27446c7e9b9f909d3791a29dc",
+          "bytes": 7236
+        },
+        "chiron-codex-marketplace-0.3.0rc4.zip": {
+          "sha256": "bc3834d4aa8261d2a79a7f6bee44b5481a8c3b37b710d91d37742312dce026dc",
+          "bytes": 14201
+        },
+        "chiron-gemini-0.3.0rc4.zip": {
+          "sha256": "7a00ec9cfed7d1a2715df8363247e68ee7927c08d1051d55d37f2c248280c0e1",
+          "bytes": 12731
+        },
+        "chiron-installer-skill-0.3.0rc4.zip": {
+          "sha256": "04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88",
+          "bytes": 4454
+        },
+        "chiron-openai-0.3.0rc4.zip": {
+          "sha256": "e659b827dd5a62704381c6e1ccb73809028e41f9ee83b0b8edbb2a4fe51e3058",
+          "bytes": 13517
+        },
+        "project-chiron-v0.3.0rc4.zip": {
+          "sha256": "b33cb0e7881d1e4ef0e34a88034ff79945cab02586c4ba9f7d238efb132c5247",
+          "bytes": 9518553
+        },
+        "project_chiron-0.3.0rc4-py3-none-any.whl": {
+          "sha256": "df70d382a78f7641d2f56b87257e23b49f5af8bbd0c0ed018da04bbef0f71f90",
+          "bytes": 256623
+        }
+      },
+      "independent_build_byte_identical": true,
+      "zip_manifest_files_verified": 146
+    },
+    "qa": {
+      "version": "0.3.0rc4",
+      "git_commit": "1069369ab65fe3def0ab51fe616a759306e65278",
+      "distribution": "development-qa",
+      "files": {
+        "project-chiron-v0.3.0rc4.zip": {
+          "sha256": "4ab2638f67e7348b4a71372b892ec66a3daa6195d47d573cbab34b63b0d13744",
+          "bytes": 10947115
+        },
+        "project_chiron-0.3.0rc4-py3-none-any.whl": {
+          "sha256": "dfc56844d608eecae93dec6c4d645c60ca2c341e600a4eebae118d40c59859ef",
+          "bytes": 306005
+        }
+      },
+      "independent_build_byte_identical": true,
+      "zip_manifest_files_verified": 597
+    }
+  }
+}

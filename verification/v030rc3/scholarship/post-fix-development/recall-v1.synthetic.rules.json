@@ -1,0 +1,100 @@
+{
+  "schema": "chiron.scholarship-predictions/1",
+  "mode": "captured_body_replay",
+  "method": "rules",
+  "model_calls": 0,
+  "model_recording": null,
+  "attachment_replay": {
+    "attempted": 0,
+    "text_extracted": 0
+  },
+  "elapsed_seconds": 0.004495,
+  "engine_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+  "working_engine_changes": true,
+  "records": {
+    "synthetic-recall-v1": {
+      "official_url": "https://example.edu/rc3/synthetic-recall-v1",
+      "fields": {
+        "title": {
+          "value": "[합성] 재학생 생활비 지원",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "detail title",
+          "method": "listing-detail-title-match",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "[합성] 재학생 생활비 지원",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        },
+        "eligibility": {
+          "value": "재학생",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        },
+        "eligibility_logic": {
+          "value": "{\"conditions\":[{\"kind\":\"enrollment\",\"value\":\"enrolled\"}],\"operator\":\"all\"}",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        },
+        "required_rule": {
+          "value": "{\"kind\":\"enrollment\",\"value\":\"enrolled\"}",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격: 재학생",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        },
+        "requirements_attestation": {
+          "value": "1",
+          "url": "https://example.edu/rc3/synthetic-recall-v1",
+          "locator": "text line 3",
+          "method": "detail-exhaustive-statement",
+          "status": "VERIFIED",
+          "precision": null,
+          "quote": "지원 자격은 위 한 가지가 전부이며 추가 요건, 제외 기준, 첨부 서류는 없습니다.",
+          "content_sha256": "6c5a2f8f5882062af788994a5b825fe9224bc7bd14319db5db4eb8c46f1cc802"
+        }
+      },
+      "decisions": {
+        "enrolled": "ELIGIBLE",
+        "on_leave": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "identity_confirmed": true,
+      "warnings": [],
+      "attachments": {}
+    }
+  },
+  "experiment_id": "recall-v1.synthetic-rc3-post-fix-dev",
+  "run": {
+    "recorded_at_utc": "2026-12-01T12:59:46.175768+00:00",
+    "os": "Darwin",
+    "os_version": "27.2.0",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "tool_revision": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+    "tool_sha256": {
+      "evaluate.py": "8330c05b677ad1211eb67452aee6aec50f3b4203088b3691dc7293b9728fe088",
+      "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+    },
+    "settings_sha256": "c79a453a02ca26b14a48758e9a86f2de59c68c46ad92fe37d8418eb77093a40d",
+    "prompt_sha256": null,
+    "model_cost_usd": 0,
+    "model_input_tokens": 0,
+    "model_output_tokens": 0
+  },
+  "input_sha256": "1e7fe633ad403afda87a6f842d25cdcf6aa4990eb2d613626f128fd5929c337d",
+  "recording_sha256": null,
+  "engine_source_sha256": "d2d67f4aff57dda3d6cf9a6bc2e0d2652ce5666d2960fc689603064946bdee78"
+}

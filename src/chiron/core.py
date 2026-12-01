@@ -60,6 +60,14 @@ def cleaned(value: str, maximum: int = 500, *, required: bool = True) -> str:
     return value
 
 
+_HANGUL_GAP = re.compile(r"(?<=[가-힣])\s+(?=[가-힣])")
+
+
+def hangul_spacing_key(text: str) -> str:
+    """Case-fold an NFC title and remove only whitespace between Korean syllables."""
+    return _HANGUL_GAP.sub("", unicodedata.normalize("NFC", text).casefold())
+
+
 def terms(value: str) -> set[str]:
     text = unicodedata.normalize("NFKC", value).casefold()
     return {word for word in re.findall(r"[^\W_]+", text) if len(word) >= 2}

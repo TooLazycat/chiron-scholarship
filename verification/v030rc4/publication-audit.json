@@ -1,0 +1,25 @@
+{
+  "scope": "all newly reachable source blob versions after remote main, plus new rc4 verification working files except this report",
+  "remote_main_base": "0cf8cb8e0c426241d9daa12eb758e98337485790",
+  "product_revision": "1069369ab65fe3def0ab51fe616a759306e65278",
+  "scanned_file_versions": 262,
+  "bytes": 2373596,
+  "signals_paths": {
+    "credentials": [],
+    "phone": [],
+    "home_path": [],
+    "sqlite": []
+  },
+  "human_review": {
+    "publication_surface": "source code, synthetic fixtures, development measurements, public metadata and short attributed excerpts",
+    "observations": 33,
+    "quotes": 99,
+    "quote_characters": 1943,
+    "max_quote_characters": 46,
+    "actual_notice_full_text_in_new_source": false,
+    "raw_real_notice_model_response_published": false,
+    "sealed_team_gold_opened": false,
+    "user_database_or_token_published": false
+  },
+  "limits": "Exact patterns plus manual review of new data classes; not a determination of blanket redistribution rights. Public installer packages only the authored fictional record."
+}

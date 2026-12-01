@@ -1,0 +1,50 @@
+{
+  "schema": "chiron.application-fact-review/1",
+  "scope": "Synthetic owner, one study question. Four observations, no general semantic accuracy estimate. A proposed import still required user confirmation in rc2.",
+  "rc2_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "rc2": {
+    "source_sha256": {
+      "src/chiron/applications.py": "ebff951dee90a4a45910653a1fc00117f8612a4e665e02ac3c7fe20af30c164c",
+      "src/chiron/career_documents.py": "dc63e1939366f6928a34d81fdb4cb0017357d4726f2b9b30a5218d8928d133a6"
+    },
+    "team_subject_clipped": "proposed",
+    "percent_point_clipped": "proposed",
+    "borrowed_number_review": {
+      "unverified_numbers": [],
+      "saved": false,
+      "line_statuses": [],
+      "confirmed_source_version": []
+    },
+    "approval_after_source_change": "DRAFT_CONFLICT"
+  },
+  "rc3": {
+    "source_sha256": {
+      "src/chiron/applications.py": "abb8f845d3634bb791ce5198fbae00191109bc54e5da3d26fc28863f7fddbacb",
+      "src/chiron/career_documents.py": "4d156005b4c626d9c8387b3b162f1d513996fa7c118d99968c2390539f210b89"
+    },
+    "team_subject_clipped": "rejected",
+    "percent_point_clipped": "rejected",
+    "borrowed_number_review": {
+      "unverified_numbers": [
+        "12건"
+      ],
+      "saved": false,
+      "line_statuses": [
+        "matched",
+        "unverified_text"
+      ],
+      "confirmed_source_version": [
+        1
+      ]
+    },
+    "approval_after_source_change": "DRAFT_CONFLICT"
+  },
+  "verification": [
+    "tests.test_application_provenance",
+    "tests.test_personal",
+    "tests.test_core_intelligence",
+    "tests.test_shared_local_memory"
+  ],
+  "tests_run": 36,
+  "tests_passed": 36
+}

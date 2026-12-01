@@ -1,0 +1,130 @@
+{
+  "schema": "chiron.recommendation-trace/1",
+  "scope": "synthetic development regression; local stdio via MCP Python SDK; L2",
+  "baseline_checkout": "0cf8cb8",
+  "baseline_product": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "before": {
+    "dataset": "first-party synthetic cases; IDs stable; application dates relative to execution day",
+    "observed_at": "2026-12-01T12:58:23.414721+00:00",
+    "ids": {
+      "living": "5c50355ed021b493ee3a643905d34148",
+      "missing": "f1da1971fb614ab90a3864e9aefd3dcc",
+      "work": "0bcf4a8dd11b8845b48fb037f33b1f0a",
+      "excluded": "273d48cd988bff54ba64873e0afa7605",
+      "loan": "543338ad8cb704891053ad8539fcb74e",
+      "partial": "5c0f1ff5122c9b4510ed32512cd242b5"
+    },
+    "stored": 6,
+    "scope": {
+      "category": "financial_support"
+    },
+    "target": {
+      "id": "5c50355ed021b493ee3a643905d34148",
+      "eligibility": "ELIGIBLE",
+      "relevance_score": 0,
+      "matched_after_bypassing_pool": false
+    },
+    "stages": {
+      "pool_ids": [],
+      "scope_ids": [],
+      "eligibility_evaluated": [],
+      "relevance_evaluated": [],
+      "ranked_service_ids": [],
+      "mcp_returned_ids": []
+    },
+    "counts": {
+      "pool_ids": 0,
+      "scope_ids": 0,
+      "eligibility_evaluated": 0,
+      "relevance_evaluated": 0,
+      "ranked_service_ids": 0,
+      "mcp_returned_ids": 0
+    },
+    "scholarship_groups": {
+      "eligible": [
+        "5c50355ed021b493ee3a643905d34148",
+        "0bcf4a8dd11b8845b48fb037f33b1f0a"
+      ],
+      "needs_verification": [
+        "f1da1971fb614ab90a3864e9aefd3dcc"
+      ],
+      "excluded": [
+        "273d48cd988bff54ba64873e0afa7605"
+      ],
+      "loans": [
+        "543338ad8cb704891053ad8539fcb74e"
+      ]
+    }
+  },
+  "after": {
+    "dataset": "first-party synthetic cases; IDs stable; application dates relative to execution day",
+    "observed_at": "2026-12-01T12:58:24.707683+00:00",
+    "ids": {
+      "living": "5c50355ed021b493ee3a643905d34148",
+      "missing": "f1da1971fb614ab90a3864e9aefd3dcc",
+      "work": "0bcf4a8dd11b8845b48fb037f33b1f0a",
+      "excluded": "273d48cd988bff54ba64873e0afa7605",
+      "loan": "543338ad8cb704891053ad8539fcb74e",
+      "partial": "5c0f1ff5122c9b4510ed32512cd242b5"
+    },
+    "stored": 6,
+    "scope": {
+      "category": "financial_support"
+    },
+    "target": {
+      "id": "5c50355ed021b493ee3a643905d34148",
+      "eligibility": "ELIGIBLE",
+      "relevance_score": 0,
+      "matched_after_bypassing_pool": true
+    },
+    "stages": {
+      "pool_ids": [
+        "0bcf4a8dd11b8845b48fb037f33b1f0a",
+        "273d48cd988bff54ba64873e0afa7605",
+        "543338ad8cb704891053ad8539fcb74e",
+        "5c0f1ff5122c9b4510ed32512cd242b5",
+        "5c50355ed021b493ee3a643905d34148",
+        "f1da1971fb614ab90a3864e9aefd3dcc"
+      ],
+      "scope_ids": [
+        "5c50355ed021b493ee3a643905d34148"
+      ],
+      "eligibility_evaluated": [
+        "5c50355ed021b493ee3a643905d34148"
+      ],
+      "relevance_evaluated": [
+        "5c50355ed021b493ee3a643905d34148"
+      ],
+      "ranked_service_ids": [
+        "5c50355ed021b493ee3a643905d34148"
+      ],
+      "mcp_returned_ids": [
+        "5c50355ed021b493ee3a643905d34148"
+      ]
+    },
+    "counts": {
+      "pool_ids": 6,
+      "scope_ids": 1,
+      "eligibility_evaluated": 1,
+      "relevance_evaluated": 1,
+      "ranked_service_ids": 1,
+      "mcp_returned_ids": 1
+    },
+    "scholarship_groups": {
+      "eligible": [
+        "5c50355ed021b493ee3a643905d34148",
+        "0bcf4a8dd11b8845b48fb037f33b1f0a"
+      ],
+      "needs_verification": [
+        "5c0f1ff5122c9b4510ed32512cd242b5",
+        "f1da1971fb614ab90a3864e9aefd3dcc"
+      ],
+      "excluded": [
+        "273d48cd988bff54ba64873e0afa7605"
+      ],
+      "loans": [
+        "543338ad8cb704891053ad8539fcb74e"
+      ]
+    }
+  }
+}

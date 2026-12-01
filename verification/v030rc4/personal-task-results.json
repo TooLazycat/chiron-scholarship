@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "cases": "synthetic development probes; results use local service calls",
+  "reference_product": "4d47b02",
+  "reference_checkout": "2981e218195cef4bcb68a81fdf46f8ad2ffc7be2",
+  "candidate": "post-rc3 source at the enclosing commit",
+  "python": "3.14.7",
+  "system": "Darwin 27.2.0 arm64",
+  "input_program_sha256": "c79b55bb44eb5b7e29098a665df01452af54b159c80d050036f92b1fb8d3dabc",
+  "rc3": {
+    "question_retrieval": {
+      "project": false,
+      "task": false,
+      "outcome": false,
+      "unrelated": false
+    },
+    "document_credential_candidates": {
+      "earned": "proposed",
+      "pending": "proposed",
+      "unearned": "proposed",
+      "third_party": "proposed"
+    },
+    "application_claims": {
+      "two_supported": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "mixed": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "ownership": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "causality": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "unit_change": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "unearned": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      }
+    },
+    "clipped_personal_attribution": {
+      "group_result": "proposed",
+      "omitted_negation": "proposed",
+      "third_party_action": "proposed"
+    }
+  },
+  "post_rc3": {
+    "question_retrieval": {
+      "project": true,
+      "task": true,
+      "outcome": true,
+      "unrelated": false
+    },
+    "document_credential_candidates": {
+      "earned": "proposed",
+      "pending": "rejected",
+      "unearned": "rejected",
+      "third_party": "rejected"
+    },
+    "application_claims": {
+      "two_supported": {
+        "state": "ready_for_review",
+        "matched": 2,
+        "unverified": 0
+      },
+      "mixed": {
+        "state": "needs_review",
+        "matched": 1,
+        "unverified": 1
+      },
+      "ownership": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "causality": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "unit_change": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      },
+      "unearned": {
+        "state": "needs_review",
+        "matched": 0,
+        "unverified": 1
+      }
+    },
+    "clipped_personal_attribution": {
+      "group_result": "rejected",
+      "omitted_negation": "rejected",
+      "third_party_action": "rejected"
+    }
+  },
+  "verification": {
+    "targeted_tests": 49,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "coverage": [
+      "versioned public-to-private upgrade rehearsal with private bytes retained",
+      "private SQLite schema migration",
+      "client-scoped revocation",
+      "competing writes",
+      "three authorized stdio sessions",
+      "user and remote-scope separation",
+      "document import and approval",
+      "experience and draft verification"
+    ],
+    "test_modules": [
+      "tests.test_personal_intelligence_rc4",
+      "tests.test_application_provenance",
+      "tests.test_core_intelligence.PersonalIntelligenceTests",
+      "tests.test_personal",
+      "tests.test_shared_local_memory",
+      "tests.test_install.LifecycleTests.test_public_upgrade_rehearses_private_migration_without_rewriting_original",
+      "tests.test_remote_auth"
+    ]
+  }
+}

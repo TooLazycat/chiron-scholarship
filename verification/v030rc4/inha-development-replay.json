@@ -1,0 +1,410 @@
+{
+  "schema": "chiron.inha-development-audit/1",
+  "partition": "development",
+  "provenance": "Replay of official notice bodies received through the Inha MCP connector",
+  "observation_time": "2026-12-01T12:57:04+00:00",
+  "source_sha256": {
+    "src/chiron/collectors/connector_sections.py": "a7b954130ed11871f0b1071f91fa77564080d07eb9c179de0d71d0fd79d612a0",
+    "src/chiron/collectors/extraction.py": "d0ee68b2b30c25d66e54d6c5f02fe449585d1b59c3c83037b50d984beb26190a",
+    "src/chiron/collectors/legacy.py": "1ddbaa28cb0b32152753fcfa07355c79bf8ca6fc60b224eba5be73b223a4d61c"
+  },
+  "input_sha256": "28591080213206bb4ee227edb20bd04075e9a99433656fdfc9a81a6bcfeb84be",
+  "metadata_sha256": "32e665e847a02a97b68ea60f9b6ce769f5fafc6c3fb8b7580953eee257982168",
+  "rc3_receipt_sha256": "5905a6bbe0dc5800777da4b964dcaf0d3b67a1e6303325bfbde994ca30090731",
+  "rc3_deadline_observations_reproduced": true,
+  "baseline_revision": "2981e218195cef4bcb68a81fdf46f8ad2ffc7be2",
+  "deadline": {
+    "rc3": {
+      "applicable": 11,
+      "uncontested": 7,
+      "correct": 7
+    },
+    "candidate": {
+      "applicable": 11,
+      "uncontested": 11,
+      "correct": 11
+    },
+    "body_only": {
+      "applicable": 11,
+      "uncontested": 7,
+      "correct": 7
+    }
+  },
+  "eligibility": {
+    "applicable": 11,
+    "returned": 10,
+    "strict_value_match": 0,
+    "reference_quote_in_value": 10,
+    "returned_value_literal_in_source": 10,
+    "bound_to_source_span": 10,
+    "complete_requirements_gold": 0,
+    "structured_tree_gold": 0,
+    "profile_decision_gold": 0,
+    "corresponding_accuracies": null
+  },
+  "protocol": {
+    "public_tools_listed": 7,
+    "public_records_found": 11,
+    "sqlite_matches_stdio_evidence": 11,
+    "fields_by_status": {
+      "deadline_at": {
+        "PARTIAL": 8,
+        "VERIFIED": 3
+      },
+      "starts_at": {
+        "PARTIAL": 5
+      },
+      "eligibility": {
+        "PARTIAL": 10
+      },
+      "support_amount": {
+        "PARTIAL": 2
+      }
+    },
+    "calendar_conflicts": []
+  },
+  "rows": [
+    {
+      "id": "inha-scholarship:46243",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46243/artclView.do",
+      "reference_deadline": "2026-11-27T15:00:00+09:00",
+      "rc3": {
+        "status": "VERIFIED",
+        "value": "2026-11-27T06:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "VERIFIED",
+        "value": "2026-11-27T06:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-11-27T06:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 424,
+        "reference_characters": 30
+      }
+    },
+    {
+      "id": "inha-scholarship:46229",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46229/artclView.do",
+      "reference_deadline": "2026-12-10T18:00:00+09:00",
+      "rc3": {
+        "status": "PARTIAL",
+        "value": "2026-12-10T09:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-12-10T09:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-12-10T09:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 73,
+        "reference_characters": 16
+      }
+    },
+    {
+      "id": "inha-scholarship:46194",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46194/artclView.do",
+      "reference_deadline": "2026-11-22",
+      "rc3": {
+        "status": "PARTIAL",
+        "value": "2026-11-22",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-11-22",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-11-22",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 188,
+        "reference_characters": 34
+      }
+    },
+    {
+      "id": "inha-scholarship:46184",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do",
+      "reference_deadline": "2026-12-03",
+      "rc3": {
+        "status": "PARTIAL",
+        "value": "2026-12-03",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-12-03",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-12-03",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 268,
+        "reference_characters": 25
+      }
+    },
+    {
+      "id": "inha-scholarship:46174",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46174/artclView.do",
+      "reference_deadline": "2026-11-23T17:00:00+09:00",
+      "rc3": {
+        "status": "VERIFIED",
+        "value": "2026-11-23T08:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "VERIFIED",
+        "value": "2026-11-23T08:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-11-23T08:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 216,
+        "reference_characters": 18
+      }
+    },
+    {
+      "id": "inha-scholarship:46173",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46173/artclView.do",
+      "reference_deadline": "2026-11-20T15:00:00+09:00",
+      "rc3": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-11-20T06:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 450,
+        "reference_characters": 25
+      }
+    },
+    {
+      "id": "inha-scholarship:46166",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46166/artclView.do",
+      "reference_deadline": "2026-11-20T15:00:00+09:00",
+      "rc3": {
+        "status": "VERIFIED",
+        "value": "2026-11-20T06:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "VERIFIED",
+        "value": "2026-11-20T06:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "eligibility": {
+        "returned": false
+      }
+    },
+    {
+      "id": "inha-scholarship:46131",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46131/artclView.do",
+      "reference_deadline": "2026-11-19T00:00:00+09:00",
+      "rc3": {
+        "status": "CONFLICT",
+        "value": "2026-11-05",
+        "precision": "date",
+        "matches_reference": null
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-11-18T15:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-11-18T15:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 344,
+        "reference_characters": 16
+      }
+    },
+    {
+      "id": "inha-scholarship:46112",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46112/artclView.do",
+      "reference_deadline": "2026-12-24T16:00:00+09:00",
+      "rc3": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-12-24T07:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 444,
+        "reference_characters": 23
+      }
+    },
+    {
+      "id": "inha-scholarship:46108",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46108/artclView.do",
+      "reference_deadline": "2026-12-11",
+      "rc3": {
+        "status": "PARTIAL",
+        "value": "2026-12-11",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-12-11",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "PARTIAL",
+        "value": "2026-12-11",
+        "precision": "date",
+        "matches_reference": true
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 276,
+        "reference_characters": 27
+      }
+    },
+    {
+      "id": "inha-scholarship:46077",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/46077/artclView.do",
+      "reference_deadline": "2026-11-11T17:00:00+09:00",
+      "rc3": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "candidate": {
+        "status": "PARTIAL",
+        "value": "2026-11-11T08:00:00+00:00",
+        "precision": "datetime",
+        "matches_reference": true
+      },
+      "body_only": {
+        "status": "MISSING",
+        "value": null,
+        "matches_reference": null
+      },
+      "eligibility": {
+        "returned": true,
+        "strict_value_match": false,
+        "reference_quote_in_value": true,
+        "returned_value_literal_in_source": true,
+        "bound_to_source_span": true,
+        "returned_characters": 155,
+        "reference_characters": 23
+      }
+    }
+  ],
+  "attachment_bytes": 0,
+  "direct_https_requests": 0,
+  "model_calls": 0
+}
