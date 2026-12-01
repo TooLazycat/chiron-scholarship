@@ -2,7 +2,7 @@ import re
 from collections import Counter, defaultdict
 from contextlib import suppress
 from dataclasses import replace
-from datetime import datetime
+from datetime import date, datetime, time
 
 from ..core import (
     KST,
@@ -155,6 +155,58 @@ def _add_date(
         )
 
 
+def _date_bounds(observation):
+    if observation.precision == "datetime":
+        moment = datetime.fromisoformat(observation.value)
+        return moment, moment
+    day = date.fromisoformat(observation.value)
+    return datetime.combine(day, time.min, KST), datetime.combine(day, time.max, KST)
+
+
+def _with_inha_excerpt(record, body, source):
+    # Parse before reconciling. A structured field must not suppress the second observation.
+    dates = ("starts_at", "deadline_at")
+    context = {k: v for k, v in record.evidence.items() if k not in dates}
+    result = extract_detail(
+        replace(record, evidence=context),
+        record.title + "\n" + body,
+        source=source,
+        content_type="text/plain",
+    )
+    fields = dict(record.evidence)
+    conflict = False
+    has_window_excerpt = False
+    for key in (*dates, "eligibility", "support_amount"):
+        hint = result.record.evidence.get(key)
+        if (
+            not hint
+            or hint.status != EvidenceStatus.PARTIAL
+            or not hint.method.startswith("numbered-text-excerpt")
+        ):
+            continue
+        hint = replace(hint, method="legacy-inha-" + hint.method)
+        if key in dates:
+            has_window_excerpt = True
+        previous = fields.get(key)
+        if previous is None:
+            fields[key] = hint
+        elif key in dates:
+            old_low, old_high = _date_bounds(previous)
+            new_low, new_high = _date_bounds(hint)
+            if old_high < new_low or new_high < old_low:
+                # The original value and locator remain visible alongside the conflicting excerpt.
+                fields[key + "_alternative_2"] = hint
+                conflict = True
+    if has_window_excerpt and all(k in fields for k in dates):
+        conflict |= _date_bounds(fields["starts_at"])[0] > _date_bounds(fields["deadline_at"])[1]
+    if conflict:
+        # Endpoints describe one application window. Neither endpoint should assert that it is open.
+        for key in dates:
+            if key in fields:
+                fields[key] = replace(fields[key], status=EvidenceStatus.CONFLICT)
+    return replace(record, evidence=fields)
+
+
 def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -> Record:
     own = source.owns(raw["url"])
     same = detail.get("url") == raw["url"]
@@ -232,20 +284,7 @@ def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -
         and isinstance(body, str)
         and 0 < len(body) <= 24_000
     ):
-        result = extract_detail(
-            record, raw["title"] + "\n" + body, source=source, content_type="text/plain"
-        )
-        additions = {}
-        for key in ("eligibility", "starts_at", "deadline_at", "support_amount"):
-            hint = result.record.evidence.get(key)
-            if (
-                key not in fields
-                and hint
-                and hint.status == EvidenceStatus.PARTIAL
-                and hint.method.startswith("numbered-text-excerpt")
-            ):
-                additions[key] = replace(hint, method="legacy-inha-" + hint.method)
-        return replace(record, evidence=fields | additions)
+        return _with_inha_excerpt(record, body, source)
     if (
         provider == "radar"
         and same

@@ -66,7 +66,7 @@ class NumberedTranscriptTests(TestCase):
             with self.subTest(role=role, data=replaced):
                 self.assertNotIn(role, [x.role for x in numbered_sections(line(replaced)) or ()])
 
-    def test_normal_legacy_ingestion_adds_missing_excerpts_only(self):
+    def test_normal_legacy_keeps_both_conflicting_dates_and_marks_window_unknown(self):
         snapshot = inha_snapshot()
         detail = snapshot["details"][0]["notice"]
         detail["content"] = PARAGRAPH
@@ -76,7 +76,11 @@ class NumberedTranscriptTests(TestCase):
         self.assertEqual(record.evidence["eligibility"].method, "legacy-inha-numbered-text-excerpt")
         self.assertEqual(record.evidence["starts_at"].value, "2027-03-01")
         self.assertEqual(record.evidence["deadline_at"].value, "2026-12-11T08:00:00+00:00")
-        self.assertEqual(record.evidence["deadline_at"].status, "VERIFIED")
+        self.assertEqual(record.evidence["deadline_at"].status, "CONFLICT")
+        self.assertEqual(record.evidence["starts_at"].status, "CONFLICT")
+        alternative = record.evidence["deadline_at_alternative_2"]
+        self.assertEqual(alternative.value, "2027-03-08T07:00:00+00:00")
+        self.assertIn("3월 8일 16:00", alternative.quote)
         self.assertFalse(record.requirements_complete)
         for change in (
             {"title": "다른 제목"},
@@ -87,3 +91,33 @@ class NumberedTranscriptTests(TestCase):
                 snapshot["details"][0]["notice"] = detail | change
                 _, [scan] = normalize_snapshot("inha", snapshot, mode="fixture")
                 self.assertNotIn("eligibility", scan.records[0].evidence)
+
+    def test_agreement_across_timezone_and_date_precision_keeps_stronger_observation(self):
+        for end, source_value, expected in (
+            ("2026년 12월 11일 17:00", "2026-12-11T00:00:00+09:00", "2026-12-11T08:00:00+00:00"),
+            ("2026년 12월 11일", "2026-12-11T00:00:00+09:00", "2026-12-11T08:00:00+00:00"),
+        ):
+            with self.subTest(end=end):
+                snapshot = inha_snapshot()
+                detail = snapshot["details"][0]["notice"]
+                detail["deadline_at"] = source_value
+                detail["content"] = PARAGRAPH.replace("2027년 3월 1일 ~ 3월 8일 16:00", end)
+                _, [scan] = normalize_snapshot("inha", snapshot, mode="fixture")
+                ev = scan.records[0].evidence
+                self.assertEqual(
+                    (ev["deadline_at"].value, ev["deadline_at"].status), (expected, "VERIFIED")
+                )
+                self.assertNotIn("deadline_at_alternative_2", ev)
+
+    def test_distinct_clocks_on_same_day_conflict_even_if_original_partial(self):
+        snapshot = inha_snapshot()
+        detail = snapshot["details"][0]["notice"]
+        detail["deadline_at"] = "2026-12-11T08:00:00+00:00"
+        detail["date_evidence"] = []
+        detail["content"] = PARAGRAPH.replace(
+            "2027년 3월 1일 ~ 3월 8일 16:00", "2026년 12월 11일 16:00"
+        )
+        _, [scan] = normalize_snapshot("inha", snapshot, mode="fixture")
+        ev = scan.records[0].evidence
+        self.assertEqual(ev["deadline_at"].status, "CONFLICT")
+        self.assertEqual(ev["deadline_at_alternative_2"].value, "2026-12-11T07:00:00+00:00")
