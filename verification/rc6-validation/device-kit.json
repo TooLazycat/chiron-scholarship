@@ -1,0 +1,21 @@
+{
+  "schema": "chiron.rc6-device-kit-rehearsal/1",
+  "product_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "raw_release_sha256": "1e53af9131f7f3591df4e9f6e215c154afc623462c285fa89c1c9e169ec75bfb",
+  "kit": "CHIRON-v0.3.0rc6-device-kit-908bd056c531.zip",
+  "kit_sha256": "908bd056c5310fe7dfff5b5798844e6f53018b396484edd96d4d959cb904d086",
+  "kit_bytes": 11515566,
+  "verified_members": 44,
+  "repeat_byte_identical": true,
+  "single_commit_clone_fsck": "PASSED",
+  "quality_tools": {
+    "verify_device.py": "bc449560bb571b8580b6aaed6c6cf89ff98cfd3c29f24d1d3595d846f90f8854",
+    "rc4_collection_probe.py": "6d700dd9d59d02a639558cc312716a78d181a9a29470d045262a0766eea3b6d3"
+  },
+  "start_here_sha256": "f5f9dd21aad7d00bfae04de30aba4217d356f14cd3de50c0d9fc615ba8c7b6e3",
+  "recorded_qa_wheel_sha256": "592c67d0a2b88b98652a79ed8c91cc8d81489e3c37d4fe6150650acab6742788",
+  "bundled_wheelhouse": "macos-arm64-cp314",
+  "macos_cp314_lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+  "run_rc6_help": "PASSED",
+  "windows_and_ubuntu_install": "NOT_TESTED"
+}

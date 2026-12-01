@@ -1,0 +1,30 @@
+{
+  "schema": "chiron.rc6-kit-transfer-rehearsal/1",
+  "source_commit": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "kit_sha256": "908bd056c5310fe7dfff5b5798844e6f53018b396484edd96d4d959cb904d086",
+  "directory_name_includes_space_and_korean": true,
+  "single_commit_clone": true,
+  "quality_tool_hashes_match": true,
+  "qa_wheel_hash_matches": true,
+  "host_checks_on_macos": {
+    "desktop": {
+      "exit": 2,
+      "status": "BLOCKED",
+      "reason": "DEVICE_ROLE_MISMATCH",
+      "device_stages_run": 0
+    },
+    "laptop": {
+      "exit": 2,
+      "status": "BLOCKED",
+      "reason": "DEVICE_ROLE_MISMATCH",
+      "device_stages_run": 0
+    },
+    "ubuntu-vm": {
+      "exit": 2,
+      "status": "BLOCKED",
+      "reason": "DEVICE_ROLE_MISMATCH",
+      "device_stages_run": 0
+    }
+  },
+  "foreign_device_observations": 0
+}

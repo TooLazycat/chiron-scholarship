@@ -1,0 +1,20 @@
+{
+  "schema": "chiron.release-readiness-observation/1",
+  "observed_at": "2026-12-01T16:16:51+00:00",
+  "repository": "jhchoi0309/Project-CHIRON",
+  "visibility": "public",
+  "default_branch": "main",
+  "published_releases": [
+    {
+      "tag": "v0.3.0rc2",
+      "id": 464739264,
+      "prerelease": true,
+      "published_at": "2026-12-01T12:27:51Z",
+      "asset_count": 10
+    }
+  ],
+  "rc2_annotated_tag_object": "5e78749be41bb4c4f84fba8973b96dd980692f05",
+  "rc2_tag_product_commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+  "rc6_remote_tag_present": false,
+  "rc6_release_published": false
+}

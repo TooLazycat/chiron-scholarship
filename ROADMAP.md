@@ -2,13 +2,13 @@
 
 ## rc6 이후의 검증 순서
 
-이번 개발 단위에서 문서 구조에 근거한 자격 판정을 고정한다. 다음 순서는 팀원이 보관한 장학금 20건의 독립 평가와 같은 제품 커밋을 이용한 실장비 검증이다. [rc6 개발 기록](verification/v030rc6/README.md)
+이번 개발 단위에서 문서 구조에 근거한 자격 판정을 고정한다. 다음 순서는 팀원이 보관한 장학금 20건의 독립 평가와 같은 제품 커밋을 이용한 실장비 검증이다. [동결 검증 절차](verification/rc6-validation/README.md), [rc6 개발 기록](verification/v030rc6/README.md)
 
 ## 다음 검증 순서
 
 1. Ryzen Windows에서 등록 게시판의 목록, 후속 페이지, 상세, 근거 저장과 MCP 조회를 확인한다. 첫 시험을 통과한 뒤에만 신규 대학으로 넓힌다.
-2. 팀원이 독립 공고 20건을 고정 입력으로 채점한다. rc5 개발 표본에서 개선한 최상위 OR 판정과 추가 질문이 새 공고에서도 맞는지 확인한다. [rc5 개발 결과](verification/v030rc5/README.md)
-3. Windows와 Ubuntu 설치, 네이티브 앱의 자연어 호출과 사람의 지원 준비 시간을 실측한다. 각 결과를 별도의 검증 단위로 통합한다. [현재 결과와 실행 절차](verification/rc4-quality/README.md)
+2. 팀원이 독립 공고 20건을 고정 입력으로 채점한다. 같은 공식 원문과 첨부에서 rc2 규칙, rc6 규칙, 실제 모델 단독, rc6 하이브리드를 대조한다. [독립 평가 계약](benchmarks/scholarship/RC6-INDEPENDENT.md)
+3. Windows와 Ubuntu 설치, 네이티브 앱의 자연어 호출과 사람의 지원 준비 시간을 실측한다. 각 결과를 별도의 검증 단위로 통합한다. [현재 결과와 실행 절차](docs/DEVICE-VERIFICATION.md)
 
 ## rc4에서 닫은 결함과 남은 검증
 

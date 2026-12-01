@@ -1,0 +1,13 @@
+{
+  "model": "FILL_IN_DISPLAYED_MODEL",
+  "settings": {
+    "host": "FILL_IN_APPROVED_HOST",
+    "routed_model_snapshot": null,
+    "reasoning_effort": null,
+    "temperature": null,
+    "seed": null,
+    "repetitions": 1,
+    "source_scope": "locked notice bodies and shared decoded attachment scope",
+    "external_tools": false
+  }
+}

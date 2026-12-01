@@ -1,5 +1,9 @@
 # 변경 이력
 
+## rc6 동결 후 검증 도구
+
+Windows 데스크톱과 노트북, Ubuntu VM에서 동결한 소스를 선택하는 실행 절차와 장학금 독립 평가 절차를 추가했다. 제품 버전과 게시된 일반 설치 대상은 각각 rc6와 rc2다. [검증 준비 기록](verification/rc6-validation/README.md)
+
 ## v0.3.0rc6 — Document-grounded Semantic Reasoning & Hybrid Verification
 
 필수 조건을 열거한 공고에서 상위 표제, 항목의 원문 위치와 목록 종료 근거를 연결하도록 수집기와 판정기를 변경했다. 기존 공개 SQLite에서 보관하던 원문을 새 형식으로 다시 수집할 수 있다. [후보 보고서](docs/RELEASE-0.3.0rc6.md)

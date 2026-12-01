@@ -47,6 +47,8 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 
 ## 개발과 검증
 
+팀 검증 대상은 rc6 제품 커밋 `5f52167`입니다. Ryzen Windows 데스크톱, MSI PS63 Windows 노트북, Ubuntu VM에서 쓸 요청문과 명령을 장비별로 정리했습니다. 독립 평가 20건의 결과는 정답 담당자가 채점한 뒤 기록합니다. [장비별 실행 방법](docs/DEVICE-VERIFICATION.md), [팀 검증 인수인계](verification/rc6-validation/README.md)
+
 2026년 12월 1일 v0.3.0rc2를 GitHub 사전 릴리스로 게시했습니다. MacBook Air M1에서 회귀 시험 377개 중 375개가 통과했고, 나머지 2개는 Windows와 Linux 전용입니다. 실제 앱 호출은 9개 조합 중 macOS의 Codex CLI 한 곳에서 확인했습니다. 모델의 자연어 도구 선택과 독립 장학금 20건 평가는 남아 있습니다. [rc2 검증 결과](verification/v030rc2/README.md), [이전 후보 기록](verification/v030rc1/README.md), [남은 검증](KNOWN_ISSUES.md)
 
 핵심 엔진은 수집, 원문 근거, 자격 평가, 개인 메모리와 지원 준비를 담당합니다. 로컬 stdio와 선택형 HTTP 어댑터가 같은 기능을 호출합니다. 설치, 복구와 제거는 운영 코드에서 분리했습니다. [구조와 모듈 그림](ARCHITECTURE.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md), [개발자 온보딩](ONBOARDING.md), [기여 안내](CONTRIBUTING.md), [로드맵](ROADMAP.md)

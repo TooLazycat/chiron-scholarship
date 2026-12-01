@@ -2,19 +2,21 @@
 
 MacBook Air M1, Ryzen 데스크톱의 Windows 11, MSI PS63 안의 Ubuntu에서 각각 세 CLI를 시험한다. MSI의 네이티브 Windows에서도 같은 절차로 별도 신규 설치 결과를 남길 수 있다. 두 Windows 기기는 호환성 표에서 Windows 한 칸에 기기별 시도로 표시된다. WSL, Windows Server, CI, Claude 또는 Gemini의 데스크톱 앱은 해당 실기 수에 포함되지 않는다.
 
+rc6 제품 `5f52167`에서 Mac Codex의 공개 도구 직접 호출을 확인했다. 이 실행에서 모델에 자연어 요청을 보낸 횟수는 0회다. 아래 명령은 rc6를 사용한다. [Codex 실행 기록](../verification/v030rc6/codex.json), [rc4 당시 실행 명령](https://github.com/jhchoi0309/Project-CHIRON/blob/b08e18703de026c4d1f7b39dbf9b6dd0386a0c42/docs/CLIENT-VERIFICATION.md)
+
 2026년 12월 1일, rc4 제품 커밋 `1069369`의 MacBook Air M1에서 Codex CLI 0.171.0 공개 RPC를 다시 실행했다. 목표 9개 조합 중 L3 통과는 Mac Codex 1/9, L4 통과는 0/9다. Mac에서 Claude Code와 Gemini CLI를 찾지 못했고 Windows와 Ubuntu 여섯 칸은 이번 실행에서 미검증이다. Antigravity의 도구 목록 조회와 Work 터미널 중계의 자연어 도구 선택 1건은 별도로 기록한다. [rc4 기기별 원본 및 평가표](../verification/rc4-quality/native-matrix.json) / [추가 앱에서 관측한 결과](NATIVE-AI-CONNECTION.md) / [기존 rc1 평가표](../verification/v030rc1/client-matrix.json)
 
-공개 표본 218건을 임시 폴더에 복원한다. 클라이언트가 공식 MCP 프로토콜로 CHIRON을 호출한 증거가 있어야 L3를 통과한다. L4의 이번 시험 문항은 저장된 장학 공고 하나를 검색하고 상세와 원문 근거를 읽어 ID와 공식 URL을 답하는 것이다. 모델이 실제로 받은 공고와 최종 답변이 일치해야 통과한다. 개인 모드나 7개 자연어 시나리오 전체에 관한 판정은 별도 평가 대상이다. [전체 시나리오](NATURAL-LANGUAGE-EVALUATION.md)
+공개 표본 218건을 임시 폴더에 복원한다. 클라이언트가 공식 MCP 프로토콜로 CHIRON을 호출한 증거가 있어야 L3를 통과한다. L4 실기에서 사용할 문항은 저장된 장학 공고 하나를 검색하고 상세와 원문 근거를 읽어 ID와 공식 URL을 답하는 것이다. 모델이 실제로 받은 공고와 최종 답변이 일치해야 통과한다. 개인 모드나 7개 자연어 시나리오 전체에 관한 판정은 별도 평가 대상이다. [전체 시나리오](NATURAL-LANGUAGE-EVALUATION.md)
 
-## 1. 장비별 실행 환경
+## 1. rc6 장비별 실행 환경
 
-[공통 장비 검사](DEVICE-VERIFICATION.md)를 마치면 아래 명령을 새 터미널에서 실행한다. 검증 전용 폴더에 rc4 커밋을 따로 꺼내고 같은 OS와 CPU, 같은 Python으로 의존성과 해시 목록을 준비한다. 장비나 계정의 기본 MCP 설정을 바꿀 필요가 없다. Windows와 Ubuntu도 GitHub와 PyPI에 접근할 수 있으면 시작할 수 있다. Git, CPython 3.12 이상, venv와 시험할 실제 CLI가 필요하다.
+[공통 장비 검사](DEVICE-VERIFICATION.md)를 마치면 아래 명령을 새 터미널에서 실행한다. 검증 전용 폴더에 rc6 제품 커밋을 따로 꺼내고 같은 OS와 CPU, 같은 Python으로 의존성과 해시 목록을 준비한다. 장비나 계정의 기본 MCP 설정을 바꿀 필요가 없다. Windows와 Ubuntu도 GitHub와 PyPI에 접근할 수 있으면 시작할 수 있다. Git, CPython 3.12 이상, venv와 시험할 실제 CLI가 필요하다.
 
 **macOS 또는 Ubuntu**
 
 ```sh
-chiron_rev=1069369ab65fe3def0ab51fe616a759306e65278
-chiron_lab=$(mktemp -d "$HOME/CHIRON-rc4-client.XXXXXX") || exit 1
+chiron_rev=5f521673f6cac8a7c589b3e29e54101fb37fbc8b
+chiron_lab=$(mktemp -d "$HOME/CHIRON-rc6-client.XXXXXX") || exit 1
 case "$(uname -s)" in
   Darwin) chiron_py=python3.14; chiron_device=macbook-m1 ;;
   Linux)  chiron_py=python3.12; chiron_device=msi-ubuntu-vm ;;
@@ -41,15 +43,15 @@ Linux 명령은 MSI PS63에서 연 Ubuntu x64 VM에서 실행한다. macOS에서
 
 ```powershell
 $ChironDevice = 'windows-desktop' # PS63의 Windows에서는 'windows-laptop'
-$ChironRev = '1069369ab65fe3def0ab51fe616a759306e65278'
-$ChironLab = Join-Path $HOME ("CHIRON-rc4-client-" + [guid]::NewGuid().ToString('N'))
+$ChironRev = '5f521673f6cac8a7c589b3e29e54101fb37fbc8b'
+$ChironLab = Join-Path $HOME ("CHIRON-rc6-client-" + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $ChironLab -ErrorAction Stop
 $ChironCheckout = Join-Path $ChironLab 'checkout'
 git clone --no-checkout https://github.com/jhchoi0309/Project-CHIRON.git $ChironCheckout
 if ($LASTEXITCODE -ne 0) { throw 'GitHub 복제 실패' }
 Set-Location -LiteralPath $ChironCheckout
 git checkout --detach $ChironRev
-if ($LASTEXITCODE -ne 0) { throw 'rc4 제품 커밋 확인 실패' }
+if ($LASTEXITCODE -ne 0) { throw 'rc6 제품 커밋 확인 실패' }
 $ChironEnv = Join-Path $ChironLab 'client-env'
 $ChironHouse = Join-Path $ChironLab 'native-wheelhouse'
 py -3.12 -m venv $ChironEnv

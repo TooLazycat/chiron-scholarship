@@ -2,11 +2,23 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.package_device_kit import git, snapshot
+from scripts.package_device_kit import RC6_PRODUCT, git, package, snapshot
 
 
 class DeviceKitTests(unittest.TestCase):
+    def test_public_archive_from_same_rc6_commit_is_rejected_before_snapshot(self):
+        verified = {"git_commit": RC6_PRODUCT, "zip_sha256": "a" * 64}
+        with tempfile.TemporaryDirectory() as work:
+            output = Path(work) / "kit.zip"
+            with (
+                patch("scripts.package_device_kit.verify", return_value=verified),
+                self.assertRaisesRegex(ValueError, "recorded QA archive"),
+            ):
+                package(Path(work) / "public.zip", verified["zip_sha256"], output)
+            self.assertFalse(output.exists())
+
     def test_offline_clone_holds_exact_current_commit_and_no_prior_data(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)

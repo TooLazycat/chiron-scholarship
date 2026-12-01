@@ -11,10 +11,10 @@ import zipfile
 from pathlib import Path
 
 if __package__:
-    from .verify_device import RC4_PRODUCT
+    from .verify_device import RC4_PRODUCT, RC6_PRODUCT
     from .verify_release import MANIFEST, PREFIX, verify
 else:
-    from verify_device import RC4_PRODUCT
+    from verify_device import RC4_PRODUCT, RC6_PRODUCT
     from verify_release import MANIFEST, PREFIX, verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +55,14 @@ def snapshot(directory, commit, source=ROOT):
 def package(release, expected, target):
     verified = verify(release, expected_sha256=expected)
     commit = verified["git_commit"]
+    rc6_receipt = Path("verification/v030rc6/distribution.json")
+    if commit == RC6_PRODUCT:
+        # Both packages have the same commit and filenames. Only the QA archive
+        # contains the historical 218-record cohort for the device protocol.
+        qa = json.loads((ROOT / rc6_receipt).read_bytes())["kits"]["qa"]
+        qa_zip = qa["files"]["project-chiron-v0.3.0rc6.zip"]["sha256"]
+        if qa["git_commit"] != commit or verified["zip_sha256"] != qa_zip:
+            raise ValueError("The rc6 device kit requires the recorded QA archive")
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp)
@@ -90,7 +98,12 @@ def package(release, expected, target):
                 if lock in files
                 else None,
             }
-            if commit == RC4_PRODUCT:
+            if commit == RC6_PRODUCT:
+                receipt["distribution"] = qa["distribution"]
+                if inventory[wheel] != qa["files"][Path(wheel).name]["sha256"]:
+                    raise ValueError("The rc6 QA wheel differs from the distribution receipt")
+                files["quality/" + rc6_receipt.as_posix()] = (ROOT / rc6_receipt).read_bytes()
+            if commit in {RC4_PRODUCT, RC6_PRODUCT}:
                 tools = ("scripts/verify_device.py", "scripts/rc4_collection_probe.py")
                 for tool in tools:
                     files["quality/" + tool] = (ROOT / tool).read_bytes()

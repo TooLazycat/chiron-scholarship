@@ -1,5 +1,9 @@
 # 플랫폼별 연결 범위
 
+## rc6 장비 검증
+
+일반 설치용 GitHub 버전은 rc2이며, 팀 검증은 고정 rc6 제품을 사용한다. macOS arm64용 잠금 파일과 의존성은 Windows x64와 Ubuntu x64에 각각 맞는 파일로 교체한다. 장비 결과는 네이티브 설치, MCP 통신, 실제 클라이언트 호출, 모델의 자연어 선택 단계별로 기록한다. [장비별 명령](DEVICE-VERIFICATION.md), [제품별 관측표](TESTING-MATRIX.md)
+
 ## v0.3.0 로컬 연결
 
 설치 방식과 제품 호출 기록은 각각 [v0.3.0rc2 설치](INSTALLATION.md)와 [후보 검증](RELEASE-0.3.0rc2.md)에 있습니다. Codex, Claude Code, Gemini CLI 9개 조합의 분모는 유지합니다. Claude Desktop, ChatGPT Desktop과 Work, Antigravity App, CLI와 IDE 결과는 별도로 기록합니다.

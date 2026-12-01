@@ -1,0 +1,33 @@
+{
+  "schema": "chiron.rc6-validation-integration/1",
+  "frozen_product": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b",
+  "pull_request": 11,
+  "scope": "validation_tools_and_documentation",
+  "github_actions_dispatched": false,
+  "base": "b08e18703de026c4d1f7b39dbf9b6dd0386a0c42",
+  "head": "49175e9822804c37fd83194dd330ecc67321da04",
+  "tree": "bc665c3ca2c676f9d4ca71e507941ab2068de123",
+  "suite": {
+    "ok": true,
+    "ran": 552,
+    "passed": 550,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  },
+  "documents": 116,
+  "local_links": 1190,
+  "scanned_new_blobs": 41,
+  "ruff": "ruff 0.16.10"
+}

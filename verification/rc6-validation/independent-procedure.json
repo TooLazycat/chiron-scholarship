@@ -1,0 +1,48 @@
+{
+  "schema": "chiron.rc6-rehearsal/1",
+  "partition": "synthetic",
+  "completed": true,
+  "products": {
+    "A": "3a542a6292ec788a05c3b5a1be05a11e50616dc4",
+    "B_D": "5f521673f6cac8a7c589b3e29e54101fb37fbc8b"
+  },
+  "source_cases": 4,
+  "profiles": 4,
+  "attachments": 1,
+  "request_count_D": 1,
+  "actual_model_calls": 0,
+  "independent_cases_accessed": 0,
+  "arm_status": {
+    "A": "MEASURED",
+    "B": "MEASURED",
+    "C": "SIMULATED",
+    "D": "SIMULATED"
+  },
+  "positive_D_fixture_review": "CORROBORATED",
+  "negative_controls": [
+    "changed input",
+    "different request receipt",
+    "modified sealed predictions"
+  ],
+  "harness": {
+    "rc6_gate.py": "2c909771e0da10f9808b51faa0808ef0685274011b14a3b726f162467a58ac5f",
+    "rc6_score.py": "f0e1ae0c0c60a70f131b5e81a296776c7cab17ec293c33a9c5bdc6d7cae1ff04",
+    "rc4_gate.py": "b648f9c09b0577632800195672631496b4a5a0f6f3ebb92b3d2f768fbc8cd3c7",
+    "rc4_measures.py": "a21f63f139428b1ca46b61842845282f12aaa52a42338ea21ba3692629862124",
+    "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+    "adaptive_study.py": "2d548e8392b11517edeacd1a2b818eadb52095df8ed5ffd921f35349bd66a7a2",
+    "neutral_packet.py": "a357d66df0a9c0c0fe466c3835eadac439e7f5a0c1a82a28e83dad99182b4751",
+    "gold.schema.json": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+    "proposal.schema.json": "896fe8f6284ce23fb7d6fe8f5ce2307b94ce426c823ab85699c960c234bdf4c2"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "pypdf": "7.2.0"
+  },
+  "input_sha256": "febd02eb66a81836dc734ec9fb0bade8693e9d6c78caa977e16c9249d3b00493",
+  "gold_sha256": "6bbf3decf8c47869416c2d4a3e994325bf871e5c398abd847146557bc0df67c6",
+  "lock_sha256": "f0670a6232772fa828549dd3decd572f6286cdf25d7735a03be727fd5e11d899",
+  "predictions_sha256": "c6706b560da668c92132715cfa43e252e3076cd3330be9131f57cbe2fac8728f"
+}
