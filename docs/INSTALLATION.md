@@ -1,6 +1,6 @@
 # CHIRON 설치
 
-v0.2.2rc2는 로컬 stdio를 기본으로 설치합니다. MCP 환경에서 `chiron-remote-mcp`와 `chiron-remote-grant`도 사용할 수 있습니다. M1에서는 새 설치와 공개 DB의 HTTP 조회를 확인했습니다. [로컬 HTTP 사용법](REMOTE-MCP.md), [장비별 실측](TESTING-MATRIX.md)
+v0.3.0rc1은 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
 
 Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 공개 공고 스냅샷으로 시작합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
 
@@ -29,7 +29,7 @@ Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필�
 
 Linux에서 절대 경로인 `XDG_DATA_HOME`이 비어 있으면 `~/.local/share`를 사용합니다. `--prefix`로 실행 환경을, `--data-dir`로 공개, 개인 DB의 상위 디렉터리를 지정할 수 있습니다. 새 설치에서 데이터 경로의 우선순위는 `--data-dir`, `CHIRON_DATA_DIR`, OS 기본 경로입니다. 기존 설치는 저장된 경로를 재사용합니다. 두 디렉터리는 서로 독립된 경로여야 합니다. 다른 파일이 있는 미관리 실행 폴더는 설치 대상으로 사용하지 않습니다.
 
-첫 실행 시 기본 공개 공고를 가져오는 원본은 배포본에 포함된 관측 스냅샷입니다. 기존 공개 DB는 식별자와 스키마를 확인합니다. 버전 전환 시 공개 DB를 SQLite의 온라인 백업 방식으로 `<prefix>/backups`에 보관하고 복사본에서 마이그레이션을 시험합니다. 기존 개인 DB에 스키마 변경이 필요하면 권한이 제한된 임시 디렉터리에서 그 변경도 점검합니다. 실제 마이그레이션은 각 DB에서 트랜잭션으로 수행합니다. 외부 서비스로 자료를 전송하지 않습니다.
+첫 실행의 공개 공고는 배포본에 포함한 관측 스냅샷입니다. 설치 관리자는 기존 공개 DB의 식별자와 스키마를 확인하고 전환 시 `<prefix>/backups`에 복사본을 두고 검사합니다. 이전 개인 DB의 스키마 전환은 사본에서 먼저 검증합니다. 소유자가 개인 모드를 계속 쓰려면 `local-migrate`로 백업과 전환을 실행합니다. [개인 DB 이관](LOCAL-MEMORY.md)
 
 ## 설치 소스와 프로필
 
@@ -52,7 +52,7 @@ Linux에서 절대 경로인 `XDG_DATA_HOME`이 비어 있으면 `~/.local/share
 
 ## 오프라인 설치
 
-배포본에 사용할 환경의 wheelhouse가 들어 있으면 `--offline`으로 설치할 수 있습니다. rc2 배포 ZIP에는 Apple Silicon macOS의 CPython 3.14용 `wheelhouses/macos-arm64-cp314`가 들어 있습니다. 이전 후보에서 검증한 CPython 3.12와 3.15용 Mac wheelhouse는 각 배포본의 manifest에서 확인하세요. 장비 검증 키트는 ZIP 안의 `START-HERE.md`부터 실행합니다. [실장비 절차](DEVICE-VERIFICATION.md)
+오프라인 의존성이 들어 있는 배포본에는 `--offline`을 사용합니다. 이 후보 ZIP에는 Apple Silicon macOS의 CPython 3.14용 `wheelhouses/macos-arm64-cp314`가 들어 있습니다. rc2 장비 검증 키트의 대상과 해시는 `START-HERE.md`에서 찾을 수 있습니다. [실장비 절차](DEVICE-VERIFICATION.md)
 
 다른 플랫폼이나 별도 키트에는 대상 Python, OS, CPU용 wheelhouse와 별도로 확인한 lock 해시를 지정합니다.
 

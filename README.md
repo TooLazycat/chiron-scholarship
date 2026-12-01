@@ -1,6 +1,6 @@
 # PROJECT CHIRON
 
-**Autonomous Career Intelligence System | v0.3.0-dev | Local-first Career Intelligence**
+**Autonomous Career Intelligence System | v0.3.0rc1 | Local-first Career Intelligence**
 
 CHIRON은 대학 공지와 교외 모집 공고를 모아 검색 결과에 원문과 확인 시각을 붙입니다. 개인 모드를 연결하면 같은 컴퓨터에 저장한 커리어 기록으로 공고를 추천받고 확인한 경험을 바탕으로 지원서 초안을 만들 수 있습니다.
 
@@ -17,7 +17,7 @@ Python 3.12 이상과 사용할 클라이언트를 준비하세요. 비공개 �
 
 `codex`를 `claude`나 `gemini`로 바꿀 수 있습니다. Windows용 `install.ps1`도 제공합니다. 기본 등록 범위는 현재 프로젝트입니다. 다른 작업 폴더에서 쓸 때는 설치 명령에 `--project-dir "폴더 경로"`를 추가하세요. 전송받은 ZIP의 출처와 SHA-256은 첫 실행 전에 확인하세요.
 
-rc2 배포 ZIP을 받은 Apple Silicon Mac에서는 CPython 3.14로 `python3.14 scripts/install.py install --client codex --offline --yes`를 실행하세요. 장비 검증 키트에는 같은 환경의 의존성이 들어 있으며, 키트의 `START-HERE.md`에 별도 설치 절차가 있습니다. Windows와 Ubuntu에서 오프라인으로 설치하려면 해당 OS, CPU, Python용 wheelhouse를 준비하세요. [설치 입력과 오프라인 의존성](docs/INSTALLATION.md)
+후보 ZIP을 받은 Apple Silicon Mac에서는 CPython 3.14로 `python3.14 scripts/install.py install --client codex --offline --yes`를 실행하세요. Windows와 Ubuntu에서 오프라인으로 설치하려면 해당 OS, CPU, Python용 wheelhouse가 필요합니다. 기존 rc2 실기 비교에는 해당 장비 키트의 `START-HERE.md`를 사용합니다. [설치 입력과 오프라인 의존성](docs/INSTALLATION.md), [후보 보고서](docs/RELEASE-0.3.0rc1.md)
 
 설치 결과에서 진단을 확인하고 클라이언트를 다시 여세요. **“CHIRON에서 장학 공고 2개를 찾고 첫 공고의 원문과 마지막 확인 시각을 보여줘”**라고 요청하면 검색과 상세 조회를 함께 시험할 수 있습니다. 기본 표본은 2026년 11월에 관측한 공개 공고 218건입니다. 현재 접수 여부는 원문에서 다시 확인하세요.
 

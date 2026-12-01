@@ -66,7 +66,7 @@ chiron-core --data-dir "$data" local-apply-profile "내보낸 폴더/memory/PROF
 chiron-core --data-dir "$data" local-apply-state "내보낸 폴더" --confirm
 ```
 
-JSON과 Markdown의 작업 상태를 함께 반영할 때 `STATE.json`의 `state.version`을 처음 내보낸 값으로 둡니다. 편집한 export는 기존 지문과 다르다고 표시됩니다. 충돌이 생기면 새 묶음을 만든 뒤 두 파일을 나란히 비교합니다. 임의 Markdown, 이력서 원문 전체, `TRACKER.json`은 자동으로 역병합하지 않습니다.
+JSON과 Markdown의 작업 상태를 함께 반영할 때 `STATE.json`의 `state.version`을 처음 내보낸 값으로 둡니다. 편집한 파일은 기존 지문과 다르다고 표시됩니다. 충돌이 생기면 새 묶음을 만든 뒤 두 파일을 비교합니다. 적용 도구는 프로필과 작업 상태의 입력을 검증합니다. 나머지 파일은 사용자 열람과 이전 자료로 씁니다. [휴대용 메모리 JSON Schema](modules/local-memory.schema.json)
 
 ## 백업, 복원과 이전
 

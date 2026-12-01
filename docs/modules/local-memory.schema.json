@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CHIRON portable Career Memory",
+  "oneOf": [
+    {"$ref":"#/$defs/profile"},
+    {"$ref":"#/$defs/workState"},
+    {"$ref":"#/$defs/tracker"},
+    {"$ref":"#/$defs/event"}
+  ],
+  "$defs": {
+    "revision": {"type":"integer","minimum":0},
+    "identifier": {"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "status": {"enum":["planned","in_progress","blocked","done"]},
+    "profile": {
+      "type":"object",
+      "required":["schema","base_version","profile"],
+      "additionalProperties":false,
+      "properties":{
+        "schema":{"const":"chiron.profile/1"},
+        "base_version":{"$ref":"#/$defs/revision"},
+        "profile":{"type":"object","not":{"required":["financial_context"]}}
+      }
+    },
+    "workState": {
+      "type":"object",
+      "required":["schema","state"],
+      "additionalProperties":false,
+      "properties":{
+        "schema":{"const":"chiron.work-state/1"},
+        "state":{
+          "type":"object",
+          "required":["id","version","updated_at"],
+          "additionalProperties":false,
+          "properties":{
+            "id":{"const":"current"},
+            "version":{"$ref":"#/$defs/revision"},
+            "updated_at":{"type":["string","null"],"format":"date-time"},
+            "task":{"type":"string","maxLength":300},
+            "status":{"$ref":"#/$defs/status"},
+            "related_ids":{
+              "type":"array","maxItems":20,"uniqueItems":true,
+              "items":{"$ref":"#/$defs/identifier"}
+            }
+          },
+          "if":{"properties":{"version":{"minimum":1}}},
+          "then":{"required":["task","status","related_ids"]}
+        }
+      }
+    },
+    "tracker": {
+      "type":"object",
+      "required":["schema","applications"],
+      "additionalProperties":false,
+      "properties":{
+        "schema":{"const":"chiron.tracker/1"},
+        "applications":{
+          "type":"array",
+          "items":{
+            "type":"object",
+            "required":["opportunity_id","status","updated_at","version","events"],
+            "additionalProperties":false,
+            "properties":{
+              "opportunity_id":{"$ref":"#/$defs/identifier"},
+              "status":{"enum":["interested","drafting","review","submitted","interview","accepted","rejected","withdrawn"]},
+              "updated_at":{"type":"string","format":"date-time"},
+              "version":{"type":"integer","minimum":1},
+              "events":{"type":"array","items":{"type":"object"}}
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "type":"object",
+      "required":["event","id","version","updated_at","status"],
+      "additionalProperties":false,
+      "properties":{
+        "event":{"const":"work_state_revision"},
+        "id":{"$ref":"#/$defs/identifier"},
+        "version":{"type":"integer","minimum":1},
+        "updated_at":{"type":"string","format":"date-time"},
+        "status":{"$ref":"#/$defs/status"}
+      }
+    }
+  }
+}
