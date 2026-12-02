@@ -98,6 +98,18 @@ NEEDS = {
     "PARSER_FAILED": MARKUP,
     "STRUCTURE_CHANGED": MARKUP,
     "DETAIL_PARSE_FAILED": MARKUP,
+    "DOCUMENT_STRUCTURE_REQUIRED": Need(
+        "document-structure", "원문 표, 목록과 쪽 위치를 같은 자료에서 비교합니다.", None
+    ),
+    "APPLICATION_CLAIM_REVIEW": Need(
+        "grounded-writing", "확인한 문장과 경험 출처를 로컬에서 대조합니다.", None
+    ),
+    "KOREAN_TOKENIZATION": Need(
+        "korean-tokenization", "같은 검색어에서 한국어 토큰과 BM25 순위를 비교합니다.", None
+    ),
+    "SEMANTIC_RETRIEVAL": Need(
+        "semantic-retrieval", "로컬 공개 공고로 검색 품질과 모델 자원 사용량을 확인합니다.", None
+    ),
     "INVALID_RESPONSE": MARKUP,
     "ATTACHMENT_FAILED": ATTACHMENT,
     "UNSUPPORTED_ATTACHMENT": ATTACHMENT_FORMAT,

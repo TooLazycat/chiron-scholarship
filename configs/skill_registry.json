@@ -80,11 +80,11 @@
       "collector-factory"
     ],
     "dependencies": [],
-    "tests": "공식 릴리스 메타데이터 검토. CHIRON에서 실행 시험하지 않음.",
+    "tests": "Stored official pages: 25/25 holdout pairs and 2/2 detail identities. Same results as v0.3.1 on this sample and one synthetic drift. See verification/prebuilder-oss/collection/comparison.json.",
     "security_review": "자체 다운로드 및 middleware의 네트워크 권한을 따로 검토합니다. 현재 CHIRON 연결 권한 없음.",
     "state": "candidate",
     "replacement": "현재 내장 선언형 HTML 실행기",
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-12-02",
     "capabilities": [
       "markup-parsing",
       "pagination"
@@ -98,25 +98,40 @@
     "verification_sources": [
       "https://pypi.org/project/Scrapy/2.20.0/",
       "https://github.com/scrapy/scrapy/commit/4a421e451845ac0b3047402e43dc285a37ca7664"
+    ],
+    "artifact_sha256s": [
+      "e425ff161422de4916206cef4381ac31a5df50c47fab39ad16d9c7551597dd47"
     ]
   },
   {
     "name": "im-poet",
     "origin": "https://github.com/jhchoi0309/im-poet",
     "maintainer": "기존 사용자 프로젝트",
-    "version": null,
-    "commit": null,
-    "license": null,
+    "version": "0.8.2.3",
+    "commit": "8a4059164c9750c55cdde4848d67f71640e7bec7",
+    "license": "MIT",
     "purpose": "근거 보존형 지원서 윤문 후보",
     "modules": [
       "application-agent"
     ],
     "dependencies": [],
     "tests": "미도입, 시험 미실행",
-    "security_review": "버전, 외부 전송 경계, 권리와 사실 보존 평가 필요",
+    "security_review": "SKILL.md 원문 지문을 고정했습니다. 지원서 주장과 개인 자료에 대한 제품 런타임 호출은 별도 검토가 필요합니다.",
     "state": "candidate",
     "replacement": "확정 경험 필드로 초안을 조립하는 현재 모듈",
-    "verified_on": null
+    "verified_on": "2026-12-02",
+    "capabilities": [
+      "grounded-writing"
+    ],
+    "permissions": [
+      "검토된 합성 문장만 읽기"
+    ],
+    "artifact_sha256s": [
+      "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6"
+    ],
+    "verification_sources": [
+      "https://github.com/jhchoi0309/im-poet/commit/8a4059164c9750c55cdde4848d67f71640e7bec7"
+    ]
   },
   {
     "name": "pypdf",
@@ -137,7 +152,7 @@
       "https://pypi.org/project/pypdf/7.2.0/",
       "https://github.com/py-pdf/pypdf/commit/1aa10eccead290884dde46849bead23ed0fdee2a"
     ],
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-12-02",
     "maintainer": "py-pdf maintainers",
     "license": "BSD-3-Clause",
     "purpose": "텍스트층이 있는 공개 PDF 첨부에서 페이지별 문구 추출",
@@ -145,10 +160,13 @@
       "extraction"
     ],
     "dependencies": [],
-    "tests": "공식 wheel SHA-256을 대조하고 새 환경에서 한국어 텍스트 PDF와 문서 파서를 시험했습니다. 별도 자율 설치는 운영 정책 검토 대상입니다.",
+    "tests": "Pinned local parser and baseline compared on authored inputs. See verification/prebuilder-oss/registry/comparison.json.",
     "security_review": "선택 패키지는 별도 프로세스에서 입력과 시간 한도를 적용합니다. 스캔 OCR, 암호화 문서, Windows 네이티브 구동은 검증 범위를 확인하세요.",
     "state": "REVIEWED",
-    "replacement": "내장 첨부 경로의 지원 범위를 사용하고 근거가 부족하면 부분 확인 상태로 반환합니다."
+    "replacement": "내장 첨부 경로의 지원 범위를 사용하고 근거가 부족하면 부분 확인 상태로 반환합니다.",
+    "artifact_sha256s": [
+      "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1"
+    ]
   },
   {
     "name": "defusedxml",
@@ -169,7 +187,7 @@
       "https://pypi.org/project/defusedxml/0.7.1/",
       "https://github.com/tiran/defusedxml/commit/ebff1b493751e2f0775314bdd4188d64f07ea184"
     ],
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-12-02",
     "maintainer": "Christian Heimes",
     "license": "PSF-2.0",
     "purpose": "공개 피드와 XML 첨부의 제한형 파서 후보",
@@ -178,10 +196,13 @@
       "extraction"
     ],
     "dependencies": [],
-    "tests": "기존 환경의 0.7.1을 합성 Atom 100개 항목으로 stdlib와 비교. 두 구현 모두 100/100을 읽음.",
+    "tests": "Pinned local parser and baseline compared on authored inputs. See verification/prebuilder-oss/registry/comparison.json.",
     "security_review": "파일 및 네트워크 접근을 부여하지 않는 바이트 입력이 전제입니다. 입력 크기와 파싱 시간 상한도 별도로 필요합니다.",
     "state": "REVIEWED",
-    "replacement": "런타임 내장 XML 처리기로 되돌리고 새 의존성을 제거합니다."
+    "replacement": "런타임 내장 XML 처리기로 되돌리고 새 의존성을 제거합니다.",
+    "artifact_sha256s": [
+      "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+    ]
   },
   {
     "name": "feedparser",
@@ -219,8 +240,8 @@
   {
     "name": "playwright",
     "origin": "https://github.com/microsoft/playwright-python",
-    "version": "1.65.2",
-    "commit": "dcc92ee2bf036353e3105891929199b445f7047b",
+    "version": "1.65.3",
+    "commit": "ac446742fb7703105365fa01ace4e9a8023175f2",
     "capabilities": [
       "permitted-rendering"
     ],
@@ -231,10 +252,10 @@
       "별도 승인된 사이트에 한정한 격리 브라우저 실행"
     ],
     "verification_sources": [
-      "https://pypi.org/project/playwright/1.65.2/",
-      "https://github.com/microsoft/playwright-python/commit/dcc92ee2bf036353e3105891929199b445f7047b"
+      "https://pypi.org/project/playwright/1.65.3/",
+      "https://github.com/microsoft/playwright-python/commit/ac446742fb7703105365fa01ace4e9a8023175f2"
     ],
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-12-02",
     "maintainer": "Microsoft",
     "license": "Apache-2.0",
     "purpose": "공식 API 및 정적 자료로 확인되지 않은 공개 JS 게시판의 렌더링 검토",
@@ -246,8 +267,11 @@
     ],
     "tests": "릴리스 메타데이터 검토. 브라우저 설치와 실행 시험 미실행.",
     "security_review": "브라우저 모든 요청에 호스트 및 출처 정책을 적용해야 합니다. 로그인 및 접근 제한 게시판은 대상에서 제외합니다.",
-    "state": "REVIEWED",
-    "replacement": "렌더러를 연결하지 않고 공식 API와 정적 어댑터 결과를 사용합니다."
+    "state": "DISCOVERED",
+    "replacement": "렌더러를 연결하지 않고 공식 API와 정적 어댑터 결과를 사용합니다.",
+    "artifact_sha256s": [
+      "eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e"
+    ]
   },
   {
     "name": "Tesseract",
@@ -264,11 +288,11 @@
       "Leptonica",
       "별도 한국어 언어 데이터"
     ],
-    "tests": "공식 엔진 릴리스 및 라이선스 확인. 실제 한국어 이미지 정확도 및 성능 미측정.",
+    "tests": "No installed 5.5.5 executable or Korean traineddata on this host. OCR accuracy and runtime unmeasured. See verification/prebuilder-oss/documents/README.md.",
     "security_review": "외부 바이너리와 언어 자료의 권리, 자원 상한 및 격리 여부를 각각 확인합니다.",
     "state": "REVIEWED",
     "replacement": "이미지 첨부를 부분 확인으로 표시하고 공식 텍스트 대체 자료를 찾습니다.",
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-12-02",
     "capabilities": [
       "image-ocr"
     ],
@@ -281,7 +305,11 @@
     "verification_sources": [
       "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5",
       "https://github.com/tesseract-ocr/tesseract/commit/4292f6890aa86ef64eba32090358f40f69dd6d28",
-      "https://tesseract-ocr.github.io/tessdoc/"
+      "https://tesseract-ocr.github.io/tessdoc/",
+      "https://formulae.brew.sh/api/formula/tesseract.json"
+    ],
+    "artifact_sha256s": [
+      "b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79"
     ]
   },
   {
@@ -289,18 +317,18 @@
     "origin": "https://github.com/mete0r/pyhwp",
     "maintainer": "mete0r / pyhwp contributors",
     "version": "0.1b15",
-    "commit": null,
+    "commit": "1b9f3eb82c1e488e0c5259f16dfc679840596898",
     "license": "AGPL-3.0-or-later",
     "purpose": "구형 HWP 5.x 본문 추출 후보",
     "modules": [
       "extraction"
     ],
     "dependencies": [],
-    "tests": "PyPI 배포본 메타데이터를 확인했습니다. CHIRON 및 현재 Python과의 호환성, 전체 의존성, 소스 SHA는 미검증입니다.",
+    "tests": "The record reader returned 3/3 authored paragraph records in CPython 3.14.7. OLE container and real HWP extraction remain unmeasured. See verification/prebuilder-oss/documents/distributions.json.",
     "security_review": "별도 도입 검토가 필요한 라이선스이고 현재 호환성 검증과 시험이 없어 승인 조건을 충족하지 않습니다.",
     "state": "DISCOVERED",
     "replacement": "이 형식의 첨부는 미확인 상태로 표시하고 공식 본문 또는 대체 파일을 찾습니다.",
-    "verified_on": "2026-11-28",
+    "verified_on": "2026-12-02",
     "capabilities": [
       "hwp-parsing",
       "attachment-format-review"
@@ -313,7 +341,11 @@
     ],
     "verification_sources": [
       "https://pypi.org/project/pyhwp/0.1b15/",
-      "https://github.com/mete0r/pyhwp"
+      "https://github.com/mete0r/pyhwp",
+      "https://github.com/mete0r/pyhwp/commit/1b9f3eb82c1e488e0c5259f16dfc679840596898"
+    ],
+    "artifact_sha256s": [
+      "85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328"
     ]
   },
   {
@@ -346,6 +378,186 @@
     ],
     "verification_sources": [
       "https://pypi.org/project/PyJWT/2.15.1/"
+    ]
+  },
+  {
+    "name": "Scrapling",
+    "origin": "https://github.com/D4Vinci/Scrapling",
+    "maintainer": "D4Vinci",
+    "version": "0.5.2",
+    "commit": "e00416f065f4793e2f2f01a48b2c8787560fbdda",
+    "license": "BSD-3-Clause",
+    "purpose": "변경된 목록 요소를 다시 찾는 선택자를 보관 HTML에서 검토합니다.",
+    "modules": [
+      "collector-factory"
+    ],
+    "capabilities": [
+      "markup-parsing"
+    ],
+    "dependencies": [
+      "selector only; optional browser and network fetchers excluded"
+    ],
+    "documentation": [
+      "https://scrapling.readthedocs.io/"
+    ],
+    "verification_sources": [
+      "https://github.com/D4Vinci/Scrapling/commit/e00416f065f4793e2f2f01a48b2c8787560fbdda",
+      "https://pypi.org/project/scrapling/0.5.2/"
+    ],
+    "permissions": [
+      "격리한 공개 표본 또는 합성 입력 읽기"
+    ],
+    "tests": "Stored official pages: 25/25 holdout pairs and 2/2 detail identities. Same results as v0.3.1 on this sample and one synthetic drift. See verification/prebuilder-oss/collection/comparison.json.",
+    "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
+    "state": "DISCOVERED",
+    "replacement": "Use the existing lightweight CHIRON implementation for this module.",
+    "verified_on": "2026-12-02",
+    "artifact_sha256s": [
+      "b5a6b5fb98d8c61e60af69ebc7d420dbffcd7c5ea94f2a81491333f57c6a6bda"
+    ]
+  },
+  {
+    "name": "trafilatura",
+    "origin": "https://github.com/adbar/trafilatura",
+    "maintainer": "adbar",
+    "version": "2.4.0",
+    "commit": "195a969613c8f262128b7238b534d372a56db2f5",
+    "license": "Apache-2.0",
+    "purpose": "HTML 본문에서 제목과 주요 텍스트를 추출하는 후보입니다.",
+    "modules": [
+      "extraction"
+    ],
+    "capabilities": [
+      "markup-parsing"
+    ],
+    "dependencies": [
+      "HTML-to-text only; preserve CHIRON document positions and evidence"
+    ],
+    "documentation": [
+      "https://trafilatura.readthedocs.io/"
+    ],
+    "verification_sources": [
+      "https://github.com/adbar/trafilatura/commit/195a969613c8f262128b7238b534d372a56db2f5",
+      "https://pypi.org/project/trafilatura/2.4.0/"
+    ],
+    "permissions": [
+      "격리한 공개 표본 또는 합성 입력 읽기"
+    ],
+    "tests": "See verification/prebuilder-oss/catalog/candidates.json for the versioned review and observed availability.",
+    "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
+    "state": "DISCOVERED",
+    "replacement": "Use the existing lightweight CHIRON implementation for this module.",
+    "verified_on": "2026-12-02",
+    "artifact_sha256s": [
+      "49dec72fb60d8bc0bb393a8b447706b511593fe88cfb1fd10d47e35ea2e2bf77"
+    ]
+  },
+  {
+    "name": "Docling",
+    "origin": "https://github.com/docling-project/docling",
+    "maintainer": "docling-project",
+    "version": "2.155.0",
+    "commit": "4335cd36b13d927a3d3bc71d6b08e351251e6ff4",
+    "license": "MIT",
+    "purpose": "표와 문서의 읽기 순서를 인식하는 선택형 후보입니다.",
+    "modules": [
+      "extraction"
+    ],
+    "capabilities": [
+      "document-structure"
+    ],
+    "dependencies": [
+      "document layout model and OCR weights require independent review"
+    ],
+    "documentation": [
+      "https://docling-project.github.io/docling/"
+    ],
+    "verification_sources": [
+      "https://github.com/docling-project/docling/commit/4335cd36b13d927a3d3bc71d6b08e351251e6ff4",
+      "https://pypi.org/project/docling/2.155.0/"
+    ],
+    "permissions": [
+      "격리한 공개 표본 또는 합성 입력 읽기"
+    ],
+    "tests": "Offline wheel resolver could not satisfy the requested document stack. No Docling inference result. See verification/prebuilder-oss/documents/distributions.json.",
+    "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
+    "state": "DISCOVERED",
+    "replacement": "Use the existing lightweight CHIRON implementation for this module.",
+    "verified_on": "2026-12-02",
+    "artifact_sha256s": [
+      "37dd8d713fe0961b6ad6c9ade62b19a572a85b440644e8f3c717d415dda925d8"
+    ]
+  },
+  {
+    "name": "kiwipiepy",
+    "origin": "https://github.com/bab2min/kiwipiepy",
+    "maintainer": "bab2min",
+    "version": "0.25.1",
+    "commit": "5ef9adb058a0dd54fae1b806abe03c02cf1824a2",
+    "license": "Apache-2.0",
+    "purpose": "한국어 형태소를 검색 색인에 넣는 선택형 토크나이저입니다.",
+    "modules": [
+      "recommendation"
+    ],
+    "capabilities": [
+      "korean-tokenization"
+    ],
+    "dependencies": [
+      "native component and model are separately distributed"
+    ],
+    "documentation": [
+      "https://bab2min.github.io/kiwipiepy/"
+    ],
+    "verification_sources": [
+      "https://github.com/bab2min/kiwipiepy/commit/5ef9adb058a0dd54fae1b806abe03c02cf1824a2",
+      "https://pypi.org/project/kiwipiepy/0.25.1/"
+    ],
+    "permissions": [
+      "격리한 공개 표본 또는 합성 입력 읽기"
+    ],
+    "tests": "Local pinned model 0.25.0, 134-title development panel, Recall@5 0.7024 and NDCG@5 0.7498. Below lexical/context fusion. See verification/prebuilder-oss/search/results.json.",
+    "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
+    "state": "DISCOVERED",
+    "replacement": "Use the existing lightweight CHIRON implementation for this module.",
+    "verified_on": "2026-12-02",
+    "artifact_sha256s": [
+      "98e29d6a2cff85387a81d5eb4806f0c8f532b8cc3affd7607e29ba4b0c0f8dbc"
+    ]
+  },
+  {
+    "name": "FlagEmbedding",
+    "origin": "https://github.com/FlagOpen/FlagEmbedding",
+    "maintainer": "FlagOpen",
+    "version": "1.4.2",
+    "commit": "fd1a2bdf69488ffebe0327999d4400d8c8058a0b",
+    "license": "MIT",
+    "purpose": "임베딩 검색과 검색 결과 재정렬을 검토합니다.",
+    "modules": [
+      "recommendation"
+    ],
+    "capabilities": [
+      "semantic-retrieval"
+    ],
+    "dependencies": [
+      "model revision, training terms, local inference memory and engine license are separate"
+    ],
+    "documentation": [
+      "https://bge-model.com/"
+    ],
+    "verification_sources": [
+      "https://github.com/FlagOpen/FlagEmbedding/commit/fd1a2bdf69488ffebe0327999d4400d8c8058a0b",
+      "https://pypi.org/project/flagembedding/1.4.2/"
+    ],
+    "permissions": [
+      "격리한 공개 표본 또는 합성 입력 읽기"
+    ],
+    "tests": "Reviewed the 1.4.2 wheel and optional model provenance. No model inference or measured improvement. See verification/prebuilder-oss/catalog/candidates.json.",
+    "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
+    "state": "DISCOVERED",
+    "replacement": "Use the existing lightweight CHIRON implementation for this module.",
+    "verified_on": "2026-12-02",
+    "artifact_sha256s": [
+      "35e33a08e8ed5e299eabbe3bc23518eb66a424dd29ee08fb3802bf9aef9e9bf2"
     ]
   }
 ]

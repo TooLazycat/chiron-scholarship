@@ -146,6 +146,10 @@ def add_commands(commands) -> None:
                 help="Compare available local candidates on fixed cases",
             )
         if command == "skill-review":
+            item.add_argument(
+                "--comparison", type=Path, help="Paired benchmark receipt for EVALUATED"
+            )
+            item.add_argument("--expected-revision", help="Catalog revision seen by the operator")
             for flag in ("--expected", "--target", "--reason", "--evidence"):
                 item.add_argument(flag, required=True)
 
@@ -362,6 +366,8 @@ def execute(store, options) -> dict:
             target=options.target,
             reason=options.reason,
             evidence=options.evidence,
+            expected_revision=options.expected_revision,
+            comparison=read_json(options.comparison, 8192) if options.comparison else None,
             frozen=frozen,
         )
     jobs = CollectionJobs(store, frozen=frozen)

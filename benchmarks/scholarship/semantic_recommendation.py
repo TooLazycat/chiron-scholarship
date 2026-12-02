@@ -43,7 +43,9 @@ def summarize(ranked, expected):
         "returned_first_five": ranked[:5],
         "mrr_at_5": 1 / first if first else 0.0,
         "recall_at_5": sum(flags) / len(expected) if expected else None,
-        "ndcg_at_5": sum(hit / math.log2(i + 2) for i, hit in enumerate(flags)) / best if best else None,
+        "ndcg_at_5": sum(hit / math.log2(i + 2) for i, hit in enumerate(flags)) / best
+        if best
+        else None,
     }
 
 
@@ -54,9 +56,13 @@ def study():
     # Use a synthetic board and neutral timing/qualification for every posting.
     # This isolates title/category ranking from now-expired application windows.
     home = "https://semantic.example.org/"
-    source = Source("semantic-study", "Development title study", "external", home, "fixture", None, True)
-    records = [Record(str(i), home + str(i), r["title"], (r["category"],), home + str(i))
-               for i, r in enumerate(rows)]
+    source = Source(
+        "semantic-study", "Development title study", "external", home, "fixture", None, True
+    )
+    records = [
+        Record(str(i), home + str(i), r["title"], (r["category"],), home + str(i))
+        for i, r in enumerate(rows)
+    ]
     documents = [(r.key, r.title) for r in records]
     labels = {r.key: i for i, r in enumerate(records)}
     results = []
@@ -69,15 +75,25 @@ def study():
             scores = score_titles(documents, query)
             experiments = {}
             for method in ("word_bm25", "korean_bm25", "context_embedding", "fusion"):
-                ranked = sorted((key for key in scores if scores[key][method] > 0),
-                                key=lambda key: (-scores[key][method], key))
+                ranked = sorted(
+                    (key for key in scores if scores[key][method] > 0),
+                    key=lambda key: (-scores[key][method], key),
+                )
                 experiments[method] = summarize([labels[k] for k in ranked], expected)
-            result = app.recommendations(token, 5, keyword=query, mode="semantic",
-                                         clock=datetime(2026, 11, 28, tzinfo=UTC))
+            result = app.recommendations(
+                token, 5, keyword=query, mode="semantic", clock=datetime(2026, 11, 28, tzinfo=UTC)
+            )
             experiments["personal_multi_criteria"] = summarize(
-                [labels[row["opportunity"]["id"]] for row in result["items"]], expected)
-            results.append({"query": query, "preferred_category": category,
-                            "relevant_rows": expected, "methods": experiments})
+                [labels[row["opportunity"]["id"]] for row in result["items"]], expected
+            )
+            results.append(
+                {
+                    "query": query,
+                    "preferred_category": category,
+                    "relevant_rows": expected,
+                    "methods": experiments,
+                }
+            )
     metrics = {}
     for method in results[0]["methods"]:
         positive = [case["methods"][method] for case in results if case["relevant_rows"]]
@@ -87,9 +103,17 @@ def study():
         }
         metrics[method]["negative_queries_with_hits"] = sum(
             bool(case["methods"][method]["returned_first_five"])
-            for case in results if not case["relevant_rows"])
-    return {"source_sha256": SOURCE_SHA256, "titles": len(rows), "positive_queries": len(positive),
-            "negative_queries": len(results) - len(positive), "metrics": metrics, "cases": results}
+            for case in results
+            if not case["relevant_rows"]
+        )
+    return {
+        "source_sha256": SOURCE_SHA256,
+        "titles": len(rows),
+        "positive_queries": len(positive),
+        "negative_queries": len(results) - len(positive),
+        "metrics": metrics,
+        "cases": results,
+    }
 
 
 if __name__ == "__main__":

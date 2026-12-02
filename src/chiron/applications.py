@@ -60,6 +60,13 @@ _INSTRUCTION_WORDS = {
     "관련",
     "답변",
     "소개",
+    "지원",
+    "동기",
+    "사유",
+    "이유",
+    "학업",
+    "계획",
+    "활동",
     "주세요",
     "쓰세요",
     "설명하세요",
@@ -69,9 +76,8 @@ _INSTRUCTION_WORDS = {
 }
 
 
-def _search_terms(value):
+def _search_terms(words):
     # Keep exact tokens too. A Korean syllable that looks like a particle may be part of a name.
-    words = terms(value)
     return words | {stem for word in words if len(stem := _PARTICLE.sub("", word)) >= 2}
 
 
@@ -160,14 +166,19 @@ def _select(opportunity, question, experiences, experience_ids, limit):
         not isinstance(experience_ids, list) or len(experience_ids) > 5
     ):
         raise ValueError("Choose at most five experiences")
-    question_terms = _search_terms(question.prompt) if question else set()
-    title_terms = _search_terms(opportunity["title"])
+    exact_question_terms = terms(question.prompt) if question else set()
+    # Instrumental 로 commonly follows project names in questions. Preserve a stored
+    # name's final 로 (광학회로 is a different project from 광학회).
+    question_terms = _search_terms(exact_question_terms) | {
+        word[:-1] for word in exact_question_terms if word.endswith("로") and len(word) >= 3
+    }
+    title_terms = _search_terms(terms(opportunity["title"]))
     asked = _asked_fields(question)
-    generic_question = bool(asked) and all(
+    generic_question = bool(question) and all(
         _PARTICLE.sub("", word) in _INSTRUCTION_WORDS
         or any(cue in word for cues in _QUESTION_FIELDS.values() for cue in cues)
         or word.endswith(("해주십시오", "하십시오", "해주세요", "해보세요"))
-        for word in terms(question.prompt)
+        for word in exact_question_terms
     )
     confirmed = {e["id"]: e for e in experiences if e["status"] == "user_confirmed"}
     selected = []
@@ -185,12 +196,22 @@ def _select(opportunity, question, experiences, experience_ids, limit):
             )
             searchable.extend(experience["tags"])
             searchable.extend(experience.get("competencies", []))
-            words = _search_terms(" ".join(searchable))
+            exact_words = terms(" ".join(searchable))
+            words = _search_terms(exact_words)
             prompt_score = len(question_terms & words)
             title_score = len(title_terms & words)
             field_score = sum(bool(experience.get(field)) for field in asked)
-            if prompt_score or title_score or (generic_question and field_score):
-                ranked.append((prompt_score, field_score, title_score, experience["id"]))
+            if (
+                prompt_score
+                or (generic_question and (title_score or field_score))
+                or (not question and title_score)
+            ):
+                # Prefer an exact word when two projects differ only by a syllable
+                # that could be a Korean particle (for example, 광학회 and 광학회로).
+                exact_hits = len(exact_question_terms & exact_words)
+                ranked.append(
+                    (prompt_score, exact_hits, field_score, title_score, experience["id"])
+                )
         ranked.sort(reverse=True)
         selected = [confirmed[row[-1]] for row in ranked[:limit]]
     return selected

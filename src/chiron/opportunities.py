@@ -803,6 +803,11 @@ class OpportunityStore:
                 reviewed_row = json.loads(stored["evidence"])
                 if reviewed_row.get("method") == METHOD:
                     base = fields.get("eligibility", {})
+                    spans = fields.get(WITNESS, {}).get("value")
+                    if not isinstance(spans, str) or reviewed_row.get("witness_sha256") != digest(
+                        spans
+                    ):
+                        return result
                     if not all(
                         reviewed_row.get(k) == base.get(k)
                         for k in ("quote", "locator", "content_sha256", "url")

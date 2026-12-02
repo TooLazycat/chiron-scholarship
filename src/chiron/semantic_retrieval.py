@@ -28,7 +28,23 @@ REFERENCE_CONTEXTS = (
     "음악 연주 공연 콘서트 버스킹 music performance concert",
     "마케팅 광고 홍보 브랜딩 marketing advertising brand",
 )
-BOILERPLATE = frozenset("공고 모집 공고문 안내 채용공고 모집공고 신청 접수 사업 대상 년도 하반기 상반기".split())
+BOILERPLATE = frozenset(
+    [
+        "공고",
+        "모집",
+        "공고문",
+        "안내",
+        "채용공고",
+        "모집공고",
+        "신청",
+        "접수",
+        "사업",
+        "대상",
+        "년도",
+        "하반기",
+        "상반기",
+    ]
+)
 WORDS = re.compile("[가-힣]+|[a-z0-9]+")
 
 
@@ -38,7 +54,9 @@ def words(text):
 
 def korean_terms(text):
     """Hangul bigrams cross spacing, never punctuation or a change of script."""
-    compact = re.sub(r"(?<=[가-힣])\s+(?=[가-힣])", "", unicodedata.normalize("NFKC", text).casefold())
+    compact = re.sub(
+        r"(?<=[가-힣])\s+(?=[가-힣])", "", unicodedata.normalize("NFKC", text).casefold()
+    )
     for run in WORDS.findall(compact):
         if "가" <= run[0] <= "힣" and len(run) > 1:
             yield from (a + b for a, b in pairwise(run))
@@ -63,14 +81,22 @@ def _bm25(documents, query):
 
 
 # A compound such as "체험형인턴" may also contribute the known word "인턴".
-_REFERENCE_WORDS = sorted({word for line in REFERENCE_CONTEXTS for word in words(line)
-                           if len(word) >= 2 and "가" <= word[0] <= "힣"})
+_REFERENCE_WORDS = sorted(
+    {
+        word
+        for line in REFERENCE_CONTEXTS
+        for word in words(line)
+        if len(word) >= 2 and "가" <= word[0] <= "힣"
+    }
+)
 
 
 def _content_words(text):
     tokens = set(words(text)) - BOILERPLATE
-    return sorted({w for w in tokens if not w.isdecimal()} |
-                  {w for w in _REFERENCE_WORDS if any(w in token for token in tokens)})
+    return sorted(
+        {w for w in tokens if not w.isdecimal()}
+        | {w for w in _REFERENCE_WORDS if any(w in token for token in tokens)}
+    )
 
 
 def _context_scores(titles, query):
@@ -102,8 +128,7 @@ def _context_scores(titles, query):
         for token, axes in postings.items()
     }
     return [
-        sum(idf[t] * alignment[t] for t in tokens) / sum(idf[t] for t in tokens)
-        if tokens else 0.0
+        sum(idf[t] * alignment[t] for t in tokens) / sum(idf[t] for t in tokens) if tokens else 0.0
         for tokens in docs
     ]
 

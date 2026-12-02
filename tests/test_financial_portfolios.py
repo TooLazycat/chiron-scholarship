@@ -207,7 +207,7 @@ class FinancialPortfolioTests(WorkspaceTest):
             with self.subTest(ids=ids), self.assertRaises(ValueError):
                 self.chiron.scholarships(self.owner, clock=CLOCK, compare_ids=ids)
 
-    @skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK absent")
+    @skipUnless(importlib.util.find_spec("mcp"), "Optional MCP SDK is required")
     def test_native_stdio_shortlist(self):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client

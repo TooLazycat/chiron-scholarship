@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import contextmanager
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import patch
 
@@ -182,6 +183,14 @@ class ScholarshipScoring(unittest.TestCase):
                 ],
                 check=True,
             )
+            self.assertEqual(
+                bench.read(tmp / "pred.json")["model_recording"]["provenance"], "synthetic_response"
+            )
+            if find_spec("jsonschema") is None:
+                # The core profile can make predictions. Scoring requires the schema validator.
+                with self.assertRaisesRegex(ModuleNotFoundError, "jsonschema"):
+                    bench.load_gold(BASE / "gold.example.json")
+                return
             subprocess.run(
                 [
                     *cmd,

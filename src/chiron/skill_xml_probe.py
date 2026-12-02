@@ -8,9 +8,7 @@ from pathlib import Path
 def projection(root):
     """The benchmark grades visible feed titles in document order."""
     return [
-        "".join(node.itertext())
-        for node in root.iter()
-        if node.tag.rpartition("}")[2] == "title"
+        "".join(node.itertext()) for node in root.iter() if node.tag.rpartition("}")[2] == "title"
     ]
 
 

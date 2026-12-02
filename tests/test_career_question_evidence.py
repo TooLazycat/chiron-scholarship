@@ -91,6 +91,47 @@ class CareerQuestionEvidenceTests(WorkspaceTest):
         self.assertEqual([c["field"] for c in result["claims"]], ["action"])
         self.assertEqual(result["state"], "ready_for_review")
 
+    def test_instrumental_question_preserves_a_project_name_ending_in_ro(self):
+        ids = {}
+        for name in ("항만지도", "광학회로", "광학회"):
+            exp = self.mem.put_experience(
+                self.owner,
+                {
+                    "title": name,
+                    "role": "담당자",
+                    "action": "확인했습니다.",
+                    "status": "user_confirmed",
+                },
+            )
+            ids[name] = exp["id"]
+        for label, name in (
+            ("항만지도로", "항만지도"),
+            ("광학회로", "광학회로"),
+            ("광학회", "광학회"),
+        ):
+            with self.subTest(label=label):
+                result = self.chiron.prepare(
+                    self.owner, self.key, question={"prompt": f"{label} 역할을 설명하세요."}
+                )
+                self.assertEqual(result["claims"][0]["experience_id"], ids[name])
+
+    def test_specific_question_cannot_select_experience_solely_from_notice_title(self):
+        title = self.store.get(self.key)["title"]
+        matching_notice = self.mem.put_experience(
+            self.owner, {"title": title, "action": "확인했습니다.", "status": "user_confirmed"}
+        )
+        generic = self.chiron.prepare(self.owner, self.key, question={"prompt": "소개하세요."})
+        self.assertEqual(generic["claims"][0]["experience_id"], matching_notice["id"])
+        specific = self.chiron.prepare(
+            self.owner, self.key, question={"prompt": "원양 항해술을 소개하세요."}
+        )
+        self.assertEqual(specific["claims"], [])
+        self.assertEqual(specific["state"], "needs_review")
+        foreign = self.chiron.application_context(
+            self.other, self.key, question={"prompt": "소개하세요."}
+        )
+        self.assertEqual(foreign["experience_links"], [])
+
     def test_contradictory_quantity_points_to_source_and_never_saves(self):
         review = self.chiron.review_application(
             self.owner, self.key, "파형 120개를 확인했습니다.", question_id="study", save=True

@@ -1,8 +1,8 @@
 import json
 from dataclasses import replace
 
-from chiron.semantic_retrieval import score_titles
 from chiron.scholarship_demo import CLOCK
+from chiron.semantic_retrieval import score_titles
 
 from .support import WorkspaceTest, notice, scan
 from .test_recommendation_rc3 import field
@@ -26,8 +26,14 @@ class SemanticRecommendationTests(WorkspaceTest):
         expired = notice("expired", title="로봇 개발자", deadline="2024-02-01")
         blocked = notice("blocked", title="로봇 제어 엔지니어")
         fact = field(blocked, "필수 전공", "간호학")
-        rule = replace(fact, value=json.dumps({"kind": "major", "value": "간호학"}, ensure_ascii=False))
-        blocked = replace(blocked, requirements_complete=True, evidence={"eligibility": fact, "required_rule": rule})
+        rule = replace(
+            fact, value=json.dumps({"kind": "major", "value": "간호학"}, ensure_ascii=False)
+        )
+        blocked = replace(
+            blocked,
+            requirements_complete=True,
+            evidence={"eligibility": fact, "required_rule": rule},
+        )
         self.store.apply([scan(good, unrelated, expired, blocked)])
 
         def ranked(**kwargs):

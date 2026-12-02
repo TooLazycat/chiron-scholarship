@@ -9,7 +9,7 @@ from chiron.integrations.public_api import PUBLIC_TOOLS
 from .support import WorkspaceTest, notice, scan
 
 
-@skipUnless(find_spec("pydantic"), "Builder adapter uses the MCP runtime dependencies")
+@skipUnless(find_spec("mcp"), "Optional MCP SDK is required")
 class BuilderTests(WorkspaceTest):
     def test_public_operations_round_trip_matches_existing_store(self):
         record = notice(title="전력 장학금 모집", deadline="2027-01-12")

@@ -7,7 +7,6 @@ from chiron.collectors.network import Page
 
 from .support import HOST, source
 
-
 HOME = f"https://{HOST}/"
 
 
