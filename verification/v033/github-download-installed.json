@@ -1,0 +1,62 @@
+{
+  "version": "0.3.3",
+  "source": "github-download",
+  "git_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+  "archive_sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+  "utc": "2026-12-02T10:25:49.034073+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "github_downloaded_files": [
+    "project-chiron-v0.3.3.zip"
+  ],
+  "checksum_manifest_source": "independently_verified_staged_release",
+  "fresh": {
+    "installed_version": "0.3.3",
+    "offline": true,
+    "public_sample_hits": 1,
+    "matching_mcp_operations": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "rejected_calls": 3,
+    "public_db_unchanged": true,
+    "organizer_builder": "not_tested"
+  },
+  "upgrade": {
+    "installed_version": "0.3.3",
+    "offline": true,
+    "public_sample_hits": 1,
+    "matching_mcp_operations": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "rejected_calls": 3,
+    "public_db_unchanged": true,
+    "organizer_builder": "not_tested",
+    "preserved_access_and_isolation": {
+      "owner_profile": true,
+      "read_only_read": true,
+      "read_only_write_rejected": true,
+      "other_account_isolated": true,
+      "credential_permissions": "0600"
+    },
+    "sample_id_and_url_unchanged": true
+  },
+  "release_id": 466087671,
+  "asset_id": 821682895,
+  "archive_bytes": 9679349,
+  "github_asset_digest_verified": true,
+  "download_host_metadata": [
+    "release-assets.githubusercontent.com"
+  ]
+}

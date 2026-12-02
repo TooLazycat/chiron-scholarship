@@ -14,6 +14,10 @@ python scripts/fetch_release.py --tag v0.3.3 --output-dir ./chiron-download
 
 새 공개 DB에는 연결을 확인할 합성 장학금 예시 한 건이 들어 있습니다. 실제 공고를 찾으려면 공식 게시판을 갱신하고 조회 결과에 기록된 공식 URL과 확인 시각을 살펴보세요. 학교의 게시판에 직접 접속했을 때의 성공 여부는 네트워크와 게시판 상태에 따라 달라집니다. [공식 공고 받기](https://github.com/jhchoi0309/Project-CHIRON/blob/v0.3.3/docs/LIVE-COLLECTION.md)
 
+## 배포 검증 기록
+
+제품 태그는 `e215066`을 가리킵니다. GitHub 첨부 파일 10개의 크기와 SHA-256이 이 커밋에서 빌드한 원본과 모두 일치했습니다. 설치 ZIP(9,679,349바이트)의 SHA-256은 `db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56`입니다. 이 ZIP을 내려받아 macOS에서 오프라인 새 설치와 업데이트를 확인했습니다. [릴리스 검증 기록](https://github.com/jhchoi0309/Project-CHIRON/tree/main/verification/v033)
+
 ## 바뀐 기능과 검증 범위
 
 | 기능 | 개발 표본에서 확인한 결과 |

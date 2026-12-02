@@ -1,0 +1,18 @@
+{
+  "public": {
+    "git_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+    "verified_files": 169,
+    "zip_sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+    "distribution": "public-synthetic",
+    "git_source_members_verified": 130,
+    "project_members_scanned_including_nested": 275,
+    "plugin_archives": 7,
+    "third_party_wheels_verified": 30,
+    "third_party_wheels_with_license": 30,
+    "matched_secret_patterns": 0,
+    "matched_machine_paths": 0,
+    "personal_databases": 0,
+    "independent_gold": 0,
+    "scope": "Project-owned Git members, generated project wheel and plugins; vendor wheel digests and license files checked against inventory."
+  }
+}

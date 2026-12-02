@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## v0.3.3 공개 알파 게시
+
+2026년 12월 2일 18시 44분 11초(KST)에 GitHub에 사전 릴리스가 게시됐다. 태그는 제품 `e215066`을 가리키고 [PR #19](https://github.com/jhchoi0309/Project-CHIRON/pull/19)의 병합 커밋은 `3392163`이다. GitHub 첨부 파일 10개의 크기와 SHA-256을 대조했고, 그중 설치 ZIP을 내려받아 macOS에서 새 설치와 업데이트를 확인했다. [게시 기록과 검사 범위](verification/v033/README.md)
+
 ## v0.3.3 공개 알파 배포 기준
 
 배포 작업은 [PR #18](https://github.com/jhchoi0309/Project-CHIRON/pull/18)을 병합한 `b3b6546`에서 시작했다. 같은 파일 트리의 Mac 회귀 시험은 666개 중 664개 통과, Windows와 Linux 전용 2개 생략이었다. 이전 제품 `0310085`에서 얻은 [설치 및 업데이트 기록](verification/033/recovery/checkpoint-0310085/package.json)과 게시할 설치 파일은 커밋이 다르다. v0.3.3 ZIP의 `git_commit`은 공개 태그가 가리키는 커밋과 대조한다. [설치 안내와 미검증 범위](docs/RELEASE-0.3.3.md)

@@ -1,5 +1,9 @@
 # 개발 기록
 
+## 2026년 12월 2일, v0.3.3 공개 알파 게시
+
+GitHub가 18시 44분(KST)에 공개 알파를 게시했다. 태그는 `e215066`이며, 이 제품을 `main`에 통합한 [PR #19](https://github.com/jhchoi0309/Project-CHIRON/pull/19)의 병합 커밋은 `3392163`이다. [릴리스와 제품 검증 기록](verification/v033/README.md)
+
 ## 2026년 12월 2일, v0.3.3 공개 알파 준비
 
 기존 개발 번들은 과거 실험을 재현하는 데 쓰고, 설치할 제품은 태그의 커밋에서 새로 빌드한다. Windows와 Ubuntu 실기, 팀원이 보관한 장학금 20건과 주최 측 빌더 연결은 별도로 검증한다. [배포 기준](docs/RELEASE-0.3.3.md), [개발 실험과 반례](verification/033/README.md)
