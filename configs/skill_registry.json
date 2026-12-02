@@ -265,7 +265,7 @@
     "dependencies": [
       "별도 브라우저 바이너리"
     ],
-    "tests": "릴리스 메타데이터 검토. 브라우저 설치와 실행 시험 미실행.",
+    "tests": "M1에서 Python 3.12 격리 환경으로 기존 Chrome 158을 실행하자 약 5.34초 후 SIGABRT로 종료했다. 렌더링 0건. verification/prebuilder-oss/catalog/playwright-launch.json.",
     "security_review": "브라우저 모든 요청에 호스트 및 출처 정책을 적용해야 합니다. 로그인 및 접근 제한 게시판은 대상에서 제외합니다.",
     "state": "DISCOVERED",
     "replacement": "렌더러를 연결하지 않고 공식 API와 정적 어댑터 결과를 사용합니다.",
