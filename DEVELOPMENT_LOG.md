@@ -1,5 +1,9 @@
 # 개발 기록
 
+## 2026년 12월 2일, v0.3.3 공개 알파 준비
+
+기존 개발 번들은 과거 실험을 재현하는 데 쓰고, 설치할 제품은 태그의 커밋에서 새로 빌드한다. Windows와 Ubuntu 실기, 팀원이 보관한 장학금 20건과 주최 측 빌더 연결은 별도로 검증한다. [배포 기준](docs/RELEASE-0.3.3.md), [개발 실험과 반례](verification/033/README.md)
+
 ## 2026년 12월 2일, GitHub 통합과 브랜치 정리
 
 [PR #16](https://github.com/jhchoi0309/Project-CHIRON/pull/16)에서 검토한 소스 `503ede72`는 세 복원 번들을 추가한 `cd2ab7d`의 조상이다. [PR #17](https://github.com/jhchoi0309/Project-CHIRON/pull/17)을 `ea25946`으로 병합하면서 소스와 번들이 함께 `main`에 들어갔다. 정리 직후 원격 브랜치는 `main` 하나였다. 원래 개발 커밋과 부모 관계는 번들에서 복원할 수 있다. [복원 절차와 SHA-256](checkpoints/v0.3.3/README.md)

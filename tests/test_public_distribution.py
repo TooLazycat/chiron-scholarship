@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PublicDistributionTests(unittest.TestCase):
     def test_project_wheel_and_zip_exclude_qa_inputs(self):
-        names = set(INSTALL_FILES)
+        version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+        note = f"docs/RELEASE-{version}.md"
+        names = set(INSTALL_FILES) | {note}
         for package in source_members().values():
             names.update(package.values())
         names.update(
@@ -52,6 +54,10 @@ class PublicDistributionTests(unittest.TestCase):
         self.assertTrue(set(data_files["share/project-chiron/configs"]).issubset(public))
         self.assertIn(b"a" * 40, public["README.md"])
         self.assertNotIn(b"CHIRON_SOURCE_REVISION", public["README.md"])
+        self.assertIn(f"/releases/tag/v{version}".encode(), public["README.md"])
+        self.assertIn(note.encode(), public["README.md"])
+        self.assertEqual(public[note], files[note])
+        self.assertNotIn(b"CHIRON_RELEASE_VERSION", public["README.md"])
 
     def test_seed_identifies_synthetic_origin_and_preserves_existing_qa_database(self):
         with tempfile.TemporaryDirectory() as temporary:

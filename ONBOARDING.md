@@ -2,7 +2,7 @@
 
 ## 팀원 첫 검증
 
-시험할 장비에서 [장비별 요청 한 문장](docs/DEVICE-VERIFICATION.md)을 현재 사용하는 AI에 전달한다. 제품 커밋, Python ABI, 자료의 SHA-256과 최초 실패 단계가 JSON에 남는다. 독립 장학금 정답은 담당자가 따로 보관하며 [평가 계약](benchmarks/scholarship/RC4-INDEPENDENT.md)에 따라 예측 이후 채점한다.
+v0.3.3의 새 설치에는 [공식 알파 설치 절차](docs/RELEASE-0.3.3.md)를 사용한다. 장비별 검증은 [버전별 실행 안내](docs/DEVICE-VERIFICATION.md)에서 대상 커밋을 먼저 확인한다. 제품 커밋, Python ABI, 자료의 SHA-256과 최초 실패 단계가 JSON에 남는다. 독립 장학금 정답은 담당자가 따로 보관하며 [평가 계약](benchmarks/scholarship/RC4-INDEPENDENT.md)에 따라 예측 이후 채점한다.
 
 ## 팀원 검증 순서
 
@@ -70,7 +70,7 @@ python run_chiron.py application OPPORTUNITY_ID
 
 ## 현재 후보의 빌드 검증
 
-출력 폴더를 두 곳 준비하고 동일한 제품 커밋, Python과 wheelhouse로 `scripts/build_distribution.py`를 두 번 실행합니다. 배포 파일의 SHA-256과 ZIP 내부 목록을 대조한 뒤 빈 경로에 설치합니다. 해당 후보의 커밋과 결과는 [현재 공개 알파](docs/RELEASE-0.3.1.md)에 있습니다.
+출력 폴더를 두 곳 준비하고 동일한 제품 커밋, Python과 wheelhouse로 `scripts/build_distribution.py`를 두 번 실행합니다. 배포 파일의 SHA-256과 ZIP 내부 목록을 대조한 뒤 빈 경로에 설치합니다. 태그와 설치 ZIP에서 제품 커밋을 각각 확인하세요. [v0.3.3 배포 안내](docs/RELEASE-0.3.3.md), [v0.3.1 당시 빌드 결과](docs/RELEASE-0.3.1.md)
 
 ## v0.2.2rc2 검증 키트 재현
 

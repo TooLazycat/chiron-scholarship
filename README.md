@@ -1,12 +1,12 @@
 # PROJECT CHIRON
 
-**v0.3.1 Public Alpha | Local-first Career Intelligence**
+**v0.3.3 Public Alpha | Local-first Career Intelligence**
 
 PROJECT CHIRON(Autonomous Career Intelligence System)은 대학생과 취업 준비생이 공고의 공식 근거를 확인하고 지원을 준비하는 개인용 AI 도구입니다. 승인한 AI 클라이언트에서 같은 로컬 커리어 메모리를 이어 쓸 수 있습니다. 첫 사용 사례는 장학금, 생활비 지원, 교내 근로의 자격 확인입니다.
 
-공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.3.1.md)
+공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.3.3.md)
 
-`main`에는 v0.3.3 개발 소스와 이전 개발 커밋을 복원할 [Git 번들](checkpoints/v0.3.3/README.md)이 함께 있습니다. 자격 추론, 공식 게시판 수집, 검색, 지원 준비와 기술 평가의 변경을 v0.3.2와 비교했습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
+v0.3.3은 장학금 자격 판정에서 정정된 조건을 반영하고, 게시판 수집 규칙을 복구한 뒤 마감 근거가 사라졌는지 다시 확인합니다. 지원서를 준비할 때에는 문항의 주제와 경험을 대조하고, 지원금 조합은 지급일과 참석 일정까지 고려합니다. 과거 개발 커밋은 [Git 번들](checkpoints/v0.3.3/README.md)로 복원할 수 있습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
 
 ## 내 AI에 설치
 
@@ -18,11 +18,11 @@ https://github.com/jhchoi0309/Project-CHIRON
 이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘. 정상 작동 여부까지 확인해 줘.
 ```
 
-이미 설치한 경우에는 같은 링크와 함께 “CHIRON을 v0.3.1로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하세요. 배포 버전은 GitHub의 `v0.3.1` 태그로 지정합니다. GitHub에서 Public Alpha는 Pre-release로 표시합니다. [업데이트와 복구](docs/UPDATE-AND-UNINSTALL.md)
+이미 설치한 경우에는 같은 링크와 함께 “CHIRON을 v0.3.3로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하세요. 배포 버전은 GitHub의 `v0.3.3` 태그로 지정합니다. GitHub에서 Public Alpha는 Pre-release로 표시합니다. [업데이트와 복구](docs/UPDATE-AND-UNINSTALL.md)
 
 **English:** “Install the CHIRON skill and MCP from this repository. Configure it for my current AI client and verify that it works.” [English installation](docs/installation/EN.md)
 
-에이전트는 설치할 버전과 현재 앱을 확인하고 그 앱에 필요한 설정을 보여 줍니다. 설치가 끝나면 한글로 장학 공고를 검색하고 같은 공고의 상세와 근거를 확인합니다. 앱에서 재시작이나 로컬 도구 사용 승인을 요청할 수 있습니다. 에이전트는 공식 GitHub Releases에서 해당 버전의 설치 ZIP을 받아 검증합니다. 오프라인에서는 별도로 받은 공개용 ZIP과 SHA-256으로 시작할 수 있습니다. 전체 공고 표본을 포함한 개발 검증 키트는 따로 관리합니다. [공식 다운로드](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1), [공개 알파 안내](docs/RELEASE-0.3.1.md), [설치 절차](docs/AGENT-INSTALL.md)
+에이전트는 설치할 버전과 현재 앱을 확인하고 그 앱에 필요한 설정을 보여 줍니다. 설치가 끝나면 한글로 장학 공고를 검색하고 같은 공고의 상세와 근거를 확인합니다. 앱에서 재시작이나 로컬 도구 사용 승인을 요청할 수 있습니다. 에이전트는 공식 GitHub Releases에서 해당 버전의 설치 ZIP을 받아 검증합니다. 오프라인에서는 별도로 받은 공개용 ZIP과 SHA-256으로 시작할 수 있습니다. 전체 공고 표본을 포함한 개발 검증 키트는 따로 관리합니다. [공식 다운로드](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3), [공개 알파 안내](docs/RELEASE-0.3.3.md), [설치 절차](docs/AGENT-INSTALL.md)
 
 | 사용 환경 | 연결 경로 |
 | --- | --- |
@@ -47,7 +47,7 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 
 ## 개발과 검증
 
-MacBook Air M1이 주 검증 장비입니다. Linux VM과 Windows 실기, 실제 AI 앱의 자연어 도구 선택, 장학금 20건의 독립 평가는 각각 결과를 기록합니다. 개발 표본에서 rc6 규칙은 적격 12명 중 3명을 찾았고, 나머지 40건에서 잘못 적격이라고 답한 사례는 0건이었습니다. 판단을 유보한 공고도 원문을 확인할 수 있습니다. [현재 검증 상태](docs/CURRENT_STATE.md), [장비별 실행 방법](docs/DEVICE-VERIFICATION.md), [알려진 문제](KNOWN_ISSUES.md)
+MacBook Air M1에서 설치와 로컬 MCP 호출을 확인했습니다. 같은 입력과 저장된 모델 응답으로 비교한 개발 평가에서 적격 사례 12건 중 찾아낸 건수가 5건에서 10건으로 늘었습니다. 다른 개발 표본에서는 10건 중 6건을 찾았습니다. Windows와 Ubuntu 실기, 실제 AI 앱에서의 자연어 도구 선택, 팀원이 보관하는 장학금 20건의 독립 평가는 남아 있습니다. [현재 검증 상태](docs/CURRENT_STATE.md), [장비별 실행 방법](docs/DEVICE-VERIFICATION.md), [알려진 문제](KNOWN_ISSUES.md)
 
 ![공고 수집과 개인 메모리의 데이터 흐름](docs/architecture/system.svg)
 

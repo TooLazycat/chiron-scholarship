@@ -1,5 +1,9 @@
 # 운영체제와 AI 클라이언트 검증
 
+## v0.3.3 공개 알파
+
+macOS arm64와 CPython 3.14.7에서 개발 커밋 `0310085`의 공개 패키지를 오프라인으로 설치했다. 합성 공고 한 건을 확인했고, 로컬 빌더의 공개 연산 7개를 호출했다. Windows DACL 및 Linux 확장 속성 시험, 해당 장비의 설치와 실제 AI 클라이언트 호출은 별도 결과가 필요하다. [제품별 설치 기록](../verification/033/recovery/checkpoint-0310085/package.json), [배포 태그와 설치 안내](RELEASE-0.3.3.md)
+
 ## v0.3.1 Public Alpha
 
 장비의 실제 OS 설치는 L1, MCP SDK를 이용한 소켓과 stdio 호출은 L2, 네이티브 클라이언트의 직접 호출은 L3, 모델의 자연어 도구 선택은 L4로 기록한다. Windows 두 대와 Ubuntu VM의 공통 검증 절차를 준비했다. 인수받은 장비에서 생성한 JSON만 해당 장비의 현재 결과에 넣는다. [장비별 명령](DEVICE-VERIFICATION.md)

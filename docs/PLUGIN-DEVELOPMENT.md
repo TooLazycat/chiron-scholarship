@@ -4,7 +4,7 @@
 
 ## 배포본 선택
 
-배포본은 소스 ZIP의 `dist/plugins/`에 들어 있습니다. 파일명은 프로젝트 버전을, manifest는 SemVer를 사용합니다. Public Alpha의 파일명과 manifest 버전은 모두 `0.3.1`입니다. GitHub가 공개 성숙도를 Pre-release로 구분합니다. [실제 클라이언트 검증 범위](TESTING-MATRIX.md)
+배포본은 소스 ZIP의 `dist/plugins/`에 들어 있습니다. 파일명은 프로젝트 버전을, manifest는 SemVer를 사용합니다. v0.3.3 Public Alpha의 파일명과 manifest 버전은 모두 `0.3.3`입니다. GitHub가 공개 성숙도를 Pre-release로 구분합니다. [실제 클라이언트 검증 범위](TESTING-MATRIX.md)
 
 | 대상 | 파일 형식 | 사용 방법 |
 | --- | --- | --- |

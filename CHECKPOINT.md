@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## v0.3.3 공개 알파 배포 기준
+
+배포 작업은 [PR #18](https://github.com/jhchoi0309/Project-CHIRON/pull/18)을 병합한 `b3b6546`에서 시작했다. 같은 파일 트리의 Mac 회귀 시험은 666개 중 664개 통과, Windows와 Linux 전용 2개 생략이었다. 이전 제품 `0310085`에서 얻은 [설치 및 업데이트 기록](verification/033/recovery/checkpoint-0310085/package.json)과 게시할 설치 파일은 커밋이 다르다. v0.3.3 ZIP의 `git_commit`은 공개 태그가 가리키는 커밋과 대조한다. [설치 안내와 미검증 범위](docs/RELEASE-0.3.3.md)
+
 ## 2026년 12월 2일, v0.3.3 소스와 원본 이력 병합
 
 [PR #17](https://github.com/jhchoi0309/Project-CHIRON/pull/17)의 병합 커밋 [`ea25946`](https://github.com/jhchoi0309/Project-CHIRON/commit/ea25946e68e82bb57257cb3e238611a12dd9a7af)은 이전 `main`인 `9664890`과 보존 커밋 `cd2ab7d`를 잇는다. 이때 [PR #16](https://github.com/jhchoi0309/Project-CHIRON/pull/16)의 검토본 `503ede72`도 `main`의 이력에 들어왔다. `503ede72` 이후 병합 시점까지 추가된 파일은 번들 세 개, 복원 안내, 체크섬 목록과 검증 JSON 두 개다.

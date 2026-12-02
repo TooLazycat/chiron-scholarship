@@ -53,10 +53,17 @@ def public_files(files: dict[str, bytes], commit: str, targets=()) -> dict[str, 
     )
     result = {name: files[name] for name in sorted(allowed)}
     result["configs/public-sample.json"] = files["distribution/public-sample.json"]
-    result["README.md"] = files["distribution/PUBLIC-README.md"].replace(
+    before = result["pyproject.toml"].decode("utf-8")
+    readme = files["distribution/PUBLIC-README.md"].replace(
         b"CHIRON_SOURCE_REVISION", commit.encode("ascii")
     )
-    before = result["pyproject.toml"].decode("utf-8")
+    # Earlier distributions have a self-contained, versioned README without bundled release notes.
+    if b"CHIRON_RELEASE_VERSION" in readme:
+        version = tomllib.loads(before)["project"]["version"]
+        release_notes = f"docs/RELEASE-{version}.md"
+        result[release_notes] = files[release_notes]
+        readme = readme.replace(b"CHIRON_RELEASE_VERSION", version.encode("ascii"))
+    result["README.md"] = readme
     heading = "[tool.setuptools.data-files]"
     assignment = '"share/project-chiron/configs" = ' + json.dumps(PUBLIC_CONFIG)
     after, count = re.subn(
