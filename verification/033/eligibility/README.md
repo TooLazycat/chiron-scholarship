@@ -23,7 +23,7 @@ v0.3.2 체크포인트 `951d887`의 하이브리드는 개발용 합성 52판정
 
 SQLite의 정수 비교 결과를 별도 기준으로 사용했다. 72개 경계에서 strict/inclusive 비교 288쌍의 진릿값을 0–500학점과 결측값에 대해 대조했다. 기간이 다르거나, 소수 평점 또는 거주 기간의 일자 계산이 필요한 반례는 별도로 검사한다. 기본 엔진은 세 값 논리와 기존 Python 연산을 사용한다. Z3 정수·실수 산술은 설계 비교 대상으로 검토했다. 이번 범위의 정수 경계 동치는 별도 솔버 설치 없이 검증할 수 있었다. [SQLite 식과 NULL](https://www.sqlite.org/lang_expr.html) · [PostgreSQL의 3값 논리](https://www.postgresql.org/docs/current/functions-logical.html) · [Z3 산술](https://microsoft.github.io/z3guide/docs/theories/Arithmetic/)
 
-두 체크아웃을 준비한 뒤 v0.3.3 저장소 루트에서 실행한다. 기준 체크아웃의 커밋과 소스 변경 여부를 검사한다. [상세 측정](results.json)에는 입력·정답·기록된 제안·채점기 및 대상 소스 지문, 정확도, 사례별 결과, Python 버전, 실험군별 실행 시간과 최대 프로세스 RSS가 있다. 시간과 메모리는 DB 생성과 채점 및 별도 실험을 포함한 한 번의 측정이다.
+[원본 이력 복원 절차](../../../checkpoints/v0.3.3/README.md#복원)를 따라 기준판과 개발판의 체크아웃을 준비한 뒤 v0.3.3 저장소 루트에서 실행한다. 기준 체크아웃의 커밋과 소스 변경 여부를 검사한다. [상세 측정](results.json)에는 입력, 정답, 기록된 제안, 채점기와 대상 소스의 지문, 정확도, 사례별 결과, Python 버전, 실험군별 실행 시간과 최대 프로세스 RSS가 있다. 시간과 메모리는 DB 생성과 채점 및 별도 실험을 포함한 한 번의 측정이다.
 
 ```sh
 python -I verification/033/eligibility/evaluate.py --baseline ../chiron-032-next --output /tmp/chiron-eligibility-results.json

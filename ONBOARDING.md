@@ -10,7 +10,9 @@
 
 v0.3.0에서는 여러 AI 클라이언트를 하나의 런타임에 연결합니다. [공용 메모리](docs/LOCAL-MEMORY.md)의 절차로 합성 계정의 권한과 인수인계를 시험합니다. 공고와 자격 평가를 맡는 팀원은 [장학금 정답지](benchmarks/scholarship/README.md)에서 개발용 자료와 독립 정답의 관리 절차를 확인하세요.
 
-일반 개발은 저장소의 최신 검토 기준에서 브랜치를 시작합니다. 릴리스를 재현할 때는 배포 manifest가 가리키는 제품 커밋을 체크아웃합니다. 이미 실행한 실기 결과와 비교하려면 장비 키트의 `0c9a6a1`을 사용하세요. Mac의 개발 가상환경은 `.venv`입니다. 아래 단계로 준비한 뒤 `.venv/bin/python -m unittest discover -s tests -t .`를 실행합니다. [장비별 재현](docs/DEVICE-VERIFICATION.md), [실제 클라이언트 시험](docs/CLIENT-VERIFICATION.md)
+일반 개발은 GitHub의 최신 `main`에서 작업 브랜치를 만듭니다. v0.3.2 또는 v0.3.3의 원래 커밋으로 돌아가 시험하려면 `main`에 있는 [Git 번들 복원 절차](checkpoints/v0.3.3/README.md)를 따르세요.
+
+릴리스를 재현할 때는 배포 manifest가 가리키는 제품 커밋을 체크아웃합니다. 이미 실행한 실기 결과와 비교하려면 장비 키트의 `0c9a6a1`을 사용하세요. Mac의 개발 가상환경은 `.venv`입니다. 아래 단계로 준비한 뒤 `.venv/bin/python -m unittest discover -s tests -t .`를 실행합니다. [장비별 재현](docs/DEVICE-VERIFICATION.md), [실제 클라이언트 시험](docs/CLIENT-VERIFICATION.md)
 
 운영 담당자는 [로컬 HTTP 기동](docs/REMOTE-MCP.md), 계정 담당자는 [인증과 동의](docs/AUTHENTICATION.md), 수집 담당자는 [원문과 재생](docs/LIVE-COLLECTION.md)과 [대학 평가 재현](docs/collector-evaluation-022.md)부터 시작합니다. 빈 데이터 폴더에서 `chiron-core init-sample`을 실행하면 해당 배포본의 표본을 준비합니다. 과거 공고 218개 복원은 팀의 전체 검증 키트에서 재현합니다. `chiron-core ops-status`로 공개 DB와 워커 상태를 확인할 수 있습니다.
 

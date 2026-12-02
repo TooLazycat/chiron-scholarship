@@ -1,5 +1,9 @@
 # 개발 기록
 
+## 2026년 12월 2일, GitHub 통합과 브랜치 정리
+
+[PR #16](https://github.com/jhchoi0309/Project-CHIRON/pull/16)에서 검토한 소스 `503ede72`는 세 복원 번들을 추가한 `cd2ab7d`의 조상이다. [PR #17](https://github.com/jhchoi0309/Project-CHIRON/pull/17)을 `ea25946`으로 병합하면서 소스와 번들이 함께 `main`에 들어갔다. 정리 직후 원격 브랜치는 `main` 하나였다. 원래 개발 커밋과 부모 관계는 번들에서 복원할 수 있다. [복원 절차와 SHA-256](checkpoints/v0.3.3/README.md)
+
 ## 2026년 12월 2일, 0.3.3 개발 이력 복원
 
 원본 번들을 Mac 문서 폴더에 저장하고 별도 저장소에서 세 커밋을 복원했다. 전체 Ruff 검사와 오프라인 설치 및 업그레이드 검증 뒤 수집기, 검색, 지원서, 생활비 계산, 기술 재심사와 회귀 검사를 개발 브랜치에 통합했다. [로컬 복원 기록](verification/033/recovery/README.md), [채택 및 기각한 변경](verification/033/README.md)
@@ -14,7 +18,7 @@ v0.3.2 체크포인트에서 별도 브랜치를 만들고 자격, 수집, 추�
 
 ## 2026년 12월 2일, 0.3.2rc1 저장소 복구
 
-기존 작업 사본을 보존하고 Git bundle에서 개발 커밋 다섯 개를 복구했다. 제품과 실험 기록의 트리를 대조하고, 기본 Git의 DNS 실패와 GitHub 연결의 쓰기 거부를 각각 확인했다. [체크포인트 검증 및 현재 원격 상태](verification/repository-recovery-032/README.md)
+기존 작업 사본을 보존하고 Git bundle에서 개발 커밋 다섯 개를 복구했다. 제품과 실험 기록의 트리를 대조하고, 기본 Git의 DNS 실패와 GitHub 연결의 쓰기 거부를 각각 확인했다. [체크포인트 검증 및 당시 원격 상태](verification/repository-recovery-032/README.md)
 
 ## v0.3.1 공개 알파 준비
 

@@ -23,7 +23,7 @@ Precision의 분모는 늘 5이며 양성 질의에서 평균한다. 신규 양�
 
 실제 CLI와 로컬 MCP stdio에서 합성 프로필 4개 및 공고 3개를 v0.3.2와 후보판 각각 조회했다. 검색어 없는 의미 모드와 전체 적격 모드에서 양쪽 모두 적격 3/3, 잘못된 적격 0, CLI와 MCP의 순서도 같았다. 위 공개 제목의 실사용자 적격 정답은 없어 측정하지 않았다. [합성 적격 확인 결과](eligible.json)
 
-재현하려면 위 지문과 일치하는 macOS arm64 Kiwi 아카이브를 이전 검색 평가기의 `unpack_kiwi`로 풀고, [이전 모델 실험](../../032-next/models/README.md)의 검토한 오프라인 ONNX 런타임과 가중치·토크나이저를 사용한다. 저장소 루트에서 다음 명령을 실행한다. 데이터는 공개 제목과 합성 개인 자료를 사용한다.
+재현하려면 위 지문과 일치하는 macOS arm64 Kiwi 아카이브를 이전 검색 평가기의 `unpack_kiwi`로 풀고, [이전 모델 실험](../../032-next/models/README.md)의 검토한 오프라인 ONNX 런타임과 가중치·토크나이저를 사용한다. 비교기가 기준 커밋 `951d887`의 소스를 읽으므로 [원본 이력 복원 절차](../../../checkpoints/v0.3.3/README.md#복원)에 따라 만든 저장소에서 실행한다. 데이터는 공개 제목과 합성 개인 자료를 사용한다.
 
 ```sh
 PYTHONPATH="$ORT_SITE" "$LAB_PYTHON" verification/033/retrieval/compare.py \

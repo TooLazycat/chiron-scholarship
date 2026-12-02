@@ -18,6 +18,12 @@
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
 
+## 0.3.3 개발판의 위치
+
+2026년 12월 2일 17시 36분(KST), [PR #17](https://github.com/jhchoi0309/Project-CHIRON/pull/17)이 [`ea25946`](https://github.com/jhchoi0309/Project-CHIRON/commit/ea25946e68e82bb57257cb3e238611a12dd9a7af)에서 v0.3.2와 v0.3.3 소스, 내부 문서, 복원 번들을 `main`에 통합했다. 여기에 코드 검토본 `503ede72`가 포함되면서 [PR #16](https://github.com/jhchoi0309/Project-CHIRON/pull/16)도 병합 처리됐다. 두 PR의 작업 브랜치를 정리한 직후 원격에는 `main` 하나가 남았다.
+
+개발을 이어갈 때는 최신 `main`을 사용한다. 과거 제품 커밋별로 실험을 재현할 때는 [최종 번들과 복원 명령](../checkpoints/v0.3.3/README.md#복원)으로 원래의 46개 개발 커밋을 불러온다. 일반 설치에 쓰는 공개판은 [v0.3.1 알파](RELEASE-0.3.1.md)다.
+
 ## 0.3.3 개발 이력 복원
 
 `CHIRON-v0.3.3-4a309ec.bundle`을 별도 저장소에 복원했다. 저장한 파일의 SHA-256은 `7198575d737baad5757d275bdad42d8d44b8e7993685a6e0d323b2d95baed396`이다. 복원한 `4a309ec`에서 Git 객체 무결성을 검사했고, 조상 이력에 v0.3.2 제품 `7a23d3e`와 검증 커밋 `951d887`이 차례로 들어 있음을 확인했다.

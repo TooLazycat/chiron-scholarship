@@ -4,6 +4,8 @@
 
 일반 사용자의 설치와 업데이트는 [v0.3.1 공개 알파 안내](RELEASE-0.3.1.md)를 기준으로 합니다. v0.3.3의 동작과 한계는 [개발 아키텍처](../ARCHITECTURE.md)와 [엔진별 비교](../verification/033/README.md)에서 확인합니다. v0.3.2의 동작은 [0.3.2 통합 검증](../verification/032-next/README.md), 직전 기준은 [0.3.2rc1 검증 기록](../verification/prebuilder-oss/README.md)에서 확인합니다. rc2부터 rc6까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
 
+v0.3.2와 v0.3.3 통합 시점의 GitHub 브랜치와 PR은 [체크포인트 이력](../CHECKPOINT.md)에서 확인합니다. 당시 실험에 사용한 커밋을 재현하려면 [복원 번들과 체크섬](../checkpoints/v0.3.3/README.md)을 사용합니다.
+
 공개 알파를 시험할 때는 [장비별 실행 절차](DEVICE-VERIFICATION.md)와 [v0.3.1 독립 평가 절차](../benchmarks/scholarship/PUBLIC-ALPHA-INDEPENDENT.md)를 사용합니다. [rc6 독립 평가 절차](../benchmarks/scholarship/RC6-INDEPENDENT.md)는 동결된 rc6에서 당시 결과를 재현할 때 사용합니다.
 
 ### 문서를 고친 뒤 확인하기
