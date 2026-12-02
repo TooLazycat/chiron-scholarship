@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from .core import ChironError, cleaned, digest, json_text, now, public_url
 from .infrastructure import Database
+from .skill_advisories import latest as latest_advisory
 from .skill_discovery import CandidateProvider, propose_candidates
 
 FIELDS = {
@@ -34,6 +35,7 @@ OPTIONAL_FIELDS = {
     "documentation",
     "verification_sources",
     "artifact_sha256s",
+    "experiment_records",
 }
 TRANSITIONS = {
     "DISCOVERED": {"REVIEWED", "REJECTED"},
@@ -85,12 +87,17 @@ def _check_row(row: dict) -> None:
         "permissions",
         "documentation",
         "verification_sources",
+        "experiment_records",
     ):
         values = row.get(field, [])
         if not isinstance(values, list) or len(values) > 64:
             raise ValueError(f"Invalid skill field: {field}")
         for value in values:
             cleaned(value, 500)
+            if field == "experiment_records" and (
+                not value.startswith("verification/") or _evidence_reference(value) != value
+            ):
+                raise ValueError("Research records require a project verification path")
             if field in {"documentation", "verification_sources"}:
                 public_url(value, https_only=True)
     hashes = row.get("artifact_sha256s", [])
@@ -151,8 +158,21 @@ RELEASED_ACTIVE = frozenset(
 )
 
 
+# These two catalog reviews permit unattended execution of CHIRON's compiled-in probes.
+RELEASED_PROBE_REVIEWS = {
+    "pypdf": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+    "defusedxml": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+}
+
+
 def _catalog_state(row, revision):
     state = _state(row["state"])
+    if (
+        state == "REVIEWED"
+        and row["name"] in RELEASED_PROBE_REVIEWS
+        and revision != RELEASED_PROBE_REVIEWS[row["name"]]
+    ):
+        return "DISCOVERED"
     if state in {"EVALUATED", "TESTED", "APPROVED", "ACTIVE"} and not (
         state == "ACTIVE" and revision in RELEASED_ACTIVE
     ):
@@ -165,6 +185,9 @@ def _decision(row: dict, revision: str, connection) -> tuple[str, dict | None]:
         "SELECT * FROM skill_reviews WHERE name=? AND revision_key=? ORDER BY id DESC LIMIT 1",
         (row["name"], revision),
     ).fetchone()
+    advisory = latest_advisory(connection, row["name"], row["version"])
+    if advisory and advisory["blockers"]:
+        return "DISABLED", dict(latest) if latest else None
     if latest:
         return latest["state"], dict(latest)
     older_revision = connection.execute(
@@ -190,10 +213,16 @@ def inspect_skill(registry: Path, name: str, *, db: Database | None = None) -> d
     revision = _revision(row)
     state = _catalog_state(row, revision)
     history = []
+    runs = []
+    advisory = None
     if db is not None:
+        from .skill_monitor import monitor_history
+
         _require_public(db)
         with db.transaction() as connection:
             state, _ = _decision(row, revision, connection)
+            advisory = latest_advisory(connection, row["name"], row["version"])
+            runs = monitor_history(connection, row["name"])
             history = [
                 _review_event(event)
                 for event in connection.execute(
@@ -205,9 +234,11 @@ def inspect_skill(registry: Path, name: str, *, db: Database | None = None) -> d
     return {
         **row,
         "catalog_state": row["state"],
+        "advisory_review": advisory,
         "state": state,
         "revision_key": revision,
         "recent_reviews": history,
+        "recent_monitor_runs": runs,
         "review_history_limit": 30,
     }
 
@@ -336,6 +367,11 @@ def review_skill(
         observed = json_text(checked)
     reason, evidence = cleaned(reason, 500), _evidence_reference(evidence)
     with db.transaction(write=True) as connection:
+        advisory = latest_advisory(connection, row["name"], row["version"])
+        if advisory and advisory["blockers"] and target not in {"DISABLED", "REJECTED"}:
+            raise ChironError(
+                "ADVISORY_REVIEW_REQUIRED", "Resolve the pinned version advisory first"
+            )
         actual, last = _decision(row, revision, connection)
         if last and (
             last["previous"],

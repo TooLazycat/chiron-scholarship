@@ -1,0 +1,75 @@
+{
+  "product_files_sha256": {
+    "chiron.collectors.factory": "01608ac5e8f2baba9ae1ad4187cc454dc388310c05087b70cc7e116d615b131c",
+    "chiron.collectors.legacy": "1ddbaa28cb0b32152753fcfa07355c79bf8ca6fc60b224eba5be73b223a4d61c",
+    "chiron.opportunities": "cc3b44ec7ffea015996fe28c543b4dc86df40e6172859996c452853fd6a2d9ce"
+  },
+  "hyupsung_rendered_html_replay": {
+    "validated": false,
+    "code": "HOLDOUT_REQUIRED",
+    "cause": "NEXT_PAGE_UNCONFIRMED",
+    "persisted": 0
+  },
+  "inha_connector_replay": {
+    "observed_at": "2026-12-02T02:26:05.865Z",
+    "capture_sha256": "a31c5c16bb086b80a79339a6da4f9cf5eb8f8ee9f088945023a9fa746fb3f92c",
+    "upstream_health": {
+      "sources": [
+        {
+          "source": "inha-ee",
+          "status": "OK",
+          "last_attempted_at": "2026-12-02T11:26:04.242747+09:00",
+          "last_successful_at": "2026-12-02T11:26:04.570711+09:00",
+          "http_status": 200,
+          "parser_result_count": 3,
+          "failure_message": null,
+          "latency_ms": 315
+        }
+      ]
+    },
+    "cases": {
+      "observed": {
+        "persisted": 3,
+        "verified_detail_titles": 3,
+        "details_checked": 3,
+        "status": "PARTIAL",
+        "failure_code": null,
+        "listings": [
+          {
+            "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+            "title_status": "VERIFIED"
+          },
+          {
+            "url": "https://ee.inha.ac.kr/bbs/eee/3918/196234/artclView.do",
+            "title_status": "VERIFIED"
+          },
+          {
+            "url": "https://ee.inha.ac.kr/bbs/eee/3918/196300/artclView.do",
+            "title_status": "VERIFIED"
+          }
+        ]
+      },
+      "substituted_title": {
+        "persisted": 3,
+        "verified_detail_titles": 3,
+        "details_checked": 3,
+        "status": "PARTIAL",
+        "failure_code": null
+      },
+      "reported_failure": {
+        "persisted": 3,
+        "verified_detail_titles": 3,
+        "details_checked": 3,
+        "status": "PARTIAL",
+        "failure_code": null
+      },
+      "different_url": {
+        "persisted": 3,
+        "verified_detail_titles": 0,
+        "details_checked": 0,
+        "status": "PARTIAL",
+        "failure_code": null
+      }
+    }
+  }
+}

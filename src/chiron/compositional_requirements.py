@@ -20,14 +20,22 @@ _CLOSED = re.compile(
     r"(?:\s*제한)?(?:\s*(?:이나|이나 별도의|및|과|과 추가|도)\s*제외\s*(?:기준|조건|요건))?"
     r"(?:은|는|이|가)?\s*없(?:습니다|음|다)[.]?"
 )
+# A complete sentence expressly closes exceptions as well as additional requirements.
+NO_EXTRA_EXCEPTIONS = re.compile(
+    r"(?:추가로\s*적용되는|별도의?)\s*(?:지원|자격)?\s*(?:요건|조건)\s*(?:이나|및)\s*예외(?:는|가)\s*없(?:습니다|다)\.?"
+)
+_RESTATED_ANY = re.compile(
+    r"위\s*(두|세|네|[2-4])\s*학적\s*중\s*하나면\s*(?:신청|지원)할\s*수\s*있으며\s*"
+    r"(?:추가|별도)\s*(?:조건|요건)(?:은|이)\s*없(?:습니다|다)\.?"
+)
 _SECTION_END = re.compile(
     r"^(?:신청\s*(?:기간|방법|절차)|접수\s*(?:기간|방법)|제출\s*서류|문의(?:처)?"
-    r"|선발\s*일정|발표\s*일정|우대\s*(?:조건|사항|대상))(?=$|\s*[:：])"
+    r"|선발\s*(?:일정|우대)|발표\s*일정|우대\s*(?:조건|사항|대상))(?=$|\s*[:：])"
 )
 _NUM = {"한": 1, "두": 2, "세": 3, "네": 4, "다섯": 5, "여섯": 6, "일곱": 7, "여덟": 8}
 _QUANTITY = r"(?:(\d{1,2}|한|두|세|네|다섯|여섯|일곱|여덟)\s*(?:가지|개|항목)\s*(?:의\s*)?)?"
 _SCOPE = re.compile(
-    r"^(?:(?:다음|아래|다음의|아래의|다음에\s*열거된|아래에\s*열거된)\s*)?"
+    r"^(?:(?:다음|아래|다음의|아래의|다음에\s*열거된|아래에\s*열거된)(?:을|를)?\s*)?"
     + _QUANTITY
     + r"(?:(?:자격\s*)?(?:조건|요건|항목|사항)(?:들)?\s*(?:을|를|에|의)?\s*)?"
     r"(?:중(?:에서)?\s*)?"
@@ -46,7 +54,7 @@ def _separate_section(block, label):
         return True
     if "기간" in label[0]:
         return bool(re.fullmatch(r"[\d. :~～–—/()년월일시분월화수목금토일오전후부터까지-]+", tail))
-    if label[0].startswith("우대"):
+    if "우대" in label[0]:
         # A secondary heading sometimes also includes binding qualifications.
         # Only a whole, ordinary preference label may close the primary section.
         return bool(
@@ -167,6 +175,26 @@ def _read_list(blocks, i, header, wording, issues):
     return _compose_items(header, blocks[start:i], op, count, issues), i, count
 
 
+def _closed(text, root):
+    if _CLOSED.fullmatch(text) or NO_EXTRA_EXCEPTIONS.fullmatch(text):
+        return True
+    if not root:
+        return False
+    # Flat, closed list witnesses retain their existing host-review path.
+    if any(child.children for child in root.children) and _CLOSED.fullmatch(
+        re.sub(r"제외\s*사항", "제외 기준", text)
+    ):
+        return True
+    restatement = _RESTATED_ANY.fullmatch(text)
+    if not restatement or root.rule.get("operator") != "any":
+        return False
+    count = int(restatement[1]) if restatement[1].isdigit() else _NUM[restatement[1]]
+    statuses = {
+        item.rule.get("value") for item in root.children if item.rule.get("kind") == "enrollment"
+    }
+    return len(statuses) == len(root.children) == count
+
+
 def _fields(record, doc, root, header, end, close, issues):
     fields = dict(record.evidence)
     nodes = []
@@ -256,20 +284,36 @@ def _fields(record, doc, root, header, end, close, issues):
     if root and not structural:
         fields["required_rule"] = ev(json_text(root.rule), root.block, "document-composed-rule")
         fields["eligibility"] = ev(header.text, header, "document-requirement-heading")
-        # A legacy secondary label may point to the entire original line. Narrow
-        # its locator only when the complete observed quotation is unchanged.
+        # Legacy exclusions can include the adjacent publisher closure. Drop that
+        # suffix only when both full observed blocks reconstruct the entire quote.
         for key, role in (("excluded_conditions", "not"), ("required_conditions", None)):
             row = fields.get(key)
             if row and row.status == EvidenceStatus.VERIFIED:
                 for node in nodes:
+                    exclusion = _EXCLUDE.match(node.quote) if role == "not" else None
                     if (
                         (role is None or f'"op":"{role}"' in node.value)
-                        and node.quote == row.quote
+                        and (
+                            node.quote == row.quote
+                            or (
+                                exclusion
+                                and close == "publisher_statement"
+                                and row.quote == f"{node.quote} {end.text}"
+                                and _closed(end.value, root)
+                            )
+                        )
                         and node.url == row.url
                         and node.content_sha256 == row.content_sha256
                         and node.locator.startswith(row.locator + ", block ")
                     ):
-                        fields[key] = replace(row, locator=node.locator)
+                        fields[key] = replace(
+                            row,
+                            locator=node.locator,
+                            quote=node.quote,
+                            value=node.quote[exclusion.end() :].strip()
+                            if exclusion and row.quote != node.quote
+                            else row.value,
+                        )
                         break
         # Legacy excerpts of this exact supported heading duplicate the nodes.
         for key, row in list(fields.items()):
@@ -338,7 +382,7 @@ def compose_requirements(record, doc, *, exhaustive_count):
             if close:
                 issues.add("SOURCE_INCOMPLETE")
             close, end = "publisher_statement", b
-        elif _CLOSED.fullmatch(b.value.strip()):
+        elif _closed(b.value.strip(), root):
             if close == "publisher_statement":
                 issues.add("SOURCE_INCOMPLETE")
             close, end = "publisher_statement", b

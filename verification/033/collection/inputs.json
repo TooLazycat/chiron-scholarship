@@ -1,0 +1,287 @@
+{
+  "home": {
+    "url": "https://history.snu.ac.kr/",
+    "bytes": 81700,
+    "decoded_file_sha256": "c8b07b4f761d4c5e170cde6d47f4ab4d131b4a3bce0edf1119bbcbc786908a05",
+    "headings": [
+      "<h3 class=\"elementor-heading-title elementor-size-default\">공지사항\n<a href=\"https://history.snu.ac.kr/notice\" class=\"btn_more\">더보기<span style=\"font-size: 30px;letter-spacing: -0.4px\"></span></a></h3>",
+      "<h3 class=\"elementor-heading-title elementor-size-default\">소식 및 행사\n<a href=\"https://history.snu.ac.kr/events/\" class=\"btn_more\">더보기<span style=\"font-size: 30px;letter-spacing: -0.4px\"></span></a></h3>",
+      "<h3 class=\"elementor-heading-title elementor-size-default\">장학\n<a href=\"https://history.snu.ac.kr/scholarship\" class=\"btn_more\">더보기<span style=\"font-size: 30px;letter-spacing: -0.4px\"></span></a></h3>",
+      "<h3 class=\"elementor-heading-title elementor-size-default\">관악사론\n<a href=\"https://history.snu.ac.kr/gwanak_studies/\" class=\"btn_more\">더보기<span style=\"font-size: 30px;letter-spacing: -0.4px\"></span></a></h3>"
+    ]
+  },
+  "board": {
+    "url": "https://history.snu.ac.kr/scholarship/",
+    "bytes": 57155,
+    "decoded_file_sha256": "1c43521f242a0764bb9d2b5f807b94cfaa7804a085d0b5305ba530e3cee8b7b7",
+    "rows": [
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=264",
+        "2805942db0763ee508cdd1da9501593765d7d65b78167c56d87ee7cf2018de53"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=262",
+        "5a32be1a09ec3ef77744b2cec58f131b2a4b5ec6cf3267bd3c9b4951800e8aed"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=260",
+        "bf8aef687058c90e73cbd3b1dc8275e333f71bb45c6c12bbd7626d4dcf6130dc"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=259",
+        "7550fd67e7d1959a80a844990145a1b444564867e3e7af0771dc8d385aa768b6"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=255",
+        "5d492d3a8ada33d82a4afe6cfb6bf55af49458ea1ca408545cf3045cf3bb26e0"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=246",
+        "71393e49ae59ffdd1d23a19dc871ea283b3330295402068e495c9b8655122ae4"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=243",
+        "e8b824c52b8c7ccbd71ea44f3f1b1bcc5156b51837dfe917fd684c060b1bb01b"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=229",
+        "a8af3a0e0525b7b9742719cab720b0aaf1911c83e10c28524e911e2c25fa3762"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=223",
+        "44365222808a929b0a4b9a06f7ee9835db1b5f11b1d17e3aeaacb34f4394b372"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?mod=document&uid=221",
+        "eefa21e0e5141a08816f1650b1a0a8fad41e7ee284bc69799d5b98e03add4d23"
+      ]
+    ],
+    "published_next": "https://history.snu.ac.kr/scholarship/?pageid=2&mod=list"
+  },
+  "scholarship2": {
+    "url": "https://history.snu.ac.kr/scholarship/?pageid=2&mod=list",
+    "bytes": 57738,
+    "decoded_file_sha256": "13ffca67696fd55381f24c8b4cf599d1bb5b74399f2f6ca5d7772533e1218815",
+    "rows": [
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=220",
+        "e6bb020f11c9d3350a350bb71c872c2610bc74c4a626ec6981e8f28af319ba61"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=219",
+        "90233705c102b904db872985caf03b69be676b98782e5c6b09c260718cd269d3"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=218",
+        "7d893336d47535779b47353674659acab20ee95c35ac72eec328411edcc4a9fb"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=208",
+        "a1d5dec48c57735494bc4a7870232d297e9e304537392a25329f9d9df01e8aee"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=207",
+        "32c8bbf01514361b6ff6ac7a0d4ab937ab88ba3b837e4f8d18928909ccaf72b8"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=206",
+        "f1d77ebaf873f5a121a5644559219d999010d78513d28134f16cc83d3a4a115e"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=204",
+        "395d98f348539c0257cf408c025f110e9ef7ad2cd698e3e81532a7fa15ee1952"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=203",
+        "d1841eee7fb54f1351bc8e3251339ec78d8e651a27932ce08d4e050a3ef52247"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=202",
+        "27023694de971a1282e6742a800fed47e4d25a78e5aa12a8ea8a0dc20167cfbc"
+      ],
+      [
+        "https://history.snu.ac.kr/scholarship/?pageid=2&mod=document&uid=199",
+        "b369371cef2710c87f44dfd3f04b2cc57f1cb9a0534107a23e1cce57ae9f8ed7"
+      ]
+    ],
+    "published_next": "https://history.snu.ac.kr/scholarship/?pageid=3&mod=list"
+  },
+  "notice": {
+    "url": "https://history.snu.ac.kr/notice/",
+    "bytes": 62501,
+    "decoded_file_sha256": "d6511e517b5ce628deae94269f94c4ffb9bc6a261febc89ee62bf4b40c660e8f",
+    "rows": [
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=228",
+        "cb98755b5f91efeabb3f3fa70add4a2c75db63e8d181b1fe51389f3ad77bb18a"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=227",
+        "e6f3c9f1cf03b3cf67f91eeba5c243bec185430ecef1dcd03f5b023ab39e7644"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=137",
+        "95b01740907ec9aa6f83651c6e3fbbd60e40cd947576dde981a5123437b6dd6f"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=124",
+        "a7f062187e3f464499562f8bd8ab99ec293b5cbf398074b295c4445142af6428"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=60",
+        "17dbb8cec595847cfa67832761eb2d280ca27a36e78df97fb7c94c4ac22349dc"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=37",
+        "025a19b088b5083a14f4776f809b5051103c1e65cece4a6d02eddae93408cfef"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=36",
+        "c222c8dee908ac4d9753ff99b732bf44398871b74c5667dda383e022735cf37e"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=35",
+        "8040d3aa36935687da48b92dfbc762b10fd96079355fc42d45f4e3fb4400d3d1"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=269",
+        "4792ef4e7d4cb2cb904debc268e8097fd312cfb38108c099a982a60f19790444"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=266",
+        "b271d17e7b3c39278544ae3db48e0906eb2f41123d8a55aeac4e71d5ef937280"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=261",
+        "97ac77fea6769bce2be61624a8fac125fb978d26b7b52668c9c208fdc1234601"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=257",
+        "d423b1d5a30c147688aa2ea6d874543c45ea87d579e389a314229aaef591aefd"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=256",
+        "ef3b41a5b4721aea1fa072a836d2381725684023b5598ccc61c23c3b65694636"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=253",
+        "58a1e8bdaf7ac97ac9192f7ba91c689ebdb859c3c5cf329b66019657696e4561"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=252",
+        "20d4eacf675e736c360bf41d8e165cb395edb95672e9b9c629ffe1a384b6991c"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=251",
+        "7986503b003d4a4ca15b9ece14f72d988fe7fbd548a1aa9d84f7fb8895cef58a"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=249",
+        "435914d3908617d3625b1cba4e253a5a1a15eeae171b6c5031c842dd7ded15f4"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?mod=document&uid=244",
+        "5ea9bd8463b3e8506a1935149583ab6b0671f2ebfb1e50eee63319ed247d9811"
+      ]
+    ],
+    "published_next": "https://history.snu.ac.kr/notice/?pageid=2&mod=list"
+  },
+  "notice2": {
+    "url": "https://history.snu.ac.kr/notice/?pageid=2&mod=list",
+    "bytes": 62889,
+    "decoded_file_sha256": "2d63e936f5a54d997232e0ea60b237f2fdb86e9ad8211186e5e57927caa536b7",
+    "rows": [
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=228",
+        "cb98755b5f91efeabb3f3fa70add4a2c75db63e8d181b1fe51389f3ad77bb18a"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=227",
+        "e6f3c9f1cf03b3cf67f91eeba5c243bec185430ecef1dcd03f5b023ab39e7644"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=137",
+        "95b01740907ec9aa6f83651c6e3fbbd60e40cd947576dde981a5123437b6dd6f"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=124",
+        "a7f062187e3f464499562f8bd8ab99ec293b5cbf398074b295c4445142af6428"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=60",
+        "17dbb8cec595847cfa67832761eb2d280ca27a36e78df97fb7c94c4ac22349dc"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=37",
+        "025a19b088b5083a14f4776f809b5051103c1e65cece4a6d02eddae93408cfef"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=36",
+        "c222c8dee908ac4d9753ff99b732bf44398871b74c5667dda383e022735cf37e"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=35",
+        "8040d3aa36935687da48b92dfbc762b10fd96079355fc42d45f4e3fb4400d3d1"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=242",
+        "89b0910861f0fa4b2ab07e6c2cceb86fd9330e0467038dc05c53846a06e179f0"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=240",
+        "b06136e28a096e265cb49839a6c5af321a245c7eb5d6f53b14dcce7b3d75fe65"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=239",
+        "0486068994b8d7a7e22c7ca3302b6e1e61471171e5970d31211c101fff9db115"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=237",
+        "98ac2be8867e60c2f4d2219faf7171454c22ac7fb91b0df46f967164ba0512e3"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=235",
+        "26630e4b69d528f89fbb9a7ffb060fc0123e0edb1a3e1d41b42bf1d650332835"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=233",
+        "2e13fda3bc883792827f72463d992f1a8c0649c3091c285615182c54e7cada5a"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=232",
+        "d082e8192fd0ef862f0b352bfb91a512e7e08a6e40e5181bdf142455126dfcd5"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=230",
+        "59e04b33bb12aa0f1e02c671310d0aa565db113ea83dfd57eb3986bf0e6c7f71"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=226",
+        "389cce8f02f49136ae6aba29c18e7fa49562aed5ad676f1f150009cef752995a"
+      ],
+      [
+        "https://history.snu.ac.kr/notice/?pageid=2&mod=document&uid=225",
+        "4e4346ca9da79a560e4e75307196f6753f6466e6243264606f5ac7c6260c38aa"
+      ]
+    ],
+    "published_next": "https://history.snu.ac.kr/notice/?pageid=3&mod=list"
+  },
+  "detail": {
+    "url": "https://history.snu.ac.kr/scholarship/?mod=document&uid=264",
+    "bytes": 49284,
+    "decoded_file_sha256": "9d0a391870e6ddee5517e3a3059759e2d1c334e533d762700e95a3e305660b23"
+  },
+  "detail2": {
+    "url": "https://history.snu.ac.kr/scholarship/?mod=document&uid=262",
+    "bytes": 49424,
+    "decoded_file_sha256": "6d185139d9669650143efacb0dfa26444b90cf1d9b007d32411be8d69ec7f0e4"
+  },
+  "foundation": {
+    "url": "https://hscf.co.kr/kor/index.php",
+    "bytes": 19977,
+    "decoded_file_sha256": "20abe1866d3e665d630b000fad9dbc120e1ac3abc602f9e20396782f250293a3",
+    "headings": [
+      "<h2>공지사항<a href=\"https://hscf.co.kr/kor/sub6_01.php\" class=\"more_btn\">more</a></h2>"
+    ]
+  }
+}

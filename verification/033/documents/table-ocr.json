@@ -1,0 +1,471 @@
+{
+  "baseline_product": "7a23d3e95772a2e22136f342083484d20dd66a17",
+  "input_kind": "authored_synthetic",
+  "edge_method": "continuous-run",
+  "algorithm_sha256": "a47c0f12c41be3ff63a1857ef6cc338118b4ba58866edecb3c0324a8d1253551",
+  "legacy_fixture_runner_sha256": "807a7259f54cca1e502cb4529f8095068753b8b1382a3f18de5cbc9976d7660a",
+  "transfer_panel_sha256": "d17691f5d1dc4bf371d664920ee9852319555dc59776f095a2ae0c079d1ffdc6",
+  "repeat_panel_sha256": "bd39714454df2fbc8913a50993602451be88a87565f324abb9ef8aeb4b64e933",
+  "font_sha256": "f2fe69e39644d04a9484802044836ba9d4a950aed2e32b006a3e16d5df5f49f1",
+  "worker_sha256": "dfcb901f02f7bccb35a4d7092b0a3685c74f651127518b7423fb6f56f813cee9",
+  "traineddata_sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "node": "v24.22.3",
+  "segmentation_and_write_ms": 94.7,
+  "crop_worker_peak_rss_bytes": 148963328,
+  "whole_worker_peak_rss_bytes": 173981696,
+  "components": {
+    "tesseract.js/src/index.js": {
+      "bytes": 754,
+      "sha256": "882360f8435a9f2b80265fffc5df2a7c849c39afd05c36ffd89db9d1024979d0"
+    },
+    "tesseract.js/src/worker-script/index.js": {
+      "bytes": 18777,
+      "sha256": "a5759d6d3d8beda31134dd041e2d3482b3adf26b6da4a3e7da9b1c5379114268"
+    },
+    "tesseract.js-core/tesseract-core-relaxedsimd-lstm.js": {
+      "bytes": 89360,
+      "sha256": "a37ac78b707e8d5d3d2e532cc3c4e69b04d127ea44a608f1e7de17640402aa5c"
+    },
+    "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm": {
+      "bytes": 2862266,
+      "sha256": "7985c92d4c64e7267d24cadffe1b2a1da6bf8aa55fdcaf953fe94fe122a24545"
+    }
+  },
+  "core": "7.0.0",
+  "wrapper": "7.0.0",
+  "parent_rss_bytes": 104660992,
+  "pages": {
+    "table": {
+      "png_sha256": "97a092e67e21afcd8818a491fa6f5233cf5262ccfcae9eca212219bc879c92c0",
+      "table_ms_whole": 67,
+      "crop_recognition_ms": 119,
+      "whole_page_text": "",
+      "expected_cells": 3,
+      "expected_merged": 0,
+      "correct_spans": 3,
+      "extra_spans": 0,
+      "correct_boxes_within_2_px": 3,
+      "whole_page_cell_character_edits": 30,
+      "cell_character_edits": 0,
+      "cell_reference_chars": 30,
+      "found_cells": [
+        {
+          "coord": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            30,
+            82,
+            1000,
+            166
+          ],
+          "text": "지원 대상 대학원생"
+        },
+        {
+          "coord": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            30,
+            166,
+            1000,
+            250
+          ],
+          "text": "최저 평점 3.50 이상"
+        },
+        {
+          "coord": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            30,
+            250,
+            1000,
+            332
+          ],
+          "text": "지원 금액 700,000원"
+        }
+      ],
+      "fields": [
+        {
+          "value": "대학원생",
+          "source_cell": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "3.50 이상",
+          "source_cell": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "700,000원",
+          "source_cell": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        }
+      ]
+    },
+    "transfer": {
+      "png_sha256": "94736cab2a8925ba697cd9bbcb7d13add21a75946d7415b4f4fdf3f60f17d4cf",
+      "table_ms_whole": 124,
+      "crop_recognition_ms": 103,
+      "whole_page_text": "해\nㅇㅇ\n=\n으\nㅇㅇ\nㄴ0\n작\n\n베\nㅎㅎ\n30\n권\n\n2\n\n",
+      "expected_cells": 9,
+      "expected_merged": 2,
+      "correct_spans": 9,
+      "extra_spans": 0,
+      "correct_boxes_within_2_px": 9,
+      "whole_page_cell_character_edits": 42,
+      "cell_character_edits": 1,
+      "cell_reference_chars": 38,
+      "found_cells": [
+        {
+          "coord": [
+            0,
+            0,
+            1,
+            3
+          ],
+          "bbox": [
+            40,
+            36,
+            1040,
+            137
+          ],
+          "text": "학업 지원 기준"
+        },
+        {
+          "coord": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "bbox": [
+            40,
+            137,
+            335,
+            331
+          ],
+          "text": "유형 가"
+        },
+        {
+          "coord": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "bbox": [
+            335,
+            137,
+            683,
+            231
+          ],
+          "text": "지원 대상"
+        },
+        {
+          "coord": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "bbox": [
+            683,
+            137,
+            1040,
+            231
+          ],
+          "text": "대학생"
+        },
+        {
+          "coord": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "bbox": [
+            335,
+            231,
+            683,
+            331
+          ],
+          "text": "지급 금액"
+        },
+        {
+          "coord": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "bbox": [
+            683,
+            231,
+            1040,
+            331
+          ],
+          "text": "450,000원"
+        },
+        {
+          "coord": [
+            3,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            40,
+            331,
+            335,
+            444
+          ],
+          "text": "유형 나"
+        },
+        {
+          "coord": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "bbox": [
+            335,
+            331,
+            683,
+            444
+          ],
+          "text": "으\n선발 인원"
+        },
+        {
+          "coord": [
+            3,
+            2,
+            1,
+            1
+          ],
+          "bbox": [
+            683,
+            331,
+            1040,
+            444
+          ],
+          "text": "15명"
+        }
+      ],
+      "fields": [
+        {
+          "value": "대학생",
+          "source_cell": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "450,000원",
+          "source_cell": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "15명",
+          "source_cell": [
+            3,
+            2,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        }
+      ]
+    },
+    "repeat": {
+      "png_sha256": "206349d96b3dc6a47007ab7a11ca414507fcdf997d64c4c4d975cac5a546cf59",
+      "table_ms_whole": 60,
+      "crop_recognition_ms": 79,
+      "whole_page_text": "00\n[기\n\n~\n\n원\n\n120,000\n\n",
+      "expected_cells": 6,
+      "expected_merged": 3,
+      "correct_spans": 6,
+      "extra_spans": 0,
+      "correct_boxes_within_2_px": 6,
+      "whole_page_cell_character_edits": 20,
+      "cell_character_edits": 2,
+      "cell_reference_chars": 23,
+      "found_cells": [
+        {
+          "coord": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "bbox": [
+            52,
+            50,
+            650,
+            167
+          ],
+          "text": "신청 안내"
+        },
+        {
+          "coord": [
+            0,
+            2,
+            2,
+            1
+          ],
+          "bbox": [
+            650,
+            50,
+            994,
+            282
+          ],
+          "text": "8명"
+        },
+        {
+          "coord": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            52,
+            167,
+            352,
+            282
+          ],
+          "text": "저공\n="
+        },
+        {
+          "coord": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "bbox": [
+            352,
+            167,
+            650,
+            282
+          ],
+          "text": "전자공학"
+        },
+        {
+          "coord": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            52,
+            282,
+            352,
+            416
+          ],
+          "text": "지원비"
+        },
+        {
+          "coord": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "bbox": [
+            352,
+            282,
+            994,
+            416
+          ],
+          "text": "120,000원"
+        }
+      ],
+      "fields": [
+        {
+          "value": "8명",
+          "source_cell": [
+            0,
+            2,
+            2,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "전자공학",
+          "source_cell": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "120,000원",
+          "source_cell": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        }
+      ]
+    }
+  },
+  "negative_controls": {
+    "unruled": 0,
+    "damaged": 0,
+    "blank": 0
+  }
+}

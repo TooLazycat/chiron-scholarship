@@ -1,0 +1,14 @@
+{
+  "scope": "Separate post-development ambiguity challenge. Authored after viewing the lexical guard's primary-panel aggregate. No calibration or independent evaluation.",
+  "notices": {
+    "night": "천체 망원경 관측 실습",
+    "survey": "학부생 만족도 조사 참여",
+    "gem": "보석과 광물 감정 자격연수"
+  },
+  "cases": [
+    ["천문관측자", ["night"]],
+    ["암석감정사", ["gem"]],
+    ["산악구조사", []],
+    ["수상구조사", []]
+  ]
+}

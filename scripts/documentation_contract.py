@@ -148,10 +148,7 @@ def rendered_status(root, contract):
         n.name
         for n in ast.walk(registration)
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-        and any(
-            isinstance(d, ast.Name) and d.id == "public"
-            for d in n.decorator_list
-        )
+        and any(isinstance(d, ast.Name) and d.id == "public" for d in n.decorator_list)
     }
     if set(public) != registered:
         raise ValueError("a declared public MCP tool has no decorated entry point")

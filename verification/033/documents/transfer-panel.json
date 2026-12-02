@@ -1,0 +1,17 @@
+{
+  "kind": "new authored synthetic figure, fixed before the image segmentation experiment",
+  "canvas": [1100, 520],
+  "x": [40, 335, 683, 1040],
+  "y": [35, 137, 231, 331, 445],
+  "rows": [
+    {"r": 0, "c": 0, "rows": 1, "cols": 3, "text": "학업 지원 기준"},
+    {"r": 1, "c": 0, "rows": 2, "cols": 1, "text": "유형 가"},
+    {"r": 1, "c": 1, "rows": 1, "cols": 1, "text": "지원 대상"},
+    {"r": 1, "c": 2, "rows": 1, "cols": 1, "text": "대학생", "critical": true},
+    {"r": 2, "c": 1, "rows": 1, "cols": 1, "text": "지급 금액"},
+    {"r": 2, "c": 2, "rows": 1, "cols": 1, "text": "450,000원", "critical": true},
+    {"r": 3, "c": 0, "rows": 1, "cols": 1, "text": "유형 나"},
+    {"r": 3, "c": 1, "rows": 1, "cols": 1, "text": "선발 인원"},
+    {"r": 3, "c": 2, "rows": 1, "cols": 1, "text": "15명", "critical": true}
+  ]
+}

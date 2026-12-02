@@ -6,7 +6,7 @@ from .. import __version__
 from ..core import ChironError
 from .legacy_client import require_sdk
 from .public_api import PUBLIC_TOOLS as PUBLIC_TOOLS
-from .public_api import public_operations
+from .public_api import public_input_model, public_operations
 
 
 def create_mcp(
@@ -19,6 +19,7 @@ def create_mcp(
 ):
     require_sdk()
     from mcp.server.fastmcp import FastMCP
+    from mcp.server.fastmcp.exceptions import ToolError
     from mcp.types import ToolAnnotations
     from pydantic import Field
 
@@ -39,10 +40,30 @@ def create_mcp(
     allowed_arguments = {}
     local_arguments = {}
     local_personal = {}
-    implementation = FastMCP
+    public_handlers = (
+        public_operations(chiron, collection=collection) if remote_auth is None else {}
+    )
+    public_inputs = {name: public_input_model(fn) for name, fn in public_handlers.items()}
+
+    class PublicServer(FastMCP):
+        async def list_tools(self):
+            tools = await super().list_tools()
+            for entry in tools:
+                if entry.name in public_inputs:
+                    entry.inputSchema = public_inputs[entry.name].model_json_schema()
+            return tools
+
+        async def call_tool(self, name, arguments):
+            if name in public_inputs:
+                try:
+                    public_inputs[name].model_validate(arguments)
+                except ValueError:
+                    raise ToolError("INVALID_ARGUMENTS") from None
+            return await super().call_tool(name, arguments)
+
+    implementation = PublicServer
     if remote_auth is not None:
         from anyio import to_thread
-        from mcp.server.fastmcp.exceptions import ToolError
 
         class PersonalHTTPServer(FastMCP):
             async def list_tools(self):
@@ -71,9 +92,8 @@ def create_mcp(
 
         implementation = PersonalHTTPServer
     elif personal_token is not None:
-        from mcp.server.fastmcp.exceptions import ToolError
 
-        class PersonalStdioServer(FastMCP):
+        class PersonalStdioServer(PublicServer):
             async def list_tools(self):
                 try:
                     permission = chiron.memory.local_access(personal_token)
@@ -152,7 +172,7 @@ def create_mcp(
 
         return register
 
-    for handler in public_operations(chiron, collection=collection).values():
+    for handler in public_handlers.values():
         tool(read_only)(handler)
 
     if personal_token is not None:
@@ -379,7 +399,7 @@ def create_mcp(
 
             접수 기간과 자격이 확인된 공고는 eligible에서, 확인 후 신청할 수 있는 후보는 needs_verification에서 읽습니다.
             각 행에 자격, 공식 근거, 금액과 지급 일정이 있습니다. 다음 페이지에는 group과 next_after_id를 지정하세요.
-            compare_ids에 장학금이나 지원금 ID 2~5개를 넣으면 동시 신청과 동시 수혜 조건을 따로 확인합니다.
+            compare_ids에 장학금, 지원금, 근로, 인턴 ID 2~5개를 넣으면 신청·수혜 규정과 공고에 나온 면접·근무 시간의 겹침을 확인합니다.
             급한 경우 urgent=true로 확인한 지급 예정일을 먼저 비교합니다. 명시 금액을 실제 수령액으로 안내하지 않습니다.
             """
             return chiron.scholarships(

@@ -245,13 +245,30 @@ def _with_inha_excerpt(record, body, source, entries):
     return replace(record, evidence=fields)
 
 
+def _matching_detail(provider, raw, detail, source):
+    if (
+        not detail
+        or detail.get("detail_failure")
+        or not isinstance(detail.get("url"), str)
+        or detail["url"] != raw.get("url")
+    ):
+        return False
+    title = raw.get("title")
+    heading = detail.get("title")
+    if not isinstance(title, str) or not isinstance(heading, str) or not heading.strip():
+        return False
+    if provider == "inha":
+        # The university listing appends its new-post badge to some complete headings.
+        return source.owns(detail["url"]) and (title == heading or title == heading + " 새글")
+    return title == heading
+
+
 def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -> Record:
     own = source.owns(raw["url"])
-    same = detail.get("url") == raw["url"]
-    full = (raw | detail) if same else raw
+    full = raw | detail
     fields = {}
     url = full["url"]
-    if same and (own or provider == "radar"):
+    if detail and (own or provider == "radar"):
         fields["title"] = Evidence(
             full["title"],
             url,
@@ -269,7 +286,7 @@ def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -
                 full.get(role) or raw.get(role),
                 role,
                 full.get("date_evidence", []),
-                own and same,
+                own and bool(detail),
             )
             _add_date(fields, key, value, url, locator, source.adapter, precision, verified)
         categories = [full["category"]]
@@ -313,20 +330,11 @@ def _record(provider: str, raw: dict, detail: dict, source: Source, body=None) -
         url if own else None,
         fields,
     )
-    if (
-        provider == "inha"
-        and same
-        and own
-        and detail.get("title") == raw["title"]
-        and not detail.get("detail_failure")
-        and isinstance(body, str)
-        and 0 < len(body) <= 24_000
-    ):
+    if provider == "inha" and detail and own and isinstance(body, str) and 0 < len(body) <= 24_000:
         return _with_inha_excerpt(record, body, source, full.get("date_evidence", []))
     if (
         provider == "radar"
-        and same
-        and full["title"] == raw["title"]
+        and detail
         and "eligibility" not in fields
         and isinstance(body, str)
         and 0 < len(body) <= 32_000
@@ -453,10 +461,12 @@ def normalize_snapshot(
             body = None
             if not result.get("detail_truncated") and not detail.get("content_truncated"):
                 body = detail.get("content") if provider == "inha" else result.get("detail_text")
-            details[(detail.get(source_key), detail[id_key])] = detail, body
+            ref = (detail.get(source_key), detail[id_key])
+            details[ref] = ({}, None) if ref in details else (detail, body)
     grouped = defaultdict(list)
     rejected: Counter = Counter()
     checked_details: Counter = Counter()
+    unconfirmed_details: Counter = Counter()
     declared = recent.get("requested_sources", recent.get("checked_sources", []))
     if not isinstance(declared, list) or any(key not in sources for key in declared):
         raise ChironError("LEGACY_SCOPE", "Legacy response has an unknown or missing source scope")
@@ -464,10 +474,21 @@ def normalize_snapshot(
         key = raw.get(source_key)
         if key not in sources or key not in declared:
             raise ChironError("LEGACY_SCOPE", "Legacy record is outside the requested source set")
-        detail, body = details.get((key, raw.get(id_key)), ({}, None))
+        ref = (key, raw.get(id_key))
+        detail, body = details.get(ref, ({}, None))
         try:
-            grouped[key].append(_record(provider, raw, detail, sources[key], body))
-            checked_details[key] += int(bool(detail) and detail.get("url") == raw.get("url"))
+            mismatch = ref in details and not _matching_detail(provider, raw, detail, sources[key])
+            if mismatch:
+                unconfirmed_details[key] += 1
+                detail, body = {}, None
+            record = _record(provider, raw, detail, sources[key], body)
+            if mismatch:
+                title = Evidence(
+                    record.title, record.url, "listing title", "legacy-unconfirmed-detail"
+                )
+                record = replace(record, evidence=record.evidence | {"title": title})
+            grouped[key].append(record)
+            checked_details[key] += bool(detail)
         except (KeyError, TypeError, ValueError):
             rejected[key] += 1
             if detail:
@@ -479,10 +500,21 @@ def normalize_snapshot(
     for key in dict.fromkeys(declared):
         args = (grouped[key], rejected[key], observed, mode, window, checked_details[key])
         if provider == "inha":
-            scans.append(_inha_scan(sources[key], recent, failures.get(key, {}), *args))
+            scan = _inha_scan(sources[key], recent, failures.get(key, {}), *args)
         else:
             state = states.get(key, {})
             if key in failures and not (state.get("failure") or state.get("failure_code")):
                 state = {**state, "failure": failures[key]}
-            scans.append(_radar_scan(sources[key], key, recent, state, *args))
+            scan = _radar_scan(sources[key], key, recent, state, *args)
+        if unconfirmed_details[key]:
+            scan = replace(
+                scan,
+                status=Health.PARTIAL if scan.status == Health.WORKING else scan.status,
+                failure_code=scan.failure_code or "DETAIL_UNCONFIRMED",
+                warnings=(
+                    *scan.warnings,
+                    f"Unconfirmed listing/detail pairs: {unconfirmed_details[key]}",
+                ),
+            )
+        scans.append(scan)
     return list(sources.values()), scans

@@ -19,7 +19,14 @@ LAUNCHER = "server/launch.cjs"
 OPPORTUNITIES = "skills/chiron-opportunities/SKILL.md"
 INSTALL_SKILL = "skills/chiron-install/SKILL.md"
 SKILLS = (OPPORTUNITIES, INSTALL_SKILL)
-OPENAI = ("plugin.json", "mcp.json", ".codex-plugin/plugin.json", "codex-mcp.json", *SKILLS, LAUNCHER)
+OPENAI = (
+    "plugin.json",
+    "mcp.json",
+    ".codex-plugin/plugin.json",
+    "codex-mcp.json",
+    *SKILLS,
+    LAUNCHER,
+)
 CLAUDE = (".claude-plugin/plugin.json", ".mcp.json", *SKILLS, LAUNCHER)
 
 
@@ -45,7 +52,8 @@ def source_members():
         "claude-code": claude,
         "claude-desktop": {name: PLUGIN + name for name in ("manifest.json", LAUNCHER)},
         "gemini": {
-            name: PLUGIN + name for name in ("gemini-extension.json", "GEMINI.md", *SKILLS, LAUNCHER)
+            name: PLUGIN + name
+            for name in ("gemini-extension.json", "GEMINI.md", *SKILLS, LAUNCHER)
         },
         "antigravity": {
             "plugin.json": PLUGIN + ".antigravity-plugin/plugin.json",
@@ -89,9 +97,14 @@ def validate_source(root: Path, version: str) -> None:
         raise ValueError("Portable plugin requires stdio")
     if data(".codex-plugin/plugin.json")["mcpServers"] != "./codex-mcp.json":
         raise ValueError("Invalid Codex manifest reference")
-    for manifest in (data("plugin.json")["extensions"]["com.openai"], data(".codex-plugin/plugin.json")):
+    for manifest in (
+        data("plugin.json")["extensions"]["com.openai"],
+        data(".codex-plugin/plugin.json"),
+    ):
         if manifest.get("onboardingSkill") != "./" + INSTALL_SKILL:
-            raise ValueError("The OpenAI onboarding skill must reference the packaged install skill")
+            raise ValueError(
+                "The OpenAI onboarding skill must reference the packaged install skill"
+            )
     desktop = data("manifest.json")["server"]
     if desktop != {
         "type": "node",

@@ -19,7 +19,14 @@ from .notice_semantics import (
     scoped_field,
     structured_evidence,
 )
-from .proposal_scope import METHOD, WITNESS, verify_list_scope
+from .proposal_scope import (
+    METHOD,
+    REVISION_METHOD,
+    REVISION_WITNESS,
+    WITNESS,
+    verify_list_scope,
+    verify_revision_scope,
+)
 from .reviewed_nodes import equivalent_meaning, leaf_meaning
 from .reviewed_nodes import ordered as _ordered
 
@@ -641,6 +648,8 @@ def _review_task(opportunity, task, proposal):
     seen, reviews, required = set(), [], []
     leaves = {}
     scope_review = None
+    scope_kind = "list_scope_proof"
+    witness = REVISION_WITNESS if REVISION_WITNESS in opportunity["evidence"] else WITNESS
     structure = task.get("condition_structure", [])
     unresolved = bool(task["blockers"])
     conflict = bool({"CONFLICTING_EVIDENCE", "EVIDENCE_CONFLICT"}.intersection(task["blockers"]))
@@ -674,14 +683,22 @@ def _review_task(opportunity, task, proposal):
                 expected = {"kind": "unparsed", "value": ""}
             proof = None
             if (
-                WITNESS in opportunity["evidence"]
+                witness in opportunity["evidence"]
                 and not segment["program"]
                 and segment["role"] == "required"
                 and segment["basis"] == "labelled"
-                and segment["quote"] == opportunity["evidence"][WITNESS].get("quote")
-                and segment["locator"] == opportunity["evidence"][WITNESS].get("locator")
+                and segment["quote"] == opportunity["evidence"][witness].get("quote")
+                and segment["locator"] == opportunity["evidence"][witness].get("locator")
             ):
-                proof = verify_list_scope(opportunity["evidence"], task["official_url"], proposed)
+                if witness == REVISION_WITNESS:
+                    scope_kind = "revision_scope_proof"
+                    proof = verify_revision_scope(
+                        opportunity["evidence"], task["official_url"], proposed
+                    )
+                else:
+                    proof = verify_list_scope(
+                        opportunity["evidence"], task["official_url"], proposed
+                    )
             if proof:
                 scope_review = proof
                 verdict = proof["status"]
@@ -759,7 +776,7 @@ def _review_task(opportunity, task, proposal):
         "claims": reviews,
         "status": status,
         "decision_trace": {
-            **({"list_scope_proof": scope_review} if scope_review else {}),
+            **({scope_kind: scope_review} if scope_review else {}),
             "action": "READ_ONLY_REVIEW",
             "requested": task["supplement_requested"],
             "route": task["route"],
@@ -821,7 +838,8 @@ def supplemental_field(opportunity, task, review):
     if prior.get("value") and not (parsed and _all_unknown(parsed)):
         raise ChironError("EXISTING_RULE", "The stored rule is already interpreted or unresolved")
     row = required[0]
-    proof = review["decision_trace"].get("list_scope_proof")
+    revision = review["decision_trace"].get("revision_scope_proof")
+    proof = revision or review["decision_trace"].get("list_scope_proof")
     if proof and not review["requirements_complete"]:
         raise ChironError("REVIEW_REQUIRED", "A closed list must cover every mandatory condition")
     return {
@@ -829,7 +847,7 @@ def supplemental_field(opportunity, task, review):
     } | {
         "value": json_text(rule),
         "status": EvidenceStatus.VERIFIED,
-        "method": METHOD if proof else "reviewed-public-clause",
+        "method": REVISION_METHOD if revision else METHOD if proof else "reviewed-public-clause",
         **({"witness_sha256": proof["witness_sha256"]} if proof else {}),
         "precision": None,
     }

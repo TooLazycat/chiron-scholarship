@@ -1,0 +1,50 @@
+{
+  "commit": "a905d4e0dd4b28e7ba17b8ec929af363aeccd9f5",
+  "python": "3.12.16",
+  "harness_sha256": "e3a6bb6990a3d2ea81986d0295160fb048315711bfd12dec719bd463dfaabe54",
+  "registry_sha256": "7610162ade4da27eb579ec05aa66048b53fad965b91a606a001755b787d75745",
+  "rss_sha256": "d19fb34d8cc4afac75721f3e92de2801e13559b8d8d9d5f4eda7d966c621a173",
+  "scans": 2,
+  "codes": [
+    "FEED_PARSE_FAILED"
+  ],
+  "plan": {
+    "defusedxml": {
+      "name": "defusedxml",
+      "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+      "action": "COMPARE_PINNED_PROBE",
+      "origin": "https://github.com/tiran/defusedxml",
+      "version": "0.7.1",
+      "license": "PSF-2.0",
+      "replacement": "런타임 내장 XML 처리기로 되돌리고 새 의존성을 제거합니다.",
+      "evaluation_inputs": "fixed_public_fixtures"
+    },
+    "feedparser": {
+      "name": "feedparser",
+      "revision_key": "e6fe75d1e6eb99624775db4d81bc63abc684a09a61c1db02cc9ca43ed9744446",
+      "action": "REVIEW_CANDIDATE",
+      "origin": "https://github.com/kurtmckee/feedparser",
+      "version": "6.0.14",
+      "license": "BSD-2-Clause",
+      "replacement": "내장 RSS와 Atom 파서로 교체하고 오류를 기록합니다.",
+      "evaluation_inputs": null
+    }
+  },
+  "pinned_comparison": [
+    {
+      "name": "defusedxml",
+      "state": "FINISHED",
+      "status": "NO_MEASURED_GAIN",
+      "next_action": "KEEP_BASELINE"
+    }
+  ],
+  "unknown_diagnostic_provider_requests": 0,
+  "network": "No network; synthetic public API metadata replay",
+  "replay_requests": 1,
+  "rejected_origin": "https://github.com/tiran/defusedxml",
+  "remaining": [
+    "feedparser",
+    "Example/MetadataOnly"
+  ],
+  "installed": 0
+}

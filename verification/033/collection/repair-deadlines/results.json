@@ -1,0 +1,220 @@
+{
+  "input": "synthetic HTML served by a fixture fetcher; no live network",
+  "engine_runtime": "3.12.16",
+  "panel_sha256": "8688246eb59b3c29ca8e63dcf60089524918565f7fe0f47dfff397b58a73f0b1",
+  "harness_sha256": "0e22bf55f4e22f7d5bfaf3a9a88e58c2063796dca4925f6098b505b10e251a62",
+  "before": {
+    "commit": "4a309ec02f716b93a61a86dbe97a0361c30fe9fb",
+    "collection_repair_sha256": "abd9e0ad4e08bf6ba5e0f51c83ffaaaa3ee3d36fe9bdfa9ff2e10b501121e6e9",
+    "outcomes": [
+      {
+        "id": "until_filled_disappears",
+        "prior_verified": {
+          "deadline_mode": "until_filled"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "first_come_disappears",
+        "prior_verified": {
+          "deadline_mode": "first_come"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "rolling_disappears",
+        "prior_verified": {
+          "deadline_mode": "rolling"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "track_deadlines_disappear",
+        "prior_verified": {
+          "application_schedule": "1차 전형 접수 마감: 2028년 3월 7일\n2차 전형 접수 마감: 2028년 3월 21일"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "fixed_to_track_deadlines",
+        "prior_verified": {
+          "deadline_at": "2026-12-20"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "mode_is_preserved",
+        "prior_verified": {
+          "deadline_mode": "until_filled"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "conditional_to_fixed",
+        "prior_verified": {
+          "deadline_mode": "first_come"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "fixed_to_rolling",
+        "prior_verified": {
+          "deadline_at": "2026-12-20"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "field_never_observed",
+        "prior_verified": {},
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      }
+    ]
+  },
+  "after": {
+    "commit": "bda2f423dea3e347c9b6bd0241f137e5bbad34e7",
+    "collection_repair_sha256": "fde291f8d9c88a9f9760e9317fc7d4ce277fdc67e46982e91e24253040aec896",
+    "outcomes": [
+      {
+        "id": "until_filled_disappears",
+        "prior_verified": {
+          "deadline_mode": "until_filled"
+        },
+        "followup": "failed",
+        "reason": "FOLLOWUP_FIELDS_UNCONFIRMED",
+        "lost_fields": {
+          "deadline_mode": 1
+        },
+        "restored": true,
+        "candidate_retained": true
+      },
+      {
+        "id": "first_come_disappears",
+        "prior_verified": {
+          "deadline_mode": "first_come"
+        },
+        "followup": "failed",
+        "reason": "FOLLOWUP_FIELDS_UNCONFIRMED",
+        "lost_fields": {
+          "deadline_mode": 1
+        },
+        "restored": true,
+        "candidate_retained": true
+      },
+      {
+        "id": "rolling_disappears",
+        "prior_verified": {
+          "deadline_mode": "rolling"
+        },
+        "followup": "failed",
+        "reason": "FOLLOWUP_FIELDS_UNCONFIRMED",
+        "lost_fields": {
+          "deadline_mode": 1
+        },
+        "restored": true,
+        "candidate_retained": true
+      },
+      {
+        "id": "track_deadlines_disappear",
+        "prior_verified": {
+          "application_schedule": "1차 전형 접수 마감: 2028년 3월 7일\n2차 전형 접수 마감: 2028년 3월 21일"
+        },
+        "followup": "failed",
+        "reason": "FOLLOWUP_FIELDS_UNCONFIRMED",
+        "lost_fields": {
+          "application_schedule": 1
+        },
+        "restored": true,
+        "candidate_retained": true
+      },
+      {
+        "id": "fixed_to_track_deadlines",
+        "prior_verified": {
+          "deadline_at": "2026-12-20"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "mode_is_preserved",
+        "prior_verified": {
+          "deadline_mode": "until_filled"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "conditional_to_fixed",
+        "prior_verified": {
+          "deadline_mode": "first_come"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "fixed_to_rolling",
+        "prior_verified": {
+          "deadline_at": "2026-12-20"
+        },
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      },
+      {
+        "id": "field_never_observed",
+        "prior_verified": {},
+        "followup": "recollected",
+        "reason": null,
+        "lost_fields": {},
+        "restored": false,
+        "candidate_retained": true
+      }
+    ]
+  }
+}

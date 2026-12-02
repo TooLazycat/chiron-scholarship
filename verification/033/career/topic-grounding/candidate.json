@@ -1,0 +1,91 @@
+{
+  "panel_sha256": "5935f63b20dd7f0645a7207c37fdd4e19150b1bbd4db752401d1eb7f9aa50310",
+  "service_evaluator_sha256": "f0e74e8fc8e0acda3c90cbc996d6a492d566d030d235262fedf68e92789aef39",
+  "applications_sha256": "17b72a4b349113d7bf6ec43fe1e8f3a073f8e4f95f7a0276d1ca22bcdcf88c67",
+  "panels": {
+    "development": {
+      "cases": [
+        {
+          "selected": [
+            null,
+            "모래"
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "distinct": 1
+        },
+        {
+          "selected": [
+            "소리",
+            "소리"
+          ],
+          "correct": [
+            false,
+            true
+          ],
+          "distinct": 1
+        },
+        {
+          "selected": [
+            "모래",
+            "소리"
+          ],
+          "correct": [
+            true,
+            false
+          ],
+          "distinct": 2
+        }
+      ],
+      "correct_questions": 4,
+      "total_questions": 6,
+      "correct_forms": 1,
+      "negative_questions": 3,
+      "negative_with_assignment": 2
+    },
+    "transfer": {
+      "cases": [
+        {
+          "selected": [
+            "문서",
+            "문서"
+          ],
+          "correct": [
+            false,
+            true
+          ],
+          "distinct": 1
+        },
+        {
+          "selected": [
+            "기록",
+            "기록"
+          ],
+          "correct": [
+            false,
+            true
+          ],
+          "distinct": 1
+        },
+        {
+          "selected": [
+            "기록",
+            "문서"
+          ],
+          "correct": [
+            false,
+            true
+          ],
+          "distinct": 2
+        }
+      ],
+      "correct_questions": 3,
+      "total_questions": 6,
+      "correct_forms": 0,
+      "negative_questions": 3,
+      "negative_with_assignment": 3
+    }
+  }
+}

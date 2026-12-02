@@ -40,8 +40,13 @@ class DevelopmentObservationsTests(unittest.TestCase):
                     stored = record["evidence"][key]
                     self.assertEqual(stored["value"], value["value"])
                     self.assertEqual(stored["quote"], value["quote"])
-                    self.assertEqual(stored["content_sha256"], source["provenance"]["source_text_sha256"])
-                    self.assertEqual(stored["method"], "reviewed-" + source["provenance"]["method"].replace("_", "-"))
+                    self.assertEqual(
+                        stored["content_sha256"], source["provenance"]["source_text_sha256"]
+                    )
+                    self.assertEqual(
+                        stored["method"],
+                        "reviewed-" + source["provenance"]["method"].replace("_", "-"),
+                    )
 
     def test_duplicate_and_wrong_partition_refused(self):
         with self.assertRaises(ValueError):
@@ -50,16 +55,26 @@ class DevelopmentObservationsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_observations(dict(self.data, notices=[self.data["notices"][0], duplicate]))
         with self.assertRaises(ValueError):
-            validate_observations(dict(self.data, notices=[dict(duplicate, provenance={
-                **duplicate["provenance"], "representation": "raw-html"
-            })]))
+            validate_observations(
+                dict(
+                    self.data,
+                    notices=[
+                        dict(
+                            duplicate,
+                            provenance={**duplicate["provenance"], "representation": "raw-html"},
+                        )
+                    ],
+                )
+            )
 
     def test_overlap_checks_public_inventory_and_flags_mirrors_for_review(self):
         notice = self.data["notices"][0]
         public = {key: notice[key] for key in ("id", "url", "title")}
         partner = dict(public, id="partner-1", url="https://example.org/other")
         result = overlap_report([public, partner], [notice])
-        self.assertEqual(result["matches"][0]["reasons"], ["official_url", "id", "similar_title_review"])
+        self.assertEqual(
+            result["matches"][0]["reasons"], ["official_url", "id", "similar_title_review"]
+        )
         self.assertEqual(result["matches"][1]["reasons"], ["similar_title_review"])
         with self.assertRaises(ValueError):
             overlap_report([dict(public, decisions=[])], [notice])

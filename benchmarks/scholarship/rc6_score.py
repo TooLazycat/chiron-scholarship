@@ -21,7 +21,7 @@ SPAN = re.compile(r"(.+), block [1-9]\d*, chars (\d+):(\d+)")
 rate = rc4_measures.rate
 
 
-def validate_reference(data, gold, partition):
+def validate_reference(data, gold, partition, product=None):
     if gold["partition"] != partition or metrics.unique_cases(gold) != metrics.unique_cases(data):
         raise ValueError("Custodian partition, notice IDs or official URLs differ from the lock")
     cases = {row["id"]: row for row in data["cases"]}
@@ -38,7 +38,7 @@ def validate_reference(data, gold, partition):
             source = cases[case["id"]]
             url = reference_url(source, label)
             if not url or not grounded(
-                captured_lines(source, url), label["quote"], label["locator"]
+                captured_lines(source, url, product), label["quote"], label["locator"]
             ):
                 raise ValueError(
                     "Coverage annotation must cite a captured line in the named source"
@@ -62,8 +62,8 @@ def reference_url(case, field):
     return case["official_url"]
 
 
-def captured_lines(case, url):
-    lines = rc4_measures.document_lines(case, url)
+def captured_lines(case, url, product=None):
+    lines = rc4_measures.document_lines(case, url, product)
     if url == case["official_url"] and "html" in case.get("content_type", ""):
         # The neutral model packet also exposes one-based line numbers in the raw HTML.
         lines += [(f"text line {i}", t) for i, t in enumerate(case["body"].splitlines(), 1)]
@@ -83,7 +83,7 @@ def grounded(lines, quote, locator):
     return any(loc == locator and quote in text for loc, text in lines)
 
 
-def source_scores(data, gold, records):
+def source_scores(data, gold, records, product=None):
     cases = {row["id"]: row for row in data["cases"]}
     hits = Counter()
     for reference in gold["cases"]:
@@ -109,7 +109,7 @@ def source_scores(data, gold, records):
             ):
                 continue
             if url not in sources:
-                sources[url] = captured_lines(case, url)
+                sources[url] = captured_lines(case, url, product)
             hits["grounded"] += grounded(sources[url], quote, loc)
     return {
         "source_quote_locator_precision": rate(hits["grounded"], hits["returned"]),
@@ -117,7 +117,7 @@ def source_scores(data, gold, records):
     }
 
 
-def score(prediction, data, gold):
+def score(prediction, data, gold, product=None):
     """Missing predictions count against applicable recall, accuracy and coverage."""
     records = prediction["records"]
     for row in records.values():
@@ -128,7 +128,7 @@ def score(prediction, data, gold):
             raise ValueError("Prediction contains an undeclared profile or decision")
         if row.get(COMPLETE) is not None and type(row[COMPLETE]) is not bool:
             raise ValueError("Predicted completeness must be a boolean or null")
-    previous = rc4_measures.score(prediction, data, gold)
+    previous = rc4_measures.score(prediction, data, gold, product)
     results = previous["confusion"]
     report = {}
     for label, metric in (("ELIGIBLE", "false_eligible"), ("INELIGIBLE", "false_ineligible")):
@@ -157,7 +157,7 @@ def score(prediction, data, gold):
         "completeness_provided": rate(returned, annotated),
         "completeness_annotation_coverage": rate(annotated, len(gold["cases"])),
         "false_complete": rate(false_closed, open_cases),
-        **source_scores(data, gold, records),
+        **source_scores(data, gold, records, product),
         "rc4_measures": previous,
     }
 
@@ -182,12 +182,12 @@ def grade(args):
         import rc6_gate
 
     data, lock, predictions = rc6_gate.validate_run(
-        args.input, args.run, args.lock_sha256, args.predictions_sha256
+        args.input, args.run, args.lock_sha256, args.predictions_sha256, args.product
     )
     gold, fingerprint = evaluate.load_gold(args.gold)
     if fingerprint != lock["custodian_gold_sha256"]:
         raise ValueError("Answer key differs from its pre-prediction commitment")
-    classes = validate_reference(data, gold, lock["partition"])
+    classes = validate_reference(data, gold, lock["partition"], args.product)
     arms = {}
     for arm in "ABCD":
         if arm not in predictions:
@@ -216,7 +216,7 @@ def grade(args):
             "observed_model_seconds": elapsed,
             "status": arm_status(arm, pred["provenance"], lock["partition"]),
             "provenance": pred["provenance"],
-            "measures": score(pred, data, gold),
+            "measures": score(pred, data, gold, args.product),
         }
     return {
         "schema": "chiron.rc6-independent-score/1",
@@ -237,6 +237,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ("input", "gold", "run", "output"):
         p.add_argument("--" + flag, required=True, type=Path)
+    p.add_argument("--product", type=Path, help="Frozen source parser checkout")
     p.add_argument("--lock-sha256", required=True)
     p.add_argument("--predictions-sha256", required=True)
     args = p.parse_args()

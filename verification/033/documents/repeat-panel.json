@@ -1,0 +1,14 @@
+{
+  "kind": "second authored synthetic figure fixed after diagnosing the first failure and before changing the algorithm",
+  "canvas": [1100, 520],
+  "x": [52, 352, 650, 995],
+  "y": [50, 167, 282, 417],
+  "rows": [
+    {"r": 0, "c": 0, "rows": 1, "cols": 2, "text": "신청 안내"},
+    {"r": 0, "c": 2, "rows": 2, "cols": 1, "text": "8명", "critical": true},
+    {"r": 1, "c": 0, "rows": 1, "cols": 1, "text": "전공"},
+    {"r": 1, "c": 1, "rows": 1, "cols": 1, "text": "전자공학", "critical": true},
+    {"r": 2, "c": 0, "rows": 1, "cols": 1, "text": "지원비"},
+    {"r": 2, "c": 1, "rows": 1, "cols": 2, "text": "120,000원", "critical": true}
+  ]
+}

@@ -10,6 +10,16 @@ rc2는 공식 HTML의 표제와 상세 본문을 대조하고, 공식 숫자 페
 
 공개 디렉터리와 수집 작업은 사용자 토큰을 받지 않습니다. 개인 추천은 공고가 공개 DB에 반영된 뒤 기존 `Chiron.recommendations`를 통해 연결합니다. 아래 명령은 프로젝트 루트에서 실행합니다.
 
+## 군산대 학과 홈페이지와 번호형 목록의 검증 범위
+
+국립군산대 전기공학과의 홈페이지 메뉴를 재구성한 입력에서 학부 공지와 대학원 공지를 각각 발견했다. 학부 메뉴가 연결한 첫 목록과 둘째 목록은 주소 매개변수가 달랐다. 두 페이지가 같은 목록을 가리키는지 확인할 수 없어 `NEXT_PAGE_UNCONFIRMED`로 자동 등록을 중단했다. 대학원 게시판의 둘째 페이지도 학부 목록의 다음 쪽으로 인정하지 않았다. [홈페이지 메뉴 재생](../../verification/033/collection/kunsan/landing-result.json)
+
+별도 시험에서는 번호형 첫 목록을 시작 주소로 지정했다. 실제 링크와 게시물 식별자를 사용하고 표와 제목을 합성한 입력에서 둘째 페이지의 6행을 모두 검증했다. 두 페이지의 12행을 합치면 고정 글 두 건이 중복되어 고유 글은 10개다. 전체 목록의 제목 정확도와 CHIRON의 직접 HTTPS 수집률은 미측정이다. [원문 링크, 입력 구성 및 두 경로의 대조](../../verification/033/collection/kunsan/README.md)
+
+## 복구한 규칙에서 마감 근거가 사라졌을 때
+
+자동 복구한 규칙이 같은 게시물과 상세 URL을 다시 읽으면 이전 관측과 새 관측에서 고정 마감일, 조건부 마감 방식, 전형별 일정의 근거를 확인한다. 기존에 확인된 안내를 더 이상 찾을 수 없으면 활성화 이력을 확인해 종전 규칙을 복원하고 스케줄을 보류한다. 근거 소실은 원문이 실제로 변경됐을 때도 생긴다. 합성 게시판에서 이 경로로 되돌린 네 사례와 명시적인 대체 일정 등을 유지한 다섯 사례를 각각 기록했다. [기준 및 수정 제품의 비교](../../verification/033/collection/repair-deadlines/README.md)
+
 ## 구성과 확장
 
 | 파일 | 책임과 공개 인터페이스 | 실패 또는 확장 시 확인할 지점 |
@@ -47,6 +57,10 @@ python run_chiron.py --data-dir devdata source-status 출처ID
 `python run_chiron.py demo-collection`은 별도 설정 없이 합성 학교에서 발견, 검증, 작업 실행, 마감 근거, 추천, 구조 변경과 롤백을 차례로 보여 줍니다. `python scripts/verify_environment.py --source 출처설정.json --strict`는 실제 HTTPS와 loopback REST 서버 수신을 확인합니다. 원문 수집 성공을 판정하려면 허용된 환경에서 별도로 `board-collect --live`까지 실행해 목록과 상세 단계를 확인합니다.
 
 [서울대 목록·상세 원문 및 수집 라이브러리 비교](../../verification/prebuilder-oss/collection/README.md), [정기 수집과 재시작](../collection-jobs.md), [외부 기술 검토](../skills-v02.md), [기존 모듈 계약](interfaces.md), [실제 표본과 측정 명령](../../benchmarks/evaluation/README.md)
+
+### 학교 커넥터의 상세 확인
+
+`import-legacy`와 `sync-legacy`는 출처 및 게시물 식별자, URL, 제목이 맞고 상세 실패 표시가 없을 때 목록을 보강합니다. 인하대 목록에서는 완전한 상세 제목 다음에 붙은 ‘새글’ 표기를 허용합니다. 잘린 제목, 다른 제목, 중복된 상세는 목록만 저장하며 `DETAIL_UNCONFIRMED`를 기록합니다. 고유 URL과 이전 관측 이력은 유지합니다. 협성문화재단에서는 빈 게시물 키가 다음 쪽에서 생략되는 이동을 확인했습니다. 운영자가 검증 행을 제공한 두 번째 쪽은 17건이 일치했습니다. [수집 재현 기록](../../verification/032-next/collection/README.md)
 
 ### 재단 게시판의 표 제목
 

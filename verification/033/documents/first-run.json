@@ -1,0 +1,165 @@
+{
+  "baseline_product": "7a23d3e95772a2e22136f342083484d20dd66a17",
+  "input_kind": "authored_synthetic",
+  "transfer_panel_sha256": "d17691f5d1dc4bf371d664920ee9852319555dc59776f095a2ae0c079d1ffdc6",
+  "font_sha256": "f2fe69e39644d04a9484802044836ba9d4a950aed2e32b006a3e16d5df5f49f1",
+  "worker_sha256": "dfcb901f02f7bccb35a4d7092b0a3685c74f651127518b7423fb6f56f813cee9",
+  "traineddata_sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "node": "v24.22.3",
+  "segmentation_and_write_ms": 73.05,
+  "ocr_peak_rss_bytes": 140574720,
+  "parent_rss_bytes": 100630528,
+  "pages": {
+    "table": {
+      "png_sha256": "97a092e67e21afcd8818a491fa6f5233cf5262ccfcae9eca212219bc879c92c0",
+      "table_ms_whole": 68,
+      "crop_recognition_ms": 118,
+      "whole_page_text": "",
+      "expected_cells": 3,
+      "expected_merged": 0,
+      "correct_spans": 3,
+      "extra_spans": 0,
+      "cell_character_edits": 0,
+      "cell_reference_chars": 30,
+      "found_cells": [
+        {
+          "coord": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            30,
+            82,
+            1000,
+            166
+          ],
+          "text": "지원 대상 대학원생"
+        },
+        {
+          "coord": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            30,
+            166,
+            1000,
+            250
+          ],
+          "text": "최저 평점 3.50 이상"
+        },
+        {
+          "coord": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "bbox": [
+            30,
+            250,
+            1000,
+            332
+          ],
+          "text": "지원 금액 700,000원"
+        }
+      ],
+      "fields": [
+        {
+          "value": "대학원생",
+          "source_cell": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "3.50 이상",
+          "source_cell": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        },
+        {
+          "value": "700,000원",
+          "source_cell": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": true
+        }
+      ]
+    },
+    "transfer": {
+      "png_sha256": "94736cab2a8925ba697cd9bbcb7d13add21a75946d7415b4f4fdf3f60f17d4cf",
+      "table_ms_whole": 121,
+      "crop_recognition_ms": 0,
+      "whole_page_text": "해\nㅇㅇ\n=\n으\nㅇㅇ\nㄴ0\n작\n\n베\nㅎㅎ\n30\n권\n\n2\n\n",
+      "expected_cells": 9,
+      "expected_merged": 2,
+      "correct_spans": 0,
+      "extra_spans": 0,
+      "cell_character_edits": 38,
+      "cell_reference_chars": 38,
+      "found_cells": [],
+      "fields": [
+        {
+          "value": "대학생",
+          "source_cell": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": false
+        },
+        {
+          "value": "450,000원",
+          "source_cell": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": false
+        },
+        {
+          "value": "15명",
+          "source_cell": [
+            3,
+            2,
+            1,
+            1
+          ],
+          "whole_page_value_and_position": false,
+          "crop_value_and_position": false
+        }
+      ]
+    }
+  },
+  "negative_controls": {
+    "unruled": 0,
+    "damaged": 0,
+    "blank": 0
+  }
+}

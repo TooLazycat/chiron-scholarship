@@ -1,33 +1,33 @@
 """Versioned local adapter for the public CHIRON operations."""
 
-from inspect import Parameter, signature
 from pathlib import Path
 
 from ..core import ChironError
 from ..service import Chiron
-from .public_api import public_operations
+from .public_api import public_input_model, public_operations
 
 CONTRACT = "chiron.public/v1"
+
+
+def response_schema(operation):
+    return {
+        "type": "object",
+        "properties": {
+            "contract": {"const": CONTRACT},
+            "operation": {"const": operation},
+            "result": {"type": "object", "additionalProperties": True},
+        },
+        "required": ["contract", "operation", "result"],
+        "additionalProperties": False,
+    }
 
 
 class BuilderAdapter:
     """Translate a builder's JSON request into read-only CHIRON operations."""
 
     def __init__(self, data_dir: Path):
-        try:
-            from pydantic import ConfigDict, create_model
-        except ImportError as exc:
-            raise ChironError("BUILDER_DEPENDENCY", "Install the CHIRON MCP dependencies") from exc
         self.handlers = public_operations(Chiron(data_dir, public_read_only=True))
-        self.inputs = {}
-        for name, handler in self.handlers.items():
-            fields = {
-                key: (field.annotation, ... if field.default is Parameter.empty else field.default)
-                for key, field in signature(handler).parameters.items()
-            }
-            self.inputs[name] = create_model(
-                name, __config__=ConfigDict(extra="forbid", strict=True), **fields
-            )
+        self.inputs = {name: public_input_model(fn) for name, fn in self.handlers.items()}
 
     def contract(self) -> dict:
         return {
@@ -38,6 +38,7 @@ class BuilderAdapter:
                     "name": name,
                     "description": handler.__doc__.strip(),
                     "input_schema": self.inputs[name].model_json_schema(),
+                    "response_schema": response_schema(name),
                 }
                 for name, handler in self.handlers.items()
             ],

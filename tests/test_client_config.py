@@ -136,7 +136,9 @@ class ClientConfigTests(unittest.TestCase):
         config.write_text('{"mcpServers":{"other":{"command":"vendor"}}}')
         self.assertEqual(self.apply("probe", "antigravity", "user")["status"], "conflict")
         self.assertEqual(self.apply("repair", "antigravity", "user")["status"], "registered")
-        self.assertEqual(self.apply("repair", "antigravity", "user")["status"], "already_registered")
+        self.assertEqual(
+            self.apply("repair", "antigravity", "user")["status"], "already_registered"
+        )
         entries = json.loads(config.read_bytes())["mcpServers"]
         self.assertEqual(entries["other"], {"command": "vendor"})
         entries[clients.NAME]["command"] = "user-modified"

@@ -1,0 +1,334 @@
+{
+  "node": "v24.22.3",
+  "segmentation": "SINGLE_BLOCK",
+  "wrapper": "7.0.0",
+  "core": "7.0.0",
+  "traineddata_sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+  "traineddata_bytes": 1677415,
+  "components": {
+    "tesseract.js/src/index.js": {
+      "bytes": 754,
+      "sha256": "882360f8435a9f2b80265fffc5df2a7c849c39afd05c36ffd89db9d1024979d0"
+    },
+    "tesseract.js/src/worker-script/index.js": {
+      "bytes": 18777,
+      "sha256": "a5759d6d3d8beda31134dd041e2d3482b3adf26b6da4a3e7da9b1c5379114268"
+    },
+    "tesseract.js-core/tesseract-core-relaxedsimd-lstm.js": {
+      "bytes": 89360,
+      "sha256": "a37ac78b707e8d5d3d2e532cc3c4e69b04d127ea44a608f1e7de17640402aa5c"
+    },
+    "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm": {
+      "bytes": 2862266,
+      "sha256": "7985c92d4c64e7267d24cadffe1b2a1da6bf8aa55fdcaf953fe94fe122a24545"
+    }
+  },
+  "setup_ms": 95,
+  "peak_process_rss_bytes": 145522688,
+  "pages": [
+    {
+      "file": "plain.png",
+      "elapsed_ms": 159,
+      "text": "학부 장학금 신청 안내\n\n신청 대상 재학생\n\n마감 일자 2026년 12월 18일\n선발 인원 12명\n",
+      "lines": [
+        {
+          "text": "학부 장학금 신청 안내",
+          "bbox": {
+            "x0": 51,
+            "y0": 19,
+            "x1": 433,
+            "y1": 58
+          }
+        },
+        {
+          "text": "신청 대상 재학생",
+          "bbox": {
+            "x0": 52,
+            "y0": 102,
+            "x1": 355,
+            "y1": 141
+          }
+        },
+        {
+          "text": "마감 일자 2026년 12월 18일",
+          "bbox": {
+            "x0": 53,
+            "y0": 185,
+            "x1": 562,
+            "y1": 224
+          }
+        },
+        {
+          "text": "선발 인원 12명",
+          "bbox": {
+            "x0": 52,
+            "y0": 268,
+            "x1": 316,
+            "y1": 307
+          }
+        }
+      ],
+      "source_sha256": "98d6ec57a4e1bc03bfedf07dfa662fed48e9152275085621a121f7aa0b7d87d1",
+      "original": [
+        {
+          "text": "학부 장학금 신청 안내",
+          "bbox": [
+            50,
+            18,
+            437,
+            59
+          ]
+        },
+        {
+          "text": "신청 대상  재학생",
+          "bbox": [
+            50,
+            101,
+            359,
+            142
+          ]
+        },
+        {
+          "text": "마감 일자  2026년 12월 18일",
+          "bbox": [
+            50,
+            184,
+            566,
+            225
+          ]
+        },
+        {
+          "text": "선발 인원  12명",
+          "bbox": [
+            50,
+            267,
+            321,
+            308
+          ]
+        }
+      ],
+      "reference_characters": 38,
+      "edit_distance": 0,
+      "critical_fields": [
+        {
+          "value": "재학생",
+          "exact": true,
+          "exact_in_source_row": true
+        },
+        {
+          "value": "2026년 12월 18일",
+          "exact": true,
+          "exact_in_source_row": true
+        },
+        {
+          "value": "12명",
+          "exact": true,
+          "exact_in_source_row": true
+        }
+      ],
+      "baseline": "ATTACHMENT_OCR_REQUIRED"
+    },
+    {
+      "file": "table.png",
+      "elapsed_ms": 40,
+      "text": "교육 지원 프로그램\n",
+      "lines": [
+        {
+          "text": "교육 지원 프로그램",
+          "bbox": {
+            "x0": 52,
+            "y0": 19,
+            "x1": 382,
+            "y1": 59
+          }
+        }
+      ],
+      "source_sha256": "97a092e67e21afcd8818a491fa6f5233cf5262ccfcae9eca212219bc879c92c0",
+      "original": [
+        {
+          "text": "교육 지원 프로그램",
+          "bbox": [
+            50,
+            18,
+            386,
+            59
+          ]
+        },
+        {
+          "text": "지원 대상  대학원생",
+          "bbox": [
+            50,
+            101,
+            398,
+            142
+          ]
+        },
+        {
+          "text": "최저 평점  3.50 이상",
+          "bbox": [
+            50,
+            184,
+            416,
+            225
+          ]
+        },
+        {
+          "text": "지원 금액  700,000원",
+          "bbox": [
+            50,
+            267,
+            453,
+            308
+          ]
+        }
+      ],
+      "reference_characters": 38,
+      "edit_distance": 30,
+      "critical_fields": [
+        {
+          "value": "대학원생",
+          "exact": false,
+          "exact_in_source_row": false
+        },
+        {
+          "value": "3.50 이상",
+          "exact": false,
+          "exact_in_source_row": false
+        },
+        {
+          "value": "700,000원",
+          "exact": false,
+          "exact_in_source_row": false
+        }
+      ],
+      "baseline": "ATTACHMENT_OCR_REQUIRED"
+    },
+    {
+      "file": "small_blur.png",
+      "elapsed_ms": 83,
+      "text": "교환학생 모집 공고\n\n신청 자격 2학년 이상\n\n제외 대상 휴학생\n\n신청 마감 2026년 11월 30일\n",
+      "lines": [
+        {
+          "text": "교환학생 모집 공고",
+          "bbox": {
+            "x0": 21,
+            "y0": 7,
+            "x1": 154,
+            "y1": 24
+          }
+        },
+        {
+          "text": "신청 자격 2학년 이상",
+          "bbox": {
+            "x0": 21,
+            "y0": 41,
+            "x1": 173,
+            "y1": 57
+          }
+        },
+        {
+          "text": "제외 대상 휴학생",
+          "bbox": {
+            "x0": 21,
+            "y0": 74,
+            "x1": 142,
+            "y1": 90
+          }
+        },
+        {
+          "text": "신청 마감 2026년 11월 30일",
+          "bbox": {
+            "x0": 21,
+            "y0": 107,
+            "x1": 226,
+            "y1": 123
+          }
+        }
+      ],
+      "source_sha256": "0f358a04bfc948a8002387469d4fc759574d5c400b8daa7f213fb217bdc45391",
+      "original": [
+        {
+          "text": "교환학생 모집 공고",
+          "bbox": [
+            20,
+            7,
+            154,
+            24
+          ]
+        },
+        {
+          "text": "신청 자격  2학년 이상",
+          "bbox": [
+            20,
+            40,
+            174,
+            57
+          ]
+        },
+        {
+          "text": "제외 대상  휴학생",
+          "bbox": [
+            20,
+            74,
+            144,
+            90
+          ]
+        },
+        {
+          "text": "신청 마감  2026년 11월 30일",
+          "bbox": [
+            20,
+            107,
+            227,
+            123
+          ]
+        }
+      ],
+      "reference_characters": 39,
+      "edit_distance": 0,
+      "critical_fields": [
+        {
+          "value": "2학년 이상",
+          "exact": true,
+          "exact_in_source_row": true
+        },
+        {
+          "value": "휴학생",
+          "exact": true,
+          "exact_in_source_row": true
+        },
+        {
+          "value": "2026년 11월 30일",
+          "exact": true,
+          "exact_in_source_row": true
+        }
+      ],
+      "baseline": "ATTACHMENT_OCR_REQUIRED"
+    },
+    {
+      "file": "blank.png",
+      "elapsed_ms": 15,
+      "text": "",
+      "lines": [],
+      "source_sha256": "b6f3fafe36110b6741a96fc80f591c31fb881c42e44aedf63a489e765ae305d3",
+      "original": [],
+      "reference_characters": 0,
+      "edit_distance": 0,
+      "critical_fields": [],
+      "baseline": "ATTACHMENT_OCR_REQUIRED"
+    }
+  ],
+  "summary": {
+    "character_edits": 30,
+    "reference_characters": 115,
+    "fields": 9,
+    "field_exact_in_source_row": 6,
+    "empty_page_has_text": false
+  },
+  "rendering": {
+    "pillow": "13.0.0",
+    "font": "AppleSDGothicNeo.ttc",
+    "font_sha256": "f2fe69e39644d04a9484802044836ba9d4a950aed2e32b006a3e16d5df5f49f1",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  }
+}

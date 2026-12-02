@@ -97,6 +97,76 @@ class LegacyContractTests(WorkspaceTest):
         self.assertNotIn("deadline_at", scan.records[0].evidence)
         self.assertEqual(scan.details_checked, 0)
 
+    def test_conflicting_or_failed_detail_cannot_supply_any_field(self):
+        for edits in ({"title": "다른 공고"}, {"detail_failure": "HTTP_ERROR"}):
+            with self.subTest(edits=edits):
+                data = inha_snapshot()
+                data["details"][0]["notice"].update(edits)
+                _, [scan] = normalize_snapshot("inha", data, mode="fixture")
+                [record] = scan.records
+                self.assertEqual(record.title, data["recent"]["notices"][0]["title"])
+                self.assertEqual(record.evidence["title"].status, "PARTIAL")
+                self.assertNotIn("deadline_at", record.evidence)
+                self.assertEqual(scan.details_checked, 0)
+                self.assertEqual(scan.failure_code, "DETAIL_UNCONFIRMED")
+
+    def test_known_listing_badge_accepts_exact_title_but_truncation_does_not(self):
+        data = inha_snapshot()
+        data["recent"]["notices"][0]["title"] += " 새글"
+        _, [scan] = normalize_snapshot("inha", data, mode="fixture")
+        self.assertEqual(scan.details_checked, 1)
+        self.assertEqual(scan.records[0].evidence["title"].value, "교내 공모전")
+        data["details"][0]["notice"]["title"] += " 수상작 전시"
+        _, [scan] = normalize_snapshot("inha", data, mode="fixture")
+        self.assertEqual(scan.details_checked, 0)
+        self.assertNotIn("deadline_at", scan.records[0].evidence)
+
+    def test_duplicate_detail_replies_leave_one_unconfirmed_listing(self):
+        data = inha_snapshot()
+        data["details"].append({"notice": data["details"][0]["notice"] | {"title": "다른 답변"}})
+        _, [scan] = normalize_snapshot("inha", data, mode="fixture")
+        self.assertEqual((len(scan.records), scan.details_checked), (1, 0))
+        self.assertEqual(scan.failure_code, "DETAIL_UNCONFIRMED")
+        self.assertNotIn("deadline_at", scan.records[0].evidence)
+
+    def test_radar_conflicting_title_drops_enrichment_and_preserves_listing_scope(self):
+        data = radar_snapshot()
+        [status] = data["recent"]["source_results"]
+        status.update(status="WORKING", items_detected=1, pages_scanned=1)
+        row = {
+            "source_id": RADAR,
+            "opportunity_id": "radar-31",
+            "url": URL,
+            "title": "인턴 모집",
+            "categories": ["internships"],
+        }
+        data["recent"]["opportunities"].append(row)
+        data["details"] = [
+            {"opportunity": row | {"title": "타 공고", "eligibility_text": "졸업자"}}
+        ]
+        _, [scan] = normalize_snapshot("radar", data, mode="fixture")
+        self.assertEqual((scan.status, scan.details_checked), (Health.PARTIAL, 0))
+        self.assertEqual(scan.records[0].title, "인턴 모집")
+        self.assertNotIn("eligibility", scan.records[0].evidence)
+
+    def test_conflicting_replay_retires_old_wrong_article_and_keeps_history(self):
+        data = inha_snapshot()
+        # This materializes the observation rc1 stored from an unrelated detail.
+        data["recent"]["notices"][0]["title"] = "다른 글"
+        data["details"][0]["notice"]["title"] = "다른 글"
+        self.chiron.ingest("inha", data, mode="live_snapshot")
+        [before] = self.store.search()["items"]
+        self.assertEqual(before["evidence"]["deadline_at"]["status"], "VERIFIED")
+        data["recent"]["notices"][0]["title"] = "교내 공모전"
+        self.chiron.ingest("inha", data, mode="live_snapshot")
+        [after] = self.store.search()["items"]
+        self.assertEqual(after["id"], before["id"])
+        self.assertEqual(after["evidence"]["title"]["value"], "교내 공모전")
+        self.assertEqual(after["evidence"]["deadline_at"]["status"], "UNVERIFIED")
+        with self.store.db.transaction() as connection:
+            versions = connection.execute("SELECT count(*) FROM observation_versions").fetchone()[0]
+        self.assertEqual(versions, 2)
+
     def test_no_inha_rows_is_not_proof_of_empty_board(self):
         snapshot = inha_snapshot()
         snapshot["recent"]["notices"].clear()

@@ -14,10 +14,9 @@ def projection(root):
 
 def main():
     # -I ignores PYTHONPATH. Only the sibling trusted CHIRON source is added.
-    from importlib.util import find_spec
-
-    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from chiron.collectors import pdf_worker
+    from chiron.skill_artifacts import reviewed_import
 
     pdf_worker._limits()
     data = sys.stdin.buffer.read(4097)
@@ -25,10 +24,10 @@ def main():
         return {"error": "PROBE_LIMIT"}
     # Read the reviewed source from disk, independently of installed bytecode caches.
     sys.pycache_prefix = str(Path.cwd() / "bytecode")
-    spec = find_spec("defusedxml")
-    if not spec or not spec.origin:
-        return {"error": "CANDIDATE_UNAVAILABLE"}
-    pdf_worker._disable_external_io(Path(spec.origin).parent)
+    root, error = reviewed_import("defusedxml")
+    if error:
+        return {"error": error}
+    pdf_worker._disable_external_io(root)
     import defusedxml
 
     if defusedxml.__version__ != "0.7.1":

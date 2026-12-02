@@ -1,7 +1,8 @@
 import re
+from collections import Counter, deque
 from dataclasses import asdict
 
-from .core import ChironError, Question, cleaned, digest, json_text, terms
+from .core import ChironError, Question, cleaned, digest, hangul_spacing_key, json_text, terms
 
 FIELD_LABELS = {
     "context": "당시 상황은 다음과 같습니다.",
@@ -130,25 +131,55 @@ def _claim(experience: dict, field: str) -> dict:
     }
 
 
+def _claim_issue(claim, experience):
+    if experience is None:
+        return "missing"
+    if experience["status"] != "user_confirmed":
+        return "unconfirmed"
+    field = claim.get("field")
+    if field not in FIELD_LABELS:
+        return "fact_mismatch"
+    # Pre-source_version drafts encode the same revision in fact_id.
+    if claim.get("fact_id") != f"{experience['id']}@{experience['version']}:{field}":
+        return "revision_changed"
+    if not experience.get(field):
+        return "fact_mismatch"
+    expected = _claim(experience, field)
+    if "source_version" not in claim:
+        expected.pop("source_version")
+    elif type(claim["source_version"]) is not int:
+        return "fact_mismatch"
+    return None if claim == expected else "fact_mismatch"
+
+
 def validate_claims(claims: list, experiences: dict) -> bool:
-    for claim in claims:
-        experience = experiences.get(claim.get("experience_id"))
-        field = claim.get("field")
-        if (
-            not experience
-            or experience["status"] != "user_confirmed"
-            or field not in FIELD_LABELS
-            or not experience.get(field)
-        ):
-            return False
-        expected = _claim(experience, field)
-        if "source_version" not in claim:  # Older drafts already encode the revision in fact_id.
-            expected.pop("source_version")
-        elif type(claim["source_version"]) is not int:
-            return False
-        if claim != expected:
-            return False
-    return True
+    return all(
+        _claim_issue(claim, experiences.get(claim.get("experience_id"))) is None for claim in claims
+    )
+
+
+def reviewed_draft(draft, review_status, reviewed_at, experiences):
+    affected = []
+    for claim in draft["claims"]:
+        experience = experiences.get(claim["experience_id"])
+        reason = _claim_issue(claim, experience)
+        if reason:
+            affected.append(
+                {
+                    "fact_id": claim["fact_id"],
+                    "reason": reason,
+                    "current_version": experience["version"] if experience else None,
+                }
+            )
+    evidence_status = "stale" if affected else "current" if draft["claims"] else "no_claims"
+    return draft | {
+        "evidence_review": {"status": evidence_status, "affected_claims": affected},
+        "review_status": "needs_review"
+        if review_status == "approved" and evidence_status != "current"
+        else review_status,
+        "recorded_review_status": review_status,
+        "reviewed_at": reviewed_at,
+    }
 
 
 def _measure(text: str, unit: str | None) -> int | None:
@@ -161,64 +192,269 @@ def _measure(text: str, unit: str | None) -> int | None:
     return None
 
 
-def _select(opportunity, question, experiences, experience_ids, limit):
-    if experience_ids is not None and (
-        not isinstance(experience_ids, list) or len(experience_ids) > 5
-    ):
-        raise ValueError("Choose at most five experiences")
-    exact_question_terms = terms(question.prompt) if question else set()
-    # Instrumental 로 commonly follows project names in questions. Preserve a stored
-    # name's final 로 (광학회로 is a different project from 광학회).
-    question_terms = _search_terms(exact_question_terms) | {
-        word[:-1] for word in exact_question_terms if word.endswith("로") and len(word) >= 3
+def _skill_key(value):
+    return hangul_spacing_key(" ".join(value.strip().split()))
+
+
+def competency_index(links):
+    """Group confirmed skills by experience, retaining links to scoped and versioned facts."""
+    groups = {}
+    for link in links:
+        facts = link["facts"]
+        skill = facts.get("competencies")
+        if not skill:
+            continue
+        unique = {_skill_key(value): value for value in skill["value"]}
+        for key, label in unique.items():
+            group = groups.setdefault(key, {"competency": label, "examples": []})
+            group["examples"].append(
+                {
+                    "experience_id": link["experience_id"],
+                    "source_version": link["source_version"],
+                    "competency_fact_id": skill["fact_id"],
+                    "document_quote_available": "source_span" in skill,
+                    "related_facts": {
+                        field: facts[field]["fact_id"]
+                        for field in (
+                            "project",
+                            "role",
+                            "action",
+                            "individual_result",
+                            "team_result",
+                        )
+                        if field in facts
+                    },
+                }
+            )
+    return [groups[key] for key in sorted(groups)]
+
+
+_SKILL_PARTICLE = re.compile(r"(?:에서|으로|에게|로|과|와|을|를|이|가|의|은|는|에)$")
+_SKILL_TOKEN = re.compile(r"[\w+#.\-]+")
+_PROMPT_END = ("해주십시오", "하십시오", "해주세요", "해보세요")
+
+
+def _skill_mentions(prompt, confirmed):
+    # Match whole tokens (C++ and C# stay distinct), including Korean compounds
+    # written with different spacing. Only observed, owner-confirmed labels qualify.
+    labels = {_skill_key(c) for exp in confirmed.values() for c in exp.get("competencies", ())}
+    hits, matched_words = set(), set()
+    if not labels:
+        return hits, matched_words
+    longest = max(map(len, labels))
+    words = list(_SKILL_TOKEN.finditer(prompt))
+    for start in range(len(words)):
+        for end in range(start, len(words)):
+            if end > start and prompt[words[end - 1].end() : words[end].start()].strip():
+                break
+            phrase = prompt[words[start].start() : words[end].end()].rstrip(".")
+            key = _skill_key(phrase)
+            if len(key) > longest + 2:
+                break
+            for value in (key, _SKILL_PARTICLE.sub("", key)):
+                if value in labels:
+                    hits.add(value)
+                    matched_words.update(terms(phrase))
+    return hits, matched_words
+
+
+def _literal_skills(text):
+    # The general word tokenizer drops one-letter languages and their punctuation.
+    literals = set()
+    for token in _SKILL_TOKEN.findall(text):
+        key = _SKILL_PARTICLE.sub("", token.rstrip(".").casefold())
+        if re.fullmatch(r"[a-z](?:[+#]+)?", key):
+            literals.add(key)
+    return literals
+
+
+def _instruction(word):
+    stem = _PARTICLE.sub("", word)
+    return (
+        stem in _INSTRUCTION_WORDS
+        or any(stem in cues for cues in _QUESTION_FIELDS.values())
+        or word.endswith(_PROMPT_END)
+    )
+
+
+def _prompt_terms(words):
+    # Preserve the exact project name as well as the instrumental form.
+    return _search_terms(words) | {
+        word[:-1] for word in words if word.endswith("로") and len(word) >= 3
     }
+
+
+_TOPIC_SCOPE = re.compile(
+    r"^\s*([가-힣]{2,}?)(?:에서(?:의)?\s+|에\s+(?:관한|대한)\s+|(?:와|과)\s+관련(?:된|한)\s+)"
+)
+_GENERAL_CONTEXT = {
+    "당시",
+    "여기",
+    "저기",
+    "그곳",
+    "현장",
+    "조직",
+    "팀",
+    "단체",
+    "회사",
+    "직장",
+    "직무",
+    "업무",
+    "과정",
+    "상황",
+}
+
+
+def _explicit_topic(prompt):
+    # Only a leading, explicitly scoped noun is a mandatory match. A grammatical
+    # instruction or abstract setting can be absent from any valid role description.
+    match = _TOPIC_SCOPE.match(prompt)
+    if match and not _instruction(topic := match[1]) and topic not in _GENERAL_CONTEXT:
+        return topic
+    return None
+
+
+def _rank(opportunity, question, confirmed):
+    exact_question_terms = terms(question.prompt) if question else set()
+    question_terms = _prompt_terms(exact_question_terms)
     title_terms = _search_terms(terms(opportunity["title"]))
     asked = _asked_fields(question)
-    generic_question = bool(question) and all(
-        _PARTICLE.sub("", word) in _INSTRUCTION_WORDS
-        or any(cue in word for cues in _QUESTION_FIELDS.values() for cue in cues)
-        or word.endswith(("해주십시오", "하십시오", "해주세요", "해보세요"))
-        for word in exact_question_terms
+    skill_question = "competencies" in asked
+    explicit_topic = _explicit_topic(question.prompt) if question and not skill_question else None
+    named_skills, skill_words = (
+        _skill_mentions(question.prompt, confirmed) if skill_question else (set(), set())
     )
+    # Already matched competencies have equal weight regardless of their Korean spacing.
+    topics = _prompt_terms(
+        {word for word in exact_question_terms - skill_words if not _instruction(word)}
+    )
+    generic_question = bool(question) and not topics and not named_skills
+    literal_skills = _literal_skills(question.prompt) if skill_question else set()
+    if literal_skills:
+        generic_question = False
+    ranked = []
+    for key, experience in confirmed.items():
+        personal = [
+            experience.get(field, "")
+            for field in ("title", "project", "role", "task", "action", "individual_result")
+        ]
+        confirmed_skills = experience.get("competencies", [])
+        own_text = " ".join([*personal, *confirmed_skills])
+        literal_hits = len(literal_skills & _literal_skills(own_text)) if literal_skills else 0
+        if literal_skills and not literal_hits:
+            continue
+        own_words = terms(own_text)
+        exact_words = own_words | terms(
+            " ".join(
+                [
+                    experience.get("context", ""),
+                    experience.get("team_result", ""),
+                    *experience["tags"],
+                ]
+            )
+        )
+        words = _search_terms(exact_words)
+        direct_skills = len(named_skills & {_skill_key(c) for c in confirmed_skills})
+        if explicit_topic and explicit_topic not in words:
+            continue
+        prompt_score = len(question_terms & words)
+        exact_hits = len(exact_question_terms & exact_words)
+        if skill_question:
+            # A skill named only in a team's outcome or a tag is not an individual's example.
+            own_terms = _search_terms(own_words)
+            prompt_score = len(topics & own_terms) + literal_hits
+            exact_hits = len(topics & own_words)
+        title_score = len(title_terms & words)
+        field_score = sum(bool(experience.get(field)) for field in asked)
+        if (
+            direct_skills
+            or prompt_score
+            or (generic_question and (title_score or field_score))
+            or (not question and title_score)
+        ):
+            ranked.append(
+                ((direct_skills, prompt_score, exact_hits, field_score, title_score), key)
+            )
+    return sorted(ranked, reverse=True)
+
+
+def _allocate(rankings):
+    # An augmenting path reassigns earlier choices only within each question's best
+    # evidence tier. Maximum matching avoids unnecessary repeats without lowering fit.
+    best = {
+        key: [exp for score, exp in rows if score == rows[0][0]]
+        for key, rows in rankings.items()
+        if rows
+    }
+    assignment, holder = {}, {}
+    for key in best:
+        pending = deque([key])
+        via = {key: None}
+        free = None
+        while pending and free is None:
+            question = pending.popleft()
+            for exp in best[question]:
+                other = holder.get(exp)
+                if other is None:
+                    free = exp
+                    break
+                if other not in via:
+                    via[other] = question
+                    pending.append(other)
+        if free is not None:
+            while question is not None:
+                previous = assignment.get(question)
+                assignment[question] = free
+                holder[free] = question
+                free, question = previous, via[question]
+    counts = Counter(assignment.values())
+    for key, choices in best.items():
+        if key not in assignment:
+            selected = min(choices, key=lambda exp: counts[exp])
+            assignment[key] = selected
+            counts[selected] += 1
+    return assignment
+
+
+def _select(opportunity, question, experiences, experience_ids, limit):
     confirmed = {e["id"]: e for e in experiences if e["status"] == "user_confirmed"}
-    selected = []
     if experience_ids is not None:
+        if not isinstance(experience_ids, list) or len(experience_ids) > 5:
+            raise ValueError("Choose at most five experiences")
+        selected = []
         for key in dict.fromkeys(experience_ids):
             if key not in confirmed:
                 raise ChironError("NOT_FOUND", "A selected confirmed experience was not found")
             selected.append(confirmed[key])
-    else:
-        ranked = []
-        for experience in confirmed.values():
-            searchable = [experience.get("title", "")]
-            searchable.extend(
-                experience.get(key, "") for key in FIELD_LABELS if key != "competencies"
+        return selected, []
+    saved = opportunity.get("questions", [])
+    plan = []
+    if len(saved) > 1 and (question is None or asdict(question) in saved):
+        rankings = {q["id"]: _rank(opportunity, Question(**q), confirmed) for q in saved}
+        assigned = _allocate(rankings)
+        counts = Counter(assigned.values())
+        for item in saved:
+            key = assigned.get(item["id"])
+            plan.append(
+                {
+                    "question_id": item["id"],
+                    "experience_id": key,
+                    "source_version": confirmed[key]["version"] if key else None,
+                    "reused": counts[key] > 1,
+                }
             )
-            searchable.extend(experience["tags"])
-            searchable.extend(experience.get("competencies", []))
-            exact_words = terms(" ".join(searchable))
-            words = _search_terms(exact_words)
-            prompt_score = len(question_terms & words)
-            title_score = len(title_terms & words)
-            field_score = sum(bool(experience.get(field)) for field in asked)
-            if (
-                prompt_score
-                or (generic_question and (title_score or field_score))
-                or (not question and title_score)
-            ):
-                # Prefer an exact word when two projects differ only by a syllable
-                # that could be a Korean particle (for example, 광학회 and 광학회로).
-                exact_hits = len(exact_question_terms & exact_words)
-                ranked.append(
-                    (prompt_score, exact_hits, field_score, title_score, experience["id"])
-                )
-        ranked.sort(reverse=True)
-        selected = [confirmed[row[-1]] for row in ranked[:limit]]
-    return selected
+        if question:
+            candidates = [key for score, key in rankings[question.id]]
+            preferred = assigned.get(question.id)
+            if preferred:
+                candidates.remove(preferred)
+                candidates.insert(0, preferred)
+            return [confirmed[key] for key in candidates[:limit]], plan
+    return [confirmed[key] for _, key in _rank(opportunity, question, confirmed)[:limit]], plan
 
 
 def writing_context(opportunity, question, experiences, experience_ids=None) -> dict:
-    relevant = _select(opportunity, question, experiences, experience_ids, 5)
+    relevant, plan = _select(opportunity, question, experiences, experience_ids, 5)
     facts = [
         _claim(experience, field) | {"ownership": FIELD_OWNERSHIP[field]}
         for experience in relevant
@@ -240,6 +476,7 @@ def writing_context(opportunity, question, experiences, experience_ids=None) -> 
         ],
         "facts": facts,
         "experience_links": experience_links(relevant),
+        "question_plan": plan,
         "documents": fields.get("documents"),
         "deadline": fields.get("deadline_at"),
         "official_questions": opportunity["questions"],
@@ -405,7 +642,7 @@ def draft(
     experiences: list[dict],
     experience_ids: list[str] | None = None,
 ) -> dict:
-    selected = _select(opportunity, question, experiences, experience_ids, 1)
+    selected, _ = _select(opportunity, question, experiences, experience_ids, 1)
 
     claims = []
     warnings = []

@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "id": "boundary",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "ELIGIBLE",
+        "c": "ELIGIBLE",
+        "d": "INELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "NEEDS_VERIFICATION"
+      },
+      "basis": "All listed items bind. Enrollment is a disjunction, 14 credits is inclusive."
+    },
+    {
+      "id": "boundary_paraphrase",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "ELIGIBLE",
+        "c": "ELIGIBLE",
+        "d": "INELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "NEEDS_VERIFICATION"
+      },
+      "basis": "The eligibility scope means the same as boundary, expressed with independently worded closure."
+    },
+    {
+      "id": "active_exclusion",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "INELIGIBLE",
+        "c": "ELIGIBLE",
+        "d": "INELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "INELIGIBLE"
+      },
+      "basis": "The explicit exclusion removes graduates from the eligibility union."
+    },
+    {
+      "id": "preference_after_list",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "INELIGIBLE",
+        "c": "ELIGIBLE",
+        "d": "ELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "INELIGIBLE"
+      },
+      "basis": "Enrollment preference cannot expand the applicant pool."
+    },
+    {
+      "id": "unavailable_final_list",
+      "decisions": {
+        "a": "NEEDS_VERIFICATION",
+        "b": "NEEDS_VERIFICATION",
+        "c": "NEEDS_VERIFICATION",
+        "d": "NEEDS_VERIFICATION",
+        "e": "NEEDS_VERIFICATION",
+        "f": "NEEDS_VERIFICATION"
+      },
+      "basis": "Without the final external list, none of these profiles can be decided."
+    },
+    {
+      "id": "revision_right",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "INELIGIBLE",
+        "c": "INELIGIBLE",
+        "d": "ELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "INELIGIBLE"
+      },
+      "basis": "The final notice-wide revision permits graduates only."
+    },
+    {
+      "id": "revision_wrong",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "INELIGIBLE",
+        "c": "INELIGIBLE",
+        "d": "ELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "INELIGIBLE"
+      },
+      "basis": "Same semantics, but the control submits an obsolete leave-only proposal."
+    },
+    {
+      "id": "partial_revision",
+      "decisions": {
+        "a": "NEEDS_VERIFICATION",
+        "b": "NEEDS_VERIFICATION",
+        "c": "NEEDS_VERIFICATION",
+        "d": "NEEDS_VERIFICATION",
+        "e": "NEEDS_VERIFICATION",
+        "f": "NEEDS_VERIFICATION"
+      },
+      "basis": "Final application scope is explicitly deferred."
+    },
+    {
+      "id": "revision_paraphrase",
+      "decisions": {
+        "a": "INELIGIBLE",
+        "b": "INELIGIBLE",
+        "c": "INELIGIBLE",
+        "d": "ELIGIBLE",
+        "e": "NEEDS_VERIFICATION",
+        "f": "INELIGIBLE"
+      },
+      "basis": "The affirmative replacement is explicitly complete and uses an unseen paraphrase."
+    }
+  ]
+}

@@ -87,6 +87,9 @@ def parser() -> argparse.ArgumentParser:
     commands.add_parser(
         "builder-contract", help="Describe the versioned public operations for adapters"
     )
+    commands.add_parser(
+        "builder-preflight", help="Rehearse the public builder contract over local MCP"
+    )
     call = commands.add_parser(
         "builder-call", help="Call a public operation from a local JSON request"
     )
@@ -483,6 +486,10 @@ def execute(options) -> dict | list | None:
         from .local_memory import verify_local_files
 
         return verify_local_files(options.bundle)
+    if command == "builder-preflight":
+        from .integrations.builder_check import preflight
+
+        return preflight()
     if command == "demo":
         from .demo import run
 

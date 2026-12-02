@@ -16,9 +16,10 @@ HOST_NAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+\Z")
 
 
 class ChironError(Exception):
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, *, diagnostic_cause: str | None = None):
         super().__init__(message)
         self.code = code
+        self.diagnostic_cause = diagnostic_cause
 
 
 def now() -> str:

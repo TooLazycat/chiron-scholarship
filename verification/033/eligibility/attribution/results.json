@@ -1,0 +1,1774 @@
+{
+  "runtime": "3.12.16",
+  "live_model_calls": 0,
+  "files_sha256": {
+    "benchmarks/scholarship/rc6_study.py": "f116f090cdc9b7f9deb2efcecd447b8a4401ae1a5ad7c2687005854fd53a59ce",
+    "benchmarks/scholarship/rc4_measures.py": "6012746f38c603f181477d16d45e8ea3f6976d0f3ce3d025a57de529677ad75c",
+    "benchmarks/scholarship/metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "benchmarks/scholarship/adaptive_study.py": "2d548e8392b11517edeacd1a2b818eadb52095df8ed5ffd921f35349bd66a7a2",
+    "benchmarks/scholarship/evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+    "benchmarks/scholarship/neutral_packet.py": "a357d66df0a9c0c0fe466c3835eadac439e7f5a0c1a82a28e83dad99182b4751",
+    "verification/v030rc6/experiment/development.inputs.json": "4aef4e1e9a4a67704bb2212e6592466b9ea36c4f38b8d58ed502285ad0f5cbad",
+    "verification/v030rc6/experiment/development.gold.json": "2fdd242583482136d5bfe1039fd88d3c0504b51ac96cc8603f4ea027c649d531",
+    "verification/v030rc6/experiment/structure.gold.json": "24699a145e6e1dcb281dd855b5d9d16e5c9bd7a04b496cb90b2fb8c93a4f215d",
+    "verification/v030rc6/experiment/proposals.json": "f9261b4a3f30b6bcafdc9f46122216767cc1c0e2c664eaf680901b0eae9849c1",
+    "verification/v030rc6/experiment/hybrid.batch.json": "9d8bf0c983ad75e9b99ac556e2dfcad6f8a53947f063ee4120ef0a09d035d33f",
+    "verification/v030rc6/experiment/hybrid.request.json": "9adeb36380712a1fa7cfab3d263c185ad32efe6d874a8fff24bca0cb7a50a30d",
+    "verification/v030rc6/experiment/hybrid.response.json": "257621efa8e24b6f30a900283ca9f0da468a456e5e53bb4cc0b5909067b0b157",
+    "verification/v030rc6/experiment/proposal-prompt.md": "12bc43e40c1cae5cd963c874898d02249293b27072d3ebb52d3ec1c893a38734",
+    "verification/033/eligibility/attribution/compare.py": "8c43ef1b1e1f04bfe7773d6172bb9475e6c2ce68b4c328598dabb98e14ed3eff",
+    "verification/033/eligibility/attribution/new-inputs.json": "27f603a2cb60df272f7fb0d65251b2b6872628783ed7a9dd24385e2129bbc6bc",
+    "verification/033/eligibility/attribution/new-gold.json": "435b2e90ed3c156cfda6093f65327b077ab096961175446bbd30f3f47342509d",
+    "verification/033/eligibility/attribution/new-proposal-rules.json": "67fda8893cd297de85dacd236356a30df09896f251683dc330f6c6fc9c94b0cc",
+    "generated-scripted-responses": "f41c5de24b15e26358c098a2b0d6336d09cf87644784d3c1187110762b7f563d"
+  },
+  "scripted_responses": {
+    "revision_right": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "013e4bf10db948f8309c40e54e71063c",
+      "official_url": "https://synthetic.example.edu/eligibility/revision_right",
+      "task_sha256": "64568279a8191f4b73d9180113a9c1cd154b4e6363bf2ff21e023d97c5df100c",
+      "claims": [
+        {
+          "segment_id": "3df8f24015f7f6b51ab51310",
+          "role": "required",
+          "program": null,
+          "locator": "text line 2",
+          "quote": "신청 요건(구 공고): 휴학생 최종 정정 사항: 종전 학적 요건을 폐지하고 졸업생만 허용합니다. 정정 기준은 이 공고 전체에 적용되며 별도 조건은 없습니다.",
+          "rule": {
+            "kind": "enrollment",
+            "value": "graduated"
+          }
+        }
+      ]
+    },
+    "revision_wrong": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "2ff106895c84fc5cb88129df245592bc",
+      "official_url": "https://synthetic.example.edu/eligibility/revision_wrong",
+      "task_sha256": "ad507329522de93291bbcc80d16c12d8a3392482ab98e7bf683ac129e02653c6",
+      "claims": [
+        {
+          "segment_id": "c446f380ba7d792cc79f0a7c",
+          "role": "required",
+          "program": null,
+          "locator": "text line 2",
+          "quote": "신청 요건(구 공고): 휴학생 최종 정정 사항: 종전 학적 요건을 폐지하고 졸업생만 허용합니다. 정정 기준은 이 공고 전체에 적용되며 별도 조건은 없습니다.",
+          "rule": {
+            "kind": "enrollment",
+            "value": "leave"
+          }
+        }
+      ]
+    },
+    "partial_revision": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "76bec96d5090709842553e7264b953cc",
+      "official_url": "https://synthetic.example.edu/eligibility/partial_revision",
+      "task_sha256": "cc3454ba2fb3f7e8bbcac880827c8d7d55067940f74da74ccfb3a9e010616339",
+      "claims": [
+        {
+          "segment_id": "da53ed6b6319dc1a1e39501b",
+          "role": "required",
+          "program": null,
+          "locator": "text line 3",
+          "quote": "신청 요건(구 공고): 휴학생 최종 정정 사항: 종전 학적 요건을 폐지하고 졸업생만 허용합니다. 이 변경은 예비 심사 대상 분류에만 적용됩니다.",
+          "rule": {
+            "kind": "enrollment",
+            "value": "graduated"
+          }
+        }
+      ]
+    }
+  },
+  "commits": [
+    {
+      "commit": "a757a39939b2723dfed450c0e58ace11b700276d",
+      "product_sha256": "bd3beb545f75930540f8e54e0abbac1d754b07117ff6c5466737f9ea969fc6dc",
+      "results": "210dec6a8ab3ff135c9ca11e36f52fd8c6110bfd6b117c0a80efb499469a4311"
+    },
+    {
+      "commit": "e34817c3bf9ff0de6a6d5b0d4de63631e37fece2",
+      "product_sha256": "d07e957041ea622aed99f0917f6e15d2dcdf940f985ee64e2a50c385ec1cff33",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "8d43f0701234c1ff36cfc9c3465c47e0a6cf2af6",
+      "product_sha256": "3393563cf6e1738e9f5e60778af4a59bbcbf1146bf74bb243d58beef354dc392",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "d351835ae976e05ce7b24c017da08aadd0b8ef84",
+      "product_sha256": "26f984681869d81520e5443a3b6eb4b488d608d386990881f4be8cd0f25ada7a",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "4766e2651990b545e2f86dfc4ce0f5f84f72d6ec",
+      "product_sha256": "26f984681869d81520e5443a3b6eb4b488d608d386990881f4be8cd0f25ada7a",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "153916f6de428ab15c8779e99afff142829625b7",
+      "product_sha256": "26f984681869d81520e5443a3b6eb4b488d608d386990881f4be8cd0f25ada7a",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "eed451115ac43794a4ffc6944dd46ed4b1a183fc",
+      "product_sha256": "26f984681869d81520e5443a3b6eb4b488d608d386990881f4be8cd0f25ada7a",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "966489024e0f5d098838cb825de0829ece8d6045",
+      "product_sha256": "26f984681869d81520e5443a3b6eb4b488d608d386990881f4be8cd0f25ada7a",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "13f8dfabac58008ae2499edcc26b2cc52891fef6",
+      "product_sha256": "3311980396b62785cf4bc750f636532c60301180e25983b2939d75664fc16914",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "25405d88857bc5b68573e7e3b9ecf6786e2ee901",
+      "product_sha256": "839aff3a1c470abb43c6544ffee58e23115e2a6cbb15bdfc0ddde56540e410f4",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "7a23d3e95772a2e22136f342083484d20dd66a17",
+      "product_sha256": "ccccd9605a6f2807b044b5d918e3527d42e6fa51b526eed738577c2c7b7054f3",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "951d887eadee9b90a6a8ff8401e2c6f641de1a65",
+      "product_sha256": "ccccd9605a6f2807b044b5d918e3527d42e6fa51b526eed738577c2c7b7054f3",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "1bc9cb891ab32f0e029ba2110c5ac653026f0562",
+      "product_sha256": "42387f51fe41c69ca34a88263d4e83415ac295b7f9447dc772bdb3270d08817a",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "11160782126cdbe2446927a793a9f4df5070458e",
+      "product_sha256": "2885b26f7bd16e9dc406a71d94fa98a11be9d98ade11c8e537abfc9c2b3acf77",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "fd0328edc3e1d72d3fe0d692615b70ec00c23fa0",
+      "product_sha256": "d46835a6745e4dab5dd89ff9ff2de2b5621ba1cb959d59a51769b3cb0655fd26",
+      "results": "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3"
+    },
+    {
+      "commit": "3d023aeee0e417c91ce6e380221fb39b6e249efb",
+      "product_sha256": "8c1fe88e1bee63e89530ba7c76ab6fafd0afb5f92e5b7931d38789b2f703f8a4",
+      "results": "11054b768c3aade3ec642c6c358acad33309c1a6b4d3addcbab36f9c0a1f5c8a"
+    },
+    {
+      "commit": "5a8a5d10f507e3b7aa03b0b63a08b40d11e97d86",
+      "product_sha256": "210f0efa6be72d68a2aa94fd971bc0f1013935be186d962e64ed76834368c20e",
+      "results": "11054b768c3aade3ec642c6c358acad33309c1a6b4d3addcbab36f9c0a1f5c8a"
+    },
+    {
+      "commit": "0fdbf3f0c7c3e5c55156b3f718bd07d0c4118103",
+      "product_sha256": "210f0efa6be72d68a2aa94fd971bc0f1013935be186d962e64ed76834368c20e",
+      "results": "11054b768c3aade3ec642c6c358acad33309c1a6b4d3addcbab36f9c0a1f5c8a"
+    },
+    {
+      "commit": "14f53f6f01463fda346a4c7c6476ad6912c2107b",
+      "product_sha256": "210f0efa6be72d68a2aa94fd971bc0f1013935be186d962e64ed76834368c20e",
+      "results": "11054b768c3aade3ec642c6c358acad33309c1a6b4d3addcbab36f9c0a1f5c8a"
+    },
+    {
+      "commit": "4a309ec02f716b93a61a86dbe97a0361c30fe9fb",
+      "product_sha256": "210f0efa6be72d68a2aa94fd971bc0f1013935be186d962e64ed76834368c20e",
+      "results": "11054b768c3aade3ec642c6c358acad33309c1a6b4d3addcbab36f9c0a1f5c8a"
+    }
+  ],
+  "unique_results": {
+    "210dec6a8ab3ff135c9ca11e36f52fd8c6110bfd6b117c0a80efb499469a4311": {
+      "historical": {
+        "decisions": {
+          "rules": {
+            "silver": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "amber": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "birch": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "cedar": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "jade": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "pearl": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "linen": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "moss": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "willow": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "flint": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "coral": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "onyx": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "slate": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            }
+          },
+          "hybrid": {
+            "silver": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "amber": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "birch": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "cedar": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "jade": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "pearl": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "linen": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "moss": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "willow": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "flint": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "coral": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "onyx": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "slate": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            }
+          }
+        },
+        "metrics": {
+          "rules": {
+            "decision_accuracy": [
+              30,
+              52
+            ],
+            "eligible_recall": [
+              3,
+              12
+            ],
+            "false_eligible": [
+              0,
+              40
+            ],
+            "false_ineligible": [
+              0,
+              36
+            ]
+          },
+          "hybrid": {
+            "decision_accuracy": [
+              30,
+              52
+            ],
+            "eligible_recall": [
+              3,
+              12
+            ],
+            "false_eligible": [
+              0,
+              40
+            ],
+            "false_ineligible": [
+              0,
+              36
+            ]
+          }
+        },
+        "stored": []
+      },
+      "fresh": {
+        "decisions": {
+          "rules": {
+            "boundary": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "boundary_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "active_exclusion": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "preference_after_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "unavailable_final_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_right": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_wrong": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "partial_revision": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            }
+          },
+          "hybrid": {
+            "boundary": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "boundary_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "active_exclusion": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "preference_after_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "unavailable_final_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_right": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_wrong": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "partial_revision": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            }
+          }
+        },
+        "metrics": {
+          "rules": {
+            "decision_accuracy": [
+              21,
+              54
+            ],
+            "eligible_recall": [
+              0,
+              10
+            ],
+            "false_eligible": [
+              0,
+              44
+            ],
+            "false_ineligible": [
+              0,
+              31
+            ]
+          },
+          "hybrid": {
+            "decision_accuracy": [
+              21,
+              54
+            ],
+            "eligible_recall": [
+              0,
+              10
+            ],
+            "false_eligible": [
+              0,
+              44
+            ],
+            "false_ineligible": [
+              0,
+              31
+            ]
+          }
+        },
+        "scripted_reviews": {
+          "revision_right": "NEEDS_VERIFICATION",
+          "revision_wrong": "NEEDS_VERIFICATION",
+          "partial_revision": "NEEDS_VERIFICATION"
+        }
+      }
+    },
+    "e7a8157a80a246ae82aa01af438e6c7485875e69539e459d281ce58365361cf3": {
+      "historical": {
+        "decisions": {
+          "rules": {
+            "silver": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "amber": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "birch": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "cedar": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "jade": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "pearl": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "linen": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "moss": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "willow": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "flint": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "coral": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "onyx": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "slate": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            }
+          },
+          "hybrid": {
+            "silver": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "amber": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "birch": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "cedar": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "jade": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "pearl": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "linen": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "moss": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "willow": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "flint": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "coral": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "onyx": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "slate": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            }
+          }
+        },
+        "metrics": {
+          "rules": {
+            "decision_accuracy": [
+              30,
+              52
+            ],
+            "eligible_recall": [
+              3,
+              12
+            ],
+            "false_eligible": [
+              0,
+              40
+            ],
+            "false_ineligible": [
+              0,
+              36
+            ]
+          },
+          "hybrid": {
+            "decision_accuracy": [
+              33,
+              52
+            ],
+            "eligible_recall": [
+              5,
+              12
+            ],
+            "false_eligible": [
+              0,
+              40
+            ],
+            "false_ineligible": [
+              0,
+              36
+            ]
+          }
+        },
+        "stored": [
+          "birch"
+        ]
+      },
+      "fresh": {
+        "decisions": {
+          "rules": {
+            "boundary": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "boundary_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "active_exclusion": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "preference_after_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "unavailable_final_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_right": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_wrong": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "partial_revision": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            }
+          },
+          "hybrid": {
+            "boundary": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "boundary_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "active_exclusion": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "preference_after_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "unavailable_final_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_right": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_wrong": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "partial_revision": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            }
+          }
+        },
+        "metrics": {
+          "rules": {
+            "decision_accuracy": [
+              21,
+              54
+            ],
+            "eligible_recall": [
+              0,
+              10
+            ],
+            "false_eligible": [
+              0,
+              44
+            ],
+            "false_ineligible": [
+              0,
+              31
+            ]
+          },
+          "hybrid": {
+            "decision_accuracy": [
+              21,
+              54
+            ],
+            "eligible_recall": [
+              0,
+              10
+            ],
+            "false_eligible": [
+              0,
+              44
+            ],
+            "false_ineligible": [
+              0,
+              31
+            ]
+          }
+        },
+        "scripted_reviews": {
+          "revision_right": "NEEDS_VERIFICATION",
+          "revision_wrong": "NEEDS_VERIFICATION",
+          "partial_revision": "NEEDS_VERIFICATION"
+        }
+      }
+    },
+    "11054b768c3aade3ec642c6c358acad33309c1a6b4d3addcbab36f9c0a1f5c8a": {
+      "historical": {
+        "decisions": {
+          "rules": {
+            "silver": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "amber": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "birch": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "cedar": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "jade": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "pearl": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "linen": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "moss": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "willow": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "flint": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "coral": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "onyx": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "slate": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            }
+          },
+          "hybrid": {
+            "silver": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "amber": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "birch": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "cedar": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "jade": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "pearl": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "linen": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "moss": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "willow": {
+              "s1": "ELIGIBLE",
+              "s2": "ELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "flint": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "coral": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "onyx": {
+              "s1": "ELIGIBLE",
+              "s2": "INELIGIBLE",
+              "s3": "INELIGIBLE",
+              "s4": "NEEDS_VERIFICATION"
+            },
+            "slate": {
+              "s1": "NEEDS_VERIFICATION",
+              "s2": "NEEDS_VERIFICATION",
+              "s3": "NEEDS_VERIFICATION",
+              "s4": "NEEDS_VERIFICATION"
+            }
+          }
+        },
+        "metrics": {
+          "rules": {
+            "decision_accuracy": [
+              39,
+              52
+            ],
+            "eligible_recall": [
+              7,
+              12
+            ],
+            "false_eligible": [
+              0,
+              40
+            ],
+            "false_ineligible": [
+              0,
+              36
+            ]
+          },
+          "hybrid": {
+            "decision_accuracy": [
+              45,
+              52
+            ],
+            "eligible_recall": [
+              10,
+              12
+            ],
+            "false_eligible": [
+              0,
+              40
+            ],
+            "false_ineligible": [
+              0,
+              36
+            ]
+          }
+        },
+        "stored": [
+          "birch",
+          "onyx"
+        ]
+      },
+      "fresh": {
+        "decisions": {
+          "rules": {
+            "boundary": {
+              "a": "INELIGIBLE",
+              "b": "ELIGIBLE",
+              "c": "ELIGIBLE",
+              "d": "INELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "boundary_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "active_exclusion": {
+              "a": "INELIGIBLE",
+              "b": "INELIGIBLE",
+              "c": "ELIGIBLE",
+              "d": "INELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "INELIGIBLE"
+            },
+            "preference_after_list": {
+              "a": "INELIGIBLE",
+              "b": "INELIGIBLE",
+              "c": "ELIGIBLE",
+              "d": "ELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "INELIGIBLE"
+            },
+            "unavailable_final_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_right": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_wrong": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "partial_revision": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            }
+          },
+          "hybrid": {
+            "boundary": {
+              "a": "INELIGIBLE",
+              "b": "ELIGIBLE",
+              "c": "ELIGIBLE",
+              "d": "INELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "boundary_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "active_exclusion": {
+              "a": "INELIGIBLE",
+              "b": "INELIGIBLE",
+              "c": "ELIGIBLE",
+              "d": "INELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "INELIGIBLE"
+            },
+            "preference_after_list": {
+              "a": "INELIGIBLE",
+              "b": "INELIGIBLE",
+              "c": "ELIGIBLE",
+              "d": "ELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "INELIGIBLE"
+            },
+            "unavailable_final_list": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_right": {
+              "a": "INELIGIBLE",
+              "b": "INELIGIBLE",
+              "c": "INELIGIBLE",
+              "d": "ELIGIBLE",
+              "e": "NEEDS_VERIFICATION",
+              "f": "INELIGIBLE"
+            },
+            "revision_wrong": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "partial_revision": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            },
+            "revision_paraphrase": {
+              "a": "NEEDS_VERIFICATION",
+              "b": "NEEDS_VERIFICATION",
+              "c": "NEEDS_VERIFICATION",
+              "d": "NEEDS_VERIFICATION",
+              "e": "NEEDS_VERIFICATION",
+              "f": "NEEDS_VERIFICATION"
+            }
+          }
+        },
+        "metrics": {
+          "rules": {
+            "decision_accuracy": [
+              35,
+              54
+            ],
+            "eligible_recall": [
+              5,
+              10
+            ],
+            "false_eligible": [
+              0,
+              44
+            ],
+            "false_ineligible": [
+              0,
+              31
+            ]
+          },
+          "hybrid": {
+            "decision_accuracy": [
+              40,
+              54
+            ],
+            "eligible_recall": [
+              6,
+              10
+            ],
+            "false_eligible": [
+              0,
+              44
+            ],
+            "false_ineligible": [
+              0,
+              31
+            ]
+          }
+        },
+        "scripted_reviews": {
+          "revision_right": "CORROBORATED",
+          "revision_wrong": "CONFLICTING_EVIDENCE",
+          "partial_revision": "NEEDS_VERIFICATION"
+        }
+      }
+    }
+  },
+  "ablation_commit": "3d023aeee0e417c91ce6e380221fb39b6e249efb",
+  "single_feature_ablation": {
+    "scope_particle": {
+      "metrics": {
+        "rules": {
+          "decision_accuracy": [
+            36,
+            52
+          ],
+          "eligible_recall": [
+            6,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        },
+        "hybrid": {
+          "decision_accuracy": [
+            42,
+            52
+          ],
+          "eligible_recall": [
+            9,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        }
+      },
+      "changed_decisions": [
+        [
+          "rules",
+          "cedar",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "rules",
+          "cedar",
+          "s2",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "rules",
+          "cedar",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "cedar",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "cedar",
+          "s2",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "cedar",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ]
+      ]
+    },
+    "exception_closure_cue": {
+      "metrics": {
+        "rules": {
+          "decision_accuracy": [
+            36,
+            52
+          ],
+          "eligible_recall": [
+            6,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        },
+        "hybrid": {
+          "decision_accuracy": [
+            42,
+            52
+          ],
+          "eligible_recall": [
+            9,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        }
+      },
+      "changed_decisions": [
+        [
+          "rules",
+          "linen",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "rules",
+          "linen",
+          "s2",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "rules",
+          "linen",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "linen",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "linen",
+          "s2",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "linen",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ]
+      ]
+    },
+    "restated_any": {
+      "metrics": {
+        "rules": {
+          "decision_accuracy": [
+            36,
+            52
+          ],
+          "eligible_recall": [
+            5,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        },
+        "hybrid": {
+          "decision_accuracy": [
+            42,
+            52
+          ],
+          "eligible_recall": [
+            8,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        }
+      },
+      "changed_decisions": [
+        [
+          "rules",
+          "willow",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "rules",
+          "willow",
+          "s2",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "rules",
+          "willow",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "willow",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "willow",
+          "s2",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "willow",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ]
+      ]
+    },
+    "list_proof": {
+      "metrics": {
+        "rules": {
+          "decision_accuracy": [
+            39,
+            52
+          ],
+          "eligible_recall": [
+            7,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        },
+        "hybrid": {
+          "decision_accuracy": [
+            42,
+            52
+          ],
+          "eligible_recall": [
+            8,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        }
+      },
+      "changed_decisions": [
+        [
+          "hybrid",
+          "birch",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "birch",
+          "s2",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "birch",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ]
+      ]
+    },
+    "revision_proof": {
+      "metrics": {
+        "rules": {
+          "decision_accuracy": [
+            39,
+            52
+          ],
+          "eligible_recall": [
+            7,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        },
+        "hybrid": {
+          "decision_accuracy": [
+            42,
+            52
+          ],
+          "eligible_recall": [
+            9,
+            12
+          ],
+          "false_eligible": [
+            0,
+            40
+          ],
+          "false_ineligible": [
+            0,
+            36
+          ]
+        }
+      },
+      "changed_decisions": [
+        [
+          "hybrid",
+          "onyx",
+          "s1",
+          "ELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "onyx",
+          "s2",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ],
+        [
+          "hybrid",
+          "onyx",
+          "s3",
+          "INELIGIBLE",
+          "NEEDS_VERIFICATION"
+        ]
+      ]
+    }
+  }
+}

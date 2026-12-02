@@ -1,0 +1,31 @@
+{
+  "input": "ordered pairs of fixed same-day intervals ending on a 15-minute grid",
+  "pair_count": 6084,
+  "pairs_sha256": "dde60a84eeb7b2b50ab943425fc0355178d7673ba5cc7c180921334fa8cf6e86",
+  "capacity_oracle_sha256": "da1fa09084c37cf28b7a9195390be90ae06744443f129000f97984169a7f5413",
+  "oracle_overlaps": 4082,
+  "false_overlap": 0,
+  "missed_overlap": 0,
+  "timings": {
+    "product_overlap": {
+      "runs_ms": [
+        5.222,
+        5.028,
+        5.13,
+        5.244,
+        4.984
+      ],
+      "median_ms": 5.13
+    },
+    "capacity_violation": {
+      "runs_ms": [
+        31.565,
+        31.611,
+        31.422,
+        31.096,
+        31.029
+      ],
+      "median_ms": 31.422
+    }
+  }
+}

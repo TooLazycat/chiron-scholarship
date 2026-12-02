@@ -27,6 +27,41 @@ class CollectionPagination(WorkspaceTest):
             html += f'<div class="paging"><a href="{href}">{next_number}</a></div>'
         return Page(url, html)
 
+    def test_explicit_subject_grids_reject_conflicted_rows(self):
+        headers = '<ul class="board_header"><li><div class="inner"><span>Number</span><span class="subject">Title</span></div></li></ul>'
+
+        def row(i):
+            return f'<li><div class="inner"><span>{i}</span><div class="subject"><a href="?mod=document&amp;uid={i}">공고 {i}</a></div></div></li>'
+
+        body = (
+            f'<div class="board-list">{headers}<ul class="board_body">{row(1)}{row(2)}</ul></div>'
+        )
+        page = Page(self.board, body)
+        self.assertEqual(len(independent_labels(page, self.hosts)), 2)
+        for change in [
+            body.replace("Title", "Views"),
+            body.replace('class="subject"><a', 'class="user"><a', 1),
+            body.replace("</a>", '</a><a href="/other">다른 공고</a>', 1),
+            body.replace('class="board_body"', 'class="other"'),
+            body.replace("<span>1</span>", ""),
+        ]:
+            with self.subTest(change=change), self.assertRaises(ChironError):
+                independent_labels(Page(self.board, change), self.hosts)
+
+    def test_published_page_can_drop_one_empty_post_selector_only(self):
+        first = self.page(1, (101, 102), 2)
+        for suffix, expected in (
+            ("&list_no=", self.board + "&nPage=2"),
+            ("&list_no=5", None),
+            ("&list_no=&list_no=", None),
+            ("&other_filter=", None),
+            ("&bid=", None),
+        ):
+            with self.subTest(suffix=suffix):
+                page = Page(first.url + suffix, first.html)
+                _, next_url = parse(page, self.rule, self.hosts)
+                self.assertEqual(next_url, expected)
+
     def test_follow_published_npage_and_corroborate_distinct_posts(self):
         p1 = self.page(1, (101, 102, 103), 2)
         p2 = self.page(2, (101, 104, 105), 3)
@@ -105,6 +140,47 @@ class CollectionPagination(WorkspaceTest):
             self.store, board, capture(changed), repair=True, frozen=True, mode="fixture"
         )
         self.assertEqual((reused["diagnosis"], reused["attempts"]), ("RULE_WORKING", []))
+
+    def test_scoped_start_page_uses_the_published_number_and_keeps_document_ranges(self):
+        rule = Rule(HOST, "/view", query_key="dataSid")
+        row = f"https://{HOST}/view?dataSid=940"
+        board = f"https://{HOST}/list?boardId=major&paging=ok"
+
+        def candidate(start, target, label):
+            markup = f'<a href="{row}">공지 제목</a><a href="{escape(target)}">{label}</a>'
+            return parse(Page(start, markup), rule, self.hosts)[1]
+
+        first, second = board + "&startPage=1", board + "&startPage=2"
+        self.assertEqual(candidate(first, second, "2"), second)
+        for start, target, label in (
+            (first, second, "3"),
+            (first, second, "다음"),
+            (first, board + "&startPage=3", "3"),
+            (first, second.replace("major", "other"), "2"),
+            (first, second + "&keyword=changing", "2"),
+            (first, second + "&startPage=3", "2"),
+            (first, second.replace("paging=ok", "paging=off"), "2"),
+            (
+                first.replace("startPage", "startpage"),
+                second.replace("startPage", "startpage"),
+                "2",
+            ),
+            (board + "&startPage=0", first, "1"),
+        ):
+            with self.subTest(start=start, target=target, label=label):
+                self.assertIsNone(candidate(start, target, label))
+
+        for scope, equal in (
+            ("&paging=ok&boardId=major", True),
+            ("&paging=off&boardId=major", False),
+            ("&paging=ok", False),
+            ("&paging=ok&boardId=one&boardId=two", False),
+        ):
+            with self.subTest(scope=scope):
+                identities = [
+                    post_identity(f"{row}{scope}&startPage={page}", rule) for page in (1, 2)
+                ]
+                self.assertEqual(identities[0] == identities[1], equal)
 
     def test_independent_columns_for_a_published_list_and_pinned_post(self):
         # Native browser projection of the two public Joongbu pages. Notice IDs,

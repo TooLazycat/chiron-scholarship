@@ -1,0 +1,14 @@
+{
+  "origin": "new authored Korean transfer and counterexample notices; expected decisions fixed before changing reviewer; no independent custodian materials",
+  "profiles": {"p1":{"enrollment":"enrolled","year":3,"financial_context":{"credits":{"previous_term":16}}},"p2":{"enrollment":"leave","year":1,"financial_context":{"credits":{"previous_term":6}}},"p3":{"enrollment":"graduated","year":5,"financial_context":{"credits":{"previous_term":16}}},"p4":{}},
+  "cases": [
+    {"id":"nested","html":"<h2>신청 요건</h2><p>아래를 모두 충족해야 합니다.</p><ul><li>다음 중 하나를 충족하는 학생<ol><li>3학년</li><li>4학년</li></ol></li><li>직전 학기 15학점 이상</li></ul><p>별도 지원 요건이나 제외 사항은 없습니다.</p>","expected":["ELIGIBLE","INELIGIBLE","INELIGIBLE","NEEDS_VERIFICATION"]},
+    {"id":"exclusion","text":"지원 자격: 다음 중 하나를 충족하는 학생\n• 재학생\n• 졸업생\n제외 대상: 졸업생\n추가로 적용되는 지원 요건이나 예외는 없습니다.","expected":["ELIGIBLE","INELIGIBLE","INELIGIBLE","NEEDS_VERIFICATION"]},
+    {"id":"restated","text":"신청 요건: 아래 조건 중 하나를 충족하는 학생\n1) 휴학생\n2) 졸업생\n위 두 학적 중 하나면 신청할 수 있으며 별도 조건은 없습니다.\n선발 우대: 재학생","expected":["INELIGIBLE","ELIGIBLE","ELIGIBLE","NEEDS_VERIFICATION"]},
+    {"id":"restatement_conflicts","text":"신청 요건: 아래 조건 중 하나를 충족하는 학생\n1) 휴학생\n2) 졸업생\n위 두 학적 모두 충족해야 신청할 수 있으며 별도 조건은 없습니다.","expected":["NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION"]},
+    {"id":"extra","text":"지원 자격: 아래 조건 중 하나를 충족하는 학생\n1) 휴학생\n2) 졸업생\n위 두 학적 중 하나면 신청할 수 있으며 추가 요건은 없습니다.\n다만 2학기 복학자는 지원할 수 없습니다.","expected":["NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION"]},
+    {"id":"update","text":"지원 자격(구 공고): 재학생\n최종 정정 사항: 종전 학적 요건을 폐지하고 휴학생만 허용합니다. 정정 기준은 이 공고 전체에 적용되며 추가 조건은 없습니다.","expected":["INELIGIBLE","ELIGIBLE","INELIGIBLE","NEEDS_VERIFICATION"]},
+    {"id":"partial_update","text":"지원 자격(구 공고): 재학생\n최종 정정 사항: 종전 학적 요건을 폐지하고 휴학생만 허용합니다. 이 변경은 예비 선발에만 적용됩니다.","expected":["NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION"]},
+    {"id":"cross_program","html":"<h2>전형별 자격</h2><table><tr><th>전형</th><th>학적</th></tr><tr><td>동계</td><td>졸업생</td></tr><tr><td>하계</td><td>재학생</td></tr></table>","expected":["NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION","NEEDS_VERIFICATION"]}
+  ]
+}

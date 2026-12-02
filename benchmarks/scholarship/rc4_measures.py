@@ -1,6 +1,7 @@
 """Additional RC4 measures. Preserve the original evaluator and its historical scores."""
 
 import base64
+import inspect
 import json
 import sys
 from collections import Counter, defaultdict
@@ -40,10 +41,18 @@ def predicate_counts(node, negated=False):
     return Counter({("invalid", None): 1})
 
 
-def document_lines(case, predicted_url):
+def document_lines(case, predicted_url, product=None):
     """Materialize only the enclosing source for the proposed excerpt. No network or file URLs."""
-    if str(evaluate.ROOT / "src") not in sys.path:
-        sys.path.insert(0, str(evaluate.ROOT / "src"))
+    src = str((product or evaluate.ROOT).resolve() / "src")
+    module = sys.modules.get("chiron")
+    if (
+        product is not None
+        and module is not None
+        and str(product.resolve() / "src/chiron") not in module.__path__
+    ):
+        raise ValueError("Use a fresh process for the frozen source parser")
+    if sys.path[:1] != [src]:
+        sys.path.insert(0, src)
     from chiron.collectors.attachments import parse_attachment
     from chiron.collectors.extraction import _Reader
     from chiron.core import ChironError
@@ -53,7 +62,14 @@ def document_lines(case, predicted_url):
         if mime == "text/plain":
             return [(f"text line {i}", t) for i, t in enumerate(case["body"].splitlines(), 1)]
         if mime in ("text/html", "application/xhtml+xml"):
-            reader = _Reader(None, case["title"])
+            # Public synthetic URLs in this benchmark are owned by their fixture publisher.
+            # The v0.3.1 reader predates the ownership parameter.
+            kwargs = (
+                {"publisher_owned": True}
+                if "publisher_owned" in inspect.signature(_Reader).parameters
+                else {}
+            )
+            reader = _Reader(None, case["title"], **kwargs)
             reader.feed(case["body"])
             reader.finish()
             return [(line.locator, line.text) for _, line in reader.lines]
@@ -74,7 +90,7 @@ def typed(value):
     return json.dumps(metrics.canonical(value, "required_rule"), sort_keys=True)
 
 
-def score(prediction, data, gold):
+def score(prediction, data, gold, product=None):
     cases = {case["id"]: case for case in data["cases"]}
     hits = Counter()
     confusion = defaultdict(Counter)
@@ -95,7 +111,7 @@ def score(prediction, data, gold):
                 if value is None:
                     continue
                 hits["excerpt_returned"] += 1
-                lines = document_lines(case, got.get("url"))
+                lines = document_lines(case, got.get("url"), product)
                 literal = (
                     isinstance(value, str)
                     and bool(value.strip())

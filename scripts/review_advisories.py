@@ -62,14 +62,14 @@ def inventory():
     return sorted(pins)
 
 
-def check(directory, revision):
+def check(directory, revision, extra_pins=()):
     import yaml
     from packaging.version import Version
 
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("Use a full advisory database revision")
     reviewed = []
-    for name, version in inventory():
+    for name, version in sorted(set(inventory()).union(extra_pins)):
         folder = directory / "vulns" / name
         files = sorted(folder.glob("*.yaml"))
         results = {}
@@ -107,12 +107,24 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--include-probes", action="store_true", help="Include the pinned M16 probes"
+    )
     options = parser.parse_args()
     revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=options.database, text=True
     ).strip()
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=options.database):
         parser.error("Expected a clean advisory database checkout")
-    report = check(options.database, revision)
+    extra = []
+    if options.include_probes:
+        import sys
+
+        sys.path.insert(0, str(ROOT / "src"))
+        from chiron.skill_evaluation import PINS
+
+        extra = [(name, pin[1]) for name, pin in PINS.items()]
+    report = check(options.database, revision, extra)
+    report["includes_pinned_probe_inventory"] = options.include_probes
     options.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     raise SystemExit(int(any(k in report["range_results"] for k in ("AFFECTED", "UNRESOLVED"))))

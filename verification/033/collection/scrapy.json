@@ -1,0 +1,38 @@
+{
+  "distribution": {
+    "status": "LOCALLY_VERIFIED",
+    "version": "2.20.0",
+    "recorded_bytes": 1421582,
+    "hashed_files": 219,
+    "file_manifest_sha256": "c8640e1cd1b953bc070307753283a2819ec2e2a3b2d22b281dd7a4bab68cf6e5"
+  },
+  "python": "3.12.16",
+  "kind": "operator-supplied CSS, connector HTML replay",
+  "selector": ".board_body > li > .inner > .subject > a",
+  "scores": {
+    "board": {
+      "exact": 10,
+      "returned": 10,
+      "expected": 10,
+      "median_ms": 0.866
+    },
+    "scholarship2": {
+      "exact": 10,
+      "returned": 10,
+      "expected": 10,
+      "median_ms": 0.874
+    },
+    "notice": {
+      "exact": 18,
+      "returned": 18,
+      "expected": 18,
+      "median_ms": 1.106
+    },
+    "notice2": {
+      "exact": 18,
+      "returned": 18,
+      "expected": 18,
+      "median_ms": 1.084
+    }
+  }
+}

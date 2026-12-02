@@ -1,0 +1,44 @@
+{
+  "fixture": "Separate synthetic accounts, disposable databases, no network",
+  "python": "3.14.7",
+  "sha256": {
+    "applications.py": "8bbd79cd7f87e3a33458a55dd2a6fe156baaece1984257a6bbbdf5cc06aff995",
+    "career_memory.py": "db0128681e31cc78979cd92ea29b7847c261ea1d5f2556e9d28c8928bcb6eb2a",
+    "test_draft_evidence_lifecycle.py": "33f9dee3312fd72b29581423df1e6e4dce8c95b046ce5553e1a595139c4cd234"
+  },
+  "scenarios": 8,
+  "passed": 1,
+  "observations": {
+    "CareerDocumentAnchorTests.test_available_fields_point_to_historical_document_after_source_revision": {
+      "passed": false,
+      "observed": "KeyError: 'source_document'"
+    },
+    "CareerDocumentAnchorTests.test_manual_changes_remove_only_unsupported_spans_and_foreign_reference_is_opaque": {
+      "passed": false,
+      "observed": "KeyError: 'source_span'"
+    },
+    "DraftEvidenceLifecycleTests.test_current_approval_survives_unrelated_profile_and_other_account_changes": {
+      "passed": false,
+      "observed": "KeyError: 'evidence_review'"
+    },
+    "DraftEvidenceLifecycleTests.test_deleting_experience_removes_its_drafts_and_preserves_other_owner": {
+      "passed": true
+    },
+    "DraftEvidenceLifecycleTests.test_edit_marks_previous_approval_and_identifies_each_stale_claim": {
+      "passed": false,
+      "observed": "AssertionError: 'approved' != 'needs_review'"
+    },
+    "DraftEvidenceLifecycleTests.test_legacy_claims_resolve_embedded_revision": {
+      "passed": false,
+      "observed": "AssertionError: 'approved' != 'needs_review'"
+    },
+    "DraftEvidenceLifecycleTests.test_multi_experience_review_only_marks_claims_from_revised_source": {
+      "passed": false,
+      "observed": "KeyError: 'evidence_review'"
+    },
+    "DraftEvidenceLifecycleTests.test_withdrawal_has_its_own_reason_and_reconfirmation_needs_a_new_draft": {
+      "passed": false,
+      "observed": "AssertionError: 'approved' != 'needs_review'"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "panel_sha256": "f2d2ce06c65b8cf88fd8fed2c2d3899c9bcdd7322fdfc6d38dc7979a47c4fa28",
+  "service_evaluator_sha256": "f0e74e8fc8e0acda3c90cbc996d6a492d566d030d235262fedf68e92789aef39",
+  "applications_sha256": "c521779d3d6a9b8a10a53cc402be7548da4f24885f80f68b7994e7d8515cf471",
+  "panels": {
+    "reported_controls": {
+      "cases": [
+        {
+          "selected": [
+            null,
+            null
+          ],
+          "correct": [
+            false,
+            false
+          ],
+          "distinct": 0
+        },
+        {
+          "selected": [
+            null,
+            null
+          ],
+          "correct": [
+            false,
+            false
+          ],
+          "distinct": 0
+        }
+      ],
+      "correct_questions": 0,
+      "total_questions": 4,
+      "correct_forms": 0,
+      "negative_questions": 0,
+      "negative_with_assignment": 0
+    },
+    "additional_controls": {
+      "cases": [
+        {
+          "selected": [
+            null,
+            null
+          ],
+          "correct": [
+            false,
+            false
+          ],
+          "distinct": 0
+        },
+        {
+          "selected": [
+            null,
+            null
+          ],
+          "correct": [
+            false,
+            false
+          ],
+          "distinct": 0
+        },
+        {
+          "selected": [
+            null,
+            "음향"
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "distinct": 1
+        },
+        {
+          "selected": [
+            null,
+            "음향"
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "distinct": 1
+        },
+        {
+          "selected": [
+            null,
+            "음향"
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "distinct": 1
+        }
+      ],
+      "correct_questions": 6,
+      "total_questions": 10,
+      "correct_forms": 3,
+      "negative_questions": 3,
+      "negative_with_assignment": 0
+    }
+  }
+}

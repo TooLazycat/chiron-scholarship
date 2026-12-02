@@ -1,0 +1,11 @@
+{
+  "head": "e30de5397edc4e880916cae0d1213fd9db4a34a2",
+  "paths": 1098,
+  "unique_blobs": 1085,
+  "prohibited_paths": 0,
+  "matched_secret_patterns": 0,
+  "sqlite_blobs": 0,
+  "matched_custodian_gold": 0,
+  "strict_fsck": true,
+  "scope": "tracked HEAD and repository-defined patterns; no credential values logged"
+}

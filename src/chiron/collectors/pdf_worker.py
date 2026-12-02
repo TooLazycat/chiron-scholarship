@@ -243,7 +243,7 @@ def _read(data: bytes):
             return {"error": "ATTACHMENT_UNSUPPORTED"}
 
 
-def main():
+def main(*, review_package=False):
     try:
         _limits()
     except (OSError, AttributeError, ValueError):
@@ -254,6 +254,13 @@ def main():
     if not data.startswith(b"%PDF-"):
         return {"error": "ATTACHMENT_INVALID"}
     try:
+        if review_package:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from chiron.skill_artifacts import reviewed_import
+
+            _, error = reviewed_import(PDF_PACKAGE)
+            if error:
+                return {"error": error}
         return _read(data)
     except MemoryError:
         return {"error": "ATTACHMENT_LIMIT"}
@@ -265,7 +272,11 @@ def main():
 
 
 if __name__ == "__main__":
-    output = json.dumps(main(), ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    output = json.dumps(
+        main(review_package=sys.argv[1:] == ["--review-package"]),
+        ensure_ascii=True,
+        separators=(",", ":"),
+    ).encode("ascii")
     sys.stdout.buffer.write(
         output if len(output) <= MAX_OUTPUT else b'{"error":"ATTACHMENT_LIMIT"}'
     )

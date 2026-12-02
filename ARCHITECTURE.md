@@ -1,8 +1,20 @@
-# PROJECT CHIRON v0.3.2rc1 개발 아키텍처
+# PROJECT CHIRON v0.3.3 개발 아키텍처
+
+## v0.3.3 실행 경로
+
+수집기는 공식 게시판의 다음 페이지와 상세 글 식별자를 검증한다. 복구한 규칙으로 같은 글을 다시 읽었을 때 이전에 확인한 마감 근거가 모두 사라지면, 활성화 이력을 확인해 종전 규칙을 복원하고 작업을 보류한다. 군산대 전기공학과의 번호형 목록에서는 이동 경로를 검증했다. 홈페이지 메뉴에서 들어간 목록은 다음 페이지의 문맥을 확인할 수 없어 자동 등록을 멈췄다. [수집과 복구](docs/modules/collection-engine.md)
+
+경량 검색은 고정 참조 문맥을 재사용한다. BGE-M3를 선택적으로 쓰는 방식은 비교 실험에서 평가했다. 개인 서비스는 문항이 주제를 명시하면 지원자에게 확인된 경험에서 해당 주제를 찾고, 별도의 근거로 개인 성과와 팀 성과를 구분한다. 한글 명사로 시작하는 일부 문형에만 주제 확인을 적용한다. [검색 실험](verification/033/retrieval/followup/README.md), [지원서 문항의 근거 범위](verification/033/career/topic-grounding/README.md)
+
+M16은 권고 개정과 운영자의 재심사 기록을 대조해 이전 평가를 재사용할지 결정한다. M17은 알고리즘별로 같은 입력에서 나온 관측 쌍을 대조하고, 회귀 검사 모드에서 오답으로 바뀐 사례나 사라진 관측이 있으면 실패를 반환한다. [후보 재심사](verification/033/technology/review-cycle.md), [회귀 검사](verification/033/continuous/regression/README.md), [구조도](docs/architecture/system.svg)
 
 CHIRON은 공고와 개인 기록을 사용자 컴퓨터의 서로 다른 SQLite 파일에 보관합니다. 같은 OS 사용자가 Codex에서 경험을 등록하고 다른 승인된 AI 클라이언트에서 그 기록을 읽을 수 있습니다. 각 클라이언트가 실행하는 MCP 서버 프로세스는 달라도 서비스 코드와 데이터 경로는 같습니다. 기록의 기준 원본은 로컬 SQLite입니다. [공용 저장소 ADR](docs/decisions/0005-shared-local-memory.md), [파일 형식과 인수인계](docs/LOCAL-MEMORY.md)
 
 로컬 빌더 어댑터는 공개 조회 7개만 제공하며 MCP와 같은 서비스 함수를 사용합니다. 수집, 문서 해석, 추천과 외부 라이브러리의 비교 시험에는 공개 원문이나 합성 입력을 제공합니다. 개인 자료는 클라이언트 권한을 확인한 서비스에서 읽습니다. [빌더 호출 계약](docs/BUILDER.md), [기술별 실험](verification/prebuilder-oss/README.md)
+
+## 이번 개발판에서 달라진 경계
+
+공개 JSON 어댑터와 MCP가 같은 입력 스키마를 검사한다. 지원서 조회 시점에는 승인 당시의 경험 버전을 현재 메모리와 대조한다. 수집 실패는 공개 DB의 평가 대기열에 남고, 운영자가 `skill-monitor`를 실행하면 검토한 후보와 고정 표본을 비교한다. 평가 기록과 운영 승인 상태를 따로 저장한다. [빌더 검증](docs/BUILDER.md), [개인 근거](docs/modules/personal-intelligence-algorithms.md), [후보 레지스트리](SKILL_REGISTRY.md)
 
 ## 공개 공고에서 개인의 지원 판단까지
 

@@ -1,11 +1,19 @@
 """Compare simultaneous application and award rules in a user-selected shortlist."""
 
 import re
+from datetime import date, datetime
 from itertools import combinations
 
-from .core import EvidenceStatus
+from .core import KST, EvidenceStatus
+from .portfolio_schedule import attendance_terms, compare_attendance
 
 _LIMIT = 5
+_WINDOW_EVIDENCE = {
+    "published_window": ("starts_at", "deadline_at"),
+    "expired": ("deadline_at",),
+    "not_open_yet": ("starts_at",),
+    "closed": ("opportunity_status",),
+}
 _STAGES = {"applications": "joint_application_policy", "awards": "joint_award_policy"}
 _STAGE_WORDS = {"applications": r"(?:신청|지원)", "awards": r"(?:수혜|수령|지급)"}
 _ALLOW = r"(?:가능|허용|제한\s*없음)"
@@ -100,6 +108,51 @@ def split_award_evidence(opportunity):
     return (status, policy["evidence"]) if status else None
 
 
+def _fixed_payment_day(opportunity, attendance):
+    fields = opportunity["evidence"]
+    if any(name.startswith("application_scope_") for name in fields):
+        return None
+    field = fields.get("payment_date", {})
+    deadline = fields.get("deadline_at", {})
+    if not (_same_document(opportunity, field) and _same_document(opportunity, deadline)):
+        return None
+    if field.get("precision") != "date":
+        return None
+    match = re.fullmatch(
+        r"(?:지급|입금)\s*(?:일자|일)\s*[:：]\s*(\d{4})[-.](\d{1,2})[-.](\d{1,2})",
+        field["quote"].strip(),
+    )
+    if not match:
+        return None
+    try:
+        day = date(*map(int, match.groups()))
+        for interval in attendance["intervals"]:
+            if interval["role"] == "interview":
+                finishes = datetime.fromisoformat(interval["end"]).astimezone(KST).date()
+                if day < finishes:
+                    return None
+        milestones = [deadline]
+        if result := fields.get("result_at"):
+            if not _same_document(opportunity, result):
+                return None
+            milestones.append(result)
+        for milestone in milestones:
+            if milestone.get("precision") == "date":
+                starts = date.fromisoformat(milestone.get("value"))
+            elif milestone.get("precision") == "datetime":
+                moment = datetime.fromisoformat(milestone.get("value"))
+                if moment.tzinfo is None:
+                    return None
+                starts = moment.astimezone(KST).date()
+            else:
+                return None
+            if day < starts:
+                return None
+    except (TypeError, ValueError):
+        return None
+    return day.isoformat() if day.isoformat() == field.get("value") else None
+
+
 def portfolio_member(opportunity, assessment):
     fields = opportunity["evidence"]
     purpose = fields.get("support_purpose", {})
@@ -134,18 +187,48 @@ def portfolio_member(opportunity, assessment):
         ):
             decision = "NEEDS_VERIFICATION"
     window = assessment["window"]
-    if window == "published_window" and not all(
-        _same_document(opportunity, fields.get(name, {})) for name in ("starts_at", "deadline_at")
+    if any(
+        not _same_document(opportunity, fields.get(name, {}))
+        for name in _WINDOW_EVIDENCE.get(window, ())
     ):
         window = "not_confirmed"
+    kind = financial["kind"]
+    award_scheme = kind in {"grant", "scholarship"} or (
+        kind == "work"
+        and any(
+            _same_document(opportunity, fields.get(key, {}))
+            and re.search(r"근로\s*장학(?:금|생)?", fields[key].get("value") or "")
+            for key in ("title", "funding_type")
+        )
+    )
+    attendance = attendance_terms(fields, lambda field: _same_document(opportunity, field))
     return {
         "id": opportunity["id"],
         "eligibility": decision,
         "window": window,
-        "kind": financial["kind"],
+        "kind": kind,
+        "award_scheme": award_scheme,
+        "published_terms": {
+            name: fields[name]
+            for name in (
+                "deadline_at",
+                "result_at",
+                "support_amount",
+                "payment_date",
+                "first_payday",
+                "payment_cycle",
+                "work_hours",
+                "hourly_wage",
+                "compensation",
+                "repayment_conditions",
+            )
+            if _same_document(opportunity, fields.get(name, {}))
+        },
+        "attendance": attendance,
         "purpose": exact_purpose,
         "purpose_evidence": purpose if exact_purpose else None,
         "one_off_amount_krw": nominal,
+        "fixed_payment_day": _fixed_payment_day(opportunity, attendance),
         "amount_evidence": amount_fact if nominal is not None else None,
         **{stage: _policy(opportunity, stage) for stage in _STAGES},
     }
@@ -178,29 +261,97 @@ def _joint_status(members, stage, award_history):
     return "needs_verification" if unknown else "compatible"
 
 
+def _combination_rules(subset, history):
+    awards = tuple(item for item in subset if item["award_scheme"])
+    if len(awards) == len(subset):
+        return _joint_status(awards, "applications", history), _joint_status(
+            awards, "awards", history
+        )
+    # An award's duplicate-application clause may only govern other award schemes.
+    blocked = any(
+        item["eligibility"] == "INELIGIBLE"
+        or item["window"] in {"expired", "closed", "not_open_yet"}
+        for item in subset
+    ) or (len(awards) > 1 and _joint_status(awards, "applications", history) == "incompatible")
+    application = "incompatible" if blocked else "needs_verification"
+    if any(item["kind"] == "internship" for item in subset):
+        receipt = "not_applicable"
+    elif len(awards) > 1 and _joint_status(awards, "awards", history) == "incompatible":
+        receipt = "incompatible"
+    else:
+        receipt = "needs_verification"
+    return application, receipt
+
+
+def _living_award_maxima(members, rows, history):
+    # Dates and amounts refer to award terms. Actual selection and receipt remain conditional.
+    dated = {
+        item["id"]: item
+        for item in members
+        if history == []
+        and item["eligibility"] == "ELIGIBLE"
+        and item["window"] == "published_window"
+        and item["purpose"] == "living"
+        and item["fixed_payment_day"]
+        and item["one_off_amount_krw"] is not None
+        and item["one_off_amount_krw"] > 0
+        and compare_attendance([item])["status"] == "no_overlap_in_published_intervals"
+    }
+    groups = [[key] for key in dated]
+    groups.extend(
+        row["ids"]
+        for row in rows
+        if all(key in dated for key in row["ids"])
+        and row["simultaneous_applications"]
+        == row["simultaneous_awards_if_selected"]
+        == "compatible"
+        and row["attendance"]["status"] == "no_overlap_in_published_intervals"
+    )
+    timeline = []
+    for day in sorted({item["fixed_payment_day"] for item in dated.values()}):
+        maximum, ties = 0, []
+        for group in groups:
+            if any(dated[key]["fixed_payment_day"] > day for key in group):
+                continue
+            total = sum(dated[key]["one_off_amount_krw"] for key in group)
+            if total > maximum:
+                maximum, ties = total, [group]
+            elif total == maximum:
+                ties.append(group)
+        timeline.append({"by_kst_date": day, "conditional_amount_krw": maximum, "options": ties})
+    return timeline
+
+
 def compare_portfolios(members, requested, profile):
     if members.keys() != requested:
-        raise ValueError("Each compare_ids entry must identify a stored financial opportunity")
-    eligible_types = {"scholarship", "grant"}
+        raise ValueError(
+            "Each compare_ids entry must identify a stored funding or internship opportunity"
+        )
+    eligible_types = {"scholarship", "grant", "work", "internship"}
     if any(item["kind"] not in eligible_types for item in members.values()):
-        raise ValueError("Choose classified scholarships or grants for a portfolio")
+        raise ValueError(
+            "Choose classified scholarships, grants, student work or internships for a portfolio"
+        )
     history = profile.get("financial_context", {}).get("prior_awards")
     rows = []
     ordered = sorted(members.values(), key=lambda item: item["id"])
     for size in range(2, len(ordered) + 1):
         for subset in combinations(ordered, size):
-            applications = _joint_status(subset, "applications", history)
-            awards = _joint_status(subset, "awards", history)
+            applications, awards = _combination_rules(subset, history)
+            attendance = compare_attendance(subset)
             amounts = [item["one_off_amount_krw"] for item in subset]
             nominal = None
-            if applications == awards == "compatible" and all(
-                amount is not None for amount in amounts
+            if (
+                applications == awards == "compatible"
+                and attendance["status"] != "overlap"
+                and all(amount is not None for amount in amounts)
             ):
                 nominal = sum(amounts)
             rows.append(
                 {
                     "ids": [item["id"] for item in subset],
                     "simultaneous_applications": applications,
+                    "attendance": attendance,
                     "simultaneous_awards_if_selected": awards,
                     "stated_one_off_total_krw_if_all_awarded": nominal,
                 }
@@ -210,4 +361,5 @@ def compare_portfolios(members, requested, profile):
         "existing_award_terms_need_review": history != [],
         "members": ordered,
         "combinations": rows,
+        "conditional_living_award_maxima": _living_award_maxima(ordered, rows, history),
     }

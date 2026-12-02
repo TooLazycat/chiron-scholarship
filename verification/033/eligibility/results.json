@@ -1,0 +1,1499 @@
+{
+  "baseline_commit": "951d887eadee9b90a6a8ff8401e2c6f641de1a65",
+  "candidate_parent_at_measurement": "11160782126cdbe2446927a793a9f4df5070458e",
+  "candidate_source_files_sha256": {
+    "collectors/extraction.py": "bf901da6da764213fc4d4f59ca159bbcc84130e9fd33bc9e8890f853d4213ffd",
+    "compositional_requirements.py": "3173d4829af7dc4482d01872e6b0f96365725256bbca4465ad9d07ff8980be06",
+    "completeness.py": "9cda3feffc14b19b60d3a8454492cfbc481a6b083222b846be4347f22f8a734d",
+    "hybrid_extraction.py": "f3969bdb09e14c28800abf0acbaff1f63f575b068fc5982cc6e8f655e2cc962e",
+    "matching.py": "28bef21ea1de9aebc1a26880e9a6e68cde2b9fa782774cc616a64b74f8532c8f",
+    "opportunities.py": "ad91d271139acfeb85ddcfa15946df549d9d6c4fa04df812ff477ebcbc20c4a6",
+    "proposal_scope.py": "314e00f5f03d2b1b9f96f6466deda0644c0563763575fea8e44139a7b0c0cc01",
+    "reviewed_nodes.py": "aa068f49a0c12494284d38cbc81d56722adcfd5b57332af2ef722520b004aa50"
+  },
+  "files_sha256": {
+    "development.inputs.json": "4aef4e1e9a4a67704bb2212e6592466b9ea36c4f38b8d58ed502285ad0f5cbad",
+    "development.gold.json": "2fdd242583482136d5bfe1039fd88d3c0504b51ac96cc8603f4ea027c649d531",
+    "structure.gold.json": "24699a145e6e1dcb281dd855b5d9d16e5c9bd7a04b496cb90b2fb8c93a4f215d",
+    "proposals.json": "f9261b4a3f30b6bcafdc9f46122216767cc1c0e2c664eaf680901b0eae9849c1",
+    "neutral.response.json": "72e222a90919d5adfb6c6e5238e40180a3658abc212b734bf9f19ac50bdfc678",
+    "transfer.json": "45af5d3b5b68bb670883d5c22d1019a43d24485d054d504b9c30299ae725c97f",
+    "rc6_study.py": "f116f090cdc9b7f9deb2efcecd447b8a4401ae1a5ad7c2687005854fd53a59ce",
+    "rc4_measures.py": "6012746f38c603f181477d16d45e8ea3f6976d0f3ce3d025a57de529677ad75c",
+    "evaluate.py": "d404e4414d2a7490c5db8d7e50d24a86107fa6a7612eb030cc62fc1b3ee0cd07"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64"
+  },
+  "development_execution": "Archived exact task hash bound proposals. No live model calls.",
+  "transfer_execution": "New developer-authored synthetic data frozen before implementation; two scripted correction proposals. No model output.",
+  "measurement": "One sequential isolated process per arm; whole benchmark peak RSS and wall time include fixture creation, scoring and database IO.",
+  "arms": {
+    "A": {
+      "method": "v0.3.2 deterministic rules",
+      "development": {
+        "decision_accuracy": {
+          "numerator": 30,
+          "denominator": 52,
+          "value": 0.5769230769230769
+        },
+        "eligible_recall": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "false_eligible": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "false_ineligible": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "resolvable_deferral": {
+          "numerator": 22,
+          "denominator": 28,
+          "value": 0.7857142857142857
+        },
+        "closed_accuracy": {
+          "numerator": 7,
+          "denominator": 13,
+          "value": 0.5384615384615384
+        },
+        "tree_accuracy": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "logical_scope_accuracy": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "leaf_precision": {
+          "numerator": 4,
+          "denominator": 11,
+          "value": 0.36363636363636365
+        },
+        "leaf_recall": {
+          "numerator": 4,
+          "denominator": 17,
+          "value": 0.23529411764705882
+        },
+        "node_location_precision": {
+          "numerator": 13,
+          "denominator": 15,
+          "value": 0.8666666666666667
+        },
+        "node_location_recall": {
+          "numerator": 13,
+          "denominator": 24,
+          "value": 0.5416666666666666
+        },
+        "requests_per_notice": {
+          "numerator": 4,
+          "denominator": 13,
+          "value": 0.3076923076923077
+        },
+        "requests_for_absent_external_material": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      },
+      "development_errors": [
+        {
+          "case": "birch",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "birch",
+          "profile": "s2",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "birch",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s2",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "onyx",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "onyx",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "onyx",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "slate",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        }
+      ],
+      "transfer": {
+        "counts": {
+          "decisions": 32,
+          "right": 20,
+          "eligible": 5,
+          "eligible_right": 0,
+          "ineligible": 7,
+          "wrong_ELIGIBLE": 0,
+          "wrong_INELIGIBLE": 0
+        },
+        "decisions": {
+          "nested": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "exclusion": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restated": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restatement_conflicts": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "extra": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "partial_update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "cross_program": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          }
+        },
+        "separate_open_scope_probe": [
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          },
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          }
+        ]
+      },
+      "constraint_probes": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "sqlite_integer_oracle": {
+        "correct": 144,
+        "pairs": 288,
+        "credit_values_per_pair": 502,
+        "sqlite_version": "3.50.4"
+      },
+      "captured_task_hashes_enforced": true,
+      "model_calls": 0,
+      "elapsed_seconds": 0.1867,
+      "peak_rss_bytes": 40189952
+    },
+    "B": {
+      "method": "v0.3.2 recorded proposal reviewer",
+      "development": {
+        "decision_accuracy": {
+          "numerator": 33,
+          "denominator": 52,
+          "value": 0.6346153846153846
+        },
+        "eligible_recall": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "false_eligible": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "false_ineligible": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "resolvable_deferral": {
+          "numerator": 19,
+          "denominator": 28,
+          "value": 0.6785714285714286
+        },
+        "closed_accuracy": {
+          "numerator": 8,
+          "denominator": 13,
+          "value": 0.6153846153846154
+        },
+        "tree_accuracy": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "logical_scope_accuracy": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "leaf_precision": {
+          "numerator": 6,
+          "denominator": 12,
+          "value": 0.5
+        },
+        "leaf_recall": {
+          "numerator": 6,
+          "denominator": 17,
+          "value": 0.35294117647058826
+        },
+        "node_location_precision": {
+          "numerator": 13,
+          "denominator": 15,
+          "value": 0.8666666666666667
+        },
+        "node_location_recall": {
+          "numerator": 13,
+          "denominator": 24,
+          "value": 0.5416666666666666
+        },
+        "requests_per_notice": {
+          "numerator": 3,
+          "denominator": 13,
+          "value": 0.23076923076923078
+        },
+        "requests_for_absent_external_material": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      },
+      "development_errors": [
+        {
+          "case": "cedar",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s2",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "onyx",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "onyx",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "onyx",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "slate",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        }
+      ],
+      "transfer": {
+        "counts": {
+          "decisions": 32,
+          "right": 20,
+          "eligible": 5,
+          "eligible_right": 0,
+          "ineligible": 7,
+          "wrong_ELIGIBLE": 0,
+          "wrong_INELIGIBLE": 0
+        },
+        "decisions": {
+          "nested": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "exclusion": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restated": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restatement_conflicts": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "extra": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "partial_update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "cross_program": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          }
+        },
+        "separate_open_scope_probe": [
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          },
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          }
+        ]
+      },
+      "constraint_probes": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "sqlite_integer_oracle": {
+        "correct": 144,
+        "pairs": 288,
+        "credit_values_per_pair": 502,
+        "sqlite_version": "3.50.4"
+      },
+      "captured_task_hashes_enforced": true,
+      "model_calls": 0,
+      "elapsed_seconds": 0.1638,
+      "peak_rss_bytes": 40271872
+    },
+    "C": {
+      "method": "B plus independently verified notice-wide replacement",
+      "development": {
+        "decision_accuracy": {
+          "numerator": 36,
+          "denominator": 52,
+          "value": 0.6923076923076923
+        },
+        "eligible_recall": {
+          "numerator": 6,
+          "denominator": 12,
+          "value": 0.5
+        },
+        "false_eligible": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "false_ineligible": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "resolvable_deferral": {
+          "numerator": 16,
+          "denominator": 28,
+          "value": 0.5714285714285714
+        },
+        "closed_accuracy": {
+          "numerator": 9,
+          "denominator": 13,
+          "value": 0.6923076923076923
+        },
+        "tree_accuracy": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "logical_scope_accuracy": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "leaf_precision": {
+          "numerator": 7,
+          "denominator": 12,
+          "value": 0.5833333333333334
+        },
+        "leaf_recall": {
+          "numerator": 7,
+          "denominator": 17,
+          "value": 0.4117647058823529
+        },
+        "node_location_precision": {
+          "numerator": 13,
+          "denominator": 15,
+          "value": 0.8666666666666667
+        },
+        "node_location_recall": {
+          "numerator": 13,
+          "denominator": 24,
+          "value": 0.5416666666666666
+        },
+        "requests_per_notice": {
+          "numerator": 2,
+          "denominator": 13,
+          "value": 0.15384615384615385
+        },
+        "requests_for_absent_external_material": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      },
+      "development_errors": [
+        {
+          "case": "cedar",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "cedar",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "linen",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s2",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "willow",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "slate",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        }
+      ],
+      "transfer": {
+        "counts": {
+          "decisions": 32,
+          "right": 23,
+          "eligible": 5,
+          "eligible_right": 1,
+          "ineligible": 7,
+          "wrong_ELIGIBLE": 0,
+          "wrong_INELIGIBLE": 0
+        },
+        "decisions": {
+          "nested": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "exclusion": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restated": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restatement_conflicts": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "extra": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "update": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "partial_update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "cross_program": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          }
+        },
+        "separate_open_scope_probe": [
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          },
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          }
+        ]
+      },
+      "constraint_probes": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "sqlite_integer_oracle": {
+        "correct": 144,
+        "pairs": 288,
+        "credit_values_per_pair": 502,
+        "sqlite_version": "3.50.4"
+      },
+      "captured_task_hashes_enforced": true,
+      "model_calls": 0,
+      "elapsed_seconds": 0.1795,
+      "peak_rss_bytes": 40468480
+    },
+    "D": {
+      "method": "C plus document structure, exclusion and closure verification",
+      "development": {
+        "decision_accuracy": {
+          "numerator": 45,
+          "denominator": 52,
+          "value": 0.8653846153846154
+        },
+        "eligible_recall": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "false_eligible": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "false_ineligible": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "resolvable_deferral": {
+          "numerator": 7,
+          "denominator": 28,
+          "value": 0.25
+        },
+        "closed_accuracy": {
+          "numerator": 12,
+          "denominator": 13,
+          "value": 0.9230769230769231
+        },
+        "tree_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "logical_scope_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "leaf_precision": {
+          "numerator": 15,
+          "denominator": 16,
+          "value": 0.9375
+        },
+        "leaf_recall": {
+          "numerator": 15,
+          "denominator": 17,
+          "value": 0.8823529411764706
+        },
+        "node_location_precision": {
+          "numerator": 18,
+          "denominator": 20,
+          "value": 0.9
+        },
+        "node_location_recall": {
+          "numerator": 18,
+          "denominator": 24,
+          "value": 0.75
+        },
+        "requests_per_notice": {
+          "numerator": 2,
+          "denominator": 13,
+          "value": 0.15384615384615385
+        },
+        "requests_for_absent_external_material": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      },
+      "development_errors": [
+        {
+          "case": "moss",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "slate",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        }
+      ],
+      "transfer": {
+        "counts": {
+          "decisions": 32,
+          "right": 32,
+          "eligible": 5,
+          "eligible_right": 5,
+          "ineligible": 7,
+          "wrong_ELIGIBLE": 0,
+          "wrong_INELIGIBLE": 0
+        },
+        "decisions": {
+          "nested": {
+            "p1": "ELIGIBLE",
+            "p2": "INELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "exclusion": {
+            "p1": "ELIGIBLE",
+            "p2": "INELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restated": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "ELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restatement_conflicts": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "extra": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "update": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "partial_update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "cross_program": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          }
+        },
+        "separate_open_scope_probe": [
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          },
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          }
+        ]
+      },
+      "constraint_probes": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "sqlite_integer_oracle": {
+        "correct": 144,
+        "pairs": 288,
+        "credit_values_per_pair": 502,
+        "sqlite_version": "3.50.4"
+      },
+      "captured_task_hashes_enforced": true,
+      "model_calls": 0,
+      "elapsed_seconds": 0.1685,
+      "peak_rss_bytes": 40271872
+    },
+    "E": {
+      "method": "D plus discrete integer constraint equivalence",
+      "development": {
+        "decision_accuracy": {
+          "numerator": 45,
+          "denominator": 52,
+          "value": 0.8653846153846154
+        },
+        "eligible_recall": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "false_eligible": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "false_ineligible": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "resolvable_deferral": {
+          "numerator": 7,
+          "denominator": 28,
+          "value": 0.25
+        },
+        "closed_accuracy": {
+          "numerator": 12,
+          "denominator": 13,
+          "value": 0.9230769230769231
+        },
+        "tree_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "logical_scope_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "leaf_precision": {
+          "numerator": 15,
+          "denominator": 16,
+          "value": 0.9375
+        },
+        "leaf_recall": {
+          "numerator": 15,
+          "denominator": 17,
+          "value": 0.8823529411764706
+        },
+        "node_location_precision": {
+          "numerator": 18,
+          "denominator": 20,
+          "value": 0.9
+        },
+        "node_location_recall": {
+          "numerator": 18,
+          "denominator": 24,
+          "value": 0.75
+        },
+        "requests_per_notice": {
+          "numerator": 2,
+          "denominator": 13,
+          "value": 0.15384615384615385
+        },
+        "requests_for_absent_external_material": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      },
+      "development_errors": [
+        {
+          "case": "moss",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "slate",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        }
+      ],
+      "transfer": {
+        "counts": {
+          "decisions": 32,
+          "right": 32,
+          "eligible": 5,
+          "eligible_right": 5,
+          "ineligible": 7,
+          "wrong_ELIGIBLE": 0,
+          "wrong_INELIGIBLE": 0
+        },
+        "decisions": {
+          "nested": {
+            "p1": "ELIGIBLE",
+            "p2": "INELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "exclusion": {
+            "p1": "ELIGIBLE",
+            "p2": "INELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restated": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "ELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restatement_conflicts": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "extra": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "update": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "partial_update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "cross_program": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          }
+        },
+        "separate_open_scope_probe": [
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          },
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          }
+        ]
+      },
+      "constraint_probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sqlite_integer_oracle": {
+        "correct": 288,
+        "pairs": 288,
+        "credit_values_per_pair": 502,
+        "sqlite_version": "3.50.4"
+      },
+      "captured_task_hashes_enforced": true,
+      "model_calls": 0,
+      "elapsed_seconds": 0.1704,
+      "peak_rss_bytes": 40222720
+    },
+    "F": {
+      "method": "E plus potential match triage, same definitive decisions",
+      "development": {
+        "decision_accuracy": {
+          "numerator": 45,
+          "denominator": 52,
+          "value": 0.8653846153846154
+        },
+        "eligible_recall": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "false_eligible": {
+          "numerator": 0,
+          "denominator": 40,
+          "value": 0.0
+        },
+        "false_ineligible": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "resolvable_deferral": {
+          "numerator": 7,
+          "denominator": 28,
+          "value": 0.25
+        },
+        "closed_accuracy": {
+          "numerator": 12,
+          "denominator": 13,
+          "value": 0.9230769230769231
+        },
+        "tree_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "logical_scope_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "leaf_precision": {
+          "numerator": 15,
+          "denominator": 16,
+          "value": 0.9375
+        },
+        "leaf_recall": {
+          "numerator": 15,
+          "denominator": 17,
+          "value": 0.8823529411764706
+        },
+        "node_location_precision": {
+          "numerator": 18,
+          "denominator": 20,
+          "value": 0.9
+        },
+        "node_location_recall": {
+          "numerator": 18,
+          "denominator": 24,
+          "value": 0.75
+        },
+        "requests_per_notice": {
+          "numerator": 2,
+          "denominator": 13,
+          "value": 0.15384615384615385
+        },
+        "requests_for_absent_external_material": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      },
+      "development_errors": [
+        {
+          "case": "moss",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "moss",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s1",
+          "gold": "ELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s2",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "coral",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        },
+        {
+          "case": "slate",
+          "profile": "s3",
+          "gold": "INELIGIBLE",
+          "actual": "NEEDS_VERIFICATION"
+        }
+      ],
+      "transfer": {
+        "counts": {
+          "decisions": 32,
+          "right": 32,
+          "eligible": 5,
+          "eligible_right": 5,
+          "ineligible": 7,
+          "wrong_ELIGIBLE": 0,
+          "wrong_INELIGIBLE": 0
+        },
+        "decisions": {
+          "nested": {
+            "p1": "ELIGIBLE",
+            "p2": "INELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "exclusion": {
+            "p1": "ELIGIBLE",
+            "p2": "INELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restated": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "ELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "restatement_conflicts": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "extra": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "update": {
+            "p1": "INELIGIBLE",
+            "p2": "ELIGIBLE",
+            "p3": "INELIGIBLE",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "partial_update": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          },
+          "cross_program": {
+            "p1": "NEEDS_VERIFICATION",
+            "p2": "NEEDS_VERIFICATION",
+            "p3": "NEEDS_VERIFICATION",
+            "p4": "NEEDS_VERIFICATION"
+          }
+        },
+        "separate_open_scope_probe": [
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "POTENTIALLY_ELIGIBLE"
+          },
+          {
+            "decision": "NEEDS_VERIFICATION",
+            "candidate_status": "NEEDS_VERIFICATION"
+          }
+        ]
+      },
+      "constraint_probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sqlite_integer_oracle": {
+        "correct": 288,
+        "pairs": 288,
+        "credit_values_per_pair": 502,
+        "sqlite_version": "3.50.4"
+      },
+      "captured_task_hashes_enforced": true,
+      "model_calls": 0,
+      "elapsed_seconds": 0.1722,
+      "peak_rss_bytes": 40255488
+    }
+  }
+}

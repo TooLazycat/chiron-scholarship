@@ -1,0 +1,64 @@
+{
+  "environment": [
+    "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "3.14.7"
+  ],
+  "input_sha256": "aff7dc57aa5c7850c2b5c625b14fd20ed51d285afd60e09189a79baf2c9f7b20",
+  "input_mode": "connector HTML replay",
+  "transport_requests": 0,
+  "heading_regions": {
+    "home": [],
+    "foundation": []
+  },
+  "snu_home_candidates": [
+    "https://history.snu.ac.kr/events/?mod=document&uid=255",
+    "https://history.snu.ac.kr/events/?mod=document&uid=259",
+    "https://history.snu.ac.kr/events/?mod=document&uid=260",
+    "https://history.snu.ac.kr/events/?mod=document&uid=262",
+    "https://history.snu.ac.kr/events/?mod=document&uid=264",
+    "https://history.snu.ac.kr/notice/"
+  ],
+  "scholarship": {
+    "validated": false,
+    "code": "HOLDOUT_REQUIRED",
+    "cause": "NEXT_PAGE_UNCONFIRMED",
+    "persisted": 0
+  },
+  "notice_transfer": {
+    "validated": false,
+    "code": "HOLDOUT_REQUIRED",
+    "cause": "NEXT_PAGE_UNCONFIRMED",
+    "persisted": 0
+  },
+  "synthetic_followup": {
+    "structure_reverted": {
+      "state": "failed",
+      "cause": "PARSER_BROKEN",
+      "pointer": "replacement",
+      "paused": true,
+      "next_action": "operator_review"
+    },
+    "success": {
+      "state": "recollected",
+      "cause": null,
+      "pointer": "replacement",
+      "paused": false,
+      "next_action": "resume_schedule"
+    },
+    "robots": {
+      "state": "failed",
+      "cause": "ROBOTS_DISALLOWED",
+      "pointer": "replacement",
+      "paused": true,
+      "next_action": "operator_review"
+    },
+    "operator_reactivated": {
+      "state": "failed",
+      "cause": "PARSER_BROKEN",
+      "pointer": "replacement",
+      "paused": true,
+      "next_action": "operator_review"
+    }
+  },
+  "comparison_seconds": 0.141
+}

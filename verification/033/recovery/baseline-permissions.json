@@ -1,0 +1,95 @@
+{
+  "previous_commit": "7a23d3e95772a2e22136f342083484d20dd66a17",
+  "restored_commit": "4a309ec02f716b93a61a86dbe97a0361c30fe9fb",
+  "mode": "source runtime and public SQLite schema upgrade in disposable synthetic directory",
+  "interpreter": "CPython 3.14.7 macOS arm64",
+  "harness_sha256": "1ba1fd943450722daf96fc2317db550506df8e3fdba55052b3fc855b8a32691f",
+  "before": {
+    "checks": {
+      "application": true,
+      "client_bound": true,
+      "confirmed_experience": true,
+      "other_account_empty": true,
+      "owner": true,
+      "profile": true,
+      "read_only": true,
+      "read_only_write_denied": true,
+      "revoked_read_denied": true
+    },
+    "credential_file_modes": {
+      "local-owner.token": 384,
+      "other.token": 384,
+      "reader.token": 384,
+      "revoked.token": 384
+    },
+    "schemas": {
+      "private": {
+        "current": 3,
+        "expected": 3
+      },
+      "public": {
+        "current": 9,
+        "expected": 9
+      }
+    },
+    "store": {
+      "id_url_sha256": "d5d1b5344f7a978f5bd866f6ada14cac8b0259644d49f746e4374330ad97c5d1",
+      "notice_count": 2,
+      "observation_versions": {
+        "rows": 3,
+        "sha256": "a326f3a06a53dbf6968397e70fd9b52edd92fcb8e804fc94bde0f356c9716903"
+      },
+      "observations": {
+        "rows": 2,
+        "sha256": "5e25485b062f60eb49ebf272634250ba9b30d73b96659470465e218e32e4606e"
+      },
+      "private_file_sha256": "1dadced8f37c2276aab68826a50cc065b4b7e046c08bcd59ab89aac7ca1e4b57",
+      "private_rows_sha256": "e92d483dc9b2824dc636ba634548e7ea5271bc1435b77557cf78516120a983cb"
+    }
+  },
+  "after": {
+    "checks": {
+      "application": true,
+      "client_bound": true,
+      "confirmed_experience": true,
+      "other_account_empty": true,
+      "owner": true,
+      "profile": true,
+      "read_only": true,
+      "read_only_write_denied": true,
+      "revoked_read_denied": true
+    },
+    "credential_file_modes": {
+      "local-owner.token": 384,
+      "other.token": 384,
+      "reader.token": 384,
+      "revoked.token": 384
+    },
+    "schemas": {
+      "private": {
+        "current": 3,
+        "expected": 3
+      },
+      "public": {
+        "current": 10,
+        "expected": 10
+      }
+    },
+    "store": {
+      "id_url_sha256": "d5d1b5344f7a978f5bd866f6ada14cac8b0259644d49f746e4374330ad97c5d1",
+      "notice_count": 2,
+      "observation_versions": {
+        "rows": 3,
+        "sha256": "a326f3a06a53dbf6968397e70fd9b52edd92fcb8e804fc94bde0f356c9716903"
+      },
+      "observations": {
+        "rows": 2,
+        "sha256": "5e25485b062f60eb49ebf272634250ba9b30d73b96659470465e218e32e4606e"
+      },
+      "private_file_sha256": "1dadced8f37c2276aab68826a50cc065b4b7e046c08bcd59ab89aac7ca1e4b57",
+      "private_rows_sha256": "e92d483dc9b2824dc636ba634548e7ea5271bc1435b77557cf78516120a983cb"
+    }
+  },
+  "public_observations_and_history_unchanged": true,
+  "private_file_and_dump_identical": true
+}

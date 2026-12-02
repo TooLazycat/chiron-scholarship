@@ -221,6 +221,24 @@ def eligibility(opportunity: dict, profile: dict) -> dict:
             "complete_before": before["requirements_complete"],
             "complete_after": verdict["requirements_complete"],
         }
+    candidate = verdict["decision"]
+    if candidate == "NEEDS_VERIFICATION":
+        # A positive individual leaf can occur under NOT or in a failed conjunction.
+        # Only the outcome of the *whole* observed expression supports a potential match.
+        current = opportunity["evidence"].get(verdict["rule_source_field"]) or {}
+        if (
+            verdict["confirmed_requirements"] == "met"
+            and current.get("status") == EvidenceStatus.VERIFIED
+            and not {
+                "SOURCE_STALE",
+                "EVIDENCE_CONFLICT",
+                "CORRECTION_UNCONFIRMED",
+                "PROGRAM_SCOPE_UNCLEAR",
+                "DOCUMENT_CERTIFICATE_INVALID",
+            }.intersection(coverage["reasons"])
+        ):
+            candidate = "POTENTIALLY_ELIGIBLE"
+    verdict["candidate_status"] = candidate
     return verdict | explanation
 
 

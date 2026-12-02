@@ -1,0 +1,261 @@
+{
+  "study": "Frozen public title panels; dense cosine retrieval, no thresholds or tuning",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.3.5"
+  },
+  "model_sha256": "0826f8c1ab9edf1801db86c61919d4d108e8bfc0b809ec823ad366882ff0b77d",
+  "model_bytes": 569694530,
+  "tokenizer_sha256": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790",
+  "tokenizer_bytes": 17082821,
+  "session_and_tokenizer_setup_ms": 1272.038,
+  "peak_process_rss_bytes": 1116864512,
+  "panels": {
+    "development": {
+      "corpus_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+      "titles": 134,
+      "positive_queries": 10,
+      "negative_queries": 1,
+      "embedding_index_build_ms": 5578.731,
+      "embedding_index_bytes": 548864,
+      "bge_m3_dense_int8": {
+        "recall_at_5": 0.9357,
+        "ndcg_at_5": 1.0,
+        "negative_queries_with_hits": 1,
+        "top_five_ids": [
+          [
+            "2",
+            "5",
+            "49",
+            "4",
+            "133"
+          ],
+          [
+            "3",
+            "35",
+            "4",
+            "125",
+            "85"
+          ],
+          [
+            "83",
+            "81",
+            "43",
+            "112",
+            "72"
+          ],
+          [
+            "51",
+            "44",
+            "47",
+            "2",
+            "49"
+          ],
+          [
+            "111",
+            "110",
+            "109",
+            "108",
+            "107"
+          ],
+          [
+            "90",
+            "86",
+            "82",
+            "63",
+            "73"
+          ],
+          [
+            "15",
+            "28",
+            "33",
+            "27",
+            "29"
+          ],
+          [
+            "129",
+            "127",
+            "122",
+            "6",
+            "123"
+          ],
+          [
+            "116",
+            "117",
+            "118",
+            "119",
+            "107"
+          ],
+          [
+            "112",
+            "72",
+            "2",
+            "69",
+            "0"
+          ],
+          [
+            "66",
+            "61",
+            "65",
+            "49",
+            "64"
+          ]
+        ],
+        "query_p50_ms": 14.811,
+        "query_p95_ms": 18.968
+      },
+      "chiron_fusion": {
+        "recall_at_5": 0.8857,
+        "ndcg_at_5": 0.9237,
+        "negative_queries_with_hits": 0,
+        "top_five_ids": [
+          [
+            "2"
+          ],
+          [
+            "128",
+            "125",
+            "85",
+            "16",
+            "35"
+          ],
+          [
+            "83",
+            "81",
+            "43",
+            "3",
+            "35"
+          ],
+          [
+            "51",
+            "47",
+            "44",
+            "49",
+            "92"
+          ],
+          [
+            "111",
+            "109",
+            "110",
+            "21",
+            "22"
+          ],
+          [
+            "86",
+            "90",
+            "57",
+            "34",
+            "37"
+          ],
+          [
+            "15",
+            "28",
+            "33",
+            "86",
+            "90"
+          ],
+          [
+            "122",
+            "129",
+            "127",
+            "6",
+            "17"
+          ],
+          [
+            "116",
+            "117",
+            "119",
+            "118",
+            "113"
+          ],
+          [
+            "112",
+            "72",
+            "113",
+            "119",
+            "116"
+          ],
+          []
+        ],
+        "query_p50_ms": 7.48,
+        "query_p95_ms": 7.865
+      }
+    },
+    "transfer": {
+      "corpus_sha256": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+      "titles": 4,
+      "positive_queries": 4,
+      "negative_queries": 1,
+      "embedding_index_build_ms": 118.903,
+      "embedding_index_bytes": 16384,
+      "bge_m3_dense_int8": {
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "negative_queries_with_hits": 1,
+        "top_five_ids": [
+          [
+            "19216",
+            "19208",
+            "19137",
+            "19046"
+          ],
+          [
+            "19208",
+            "19216",
+            "19137",
+            "19046"
+          ],
+          [
+            "19046",
+            "19137",
+            "19208",
+            "19216"
+          ],
+          [
+            "19137",
+            "19046",
+            "19208",
+            "19216"
+          ],
+          [
+            "19216",
+            "19046",
+            "19137",
+            "19208"
+          ]
+        ],
+        "query_p50_ms": 17.572,
+        "query_p95_ms": 20.089
+      },
+      "chiron_fusion": {
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "negative_queries_with_hits": 0,
+        "top_five_ids": [
+          [
+            "19216",
+            "19208"
+          ],
+          [
+            "19208",
+            "19216"
+          ],
+          [
+            "19046"
+          ],
+          [
+            "19137",
+            "19046",
+            "19216"
+          ],
+          []
+        ],
+        "query_p50_ms": 1.104,
+        "query_p95_ms": 2.378
+      }
+    }
+  }
+}

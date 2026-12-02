@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-02",
+  "baseline": "966489024e0f5d098838cb825de0829ece8d6045",
+  "device": "MacBookAir10,1 / Apple M1 / 8 GB / macOS 27.2.1",
+  "activation": "research_only",
+  "bge": {
+    "upstream": "https://huggingface.co/BAAI/bge-m3",
+    "upstream_commit": "5617a9f61b028005a4858fdac845db406aefb181",
+    "implementation": "https://huggingface.co/Xenova/bge-m3",
+    "commit": "4de13258303883538bd53b696b452bf8099f0858",
+    "license": "MIT",
+    "pooling": "CLS, L2-normalized, dense only",
+    "local_files": {
+      "model_quantized.onnx": {
+        "bytes": 569694530,
+        "sha256": "0826f8c1ab9edf1801db86c61919d4d108e8bfc0b809ec823ad366882ff0b77d"
+      },
+      "tokenizer.json": {
+        "bytes": 17082821,
+        "sha256": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+      }
+    }
+  },
+  "python_wheels": {
+    "onnxruntime-1.32.0-cp312-cp312-macosx_14_0_arm64.whl": {
+      "bytes": 22519308,
+      "sha256": "d52510bbbcc880c13b826f7d75cdf33ac5cf0bb864d960000fc29ce73f0cb83e",
+      "upstream_blake2b_256": "6fa4480cd367bc135dd9951c89d461cc6af6be9302cd2ce91e231f6cb0e7ee1b",
+      "repository": "https://github.com/microsoft/onnxruntime",
+      "source_commit": "fab30a46491a40f5e4c968b80e8a59acbbb91b53",
+      "license": "MIT"
+    },
+    "tokenizers-0.23.3-cp310-abi3-macosx_11_0_arm64.whl": {
+      "bytes": 3101381,
+      "sha256": "68649e97d5b43c44c031d8d848874a6eecae8f8fe40ea989aa777a5a83aca716",
+      "upstream_blake2b_256": "b27201e49f032bb346e5aaf06c10c74fe8aeec847173adbadd66eb7c53054bf2",
+      "repository": "https://github.com/huggingface/tokenizers",
+      "source_commit": "301277072263fb3830eb66eec7e47adadf76f1dc",
+      "license": "Apache-2.0"
+    }
+  },
+  "ocr": {
+    "traineddata_repository": "https://github.com/tesseract-ocr/tessdata_fast",
+    "traineddata_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "traineddata_git_blob_sha1": "60986d44497689f3abace0b148199476d93292e1",
+    "traineddata_license": "Apache-2.0",
+    "tesseract_js_commit": "42eae669e4b3a66429d8516f078912cc747a89df",
+    "tesseract_js_core_commit": "acffef2b66eb44a31df297e11d905f4b39001068",
+    "tesseract_core_api_version": "5.1.0-288-g2a9c1",
+    "upstream_git_blobs": {
+      "tesseract-core-relaxedsimd-lstm.wasm": "d0e11847261b71f63e038e7c13f4ed8066d74eb2",
+      "tesseract-core-relaxedsimd-lstm.js": "4c9e19e001633f3c57e7667c61e317ac6f6c3f78",
+      "src/index.js": "e32751b9299bec1bd92a40c6c3a2699caf99a635",
+      "src/worker-script/index.js": "4321a8ff08a393d5b341a9cb4183511ace719b8c"
+    },
+    "traineddata": {
+      "bytes": 1677415,
+      "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+    },
+    "installed_node_packages": {
+      "tesseract.js": {
+        "version": "7.0.0",
+        "license": "Apache-2.0",
+        "manifest_sha256": "fa342f37afd665595eca66ee867197c47c9ac35a7967123d1132c39a40b3dfbd"
+      },
+      "zlibjs": {
+        "version": "0.3.1",
+        "license": "MIT",
+        "manifest_sha256": "5a087e0b211482ab3ab1de0ede25efe4296f77830ec5b7ec6fea357d68af9ede"
+      },
+      "wasm-feature-detect": {
+        "version": "1.9.0",
+        "license": "Apache-2.0",
+        "manifest_sha256": "7049a061b59dc1cbfc8dedf7e5f0ab23e14c1624f27d3bab2272d54de941483f"
+      },
+      "tesseract.js-core": {
+        "version": "7.0.0",
+        "license": "Apache-2.0",
+        "manifest_sha256": "554b867684677c81aa3ffab61f31e83618445fa09adee99e8fff3515cee6ca54"
+      },
+      "regenerator-runtime": {
+        "version": "0.13.11",
+        "license": "MIT",
+        "manifest_sha256": "438ba14ad7859f5e16914e174e425afa8f5d9c21cf5ab208699a28454c4618ee"
+      },
+      "opencollective-postinstall": {
+        "version": "2.0.3",
+        "license": "MIT",
+        "manifest_sha256": "8e0dab770014766c637d3f7679bdb6837b313b8d9847d0e36936250120cfbc52"
+      },
+      "node-fetch": {
+        "version": "2.7.0",
+        "license": "MIT",
+        "manifest_sha256": "000a0b3b037d4e3e211e7b7ca559a5a62a39b96ca2c6bcdaed3aba0a545eedba"
+      },
+      "whatwg-url": {
+        "version": "5.0.0",
+        "license": "MIT",
+        "manifest_sha256": "05a015c4176246f051bbaa3a543ed82480a4a4d85360283e049f159ba014b008"
+      },
+      "webidl-conversions": {
+        "version": "3.0.1",
+        "license": "BSD-2-Clause",
+        "manifest_sha256": "e26568c06b82596d754c7490fd568b4b3f970b3b97c55020d42f65990d0c86af"
+      },
+      "tr46": {
+        "version": "0.0.3",
+        "license": "MIT",
+        "manifest_sha256": "615087f58ee138fd35c2b414c355b72e36e5919725b8aecc1c34f6a5585b9779"
+      },
+      "is-url": {
+        "version": "1.2.4",
+        "license": "MIT",
+        "manifest_sha256": "215ed6a491b1ac845b556de17f46075897e084c7c9f6018bde7150017da34817"
+      },
+      "idb-keyval": {
+        "version": "6.3.0",
+        "license": "Apache-2.0",
+        "manifest_sha256": "28c6f3816282c710a8f67021422939cbff9a440ebadd67f083292da6edaf6648"
+      },
+      "bmp-js": {
+        "version": "0.1.0",
+        "license": "MIT",
+        "manifest_sha256": "78f3eefd21ab427f9085270917585c39f3b110c321b3ddbb5a210abfab0c9bdb"
+      }
+    }
+  },
+  "python_host": {
+    "numpy": {
+      "version": "2.3.5",
+      "license": "Copyright (c) 2005-2025, NumPy Developers."
+    },
+    "packaging": {
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    },
+    "pillow": {
+      "version": "13.0.0",
+      "license": "MIT-CMU"
+    }
+  }
+}

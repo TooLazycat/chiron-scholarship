@@ -1,0 +1,43 @@
+{
+  "schema": "chiron.operator-and-builder-panel/1",
+  "cases": {
+    "same-review": {
+      "scope": "synthetic_operator",
+      "action": "repeat_clean",
+      "algorithm": "advisory review"
+    },
+    "new-review": {
+      "scope": "synthetic_operator",
+      "action": "replace_clean",
+      "algorithm": "advisory review"
+    },
+    "blocked": {
+      "scope": "synthetic_operator",
+      "action": "advisory_affected",
+      "algorithm": "advisory review"
+    },
+    "withdrawn": {
+      "scope": "synthetic_operator",
+      "action": "withdraw_after_affected",
+      "algorithm": "advisory review"
+    },
+    "public-responses": {
+      "scope": "synthetic_builder",
+      "action": "response_contracts",
+      "algorithm": "builder contract"
+    },
+    "private-block": {
+      "scope": "synthetic_builder",
+      "action": "reject_private",
+      "algorithm": "builder contract"
+    },
+    "official-builder": {
+      "scope": "external",
+      "action": "external_builder"
+    },
+    "team-20": {
+      "scope": "external",
+      "action": "custodian"
+    }
+  }
+}

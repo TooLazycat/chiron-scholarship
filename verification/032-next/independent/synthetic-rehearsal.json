@@ -1,0 +1,68 @@
+{
+  "schema": "chiron.rc6-rehearsal/1",
+  "partition": "synthetic",
+  "release": "0.3.2rc1",
+  "completed": true,
+  "products": {
+    "A": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+    "B_D": "4766e2651990b545e2f86dfc4ce0f5f84f72d6ec"
+  },
+  "source_only_preflight": {
+    "input_sha256": "373268616a6d09669adf5b27fc5fc57364e12ef83dc601055e6602437c5cc16c",
+    "cohort": {
+      "notices": 20,
+      "attachment_files": 1,
+      "profiles": 4
+    }
+  },
+  "rules_only_arm_status": {
+    "A": "MEASURED",
+    "B": "MEASURED",
+    "C": "NOT_TESTED",
+    "D": "NOT_TESTED"
+  },
+  "source_cases": 20,
+  "profiles": 4,
+  "attachments": 1,
+  "request_count_D": 1,
+  "product_replay_seconds": {
+    "A": 0.3492955410038121,
+    "B": 0.3767145000019809
+  },
+  "actual_model_calls": 0,
+  "independent_cases_accessed": 0,
+  "arm_status": {
+    "A": "MEASURED",
+    "B": "MEASURED",
+    "C": "SIMULATED",
+    "D": "SIMULATED"
+  },
+  "positive_D_fixture_review": "CORROBORATED",
+  "negative_controls": [
+    "changed input",
+    "different request receipt",
+    "modified sealed predictions",
+    "changed committed synthetic gold"
+  ],
+  "harness": {
+    "rc6_gate.py": "6cc965ccbf658f76ba4c2650b9cfb08e2f42177ffb8d06a89c7048a477ff3c8a",
+    "rc6_score.py": "e2f306260b7ec44da24a073a8203d910e488a3e6467adbccd05db12b9db313ab",
+    "rc4_gate.py": "b648f9c09b0577632800195672631496b4a5a0f6f3ebb92b3d2f768fbc8cd3c7",
+    "rc4_measures.py": "95f5fdb328e65f7165fb03453f1287b6db19d898e360d9c3fafe87651e5e3914",
+    "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+    "adaptive_study.py": "2d548e8392b11517edeacd1a2b818eadb52095df8ed5ffd921f35349bd66a7a2",
+    "neutral_packet.py": "a357d66df0a9c0c0fe466c3835eadac439e7f5a0c1a82a28e83dad99182b4751",
+    "gold.schema.json": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+    "proposal.schema.json": "896fe8f6284ce23fb7d6fe8f5ce2307b94ce426c823ab85699c960c234bdf4c2"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "pypdf": "7.2.0"
+  },
+  "input_sha256": "373268616a6d09669adf5b27fc5fc57364e12ef83dc601055e6602437c5cc16c",
+  "gold_sha256": "0c813619324ea8b18fa762d05b019af4140f47e6284edfb25826461042e3e439",
+  "lock_sha256": "74f3045615002799def39f65ffb671f2ae49547aac1b90bf74324464082dd3cc",
+  "predictions_sha256": "7e795cdf6ec0262d8165e662c2baa867c2414761fb72cee7e81e879dfe2a7cf3"
+}

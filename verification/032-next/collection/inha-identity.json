@@ -1,0 +1,78 @@
+{
+  "registry": {
+    "sources": [
+      {
+        "id": "inha-ee",
+        "name": "인하대학교 전기전자공학부",
+        "official_url": "https://ee.inha.ac.kr/eee/index.do",
+        "priority": "P0",
+        "status": "OK",
+        "last_successful_at": "2026-12-02T11:24:46.565757+09:00",
+        "notes": "통합 전기전자공학부 학부 공지"
+      }
+    ]
+  },
+  "recent": {
+    "notices": [
+      {
+        "id": "inha-ee:196300",
+        "source": "inha-ee",
+        "title": "2027년 2월 졸업대상자 인하졸업인증(영어성적표) 제출 안내 새글",
+        "url": "https://ee.inha.ac.kr/bbs/eee/3918/196300/artclView.do",
+        "category": "ACADEMIC"
+      },
+      {
+        "id": "inha-ee:196234",
+        "source": "inha-ee",
+        "title": "2027년 2월 졸업예정자의 졸업심사 결과에 따른 학적 처리 안내-학사학위수료포기 및 학사 새글",
+        "url": "https://ee.inha.ac.kr/bbs/eee/3918/196234/artclView.do",
+        "category": "ACADEMIC"
+      },
+      {
+        "id": "inha-ee:195680",
+        "source": "inha-ee",
+        "title": "2026년 연구실 안전보호구 캠페인 실시 안내",
+        "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+        "category": "RESEARCH"
+      }
+    ],
+    "checked_sources": [
+      "inha-ee"
+    ],
+    "source_failures": []
+  },
+  "details": [
+    {
+      "notice": {
+        "id": "inha-ee:196300",
+        "source": "inha-ee",
+        "title": "2027년 2월 졸업대상자 인하졸업인증(영어성적표) 제출 안내",
+        "url": "https://ee.inha.ac.kr/bbs/eee/3918/196300/artclView.do",
+        "category": "ACADEMIC",
+        "detail_failure": null
+      }
+    },
+    {
+      "notice": {
+        "id": "inha-ee:196234",
+        "source": "inha-ee",
+        "title": "2027년 2월 졸업예정자의 졸업심사 결과에 따른 학적 처리 안내-학사학위수료포기 및 학사학위취득 유예 신청",
+        "url": "https://ee.inha.ac.kr/bbs/eee/3918/196234/artclView.do",
+        "category": "SCHOLARSHIP",
+        "detail_failure": null
+      }
+    },
+    {
+      "notice": {
+        "id": "inha-ee:195680",
+        "source": "inha-ee",
+        "title": "2026년 연구실 안전보호구 캠페인 실시 안내",
+        "url": "https://ee.inha.ac.kr/bbs/eee/3918/195680/artclView.do",
+        "category": "COMPETITION",
+        "detail_failure": null
+      }
+    }
+  ],
+  "observed_at": "2026-12-02T02:26:05.865Z",
+  "window": "inha-ee newest three public listings, no time restriction"
+}

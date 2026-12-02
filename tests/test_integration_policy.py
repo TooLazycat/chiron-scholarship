@@ -1,3 +1,4 @@
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -5,6 +6,28 @@ from scripts import integration_gate as gate
 
 
 class IntegrationPolicyTests(unittest.TestCase):
+    def test_format_failure_stops_local_gate_before_regressions(self):
+        commands = []
+
+        def check(args, *, cwd, check):
+            commands.append(args)
+            if "format" in args:
+                raise subprocess.CalledProcessError(1, args)
+
+        with (
+            patch.object(gate, "git", return_value="base"),
+            patch.object(gate, "scan_history", return_value=0),
+            patch.object(gate.subprocess, "run", side_effect=check),
+            patch.object(gate, "run") as run,
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            gate.local_gate("base", "head", "pinned-ruff")
+        self.assertEqual(
+            commands,
+            [["pinned-ruff", "check", "."], ["pinned-ruff", "format", "--check", "."]],
+        )
+        run.assert_called_once_with("git", "diff", "--check", "base", "head")
+
     def test_current_reviewed_pr_is_bound_to_both_tips(self):
         pr = {
             "isCrossRepository": False,
