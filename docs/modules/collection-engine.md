@@ -30,13 +30,13 @@ rc2는 공식 HTML의 표제와 상세 본문을 대조하고, 공식 숫자 페
 python run_chiron.py --data-dir devdata university-import
 python run_chiron.py --data-dir devdata inventory-import
 python run_chiron.py --data-dir devdata university-discover 학교명 --live
-python run_chiron.py --data-dir devdata university-onboard 학교명 --board-url 게시판주소 --live
+python run_chiron.py --data-dir devdata university-onboard 학교명 --max-candidates 3 --live
 python run_chiron.py --data-dir devdata board-activate 출처ID 규칙버전 --approve
 python run_chiron.py --data-dir devdata board-collect 출처ID --live --pages 2 --details 3 --attachments 1
 python run_chiron.py --data-dir devdata source-status 출처ID
 ```
 
-`university-onboard`가 발견 결과와 일치하는 게시판을 선택하고 별도 페이지에서 평가합니다. 명령 출력의 `source_id`, `attempts[].version`을 다음 단계에 사용합니다. 자동으로 판독할 제목 열이 없으면 `--holdout-url 별도페이지 --labels 정답.json`을 사용하세요. 정답은 해당 페이지에서 확인한 절대 상세 URL을 키, 제목을 값으로 둔 JSON 객체입니다. 학교명만으로 연결할 수 없는 별도 공식 도메인은 운영자가 `configs/site.example.json` 형식의 출처 설정에서 확인하고 등록합니다.
+등록된 대학·기관 출처에는 `source-onboard 출처ID --live`를 사용합니다. 공개 목록에서 조회한 학교는 `university-onboard 학교명 --live`로 시작합니다. 두 명령 모두 발견한 게시판 후보를 순서대로 별도 목록에서 검증하고, 선택까지 시도한 후보와 실패 사유, 남은 후보 수를 출력합니다. 기본 후보 한도는 세 곳이며 `--max-candidates`로 1~5를 지정할 수 있습니다. 특정 게시판을 검증하려면 `--board-url 게시판주소`를 사용하세요. 명령 출력의 `source_id`, `attempts[].version`을 다음 단계에 사용합니다. 자동으로 판독할 제목 열이 없으면 해당 게시판에 `--board-url 게시판주소 --holdout-url 별도페이지 --labels 정답.json`을 함께 지정합니다. 정답은 해당 페이지에서 확인한 절대 상세 URL을 키, 제목을 값으로 둔 JSON 객체입니다. 학교명만으로 연결할 수 없는 별도 공식 도메인은 운영자가 `configs/site.example.json` 형식의 출처 설정에서 확인하고 등록합니다.
 
 새 형식을 점검할 때는 `board-auto 출처설정.json`, 구조 변경 후에는 같은 명령에 `--repair`를 사용합니다. 새 규칙은 검증 성공 후 명시적으로 활성화합니다. 이전 활성 버전을 복원하는 명령은 `board-rollback 출처ID 복원버전 --expected-active 현재버전 --approve`입니다. 출처의 주소나 신뢰 범위가 바뀌면 먼저 원문과 허용 호스트를 검토하세요.
 
@@ -46,7 +46,11 @@ python run_chiron.py --data-dir devdata source-status 출처ID
 
 `python run_chiron.py demo-collection`은 별도 설정 없이 합성 학교에서 발견, 검증, 작업 실행, 마감 근거, 추천, 구조 변경과 롤백을 차례로 보여 줍니다. `python scripts/verify_environment.py --source 출처설정.json --strict`는 실제 HTTPS와 loopback REST 서버 수신을 확인합니다. 원문 수집 성공을 판정하려면 허용된 환경에서 별도로 `board-collect --live`까지 실행해 목록과 상세 단계를 확인합니다.
 
-[정기 수집과 재시작](../collection-jobs.md), [외부 기술 검토](../skills-v02.md), [기존 모듈 계약](interfaces.md), [실제 표본과 측정 명령](../../benchmarks/evaluation/README.md)
+[서울대 목록·상세 원문 및 수집 라이브러리 비교](../../verification/prebuilder-oss/collection/README.md), [정기 수집과 재시작](../collection-jobs.md), [외부 기술 검토](../skills-v02.md), [기존 모듈 계약](interfaces.md), [실제 표본과 측정 명령](../../benchmarks/evaluation/README.md)
+
+### 재단 게시판의 표 제목
+
+공식 출처의 읽기 화면이 폼 안에 있는 경우에도, 게시판 상세를 나타내는 캡션과 표 머리글의 단일 제목이 목록 제목과 정확히 일치하면 같은 표의 본문을 읽습니다. 편집 입력, 중복 제목 셀이나 여러 상세 표가 있으면 제목 관계를 확인할 수 없습니다. 부천장학재단의 같은 원문 네 건에서 상세 확인이 0건에서 4건으로 증가했습니다. 서로 다른 공고를 바꾼 12개 조합은 모두 거절했습니다. [수정 전](../../verification/prebuilder-oss/new-source/before.json), [수정 후 개발 재생](../../verification/prebuilder-oss/new-source/after.json)
 
 ### 인하대 공지의 접수 기간
 

@@ -5,7 +5,7 @@
 
 | 항목 | 관측값 |
 |---|---|
-| 현재 소스 패키지 | `0.3.1` |
+| 현재 소스 패키지 | `0.3.2rc1` |
 | 공개 배포 | [v0.3.1](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1) |
 | 검증한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
 | Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
@@ -17,6 +17,10 @@
 
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
+
+## 0.3.2rc1 개발 측정
+
+공개 제품과 개발판은 서로 다른 커밋에서 시험했다. 개발판의 자격 재현, 검색 순위, 공식 공고 재생, 외부 기술 비교와 빌더 전송 결과는 [엔진별 근거표](../verification/prebuilder-oss/README.md)에 있다.
 
 ## v0.3.1 Local-first Career Intelligence
 

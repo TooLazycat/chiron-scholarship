@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1130" viewBox="0 0 1320 1130" role="img" aria-labelledby="title desc">
-  <title id="title">PROJECT CHIRON v0.3.1 시스템 아키텍처</title>
+  <title id="title">PROJECT CHIRON v0.3.2rc1 개발 아키텍처</title>
   <desc id="desc">공개 공고는 공식 사이트와 기존 MCP에서 수집해 근거와 함께 저장한다. AI 클라이언트와 REST는 하나의 Core를 사용한다. 장학금 판정과 지원서 준비는 권한을 확인한 뒤 사용자 메모리를 읽는다. 독립 평가는 별도 환경에서 수행한다.</desc>
   <defs>
     <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#435e71"/></marker>
@@ -19,7 +19,7 @@
     .evaluation rect {fill:white;stroke:#8c88a3;stroke-width:1.5}
   </style>
   <rect width="1320" height="1130" fill="#fff"/>
-  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.3.1 PUBLIC ALPHA</text>
+  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.3.2rc1  /  DEVELOPMENT</text>
   <text x="38" y="86" class="heading">공고와 개인 기록이 만나는 곳</text>
   <text x="40" y="119" class="subtitle">공식 원문에서 지원 자격을 읽고, 사용자가 확인한 사실과 대조하는 과정</text>
   <rect x="38" y="144" width="425" height="612" rx="14" fill="#edf5f2" stroke="#c0d7cf"/>
@@ -55,14 +55,14 @@
   <g id="collector" data-zone="collection" class="public">
     <rect x="80" y="311" width="335" height="86" rx="8"/>
     <text x="96" y="339" class="n">M01–M03  발견, 수집, 복구</text>
-    <text x="96" y="363" class="body">검증한 규칙으로 목록과 상세 조회</text>
+    <text x="96" y="363" class="body">후보 게시판 선택과 독립 목록 검증</text>
     <text x="96" y="387" class="body">실패 원인과 재검증 범위 기록</text>
   </g>
   <g id="evidence" data-zone="collection" class="public">
     <rect x="80" y="421" width="335" height="93" rx="8"/>
     <text x="96" y="449" class="n">M04–M07  문서와 근거 검증</text>
     <text x="96" y="473" class="body">목록, 표, 프로그램별 조건과 일정</text>
-    <text x="96" y="497" class="body">문서 버전, 인용, 위치 대조</text>
+    <text x="96" y="497" class="body">문서 버전, 인용 위치와 논리 범위 대조</text>
   </g>
   <g id="store" data-zone="collection" class="public">
     <rect x="80" y="572" width="335" height="98" rx="8"/>
@@ -82,8 +82,8 @@
   </g>
   <g id="gateway" data-zone="service" class="service">
     <rect x="523" y="295" width="421" height="78" rx="8"/>
-    <text x="539" y="323" class="n">MCP Gateway</text>
-    <text x="539" y="347" class="body">로컬 stdio 기본, Streamable HTTP 선택</text>
+    <text x="539" y="323" class="n">MCP와 로컬 빌더 어댑터</text>
+    <text x="539" y="347" class="body">공개 조회 함수 7개와 같은 입력 계약</text>
   </g>
   <g id="core" data-zone="service" class="service">
     <rect x="698" y="412" width="443" height="68" rx="8"/>
@@ -102,21 +102,21 @@
   </g>
   <g id="personal" data-zone="service" class="private">
     <rect x="515" y="642" width="355" height="86" rx="8"/>
-    <text x="531" y="670" class="n">M08, M10–M15  Scholarship Mode</text>
-    <text x="531" y="694" class="body">자격, 추천, 금액과 지급 조건</text>
-    <text x="531" y="718" class="body">문항별 경험, 사실 검토와 일정</text>
+    <text x="531" y="670" class="n">M08, M10–M15  개인 지원 판단</text>
+    <text x="531" y="694" class="body">필수 자격, 한국어 검색과 추천</text>
+    <text x="531" y="718" class="body">문항별 경험, 주장 검토와 일정</text>
   </g>
   <g id="memory" data-zone="service" class="private">
     <rect x="957" y="642" width="293" height="86" rx="8"/>
     <text x="973" y="670" class="n">M09  사용자 커리어 메모리</text>
     <text x="973" y="694" class="body">private.sqlite3</text>
-    <text x="973" y="718" class="body">프로필, 경험, 지원 이력과 인수인계</text>
+    <text x="973" y="718" class="body">경험별 역할, 역량, 성과와 인용</text>
   </g>
   <g id="skills" data-zone="evaluation" class="evaluation">
     <rect x="64" y="833" width="342" height="105" rx="8"/>
     <text x="80" y="861" class="n">M16  외부 기술 검토</text>
     <text x="80" y="885" class="body">실패 유형에 맞는 기술 후보 조회</text>
-    <text x="80" y="909" class="body">도입 전 라이선스와 의존성 검토</text>
+    <text x="80" y="909" class="body">격리 비교와 버전별 승인 이력</text>
   </g>
   <g id="predictions" data-zone="evaluation" class="evaluation">
     <rect x="462" y="833" width="384" height="105" rx="8"/>

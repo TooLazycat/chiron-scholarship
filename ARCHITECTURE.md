@@ -1,10 +1,12 @@
-# PROJECT CHIRON v0.3.1 아키텍처
+# PROJECT CHIRON v0.3.2rc1 개발 아키텍처
 
 CHIRON은 공고와 개인 기록을 사용자 컴퓨터의 서로 다른 SQLite 파일에 보관합니다. 같은 OS 사용자가 Codex에서 경험을 등록하고 다른 승인된 AI 클라이언트에서 그 기록을 읽을 수 있습니다. 각 클라이언트가 실행하는 MCP 서버 프로세스는 달라도 서비스 코드와 데이터 경로는 같습니다. 기록의 기준 원본은 로컬 SQLite입니다. [공용 저장소 ADR](docs/decisions/0005-shared-local-memory.md), [파일 형식과 인수인계](docs/LOCAL-MEMORY.md)
 
+공개 빌더 어댑터와 MCP가 같은 서비스 함수를 사용합니다. 수집, 문서 해석, 추천과 외부 라이브러리의 비교 시험에는 공개 원문이나 합성 입력을 제공합니다. 개인 자료는 클라이언트 권한을 확인한 서비스에서 읽습니다. [빌더 호출 계약](docs/BUILDER.md), [기술별 실험](verification/prebuilder-oss/README.md)
+
 ## 공개 공고에서 개인의 지원 판단까지
 
-![v0.3.1의 수집, 저장, 접근 권한, 개인 지원 판단 및 별도 독립 채점 경로](docs/architecture/system.svg)
+![개발판의 수집, 저장, 접근 권한, 개인 지원 판단 및 별도 독립 채점 경로](docs/architecture/system.svg)
 
 | 경로 | 요청을 처리하는 곳 | 사용자에게 돌아오는 정보 |
 |---|---|---|

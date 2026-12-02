@@ -1,0 +1,16 @@
+{
+  "schema": "synthetic-ordered-window-study/1",
+  "cases": 96,
+  "tick_minutes": 15,
+  "seed": 3172026,
+  "feasible": 41,
+  "infeasible": 55,
+  "input_sha256": "b938775ba1fa4f4a320560da205ffc795dfc55dd0ba5fad0dff86bb0e740cdfc",
+  "sql_sha256": "30ab5f9d051598fcabc4f2d475c67029d492a79da6cad8129f9b2c4c76f77daf",
+  "mismatches": [],
+  "median_us": {
+    "chiron": 8.85,
+    "sqlite": 14.48
+  },
+  "scope": "1–4 fixed-order, indivisible activities, 1–3 windows, 12 discrete ticks; prepared DB with input loading included per SQL case"
+}

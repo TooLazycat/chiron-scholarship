@@ -1,5 +1,7 @@
 # PROJECT CHIRON Public Alpha installation
 
+The v0.3.2rc1 candidate is available as development source. The public installation instructions below use the v0.3.1 release.
+
 For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For a frozen device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
 
 ## Install or update through your AI client

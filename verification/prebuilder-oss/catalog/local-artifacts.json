@@ -1,0 +1,104 @@
+{
+  "catalog_sha256": "b2f14ef625a15f89bef823bac2773f73d0675ca79a3693998d7ed6466c18cde3",
+  "source_commits": 9,
+  "expected_distribution_files": 35,
+  "verified_named_candidates": [
+    "docling",
+    "flagembedding",
+    "kiwipiepy",
+    "playwright",
+    "pyhwp",
+    "scrapling",
+    "scrapy",
+    "tesseract",
+    "trafilatura"
+  ],
+  "unverified_named_candidates": [],
+  "unobserved_distribution_files": 23,
+  "checked_files": [
+    {
+      "package": "docling",
+      "filename": "docling-2.155.0-py3-none-any.whl",
+      "observed_bytes": 5367,
+      "observed_sha256": "37dd8d713fe0961b6ad6c9ade62b19a572a85b440644e8f3c717d415dda925d8",
+      "matches": true
+    },
+    {
+      "package": "docling-core",
+      "filename": "docling_core-2.109.0-py3-none-any.whl",
+      "observed_bytes": 367986,
+      "observed_sha256": "b1dcf44a288561f1d66d8d79fcbbd88c5e35ba51acaff1844cc5be185e4b1782",
+      "matches": true
+    },
+    {
+      "package": "docling-slim",
+      "filename": "docling_slim-2.155.0-py3-none-any.whl",
+      "observed_bytes": 1329891,
+      "observed_sha256": "49706bb18d7935da78944ddf91b80dc06cfc3b9d0c561feff801d4a7fc42e77a",
+      "matches": true
+    },
+    {
+      "package": "flagembedding",
+      "filename": "flagembedding-1.4.2-py3-none-any.whl",
+      "observed_bytes": 250528,
+      "observed_sha256": "35e33a08e8ed5e299eabbe3bc23518eb66a424dd29ee08fb3802bf9aef9e9bf2",
+      "matches": true
+    },
+    {
+      "package": "kiwipiepy",
+      "filename": "kiwipiepy-0.25.1-cp39-abi3-macosx_11_0_arm64.whl",
+      "observed_bytes": 6199869,
+      "observed_sha256": "98e29d6a2cff85387a81d5eb4806f0c8f532b8cc3affd7607e29ba4b0c0f8dbc",
+      "matches": true
+    },
+    {
+      "package": "kiwipiepy-model",
+      "filename": "kiwipiepy_model-0.25.0.tar.gz",
+      "observed_bytes": 87880618,
+      "observed_sha256": "a0636ca58dd1b058747dff5199f3e90e21c92822abb805cc0786895896e59bef",
+      "matches": true
+    },
+    {
+      "package": "playwright",
+      "filename": "playwright-1.65.3-py3-none-macosx_11_0_arm64.whl",
+      "observed_bytes": 48759625,
+      "observed_sha256": "eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e",
+      "matches": true
+    },
+    {
+      "package": "pyhwp",
+      "filename": "pyhwp-0.1b15.tar.gz",
+      "observed_bytes": 218143,
+      "observed_sha256": "85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328",
+      "matches": true
+    },
+    {
+      "package": "scrapling",
+      "filename": "scrapling-0.5.2-py3-none-any.whl",
+      "observed_bytes": 190093,
+      "observed_sha256": "b5a6b5fb98d8c61e60af69ebc7d420dbffcd7c5ea94f2a81491333f57c6a6bda",
+      "matches": true
+    },
+    {
+      "package": "scrapy",
+      "filename": "scrapy-2.20.0-py3-none-any.whl",
+      "observed_bytes": 451845,
+      "observed_sha256": "e425ff161422de4916206cef4381ac31a5df50c47fab39ad16d9c7551597dd47",
+      "matches": true
+    },
+    {
+      "package": "tesseract",
+      "filename": "tesseract-5.5.5.tar.gz",
+      "observed_bytes": 2092678,
+      "observed_sha256": "b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79",
+      "matches": true
+    },
+    {
+      "package": "trafilatura",
+      "filename": "trafilatura-2.4.0-py3-none-any.whl",
+      "observed_bytes": 183984,
+      "observed_sha256": "49dec72fb60d8bc0bb393a8b447706b511593fe88cfb1fd10d47e35ea2e2bf77",
+      "matches": true
+    }
+  ]
+}

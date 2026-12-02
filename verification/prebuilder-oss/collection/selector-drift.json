@@ -1,0 +1,26 @@
+{
+  "synthetic_cases": {
+    "renamed_among_distractor": {
+      "expected": [
+        "/notice?id=7"
+      ],
+      "returned": {
+        "scrapy_static": [],
+        "scrapling_static": [],
+        "scrapling_adaptive_default": [
+          "/notice?id=7"
+        ]
+      }
+    },
+    "target_removed": {
+      "expected": [],
+      "returned": {
+        "scrapy_static": [],
+        "scrapling_static": [],
+        "scrapling_adaptive_default": [
+          "/notice?id=9"
+        ]
+      }
+    }
+  }
+}

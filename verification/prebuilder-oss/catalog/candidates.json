@@ -1,0 +1,2416 @@
+{
+  "schema": "chiron.oss-catalog/v1",
+  "as_of": "2026-12-02",
+  "release_artifact_sizes": "Bytes of published distribution files. Sizes exclude dependencies, models, browsers and installed expands. Publisher digests are distinguished from locally checked bytes in local-artifacts.json.",
+  "candidates": [
+    {
+      "id": "scrapling",
+      "modules": "M01–M03",
+      "repository": "https://github.com/D4Vinci/Scrapling",
+      "documentation": "https://scrapling.readthedocs.io/",
+      "version": "0.5.2",
+      "latest_stable": "0.5.2",
+      "release_kind": "non-prerelease",
+      "tag": "v0.5.2",
+      "commit": "e00416f065f4793e2f2f01a48b2c8787560fbdda",
+      "license": "BSD-3-Clause",
+      "maintenance": {
+        "canonical": "D4Vinci/Scrapling",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-01T18:58:46Z",
+        "default_branch": "main",
+        "license": "BSD-3-Clause",
+        "release_date": "2026-11-29T21:51:36.627964Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/scrapling/0.5.2/json",
+        "tags": "https://api.github.com/repos/D4Vinci/Scrapling/tags?per_page=100",
+        "license": "https://api.github.com/repos/D4Vinci/Scrapling/license"
+      },
+      "algorithm": "CSS/XPath selectors on parsed HTML and optional adaptive element relocation; request and browser engines are separate extras.",
+      "release_artifacts": [
+        {
+          "filename": "scrapling-0.5.2-py3-none-any.whl",
+          "size": 190093,
+          "sha256": "b5a6b5fb98d8c61e60af69ebc7d420dbffcd7c5ea94f2a81491333f57c6a6bda",
+          "upload_time_iso_8601": "2026-11-29T21:51:36.627964Z",
+          "url": "https://files.pythonhosted.org/packages/8f/a2/cb9f61c57267dbc09e9683f63bea9d7d779f207b8ee84bb97c452744b893/scrapling-0.5.2-py3-none-any.whl",
+          "yanked": false
+        },
+        {
+          "filename": "scrapling-0.5.2.tar.gz",
+          "size": 191508,
+          "sha256": "fb5af283fe0ec89b261e5097cd7a762829ff123f6295f245041d5eb43d1c73cd",
+          "upload_time_iso_8601": "2026-11-29T21:51:38.011784Z",
+          "url": "https://files.pythonhosted.org/packages/36/0d/16f4c8649a67c1a1f00113cb41cb6a45ed71ceda3858370256c256497a19/scrapling-0.5.2.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "lxml>=6.2.0",
+          "cssselect>=1.5.0",
+          "orjson>=3.11.8",
+          "tld>=0.13.2",
+          "w3lib>=2.5.0",
+          "typing_extensions",
+          "click>=8.3.0; extra == \"fetchers\"",
+          "curl_cffi>=0.17.0; extra == \"fetchers\"",
+          "playwright>=1.64.1; extra == \"fetchers\"",
+          "patchright>=1.64.4; extra == \"fetchers\"",
+          "browserforge>=1.2.4; extra == \"fetchers\"",
+          "apify-fingerprint-datapoints>=0.16.0; extra == \"fetchers\"",
+          "msgspec>=0.23.0; extra == \"fetchers\"",
+          "anyio>=4.14.0; extra == \"fetchers\"",
+          "protego>=0.7.0; extra == \"fetchers\"",
+          "markdownify>=1.2.4; extra == \"rag\"",
+          "scrapling[fetchers]; extra == \"rag\"",
+          "mcp>=2.0.0; extra == \"ai\"",
+          "markdownify>=1.2.4; extra == \"ai\"",
+          "scrapling[fetchers]; extra == \"ai\"",
+          "IPython>=8.37; extra == \"shell\"",
+          "markdownify>=1.2.4; extra == \"shell\"",
+          "scrapling[fetchers]; extra == \"shell\"",
+          "scrapling[ai,shell]; extra == \"all\""
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": ">=3.10",
+        "python_classifiers": [
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13"
+        ],
+        "platform_metadata": "Pure-Python package wheel; lxml, orjson and optional browser extras are platform-specific.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [],
+        "training_rights": "No model selected for this candidate; release dependencies may have their own terms."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=scrapling%400.5.2&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/D4Vinci/Scrapling/security-advisories?per_page=100",
+        "repository_advisories": [],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "collection",
+        "status": "Parser and adaptive selector evaluated",
+        "receipts": [
+          "../collection/comparison.json",
+          "../collection/selector-drift.json",
+          "../collection/official-pages.json"
+        ],
+        "timing_and_memory": "M1 CP312 matched-list accuracy, warm parser time and process RSS; selector drift checked separately."
+      },
+      "integration": "Reparse stored HTML against known notice identity. Keep destination, policy and request budgets at the acquisition boundary.",
+      "cost": "Medium. Native lxml dependency and upstream selector semantics require replay on each upgrade.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "scrapy",
+      "modules": "M01–M03",
+      "repository": "https://github.com/scrapy/scrapy",
+      "documentation": "https://docs.scrapy.org/en/latest/",
+      "version": "2.20.0",
+      "latest_stable": "2.20.0",
+      "release_kind": "non-prerelease",
+      "tag": "2.20.0",
+      "commit": "4a421e451845ac0b3047402e43dc285a37ca7664",
+      "license": "BSD-3-Clause",
+      "maintenance": {
+        "canonical": "scrapy/scrapy",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-01T19:28:49Z",
+        "default_branch": "master",
+        "license": "BSD-3-Clause",
+        "release_date": "2026-11-06T18:22:05.078038Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/Scrapy/2.20.0/json",
+        "tags": "https://api.github.com/repos/scrapy/scrapy/tags?per_page=100",
+        "license": "https://api.github.com/repos/scrapy/scrapy/license"
+      },
+      "algorithm": "Twisted-based crawl scheduling, request/response middleware and selectors for link discovery and extraction.",
+      "release_artifacts": [
+        {
+          "filename": "scrapy-2.20.0-py3-none-any.whl",
+          "size": 451845,
+          "sha256": "e425ff161422de4916206cef4381ac31a5df50c47fab39ad16d9c7551597dd47",
+          "upload_time_iso_8601": "2026-11-06T18:22:05.078038Z",
+          "url": "https://files.pythonhosted.org/packages/29/36/aaa956ac44a4920ed0410d7300bab48c6e04f17690c3c3f9e0f1edd425e2/scrapy-2.20.0-py3-none-any.whl",
+          "yanked": false
+        },
+        {
+          "filename": "scrapy-2.20.0.tar.gz",
+          "size": 1652996,
+          "sha256": "27af677573787a15800332f1998b3e05c48eb06f0e02c1702542e71ccd327b1a",
+          "upload_time_iso_8601": "2026-11-06T18:22:07.465042Z",
+          "url": "https://files.pythonhosted.org/packages/1f/8a/361c59bf1ca22f4be27a034181663ab1b200f620707e662e72b73d893d46/scrapy-2.20.0.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "aiodns>=3.3.0",
+          "aioftp>=0.26.1",
+          "aiohttp>=3.13.3",
+          "backports-zstd>=1.3.0; python_version < \"3.14\"",
+          "brotli>=1.2.0",
+          "cryptography>=41.0.5",
+          "cssselect>=1.2.0",
+          "defusedxml>=0.7.1",
+          "formerly>=0.1.0",
+          "frostwork>=0.2.2",
+          "itemadapter>=0.1.0",
+          "itemloaders>=1.0.5",
+          "lxml>=4.9.4",
+          "packaging",
+          "parsel>=1.8.1",
+          "platformdirs>=2.0.0",
+          "protego>=0.2.0",
+          "pydispatcher>=2.0.5",
+          "pyopenssl>=24.3.0",
+          "queuelib>=1.8.0",
+          "service-identity>=24.2.0",
+          "tldextract",
+          "twisted>=23.10.0",
+          "typing-extensions>=4.13.0; python_version < \"3.13\"",
+          "w3lib>=2.6.0",
+          "zope-interface>=5.1.0",
+          "bpython>=0.7.1; extra == \"bpython\"",
+          "pyperclip>=1.8.0; extra == \"clipboard\"",
+          "colorlog>=6.6.0; extra == \"color\"",
+          "google-cloud-storage>=1.30.0; extra == \"gcs\"",
+          "httpx2[http2,socks]>=2.3.0; extra == \"httpx\"",
+          "pillow>=9.2.0; extra == \"images\"",
+          "ipython>=8.15.0; extra == \"ipython\"",
+          "psutil>=5.9.0; extra == \"memusage\"",
+          "ptpython>=3.0.23; extra == \"ptpython\"",
+          "robotexclusionrulesparser>=1.6.2; extra == \"robotparser\"",
+          "aioboto3>=9.0.0; extra == \"s3\"",
+          "boto3>=1.35.2; extra == \"s3\"",
+          "python-socks[asyncio]>=2.6.0; extra == \"socks\"",
+          "twisted[http2]>=23.10.0; extra == \"twisted-http2\"",
+          "uvloop>=0.17.0; platform_system != \"Windows\" and extra == \"uvloop\""
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": ">=3.11",
+        "python_classifiers": [
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15"
+        ],
+        "platform_metadata": "Project declares cross-platform operation; platform dependencies include compiled TLS, XML and Twisted components.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [],
+        "training_rights": "No model selected for this candidate; release dependencies may have their own terms."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=scrapy%402.20.0&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/scrapy/scrapy/security-advisories?per_page=100",
+        "repository_advisories": [
+          {
+            "id": "GHSA-fwm7-29m4-rrj9",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-fwm7-29m4-rrj9",
+            "published": "2026-11-06T18:23:55Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": ">=1.6.0,<2.20.0",
+                "fixed": "2.20.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-466x-p45j-m4fx",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-466x-p45j-m4fx",
+            "published": "2026-11-06T18:23:50Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": ">=2.17.0,<2.20.0",
+                "fixed": "2.20.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-x3px-j3qh-fp5w",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-x3px-j3qh-fp5w",
+            "published": "2026-11-06T18:23:46Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": "<2.20.0",
+                "fixed": "2.20.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-j72p-v7rm-cwm3",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-j72p-v7rm-cwm3",
+            "published": "2026-11-06T18:23:41Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": ">=2.12.0,<2.20.0",
+                "fixed": "2.20.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-q7wc-mr9r-gcjh",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-q7wc-mr9r-gcjh",
+            "published": "2026-11-06T18:23:04Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": "<2.20.0",
+                "fixed": "2.20.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-76g3-c3x4-crvx",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-76g3-c3x4-crvx",
+            "published": "2026-07-07T10:49:02Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": "<= 2.16",
+                "fixed": "2.17"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cwxj-rr6w-m6w7",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-cwxj-rr6w-m6w7",
+            "published": "2026-03-12T14:53:01Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": ">=1.4.0,<=2.14.1",
+                "fixed": "2.14.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-4qqq-9vqf-3h3f",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-4qqq-9vqf-3h3f",
+            "published": "2024-05-14T12:01:41Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": "< 2.11.2",
+                "fixed": "2.11.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-jm3v-qxmh-hxwv",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-jm3v-qxmh-hxwv",
+            "published": "2024-05-14T12:01:43Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": "<2.11.2",
+                "fixed": "2.11.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-23j4-mw76-5v7h",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-23j4-mw76-5v7h",
+            "published": "2024-05-14T12:01:46Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": "<2.11.2",
+                "fixed": "2.11.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cc65-xxvf-f7r9",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-cc65-xxvf-f7r9",
+            "published": "2024-02-14T19:07:06Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": ">=2,<2.11.1",
+                "fixed": ">=2.11.1"
+              },
+              {
+                "package": "scrapy",
+                "range": "<1.8.4",
+                "fixed": ">=1.8.4,<2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-7j7m-v7m3-jqm7",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-7j7m-v7m3-jqm7",
+            "published": "2024-02-14T19:07:14Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": ">=2,<2.11.1",
+                "fixed": ">=2.11.1"
+              },
+              {
+                "package": "scrapy",
+                "range": "<1.8.4",
+                "fixed": ">=1.8.4,<2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cw9j-q3vf-hrrv",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-cw9j-q3vf-hrrv",
+            "published": "2024-02-14T19:07:22Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": ">=2,<2.11.1",
+                "fixed": ">=2.11.1"
+              },
+              {
+                "package": "scrapy",
+                "range": "<1.8.4",
+                "fixed": ">=1.8.4,<2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-9x8m-2xpf-crp3",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-9x8m-2xpf-crp3",
+            "published": "2022-07-25T11:55:51Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": ">=2,<2.6.2",
+                "fixed": ">=2.6.2"
+              },
+              {
+                "package": "scrapy",
+                "range": "<1.8.3",
+                "fixed": ">=1.8.3,<2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-mfjm-vh54-3f96",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-mfjm-vh54-3f96",
+            "published": "2022-03-01T15:12:38Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": ">=2,<2.6.0",
+                "fixed": ">=2.6.0"
+              },
+              {
+                "package": "scrapy",
+                "range": "<1.8.2",
+                "fixed": ">=1.8.2,<2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cjvr-mfj7-j4j8",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-cjvr-mfj7-j4j8",
+            "published": "2022-03-01T15:11:39Z",
+            "affected": [
+              {
+                "package": "scrapy",
+                "range": ">=2,<2.6.0",
+                "fixed": ">=2.6.0"
+              },
+              {
+                "package": "scrapy",
+                "range": "<1.8.2",
+                "fixed": ">=1.8.2,<2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-jwqp-28gf-p498",
+            "url": "https://github.com/scrapy/scrapy/security/advisories/GHSA-jwqp-28gf-p498",
+            "published": "2021-10-06T10:52:34Z",
+            "affected": [
+              {
+                "package": "Scrapy",
+                "range": ">=2,<2.5.1",
+                "fixed": ">=2.5.1"
+              },
+              {
+                "package": "Scrapy",
+                "range": "<1.8.1",
+                "fixed": ">=1.8.1,<2"
+              }
+            ]
+          }
+        ],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "collection",
+        "status": "Response parser evaluated",
+        "receipts": [
+          "../collection/comparison.json",
+          "../collection/official-pages.json"
+        ],
+        "timing_and_memory": "M1 CP312 matched-list accuracy, warm parser time and process RSS; not a live crawl."
+      },
+      "integration": "Compare stored response selectors without granting a second network downloader; a crawler integration must honor the same robots, identity, retry and page budgets.",
+      "cost": "High for a second downloader and scheduler. The selector alone shares its dependencies with Parsel.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "trafilatura",
+      "modules": "M02–M05",
+      "repository": "https://github.com/adbar/trafilatura",
+      "documentation": "https://trafilatura.readthedocs.io/",
+      "version": "2.4.0",
+      "latest_stable": "2.4.0",
+      "release_kind": "non-prerelease",
+      "tag": "v2.4.0",
+      "commit": "195a969613c8f262128b7238b534d372a56db2f5",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "canonical": "adbar/trafilatura",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-11-27T14:46:44Z",
+        "default_branch": "master",
+        "license": "Apache-2.0",
+        "release_date": "2026-11-23T17:52:00.820071Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/trafilatura/2.4.0/json",
+        "tags": "https://api.github.com/repos/adbar/trafilatura/tags?per_page=100",
+        "license": "https://api.github.com/repos/adbar/trafilatura/license"
+      },
+      "algorithm": "Main-content and metadata extraction with boilerplate filters and fallback rules.",
+      "release_artifacts": [
+        {
+          "filename": "trafilatura-2.4.0-py3-none-any.whl",
+          "size": 183984,
+          "sha256": "49dec72fb60d8bc0bb393a8b447706b511593fe88cfb1fd10d47e35ea2e2bf77",
+          "upload_time_iso_8601": "2026-11-23T17:52:00.820071Z",
+          "url": "https://files.pythonhosted.org/packages/42/16/7e6a86c1c05481006591e85248c94285fa0c7665340d824cf503b774cc17/trafilatura-2.4.0-py3-none-any.whl",
+          "yanked": false
+        },
+        {
+          "filename": "trafilatura-2.4.0.tar.gz",
+          "size": 435340,
+          "sha256": "79e7e025fd18c14ffe6899549b61516827a53a06e1d82bdac7127202667a5561",
+          "upload_time_iso_8601": "2026-11-23T17:52:03.927735Z",
+          "url": "https://files.pythonhosted.org/packages/a0/64/882e8fc266228bd2290871ea041f80ec41f348bc605dd1c2989f26cc5407/trafilatura-2.4.0.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "certifi",
+          "charset_normalizer>=3.5.3",
+          "courlan>=1.5.0",
+          "htmldate>=1.11.0",
+          "lxml>=6.1.3",
+          "urllib3<3,>=2.8.0",
+          "ruff==0.17.6; extra == \"dev\"",
+          "mypy==2.4.1; extra == \"dev\"",
+          "pytest==9.2.0; extra == \"dev\"",
+          "pytest-cov==7.1.0; extra == \"dev\"",
+          "types-lxml==2026.2.16; extra == \"dev\"",
+          "types-pycurl==7.49.0.20261122; extra == \"dev\"",
+          "brotli>=1.2.0; extra == \"all\"",
+          "faust-cchardet<3,>=2.2.1; extra == \"all\"",
+          "htmldate[speed]>=1.11.0; extra == \"all\"",
+          "py3langid>=0.4.0; extra == \"all\"",
+          "pycurl>=7.49.0; extra == \"all\"",
+          "tqdm>=4.67.1; extra == \"all\"",
+          "urllib3[socks]>=2.8.0; extra == \"all\"",
+          "backports.zstd>=1.7.0; python_version < \"3.14\" and extra == \"all\"",
+          "pandas==3.0.6; python_version >= \"3.11\" and extra == \"eval\"",
+          "tabulate==0.10.0; extra == \"eval\"",
+          "beautifulsoup4==4.15.0; extra == \"eval\"",
+          "boilerpy3==1.0.7; extra == \"eval\"",
+          "goose3==3.1.22; extra == \"eval\"",
+          "html2text==2025.4.15; extra == \"eval\"",
+          "html-text==0.7.1; extra == \"eval\"",
+          "inscriptis==2.7.5; extra == \"eval\"",
+          "justext==3.0.2; extra == \"eval\"",
+          "magic-html==0.1.8; python_version >= \"3.12\" and extra == \"eval\"",
+          "news-please==1.6.16; extra == \"eval\"",
+          "nltk==3.10.3; extra == \"eval\"",
+          "newspaper4k==0.9.6; extra == \"eval\"",
+          "readability-lxml==0.9; extra == \"eval\"",
+          "resiliparse==1.0.9; extra == \"eval\"",
+          "sphinx==9.1.0; python_version >= \"3.12\" and extra == \"docs\"",
+          "pydata-sphinx-theme==0.22.0; python_version >= \"3.12\" and extra == \"docs\"",
+          "docutils==0.22.4; python_version >= \"3.12\" and extra == \"docs\"",
+          "sphinx-sitemap==2.9.0; python_version >= \"3.12\" and extra == \"docs\"",
+          "myst-parser==5.1.0; python_version >= \"3.12\" and extra == \"docs\"",
+          "sphinxcontrib-programoutput==0.20; python_version >= \"3.12\" and extra == \"docs\"",
+          "sphinxext-opengraph==0.13.0; python_version >= \"3.12\" and extra == \"docs\""
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": ">=3.10",
+        "python_classifiers": [
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: 3.15"
+        ],
+        "platform_metadata": "MacOS, Microsoft and POSIX classifiers; lxml and dependency wheels also required.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [],
+        "training_rights": "No model selected for this candidate; release dependencies may have their own terms."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=trafilatura%402.4.0&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/adbar/trafilatura/security-advisories?per_page=100",
+        "repository_advisories": [],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "collection",
+        "status": "Main text extraction evaluated",
+        "receipts": [
+          "../collection/official-pages.json"
+        ],
+        "timing_and_memory": "M1 CP312 archived public article/layout checks, time and process RSS."
+      },
+      "integration": "Candidate to extract body text from a saved response; verify heading/paragraph identity and keep original offsets for citations.",
+      "cost": "Medium. Korean bulletin tables, short notices and repeated headings require separate checks.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "docling",
+      "modules": "M04–M08",
+      "repository": "https://github.com/docling-project/docling",
+      "documentation": "https://docling-project.github.io/docling/",
+      "version": "2.155.0",
+      "latest_stable": "2.155.0",
+      "release_kind": "non-prerelease",
+      "tag": "v2.155.0",
+      "commit": "4335cd36b13d927a3d3bc71d6b08e351251e6ff4",
+      "license": "MIT",
+      "maintenance": {
+        "canonical": "docling-project/docling",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-01T15:39:07Z",
+        "default_branch": "main",
+        "license": "MIT",
+        "release_date": "2026-11-30T12:01:01.413630Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/docling/2.155.0/json",
+        "tags": "https://api.github.com/repos/docling-project/docling/tags?per_page=100",
+        "license": "https://api.github.com/repos/docling-project/docling/license"
+      },
+      "algorithm": "Layout detection and TableFormer recover document structure, reading order, table cells and page locations; OCR backend optional.",
+      "release_artifacts": [
+        {
+          "filename": "docling-2.155.0-py3-none-any.whl",
+          "size": 5367,
+          "sha256": "37dd8d713fe0961b6ad6c9ade62b19a572a85b440644e8f3c717d415dda925d8",
+          "upload_time_iso_8601": "2026-11-30T12:01:01.413630Z",
+          "url": "https://files.pythonhosted.org/packages/80/f2/c99d15b512f824efe494e1e38e3f614dbdda66ff6c5e874c81037736c7ce/docling-2.155.0-py3-none-any.whl",
+          "yanked": false
+        },
+        {
+          "filename": "docling-2.155.0.tar.gz",
+          "size": 9315,
+          "sha256": "a06179450853d7f62a72a607a2de4f5a1870cd996d0488854ac04750d2416135",
+          "upload_time_iso_8601": "2026-11-30T12:01:03.667640Z",
+          "url": "https://files.pythonhosted.org/packages/e5/2d/47b6c6f63c468159c5993d1cd0a18243ac08505a906c80f9c141fbddd3af/docling-2.155.0.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "docling-slim[standard]==2.155.0",
+          "docling-slim[models-asr-inline]==2.155.0; extra == \"asr\"",
+          "docling-slim[format-audio]==2.155.0; extra == \"audio\"",
+          "docling-slim[feat-ocr-easyocr]==2.155.0; extra == \"easyocr\"",
+          "docling-slim[format-html-render]==2.155.0; extra == \"htmlrender\"",
+          "docling-slim[feat-ocr-mac]==2.155.0; extra == \"ocrmac\"",
+          "docling-slim[models-onnxruntime]==2.155.0; extra == \"onnxruntime\"",
+          "docling-slim[feat-ocr-rapidocr-onnx]==2.155.0; extra == \"rapidocr\"",
+          "docling-slim[models-remote]==2.155.0; extra == \"remote-serving\"",
+          "docling-slim[feat-ocr-tesserocr]==2.155.0; extra == \"tesserocr\"",
+          "docling-slim[models-vlm-inline]==2.155.0; extra == \"vlm\"",
+          "docling-slim[format-xml-xbrl]==2.155.0; extra == \"xbrl\""
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": "<4.0,>=3.10",
+        "python_classifiers": [
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14"
+        ],
+        "platform_metadata": "Mac, Windows and Linux classifier support; native inference/runtime/model prerequisites are backend dependent.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [
+          {
+            "model": "docling-project/docling-models",
+            "revision": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+            "license": [
+              "cdla-permissive-2.0",
+              "apache-2.0"
+            ],
+            "representative_files": [
+              {
+                "filename": "model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+                "size": 212758388,
+                "sha256": "2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9"
+              },
+              {
+                "filename": "model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+                "size": 145453276,
+                "sha256": "3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718"
+              }
+            ],
+            "source": "https://huggingface.co/docling-project/docling-models/tree/2199320848bb9a8a519d22e4b528185a4f9a6f64"
+          },
+          {
+            "model": "docling-project/docling-layout-heron",
+            "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+            "license": "apache-2.0",
+            "representative_files": [
+              {
+                "filename": "model.safetensors",
+                "size": 171658996,
+                "sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c"
+              }
+            ],
+            "source": "https://huggingface.co/docling-project/docling-layout-heron/tree/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8"
+          }
+        ],
+        "training_rights": "Model cards carry separate model/data terms and technical-report provenance. Training-data reuse rights for every model or dataset have not been cleared; no asset is included in CHIRON."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=docling%402.155.0&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/docling-project/docling/security-advisories?per_page=100",
+        "repository_advisories": [
+          {
+            "id": "GHSA-73f3-fm24-hwwp",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-73f3-fm24-hwwp",
+            "published": "2026-11-26T16:36:23Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.103.0, < 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.103.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-ph55-ff4r-394x",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-ph55-ff4r-394x",
+            "published": "2026-11-26T16:36:20Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.45.0, < 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5vv3-8qw3-vx9m",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-5vv3-8qw3-vx9m",
+            "published": "2026-11-26T16:36:18Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-j6r9-346p-3jwx",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-j6r9-346p-3jwx",
+            "published": "2026-11-26T16:36:15Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-22fq-rcgj-7r62",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-22fq-rcgj-7r62",
+            "published": "2026-11-26T16:36:12Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.121.0, < 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.121.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-hf4h-9fqx-vxqc",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-hf4h-9fqx-vxqc",
+            "published": "2026-11-26T16:36:09Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.143.0, < 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.143.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-93mg-6p66-56j5",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-93mg-6p66-56j5",
+            "published": "2026-11-26T16:36:07Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.73.0, < 2.154.0",
+                "fixed": "2.154.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.154.0",
+                "fixed": "2.154.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-39r3-7827-8r2r",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-39r3-7827-8r2r",
+            "published": "2026-11-19T15:44:34Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.6.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-4gw8-58r9-7492",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-4gw8-58r9-7492",
+            "published": "2026-11-19T15:44:32Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.13.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-g38r-q9hq-84mq",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-g38r-q9hq-84mq",
+            "published": "2026-11-19T15:44:30Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.45.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-fjj3-mv58-3ggf",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-fjj3-mv58-3ggf",
+            "published": "2026-11-19T15:44:39Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.114.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.114.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5246-gwx6-qh49",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-5246-gwx6-qh49",
+            "published": "2026-11-19T15:44:37Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.6.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-7hgp-2gq7-jfvr",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-7hgp-2gq7-jfvr",
+            "published": "2026-11-19T15:44:28Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.113.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.113.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-p85c-4jcv-5vh7",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-p85c-4jcv-5vh7",
+            "published": "2026-11-19T15:44:25Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.107.0, < 2.151.1",
+                "fixed": "2.151.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.107.0, < 2.151.1",
+                "fixed": "2.151.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-gv93-x34v-mgwq",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-gv93-x34v-mgwq",
+            "published": "2026-11-19T15:44:23Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.151.0",
+                "fixed": "2.151.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.151.0",
+                "fixed": "2.151.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cvvj-vhrh-gxp9",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-cvvj-vhrh-gxp9",
+            "published": "2026-10-23T08:56:54Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.107.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.107.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-h8jf-9f4f-2v9h",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-h8jf-9f4f-2v9h",
+            "published": "2026-10-23T09:08:41Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.132.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.132.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-m5xp-wvrj-48wx",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-m5xp-wvrj-48wx",
+            "published": "2026-10-23T09:05:18Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.62.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-969p-q7h6-6fr8",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-969p-q7h6-6fr8",
+            "published": "2026-10-23T08:56:05Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-c2w9-g7hj-xcr8",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-c2w9-g7hj-xcr8",
+            "published": "2026-10-23T09:07:04Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.140.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.140.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-9x7c-8865-v96p",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-9x7c-8865-v96p",
+            "published": "2026-10-23T08:55:22Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.100.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.100.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-75hv-jmgq-436v",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-75hv-jmgq-436v",
+            "published": "2026-10-23T08:54:25Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.73.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-48p5-hc4j-vw33",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-48p5-hc4j-vw33",
+            "published": "2026-10-23T09:04:44Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-69wq-5mw3-2r48",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-69wq-5mw3-2r48",
+            "published": "2026-10-23T09:07:39Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.75.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-c96j-6mjg-cc9q",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-c96j-6mjg-cc9q",
+            "published": "2026-10-23T09:05:52Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-g7gr-w7v4-9mxc",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-g7gr-w7v4-9mxc",
+            "published": "2026-10-23T09:06:28Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.115.0, < 2.142.1",
+                "fixed": "2.142.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.115.0, < 2.142.1",
+                "fixed": "2.142.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cgc7-9qp3-86m3",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-cgc7-9qp3-86m3",
+            "published": "2026-09-29T09:22:19Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.0.0, < 2.131.0",
+                "fixed": "2.131.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.131.0",
+                "fixed": "2.131.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-3cr3-8m4c-fpxw",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-3cr3-8m4c-fpxw",
+            "published": "2026-09-29T09:22:48Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.45.0, < 2.131.0",
+                "fixed": "2.131.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.131.0",
+                "fixed": "2.131.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-p3fw-7699-7926",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-p3fw-7699-7926",
+            "published": "2026-10-01T11:55:46Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.95.0, < 2.132.0",
+                "fixed": "2.132.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.95.0, < 2.132.0",
+                "fixed": "2.132.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-h42j-9hcc-3cwc",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-h42j-9hcc-3cwc",
+            "published": "2026-09-29T09:31:16Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.83.0, < 2.131.0",
+                "fixed": "2.131.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.131.0",
+                "fixed": "2.131.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-2q7x-pcqq-p4rm",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-2q7x-pcqq-p4rm",
+            "published": "2026-10-19T10:31:47Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.114.0, < 2.132.0",
+                "fixed": "2.132.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.114.0, < 2.132.0",
+                "fixed": "2.132.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-x3q2-h9hx-4r4j",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-x3q2-h9hx-4r4j",
+            "published": "2026-10-01T11:54:36Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.94.0, < 2.132.0",
+                "fixed": "2.132.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.94.0, < 2.132.0",
+                "fixed": "2.132.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-p944-4xh2-x776",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-p944-4xh2-x776",
+            "published": "2026-09-29T09:30:45Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.16.0, < 2.131.0",
+                "fixed": "2.131.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.131.0",
+                "fixed": "2.131.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-4xhp-xg4w-8ppm",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-4xhp-xg4w-8ppm",
+            "published": "2026-08-24T13:31:59Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.107.0",
+                "fixed": "2.120.3"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-q43m-vhcp-mhvm",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-q43m-vhcp-mhvm",
+            "published": "2026-09-28T09:07:21Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.82.0, < 2.118.1",
+                "fixed": "2.118.1"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.118.1",
+                "fixed": "2.118.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-9jxx-vjrv-h2rq",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-9jxx-vjrv-h2rq",
+            "published": "2026-09-29T09:13:39Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.27.0, < 2.131.0",
+                "fixed": "2.131.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.131.0",
+                "fixed": "2.131.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-pc36-qwjq-x68c",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-pc36-qwjq-x68c",
+            "published": "2026-10-01T11:55:06Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.91.0, < 2.132.0",
+                "fixed": "2.132.0"
+              },
+              {
+                "package": "docling-slim",
+                "range": ">= 2.92.0, < 2.132.0",
+                "fixed": "2.132.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-cjqg-rq2h-2fvj",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-cjqg-rq2h-2fvj",
+            "published": "2026-06-02T13:04:32Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.91.0",
+                "fixed": "2.91.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-m88r-rg27-5xfg",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-m88r-rg27-5xfg",
+            "published": "2026-06-02T13:04:56Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">=2.13.0, <2.74.0",
+                "fixed": "2.74.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-r3xg-rg9j-67fv",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-r3xg-rg9j-67fv",
+            "published": "2026-06-02T13:06:43Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">=2.45.0, <2.91.0",
+                "fixed": "2.91.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-2j5p-7p5m-cvqr",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-2j5p-7p5m-cvqr",
+            "published": "2026-06-02T13:07:51Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">=2.73.0, <2.91.0",
+                "fixed": "2.91.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-q29v-xc37-wh5m",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-q29v-xc37-wh5m",
+            "published": "2026-06-02T13:12:12Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": "< 2.94.0",
+                "fixed": "2.94.0"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-pj2v-ggqh-cmq2",
+            "url": "https://github.com/docling-project/docling/security/advisories/GHSA-pj2v-ggqh-cmq2",
+            "published": "2026-06-02T13:12:17Z",
+            "affected": [
+              {
+                "package": "docling",
+                "range": ">= 2.82.0, < 2.91.0",
+                "fixed": "2.91.0"
+              }
+            ]
+          }
+        ],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "documents",
+        "status": "Slim HTML backend evaluated; standard PDF model not run",
+        "receipts": [
+          "../documents/docling-html.json",
+          "../documents/runtime-inventory.json",
+          "../documents/distributions.json"
+        ],
+        "timing_and_memory": "M1 CP314 same HTML fixture, 2/4 structural checks versus CHIRON 4/4, median 813.22ms and peak process RSS 161218560 bytes; PDF model metrics unavailable."
+      },
+      "integration": "Translate parser output into source-bounded coordinates; validate original page, title, context and logic independently.",
+      "cost": "High. The top-level package is a metapackage. Backends, models and platform libraries add separate constraints.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "playwright",
+      "modules": "M01–M03",
+      "repository": "https://github.com/microsoft/playwright-python",
+      "documentation": "https://playwright.dev/python/docs/intro",
+      "version": "1.65.3",
+      "latest_stable": "1.65.3",
+      "release_kind": "non-prerelease",
+      "tag": "v1.65.3",
+      "commit": "ac446742fb7703105365fa01ace4e9a8023175f2",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "canonical": "microsoft/playwright-python",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-12-01T22:19:57Z",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "release_date": "2026-12-01T22:24:42.147533Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/playwright/1.65.3/json",
+        "tags": "https://api.github.com/repos/microsoft/playwright-python/tags?per_page=100",
+        "license": "https://api.github.com/repos/microsoft/playwright-python/license"
+      },
+      "algorithm": "Native browser protocol via a bundled driver, with separate browser engines and install steps.",
+      "release_artifacts": [
+        {
+          "filename": "playwright-1.65.3-py3-none-macosx_10_13_x86_64.whl",
+          "size": 50303241,
+          "sha256": "2456d6192714c6ac74157beb1db37e37d760b7da087ccdd9cdd265fda3000542",
+          "upload_time_iso_8601": "2026-12-01T22:24:42.147533Z",
+          "url": "https://files.pythonhosted.org/packages/48/7f/4c23d00929596f5c89f1b52b4bcc0dfdf1438f9ef0d3b500e1c951cc146d/playwright-1.65.3-py3-none-macosx_10_13_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-macosx_11_0_arm64.whl",
+          "size": 48759625,
+          "sha256": "eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e",
+          "upload_time_iso_8601": "2026-12-01T22:24:45.591437Z",
+          "url": "https://files.pythonhosted.org/packages/1e/f7/72b7ba0e8b7ce85e8648fb5292ebbd8f9981d87dbd081dcb071d3eb9c8e6/playwright-1.65.3-py3-none-macosx_11_0_arm64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-macosx_11_0_universal2.whl",
+          "size": 50303242,
+          "sha256": "3d74faa13cd55a6021c79ec9c2c8e9dbc42d0189d0da33934b62ecee4c5b9ca1",
+          "upload_time_iso_8601": "2026-12-01T22:24:48.558787Z",
+          "url": "https://files.pythonhosted.org/packages/64/6d/e4593d81fd3d918ebf94ba0d2ddc2b431daebffb1f7196e9bcd5032692ee/playwright-1.65.3-py3-none-macosx_11_0_universal2.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-manylinux1_x86_64.whl",
+          "size": 54398060,
+          "sha256": "e1615b0858acfc20ca2b81bfdb74a0792a5e614889f296300d222446a55a77bf",
+          "upload_time_iso_8601": "2026-12-01T22:24:51.498181Z",
+          "url": "https://files.pythonhosted.org/packages/83/c3/a8f0cdfb74f3f003cef75d542043a051927ba13d9d32d1d4852601bff53e/playwright-1.65.3-py3-none-manylinux1_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "size": 53620824,
+          "sha256": "ab3661382c10e654ac9fb5623958d8d349d1971e078ee9ac58fe78f19395413f",
+          "upload_time_iso_8601": "2026-12-01T22:24:54.754599Z",
+          "url": "https://files.pythonhosted.org/packages/68/82/66829d7dd832368e02dba6345b3ee0efe5f8e1d00a9d74056dc256455fec/playwright-1.65.3-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-win32.whl",
+          "size": 42583553,
+          "sha256": "ca8d8dd27d678b2beea9bde3dc3819f7e461848ea197eb5578c006bc9d2f91a8",
+          "upload_time_iso_8601": "2026-12-01T22:24:57.489078Z",
+          "url": "https://files.pythonhosted.org/packages/93/cd/6b067ff7c449c93095a846464a051bc7274a3d8afd12702e3170362a21cf/playwright-1.65.3-py3-none-win32.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-win_amd64.whl",
+          "size": 42583562,
+          "sha256": "679ef01e2b5af0d46338945614abb1d9243bba6c89a541ea1683140f25582cb4",
+          "upload_time_iso_8601": "2026-12-01T22:25:00.248238Z",
+          "url": "https://files.pythonhosted.org/packages/f1/20/903370e136597096197c6a1516a51da837667f73e3a138514178cd85e62d/playwright-1.65.3-py3-none-win_amd64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3-py3-none-win_arm64.whl",
+          "size": 38164257,
+          "sha256": "ca342de62a57ebb7576bbe0d26474ffcd6b28473d7a33b90f38f1ae331852c59",
+          "upload_time_iso_8601": "2026-12-01T22:25:03.249494Z",
+          "url": "https://files.pythonhosted.org/packages/bb/f9/580e46ee19dc0edb16f5fd9414102914eef09a6964b8e7c39bc53b46b811/playwright-1.65.3-py3-none-win_arm64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "playwright-1.65.3.tar.gz",
+          "size": 10226043,
+          "sha256": "fbe0fd38372d3ca749f5d0b9fabfc4d7219312e22221d2f3c89bd0ba4ad144bf",
+          "upload_time_iso_8601": "2026-12-01T22:25:05.680752Z",
+          "url": "https://files.pythonhosted.org/packages/57/e5/a02f83086bdc1d3737f6600d32002677dd5ac9bccd7780c7d4acc2680233/playwright-1.65.3.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "greenlet<4.0.0,>=3.1.1"
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": ">=3.10",
+        "python_classifiers": [
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14"
+        ],
+        "platform_metadata": "Ships separate Windows, Linux and Mac wheels (Apple Silicon included), plus browser downloads outside wheel.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [],
+        "training_rights": "No model selected for this candidate; release dependencies may have their own terms."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=playwright%401.65.3&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/microsoft/playwright-python/security-advisories?per_page=100",
+        "repository_advisories": [],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "collection",
+        "status": "Python client and bundled driver started; Chrome launch failed",
+        "receipts": [
+          "playwright-launch.json"
+        ],
+        "timing_and_memory": "M1 CP312, installed Chrome 158 terminated with SIGABRT before page/context creation in one attempt. No rendering metrics."
+      },
+      "integration": "Use only if justified on authorized JavaScript boards, with explicit browser identity/requests counted. Compare actual pages to saved evidence.",
+      "cost": "High. Platform-specific wheel and browser binaries must both be maintained.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "kiwipiepy",
+      "modules": "M09–M11, M13",
+      "repository": "https://github.com/bab2min/kiwipiepy",
+      "documentation": "https://bab2min.github.io/kiwipiepy/",
+      "version": "0.25.1",
+      "latest_stable": "0.25.1",
+      "release_kind": "non-prerelease",
+      "tag": "v0.25.1",
+      "commit": "5ef9adb058a0dd54fae1b806abe03c02cf1824a2",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "canonical": "bab2min/kiwipiepy",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-11-20T09:35:57Z",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "release_date": "2026-11-20T09:37:28.457742Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/kiwipiepy/0.25.1/json",
+        "tags": "https://api.github.com/repos/bab2min/kiwipiepy/tags?per_page=100",
+        "license": "https://api.github.com/repos/bab2min/kiwipiepy/license"
+      },
+      "algorithm": "Korean morphological analysis, dictionary and statistical language models resolve inflection/spacing for retrieval.",
+      "release_artifacts": [
+        {
+          "filename": "kiwipiepy-0.25.1-cp314-cp314t-macosx_10_15_x86_64.whl",
+          "size": 15597997,
+          "sha256": "5ab1c43c12f9298f11c3b66664262b2ca6d6c218894bc8bd2ef70ba253a71c78",
+          "upload_time_iso_8601": "2026-11-20T09:50:39.245392Z",
+          "url": "https://files.pythonhosted.org/packages/77/f2/6c7696ffd15864355260047797f8b5815bcd361cb7fafada6af2937d5556/kiwipiepy-0.25.1-cp314-cp314t-macosx_10_15_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp314-cp314t-macosx_11_0_arm64.whl",
+          "size": 6211049,
+          "sha256": "caf540279f87218df6e52fff98715b9c1707d0752aebeb47dc47bde4665f4ed0",
+          "upload_time_iso_8601": "2026-11-20T09:43:20.621633Z",
+          "url": "https://files.pythonhosted.org/packages/b7/a9/5d0b5902a7048c54374dd12ce64ca131bf221111169b337d89aeb4a71538/kiwipiepy-0.25.1-cp314-cp314t-macosx_11_0_arm64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 5410937,
+          "sha256": "d6a516e3909e75e49d12425ea1f0099e396a3e0cd996f2bb0641f69c532ef40f",
+          "upload_time_iso_8601": "2026-11-20T09:59:27.299525Z",
+          "url": "https://files.pythonhosted.org/packages/3d/db/25c6a862c34cab5182a4bc951e23b6f7fcc385c6fb689990cdc178f3bba2/kiwipiepy-0.25.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 11856750,
+          "sha256": "7623c75b04fbc5fd9907596cb6c43305902f85fea20d0e76832186a493b33108",
+          "upload_time_iso_8601": "2026-11-20T10:17:04.859229Z",
+          "url": "https://files.pythonhosted.org/packages/a3/16/c84c5b5a6ccb7c6fcfecdd4eb04821d8a7bfc21139b757b82e52d2233bd5/kiwipiepy-0.25.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp314-cp314t-win_amd64.whl",
+          "size": 4045714,
+          "sha256": "4edc74cba3e80f879a66a384154b1d0bbd6771ec23aa3cb1908138ffe3618df5",
+          "upload_time_iso_8601": "2026-11-20T09:54:09.398647Z",
+          "url": "https://files.pythonhosted.org/packages/ac/1c/c50761045b2c9d19917c5e82a6e67939ec1c03021fadc9d9f42faacd0801/kiwipiepy-0.25.1-cp314-cp314t-win_amd64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp39-abi3-macosx_10_14_x86_64.whl",
+          "size": 15586714,
+          "sha256": "6dcaaa9cce9252b8a9a5678a8809f047073279f741db5672480b92ab55501ff7",
+          "upload_time_iso_8601": "2026-11-20T09:54:15.876419Z",
+          "url": "https://files.pythonhosted.org/packages/44/4f/7535ccf9dde81db4ff17021e462d113e51cb128d43b0bc0eab449a4f082c/kiwipiepy-0.25.1-cp39-abi3-macosx_10_14_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp39-abi3-macosx_11_0_arm64.whl",
+          "size": 6199869,
+          "sha256": "98e29d6a2cff85387a81d5eb4806f0c8f532b8cc3affd7607e29ba4b0c0f8dbc",
+          "upload_time_iso_8601": "2026-11-20T09:43:05.574554Z",
+          "url": "https://files.pythonhosted.org/packages/7e/62/62dbc6cd3e78c3e5f9df51ec93f81e35f50f788afcef5d5fb11fd01be7c1/kiwipiepy-0.25.1-cp39-abi3-macosx_11_0_arm64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 5408802,
+          "sha256": "de73aefea97f71504c7dd37c8e3d583150e9e1d11629cbc3056f39cbe5d80a40",
+          "upload_time_iso_8601": "2026-11-20T09:59:28.619246Z",
+          "url": "https://files.pythonhosted.org/packages/68/c1/3e8c970c5851d6f2343901c27c43f3f44417da131a9b375fdf335d412f69/kiwipiepy-0.25.1-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 11857393,
+          "sha256": "393bfd8b13c4cd3efa2a982c0ab85d72ca7a46098d41471bedd613d2beb8d634",
+          "upload_time_iso_8601": "2026-11-20T10:17:06.888688Z",
+          "url": "https://files.pythonhosted.org/packages/29/e2/5a69d9be4eddf86efe2c4cbed7ced33b864270bedd1dedb71e7a1282e231/kiwipiepy-0.25.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1-cp39-abi3-win_amd64.whl",
+          "size": 3935017,
+          "sha256": "8649045f623db1531ffd1d3c083d030b0b2ecdee6a7cfbd9597fa15827cff478",
+          "upload_time_iso_8601": "2026-11-20T09:58:33.190949Z",
+          "url": "https://files.pythonhosted.org/packages/ea/f9/e544465e4f281dd702d655e5861152d6687b07a17278c5da3b63937fd58f/kiwipiepy-0.25.1-cp39-abi3-win_amd64.whl",
+          "yanked": false
+        },
+        {
+          "filename": "kiwipiepy-0.25.1.tar.gz",
+          "size": 2614917,
+          "sha256": "d86609d4354737a9bb3c85222e2b5adb14f10d39366f12fd71b207d114fb069f",
+          "upload_time_iso_8601": "2026-11-20T09:37:28.457742Z",
+          "url": "https://files.pythonhosted.org/packages/52/fe/7e4296a69f649c037ffb8c12ccd647b099f75b0fa6d5804e209270fa88b7/kiwipiepy-0.25.1.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "kiwipiepy_model<0.26,>=0.25",
+          "numpy",
+          "tqdm"
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": ">=3.9",
+        "python_classifiers": [],
+        "platform_metadata": "Ships separate Windows/Linux/Mac native wheels, special 3.14t wheels and cp39-abi3 wheels for standard CPython including arm64.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [
+          {
+            "model": "kiwipiepy_model",
+            "revision": "0.25.0",
+            "license": "Apache-2.0",
+            "representative_files": [
+              {
+                "filename": "kiwipiepy_model-0.25.0.tar.gz",
+                "sha256": "a0636ca58dd1b058747dff5199f3e90e21c92822abb805cc0786895896e59bef",
+                "size": 87880618
+              }
+            ],
+            "source": "https://pypi.org/project/kiwipiepy-model/0.25.0/"
+          }
+        ],
+        "training_rights": "The project distributes trained models under Apache-2.0 and credits the National Institute of Korean Language Sejong and Modu corpora. Corpus access and redistribution are governed separately. Upstream does not include the original training corpora.",
+        "source": "https://github.com/bab2min/Kiwi/blob/main/NOTICE"
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=kiwipiepy%400.25.1&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/bab2min/kiwipiepy/security-advisories?per_page=100",
+        "repository_advisories": [],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "search",
+        "status": "Morphology plus SQLite FTS5/BM25 evaluated",
+        "receipts": [
+          "../search/results.json",
+          "../search/results-repeat.json"
+        ],
+        "timing_and_memory": "CP312 on an M1 MacBook Air with 8 GB; same labelled queries, ranking quality, tokenizer preparation latency, query latency and peak process RSS."
+      },
+      "integration": "Optional query/document tokenization plus baseline retrieval. Preserve literal official citations and eligibility decisions.",
+      "cost": "Medium. Wrapper contains native code and a separate Korean model bundle.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "flagembedding",
+      "modules": "M09–M11, M13",
+      "repository": "https://github.com/FlagOpen/FlagEmbedding",
+      "documentation": "https://bge-model.com/",
+      "version": "1.4.2",
+      "latest_stable": "1.4.2",
+      "release_kind": "non-prerelease",
+      "tag": "v1.4.2",
+      "commit": "fd1a2bdf69488ffebe0327999d4400d8c8058a0b",
+      "license": "MIT",
+      "maintenance": {
+        "canonical": "FlagOpen/FlagEmbedding",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-10-27T09:50:16Z",
+        "default_branch": "master",
+        "license": "MIT",
+        "release_date": "2026-08-24T02:57:20.271640Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/FlagEmbedding/1.4.2/json",
+        "tags": "https://api.github.com/repos/FlagOpen/FlagEmbedding/tags?per_page=100",
+        "license": "https://api.github.com/repos/FlagOpen/FlagEmbedding/license"
+      },
+      "algorithm": "Learned dense, sparse and multi-vector retrieval with BGE-M3 and optional reranking models.",
+      "release_artifacts": [
+        {
+          "filename": "flagembedding-1.4.2-py3-none-any.whl",
+          "size": 250528,
+          "sha256": "35e33a08e8ed5e299eabbe3bc23518eb66a424dd29ee08fb3802bf9aef9e9bf2",
+          "upload_time_iso_8601": "2026-08-24T02:57:20.271640Z",
+          "url": "https://files.pythonhosted.org/packages/6e/4a/eb1a033d744e5a854f0918b2a002fca0d7db72078aa70b5145d5100141c1/flagembedding-1.4.2-py3-none-any.whl",
+          "yanked": false
+        },
+        {
+          "filename": "flagembedding-1.4.2.tar.gz",
+          "size": 180480,
+          "sha256": "c9dfd0faac52ae7f87a7ac47bd58fdacdd0ce3ef48a097b8255ddc86df88bb1b",
+          "upload_time_iso_8601": "2026-08-24T02:57:21.895854Z",
+          "url": "https://files.pythonhosted.org/packages/d1/08/bb721397c76d0750c8f485e6e9d2e9792ae96ae692bf930d95d9d58560bb/flagembedding-1.4.2.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "torch>=1.6.0",
+          "transformers<6.0.0,>=4.44.2",
+          "datasets>=2.19.0",
+          "accelerate>=0.20.1",
+          "sentence_transformers",
+          "peft",
+          "ir-datasets",
+          "sentencepiece",
+          "protobuf",
+          "deepspeed; extra == \"finetune\"",
+          "flash-attn; extra == \"finetune\""
+        ],
+        "scope": "All published direct requirements with environment and extra markers. Package resolution is platform specific."
+      },
+      "compatibility": {
+        "requires_python": null,
+        "python_classifiers": [],
+        "platform_metadata": "Single py3-none-any wheel; matrix controlled by torch/transformers, selected model and hardware.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [
+          {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "license": "mit",
+            "representative_files": [
+              {
+                "filename": "onnx/model.onnx_data",
+                "size": 2266820608,
+                "sha256": "1eebfb28493f67bba03ce0ef64bfdc7fc5a3bd9d7493f818bb1d78cd798416b4"
+              },
+              {
+                "filename": "pytorch_model.bin",
+                "size": 2271145830,
+                "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+              }
+            ],
+            "source": "https://huggingface.co/BAAI/bge-m3/tree/5617a9f61b028005a4858fdac845db406aefb181"
+          }
+        ],
+        "training_rights": "Upstream documents its MLDR training split and inherited XLM-RoBERTa-based model. MIT model card does not clear all datasets for CHIRON reuse; no training data redistribution or model download.",
+        "source": "https://huggingface.co/BAAI/bge-m3/blob/5617a9f61b028005a4858fdac845db406aefb181/README.md"
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=flagembedding%401.4.2&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/FlagOpen/FlagEmbedding/security-advisories?per_page=100",
+        "repository_advisories": [],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "search",
+        "status": "Code distribution verified; BGE-M3 weights not executed",
+        "receipts": [
+          "../search/README.md"
+        ],
+        "timing_and_memory": "Wrapper and model file metadata verified. Runtime latency, memory and ranking benefit unmeasured."
+      },
+      "integration": "Optional local-only embedding feature behind text retrieval and eligibility filters. Score a new set before changing defaults.",
+      "cost": "High. Model snapshot, tokenizer, framework, memory and per-language quality each need to be pinned.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "pyhwp",
+      "modules": "M04–M07",
+      "repository": "https://github.com/mete0r/pyhwp",
+      "documentation": "https://pyhwp.readthedocs.io/en/latest/",
+      "version": "0.1b15",
+      "latest_stable": null,
+      "release_kind": "pre-release only; all PyPI releases alpha or beta",
+      "tag": "0.1b15",
+      "commit": "1b9f3eb82c1e488e0c5259f16dfc679840596898",
+      "license": "AGPL-3.0-or-later",
+      "maintenance": {
+        "canonical": "mete0r/pyhwp",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-05-19T17:05:35Z",
+        "default_branch": "master",
+        "license": "NOASSERTION",
+        "release_date": "2020-05-30T07:19:34.965605Z"
+      },
+      "sources": {
+        "metadata": "https://pypi.org/pypi/pyhwp/0.1b15/json",
+        "tags": "https://api.github.com/repos/mete0r/pyhwp/tags?per_page=100",
+        "license": "https://pypi.org/project/pyhwp/0.1b15/"
+      },
+      "algorithm": "Parses legacy binary HWP v5 compound streams and records. HWPX is a different format.",
+      "release_artifacts": [
+        {
+          "filename": "pyhwp-0.1b15.tar.gz",
+          "size": 218143,
+          "sha256": "85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328",
+          "upload_time_iso_8601": "2020-05-30T07:19:34.965605Z",
+          "url": "https://files.pythonhosted.org/packages/ec/38/2a95e3772d9168065f3391d62012f6b34e122d8eafd2ebcccf675a3ef23d/pyhwp-0.1b15.tar.gz",
+          "yanked": false
+        }
+      ],
+      "dependencies": {
+        "requirement_lines": [
+          "cryptography ; platform_python_implementation != \"Jython\"",
+          "lxml ; platform_python_implementation != \"Jython\"",
+          "olefile >= 0.43 ; platform_python_implementation != \"Jython\""
+        ],
+        "source": "https://raw.githubusercontent.com/mete0r/pyhwp/1b9f3eb82c1e488e0c5259f16dfc679840596898/requirements.in",
+        "scope": "Source-declared for CPython; additional build/setup dependencies not resolved here"
+      },
+      "compatibility": {
+        "requires_python": null,
+        "python_classifiers": [
+          "Programming Language :: Python :: 3.5",
+          "Programming Language :: Python :: 3.6",
+          "Programming Language :: Python :: 3.7",
+          "Programming Language :: Python :: 3.8"
+        ],
+        "platform_metadata": "Classifiers end at Python 3.8. Historical OS Independent classifier; sdist only; modern 3.12–3.14 install unsupported until measured.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [],
+        "training_rights": "No model selected for this candidate; release dependencies may have their own terms."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": "https://api.github.com/advisories?ecosystem=pip&affects=pyhwp%400.1b15&per_page=100",
+        "package_query_ids": [],
+        "pypi_version_advisories": [],
+        "repository_query": "https://api.github.com/repos/mete0r/pyhwp/security-advisories?per_page=100",
+        "repository_advisories": [],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "documents",
+        "status": "HWP5 paragraph record reader evaluated",
+        "receipts": [
+          "../documents/distributions.json"
+        ],
+        "timing_and_memory": "M1 CP314 authored HWP5 paragraphs, 3/3 matched with UTF-16 spans; timing and process RSS in receipt. Full OLE HWP support unmeasured."
+      },
+      "integration": "Isolate conversion, then corroborate text and coordinates with official document bytes. License review before shipping or network service use.",
+      "cost": "High. Last PyPI release is a pre-release from 2020, current Python support unconfirmed.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    },
+    {
+      "id": "tesseract",
+      "modules": "M04–M07",
+      "repository": "https://github.com/tesseract-ocr/tesseract",
+      "documentation": "https://tesseract-ocr.github.io/tessdoc/",
+      "version": "5.5.5",
+      "latest_stable": "5.5.5",
+      "release_kind": "non-prerelease",
+      "tag": "5.5.5",
+      "commit": "4292f6890aa86ef64eba32090358f40f69dd6d28",
+      "license": "Apache-2.0",
+      "maintenance": {
+        "canonical": "tesseract-ocr/tesseract",
+        "archived": false,
+        "disabled": false,
+        "pushed_at": "2026-11-30T06:56:35Z",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "release_date": "2026-11-26T17:23:19Z"
+      },
+      "sources": {
+        "metadata": "https://api.github.com/repos/tesseract-ocr/tesseract/releases/latest",
+        "tags": "https://api.github.com/repos/tesseract-ocr/tesseract/tags?per_page=100",
+        "license": "https://api.github.com/repos/tesseract-ocr/tesseract/license"
+      },
+      "algorithm": "Native OCR combining page segmentation and LSTM recognition with separately distributed language data.",
+      "release_artifacts": [
+        {
+          "filename": "tesseract-5.5.5.tar.gz",
+          "url": "https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.tar.gz",
+          "sha256": "b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79",
+          "size": 2092678,
+          "checksum_source": "https://formulae.brew.sh/api/formula/tesseract.json",
+          "kind": "upstream tag archive; digest cross-published by Homebrew",
+          "size_source": "local archive whose SHA256 matched Homebrew"
+        }
+      ],
+      "dependencies": {
+        "homebrew_formula": [
+          "cairo",
+          "fontconfig",
+          "glib",
+          "harfbuzz",
+          "icu4c@79",
+          "leptonica",
+          "libarchive",
+          "pango",
+          "freetype",
+          "gettext"
+        ],
+        "source": "https://formulae.brew.sh/api/formula/tesseract.json",
+        "scope": "Homebrew build/packaging dependency set; native dependencies vary by platform"
+      },
+      "compatibility": {
+        "requires_python": null,
+        "python_classifiers": [],
+        "platform_metadata": "C++ project with Windows/macOS/Linux build guidance. Independent of Python ABI via CLI, locally available tools and model data still required.",
+        "m1_windows_linux": "See published file tags above. Metadata and wheels do not establish successful Windows/Linux/M1 end-to-end runs."
+      },
+      "models": {
+        "assets": [
+          {
+            "model": "tesseract-ocr/tessdata_fast",
+            "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+            "license": "Apache-2.0",
+            "representative_files": [
+              {
+                "filename": "kor.traineddata",
+                "size": 1677415,
+                "git_blob_sha1": "60986d44497689f3abace0b148199476d93292e1",
+                "sha256": null
+              }
+            ],
+            "source": "https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd"
+          }
+        ],
+        "training_rights": "Language files are a separate Apache-2.0 project. Korean training corpus terms not verified; no distribution of training data."
+      },
+      "advisories": {
+        "checked_at": "2026-12-02",
+        "package_query": null,
+        "package_query_ids": null,
+        "pypi_version_advisories": null,
+        "repository_query": "https://api.github.com/repos/tesseract-ocr/tesseract/security-advisories?per_page=100",
+        "repository_advisories": [
+          {
+            "id": "GHSA-9jw8-h38w-2m69",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-9jw8-h38w-2m69",
+            "published": "2026-11-26T17:37:15Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-75cw-g97f-pg6w",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-75cw-g97f-pg6w",
+            "published": "2026-11-26T17:38:10Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": ">= 5.0.0, <= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-xwwv-9h8h-xx8h",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-xwwv-9h8h-xx8h",
+            "published": "2026-11-26T17:37:44Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5vh6-g6xj-pchc",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5vh6-g6xj-pchc",
+            "published": "2026-11-26T17:35:01Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": ">= 5.5.3, <= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-f478-8362-67wj",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-f478-8362-67wj",
+            "published": "2026-11-26T17:35:27Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-7wf8-58wx-cg2r",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7wf8-58wx-cg2r",
+            "published": "2026-11-26T17:35:48Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-2h39-p3c8-3vp6",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-2h39-p3c8-3vp6",
+            "published": "2026-11-26T17:36:39Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-fhxm-qh9p-wc39",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-fhxm-qh9p-wc39",
+            "published": "2026-11-26T17:34:10Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-fxpc-5x59-r9px",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-fxpc-5x59-r9px",
+            "published": "2026-11-26T17:25:46Z",
+            "affected": [
+              {
+                "package": "tesseract-ocr/tesseract",
+                "range": "<= 5.5.4",
+                "fixed": "5.5.5"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-jrf4-mx9r-v94h",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-jrf4-mx9r-v94h",
+            "published": "2026-10-30T22:02:55Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": ">= 4.0.0, <= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-6xhq-wvww-6xfg",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-6xhq-wvww-6xfg",
+            "published": "2026-10-18T18:11:46Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.1",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-h9g4-frjx-6cj3",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-h9g4-frjx-6cj3",
+            "published": "2026-10-20T12:10:33Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-vf7v-2h4f-6f4j",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-vf7v-2h4f-6f4j",
+            "published": "2026-10-22T21:07:29Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": ">= 5.4.0, <= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-9vwv-49m8-jv9m",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-9vwv-49m8-jv9m",
+            "published": "2026-10-08T10:32:29Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-357f-833m-3f83",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-357f-833m-3f83",
+            "published": "2026-10-10T06:02:49Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "< 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5rc4-r384-5c7p",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5rc4-r384-5c7p",
+            "published": "2026-10-22T21:24:34Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-pqc9-gv83-r5mf",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-pqc9-gv83-r5mf",
+            "published": "2026-10-09T10:15:09Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-m232-6r7p-cwq7",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-m232-6r7p-cwq7",
+            "published": "2026-10-22T21:27:19Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5j2p-r5vc-q7f3",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5j2p-r5vc-q7f3",
+            "published": "2026-08-31T12:14:29Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "< 5.5.4",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-f6h7-cqr4-6fx4",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-f6h7-cqr4-6fx4",
+            "published": "2026-08-25T15:23:32Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-q44c-23p6-5mw6",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-q44c-23p6-5mw6",
+            "published": "2026-08-25T15:23:02Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-jgq8-pprg-vc68",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-jgq8-pprg-vc68",
+            "published": "2026-08-25T15:22:24Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-7v9h-3q3m-w68g",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7v9h-3q3m-w68g",
+            "published": "2026-08-25T15:22:01Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-2hm8-q5c7-c373",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-2hm8-q5c7-c373",
+            "published": "2026-08-25T15:21:10Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-88qp-4g94-3rf3",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-88qp-4g94-3rf3",
+            "published": "2026-08-25T15:20:39Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-rphx-x795-5qjv",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-rphx-x795-5qjv",
+            "published": "2026-08-25T15:17:59Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "<= 5.5.3",
+                "fixed": "5.5.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-7j76-5rq5-5jg8",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7j76-5rq5-5jg8",
+            "published": "2026-08-04T20:03:45Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "< 5.5.3",
+                "fixed": "5.5.3"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-x3vq-7rr7-5x3h",
+            "url": "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-x3vq-7rr7-5x3h",
+            "published": "2026-07-15T13:01:41Z",
+            "affected": [
+              {
+                "package": "tesseract",
+                "range": "< 5.5.3",
+                "fixed": "5.5.3"
+              }
+            ]
+          }
+        ],
+        "scope": "Versioned direct-package query and first page of published repository advisories. Historical entries are not claims against the selected version. Does not clear the transitive tree, host runtimes or model files."
+      },
+      "evaluation": {
+        "group": "documents",
+        "status": "Source distribution verified; OCR not executed",
+        "receipts": [
+          "local-artifacts.json",
+          "../documents/README.md"
+        ],
+        "timing_and_memory": "OCR runtime and Korean model untested; no timing, memory or OCR error rate measured."
+      },
+      "integration": "Optional interpreter-free CLI subprocess with a pinned Korean model; preserve image locations and treat recognized text as review evidence.",
+      "cost": "High. Native install, language data, OCR accuracy and page rasterization require separate validation.",
+      "adoption": "metadata review only; any runtime activation requires the pinned artifact, a separate passing trial and operator approval"
+    }
+  ],
+  "supplementary_artifacts": [
+    {
+      "name": "docling-slim",
+      "version": "2.155.0",
+      "filename": "docling_slim-2.155.0-py3-none-any.whl",
+      "size": 1329891,
+      "sha256": "49706bb18d7935da78944ddf91b80dc06cfc3b9d0c561feff801d4a7fc42e77a",
+      "package_index": "https://pypi.org/pypi/docling-slim/2.155.0/json"
+    },
+    {
+      "name": "docling-core",
+      "version": "2.109.0",
+      "filename": "docling_core-2.109.0-py3-none-any.whl",
+      "size": 367986,
+      "sha256": "b1dcf44a288561f1d66d8d79fcbbd88c5e35ba51acaff1844cc5be185e4b1782",
+      "package_index": "https://pypi.org/pypi/docling-core/2.109.0/json"
+    },
+    {
+      "name": "kiwipiepy-model",
+      "version": "0.25.0",
+      "filename": "kiwipiepy_model-0.25.0.tar.gz",
+      "size": 87880618,
+      "sha256": "a0636ca58dd1b058747dff5199f3e90e21c92822abb805cc0786895896e59bef",
+      "package_index": "https://pypi.org/pypi/kiwipiepy-model/0.25.0/json"
+    }
+  ]
+}

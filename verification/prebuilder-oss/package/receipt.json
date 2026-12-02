@@ -1,0 +1,59 @@
+{
+  "schema": "chiron.prebuilder-package/1",
+  "observed_at": "2026-12-02T01:52:25.734177+00:00",
+  "input_kind": "git-commit",
+  "git_commit": "4766e2651990b545e2f86dfc4ce0f5f84f72d6ec",
+  "git_tree": "fc72d0ce2390e5e8340b85a3028aef175e57942a",
+  "version": "0.3.2rc1",
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "build": {
+    "project_chiron-0.3.2rc1-py3-none-any.whl": {
+      "sha256": "03468e6c7203eeebd7549127b00fd5797ef2be4e533d3f70f5b8f76de1600cc5",
+      "bytes": 311150
+    },
+    "project-chiron-v0.3.2rc1.zip": {
+      "sha256": "cf6279a2ea0b38dffecc24f17bb1caee590ae26b5e55b931e7c866ffd8f88d1a",
+      "bytes": 9627235
+    }
+  },
+  "zip_verified_members": 161,
+  "offline_target": "macos-arm64-cp314",
+  "installed_from_wheel": true,
+  "pip_check": true,
+  "archived_wheel_identical": true,
+  "fresh_public_records": 1,
+  "builder_operations_called": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "source_id": "fixture:install",
+  "fixture_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+  "public_upgrade": {
+    "baseline": "v0.3.1",
+    "before": {
+      "version": 7,
+      "comparison_column": false
+    },
+    "after": {
+      "version": 8,
+      "comparison_column": true
+    },
+    "full_item_identical": true
+  },
+  "registry_sha256": "22fc55d413432df50255869a61c3cb492ec5a2d7b53a00f6e13ad20aae4bb4f8",
+  "pdf_evaluation": {
+    "installed_version": "7.2.0",
+    "total": 2,
+    "baseline_passed": 1,
+    "candidate_passed": 2,
+    "status": "IMPROVED_ON_SAMPLE"
+  },
+  "private_db_created": false,
+  "external_release_created": false
+}

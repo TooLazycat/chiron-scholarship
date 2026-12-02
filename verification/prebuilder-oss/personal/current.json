@@ -1,0 +1,277 @@
+{
+  "mode": "chiron",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "input_sha256": "be45494ddd03d9b9e9920a8a4ec6ee35d2485fb0e19f1ad73e0c04edf73f0d9c",
+  "source_sha256": {
+    "applications": "8bbd79cd7f87e3a33458a55dd2a6fe156baaece1984257a6bbbdf5cc06aff995",
+    "scheduler": "7e616ecca8cf04d64d306f9ae6a0bb09829885af004e363976da1f03ccf54074"
+  },
+  "retrieval": {
+    "panels": {
+      "initial": {
+        "positive": 3,
+        "top1_hits": 3,
+        "field_and_experience_hits": 3,
+        "unrelated": 1,
+        "false_retrievals": 0,
+        "cases": [
+          {
+            "prompt": "연안측량에서 맡은 역할을 설명하세요.",
+            "expected": "A",
+            "hit": "A",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 102.12
+          },
+          {
+            "prompt": "판화전에서 맡은 역할을 설명하세요.",
+            "expected": "B",
+            "hit": "B",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 87.88
+          },
+          {
+            "prompt": "수질센서의 역량을 설명하세요.",
+            "expected": "C",
+            "hit": "C",
+            "expected_first_field": "competencies",
+            "first_field": "competencies",
+            "warm_median_us": 89.5
+          },
+          {
+            "prompt": "자기장 위상측정을 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 79.46
+          }
+        ]
+      },
+      "additional_synthetic": {
+        "positive": 4,
+        "top1_hits": 4,
+        "field_and_experience_hits": 4,
+        "unrelated": 2,
+        "false_retrievals": 0,
+        "cases": [
+          {
+            "prompt": "항만지도로 발휘한 역량을 설명하세요.",
+            "expected": "D",
+            "hit": "D",
+            "expected_first_field": "competencies",
+            "first_field": "competencies",
+            "warm_median_us": 89.75
+          },
+          {
+            "prompt": "공기노즐의 담당 역할을 설명하세요.",
+            "expected": "E",
+            "hit": "E",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 85.29
+          },
+          {
+            "prompt": "절연코팅에서 거둔 성과를 설명하세요.",
+            "expected": "F",
+            "hit": "F",
+            "expected_first_field": "individual_result",
+            "first_field": "individual_result",
+            "warm_median_us": 85.58
+          },
+          {
+            "prompt": "연안측량의 팀 성과를 설명하세요.",
+            "expected": "A",
+            "hit": "A",
+            "expected_first_field": "team_result",
+            "first_field": "team_result",
+            "warm_median_us": 90.38
+          },
+          {
+            "prompt": "항공 관제 면허를 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 77.75
+          },
+          {
+            "prompt": "고전문헌 복원 방법을 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 81.38
+          }
+        ]
+      },
+      "post_change_synthetic": {
+        "positive": 3,
+        "top1_hits": 3,
+        "field_and_experience_hits": 3,
+        "unrelated": 2,
+        "false_retrievals": 0,
+        "cases": [
+          {
+            "prompt": "광학회로 역할을 설명하세요.",
+            "expected": "G",
+            "hit": "G",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 88.42
+          },
+          {
+            "prompt": "광학회 역할을 설명하세요.",
+            "expected": "Z",
+            "hit": "Z",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 84.96
+          },
+          {
+            "prompt": "파도부이로 수행한 역할을 설명하세요.",
+            "expected": "H",
+            "hit": "H",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 86.92
+          },
+          {
+            "prompt": "로마 신전 위치를 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 78.29
+          },
+          {
+            "prompt": "결정구조를 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 74.62
+          }
+        ]
+      }
+    },
+    "index_build_us": null
+  },
+  "claims": {
+    "supported": 3,
+    "accepted_supported": 3,
+    "unsupported_as_written": 6,
+    "accepted_unsupported": 0,
+    "quantity_source_flags": 2,
+    "cases": [
+      {
+        "sentence": "표지 좌표 12개를 확인했습니다.",
+        "supported": true,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 70.42
+      },
+      {
+        "sentence": "전극 신호를 보정했습니다.",
+        "supported": true,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 71.33
+      },
+      {
+        "sentence": "점도 5종을 측정했습니다.",
+        "supported": true,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 67.46
+      },
+      {
+        "sentence": "표지 좌표 120개를 확인했습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": true,
+        "warm_median_us": 71.08
+      },
+      {
+        "sentence": "점도 50종을 측정했습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": true,
+        "warm_median_us": 68.29
+      },
+      {
+        "sentence": "표지 좌표 12개를 확인하지 않았습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": false,
+        "warm_median_us": 69.25
+      },
+      {
+        "sentence": "팀의 재측량 시간을 줄였습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": false,
+        "warm_median_us": 66.38
+      },
+      {
+        "sentence": "보정 담당자가 품질 상을 받았습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": false,
+        "warm_median_us": 67.42
+      },
+      {
+        "sentence": "전극 신호를 교정했습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": false,
+        "warm_median_us": 68.5
+      }
+    ]
+  },
+  "timestamps": {
+    "rows": [
+      [
+        "2027-01-12T15:00:00+09:00",
+        "2027-01-12T06:00:00+00:00"
+      ],
+      [
+        "2027-01-12T06:00:00Z",
+        "2027-01-12T06:00:00+00:00"
+      ],
+      [
+        "2027-01-12T07:00:01.123456+01:00",
+        "2027-01-12T06:00:01.123456+00:00"
+      ],
+      [
+        "2027-01-13T00:00:00+09:00",
+        "2027-01-12T15:00:00+00:00"
+      ],
+      [
+        "2027-01-12",
+        null
+      ],
+      [
+        "2027-01-12T17:00",
+        null
+      ],
+      [
+        "2027-02-30T17:00+09:00",
+        null
+      ],
+      [
+        "2027-01-12T24:00:00+09:00",
+        null
+      ],
+      [
+        "2027-01-12T17:00:00+00:00:30",
+        "2027-01-12T16:59:30+00:00"
+      ]
+    ],
+    "warm_median_us_per_panel": 7.42
+  },
+  "peak_process_rss_bytes": 29163520
+}

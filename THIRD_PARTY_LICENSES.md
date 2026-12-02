@@ -1,5 +1,9 @@
 # 외부 구성 요소 및 권리
 
+## 0.3.2rc1에서 검토한 후보
+
+연구에 사용한 외부 wheel, 사전, 브라우저, 모델 가중치 및 제3자 Agent Skill은 개발판에 동봉하지 않는다. 코드 라이선스와 모델 또는 사전의 이용 조건은 각각 후보별로 기록했다. 실험에 쓴 CHIRON 합성 PDF 두 개는 패키지에 포함한다. [후보별 라이선스와 공식 근거](verification/prebuilder-oss/catalog/candidates.json), [im-poet 검토 및 개인 자료 처리 범위](verification/prebuilder-oss/personal/README.md), [제품에 포함한 파일](scripts/public_distribution.py)
+
 ## v0.3.1 공개 알파
 
 macOS arm64용 공개 ZIP의 외부 wheel 30개에서 라이선스 파일을 확인하고 원본 배포판 해시를 대조했습니다. 공개 설치본의 공고 데이터는 합성 표본 1건입니다. 기존 공고 218건을 담은 검증 키트는 팀 내부에서 사용합니다. [패키지 검사 범위](verification/v031/archive-audit.json), [배포 목록](verification/v031/distribution.json)

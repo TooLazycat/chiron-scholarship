@@ -1,0 +1,153 @@
+{
+  "verified_at": "2026-12-02T01:31:26.689696+00:00",
+  "sample_sha256": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+  "sample_scope": {
+    "accessed_at_utc": "2026-12-02T00:38:16+00:00",
+    "basis": "Selected official web-rendered links, dates, titles, and two short article excerpts reconstructed in abbreviated HTML, distinct from raw HTML and direct collector HTTPS.",
+    "source": "https://sees.snu.ac.kr/",
+    "listing": "https://sees.snu.ac.kr/community/notice",
+    "next_listing": "https://sees.snu.ac.kr/community/notice?page=2",
+    "source_ids": [
+      19216,
+      19208,
+      19046,
+      19137
+    ],
+    "scope": "Two sampled entries per list. Full listings and unrelated menus omitted. Student names, credentials and attachments omitted. Catalog row is a test operator seed for a department (not an independent university discovery)."
+  },
+  "candidate_attempts": [
+    {
+      "source_id": "uni-786cd96173752712-65aeae23e1a6",
+      "url": "https://sees.snu.ac.kr/academics/scholarship",
+      "validated": false,
+      "failure_code": "HOLDOUT_REQUIRED"
+    },
+    {
+      "source_id": "uni-786cd96173752712-b445122ba83d",
+      "url": "https://sees.snu.ac.kr/community/notice",
+      "validated": true,
+      "version": "32dd29c88ad944dc8a3d"
+    }
+  ],
+  "holdout": {
+    "url": "https://sees.snu.ac.kr/community/notice?page=2",
+    "label_basis": "semantic_title_column",
+    "matched": 2,
+    "expected": 2,
+    "novel": 2
+  },
+  "passes": [
+    {
+      "mode": "live_snapshot",
+      "pages_parsed": 2,
+      "unique_records": 4,
+      "details_attempted": 2,
+      "details_parsed": 2,
+      "details_unattempted": 2,
+      "requests": 4,
+      "request_count_kind": "logical",
+      "field_states": {
+        "deadline_at": {
+          "VERIFIED": 1,
+          "UNVERIFIED": 3
+        },
+        "eligibility": {
+          "UNVERIFIED": 3,
+          "VERIFIED": 1
+        },
+        "published_at": {
+          "UNVERIFIED": 4
+        }
+      },
+      "end_reason": "page_limit",
+      "status": "PARTIAL",
+      "search_ids": [
+        "085c08805e0b45771b06f1a03a850352",
+        "14c77ddc94c1360c9c01febe102885b5",
+        "b9cb5f204fad9842f9252cd50e7f643c",
+        "d80bc05eb0185e73a22ae915fb972924"
+      ]
+    },
+    {
+      "mode": "live_snapshot",
+      "pages_parsed": 2,
+      "unique_records": 4,
+      "details_attempted": 2,
+      "details_parsed": 2,
+      "details_unattempted": 2,
+      "requests": 4,
+      "request_count_kind": "logical",
+      "field_states": {
+        "deadline_at": {
+          "VERIFIED": 1,
+          "UNVERIFIED": 3
+        },
+        "eligibility": {
+          "UNVERIFIED": 3,
+          "VERIFIED": 1
+        },
+        "published_at": {
+          "UNVERIFIED": 4
+        }
+      },
+      "end_reason": "page_limit",
+      "status": "PARTIAL",
+      "search_ids": [
+        "085c08805e0b45771b06f1a03a850352",
+        "14c77ddc94c1360c9c01febe102885b5",
+        "b9cb5f204fad9842f9252cd50e7f643c",
+        "d80bc05eb0185e73a22ae915fb972924"
+      ]
+    }
+  ],
+  "reviewed_board_direct_https": {
+    "ok": false,
+    "source_id": "snu-sees-notices",
+    "listing_url": "https://sees.snu.ac.kr/community/notice?page=0",
+    "rule_version": "bundled-snu-listing",
+    "transport": "direct_https",
+    "run_id": "4dca138cf6a90c4d4efc506f992da5b7",
+    "observed_at": "2026-12-02T01:31:26.710543+00:00",
+    "status": "UNVERIFIED",
+    "records_observed": 0,
+    "diagnostics": {
+      "pages_attempted": 1,
+      "pages_parsed": 0,
+      "listing_pages": [],
+      "listing_complete": false,
+      "items_seen": null,
+      "unique_records": 0,
+      "duplicate_rows": 0,
+      "invalid_rows": 0,
+      "expected_total": null,
+      "details_attempted": 0,
+      "details_parsed": 0,
+      "detail_ok_urls": [],
+      "details_unattempted": 0,
+      "attachments_discovered": 0,
+      "attachments_unattempted": 0,
+      "attachments_attempted": 0,
+      "attachments_parsed": 0,
+      "failures": [
+        {
+          "stage": "listing",
+          "code": "ROBOTS_UNVERIFIED",
+          "resource": "513cb7690185618edf5d6a75",
+          "cause": "DNS_ERROR"
+        }
+      ],
+      "failure_code": "ROBOTS_UNVERIFIED",
+      "recovery_attempts": [],
+      "requests": 1,
+      "request_count_kind": "transport",
+      "scope": "html source listing (feed document when applicable), up to 1 pages",
+      "mode": "live",
+      "field_states": {
+        "deadline_at": {},
+        "eligibility": {},
+        "published_at": {}
+      },
+      "end_reason": "ROBOTS_UNVERIFIED"
+    }
+  }
+}

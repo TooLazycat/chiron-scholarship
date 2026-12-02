@@ -14,6 +14,26 @@
 
 주최 측은 최종 작품의 빌더 배포를 요구한다. 외부 API와 모델을 사용하면 구성과 출처를 밝히고 이용 권리를 확인한다. 대회 전에 만든 작품은 제출 자료에 기존 부분과 이번 개선 내용을 구분해 적고 증빙을 첨부할 수 있다. 다른 공모전에 출품한 작품은 수상이나 수정 여부와 관계없이 참가 제한을 받는다. 개발·배포 기술 가이드는 빌더 공개 시 안내할 예정이다. 외부 MCP 전송 방식, 인증, 도구별 권한, 토큰과 시간 한도는 아직 확인할 수 없다. 심사용 프로필에는 합성 기록만 사용한다. 제출 마감부터 12월 21일 결과 발표까지 심사용 엔드포인트가 작동해야 한다. 이 기간에 운영사무국이 보완을 요청하거나 빌더 장애를 확인한 경우에는 안내받은 범위에서만 수정할 수 있다. CHIRON은 심사용 모델 설정과 수집 규칙도 함께 동결한다. [대회 규칙](https://aifactory.space/en/competitions/9323/rules)
 
+## 개발판의 공개 조회 계약
+
+v0.3.2rc1의 로컬 빌더 어댑터와 MCP는 같은 공개 조회 함수 7개를 호출합니다. MCP 의존성이 설치된 환경에서 다음 명령으로 호출 이름과 인수의 JSON Schema를 확인합니다.
+
+```sh
+python run_chiron.py builder-contract
+```
+
+호출 예제는 아래 JSON을 `request.json`에 저장한 뒤 실행합니다. `--data-dir`은 미리 공고를 채운 공개 데이터 폴더입니다.
+
+```json
+{"contract":"chiron.public/v1","operation":"search_opportunities","arguments":{"keyword":"장학","limit":3}}
+```
+
+```sh
+python run_chiron.py --data-dir ./chiron-data builder-call request.json
+```
+
+응답의 `result`에는 MCP와 같은 공고 ID와 근거가 담깁니다. 등록하지 않은 연산이나 인수는 거절합니다. 공개 SQLite는 읽기 전용으로 엽니다. 공식 빌더의 전송 형식이 확인되면 요청과 응답을 변환하는 어댑터에서 이 계약을 사용합니다. [공개 함수](../src/chiron/integrations/public_api.py), [로컬 어댑터](../src/chiron/integrations/builder.py)
+
 ## rc4 빌더 시연 리허설
 
 MacBook Air M1에서 제품 커밋 `1069369`의 합성 장학·근로·대출 공고 5건을 새 임시 폴더에 만들었다. 공개 Streamable HTTP는 실제 루프백 소켓에서 두 번 연결했고, 공개 도구 7개가 모두 응답했다. 한국어 검색 후 한 공고의 상세·근거·변경 이력을 같은 ID로 읽었고 재접속 뒤에도 ID가 일치했다. 개인 DB는 생성되지 않았다. 별도의 임시 DB와 로컬 stdio에서는 합성 사용자 과업 6/6과 권한 해지 후 개인 조회 차단을 확인했다. 빌더와 연결한 횟수와 모델 호출 수는 0회다. [공개 HTTP 결과](../verification/rc4-quality/builder-rehearsal.json) · [로컬 개인 시연 결과](../verification/rc4-quality/builder-local-stdio.json)

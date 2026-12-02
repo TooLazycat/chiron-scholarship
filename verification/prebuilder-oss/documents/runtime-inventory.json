@@ -1,0 +1,467 @@
+{
+  "measured_on": "2026-12-02 KST, Apple M1 MacBook Air 8 GB",
+  "scope": "Isolated HTML parser, model-free, render/fetch disabled. Receipt of exact distributions present while running. RECORD hashes identify manifests, not independent upstream attestations. Package bytes sum recorded file sizes, not runtime RSS. Dependency version checks evaluate the requested HTML extra. No full PDF model or weights.",
+  "docling_html": {
+    "docling_and_slim_git_commit": "4335cd36b13d927a3d3bc71d6b08e351251e6ff4",
+    "docling_core_git_commit": "b33fc1ff4fed61061c09c2fd84e9b6e304d363d3",
+    "main_distribution_fingerprints": "distributions.json",
+    "additional_verified_wheels": [
+      {
+        "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+        "size": 5286,
+        "url": "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl",
+        "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+        "license": "MIT"
+      },
+      {
+        "filename": "beautifulsoup4-4.15.0-py3-none-any.whl",
+        "size": 109924,
+        "url": "https://files.pythonhosted.org/packages/88/c6/92fcd42f1ba33e1184263f25bfabf3d27c383410470f169e4b8163bf9c17/beautifulsoup4-4.15.0-py3-none-any.whl",
+        "sha256": "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9",
+        "license": "MIT License"
+      },
+      {
+        "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+        "size": 25604,
+        "url": "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl",
+        "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+        "license": "PSFL"
+      },
+      {
+        "filename": "doclang-0.10.1-py3-none-any.whl",
+        "size": 114110,
+        "url": "https://files.pythonhosted.org/packages/34/3c/82c655c0d9d2034745083492c6c798cc1977f7bc2595acde7e92213ab1f1/doclang-0.10.1-py3-none-any.whl",
+        "sha256": "8c5c0b2d892fd01bb05dc9e1158720cc5a652b56592681523c590ceff94faeee",
+        "license": "Apache-2.0"
+      },
+      {
+        "filename": "filetype-1.2.0-py2.py3-none-any.whl",
+        "size": 19970,
+        "url": "https://files.pythonhosted.org/packages/18/79/1b8fa1bb3568781e84c9200f951c735f3f157429f44be0495da55894d620/filetype-1.2.0-py2.py3-none-any.whl",
+        "sha256": "7ce71b6880181241cf7ac8697a2f1eb6a8bd9b429f7ad6d27b8db9ba5f1c2d25",
+        "license": "MIT"
+      },
+      {
+        "filename": "jsonref-1.1.0-py3-none-any.whl",
+        "size": 9425,
+        "url": "https://files.pythonhosted.org/packages/0c/ec/e1db9922bceb168197a558a2b8c03a7963f1afe93517ddd3cf99f202f996/jsonref-1.1.0-py3-none-any.whl",
+        "sha256": "590dc7773df6c21cbf948b5dac07a72a251db28b0238ceecce0a2abfa8ec30a9",
+        "license": "MIT"
+      },
+      {
+        "filename": "langcodes-3.5.1-py3-none-any.whl",
+        "size": 183050,
+        "url": "https://files.pythonhosted.org/packages/dd/c1/d10b371bcba7abce05e2b33910e39c33cfa496a53f13640b7b8e10bb4d2b/langcodes-3.5.1-py3-none-any.whl",
+        "sha256": "b6a9c25c603804e2d169165091d0cdb23934610524a21d226e4f463e8e958a72",
+        "license": null
+      },
+      {
+        "filename": "latex2mathml-3.81.1-py3-none-any.whl",
+        "size": 79159,
+        "url": "https://files.pythonhosted.org/packages/07/30/b8bcfb01a2514cb7554a048ed52883de276e66d757c3cc535a3c29eb9e98/latex2mathml-3.81.1-py3-none-any.whl",
+        "sha256": "c337668441b71c819b6733905a8058ba9a9d767bae11a0c5fdacb3aff31361bd",
+        "license": "MIT"
+      },
+      {
+        "filename": "lxml-6.2.1-cp314-cp314-macosx_10_15_universal2.whl",
+        "size": 8837809,
+        "url": "https://files.pythonhosted.org/packages/c3/11/41063470d6151c5dd2c9d716f8b21f1502f4a73fc01f52dbbec46474fdeb/lxml-6.2.1-cp314-cp314-macosx_10_15_universal2.whl",
+        "sha256": "5358dd5661a33aaf60022f2a2367d9296a788f3f2e2560dbcdbefb6d88fefbd3",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "filename": "markdown_it_py-4.3.0-py3-none-any.whl",
+        "size": 96951,
+        "url": "https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl",
+        "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+        "license": null
+      },
+      {
+        "filename": "mdurl-0.1.2-py3-none-any.whl",
+        "size": 9979,
+        "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+        "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "license": ""
+      },
+      {
+        "filename": "pluggy-1.7.0-py3-none-any.whl",
+        "size": 27082,
+        "url": "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl",
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+        "license": "MIT"
+      },
+      {
+        "filename": "pygments-2.21.0-py3-none-any.whl",
+        "size": 1250147,
+        "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+        "license": "BSD-2-Clause"
+      },
+      {
+        "filename": "pyyaml-6.0.4-cp314-cp314-macosx_11_0_arm64.whl",
+        "size": 181969,
+        "url": "https://files.pythonhosted.org/packages/71/40/de4380acb2bcc733f502a7c8562b08f741890741dcaa8a7f018c87acc060/pyyaml-6.0.4-cp314-cp314-macosx_11_0_arm64.whl",
+        "sha256": "7335809813ec838d9cd334b1744cda33deb141c9ef23a9c0df371c37980d3851",
+        "license": "MIT"
+      },
+      {
+        "filename": "rich-15.0.0-py3-none-any.whl",
+        "size": 310654,
+        "url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+        "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+        "license": "MIT"
+      },
+      {
+        "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+        "size": 9755,
+        "url": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+        "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+        "license": "ISC License"
+      },
+      {
+        "filename": "soupsieve-4.1.4-py3-none-any.whl",
+        "size": 62119,
+        "url": "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl",
+        "sha256": "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef",
+        "license": "MIT"
+      },
+      {
+        "filename": "tabulate-0.10.0-py3-none-any.whl",
+        "size": 39814,
+        "url": "https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl",
+        "sha256": "f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3",
+        "license": "MIT"
+      },
+      {
+        "filename": "tqdm-4.67.1-py3-none-any.whl",
+        "size": 78540,
+        "url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl",
+        "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+        "license": "MPL-2.0 AND MIT"
+      },
+      {
+        "filename": "typer-0.27.3-py3-none-any.whl",
+        "size": 123312,
+        "url": "https://files.pythonhosted.org/packages/07/ea/2e31b67051e91a133189e9c000c222502ddc6969856416de0d095de4c0b0/typer-0.27.3-py3-none-any.whl",
+        "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff",
+        "license": "MIT"
+      }
+    ],
+    "python": "3.14.7",
+    "pip_check": "No broken requirements found.",
+    "resolved_html_dependency_closure": {
+      "annotated-doc": {
+        "version": "0.0.7",
+        "recorded_file_bytes": 9061,
+        "wheel_install_record_sha256": "abfff6eff6d87e4ac2d6209f31a3b76e562358981043af6fcc2cc3fb9c8f570e"
+      },
+      "annotated-types": {
+        "version": "0.8.0",
+        "recorded_file_bytes": 35766,
+        "wheel_install_record_sha256": "9fa69ac0bab59d6dda9d01f0c91c67a010606d71fb938b085750f440d2cd298c"
+      },
+      "attrs": {
+        "version": "26.1.0",
+        "recorded_file_bytes": 231125,
+        "wheel_install_record_sha256": "762877476f7f84f4e8745cf43af1584084d2706819301b12cde474c417cb43e2"
+      },
+      "beautifulsoup4": {
+        "version": "4.15.0",
+        "recorded_file_bytes": 405142,
+        "wheel_install_record_sha256": "fcd822f15ad08663b3f629e6671481a6e224aeb26ce83ff81962ce188113bb54"
+      },
+      "certifi": {
+        "version": "2026.11.20",
+        "recorded_file_bytes": 231462,
+        "wheel_install_record_sha256": "8232fe551ef45431720e047529cd5bc0daa7e830b098271ae34d92f5c45702fe"
+      },
+      "charset-normalizer": {
+        "version": "3.5.1",
+        "recorded_file_bytes": 1066820,
+        "wheel_install_record_sha256": "cdbff86343b4243a478db97f4249ec53a99a2a5899fb04e9445acbf0850f636e"
+      },
+      "defusedxml": {
+        "version": "0.7.1",
+        "recorded_file_bytes": 67656,
+        "wheel_install_record_sha256": "899242dc5ed88d2305a5cb89951178213c57042bc728a3c0a3bf246415831ae6"
+      },
+      "doclang": {
+        "version": "0.10.1",
+        "recorded_file_bytes": 498872,
+        "wheel_install_record_sha256": "6aec66fdbf1de5666838e684413c50ea6f48c54b52fbffa398f7d86b1469ccfa"
+      },
+      "docling-core": {
+        "version": "2.109.0",
+        "recorded_file_bytes": 1459962,
+        "wheel_install_record_sha256": "dd8a514f68f2bde012aafe3a893b738e75c59fcdb2cc99e5599c5ba9ceca7cae"
+      },
+      "docling-slim": {
+        "version": "2.155.0",
+        "recorded_file_bytes": 4731788,
+        "wheel_install_record_sha256": "965c888390b3af9664adba07a66d171e8aa24d36a0f5909f3d588971d180f8bf"
+      },
+      "filetype": {
+        "version": "1.2.0",
+        "recorded_file_bytes": 70816,
+        "wheel_install_record_sha256": "e4bfec45a4af26bb30d2b0a71f43e8257faa0b998175f994776c3ffa59c29ee5"
+      },
+      "idna": {
+        "version": "3.20",
+        "recorded_file_bytes": 341174,
+        "wheel_install_record_sha256": "b04e7e1876d9b71909367043ab088e2ead18293ed318d41f8015eebb7593c1e9"
+      },
+      "jsonref": {
+        "version": "1.1.0",
+        "recorded_file_bytes": 28580,
+        "wheel_install_record_sha256": "540fdb7167b7494f4e265789b7381c635e1e243018b558a72a23b4cd580cb7e4"
+      },
+      "jsonschema": {
+        "version": "4.26.0",
+        "recorded_file_bytes": 472528,
+        "wheel_install_record_sha256": "f33a4e7a387a1b6b44dfe2a65ad86fa1be58d86bd260c4be22fa8ae67f6fb4c1"
+      },
+      "jsonschema-specifications": {
+        "version": "2025.9.1",
+        "recorded_file_bytes": 44041,
+        "wheel_install_record_sha256": "e40456c7a30d462eda476134166aa6f24c5ef6eca81bf62f4ffcbcdf2976b925"
+      },
+      "langcodes": {
+        "version": "3.5.1",
+        "recorded_file_bytes": 975316,
+        "wheel_install_record_sha256": "f8270043a08b8a0d8ef36474ebb4965ddca1b739bdcb0d8c0a8e7512a6c8f8ac"
+      },
+      "latex2mathml": {
+        "version": "3.81.1",
+        "recorded_file_bytes": 317956,
+        "wheel_install_record_sha256": "459494ec7ae67214ba21dd4dcd92d6b288c852a5365fb937c56aa6f5f65702bd"
+      },
+      "lxml": {
+        "version": "6.2.1",
+        "recorded_file_bytes": 20679340,
+        "wheel_install_record_sha256": "ef3822aad2f9928a8d17900d8cd58cea4a19500278dda2f3aa8958739d8e0d38"
+      },
+      "markdown-it-py": {
+        "version": "4.3.0",
+        "recorded_file_bytes": 252623,
+        "wheel_install_record_sha256": "ab53261c6fc51b33a40bf071e13f6cadea59cc17953e247cd27581e7c110a841"
+      },
+      "mdurl": {
+        "version": "0.1.2",
+        "recorded_file_bytes": 22787,
+        "wheel_install_record_sha256": "ad19a1ad3d64a9d4e6f04c95f8adee88dfc854c0e7fd14c952e18df32831e6e9"
+      },
+      "numpy": {
+        "version": "2.5.3",
+        "recorded_file_bytes": 20577914,
+        "wheel_install_record_sha256": "1305d068b64a498f9019e1e9fae9099537c686ca487b8ca54865c255fdbd25ff"
+      },
+      "pandas": {
+        "version": "3.0.5",
+        "recorded_file_bytes": 38962394,
+        "wheel_install_record_sha256": "ea2adc8d466f0dfb53479d44874906fe608d1e019d2adcc9f1e06f3cfda5e260"
+      },
+      "pillow": {
+        "version": "12.3.0",
+        "recorded_file_bytes": 13254698,
+        "wheel_install_record_sha256": "6e9e399116a58ed1134866c961385679eb69624926068c003943c13d20bdcd03"
+      },
+      "pluggy": {
+        "version": "1.7.0",
+        "recorded_file_bytes": 80939,
+        "wheel_install_record_sha256": "782c31ff336710b2e8a02d251a6e910b39e67498128f0d9adcd7aaba5162973c"
+      },
+      "pydantic": {
+        "version": "2.14.4",
+        "recorded_file_bytes": 1981481,
+        "wheel_install_record_sha256": "da41e6c8aca7644e5b09c140193bd9a5eb95bfc0a67fd507ee38666bd3937ace"
+      },
+      "pydantic-core": {
+        "version": "2.50.5",
+        "recorded_file_bytes": 4880252,
+        "wheel_install_record_sha256": "cd81a137024f93489a574a3b6816280960710f20136f54937670701edd33ea52"
+      },
+      "pydantic-settings": {
+        "version": "2.15.0",
+        "recorded_file_bytes": 258286,
+        "wheel_install_record_sha256": "b2e28d4090f95d4b149a990bb1ad604ae29c32e4993572bd2625aca526bfc215"
+      },
+      "pygments": {
+        "version": "2.21.0",
+        "recorded_file_bytes": 4592736,
+        "wheel_install_record_sha256": "2c1ba70238d28a6530aba0f2c3e5a20bf6c45e202ffbf47d414b6f20f8f74b3e"
+      },
+      "python-dateutil": {
+        "version": "2.9.0.post0",
+        "recorded_file_bytes": 439503,
+        "wheel_install_record_sha256": "47612d7378143e5d3659ec57e09da22c84951c089305797865019fb26033205b"
+      },
+      "python-dotenv": {
+        "version": "1.2.4",
+        "recorded_file_bytes": 64988,
+        "wheel_install_record_sha256": "836d5022c69c3b46d91b2958491f1bd04a7d209855f8e1325aa2e792bb04fd39"
+      },
+      "pyyaml": {
+        "version": "6.0.4",
+        "recorded_file_bytes": 625553,
+        "wheel_install_record_sha256": "6d52ff6fe914ec3bd2a16e1bb0693927ff5e369c2ccfe8577fd106222cca4864"
+      },
+      "referencing": {
+        "version": "0.37.0",
+        "recorded_file_bytes": 113790,
+        "wheel_install_record_sha256": "8c122dd9993f2c511f5a08c2fb7dfbc665de7a76bb909655c31271222b34a763"
+      },
+      "requests": {
+        "version": "2.34.2",
+        "recorded_file_bytes": 232374,
+        "wheel_install_record_sha256": "7e122a47c529235938915f514cff0f4b91cd772fb1d781e79b949a24062d8ef1"
+      },
+      "rich": {
+        "version": "15.0.0",
+        "recorded_file_bytes": 1238021,
+        "wheel_install_record_sha256": "cb8ffe369b4453ad9b7d2822c29f90e7c6ae11964e4f1e60d3c4147e7cf1567e"
+      },
+      "rpds-py": {
+        "version": "2026.6.3",
+        "recorded_file_bytes": 925923,
+        "wheel_install_record_sha256": "5fdccd43ec8912d03a489c701bda4858c73cd509398f6f35f5ce4ebdd79196e0"
+      },
+      "shellingham": {
+        "version": "1.5.4",
+        "recorded_file_bytes": 17702,
+        "wheel_install_record_sha256": "849e1b7db383dd608570a2c2791b2f95ac0fc2ea4b00ffc0798bf4c8c5a89aaa"
+      },
+      "six": {
+        "version": "1.17.0",
+        "recorded_file_bytes": 37544,
+        "wheel_install_record_sha256": "bec95e70cf123a3a9bbb56016f1305b77d294fd9cd78e6ef03819c49253fc6b8"
+      },
+      "soupsieve": {
+        "version": "4.1.4",
+        "recorded_file_bytes": 227157,
+        "wheel_install_record_sha256": "156c8e2e42d686ad1d3ec850fcf9117b7d67791fe46ad9043e8ba6019928bf4a"
+      },
+      "tabulate": {
+        "version": "0.10.0",
+        "recorded_file_bytes": 150751,
+        "wheel_install_record_sha256": "98093c8daf9d414d169600c524005891cf4bc0a8472f2312000f119022b53cbe"
+      },
+      "tqdm": {
+        "version": "4.67.1",
+        "recorded_file_bytes": 223337,
+        "wheel_install_record_sha256": "f109b003324396bc4b8044b7f83cd48591757a877fa366590c17a5b83b08fbc6"
+      },
+      "typer": {
+        "version": "0.27.3",
+        "recorded_file_bytes": 484874,
+        "wheel_install_record_sha256": "46e6ff5ce4fa9b62cba2982505cb2094ac2a48965b49d655cb95e6435527c00a"
+      },
+      "typing-extensions": {
+        "version": "4.16.0",
+        "recorded_file_bytes": 182344,
+        "wheel_install_record_sha256": "79037734f679c8b97384abba08923a6742cf0a186fc604bbab4d0fd4ff949192"
+      },
+      "typing-inspection": {
+        "version": "0.4.4",
+        "recorded_file_bytes": 53758,
+        "wheel_install_record_sha256": "d00fbaa7299357c526b001236aa5c659c937e35310ce577d77ae30cff0f8bad4"
+      },
+      "urllib3": {
+        "version": "2.8.0",
+        "recorded_file_bytes": 447014,
+        "wheel_install_record_sha256": "a87e3d24250eefd55e6640e859faf720c2bc9aef6d112103fc81c57a731743ef"
+      }
+    },
+    "format_recognition": {
+      "entry": "docling.datamodel.document._DocumentConversionInput._guess_format; detection only",
+      "advertises_hwpx": false,
+      "inputs": [
+        {
+          "fixture": "scope.hwpx",
+          "sha256": "311de327874a022e7feadea1afb96f12cb632078683de2f6d50a20b4fcde1147",
+          "detected_input_format": null
+        },
+        {
+          "fixture": "scope.html",
+          "sha256": "f115fd9287d45bd0300dfe4b1b65144d44e946ce9c2828874c3c69aacd9e817d",
+          "detected_input_format": "html"
+        },
+        {
+          "fixture": "image.pdf",
+          "sha256": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8",
+          "detected_input_format": "pdf"
+        },
+        {
+          "fixture": "layout.pdf",
+          "sha256": "2dcbf5ef384242fe9f271fe8d127ad0235c398aad6d5e456fffbc083db181393",
+          "detected_input_format": "pdf"
+        },
+        {
+          "fixture": "korean.pdf",
+          "sha256": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8",
+          "detected_input_format": "pdf"
+        }
+      ]
+    }
+  },
+  "pdfplumber": {
+    "git_commit": "db828e3ac08ded001650e6ec66b23e719370d22e",
+    "python": "3.12",
+    "resolved_dependency_closure": {
+      "cffi": {
+        "version": "2.1.1",
+        "recorded_file_bytes": 613712,
+        "wheel_install_record_sha256": "5a35a8ef48a4b7035ee602688eabbda38dd6ece5c9541fbf3d0e80aac132aaee"
+      },
+      "charset-normalizer": {
+        "version": "3.5.3",
+        "recorded_file_bytes": 1235709,
+        "wheel_install_record_sha256": "2cc96516a34085af96d6189ece900f20f388fdfcb622eb2cb29586c8d70dda3e"
+      },
+      "cryptography": {
+        "version": "50.0.2",
+        "recorded_file_bytes": 10999012,
+        "wheel_install_record_sha256": "e876d5abb4dde05d967c1f18062330fbd006c8e03c3acb73c3b0a26177c75c7d"
+      },
+      "pdfminer-six": {
+        "version": "20251230",
+        "recorded_file_bytes": 8533744,
+        "wheel_install_record_sha256": "940c15b3c5c6e9bec09c6b7ff358a0a744fe4876e925050f66b968d3a2dc9a26"
+      },
+      "pdfplumber": {
+        "version": "0.11.9",
+        "recorded_file_bytes": 193486,
+        "wheel_install_record_sha256": "ccc0e1cba4af0bae2c7c285eea8623408d4084513b9f6c5e5d687e5b12e20703"
+      },
+      "pillow": {
+        "version": "13.0.0",
+        "recorded_file_bytes": 11956393,
+        "wheel_install_record_sha256": "69d4961731b61796630a4901c31710fa9182b2a0bad37edbe7c5e0a34a73ba41"
+      },
+      "pycparser": {
+        "version": "3.12",
+        "recorded_file_bytes": 261080,
+        "wheel_install_record_sha256": "aa4140358193698685bab079a76cdb95f9eccc370b0be2278f783657dd6d23ea"
+      },
+      "pypdfium2": {
+        "version": "5.13.0",
+        "recorded_file_bytes": 7769284,
+        "wheel_install_record_sha256": "2e17abacdd290f573beaed60cffaf4d7237395f5e02de2a9ba157e197f015d30"
+      }
+    }
+  },
+  "poppler": {
+    "name": "poppler",
+    "version": "26.11.0",
+    "targetPlatform": "darwin",
+    "targetArch": "arm64",
+    "packageSpec": "poppler=26.11.0=h2c705c3_1",
+    "opensslSpec": "openssl>=3.5.9,<3.6",
+    "sourceUrl": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
+    "sourceSha256": "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb",
+    "source_git_commit": null,
+    "origin_note": "Source archive SHA as declared by bundled runtime manifest; executable and library SHA verified on disk. Git commit not independently verified.",
+    "executable_sha256": "158a41474e6f33bac5f57fa866ee7adc83a1072357eca03d314ee632268313b7",
+    "runtime_dylib_sha256": "4ccba14cf9fdd4f08c934de6ac2f05d4048de8f4093b9df97fd42eac336e4cab",
+    "runtime_tree_allocated_kib": 41024
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "input_sha256": {
+    "layout.pdf": "2dcbf5ef384242fe9f271fe8d127ad0235c398aad6d5e456fffbc083db181393",
+    "korean.pdf": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8",
+    "image.pdf": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8",
+    "scope.html": "f115fd9287d45bd0300dfe4b1b65144d44e946ce9c2828874c3c69aacd9e817d",
+    "scope.hwpx": "311de327874a022e7feadea1afb96f12cb632078683de2f6d50a20b4fcde1147"
+  },
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "baseline": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "results": {
+    "v0.3.1": {
+      "checks": {
+        "pdf_korean_deadline_on_first_page": true,
+        "pdf_list_items_in_reading_order": true,
+        "pdf_footnote_on_first_page_only": true,
+        "pdf_second_page_contains_table_text": true,
+        "pdf_supplies_structured_table_cells": false,
+        "image_only_explicit_ocr_required": true
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        705.88,
+        577.1,
+        609.17
+      ],
+      "median_ms": 609.17,
+      "peak_process_rss_bytes": [
+        42975232,
+        43008000,
+        42893312
+      ]
+    },
+    "development": {
+      "checks": {
+        "pdf_korean_deadline_on_first_page": true,
+        "pdf_list_items_in_reading_order": true,
+        "pdf_footnote_on_first_page_only": true,
+        "pdf_second_page_contains_table_text": true,
+        "pdf_supplies_structured_table_cells": false,
+        "image_only_explicit_ocr_required": true
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        686.6,
+        582.21,
+        569.69
+      ],
+      "median_ms": 582.21,
+      "peak_process_rss_bytes": [
+        42762240,
+        42663936,
+        43368448
+      ]
+    },
+    "v0.3.1_markup": {
+      "checks": {
+        "html_list": true,
+        "html_table": true,
+        "html_footnote": true,
+        "html_cited_rows": true,
+        "hwpx_list": true,
+        "hwpx_table": true,
+        "hwpx_footnote": true,
+        "hwpx_cited_rows": true
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        141.48,
+        130.46,
+        128.45
+      ],
+      "median_ms": 130.46,
+      "peak_process_rss_bytes": [
+        32866304,
+        32849920,
+        32833536
+      ]
+    },
+    "development_markup": {
+      "checks": {
+        "html_list": true,
+        "html_table": true,
+        "html_footnote": true,
+        "html_cited_rows": true,
+        "hwpx_list": true,
+        "hwpx_table": true,
+        "hwpx_footnote": true,
+        "hwpx_cited_rows": true
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        139.24,
+        135.8,
+        136.97
+      ],
+      "median_ms": 136.97,
+      "peak_process_rss_bytes": [
+        32849920,
+        32964608,
+        33013760
+      ]
+    },
+    "poppler_layout": {
+      "checks": {
+        "pdf_korean_deadline_on_first_page": true,
+        "pdf_list_items_in_reading_order": true,
+        "pdf_footnote_on_first_page_only": true,
+        "pdf_second_page_contains_table_text": true,
+        "pdf_supplies_structured_table_cells": false,
+        "image_only_explicit_ocr_required": false
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        191.61,
+        158.55,
+        147.85
+      ],
+      "median_ms": 158.55,
+      "peak_process_rss_bytes": [
+        28114944,
+        28180480,
+        28016640
+      ]
+    },
+    "pdfplumber": {
+      "checks": {
+        "pdf_korean_deadline_on_first_page": true,
+        "pdf_list_items_in_reading_order": true,
+        "pdf_footnote_on_first_page_only": true,
+        "pdf_second_page_contains_table_text": true,
+        "pdf_supplies_structured_table_cells": true,
+        "image_only_explicit_ocr_required": false
+      },
+      "python": "3.12.16",
+      "cold_process_wall_ms": [
+        259.88,
+        132.42,
+        353.23
+      ],
+      "median_ms": 259.88,
+      "peak_process_rss_bytes": [
+        48578560,
+        48627712,
+        48381952
+      ]
+    }
+  },
+  "measurement": "Median of 3 serial cold workers per backend, including process startup. PDF and markup are separate worker processes; each PDF backend sees the same three documents. RSS is maximum reported process RSS, not combined simultaneous tree memory. Outputs are development cases. No remote calls or DB."
+}

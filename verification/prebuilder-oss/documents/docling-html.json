@@ -1,0 +1,95 @@
+{
+  "input_sha256": {
+    "scope.html": "f115fd9287d45bd0300dfe4b1b65144d44e946ce9c2828874c3c69aacd9e817d"
+  },
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "baseline": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "results": {
+    "v0.3.1_html": {
+      "checks": {
+        "html_list": true,
+        "html_table": true,
+        "html_footnote": true,
+        "html_cited_rows": true
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        111.22,
+        106.74,
+        106.33
+      ],
+      "median_ms": 106.74,
+      "peak_process_rss_bytes": [
+        32964608,
+        32948224,
+        32964608
+      ]
+    },
+    "development_html": {
+      "checks": {
+        "html_list": true,
+        "html_table": true,
+        "html_footnote": true,
+        "html_cited_rows": true
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        110.75,
+        106.71,
+        109.02
+      ],
+      "median_ms": 109.02,
+      "peak_process_rss_bytes": [
+        32784384,
+        32817152,
+        32980992
+      ]
+    },
+    "docling_slim_html": {
+      "checks": {
+        "html_list": true,
+        "html_table": true,
+        "html_footnote": false,
+        "html_cited_rows": false
+      },
+      "python": "3.14.7",
+      "cold_process_wall_ms": [
+        1763.25,
+        803.21,
+        813.22
+      ],
+      "median_ms": 813.22,
+      "peak_process_rss_bytes": [
+        161087488,
+        161218560,
+        161087488
+      ],
+      "observed": {
+        "text_labels": [
+          [
+            "title",
+            "지원 안내"
+          ],
+          [
+            "list_item",
+            "재학생"
+          ],
+          [
+            "list_item",
+            "휴학생"
+          ],
+          [
+            "text",
+            "※ 각주: 중복 신청 불가"
+          ]
+        ],
+        "structured_table_count": 1,
+        "page_count": 0,
+        "source_locations": 0,
+        "markdown": "# 지원 안내\n\n1. 재학생\n2. 휴학생\n\n| 유형   | 기준   |\n|------|------|\n| A    | 12학점 |\n\n※ 각주: 중복 신청 불가"
+      }
+    }
+  },
+  "measurement": "Three serial cold runs on the same authored HTML. Native offline Docling HTML backend, render_page=False, no PDF model or external resource fetches. CHIRON citations are source locators; Docling self_refs are output pointers and only source provenance qualifies."
+}

@@ -1,0 +1,239 @@
+{
+  "checked_at": "2026-12-02T01:43:32.927634+00:00",
+  "hardware": {
+    "model": "MacBook Air",
+    "chip": "Apple M1",
+    "physical_memory_gb": 8
+  },
+  "release_commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "development_base_commit": "e34817c3bf9ff0de6a6d5b0d4de63631e37fece2",
+  "benchmark_sha256": "8d15758c35a4064caab0d293290c86d935715404d121fae969b8f84c3271941d",
+  "arms": {
+    "public_031": {
+      "backend": "CHIRON",
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "public_projection": {
+        "discovery_target_found": true,
+        "observed_menu_candidates": 2,
+        "distinct_holdout_labels": 25,
+        "returned_holdout_rows": 25,
+        "correct_holdout_pairs": 25,
+        "correct_next_page": true,
+        "detail_identity_checks": 2,
+        "verified_details": 2,
+        "bad_details_tested": 2,
+        "bad_details_accepted": 0,
+        "listing_pages": 2,
+        "unique_records": 4,
+        "logical_fetches": 4,
+        "network_requests": 0
+      },
+      "synthetic_drift": {
+        "before_failure": "PARSER_BROKEN",
+        "repair_validated": true,
+        "holdout_matches": 2,
+        "recollected_unique": 4,
+        "parsed_details": 3,
+        "failed_scan_logical_reads": 1,
+        "recollect_logical_reads": 5
+      },
+      "warm_holdout_parse_ms": {
+        "trials": 30,
+        "median": 1.123291,
+        "p95": 1.148417
+      },
+      "input_sha256": {
+        "verification/collection-032/snu-sees/bundle.json": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+        "benchmarks/fieldwork/snu/holdout.html": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1",
+        "benchmarks/fieldwork/snu/labels.json": "f4ca15ecb1dddebb086ea4083828da57688a80cc386325662a0f67f47bcb240d"
+      },
+      "process_peak_rss_mib": 42.65625
+    },
+    "checkpoint": {
+      "backend": "CHIRON",
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "public_projection": {
+        "discovery_target_found": true,
+        "observed_menu_candidates": 2,
+        "distinct_holdout_labels": 25,
+        "returned_holdout_rows": 25,
+        "correct_holdout_pairs": 25,
+        "correct_next_page": true,
+        "detail_identity_checks": 2,
+        "verified_details": 2,
+        "bad_details_tested": 2,
+        "bad_details_accepted": 0,
+        "listing_pages": 2,
+        "unique_records": 4,
+        "logical_fetches": 4,
+        "network_requests": 0
+      },
+      "synthetic_drift": {
+        "before_failure": "PARSER_BROKEN",
+        "repair_validated": true,
+        "holdout_matches": 2,
+        "recollected_unique": 4,
+        "parsed_details": 3,
+        "failed_scan_logical_reads": 1,
+        "recollect_logical_reads": 5
+      },
+      "warm_holdout_parse_ms": {
+        "trials": 30,
+        "median": 1.114125,
+        "p95": 1.141583
+      },
+      "input_sha256": {
+        "verification/collection-032/snu-sees/bundle.json": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+        "benchmarks/fieldwork/snu/holdout.html": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1",
+        "benchmarks/fieldwork/snu/labels.json": "f4ca15ecb1dddebb086ea4083828da57688a80cc386325662a0f67f47bcb240d"
+      },
+      "process_peak_rss_mib": 42.8125
+    },
+    "lxml": {
+      "backend": "lxml",
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "6.2.1",
+        "recorded_bytes": 20525087,
+        "hashed_files": 174,
+        "file_manifest_sha256": "ff02fd9b34678e23709d78e516e12ec8df98d6a81469cc66daf1f95761b43cf3"
+      },
+      "public_projection": {
+        "discovery_target_found": true,
+        "observed_menu_candidates": 2,
+        "distinct_holdout_labels": 25,
+        "returned_holdout_rows": 25,
+        "correct_holdout_pairs": 25,
+        "correct_next_page": true,
+        "detail_identity_checks": 2,
+        "verified_details": 2,
+        "bad_details_tested": 2,
+        "bad_details_accepted": 0,
+        "listing_pages": 2,
+        "unique_records": 4,
+        "logical_fetches": 4,
+        "network_requests": 0
+      },
+      "synthetic_drift": {
+        "before_failure": "PARSER_BROKEN",
+        "repair_validated": true,
+        "holdout_matches": 2,
+        "recollected_unique": 4,
+        "parsed_details": 3,
+        "failed_scan_logical_reads": 1,
+        "recollect_logical_reads": 5
+      },
+      "warm_holdout_parse_ms": {
+        "trials": 30,
+        "median": 0.898021,
+        "p95": 0.95225
+      },
+      "input_sha256": {
+        "verification/collection-032/snu-sees/bundle.json": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+        "benchmarks/fieldwork/snu/holdout.html": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1",
+        "benchmarks/fieldwork/snu/labels.json": "f4ca15ecb1dddebb086ea4083828da57688a80cc386325662a0f67f47bcb240d"
+      },
+      "process_peak_rss_mib": 46.15625
+    },
+    "scrapy": {
+      "backend": "Scrapy",
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "2.20.0",
+        "recorded_bytes": 1421582,
+        "hashed_files": 219,
+        "file_manifest_sha256": "c8640e1cd1b953bc070307753283a2819ec2e2a3b2d22b281dd7a4bab68cf6e5"
+      },
+      "public_projection": {
+        "discovery_target_found": true,
+        "observed_menu_candidates": 2,
+        "distinct_holdout_labels": 25,
+        "returned_holdout_rows": 25,
+        "correct_holdout_pairs": 25,
+        "correct_next_page": true,
+        "detail_identity_checks": 2,
+        "verified_details": 2,
+        "bad_details_tested": 2,
+        "bad_details_accepted": 0,
+        "listing_pages": 2,
+        "unique_records": 4,
+        "logical_fetches": 4,
+        "network_requests": 0
+      },
+      "synthetic_drift": {
+        "before_failure": "PARSER_BROKEN",
+        "repair_validated": true,
+        "holdout_matches": 2,
+        "recollected_unique": 4,
+        "parsed_details": 3,
+        "failed_scan_logical_reads": 1,
+        "recollect_logical_reads": 5
+      },
+      "warm_holdout_parse_ms": {
+        "trials": 30,
+        "median": 0.913708,
+        "p95": 0.94125
+      },
+      "input_sha256": {
+        "verification/collection-032/snu-sees/bundle.json": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+        "benchmarks/fieldwork/snu/holdout.html": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1",
+        "benchmarks/fieldwork/snu/labels.json": "f4ca15ecb1dddebb086ea4083828da57688a80cc386325662a0f67f47bcb240d"
+      },
+      "process_peak_rss_mib": 66.78125
+    },
+    "scrapling": {
+      "backend": "scrapling",
+      "python": "3.12.16",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "0.5.2",
+        "recorded_bytes": 685019,
+        "hashed_files": 72,
+        "file_manifest_sha256": "23da2aefb347ddf262dd788e3a2809d5254f7394a4704fb44c6dbc5e58a31d1e"
+      },
+      "public_projection": {
+        "discovery_target_found": true,
+        "observed_menu_candidates": 2,
+        "distinct_holdout_labels": 25,
+        "returned_holdout_rows": 25,
+        "correct_holdout_pairs": 25,
+        "correct_next_page": true,
+        "detail_identity_checks": 2,
+        "verified_details": 2,
+        "bad_details_tested": 2,
+        "bad_details_accepted": 0,
+        "listing_pages": 2,
+        "unique_records": 4,
+        "logical_fetches": 4,
+        "network_requests": 0
+      },
+      "synthetic_drift": {
+        "before_failure": "PARSER_BROKEN",
+        "repair_validated": true,
+        "holdout_matches": 2,
+        "recollected_unique": 4,
+        "parsed_details": 3,
+        "failed_scan_logical_reads": 1,
+        "recollect_logical_reads": 5
+      },
+      "warm_holdout_parse_ms": {
+        "trials": 30,
+        "median": 0.953625,
+        "p95": 1.065041
+      },
+      "input_sha256": {
+        "verification/collection-032/snu-sees/bundle.json": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+        "benchmarks/fieldwork/snu/holdout.html": "c03b676a9e8de9157ec2d2655507fb5b5b27e84bc19ded4704e261b0283d0af1",
+        "benchmarks/fieldwork/snu/labels.json": "f4ca15ecb1dddebb086ea4083828da57688a80cc386325662a0f67f47bcb240d"
+      },
+      "process_peak_rss_mib": 48.28125
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # 환경과 의존성
 
+## 0.3.2rc1 개발판
+
+새로 시험한 수집 파서, 형태소 분석기, 임베딩 모델은 제품 설치 목록에 추가하지 않았다. 빌더는 기존 MCP 설치 환경의 Pydantic을 이용하고, 규칙 검토 및 근거 검색은 기존 Python과 SQLite 경로에서 실행한다. 연구용 wheel은 별도 환경에서 공급자가 공개한 파일 지문과 대조했다. 잠금 파일은 배포하는 패키지만 고정한다. [후보 버전과 의존성](verification/prebuilder-oss/catalog/candidates.json), [실제 비교](verification/prebuilder-oss/README.md), [제품 SBOM](configs/release-sbom.cdx.json)
+
 ## v0.3.1 공개 알파
 
 새 런타임 의존성은 없다. 2026년 12월 2일 Mac용 잠금 목록의 Python 배포판 30개를 PyPA 권고 DB 커밋 `4ce8decc63bec36f165a8e1ff3293f2db708c4e9`와 대조했다. 해당 패키지의 공지 134개 중 133개는 고정 버전이 명시된 영향 범위 밖이었고 한 건은 철회 상태였다. 이 수치는 해당 DB와 배포판 범위의 결과다. [패키지별 검사](verification/v031/dependency-audit.json), [SBOM](configs/release-sbom.cdx.json)
