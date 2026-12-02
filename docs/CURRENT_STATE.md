@@ -7,8 +7,8 @@
 |---|---|
 | 현재 소스 패키지 | `0.3.3` |
 | 공개 알파 설치 대상 | `v0.3.3` |
-| 게시를 확인한 릴리스 | [v0.3.1](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1) |
-| 실기 검증 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
+| 게시를 확인한 릴리스 | [v0.3.3](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3) |
+| v0.3.1 기기 시험에 사용한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
 | v0.3.1 Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
 | v0.3.1에서 복원한 공고 | ID와 대표 URL 218쌍 |
 | v0.3.1 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
@@ -18,6 +18,12 @@
 
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
+
+## v0.3.3 공개 알파
+
+공개 태그 `v0.3.3`의 제품은 `e215066`이다. macOS 회귀 667개 중 665개가 통과했고 Windows와 Linux 전용 2개는 생략했다. 최종 제품을 두 번 빌드하고, 로컬 설치 파일로 새 설치와 기존 데이터 이전을 확인했다. GitHub에 첨부된 파일 10개의 크기 및 SHA-256이 모두 로컬과 일치했고, 실제로 내려받은 설치 ZIP으로 macOS 새 설치와 업데이트를 확인했다. [다운로드본 설치 결과](../verification/v033/github-download-installed.json)
+
+플랫폼별 검증 범위는 [배포 검증 기록](../verification/v033/README.md)에 있다.
 
 ## 0.3.3 개발판의 위치
 

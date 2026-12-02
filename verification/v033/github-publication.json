@@ -1,0 +1,66 @@
+{
+  "tag": "v0.3.3",
+  "release_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3",
+  "release_id": 466087671,
+  "release_name": "PROJECT CHIRON v0.3.3 Public Alpha",
+  "git_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+  "published_at": "2026-12-02T09:44:11Z",
+  "prerelease": true,
+  "draft": false,
+  "merge_commit": "33921633bcf3e1a6d0ccdfb74adc017ca1a69f8f",
+  "assets_observed_at": "2026-12-02T10:28:31.863Z",
+  "public_assets": {
+    "checksums.json": {
+      "id": 821687733,
+      "bytes": 1501,
+      "sha256": "a66459d5a74ff0b761200a7d79f85490d93f1cdc06f9dc6ae4851de19a34731d"
+    },
+    "chiron-antigravity-0.3.3.zip": {
+      "id": 821687940,
+      "bytes": 12831,
+      "sha256": "0cab4265163c190b205035f3314faa828ec22ea0fe343456430ef72160479178"
+    },
+    "chiron-claude-code-0.3.3.zip": {
+      "id": 821688070,
+      "bytes": 13233,
+      "sha256": "527aa65fecb1cd3b265240bb23d71c734b3b852362b5c161d937cd012dabccdc"
+    },
+    "chiron-claude-desktop-0.3.3.mcpb": {
+      "id": 821688231,
+      "bytes": 7231,
+      "sha256": "c6e5e825a1b3984cc78d0515e06cabfacbf011147e3fa510f7eebb7c5799addb"
+    },
+    "chiron-codex-marketplace-0.3.3.zip": {
+      "id": 821688295,
+      "bytes": 14384,
+      "sha256": "d7203a1a0c56e3d53a03baed83734426cd07eca0d4e632faa898b798ddbfd55f"
+    },
+    "chiron-gemini-0.3.3.zip": {
+      "id": 821688469,
+      "bytes": 12919,
+      "sha256": "5819ba3627328d872648261c0e0aa7ea5fe0ce96fd799cd47cd29ce3b53f75eb"
+    },
+    "chiron-installer-skill-0.3.3.zip": {
+      "id": 821727793,
+      "bytes": 4647,
+      "sha256": "99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9"
+    },
+    "chiron-openai-0.3.3.zip": {
+      "id": 821727702,
+      "bytes": 13700,
+      "sha256": "b66dc821e5ecdec117e916cb428387844090d3035b782609d10cd54ae3fbadca"
+    },
+    "project-chiron-v0.3.3.zip": {
+      "id": 821682895,
+      "bytes": 9679349,
+      "sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56"
+    },
+    "project_chiron-0.3.3-py3-none-any.whl": {
+      "id": 821682708,
+      "bytes": 335668,
+      "sha256": "804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6"
+    }
+  },
+  "expected_asset_count": 10,
+  "metadata_digests_match_local_inventory": true
+}

@@ -189,7 +189,7 @@ def rendered_status(root, contract):
         f"| 현재 소스 패키지 | `{code_version}` |",
         f"| 공개 알파 설치 대상 | `{release_target}` |",
         f"| 게시를 확인한 릴리스 | [{released['tag']}]({released['release_url']}) |",
-        f"| 실기 검증 제품 | `{tested_version}`, `{product}` |",
+        f"| v{tested_version} 기기 시험에 사용한 제품 | `{tested_version}`, `{product}` |",
         f"| v{tested_version} Mac 회귀 시험 | {tests['ran']}개 중 {tests['passed']}개 통과, {tests['skipped']}개 생략, 실패 {len(tests['failures'])}개 |",
         f"| v{tested_version}에서 복원한 공고 | ID와 대표 URL {stages['sample']['records']}쌍 |",
         f"| v{tested_version} stdio와 Streamable HTTP | 공개 도구 {len(stdio)}개. {', '.join(f'`{tool}`' for tool in stdio)} |",

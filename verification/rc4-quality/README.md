@@ -1,6 +1,6 @@
 # rc4 실장비 품질 게이트
 
-2026년 12월 1일 KST. 제품 커밋은 `1069369ab65fe3def0ab51fe616a759306e65278`, 최초 검증 기록은 `1e36bf7`이다. 두 커밋은 [PR #7](https://github.com/jhchoi0309/Project-CHIRON/pull/7)에서 이미 main에 들어갔다. 이번에는 그 제품을 고정하고 장비와 평가 절차를 검증했다. GitHub의 일반 설치 대상은 [rc2 사전 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2)다. 공식 설치 ZIP의 139개 항목과 로컬 rc4 공개 패키지 9개, 내부 QA 패키지 2개의 지문을 대조했다. [커밋과 SHA-256](lineage.json)
+2026년 12월 1일 KST. 제품 커밋은 `1069369ab65fe3def0ab51fe616a759306e65278`, 최초 검증 기록은 `1e36bf7`이다. 두 커밋은 [PR #7](https://github.com/jhchoi0309/Project-CHIRON/pull/7)에서 이미 main에 들어갔다. 이번에는 그 제품을 고정하고 장비와 평가 절차를 검증했다. 검증 당시 GitHub의 일반 설치 대상은 [rc2 사전 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.0rc2)였다. 공식 설치 ZIP의 139개 항목과 로컬 rc4 공개 패키지 9개, 내부 QA 패키지 2개의 지문을 대조했다. [커밋과 SHA-256](lineage.json)
 
 ## 장비와 공식 게시판
 

@@ -1,0 +1,42 @@
+{
+  "checksums.json": {
+    "sha256": "a66459d5a74ff0b761200a7d79f85490d93f1cdc06f9dc6ae4851de19a34731d",
+    "bytes": 1501
+  },
+  "chiron-antigravity-0.3.3.zip": {
+    "sha256": "0cab4265163c190b205035f3314faa828ec22ea0fe343456430ef72160479178",
+    "bytes": 12831
+  },
+  "chiron-claude-code-0.3.3.zip": {
+    "sha256": "527aa65fecb1cd3b265240bb23d71c734b3b852362b5c161d937cd012dabccdc",
+    "bytes": 13233
+  },
+  "chiron-claude-desktop-0.3.3.mcpb": {
+    "sha256": "c6e5e825a1b3984cc78d0515e06cabfacbf011147e3fa510f7eebb7c5799addb",
+    "bytes": 7231
+  },
+  "chiron-codex-marketplace-0.3.3.zip": {
+    "sha256": "d7203a1a0c56e3d53a03baed83734426cd07eca0d4e632faa898b798ddbfd55f",
+    "bytes": 14384
+  },
+  "chiron-gemini-0.3.3.zip": {
+    "sha256": "5819ba3627328d872648261c0e0aa7ea5fe0ce96fd799cd47cd29ce3b53f75eb",
+    "bytes": 12919
+  },
+  "chiron-installer-skill-0.3.3.zip": {
+    "sha256": "99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9",
+    "bytes": 4647
+  },
+  "chiron-openai-0.3.3.zip": {
+    "sha256": "b66dc821e5ecdec117e916cb428387844090d3035b782609d10cd54ae3fbadca",
+    "bytes": 13700
+  },
+  "project-chiron-v0.3.3.zip": {
+    "sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+    "bytes": 9679349
+  },
+  "project_chiron-0.3.3-py3-none-any.whl": {
+    "sha256": "804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6",
+    "bytes": 335668
+  }
+}
