@@ -8,7 +8,7 @@
 | 현재 소스 패키지 | `0.3.3` |
 | 공개 알파 설치 대상 | `v0.3.3` |
 | 게시를 확인한 릴리스 | [v0.3.3](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3) |
-| 실기 검증 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
+| v0.3.1 기기 시험에 사용한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
 | v0.3.1 Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
 | v0.3.1에서 복원한 공고 | ID와 대표 URL 218쌍 |
 | v0.3.1 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
