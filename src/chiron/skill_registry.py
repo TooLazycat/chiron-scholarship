@@ -254,6 +254,7 @@ def discover_skills(
     failure_code: str,
     *,
     github: bool = False,
+    evaluate: bool = False,
     provider: CandidateProvider | None = None,
     db: Database | None = None,
 ) -> dict:
@@ -264,4 +265,9 @@ def discover_skills(
         _require_public(db)
         with db.transaction() as connection:
             rows = [{**row, "state": _decision(row, _revision(row), connection)[0]} for row in rows]
-    return propose_candidates(failure_code, rows, github=github, provider=provider)
+    report = propose_candidates(failure_code, rows, github=github, provider=provider)
+    if evaluate:
+        from .skill_evaluation import evaluate_candidates
+
+        report["evaluation"] = evaluate_candidates(report)
+    return report

@@ -113,9 +113,9 @@ def _matches(nodes, rule, *, reviewed):
         if not pending:
             return False
         current = pending.pop()
-        if node["op"] != current.get("operator", "predicate"):
-            return False
         if node["op"] == "predicate":
+            # A single cited list item can express several predicates. Verify a
+            # proposed subtree against this item's complete quote before expanding it.
             if current != node["value"]:
                 if not reviewed or node["value"]["kind"] != "unparsed":
                     return False
@@ -124,6 +124,8 @@ def _matches(nodes, rule, *, reviewed):
                 if not match_leaf(node["quote"], current):
                     return False
         else:
+            if node["op"] != current.get("operator"):
+                return False
             children = current["conditions"]
             if node["count"] != len(children):
                 return False

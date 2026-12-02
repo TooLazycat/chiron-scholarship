@@ -135,7 +135,7 @@ def rendered_status(root, contract):
         if (kit["git_commit"], kit["version"]) != (product, tested_version):
             raise ValueError("distribution and device refer to different products")
 
-    registration = tree(root / "src/chiron/integrations/mcp_server.py")
+    registration = tree(root / "src/chiron/integrations/public_api.py")
     # Read the production declaration without starting the SDK, creating a DB or editing client configuration.
     declaration = next(
         n.value
@@ -149,11 +149,11 @@ def rendered_status(root, contract):
         for n in ast.walk(registration)
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
         and any(
-            isinstance(d, ast.Call) and getattr(d.func, "id", "") == "tool"
+            isinstance(d, ast.Name) and d.id == "public"
             for d in n.decorator_list
         )
     }
-    if not set(public) <= registered:
+    if set(public) != registered:
         raise ValueError("a declared public MCP tool has no decorated entry point")
     stdio, http = (sorted(stages[k]["called_tools"]) for k in ("stdio", "http"))
     if stdio != http or (code_version == tested_version and stdio != public):

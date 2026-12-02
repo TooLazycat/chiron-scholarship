@@ -37,6 +37,7 @@ from ..notice_semantics import (
     mandatory_rule,
     scoped_field,
 )
+from ..proposal_scope import WITNESS, capture_list_witness
 from .attachments import AttachmentDocument, DocumentLine
 from .connector_sections import numbered_sections
 from .document_structure import DocumentView, document_view
@@ -1816,7 +1817,7 @@ def extract_detail(
     fields = {
         k: v
         for k, v in fields.items()
-        if k not in {"requirements_declaration", "requirements_coverage"}
+        if k not in {"requirements_declaration", "requirements_coverage", WITNESS}
         and not k.startswith(("requirements_review_", "requirement_node_"))
         and v.method not in {"document-composed-rule", "document-requirement-heading"}
     }
@@ -1892,6 +1893,7 @@ def extract_detail(
                 )
                 updated = replace(updated, evidence=fields, requirements_complete=False)
             updated = compose_requirements(updated, view, exhaustive_count=_exhaustive_count)
+            updated = capture_list_witness(updated, view)
     if unresolved_table:
         updated = replace(updated, requirements_complete=False)
         warnings = (*warnings, "DETAIL_TABLE_SCOPE_UNCONFIRMED")

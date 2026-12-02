@@ -9,6 +9,9 @@ FIELD_LABELS = {
     "action": "제가 한 일은 다음과 같습니다.",
     "individual_result": "개인 성과는 다음과 같습니다.",
     "team_result": "팀 전체 성과는 다음과 같습니다.",
+    "project": "참여 프로젝트는 다음과 같습니다.",
+    "role": "담당 역할은 다음과 같습니다.",
+    "competencies": "확인한 역량은 다음과 같습니다.",
 }
 FIELD_OWNERSHIP = {
     "context": "context",
@@ -16,6 +19,9 @@ FIELD_OWNERSHIP = {
     "action": "individual",
     "individual_result": "individual",
     "team_result": "team",
+    "project": "context",
+    "role": "individual",
+    "competencies": "individual",
 }
 QUESTION_CUES = {
     "motivation": ("지원동기", "지원 동기", "지원 이유", "신청 사유"),
@@ -24,11 +30,87 @@ QUESTION_CUES = {
     "challenge": ("문제", "해결", "어려움"),
     "results": ("성과", "결과", "배운"),
 }
+_DIGITS = re.compile(r"[+-]?\d+(?:[,.]\d+)*")
 _NUMBERS = re.compile(r"[+-]?\d+(?:[,.]\d+)*(?:%p|%|\s*(?:건|명|개|원|개월|년|점|학점))?")
+
+
+# Fields that can answer a generic question even when no project name is specified.
+_QUESTION_FIELDS = {
+    "role": ("역할", "담당", "협업", "기여", "팀워크", "협력"),
+    "team_result": ("팀 성과", "팀의 성과", "팀 전체", "협업", "팀워크", "협력"),
+    "individual_result": ("성과", "결과", "달성"),
+    "competencies": ("역량", "기술", "스킬"),
+    "task": ("문제", "어려움", "갈등", "과제"),
+    "project": ("프로젝트",),
+}
+_PARTICLE = re.compile(r"(?<=[가-힣a-z0-9])(?:에서|으로|에게|과|와|을|를|이|가|의|은|는|에)$")
+_INSTRUCTION_WORDS = {
+    "본인",
+    "본인의",
+    "자신",
+    "경험",
+    "사례",
+    "작성",
+    "설명",
+    "기술",
+    "구체적",
+    "맡은",
+    "발휘한",
+    "수행한",
+    "관련",
+    "답변",
+    "소개",
+    "주세요",
+    "쓰세요",
+    "설명하세요",
+    "서술하세요",
+    "소개하세요",
+    "작성하세요",
+}
+
+
+def _search_terms(value):
+    # Keep exact tokens too. A Korean syllable that looks like a particle may be part of a name.
+    words = terms(value)
+    return words | {stem for word in words if len(stem := _PARTICLE.sub("", word)) >= 2}
+
+
+def _asked_fields(question):
+    prompt = question.prompt if question else ""
+    # "기술하세요" asks the applicant to describe something; it does not request technical skills.
+    prompt = re.sub(r"기술(?:하|해|할|한|합|했|해주|하여)\w*", "", prompt)
+    return tuple(
+        field for field, cues in _QUESTION_FIELDS.items() if any(cue in prompt for cue in cues)
+    )
+
+
+def experience_links(experiences):
+    """Relationships within each confirmed experience revision, including its evidence pointer."""
+    return [
+        {
+            "experience_id": exp["id"],
+            "experience_title": exp["title"],
+            "source_version": exp["version"],
+            "evidence_ref": exp.get("evidence_ref"),
+            "facts": {
+                field: {
+                    "fact_id": f"{exp['id']}@{exp['version']}:{field}",
+                    "value": exp[field],
+                    "ownership": FIELD_OWNERSHIP[field],
+                }
+                for field in FIELD_LABELS
+                if exp.get(field)
+            },
+        }
+        for exp in experiences
+        if exp["status"] == "user_confirmed"
+    ]
 
 
 def _claim(experience: dict, field: str) -> dict:
     value = experience[field]
+    if field == "competencies":
+        value = ", ".join(value)
     return {
         "fact_id": f"{experience['id']}@{experience['version']}:{field}",
         "source_version": experience["version"],
@@ -78,8 +160,15 @@ def _select(opportunity, question, experiences, experience_ids, limit):
         not isinstance(experience_ids, list) or len(experience_ids) > 5
     ):
         raise ValueError("Choose at most five experiences")
-    question_terms = terms(question.prompt) if question else set()
-    title_terms = terms(opportunity["title"])
+    question_terms = _search_terms(question.prompt) if question else set()
+    title_terms = _search_terms(opportunity["title"])
+    asked = _asked_fields(question)
+    generic_question = bool(asked) and all(
+        _PARTICLE.sub("", word) in _INSTRUCTION_WORDS
+        or any(cue in word for cues in _QUESTION_FIELDS.values() for cue in cues)
+        or word.endswith(("해주십시오", "하십시오", "해주세요", "해보세요"))
+        for word in terms(question.prompt)
+    )
     confirmed = {e["id"]: e for e in experiences if e["status"] == "user_confirmed"}
     selected = []
     if experience_ids is not None:
@@ -90,18 +179,20 @@ def _select(opportunity, question, experiences, experience_ids, limit):
     else:
         ranked = []
         for experience in confirmed.values():
-            searchable = [
-                experience.get(field, "") for field in ("title", "project", "role", *FIELD_LABELS)
-            ]
+            searchable = [experience.get("title", "")]
+            searchable.extend(
+                experience.get(key, "") for key in FIELD_LABELS if key != "competencies"
+            )
             searchable.extend(experience["tags"])
             searchable.extend(experience.get("competencies", []))
-            words = terms(" ".join(searchable))
+            words = _search_terms(" ".join(searchable))
             prompt_score = len(question_terms & words)
             title_score = len(title_terms & words)
-            if prompt_score or title_score:
-                ranked.append((prompt_score, title_score, experience["id"]))
+            field_score = sum(bool(experience.get(field)) for field in asked)
+            if prompt_score or title_score or (generic_question and field_score):
+                ranked.append((prompt_score, field_score, title_score, experience["id"]))
         ranked.sort(reverse=True)
-        selected = [confirmed[key] for _, _, key in ranked[:limit]]
+        selected = [confirmed[row[-1]] for row in ranked[:limit]]
     return selected
 
 
@@ -127,6 +218,7 @@ def writing_context(opportunity, question, experiences, experience_ids=None) -> 
             if question and any(phrase in question.prompt for phrase in phrases)
         ],
         "facts": facts,
+        "experience_links": experience_links(relevant),
         "documents": fields.get("documents"),
         "deadline": fields.get("deadline_at"),
         "official_questions": opportunity["questions"],
@@ -169,6 +261,15 @@ def _edited_claims(text, facts, *, split_sentences=False):
             team_values.setdefault(claim["value"], []).append(claim)
         else:
             known.setdefault(claim["value"], []).append(claim)
+    # Keep every nonnumeric character (including units and ownership labels) in the key.
+    # A revision that changes only the digits can point to the exact source for review.
+    numeric_sources = {}
+    for sentence, candidates in known.items():
+        if _DIGITS.search(sentence):
+            template = _DIGITS.split(sentence)
+            numeric_sources.setdefault(tuple(template), set()).update(
+                c["fact_id"] for c in candidates
+            )
     accepted, reviews, unknown_numbers = [], [], set()
     for line, span, location in _review_spans(text, known, team_values, split_sentences):
         candidates = known.get(span, [])
@@ -193,7 +294,13 @@ def _edited_claims(text, facts, *, split_sentences=False):
                 reason = "ambiguous_fact"
             else:
                 reason = "unverified_text"
-                unknown_numbers.update(number.strip() for number in _NUMBERS.findall(span))
+                numbers = _NUMBERS.findall(span)
+                unknown_numbers.update(number.strip() for number in numbers)
+                if numbers:
+                    template = tuple(_DIGITS.split(span))
+                    related = sorted(numeric_sources.get(template, ()))
+                    if related:
+                        location = {**location, "conflicting_quantity_fact_ids": related}
             reviews.append(
                 {
                     "line": line,
@@ -282,8 +389,14 @@ def draft(
     claims = []
     warnings = []
     omitted = False
+    asked = _asked_fields(question)
+    narrative = ("context", "task", "action", "individual_result", "team_result")
+    # Reserve space for an attributable action before optional background. Without a limit,
+    # keep the narrative order for general questions and foreground the fields explicitly asked for.
+    required = ("action",) if question.limit is not None else ()
+    priority = tuple(dict.fromkeys((*required, *asked, *narrative)))
     for experience in selected:
-        for field in FIELD_LABELS:
+        for field in priority:
             if not experience.get(field):
                 continue
             item = _claim(experience, field)

@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from decimal import Decimal
+from itertools import product
 
 from .core import json_text
 from .eligibility import validate_rule
@@ -55,16 +56,52 @@ def match_leaf(quote, proposed):
     """The proposed value must account for the whole item, including qualifiers and negation."""
     if not isinstance(quote, str) or not 0 < len(quote) <= 1000 or not isinstance(proposed, dict):
         return False
+    return equivalent_meaning(leaf_meaning(quote), proposed) is True
+
+
+def _compile(rule, atoms):
+    if "operator" in rule:
+        return rule["operator"], tuple(_compile(c, atoms) for c in rule["conditions"])
+    key = json_text(ordered(rule))
+    atoms.add(key)
+    return key
+
+
+def _truth(tree, values):
+    if isinstance(tree, str):
+        return values[tree]
+    op, children = tree
+    if op == "not":
+        return 2 - _truth(children[0], values)
+    aggregate = min if op == "all" else max
+    return aggregate(_truth(child, values) for child in children)
+
+
+def equivalent_meaning(expected, proposed):
+    """Prove equivalence with precisely the same cited predicates, including missing facts."""
     try:
         validate_rule(proposed)
-        expected = leaf_meaning(quote)
         validate_rule(expected)
-    except (TypeError, ValueError, KeyError):
-        return False
-    pending = [expected]
+    except (KeyError, TypeError, ValueError):
+        return None
+    pending = [expected, proposed]
     while pending:
-        item = pending.pop()
-        if item.get("kind") == "unparsed":
-            return False
-        pending.extend(item.get("conditions", ()))
-    return ordered(expected) == ordered(proposed)
+        rule = pending.pop()
+        if rule.get("kind") == "unparsed":
+            return None
+        pending.extend(rule.get("conditions", ()))
+    known, offered = set(), set()
+    left, right = _compile(expected, known), _compile(proposed, offered)
+    matched = ordered(expected) == ordered(proposed)
+    if not matched and known == offered and len(known) <= 6:
+        # False, unknown and true. Binary truth tables alone would permit A OR NOT A
+        # to turn absent applicant evidence into a positive decision.
+        names = sorted(known)
+        for states in product(range(3), repeat=len(names)):
+            values = dict(zip(names, states, strict=True))
+            if _truth(left, values) != _truth(right, values):
+                return False
+        return True
+    elif not matched and known == offered:
+        return None  # The enumeration budget cannot establish semantic disagreement.
+    return matched

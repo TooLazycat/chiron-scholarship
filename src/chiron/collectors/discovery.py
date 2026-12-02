@@ -8,13 +8,14 @@ from urllib.parse import urljoin, urlsplit
 
 from ..core import ChironError, Source, canonical_url
 from .factory import (
+    MENU_CANDIDATE_LIMIT,
     Anchor,
     Fetcher,
     _links,
+    _ranked_menus,
     _read,
     _signature,
     board_hosts,
-    discover,
     same_listing_context,
 )
 from .network import validate_destination
@@ -46,7 +47,7 @@ def _navigation(page, hosts):
         if root.tag not in {namespace + "urlset", namespace + "sitemapindex"}:
             raise ChironError("UNSUPPORTED", "Expected a published sitemap")
         is_index = root.tag == namespace + "sitemapindex"
-        candidates, hubs = [], []
+        candidates, hubs = {}, []
         entries = root.findall(namespace + ("sitemap" if is_index else "url"))
         for item in entries[:500]:
             loc = item.findtext(namespace + "loc")
@@ -62,13 +63,15 @@ def _navigation(page, hosts):
             elif not _signature(url) and re.search(
                 r"(?:notice|scholarship|recruit|internship|artcllist|취업|장학|공지)", path, re.I
             ):
-                candidates.append(
-                    {"url": url, "label": path, "score": 1, "discovered_on": page.url}
+                candidates.setdefault(
+                    canonical_url(url), {"url": url, "label": path, "score": 1, "discovered_on": page.url}
                 )
-        return candidates[:40], hubs, len(entries) > 500 or len(candidates) > 40
+        return list(candidates.values())[:40], hubs, list(candidates)[40:], len(entries) > 500
     reader = _read(page)
     links = list(_links(page, reader, hosts))
-    ranked = discover(page, hosts)
+    menus = _ranked_menus(page, links)
+    ranked = menus[:MENU_CANDIDATE_LIMIT]
+    omitted = [canonical_url(item["url"]) for item in menus[MENU_CANDIDATE_LIMIT:]]
     for alt in reader.feed_links:
         try:
             target = validate_destination(urljoin(page.url, alt.url), hosts)
@@ -83,7 +86,7 @@ def _navigation(page, hosts):
                 "format": "json" if "json" in alt.rel else "rss",
             }
         )
-    return ranked, links, False
+    return ranked, links, omitted, False
 
 
 def discover_boards(
@@ -103,6 +106,7 @@ def discover_boards(
     seen = {canonical_url(start).partition("#")[0]}
     queue = deque([(start, 0)])
     found, errors, pages = {}, [], []
+    omitted = set()
     limited = False
     while queue and len(pages) < max_pages:
         url, depth = queue.popleft()
@@ -112,7 +116,8 @@ def discover_boards(
             validate_destination(page.url, hosts)
             # Registered sites sometimes redirect a removed URL to their sign-in portal.
             # Such a response cannot establish board identity.
-            ranked, links, page_limited = _navigation(page, hosts)
+            ranked, links, skipped, page_limited = _navigation(page, hosts)
+            omitted.update(skipped)
             limited = limited or page_limited
             sitemaps = getattr(fetcher, "sitemaps_for", None)
             if depth == 0 and sitemaps:
@@ -146,6 +151,7 @@ def discover_boards(
             }:
                 limited = True
                 break
+    limited = limited or bool(queue) or bool(omitted.difference(found))
     return {
         "source_id": source.id,
         "homepage": start,
@@ -153,11 +159,11 @@ def discover_boards(
         "pages_attempted": len(pages),
         "pages": pages,
         "failures": errors,
-        "limited": limited or bool(queue),
+        "limited": limited,
         "max_pages": max_pages,
         "max_depth": max_depth,
         "status": (
-            "UNVERIFIED" if not found else "PARTIAL" if errors or queue or limited else "SCANNED"
+            "UNVERIFIED" if not found else "PARTIAL" if errors or limited else "SCANNED"
         ),
     }
 

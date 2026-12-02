@@ -10,6 +10,8 @@ else:
     from build_plugins import source_members
 
 INSTALL_FILES = {
+    "src/chiron/skill_samples/portable-korean-notice.pdf",
+    "src/chiron/skill_samples/portable-image-only.pdf",
     "pyproject.toml",
     "run_chiron.py",
     "install.sh",

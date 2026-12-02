@@ -124,6 +124,7 @@ MENU_WORDS = (
     "scholarship",
     "recruit",
 )
+MENU_CANDIDATE_LIMIT = 6
 CATEGORIES = {
     "scholarship": ("장학", "scholarship"),
     "internship": ("인턴", "현장실습", "internship"),
@@ -310,21 +311,26 @@ def _links(page: Page, reader: AnchorReader, hosts: frozenset[str]):
             )
 
 
-def discover(page: Page, hosts: frozenset[str]) -> list[dict]:
-    """Return only same-policy public navigation links, ranked by their labels."""
-    validate_destination(page.url, hosts)
+def _ranked_menus(page: Page, links) -> list[dict]:
     result = {}
-    for link in _links(page, _read(page), hosts):
+    for link in links:
         title = link.title.casefold()
         if not title or len(title) > 60 or _signature(link.url):
             continue
         score = sum(word in title for word in MENU_WORDS)
         if score:
-            result.setdefault(
-                link.url,
-                {"url": link.url, "label": link.title, "score": score, "discovered_on": page.url},
-            )
-    return sorted(result.values(), key=lambda row: (-row["score"], row["url"]))[:6]
+            key = canonical_url(link.url)
+            if key not in result or result[key]["score"] < score:
+                result[key] = {
+                    "url": link.url, "label": link.title, "score": score, "discovered_on": page.url
+                }
+    return sorted(result.values(), key=lambda row: (-row["score"], row["url"]))
+
+
+def discover(page: Page, hosts: frozenset[str]) -> list[dict]:
+    """Return only same-policy public navigation links, ranked by their labels."""
+    validate_destination(page.url, hosts)
+    return _ranked_menus(page, _links(page, _read(page), hosts))[:MENU_CANDIDATE_LIMIT]
 
 
 def _identifiers(url):

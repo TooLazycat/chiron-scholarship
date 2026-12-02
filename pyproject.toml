@@ -26,7 +26,7 @@ chiron-import-recruitment = "chiron.recruitment_snapshot:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-chiron = ["migrations/*.sql"]
+chiron = ["migrations/*.sql", "skill_samples/*.pdf"]
 
 [tool.setuptools.data-files]
 "share/project-chiron/configs" = ["configs/skill_registry.json", "configs/universities.csv", "configs/site.example.json", "configs/legacy_sources.json"]
