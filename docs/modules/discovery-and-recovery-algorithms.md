@@ -1,8 +1,10 @@
 # 정보원 탐색·수집·복구·외부 기술 탐색 알고리즘
 
-이 명세는 rc3 소스에서 실행되는 경로를 기준으로 합니다. 실적에는 측정 버전, 표본과 관측 방식을 함께 적었습니다. 개발에 쓴 사이트의 재시험과 처음 보는 사이트의 성능은 각각 집계합니다.
+0.3.2rc1은 운영자가 지정한 공식 홈페이지에서 게시판을 찾고, 별도 목록 페이지의 제목과 URL을 확인한 뒤 수집 규칙을 채택합니다. 아래 각 모듈에는 이 경로의 동작과 버전별 측정 결과를 함께 적었습니다.
 
 ## M01. Opportunity Discovery — 공식 정보원 발견
+
+`university-onboard`는 대학 등록부를, `source-onboard`는 이미 등록한 기관의 공식 홈페이지를 사용합니다. 부천장학재단의 공식 홈페이지 원문을 재생했을 때, 첫 두 후보는 검증할 후속 페이지가 없어 보류했고 세 번째 후보에서 게시판을 찾았습니다. 협성문화재단은 후속 목록의 제목 열을 확인할 수 없어 0건을 저장했습니다. 두 기관에서 시도한 직접 수집은 robots 주소의 DNS 조회 단계에서 멈췄습니다. [기관별 후보와 실패 사유](../../verification/prebuilder-oss/new-source/README.md), [운영 진입점](../../src/chiron/collection_admin.py)
 
 1. **문제.** 대학 이름이나 홈페이지 하나에서 공식 장학·취업 게시판 후보를 찾습니다. 등록 학교, 발견한 게시판, 검증한 특정 게시판의 수를 각각 셉니다.
 2. **현재 구현.** `UniversityDirectory`가 CSV를 가져와 학교를 식별하고, `discover_boards`가 그 학교의 공식 홈페이지에서 시작합니다. 기존 MCP에서 받은 목록과 학자금 CSV는 별도의 발견 경로입니다. [학교 등록](../../src/chiron/directory.py) · [게시판 발견](../../src/chiron/collectors/discovery.py)
@@ -21,6 +23,8 @@
 15. **다음 검증.** 보유 Windows 장비에서 동일 학교·동일 예산으로 최초 실패 단계를 재현합니다. 개발에 쓰지 않은 새 학교에서 메뉴 후보와 공식 게시판 정답을 대조해 등록부 확장 효과를 측정합니다.
 
 ## M02. Adaptive Collector — 선언형 규칙 생성과 수집
+
+부천장학재단의 두 번째 목록에서 제목과 URL 10/10을 확인했고, 두 페이지에서 고유 공고 20건을 저장했습니다. 첫 실행에서는 상세 표의 제목을 읽지 못해 상세 본문을 0/4건 확인했습니다. 공식 게시판의 읽기 전용 표 머리글을 인식하도록 수정한 뒤 같은 원문에서 4/4건을 확인했습니다. 다른 공고의 본문을 연결한 12건은 두 버전에서 모두 거절했습니다. 이 20건의 게시일, 마감 및 지원 자격은 미확인입니다. [입력과 제품 버전](../../verification/prebuilder-oss/new-source/README.md), [수정 전](../../verification/prebuilder-oss/new-source/before.json), [수정 후](../../verification/prebuilder-oss/new-source/after.json)
 
 1. **문제.** 대학별 코드를 매번 작성하지 않고 공식 게시판의 목록·다음 페이지·상세를 수집합니다. 다른 공고나 같은 목록의 반복을 성공으로 집계하면 재현율과 데이터 신뢰도가 함께 떨어집니다.
 2. **현재 구현.** `auto_develop`이 첫 화면의 형식과 다음 페이지를 조사하고 `develop_rule`이 기존 활성 설정과 새 후보를 검증합니다. HTML, 명시적 JSON, JSON-LD, RSS/Atom 해석기가 같은 수집 계약을 사용합니다. [형식별 해석기](../../src/chiron/collectors/formats.py) · [검증과 실행](../../src/chiron/collectors/runtime.py)
@@ -57,6 +61,8 @@
 15. **다음 검증.** 실제 장애의 발생 시점·원문 버전·보완 전후 결과를 분리해 축적합니다. 운영자 승인 아래 Windows의 한 게시판에서 재수집 증거까지 남긴 뒤, 상세·필드 장애에 같은 검증 기준을 확장할지 판단합니다.
 
 ## M16. Autonomous Skill Discovery — 실패 원인별 기술 후보 검토
+
+개발판은 고정된 pypdf 및 defusedxml을 설치한 환경에서 `skill-discover`의 `--evaluate` 옵션으로 합성 입력을 비교할 수 있습니다. PDF 두 건에서 기존 공개판의 pypdf와 후보가 모두 2/2, XML 네 건에서 기본 파서와 defusedxml이 모두 4/4를 통과했습니다. 그 밖의 외부 후보에 대한 연구 결과는 레지스트리에 기록하고 활성화는 운영자가 따로 심사합니다. [격리 비교](../../verification/prebuilder-oss/registry/README.md), [후보별 결과](../../verification/prebuilder-oss/catalog/README.md)
 
 1. **문제.** 지원하지 않는 HWP, OCR 또는 피드 구조가 나오면 필요한 기술을 식별해야 합니다. 검색어에 학생 자료가 섞이거나 찾은 저장소가 곧바로 실행되는 일이 없어야 합니다.
 2. **현재 구현.** `Need`가 진단 코드별 필요 기능, 내부 조치와 고정 검색어를 연결합니다. 기존 카탈로그를 먼저 대조하고, 명시적으로 켠 경우 GitHub의 공개 저장소 메타데이터를 읽습니다. [탐색 코드](../../src/chiron/skill_discovery.py) · [검토 코드](../../src/chiron/skill_registry.py)

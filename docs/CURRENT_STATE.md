@@ -7,11 +7,11 @@
 |---|---|
 | 현재 소스 패키지 | `0.3.2rc1` |
 | 공개 배포 | [v0.3.1](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1) |
-| 검증한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
-| Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
-| 복원된 공고 | ID와 대표 URL 218쌍 |
-| 실제 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
-| 네이티브 Codex Mac | L3 PASSED, L4 NOT_TESTED |
+| 공개판 검증 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
+| 공개판 Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
+| 공개판에서 복원한 공고 | ID와 대표 URL 218쌍 |
+| 공개판 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
+| 공개판 Mac Codex | L3 PASSED, L4 NOT_TESTED |
 | 인하대 장학 개발 자료 (`0.3.0rc4` 재생) | 게시일 포함 마감 11/11, VERIFIED 3건, PARTIAL 8건. 본문만으로 7/11 |
 | M01~M17 명세 전체의 판정 | 부분 구현 17개 |
 
@@ -20,7 +20,7 @@
 
 ## 0.3.2rc1 개발 측정
 
-공개 제품과 개발판은 서로 다른 커밋에서 시험했다. 개발판의 자격 재현, 검색 순위, 공식 공고 재생, 외부 기술 비교와 빌더 전송 결과는 [엔진별 근거표](../verification/prebuilder-oss/README.md)에 있다.
+MacBook Air M1 8GB에서 제품 커밋 `4766e2651990b545e2f86dfc4ce0f5f84f72d6ec`으로 개발판을 설치했다. Python 3.14.7 전체 회귀 593개 중 591개가 통과했고, Windows DACL과 Linux 확장 속성 시험 2개는 생략했다. 공개용 ZIP의 파일 161개, 설치된 빌더의 공개 조회 7개, 공개 DB 스키마 7에서 8로 이전한 뒤의 공고 일치를 확인했다. [개발판 회귀](../verification/prebuilder-oss/validation/dev-314.json), [설치한 패키지](../verification/prebuilder-oss/package/receipt.json), [엔진별 실험](../verification/prebuilder-oss/README.md)
 
 ## v0.3.1 Local-first Career Intelligence
 

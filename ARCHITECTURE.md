@@ -2,7 +2,7 @@
 
 CHIRON은 공고와 개인 기록을 사용자 컴퓨터의 서로 다른 SQLite 파일에 보관합니다. 같은 OS 사용자가 Codex에서 경험을 등록하고 다른 승인된 AI 클라이언트에서 그 기록을 읽을 수 있습니다. 각 클라이언트가 실행하는 MCP 서버 프로세스는 달라도 서비스 코드와 데이터 경로는 같습니다. 기록의 기준 원본은 로컬 SQLite입니다. [공용 저장소 ADR](docs/decisions/0005-shared-local-memory.md), [파일 형식과 인수인계](docs/LOCAL-MEMORY.md)
 
-공개 빌더 어댑터와 MCP가 같은 서비스 함수를 사용합니다. 수집, 문서 해석, 추천과 외부 라이브러리의 비교 시험에는 공개 원문이나 합성 입력을 제공합니다. 개인 자료는 클라이언트 권한을 확인한 서비스에서 읽습니다. [빌더 호출 계약](docs/BUILDER.md), [기술별 실험](verification/prebuilder-oss/README.md)
+로컬 빌더 어댑터는 공개 조회 7개만 제공하며 MCP와 같은 서비스 함수를 사용합니다. 수집, 문서 해석, 추천과 외부 라이브러리의 비교 시험에는 공개 원문이나 합성 입력을 제공합니다. 개인 자료는 클라이언트 권한을 확인한 서비스에서 읽습니다. [빌더 호출 계약](docs/BUILDER.md), [기술별 실험](verification/prebuilder-oss/README.md)
 
 ## 공개 공고에서 개인의 지원 판단까지
 
@@ -48,7 +48,7 @@ python scripts/render_architecture.py --check
 | Career Memory | 클라이언트별 읽기와 쓰기 권한, 프로필 버전, 문서 출처, 지원 기록, 작업 상태와 인수인계 |
 | Eligibility, Matching and Applications | 공통과 프로그램별 요건, AND, OR, NOT, 증거가 있는 추천과 문항별 작성 컨텍스트 |
 | Scholarship Mode | 자격과 지원 기간, 지급과 서류 관측값을 같은 공고와 개인 저장소에서 비교 |
-| Integrations | CLI, loopback WSGI REST, MCP stdio 및 Streamable HTTP. 원격 개인 경로는 요청별 보호 리소스 정책을 명시적으로 연결할 때만 등록 |
+| Integrations | CLI, 공개 조회 전용 로컬 빌더 어댑터, loopback WSGI REST, MCP stdio 및 Streamable HTTP. 원격 개인 경로는 요청별 보호 리소스 정책을 명시적으로 연결할 때만 등록 |
 
 ## 저장 및 갱신
 

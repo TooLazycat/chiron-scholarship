@@ -1,0 +1,122 @@
+{
+  "schema": "chiron.recovery-installed-comparison/1",
+  "observed_utc": "2026-12-02T02:09:49.919094+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "method": "Separate clean macOS arm64 CPython 3.14 virtual environments. Exact two release/development archives and embedded wheels were compared with frozen records. Locked wheel bytes were re-hashed for each version before offline pip installation. Inventories use importlib.metadata in isolated mode from outside the source tree.",
+  "packages": {
+    "0.3.1": {
+      "commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+      "zip_sha256": "6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+      "wheel_sha256": "c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934",
+      "wheelhouse_lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+      "lock_wheels": 30,
+      "bootstrap": {
+        "pip": "26.2.1"
+      },
+      "installed_count": 32,
+      "pip_check": "passed",
+      "installed_matches_bootstrap_plus_lock_plus_product": true
+    },
+    "0.3.2rc1": {
+      "commit": "4766e2651990b545e2f86dfc4ce0f5f84f72d6ec",
+      "zip_sha256": "cf6279a2ea0b38dffecc24f17bb1caee590ae26b5e55b931e7c866ffd8f88d1a",
+      "wheel_sha256": "03468e6c7203eeebd7549127b00fd5797ef2be4e533d3f70f5b8f76de1600cc5",
+      "wheelhouse_lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+      "lock_wheels": 30,
+      "bootstrap": {
+        "pip": "26.2.1"
+      },
+      "installed_count": 32,
+      "pip_check": "passed",
+      "installed_matches_bootstrap_plus_lock_plus_product": true
+    }
+  },
+  "unchanged_third_party_distributions": {
+    "annotated-types": "0.8.0",
+    "anyio": "4.15.1",
+    "attrs": "26.1.0",
+    "certifi": "2026.11.20",
+    "cffi": "2.1.1",
+    "click": "8.5.0",
+    "cryptography": "50.0.2",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "httpx-sse": "0.4.3",
+    "idna": "3.20",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "mcp": "1.30.0",
+    "pycparser": "3.0",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "pydantic-settings": "2.15.0",
+    "pyjwt": "2.15.1",
+    "pypdf": "7.2.0",
+    "python-dotenv": "1.2.4",
+    "python-multipart": "0.0.32",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.6.3",
+    "sse-starlette": "3.5.0",
+    "starlette": "1.7.0",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.4",
+    "uvicorn": "0.54.0"
+  },
+  "third_party_count": 30,
+  "installed_added": [],
+  "installed_removed": [],
+  "installed_versions_changed": {
+    "project-chiron": [
+      "0.3.1",
+      "0.3.2rc1"
+    ]
+  },
+  "research_distribution_names_absent": [
+    "scrapling",
+    "scrapy",
+    "trafilatura",
+    "docling",
+    "playwright",
+    "kiwipiepy",
+    "flagembedding",
+    "pytesseract",
+    "pyhwp",
+    "tesseract",
+    "kiwipiepy-model",
+    "docling-core",
+    "docling-slim"
+  ],
+  "limits": "Distribution inventory covers this installed macOS arm64 cp314 profile. Host native tools, other interpreters and model weights were not executed. SQLite/FTS5 is provided by the interpreter. Authorization and storage checks use locally generated synthetic accounts, a confirmed experience, a work state, a scoped grant and one public fixture.",
+  "persisted_synthetic_data": {
+    "baseline": {
+      "public_record_sha256": "2982f055250c689bdf2b6b3d53aedd23612a540205b9247ca6a7f78607aaf300",
+      "public_count": 1,
+      "public_schema": 7,
+      "private_schema": 3,
+      "private_view_sha256": "8890ebf6f3ad76b37598064d19aeb7f3dfb1b3db5d2582638c2bfeeb9403901a",
+      "private_profile_version": 1,
+      "private_experiences": 1,
+      "stored_state_version": 1,
+      "read_only_denial": "ACCESS_DENIED",
+      "other_account_isolated": true
+    },
+    "candidate": {
+      "public_record_sha256": "2982f055250c689bdf2b6b3d53aedd23612a540205b9247ca6a7f78607aaf300",
+      "public_count": 1,
+      "public_schema": 8,
+      "private_schema": 3,
+      "private_view_sha256": "8890ebf6f3ad76b37598064d19aeb7f3dfb1b3db5d2582638c2bfeeb9403901a",
+      "private_profile_version": 1,
+      "private_experiences": 1,
+      "stored_state_version": 1,
+      "read_only_denial": "ACCESS_DENIED",
+      "other_account_isolated": true
+    },
+    "public_record_same": true,
+    "private_profile_experience_state_same": true,
+    "cross_account_isolation_retained": true,
+    "read_only_write_denial_retained": true
+  }
+}

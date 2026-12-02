@@ -36,7 +36,7 @@
   <path class="wire" data-from="gateway" data-to="core" data-label="공통 도구 계약" d="M735 373 V393 H801 V412"/>
   <path class="wire" data-from="rest" data-to="core" data-label="독립 WSGI 진입점" d="M1126 271 V393 H1042 V412"/>
   <path class="wire" data-from="core" data-to="read" data-label="공개 요청" d="M820 480 V497 H663 V523"/>
-  <path class="wire" data-from="core" data-to="grant" data-label="개인 요청" d="M1030 480 V523"/>
+  <path class="wire" data-from="core" data-to="grant" data-label="개인 권한을 지원하는 연결" d="M1030 480 V523"/>
   <path class="wire" data-from="read" data-to="store" data-label="공고와 관측 범위 조회" d="M523 558 H478 V625 H415"/>
   <path class="wire" data-from="grant" data-to="personal" data-label="승인한 범위" d="M1030 602 V623 H772 V642"/>
   <path class="wire" data-from="personal" data-to="store" data-label="공고별 자격과 근거 조회" d="M682 728 V745 H355 V670"/>
@@ -83,7 +83,7 @@
   <g id="gateway" data-zone="service" class="service">
     <rect x="523" y="295" width="421" height="78" rx="8"/>
     <text x="539" y="323" class="n">MCP와 로컬 빌더 어댑터</text>
-    <text x="539" y="347" class="body">공개 조회 함수 7개와 같은 입력 계약</text>
+    <text x="539" y="347" class="body">빌더는 공개 조회 7개만 제공</text>
   </g>
   <g id="core" data-zone="service" class="service">
     <rect x="698" y="412" width="443" height="68" rx="8"/>
@@ -132,6 +132,6 @@
   </g>
   <text data-note="true" x="65" y="968" class="body">공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.</text>
   <text data-note="true" x="40" y="1029" class="zone">검증 범위와 다음 단계</text>
-  <text data-note="true" x="40" y="1065" class="body">rc6 실기 기준  |  M1 설치, REST, 두 MCP 전송. 네이티브 L3는 Mac Codex 1/9, 네이티브 L4는 0/9.</text>
-  <text data-note="true" x="40" y="1094" class="body">후속 검증  |  Windows와 Ubuntu 실기, 직접 HTTPS 수집, 독립 장학금 20건. 이후 인턴십, 채용, 공모전과 대외활동으로 확대.</text>
+  <text data-note="true" x="40" y="1065" class="body">0.3.2rc1 M1 실측  |  설치한 빌더 공개 조회 7/7, 전체 회귀 591/593 통과. 나머지 2개는 다른 OS 전용.</text>
+  <text data-note="true" x="40" y="1094" class="body">남은 검증  |  Windows와 Linux 설치, 수집기 직접 HTTPS, 주최 측 빌더 호출, 팀원 보관 독립 장학금 20건.</text>
 </svg>
