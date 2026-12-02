@@ -75,7 +75,7 @@ def install_examples(snippet):
     return None
 
 
-def guide_versions(name, contents, package, published):
+def guide_versions(name, contents, package, published, release_target=None):
     """Check installation version declarations without rewriting dated references."""
     version = r"(\d+\.\d+\.\d+[a-z0-9.]*)"
     labels = {
@@ -86,7 +86,7 @@ def guide_versions(name, contents, package, published):
         ],
         "docs/installation/EN.md": [
             (rf"The v{version} candidate", package),
-            (rf"^# Install PROJECT CHIRON v{version}", published),
+            (rf"^# Install PROJECT CHIRON v{version}", release_target or published),
             (rf"The published GitHub prerelease is v{version}", published),
         ],
     }
@@ -222,6 +222,7 @@ def run(*, inventory=False, write_status=False):
                     (ROOT / guide).read_text(encoding="utf-8"),
                     current["package"],
                     current["published_tag"].removeprefix("v"),
+                    current["release_target"].removeprefix("v"),
                 )
             )
     renderer = subprocess.run(

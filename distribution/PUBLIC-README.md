@@ -1,6 +1,6 @@
-# PROJECT CHIRON v0.3.1 — Local-first Career Intelligence
+# PROJECT CHIRON vCHIRON_RELEASE_VERSION Public Alpha
 
-Public Alpha / 공개 알파. [GitHub Release](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)
+[GitHub Release](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/vCHIRON_RELEASE_VERSION)
 
 이 배포본에는 설치 도구와 공통 MCP 서버, CHIRON이 작성한 합성 장학금 예제 한 건이 들어 있습니다. 새 설치에서 `장학`을 검색하면 `[합성 예시] 장학금 검색 연습`을 확인할 수 있습니다. 모집 기관, 실제 지원 자격과 지급액은 제공하지 않습니다. 기존 공개 DB와 개인 메모리는 보존합니다.
 
@@ -11,6 +11,8 @@ Public Alpha / 공개 알파. [GitHub Release](https://github.com/jhchoi0309/Pro
 > CHIRON 스킬과 MCP를 현재 사용 중인 AI에 설치하고 장학금을 검색해 연결을 확인해 줘.
 
 English: Allow your local agent to open this folder and ask “Install the CHIRON skill and MCP for my current AI client and verify a scholarship search.” The included example is fictional. It cannot establish an actual award, verified eligibility or an open application period.
+
+패키지의 `docs/RELEASE-CHIRON_RELEASE_VERSION.md`에서 이번 버전의 변경과 검증 범위를 확인할 수 있습니다.
 
 [한국어 설치 안내](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/AGENT-INSTALL.md)와 [English installation guide](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/installation/EN.md)에서 패키지에 맞는 절차를 확인하세요. 에이전트가 현재 앱을 식별하지 못하면 `codex`, `claude`, `gemini`, `antigravity` 중 사용할 앱 하나를 명시하세요.
 

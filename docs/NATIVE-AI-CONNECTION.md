@@ -4,7 +4,7 @@
 
 ## 공개 알파에서 연결할 위치
 
-| 사용할 앱 | v0.3.1 연결 경로 |
+| 사용할 앱 | v0.3.3 연결 경로 |
 |---|---|
 | Codex, ChatGPT 데스크톱의 로컬 실행 환경 | Codex 사용자 MCP 등록 또는 저장소 마켓플레이스. ChatGPT는 플러그인을 설치한 뒤 로컬 대화에서 선택한다. |
 | Claude Desktop, Claude Code | Desktop에는 MCPB를 설치한다. Code에는 Claude 플러그인 또는 stdio MCP를 등록한다. |
@@ -13,7 +13,7 @@
 
 아래 공급업체별 안내에는 공식 문서와 설정 절차가 있다. 실제 RPC와 모델의 자연어 도구 선택은 [실제 클라이언트 검증](CLIENT-VERIFICATION.md)에서 구분한다.
 
-MacBook Air M1에서 v0.3.1을 시험한 결과, Codex CLI는 공개 도구 7개를 모두 호출했고 Antigravity CLI는 플러그인 규격과 설치, 재시작 후 등록을 확인했습니다. 데스크톱 채팅과 모델의 자연어 도구 선택은 이번 알파에서 미검증입니다. [Codex 원본](../verification/v031/codex.json) · [Antigravity 및 앱 식별 기록](../verification/v031/alternative-clients.json)
+MacBook Air M1에서 v0.3.1을 시험한 결과, Codex CLI는 공개 도구 7개를 모두 호출했고 Antigravity CLI는 플러그인 규격과 설치, 재시작 후 등록을 확인했습니다. v0.3.3 개발 커밋에서는 로컬 MCP의 공개 연산 7개를 확인했습니다. v0.3.3에서 각 앱이 재시작한 뒤 모델이 도구를 고르는 단계는 별도 실기가 필요합니다. [v0.3.3 설치 기록](../verification/033/recovery/checkpoint-0310085/package.json), [v0.3.1 Codex 원본](../verification/v031/codex.json), [당시 Antigravity 및 앱 식별 기록](../verification/v031/alternative-clients.json)
 
 ## rc4에서 다시 확인한 앱
 

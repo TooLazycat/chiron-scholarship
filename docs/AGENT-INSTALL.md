@@ -4,7 +4,7 @@
 
 일반 사용자의 링크 기반 설치와 업데이트는 [공식 릴리스 선택 절차](UPDATE-AND-UNINSTALL.md)를 먼저 따릅니다. 최신 main의 개발 후보가 아직 릴리스로 게시되지 않았으면 공식 태그의 별도 checkout에서 해당 버전의 설치 도구를 사용합니다. 팀원이 고정 후보 검증을 요청한 경우에는 [장비별 절차](DEVICE-VERIFICATION.md)를 따릅니다.
 
-v0.3.1은 Public Alpha로 배포합니다. 에이전트는 공식 Releases에서 `v0.3.1`의 게시 상태와 사전 릴리스 표시를 확인해 안내합니다. v0.3.1을 선택했다면 신뢰한 체크아웃에서 `python scripts/fetch_release.py --tag v0.3.1 --output-dir ./chiron-download`를 실행하세요. 출력의 `tag`, `prerelease`, `git_commit`, `zip_sha256`을 설치 기록에 남깁니다. rc2를 지정한 사용자는 해당 공개 태그를 선택할 수 있습니다. [v0.3.1 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)
+v0.3.3은 Public Alpha로 배포합니다. 에이전트는 공식 Releases에서 `v0.3.3`의 게시 상태와 사전 릴리스 표시를 확인해 안내합니다. v0.3.3을 선택했다면 신뢰한 체크아웃에서 `python scripts/fetch_release.py --tag v0.3.3 --output-dir ./chiron-download`를 실행하세요. 출력의 `tag`, `prerelease`, `git_commit`, `zip_sha256`을 설치 기록에 남깁니다. 이전 알파를 지정한 사용자는 그 버전의 태그와 설치 도구를 사용합니다. [v0.3.3 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3)
 
 1. **소스를 정합니다.** 저장소 주체가 `jhchoi0309/Project-CHIRON`인지 확인합니다. 공개 저장소는 Git으로, 비공개 사본은 기존 Git 또는 GitHub CLI 로그인으로 접근하고, 게시된 고정 태그 또는 팀에서 알려 준 전체 커밋을 새 폴더에 받습니다. `pyproject.toml`의 버전과 릴리스 보고서를 대조하세요. 기존 프로젝트의 작업 브랜치를 전환할 필요가 없습니다. 일반 사용자의 설치 입력은 다음 단계에서 받는 공개용 ZIP입니다. 원격에 태그가 없으면 팀이 제공한 같은 버전의 공개용 ZIP과 별도 SHA-256을 사용합니다. 두 경로에서 모두 구할 수 없으면 팀의 공개용 배포본 제공이 필요합니다. 받을 때까지는 설치를 시작하지 않습니다. 전체 자료가 담긴 checkout과 내부 ZIP은 팀이 별도로 승인한 QA에서만 설치합니다.
 2. **배포본을 검증합니다.** 고정 태그의 checkout에서 Python 3.12 이상으로 실행하는 `python scripts/fetch_release.py --output-dir "./chiron-download"`는 공식 저장소의 같은 태그에서 설치 ZIP을 받아 해시와 소스 커밋을 확인합니다. 공개 다운로드에는 GitHub 로그인이 필요하지 않습니다. 배포자가 별도 전달한 해시가 있으면 `--sha256 HEX`를 지정합니다. ZIP만 받았다면 풀기 전에 신뢰한 별도 경로에서 받은 전체 ZIP 해시와 대조하고 내부 manifest도 확인합니다. 인증정보는 기존 자격 증명 관리자를 사용합니다.

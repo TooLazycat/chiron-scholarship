@@ -115,6 +115,9 @@ def rendered_status(root, contract):
     product = device["commit"]
     tested_version = stages["install"]["version"]
     code_version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    release_target = contract.get("release_target", released["tag"])
+    if release_target not in {released["tag"], f"v{code_version}"}:
+        raise ValueError("Installation target must match the source version or published release")
     validate_source(root, code_version)
     package_declaration = next(
         n.value
@@ -184,12 +187,13 @@ def rendered_status(root, contract):
         "| 항목 | 관측값 |",
         "|---|---|",
         f"| 현재 소스 패키지 | `{code_version}` |",
-        f"| 공개 배포 | [{released['tag']}]({released['release_url']}) |",
-        f"| 공개판 검증 제품 | `{tested_version}`, `{product}` |",
-        f"| 공개판 Mac 회귀 시험 | {tests['ran']}개 중 {tests['passed']}개 통과, {tests['skipped']}개 생략, 실패 {len(tests['failures'])}개 |",
-        f"| 공개판에서 복원한 공고 | ID와 대표 URL {stages['sample']['records']}쌍 |",
-        f"| 공개판 stdio와 Streamable HTTP | 공개 도구 {len(stdio)}개. {', '.join(f'`{tool}`' for tool in stdio)} |",
-        f"| 공개판 Mac Codex | L3 {client['l3']['status']}, L4 {client['l4']['status']} |",
+        f"| 공개 알파 설치 대상 | `{release_target}` |",
+        f"| 게시를 확인한 릴리스 | [{released['tag']}]({released['release_url']}) |",
+        f"| 실기 검증 제품 | `{tested_version}`, `{product}` |",
+        f"| v{tested_version} Mac 회귀 시험 | {tests['ran']}개 중 {tests['passed']}개 통과, {tests['skipped']}개 생략, 실패 {len(tests['failures'])}개 |",
+        f"| v{tested_version}에서 복원한 공고 | ID와 대표 URL {stages['sample']['records']}쌍 |",
+        f"| v{tested_version} stdio와 Streamable HTTP | 공개 도구 {len(stdio)}개. {', '.join(f'`{tool}`' for tool in stdio)} |",
+        f"| v{tested_version} Mac Codex | L3 {client['l3']['status']}, L4 {client['l4']['status']} |",
         f"| 인하대 장학 개발 자료 (`{replay_version}` 재생) | 게시일 포함 마감 {calendar['candidate']['uncontested']}/{calendar['candidate']['applicable']}, "
         f"VERIFIED {level['VERIFIED']}건, PARTIAL {level['PARTIAL']}건. 본문만으로 {calendar['body_only']['uncontested']}/{calendar['body_only']['applicable']} |",
         "| M01~M17 명세 전체의 판정 | "
@@ -206,6 +210,7 @@ def rendered_status(root, contract):
         "tested_product": product,
         "tested_version": tested_version,
         "published_tag": released["tag"],
+        "release_target": release_target,
         "public_tools": public,
         "engines": models,
         "regression": {key: tests[key] for key in ("ran", "passed", "skipped", "failures")},

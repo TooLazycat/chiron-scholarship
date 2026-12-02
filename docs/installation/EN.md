@@ -1,12 +1,12 @@
 # PROJECT CHIRON Public Alpha installation
 
-The current development source targets v0.3.3. The public installation instructions below use the v0.3.1 release.
+Use the v0.3.3 Public Alpha installation ZIP for a new installation or an update. GitHub lists the alpha as a pre-release. [Changes and verification limits](../RELEASE-0.3.3.md)
 
 For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For a frozen device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
 
 ## Install or update through your AI client
 
-For a v0.3.1 install, first confirm that the tag has a published GitHub prerelease and ten assets. Only then download from that tag. If it is unavailable, keep the existing installation or explicitly select the earlier v0.3.0rc2 release. The public ZIP starts with one synthetic scholarship. The similarly named internal QA ZIP contains the historical validation cohort.
+For a v0.3.3 install, check that its GitHub release is published and contains `project-chiron-v0.3.3.zip`. Use the tagged verifier to compare the archive digest and source commit. If the release is unavailable, keep the existing installation or explicitly choose the previous v0.3.1 Public Alpha. The public ZIP starts with one synthetic scholarship. The similarly named internal QA ZIP contains the historical validation cohort.
 
 Send this to the AI agent you already use on your computer:
 
@@ -18,10 +18,10 @@ Install the CHIRON skill and MCP from this repository. Configure it for my curre
 For an update, send the same repository URL and this request.
 
 ```text
-Update CHIRON to v0.3.1 Public Alpha. Preserve my personal data and existing client settings, then verify my installed connection.
+Update CHIRON to v0.3.3 Public Alpha. Preserve my personal data and existing client settings, then verify my installed connection.
 ```
 
-The agent needs permission to read files and run local commands. It checks the release, picks the current client and previews the change. From a checkout of the release tag, run `python scripts/fetch_release.py --tag v0.3.1 --output-dir ./chiron-download` to verify the public installation ZIP. For offline use, verify the supplied ZIP against a separately trusted SHA-256 and extract it. The full QA kit retains the historical benchmark data. Use existing Git or GitHub CLI credentials for private mirrors. [Agent procedure](../AGENT-INSTALL.md), [published files and release notes](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1)
+The agent needs permission to read files and run local commands. It checks the release, picks the current client and previews the change. From a checkout of the release tag, run `python scripts/fetch_release.py --tag v0.3.3 --output-dir ./chiron-download` to verify the public installation ZIP. For offline use, verify the supplied ZIP against a separately trusted SHA-256 and extract it. The full QA kit retains the historical benchmark data. Use existing Git or GitHub CLI credentials for private mirrors. [Agent procedure](../AGENT-INSTALL.md), [published files and release notes](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3)
 
 ## Local installation
 
@@ -50,4 +50,4 @@ New installations of the public kit start with a synthetic scholarship for testi
 
 View `python scripts/install.py status` and reuse the same prefix for `repair`, `update --source PATH` and `uninstall --yes`. Removing the managed runtime preserves personal data. Remove a separately installed skill using `python scripts/install_skill.py uninstall --client codex --scope user --yes` with the same client and scope, or remove a native package in the host app. [Lifecycle](../UPDATE-AND-UNINSTALL.md), [verified platforms](../TESTING-MATRIX.md), [한국어 설치 안내](../INSTALLATION.md)
 
-In an unauthenticated Mac installation, Python could not verify the GitHub TLS certificate. The agent downloaded the official ZIP using curl with TLS verification, checked the published SHA-256 and all 152 members with the tagged verifier, and chose CPython 3.14 for the bundled wheels. The full setup and restarted Codex check took 4 minutes 32 seconds in that trial. [Verified commands](../TROUBLESHOOTING.md), [independent install record](../../verification/v031/blind-install.json)
+During the earlier v0.3.1 unauthenticated Mac installation, Python could not verify the GitHub TLS certificate. The agent downloaded the official ZIP using curl with TLS verification, checked the published SHA-256 and all 152 members with the tagged verifier, and chose CPython 3.14 for the bundled wheels. The full setup and restarted Codex check took 4 minutes 32 seconds in that trial. [Verified commands](../TROUBLESHOOTING.md), [independent install record](../../verification/v031/blind-install.json)

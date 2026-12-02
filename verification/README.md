@@ -1,6 +1,6 @@
 # CHIRON verification records
 
-The [v0.3.3 development results](033/README.md) and [v0.3.2 product verification](032-next/README.md) are on `main`. Use the [Git bundles and SHA-256 checksums](../checkpoints/v0.3.3/README.md) to restore the original commit history for per-commit comparisons.
+For v0.3.3 installation assets and supported environments, see the [Public Alpha release notes](../docs/RELEASE-0.3.3.md). The [v0.3.3 development results](033/README.md) and [v0.3.2 product verification](032-next/README.md) are on `main`. Use the [Git bundles and SHA-256 checksums](../checkpoints/v0.3.3/README.md) to restore the original commit history for per-commit comparisons.
 
 The v0.3.1 Public Alpha records include the [frozen product and regression run](v031/product-suite.json), [native client matrix](v031/matrix.json), [public archive audit](v031/archive-audit.json), and [source observations](v031/source-observations.json). The [device instructions](../docs/DEVICE-VERIFICATION.md) identify which machines have results and how to run the remaining checks.
 

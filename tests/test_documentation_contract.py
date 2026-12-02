@@ -13,10 +13,21 @@ class DocumentationContractTests(unittest.TestCase):
         name = "docs/INSTALLATION.md"
         self.assertEqual(len(guide_versions(name, text, "0.3.0rc4", "0.3.0rc2")), 1)
         self.assertEqual(
-            guide_versions(name, text.replace("rc3 ZIP", "rc4 ZIP"), "0.3.0rc4", "0.3.0rc2"), []
+            guide_versions(name, text.replace("rc3 ZIP", "rc4 ZIP"), "0.3.0rc4", "0.3.0rc2"),
+            [],
         )
         self.assertTrue(historical(Path("docs/RELEASE-0.3.0rc2.md")))
         self.assertFalse(historical(Path(name)))
+
+    def test_install_target_and_last_confirmed_publication_have_separate_evidence(self):
+        name = "docs/installation/EN.md"
+        source = "# Install PROJECT CHIRON v0.3.3\nThe published GitHub prerelease is v0.3.1."
+        versions = ("0.3.3", "0.3.1", "0.3.3")
+        self.assertEqual(guide_versions(name, source, *versions), [])
+        premature = source.replace("prerelease is v0.3.1", "prerelease is v0.3.3")
+        self.assertEqual(len(guide_versions(name, premature, *versions)), 1)
+        stale = source.replace("Install PROJECT CHIRON v0.3.3", "Install PROJECT CHIRON v0.3.1")
+        self.assertTrue(guide_versions(name, stale, *versions))
 
     def test_update_preserves_prose_and_rejects_ambiguous_markers(self):
         prev = f"earlier notes\n{BEGIN}\nold\n{END}\nhand-written limitation\n"

@@ -6,12 +6,13 @@
 | 항목 | 관측값 |
 |---|---|
 | 현재 소스 패키지 | `0.3.3` |
-| 공개 배포 | [v0.3.1](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1) |
-| 공개판 검증 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
-| 공개판 Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
-| 공개판에서 복원한 공고 | ID와 대표 URL 218쌍 |
-| 공개판 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
-| 공개판 Mac Codex | L3 PASSED, L4 NOT_TESTED |
+| 공개 알파 설치 대상 | `v0.3.3` |
+| 게시를 확인한 릴리스 | [v0.3.1](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1) |
+| 실기 검증 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
+| v0.3.1 Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
+| v0.3.1에서 복원한 공고 | ID와 대표 URL 218쌍 |
+| v0.3.1 stdio와 Streamable HTTP | 공개 도구 7개. `get_coverage`, `get_opportunity`, `get_opportunity_evidence`, `get_opportunity_history`, `get_source_status`, `list_sources`, `search_opportunities` |
+| v0.3.1 Mac Codex | L3 PASSED, L4 NOT_TESTED |
 | 인하대 장학 개발 자료 (`0.3.0rc4` 재생) | 게시일 포함 마감 11/11, VERIFIED 3건, PARTIAL 8건. 본문만으로 7/11 |
 | M01~M17 명세 전체의 판정 | 부분 구현 17개 |
 
@@ -22,7 +23,7 @@
 
 2026년 12월 2일 17시 36분(KST), [PR #17](https://github.com/jhchoi0309/Project-CHIRON/pull/17)이 [`ea25946`](https://github.com/jhchoi0309/Project-CHIRON/commit/ea25946e68e82bb57257cb3e238611a12dd9a7af)에서 v0.3.2와 v0.3.3 소스, 내부 문서, 복원 번들을 `main`에 통합했다. 여기에 코드 검토본 `503ede72`가 포함되면서 [PR #16](https://github.com/jhchoi0309/Project-CHIRON/pull/16)도 병합 처리됐다. 두 PR의 작업 브랜치를 정리한 직후 원격에는 `main` 하나가 남았다.
 
-개발을 이어갈 때는 최신 `main`을 사용한다. 과거 제품 커밋별로 실험을 재현할 때는 [최종 번들과 복원 명령](../checkpoints/v0.3.3/README.md#복원)으로 원래의 46개 개발 커밋을 불러온다. 일반 설치에 쓰는 공개판은 [v0.3.1 알파](RELEASE-0.3.1.md)다.
+개발을 이어갈 때는 최신 `main`을 사용한다. 과거 제품 커밋별로 실험을 재현할 때는 [최종 번들과 복원 명령](../checkpoints/v0.3.3/README.md#복원)으로 원래의 46개 개발 커밋을 불러온다. v0.3.3 설치 파일과 환경별 검증 범위는 [공개 알파 안내](RELEASE-0.3.3.md)에서 확인한다. v0.3.1 당시의 배포 해시와 장비 결과는 [이전 릴리스](RELEASE-0.3.1.md)에 보존했다.
 
 ## 0.3.3 개발 이력 복원
 
