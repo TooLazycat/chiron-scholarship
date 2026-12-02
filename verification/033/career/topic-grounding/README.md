@@ -21,6 +21,8 @@
 | [첫 합성 패널](panel.json) | [기준](baseline.json) | [첫 실험](rejected.json) | [수정 후](candidate.json) |
 | [재검토 패널](review-panel.json) | [기준](review-baseline.json) | [첫 실험](review-rejected.json) | [수정 후](review-candidate.json) |
 
+[원본 이력 복원 절차](../../../../checkpoints/v0.3.3/README.md#복원)로 기준 커밋을 준비한 뒤 첫 명령의 `/path/to/508712a`를 실제 체크아웃 경로로 바꾼다.
+
 ```sh
 python3.12 -I -B verification/033/career/topic-grounding/compare.py /path/to/508712a/src
 python3.12 -I -B verification/033/career/topic-grounding/compare.py src

@@ -54,7 +54,7 @@ v0.3.2에서 모델 응답을 추가한 한계효과는 2건(3→5), v0.3.3에�
 | 기존 판정 정답 | `2fdd242583482136d5bfe1039fd88d3c0504b51ac96cc8603f4ea027c649d531` |
 | 기존 채점기 `rc6_study.py` | `f116f090cdc9b7f9deb2efcecd447b8a4401ae1a5ad7c2687005854fd53a59ce` |
 
-저장소 루트에서 Python 3.12 이상과 Git으로 실행한다. 출력은 새 경로에 저장한다. 스크립트는 임시 체크아웃에서 제품 코드를 커밋별로 불러오고 실행을 마치면 정리한다. [커밋별로 실행한 코드](compare.py), [입력과 채점기 지문 및 사례별 결과](results.json)
+[원본 이력 복원 절차](../../../../checkpoints/v0.3.3/README.md#복원)에 따라 복제한 저장소의 루트에서 Python 3.12 이상과 Git으로 실행한다. 출력은 새 경로에 저장한다. 스크립트는 임시 체크아웃에서 제품 코드를 커밋별로 불러오고 실행을 마치면 정리한다. [커밋별로 실행한 코드](compare.py), [입력과 채점기 지문 및 사례별 결과](results.json)
 
 ```sh
 python3.12 -I verification/033/eligibility/attribution/compare.py --output /tmp/chiron-eligibility-attribution.json

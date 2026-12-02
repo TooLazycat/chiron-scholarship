@@ -1,6 +1,6 @@
 # v0.3.2rc1 저장소 복구
 
-2026년 12월 2일 기존 Git 작업 사본과 원래 bundle을 보존하고 별도 저장소를 만들었다. 현재 원격과 같은 기준 커밋 `a757a39` 및 공개 태그를 먼저 가져온 뒤 새 개발 커밋이 없는 것을 확인했다. `CHIRON-prebuilder-153916f.bundle`에서 다섯 커밋을 복구하고 `git fsck --full --strict`와 제품 및 체크포인트 트리 대조를 통과했다. [bundle SHA-256, 선행 커밋과 트리](restoration.json)
+2026년 12월 2일 기존 Git 작업 사본과 원래 bundle을 보존하고 별도 저장소를 만들었다. 복구 당시 원격 main의 커밋 `a757a39` 및 공개 태그를 먼저 가져온 뒤 새 개발 커밋이 없는 것을 확인했다. `CHIRON-prebuilder-153916f.bundle`에서 다섯 커밋을 복구하고 `git fsck --full --strict`와 제품 및 체크포인트 트리 대조를 통과했다. [bundle SHA-256, 선행 커밋과 트리](restoration.json)
 
 | 대상 | 확인한 결과 |
 |---|---|
@@ -20,4 +20,6 @@ M1의 별도 CPython 3.14.7 환경 두 곳에 보관한 v0.3.1과 0.3.2rc1을 �
 
 별도 GitHub 연결로 읽은 저장소의 계정 권한은 `push=true`, `admin=true`였다. 이미 공개된 파일과 같은 blob의 쓰기 요청은 `403 Resource not accessible by integration`으로 거부됐다. 어느 설치 권한이나 정책이 거부했는지는 응답에 없다. GitHub가 명시한 해당 API의 저장소 권한은 Contents 쓰기다. [GitHub API 명세](https://docs.github.com/en/rest/git/blobs#create-a-blob)
 
-승인된 네트워크에서 공식 Git HTTPS와 GitHub CLI를 이용할 수 있으면 저장소의 통합 게이트로 같은 이력을 push하고 PR을 병합할 수 있다. 우선 `git ls-remote origin refs/heads/main`으로 전송을, `gh api --hostname github.com user --silent`로 인증을 확인한다. 인증 요청에 401이 돌아온 경우에만 계정 소유자가 `gh auth login --hostname github.com --web`으로 로그인한다. 원격 main이 새 커밋을 받았다면 그 이력을 포함한 뒤 전체 게이트를 다시 실행한다. [통합과 병합 검증 절차](../../CONTRIBUTING.md)
+당시 정리한 전송 복구 절차는 다음과 같다. 공식 Git HTTPS와 GitHub CLI를 이용할 수 있으면 저장소의 통합 게이트로 같은 이력을 push하고 PR을 병합할 수 있다. 우선 `git ls-remote origin refs/heads/main`으로 전송을, `gh api --hostname github.com user --silent`로 인증을 확인한다. 인증 요청에 401이 돌아온 경우에만 계정 소유자가 `gh auth login --hostname github.com --web`으로 로그인한다. 원격 main이 새 커밋을 받았다면 그 이력을 포함한 뒤 전체 게이트를 다시 실행한다. [통합과 병합 검증 절차](../../CONTRIBUTING.md)
+
+이후 [PR #15](https://github.com/jhchoi0309/Project-CHIRON/pull/15)에서 복구한 개발 이력을 main에 병합했다. 후속 v0.3.2와 v0.3.3의 원본 커밋은 [보존 번들](../../checkpoints/v0.3.3/README.md)에서 확인할 수 있다.

@@ -1,5 +1,11 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## 2026년 12월 2일, v0.3.3 소스와 원본 이력 병합
+
+[PR #17](https://github.com/jhchoi0309/Project-CHIRON/pull/17)의 병합 커밋 [`ea25946`](https://github.com/jhchoi0309/Project-CHIRON/commit/ea25946e68e82bb57257cb3e238611a12dd9a7af)은 이전 `main`인 `9664890`과 보존 커밋 `cd2ab7d`를 잇는다. 이때 [PR #16](https://github.com/jhchoi0309/Project-CHIRON/pull/16)의 검토본 `503ede72`도 `main`의 이력에 들어왔다. `503ede72` 이후 병합 시점까지 추가된 파일은 번들 세 개, 복원 안내, 체크섬 목록과 검증 JSON 두 개다.
+
+원본 `94fcca7`과 검토본 `503ede72`의 파일 트리는 `ba5ad2c`로 같다. 원래 커밋 ID로 비교하려면 [최종 번들](checkpoints/v0.3.3/README.md#복원)을 복원한다. GitHub에서 내려받은 세 번들의 SHA-256이 각각 일치했고, 최초 인계본을 별도 저장소에 복원해 `7a23d3e → 951d887 → 4a309ec` 이력과 Git 무결성을 확인했다. Windows와 Linux의 권한 시험 및 팀원 독립 평가는 [별도 검증 항목](verification/033/README.md#남은-검증)으로 남아 있다.
+
 ## 0.3.3 복원 및 로컬 품질 검사
 
 Mac의 문서 폴더에 저장한 번들을 새 저장소에 복원해 `4a309ec`와 이전 두 커밋을 확인했다. 복원 시점의 전체 회귀, 패키지 재현, 데이터 이전, 권한, 네트워크 결과는 [복원 기록](verification/033/recovery/README.md)에 있다.
@@ -10,7 +16,7 @@ Mac의 문서 폴더에 저장한 번들을 새 저장소에 복원해 `4a309ec`
 
 검증 기록까지 담은 `0310085` 번들을 별도 저장소에 복원한 뒤 같은 회귀와 설치 검사를 다시 실행했다. 복원한 커밋과 트리, 패키지 해시, 문서와 민감정보 검사 결과는 [체크포인트 재검증](verification/033/recovery/README.md#체크포인트-재검증)에 모았다.
 
-## v0.3.3 개발 브랜치
+## v0.3.3 초기 개발 브랜치
 
 v0.3.2의 제품 커밋은 `7a23d3e`, 검증 커밋은 `951d887`이다. 이 이력을 기준으로 `develop/033-intelligence`에서 실험했다. 원격 기준은 PR #15의 `9664890`이다. [평가 내역](verification/033/README.md)
 

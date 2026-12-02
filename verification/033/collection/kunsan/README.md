@@ -13,19 +13,21 @@
 
 번호를 따르는 조건은 `paging=ok`이고 비어 있지 않은 단일 `boardId`가 유지되는 경우다. 다음 쪽 번호와 표시된 번호가 일치해야 한다. 게시판이나 검색어 변경, 쪽 건너뛰기, 맞지 않는 번호, 페이징 해제와 앞 페이지의 글만 되풀이한 경우를 각각 거절했다. 저장하는 공고 식별자 생성 방식은 유지한다. [기준 결과](baseline.json), [수정본 결과](candidate.json), [회귀 시험](../../../../tests/test_pagination_rc2.py)
 
-기준 소스는 `4a309ec02f716b93a61a86dbe97a0361c30fe9fb`, 비교한 수집기 소스는 `ad93383e4481c667eade3eca60a70dd48c393fdf`에서 고정했다. macOS arm64, CPython 3.14.7에서 아래와 같은 절차로 각각 빈 데이터 폴더에서 실행했다. `HEAD`에는 비교할 수집기 수정본이 있어야 한다.
+[원본 이력 복원 절차](../../../../checkpoints/v0.3.3/README.md#복원)를 따라 두 버전을 담은 저장소를 준비한다. 기준 소스는 `4a309ec02f716b93a61a86dbe97a0361c30fe9fb`, 비교한 수집기 소스는 `ad93383e4481c667eade3eca60a70dd48c393fdf`에서 고정했다. macOS arm64, CPython 3.14.7에서 아래와 같은 절차로 각각 빈 데이터 폴더에서 실행했다.
 
 ```sh
 work=$(mktemp -d)
 python_bin=python3.14
-for ref in 4a309ec HEAD; do
+for ref in 4a309ec ad93383; do
   mkdir -p "$work/$ref"
   git archive "$ref" src | tar -x -C "$work/$ref"
   PYTHONPATH="$work/$ref/src" "$python_bin" -P verification/033/collection/kunsan/study.py > "$work/$ref.json"
 done
 diff verification/033/collection/kunsan/baseline.json "$work/4a309ec.json"
-diff verification/033/collection/kunsan/candidate.json "$work/HEAD.json"
+diff verification/033/collection/kunsan/candidate.json "$work/ad93383.json"
 ```
+
+최신 번들을 복원한 저장소에서 위 두 커밋으로 실행한 결과는 각각 보관한 기준 JSON 및 후보 JSON과 바이트 단위로 일치했다.
 
 ## 학과 홈페이지에서 시작한 별도 점검
 

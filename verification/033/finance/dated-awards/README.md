@@ -11,7 +11,7 @@
 
 외부 대조에서는 0과 1을 변수로 두고 금액 합을 최대화했다. 지급일, 제외할 항목과 양립할 수 없는 쌍은 제품 출력에서 가져오지 않고 입력 표를 읽어 별도로 작성했다. Wolfram Language 15.0.1의 `Maximize`와 `Solve`가 지급일 8개의 최적값과 모든 동률 조합을 재현했고, `Resolve`에서도 더 큰 값이 가능한 날짜가 없었다. 커널이 내부 선형계획 진단 메시지를 냈으며 [출력 전문](reference-output.txt)에 보존했다. 실행 시간과 대규모 문제 성능은 비교하지 않았다. 제품은 외부 라이브러리 없이 기존 조합을 사용한다. [정수모형과 재실행 코드](reference.wl), [Maximize 공식 문서](https://reference.wolfram.com/language/ref/Maximize.html)
 
-같은 측정 스크립트를 두 버전에 실행한다. 아래 명령의 `PRODUCT`는 해당 커밋을 별도로 체크아웃한 절대 경로다.
+[원본 이력 복원 절차](../../../../checkpoints/v0.3.3/README.md#복원)에 따라 만든 저장소에서 두 버전을 준비해 같은 측정 스크립트를 실행한다. 아래 명령의 `PRODUCT`는 해당 커밋을 별도로 체크아웃한 절대 경로다.
 
 ```sh
 PYTHONPATH="$PRODUCT/src:$PRODUCT" python verification/033/finance/dated-awards/measure.py

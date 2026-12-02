@@ -12,10 +12,14 @@
 
 외부 도구로는 모델, 데이터와 파라미터 및 결과물을 기록하는 [MLflow 실험 추적](https://mlflow.org/docs/latest/ml/tracking)을 검토했다. 로컬 비교기의 입력 검증에 필요한 최소 변경을 우선 적용했으며 MLflow를 설치하거나 같은 입력에서 실행 성능을 비교하지 않았다.
 
+[원본 이력 복원 절차](../../../checkpoints/v0.3.3/README.md#복원)에 따라 만든 저장소에서 제품별 예측기를 실행한다.
+
 ```sh
 python verification/033/continuous/observe.py 7a23d3e > /tmp/chiron-before.json
-python verification/033/continuous/observe.py HEAD > /tmp/chiron-after.json
+python verification/033/continuous/observe.py 3d023ae > /tmp/chiron-after.json
 python benchmarks/evaluation/paired.py verification/033/continuous/inputs.json verification/033/continuous/gold.json /tmp/chiron-before.json /tmp/chiron-after.json
 ```
+
+최신 번들에서 위 명령을 재실행해 운영자 패널 1/4에서 4/4, 개발용 빌더 1/2에서 2/2, 악화 0건을 확인했다. 실행 시간과 메모리 사용량, 예측기 코드의 지문은 당시 실행과 달랐다.
 
 개발용 빌더 및 운영자 패널에 이 공통 비교기를 적용했다. 다른 엔진의 과거 평가 형식과 별도 표본은 해당 실험 원본을 보존했다. 팀원 장학금 20건과 주최 측 실제 빌더는 별도 미실행 항목이다.

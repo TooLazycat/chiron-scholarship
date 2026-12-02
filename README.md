@@ -6,7 +6,7 @@ PROJECT CHIRON(Autonomous Career Intelligence System)은 대학생과 취업 준
 
 공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.3.1.md)
 
-현재 개발 소스는 v0.3.3입니다. 자격 추론, 공식 게시판 수집, 검색, 지원 준비와 기술 평가의 변경을 v0.3.2와 비교했습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
+`main`에는 v0.3.3 개발 소스와 이전 개발 커밋을 복원할 [Git 번들](checkpoints/v0.3.3/README.md)이 함께 있습니다. 자격 추론, 공식 게시판 수집, 검색, 지원 준비와 기술 평가의 변경을 v0.3.2와 비교했습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
 
 ## 내 AI에 설치
 
