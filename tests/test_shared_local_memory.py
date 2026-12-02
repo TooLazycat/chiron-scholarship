@@ -189,7 +189,7 @@ class SharedMemoryTests(SharedMemoryFixture):
                 )
 
 
-@skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK is absent")
+@skipUnless(importlib.util.find_spec("mcp"), "Optional MCP SDK is required")
 class SharedClientProtocolTests(SharedMemoryFixture):
     def test_native_stdio_sessions_share_state_memory_and_application_context(self):
         from contextlib import AsyncExitStack

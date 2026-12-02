@@ -157,6 +157,8 @@ def _disable_external_io(pypdf_root):
 
 
 def _read(data: bytes):
+    # The parent starts this worker in an empty temporary directory with -B.
+    sys.pycache_prefix = str(Path.cwd() / "bytecode")
     import pypdf
     from pypdf import PdfReader, apply_configuration
     from pypdf.errors import DependencyError, FileNotDecryptedError, LimitReachedError

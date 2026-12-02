@@ -1,0 +1,134 @@
+[
+  {
+    "id": "bucheon",
+    "name": "부천장학재단",
+    "homepage": "https://bcjh.bucheon.go.kr/site/main/index177",
+    "board": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/list?boardtypeid=28648&menuid=177004001",
+    "observed_kst": "2026-12-02",
+    "connector_reads": 12,
+    "pages": [
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/main/index177",
+        "file": "0.html",
+        "bytes": 25583,
+        "sha256": "9bf89f5d947582973143ec9d11ca574729880f189f381929182bae94bb95ce8d"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/list?boardtypeid=28648&menuid=177004001",
+        "file": "1.html",
+        "bytes": 79095,
+        "sha256": "8c561d3b818119a878b31582f0948df0937cf4d96938359079e7908e3e3f5db5"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/list?boardtypeid=28648&menuid=177004001&pagesize=10&currentpage=2",
+        "file": "5.html",
+        "bytes": 79977,
+        "sha256": "4957ac3ba7e00fd891b5cef4fedbf870f2bae1f15398247a935bf7498cf6a9ad"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=177002001",
+        "file": "6.html",
+        "bytes": 24096,
+        "sha256": "84ff0651b4d9d7c47504d2d365901e2f6ca50141e8598080035cb40e6a6caf71"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=177001001",
+        "file": "7.html",
+        "bytes": 23705,
+        "sha256": "29c007417e714f334d8fc9e00f9a6e39b8cb7728ea3fcd8b4779a05dd39c50c8"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1196946",
+        "file": "8.html",
+        "bytes": 28610,
+        "sha256": "6f729e2593096ff4bedf11f9908455659b4179df93e10c41ccf2d3c8da2bd1ef"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1195746",
+        "file": "9.html",
+        "bytes": 28319,
+        "sha256": "817780f99817badc26af502ad16d48cbf81d98b027cb03490b5eb854f7cba38c"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1192886",
+        "file": "10.html",
+        "bytes": 28781,
+        "sha256": "b2bb661262dedad5eed746c65bcf73cd5065fb5f4c973a85bca0d4ca15e85810"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1192581",
+        "file": "11.html",
+        "bytes": 30196,
+        "sha256": "e68be5aeee6b5fbb50c6b3ebc794e24b5eceb8f4fbdba03bdb2d76833833fad5"
+      }
+    ],
+    "labels": [
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1196946",
+        "title": "2026년 부천장학재단 장학생 선발 결과 공고",
+        "published": "2026-04-30"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1195746",
+        "title": "경영공시",
+        "published": "2026-04-14"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1192886",
+        "title": "재)부천장학재단 임원(이사) 공개모집 공고",
+        "published": "2026-03-10"
+      },
+      {
+        "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1192581",
+        "title": "2026년도 부천장학재단 장학생 선발계획 공고",
+        "published": "2026-03-06"
+      }
+    ]
+  },
+  {
+    "id": "hyupsung",
+    "name": "협성문화재단",
+    "homepage": "https://hscf.co.kr/kor/index.php",
+    "board": "https://hscf.co.kr/kor/sub6_01.php",
+    "observed_kst": "2026-12-02",
+    "connector_reads": 6,
+    "pages": [
+      {
+        "url": "https://hscf.co.kr/kor/index.php",
+        "file": "h0.html",
+        "bytes": 19977,
+        "sha256": "20abe1866d3e665d630b000fad9dbc120e1ac3abc602f9e20396782f250293a3"
+      },
+      {
+        "url": "https://hscf.co.kr/kor/sub6_01.php",
+        "file": "h1.html",
+        "bytes": 35654,
+        "sha256": "d970ce1f979e7300e9033ae33cd9224ecfcfcb57ec2b6c4e68b327ea9e32b375"
+      },
+      {
+        "url": "https://hscf.co.kr/waybbs/way_bbs.php?bo_table=notice_withhs&wr_id=",
+        "file": "h2.html",
+        "bytes": 26264,
+        "sha256": "dcfb3ea5f6fb0d07264676d1a779a2aa5b3dc6a6fbd277e41edfcee3f3742c15"
+      },
+      {
+        "url": "https://hscf.co.kr/waybbs/way_bbs.php?bo_table=notice_withhs&wr_id=16394",
+        "file": "h3.html",
+        "bytes": 51307,
+        "sha256": "85fb0b3468d87b7d4ed7c8543041349a48d6a4f1d621a320cd96d313a0968e4f"
+      },
+      {
+        "url": "https://hscf.co.kr/waybbs/way_bbs.php?bo_table=notice_withhs&wr_id=16345",
+        "file": "h4.html",
+        "bytes": 106082,
+        "sha256": "197f87a09521fc44077ec118c69435ec5f3d60553d9b18bc36f8b2fcb2b1e4eb"
+      },
+      {
+        "url": "https://hscf.co.kr/waybbs/way_bbs.php?bo_table=notice_withhs&page=2",
+        "file": "h5.html",
+        "bytes": 26405,
+        "sha256": "b3e25202ef6583a3b73b790c8bb1f21a7fddbdbe47959a85ad2edf616ba19330"
+      }
+    ]
+  }
+]

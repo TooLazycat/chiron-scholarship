@@ -6,6 +6,7 @@ from .core import EvidenceStatus, Health, digest, iso
 from .document_certificate import MARKER, NODE_PREFIX, document_certificate
 from .eligibility import rule_gaps
 from .notice_semantics import mandatory_rule, structured_evidence
+from .proposal_scope import METHOD, WITNESS, verify_list_scope
 
 _REQUIRED = ("eligibility", "required_conditions", "required_rule", "excluded_conditions")
 _FAILED_SCAN = {
@@ -50,7 +51,12 @@ def attests_reviewed_rule(opportunity, rule):
     if MARKER in fields:
         return requirement_completeness(opportunity, reviewed_candidate=rule)["complete"]
     proof = fields.get("requirements_declaration", {})
-    if (
+    span_review = (
+        verify_list_scope(fields, opportunity.get("official_url"), rule)
+        if WITNESS in fields
+        else None
+    )
+    if not (span_review and span_review["status"] == "CORROBORATED") and (
         proof.get("method") != "detail-closed-required-list"
         or proof.get("value") != "1"
         or rule_gaps(rule)
@@ -58,6 +64,8 @@ def attests_reviewed_rule(opportunity, rule):
             fields, proof, opportunity.get("official_url", fields.get("title", {}).get("url"))
         )
     ):
+        return False
+    if rule_gaps(rule):
         return False
     blockers = {
         "excluded_conditions",
@@ -217,7 +225,7 @@ def requirement_completeness(opportunity, *, reviewed_candidate=None):
     declared = (
         certificate["complete"] if certificate else opportunity.get("requirements_complete", bound)
     )
-    if not certificate and required_row.get("method") == "reviewed-public-clause":
+    if not certificate and required_row.get("method") in {"reviewed-public-clause", METHOD}:
         valid_review = (
             required_row.get("status") == EvidenceStatus.VERIFIED
             and all(

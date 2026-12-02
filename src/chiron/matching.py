@@ -341,12 +341,31 @@ def recommend(
     matches=None,
     limit: int | None = None,
     mode: str = "ranked",
+    query: str = "",
 ) -> list[dict]:
     matches = matches or preference_matcher(profile, experiences)
     clock = clock or datetime.now(UTC)
 
-    if mode not in {"ranked", "eligibility"}:
+    if mode not in {"ranked", "eligibility", "semantic"}:
         raise ValueError("Unknown recommendation mode")
+
+    retrieval = {}
+    if mode == "semantic":
+        from .semantic_retrieval import profile_query, score_titles
+
+        # The service supplies two iterators over one SQLite read snapshot. Plain
+        # Python callers may instead pass a list or a single-use iterable.
+        if callable(opportunities):
+            source = opportunities
+            survey, opportunities = source(), source()
+        else:
+            if iter(opportunities) is opportunities:
+                opportunities = list(opportunities)
+            survey = iter(opportunities)
+        retrieval = score_titles(
+            ((row["id"], row["title"]) for row in survey),
+            query or profile_query(profile, experiences),
+        )
 
     def candidates():
         for opportunity in opportunities:
@@ -363,12 +382,22 @@ def recommend(
             reasons = matches(opportunity["title"], opportunity["categories"], details)
             components = relevance_components(reasons)
             score = sum(components.values())
-            if mode == "ranked" and not score:
+            semantic = retrieval.get(opportunity["id"])
+            if semantic and query and not semantic["fusion"]:
+                continue
+            if mode != "eligibility" and not score and not (semantic and semantic["fusion"]):
                 # Keep funding candidates visible even for a user with no matching interests.
                 funding = funding_classification(opportunity)
                 if funding["kind"] not in {"work", "grant", "scholarship"}:
                     continue
+            signals = {}
+            if semantic:
+                # The existing preference score includes category, confirmed experience
+                # and goals. Cap its influence so counts do not drown out the query.
+                signals["retrieval"] = semantic
+                signals["semantic_score"] = (3 * semantic["fusion"] + score / (score + 3)) / 4
             yield {
+                **signals,
                 "opportunity": opportunity,
                 "eligibility": verdict,
                 "availability": availability,
@@ -381,18 +410,18 @@ def recommend(
                     "eligibility_review"
                     if mode == "eligibility"
                     else "relevance"
-                    if score
+                    if score or (semantic and semantic["fusion"])
                     else "financial_support"
                 ),
             }
 
     def order(candidate):
         return (
-            candidate["relevance_score"] == 0,
+            candidate.get("semantic_score", candidate["relevance_score"]) == 0,
             candidate["eligibility"]["status"] != "eligible",
             candidate["eligibility"]["confirmed_requirements"] != "met",
             candidate["availability"] not in {"upcoming", "deadline_time_unknown"},
-            -candidate["relevance_score"],
+            -candidate.get("semantic_score", candidate["relevance_score"]),
             candidate["preparation"]["observed_tasks"]
             if candidate["preparation"]["status"] != "unknown"
             else float("inf"),

@@ -1,0 +1,110 @@
+{
+  "archives": {
+    "docling-2.155.0-py3-none-any.whl": {
+      "sha256": "37dd8d713fe0961b6ad6c9ade62b19a572a85b440644e8f3c717d415dda925d8",
+      "bytes": 5367,
+      "base_requires": [
+        "docling-slim[standard]==2.155.0"
+      ]
+    },
+    "docling_slim-2.155.0-py3-none-any.whl": {
+      "sha256": "49706bb18d7935da78944ddf91b80dc06cfc3b9d0c561feff801d4a7fc42e77a",
+      "bytes": 1329891,
+      "base_requires": [
+        "certifi>=2024.7.4",
+        "docling-core<3.0.0,>=2.108.0",
+        "filetype<2.0.0,>=1.2.0",
+        "langcodes<4.0.0,>=3.5.0",
+        "pluggy<2.0.0,>=1.0.0",
+        "pydantic-settings<3.0.0,>=2.3.0",
+        "pydantic<3.0.0,>=2.0.0",
+        "requests<3.0.0,>=2.32.2",
+        "tqdm<5.0.0,>=4.65.0"
+      ]
+    },
+    "docling_core-2.109.0-py3-none-any.whl": {
+      "sha256": "b1dcf44a288561f1d66d8d79fcbbd88c5e35ba51acaff1844cc5be185e4b1782",
+      "bytes": 367986,
+      "base_requires": [
+        "jsonschema<5.0.0,>=4.16.0",
+        "pydantic!=2.10.0,!=2.10.1,!=2.10.2,<3.0.0,>=2.6.0",
+        "jsonref<2.0.0,>=1.1.0",
+        "tabulate<0.11.0,>=0.9.0",
+        "pandas<4.0.0,>=2.1.4",
+        "pillow<14.0.0,>=10.0.0",
+        "pyyaml<7.0.0,>=5.1",
+        "typing-extensions<5.0.0,>=4.12.2",
+        "typer<0.28.0,>=0.12.5",
+        "latex2mathml<4.0.0,>=3.77.0",
+        "defusedxml<0.8.0,>=0.7.1",
+        "pydantic-settings>=2.14.0",
+        "doclang<0.11,>=0.10.1",
+        "requests<3.0.0,>=2.34.2"
+      ]
+    },
+    "tesseract-5.5.5.tar.gz": {
+      "sha256": "b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79",
+      "bytes": 2092678
+    },
+    "pyhwp-0.1b15.tar.gz": {
+      "sha256": "85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328",
+      "bytes": 218143
+    }
+  },
+  "docling_offline_resolution": {
+    "docling==2.155.0": {
+      "resolver_exit": 1,
+      "first_errors": [
+        "Could not find a version that satisfies the requirement filetype<2.0.0,>=1.2.0 (from docling-slim) (from versions: none)",
+        "No matching distribution found for filetype<2.0.0,>=1.2.0"
+      ],
+      "converted_documents": 0
+    },
+    "docling-slim[format-html]==2.155.0": {
+      "resolver_exit": 1,
+      "first_errors": [
+        "Could not find a version that satisfies the requirement filetype<2.0.0,>=1.2.0 (from docling-slim) (from versions: none)",
+        "No matching distribution found for filetype<2.0.0,>=1.2.0"
+      ],
+      "converted_documents": 0
+    }
+  },
+  "pyhwp_record_only": {
+    "reader": "pyhwp 0.1b15 recordstream + ParaTextChunks",
+    "python": "3.14.7",
+    "six_version": "1.17.0",
+    "six_module_sha256": "c51c91f703d3d4b3696c923cb5fec213e05e75d9215393befac7f2fa6a3904df",
+    "input_sha256": "d2ff5d6e9e87771f861d6777c429783007f58ee27f4082545e0b62fff3de4626",
+    "records": [
+      {
+        "tag": 67,
+        "text": "1. 재학생",
+        "utf16_span": [
+          0,
+          6
+        ]
+      },
+      {
+        "tag": 67,
+        "text": "2. 휴학생",
+        "utf16_span": [
+          0,
+          6
+        ]
+      },
+      {
+        "tag": 67,
+        "text": "각주: 중복 신청 불가",
+        "utf16_span": [
+          0,
+          12
+        ]
+      }
+    ],
+    "exact": 3,
+    "total": 3,
+    "rss_bytes": 33456128,
+    "cold_wall_ms": 188.79
+  },
+  "scope": "Authored HWP5 paragraph record payloads, not an OLE HWP file, HWPX, OCR, or eligibility inference."
+}

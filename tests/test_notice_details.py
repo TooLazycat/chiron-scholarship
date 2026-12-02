@@ -105,6 +105,41 @@ class PublishedNoticeDetails(unittest.TestCase):
             "VERIFIED",
         )
 
+    def test_publisher_board_table_requires_one_matching_read_only_header(self):
+        record, publisher = notice(title="지역 장학금"), source()
+        row = '<tr><th class="board-title" scope="col" colspan="4">지역 장학금</th></tr>'
+        page = (
+            "<form><table><caption>게시판 상세</caption>"
+            f"<thead>{row}</thead><tbody><tr><td colspan='4'>본문 공고 안내</td></tr>"
+            "</tbody></table></form>"
+        )
+        result = extract_detail(record, page, source=publisher)
+        self.assertTrue(result.identity_confirmed)
+        self.assertTrue(result.parsed)
+        self.assertEqual(result.document.content_sha256, digest(page))
+        for bad in (
+            page.replace("게시판 상세", "접수 등록"),
+            page.replace("지역 장학금", "변경된 선발 공고"),
+            "<title>지역 장학금</title>" + page.replace("지역 장학금", "변경된 선발 공고"),
+            page.replace('scope="col"', 'scope="row"'),
+            page.replace('class="board-title"', 'class="row-label"'),
+            page.replace("thead", "tbody"),
+            page.replace("지역 장학금", '<a href="/other">지역 장학금</a>'),
+            page.replace(row, row + row),
+            page.replace("</th>", "</th><th>열</th>"),
+            page.replace("<thead>", "<thead hidden>"),
+            page.replace("</tbody>", "<tr><td><textarea>입력</textarea></td></tr></tbody>"),
+            page + page.replace("지역 장학금", "다른 모집"),
+            page.replace("지역 장학금", "다른 모집").replace("본문 공고 안내", "지역 장학금"),
+        ):
+            with self.subTest(bad=bad):
+                self.assertFalse(extract_detail(record, bad, source=publisher).identity_confirmed)
+        other = replace(publisher, listing_url="https://other.example.org/list")
+        self.assertFalse(extract_detail(record, page, source=other).identity_confirmed)
+        self.assertFalse(
+            extract_detail(record, page, source=publisher, page_url=record.url + "2").parsed
+        )
+
     def test_close_titles_and_an_arbitrary_dash_suffix_do_not_establish_identity(self):
         item = notice(title="C++ 장학 신청")
         for title, heading in (

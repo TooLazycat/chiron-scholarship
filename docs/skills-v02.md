@@ -34,21 +34,41 @@ python -m unittest tests.test_skill_v02
 | 현재 상태 | 가능한 다음 상태 |
 | --- | --- |
 | DISCOVERED | REVIEWED, REJECTED |
-| REVIEWED | APPROVED, REJECTED |
-| APPROVED | TESTED, DISABLED, REJECTED |
-| TESTED | ACTIVE, DISABLED, REJECTED |
+| REVIEWED | EVALUATED, REJECTED |
+| EVALUATED | APPROVED, REVIEWED, DISABLED, REJECTED |
+| APPROVED | ACTIVE, TESTED, EVALUATED, DISABLED, REJECTED |
+| TESTED | ACTIVE, EVALUATED, DISABLED, REJECTED |
 | ACTIVE | DISABLED |
-| DISABLED 또는 REJECTED | REVIEWED |
+| DISABLED, REJECTED | REVIEWED |
 
-`skill-review`는 운영자의 판단과 증거 위치를 공통 DB의 `skill_reviews`에 기록합니다. 예를 들어 검토를 끝낸 후보를 보류할 경우 다음처럼 기록할 수 있습니다. 팀의 실제 근거에 맞게 이름과 사유를 바꾸세요.
+운영자가 `skill-review`에 판단 사유와 공개 근거 경로를 남깁니다. `--expected-revision`에는 `skill-inspect`가 반환한 `revision_key`를 넣습니다. 배포 파일, 소스 커밋, 권한이나 의존성이 바뀌면 기존 개정의 승인을 다시 사용할 수 없습니다.
+
+`EVALUATED`로 전환할 때 `--comparison <파일>`로 JSON 영수증을 제공합니다. 이 파일은 운영자가 확인한 집계치입니다. 공식 원문, 개인 자료, 자격증명은 넣지 않습니다.
+
+| 필드 | 의미 |
+|---|---|
+| `revision_key`, `artifact_sha256` | 조회한 카탈로그 개정과 시험한 배포물의 SHA-256입니다. 배포물 지문은 카탈로그의 `artifact_sha256s` 중 하나와 일치해야 합니다. |
+| `panel_sha256`, `samples`, `baseline`, `candidate` | 같은 표본에 대한 기준과 후보의 점수, 표본 수와 입력 지문입니다. |
+| `new_panel_sha256`, `new_samples`, `new_baseline`, `new_candidate` | 별도 지문을 가진 새 표본에서 두 구현을 다시 비교한 결과입니다. |
+| `metric`, `direction` | 비교한 지표와 개선 방향입니다. `higher` 또는 `lower`를 사용합니다. |
+| `regressions_passed`, `security_review_passed` | 운영자가 첨부한 근거에서 회귀 검사와 보안 검토의 통과 여부를 확인한 값입니다. |
+
+두 표본에서 해당 지표가 개선되고 두 검사 결과가 모두 참이어야 다음 승인 단계로 갈 수 있습니다. 개선이 없거나 검사를 통과하지 못한 결과도 실험 이력에 남습니다. 기능 검토와 데이터 이용 권한은 운영자가 실제 자료를 확인해 판단해야 합니다. 시스템은 영수증의 형식과 대상 개정, 수치 관계만 확인합니다. 동결 모드는 쓰기를 막습니다. 같은 결정을 재전송하면 최초 기록을 반환하고, 이미 다른 결정을 내린 상태라면 `SKILL_CONFLICT`를 반환합니다.
+
+`skill-inspect`는 최근 30건의 판단, 집계 영수증과 해당 개정 키를 보여 줍니다. 기존 `TESTED` 및 `APPROVED` 기록은 유지됩니다. 이 기록으로 새 활성화 결정을 내리려면 현재 개정의 비교 결과를 등록해 승인받아야 합니다. v0.3.1에서 운영 중이던 네 구성 요소의 개정은 기본값을 유지합니다. 후보의 카탈로그 상태값만 수정하면 `skill-inspect`와 `skill-discover`의 실제 운영 상태는 발견 단계로 표시됩니다. 활성화는 운영자의 메타데이터 결정이며, 설치나 제품 코드 실행은 별도의 배포 경로에서 처리합니다.
+
+## 격리 비교 실행
 
 ```sh
-python run_chiron.py skill-review Scrapy --expected DISCOVERED --target REVIEWED --reason "공식 소스와 권한 범위를 검토함" --evidence docs/skills-v02.md
+python run_chiron.py skill-discover ATTACHMENT_FAILED --evaluate
+python run_chiron.py skill-discover FEED_PARSE_FAILED --evaluate
+python run_chiron.py skill-discover DOCUMENT_STRUCTURE_REQUIRED
+python run_chiron.py skill-discover KOREAN_TOKENIZATION
+python run_chiron.py skill-discover SEMANTIC_RETRIEVAL
+python run_chiron.py skill-discover APPLICATION_CLAIM_REVIEW
 ```
 
-승인, 시험 통과, 활성 상태는 버전과 SHA, 라이선스, 권한 및 출처가 기록된 후보에서만 선택할 수 있습니다. 상태 변경은 메타데이터에만 반영됩니다. 실제 패키지 설치나 운영 배포는 담당자의 별도 승인과 기존 변경 절차를 따릅니다. 소스나 권한이 바뀌면 새 검토가 필요합니다. 같은 결정의 동일한 재시도는 한 건으로 기록하고 다른 운영자가 먼저 상태를 바꿨으면 `SKILL_CONFLICT`를 반환합니다. 변경 전 조회한 해시를 고정하려면 Python 함수의 `expected_revision`에 `inspect_skill`이 반환한 `revision_key`를 전달합니다. `CHIRON_FREEZE=1`은 검토 기록 쓰기를 차단합니다.
-
-`skill-inspect`는 현재 결정과 해당 기술의 최근 이력 최대 30건을 반환합니다. 이전 버전 이력의 `revision_key`도 함께 보존합니다. 원격 검색만으로 DB의 운영 카탈로그에 항목이 추가되지는 않습니다. 기존 `skills` 명령의 v0.1 JSON 형식과 소문자 상태 입력도 지원합니다.
+기본 비교기는 고정된 PDF 두 개와 합성 XML 네 개만 읽습니다. 카탈로그에 있는 pypdf와 defusedxml의 버전, 커밋, 설치 파일 지문을 대조한 뒤 하위 프로세스에서 파서를 실행합니다. 로컬 설치본이 없거나 검토한 파일과 다르면 진단 코드만 반환합니다. 이 과정에서 카탈로그 상태와 개인 DB를 변경하지 않습니다. 새 외부 후보의 표본과 처리 속도는 [연구 카탈로그](../verification/prebuilder-oss/catalog/candidates.json)에서 확인할 수 있습니다. [실행 기록과 한계](../verification/prebuilder-oss/registry/README.md)
 
 ## 공식 자료와 시험 결과
 

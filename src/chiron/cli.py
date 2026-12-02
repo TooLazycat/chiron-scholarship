@@ -84,6 +84,13 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Read registries from configured legacy stdio commands",
     )
+    commands.add_parser(
+        "builder-contract", help="Describe the versioned public operations for adapters"
+    )
+    call = commands.add_parser(
+        "builder-call", help="Call a public operation from a local JSON request"
+    )
+    call.add_argument("request", type=Path)
     sample = commands.add_parser("init-sample")
     sample.add_argument("--data-dir", type=Path, default=argparse.SUPPRESS)
     commands.add_parser(
@@ -121,7 +128,9 @@ def parser() -> argparse.ArgumentParser:
             item.add_argument("--collection", action="store_true")
         elif command == "recommend":
             item.add_argument("--limit", type=int, default=15)
-            item.add_argument("--mode", choices=("ranked", "eligibility"), default="ranked")
+            item.add_argument(
+                "--mode", choices=("ranked", "semantic", "eligibility"), default="ranked"
+            )
             item.add_argument("--category", default="")
             item.add_argument("--keyword", default="")
             item.add_argument("--after-id", default="")
@@ -494,6 +503,13 @@ def execute(options) -> dict | list | None:
         fetcher = PublicHTTPS(hosts) if options.live else None
         return discover(_page(options.homepage, options.html, fetcher), hosts)
     location = data_directory(options.data_dir)
+    if command in {"builder-contract", "builder-call"}:
+        from .integrations.builder import BuilderAdapter
+
+        adapter = BuilderAdapter(location)
+        if command == "builder-contract":
+            return adapter.contract()
+        return adapter.call(_read_json(options.request, 131072))
     if command == "refresh-public":
         from .collectors.public_refresh import refresh_public
 

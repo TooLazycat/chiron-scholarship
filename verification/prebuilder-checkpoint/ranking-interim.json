@@ -1,0 +1,728 @@
+{
+  "source_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+  "titles": 134,
+  "positive_queries": 10,
+  "negative_queries": 1,
+  "metrics": {
+    "word_bm25": {
+      "mrr_at_5": 0.7,
+      "recall_at_5": 0.6024,
+      "ndcg_at_5": 0.6765,
+      "negative_queries_with_hits": 0
+    },
+    "korean_bm25": {
+      "mrr_at_5": 0.8,
+      "recall_at_5": 0.7357,
+      "ndcg_at_5": 0.8,
+      "negative_queries_with_hits": 0
+    },
+    "context_embedding": {
+      "mrr_at_5": 0.8333,
+      "recall_at_5": 0.8024,
+      "ndcg_at_5": 0.8336,
+      "negative_queries_with_hits": 0
+    },
+    "fusion": {
+      "mrr_at_5": 0.92,
+      "recall_at_5": 0.8857,
+      "ndcg_at_5": 0.9237,
+      "negative_queries_with_hits": 0
+    },
+    "personal_multi_criteria": {
+      "mrr_at_5": 0.92,
+      "recall_at_5": 0.8857,
+      "ndcg_at_5": 0.9237,
+      "negative_queries_with_hits": 0
+    }
+  },
+  "cases": [
+    {
+      "query": "로봇 제어",
+      "preferred_category": "job",
+      "relevant_rows": [
+        2
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            2
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            2
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            2
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "기업 법무",
+      "preferred_category": "job",
+      "relevant_rows": [
+        3,
+        35
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            128,
+            125
+          ],
+          "mrr_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            85,
+            128,
+            16,
+            125
+          ],
+          "mrr_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            128,
+            125,
+            35,
+            3,
+            133
+          ],
+          "mrr_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.5706417189553201
+        },
+        "fusion": {
+          "returned_first_five": [
+            128,
+            125,
+            85,
+            16,
+            35
+          ],
+          "mrr_at_5": 0.2,
+          "recall_at_5": 0.5,
+          "ndcg_at_5": 0.23719771276929622
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            128,
+            125,
+            85,
+            16,
+            35
+          ],
+          "mrr_at_5": 0.2,
+          "recall_at_5": 0.5,
+          "ndcg_at_5": 0.23719771276929622
+        }
+      }
+    },
+    {
+      "query": "간호사",
+      "preferred_category": "job",
+      "relevant_rows": [
+        43,
+        81,
+        83
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            81,
+            83,
+            43
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            83,
+            81,
+            43,
+            3,
+            35
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            43,
+            81,
+            83,
+            80,
+            40
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            83,
+            81,
+            43,
+            3,
+            35
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            83,
+            81,
+            43,
+            3,
+            35
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "운전원",
+      "preferred_category": "job",
+      "relevant_rows": [
+        44,
+        47,
+        51
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            51,
+            47
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.6666666666666666,
+          "ndcg_at_5": 0.7653606369886217
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            51,
+            47,
+            44
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            51,
+            47,
+            49,
+            92,
+            46
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.6666666666666666,
+          "ndcg_at_5": 0.7653606369886217
+        },
+        "fusion": {
+          "returned_first_five": [
+            51,
+            47,
+            44,
+            49,
+            92
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            51,
+            47,
+            44,
+            49,
+            92
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "상수도 시설 운영",
+      "preferred_category": "job",
+      "relevant_rows": [
+        109,
+        110,
+        111
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            111,
+            109,
+            110,
+            21,
+            22
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            111,
+            109,
+            110,
+            21,
+            22
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            111,
+            109,
+            110,
+            21,
+            22
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "체험형 인턴",
+      "preferred_category": "internship",
+      "relevant_rows": [
+        10,
+        34,
+        37,
+        57,
+        62,
+        63,
+        67,
+        73,
+        82,
+        86,
+        90,
+        93,
+        96,
+        101
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            86,
+            90,
+            57,
+            10,
+            34
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.35714285714285715,
+          "ndcg_at_5": 1.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            86,
+            90,
+            82,
+            10,
+            62
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.35714285714285715,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            86,
+            90,
+            73,
+            57,
+            63
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.35714285714285715,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            86,
+            90,
+            57,
+            34,
+            37
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.35714285714285715,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            86,
+            90,
+            57,
+            34,
+            37
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 0.35714285714285715,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "장학금",
+      "preferred_category": "scholarship",
+      "relevant_rows": [
+        15
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            15
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            15,
+            28,
+            33
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            15,
+            28,
+            86,
+            90,
+            74
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            15,
+            28,
+            33,
+            86,
+            90
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            15,
+            28,
+            33,
+            86,
+            90
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "광고 마케팅 교육",
+      "preferred_category": "education",
+      "relevant_rows": [
+        122,
+        127,
+        129
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            129,
+            122,
+            127
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            129,
+            122,
+            127,
+            6,
+            17
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            122,
+            129,
+            127,
+            133,
+            26
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            122,
+            129,
+            127,
+            6,
+            17
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            122,
+            129,
+            127,
+            6,
+            133
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "물류 배송",
+      "preferred_category": "job",
+      "relevant_rows": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            116,
+            117,
+            119,
+            118
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            116,
+            117,
+            119,
+            118
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            116,
+            117,
+            119,
+            118,
+            113
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            116,
+            117,
+            119,
+            118,
+            113
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            116,
+            117,
+            119,
+            118,
+            112
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "방사선사",
+      "preferred_category": "job",
+      "relevant_rows": [
+        112
+      ],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [
+            112
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "korean_bm25": {
+          "returned_first_five": [
+            112,
+            72
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "context_embedding": {
+          "returned_first_five": [
+            112,
+            113,
+            119,
+            116,
+            118
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "fusion": {
+          "returned_first_five": [
+            112,
+            72,
+            113,
+            119,
+            116
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [
+            112,
+            72,
+            119,
+            116,
+            118
+          ],
+          "mrr_at_5": 1.0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      }
+    },
+    {
+      "query": "지질연대측정",
+      "preferred_category": "education",
+      "relevant_rows": [],
+      "methods": {
+        "word_bm25": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": null,
+          "ndcg_at_5": null
+        },
+        "korean_bm25": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": null,
+          "ndcg_at_5": null
+        },
+        "context_embedding": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": null,
+          "ndcg_at_5": null
+        },
+        "fusion": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": null,
+          "ndcg_at_5": null
+        },
+        "personal_multi_criteria": {
+          "returned_first_five": [],
+          "mrr_at_5": 0.0,
+          "recall_at_5": null,
+          "ndcg_at_5": null
+        }
+      }
+    }
+  ]
+}

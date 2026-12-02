@@ -1,0 +1,1157 @@
+{
+  "baseline_source": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+  "run_at_utc": "2026-12-02T01:42:37.635107+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "worker_sha256": "8b462a86437a67a1e38aae109cc099c5682aed3fd40ce68cca2d30fb2c9180b2",
+  "fts_comparison_sha256": "e6a456362b9c578e992055aa1a4eae831d1864ecda28e09c0cc4fd8dd1d86911",
+  "candidate_sources": {
+    "matching": "1e7d0782afe1f332081ceb09d54a4637c071d4fdf1087ac535ac16c23ae4b7f7",
+    "service": "dc039114c780b9f5407a81f5fe931246589cccfa9b1fc1ce205e12b7c144288d",
+    "semantic_retrieval": "22fb7a4ecdb5e724aa75b0e35b593ea4f7150dd7a9ffb87e869ed4010cbfec0b"
+  },
+  "panels": {
+    "development": {
+      "titles": 134,
+      "queries": [
+        [
+          "로봇 제어",
+          "job",
+          [
+            "2"
+          ]
+        ],
+        [
+          "기업 법무",
+          "job",
+          [
+            "3",
+            "35"
+          ]
+        ],
+        [
+          "간호사",
+          "job",
+          [
+            "43",
+            "81",
+            "83"
+          ]
+        ],
+        [
+          "운전원",
+          "job",
+          [
+            "44",
+            "47",
+            "51"
+          ]
+        ],
+        [
+          "상수도 시설 운영",
+          "job",
+          [
+            "109",
+            "110",
+            "111"
+          ]
+        ],
+        [
+          "체험형 인턴",
+          "internship",
+          [
+            "10",
+            "34",
+            "37",
+            "57",
+            "62",
+            "63",
+            "67",
+            "73",
+            "82",
+            "86",
+            "90",
+            "93",
+            "96",
+            "101"
+          ]
+        ],
+        [
+          "장학금",
+          "scholarship",
+          [
+            "15"
+          ]
+        ],
+        [
+          "광고 마케팅 교육",
+          "education",
+          [
+            "122",
+            "127",
+            "129"
+          ]
+        ],
+        [
+          "물류 배송",
+          "job",
+          [
+            "116",
+            "117",
+            "118",
+            "119"
+          ]
+        ],
+        [
+          "방사선사",
+          "job",
+          [
+            "112"
+          ]
+        ],
+        [
+          "지질연대측정",
+          "education",
+          []
+        ]
+      ],
+      "corpus_sha256": "7b1124e5da491cdf4aec5e543b0f1366a874b72ef87570cba14e4147ab31c46e",
+      "methods": {
+        "overlap_031": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "125",
+              "128"
+            ],
+            [
+              "43",
+              "81",
+              "83"
+            ],
+            [
+              "47",
+              "51"
+            ],
+            [],
+            [
+              "10",
+              "34",
+              "37",
+              "57",
+              "62"
+            ],
+            [
+              "15"
+            ],
+            [
+              "122",
+              "127",
+              "129"
+            ],
+            [
+              "116",
+              "117",
+              "119"
+            ],
+            [
+              "112"
+            ],
+            []
+          ],
+          "setup_ms": 36.429,
+          "warm_p50_ms": 0.456,
+          "warm_p95_ms": 0.4685,
+          "peak_process_rss_bytes": 31391744,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 0.5774,
+          "ndcg_at_5": 0.6597,
+          "negative_queries_with_hits": 0
+        },
+        "fts5_words": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "128",
+              "125"
+            ],
+            [
+              "81",
+              "83",
+              "43"
+            ],
+            [
+              "51",
+              "47"
+            ],
+            [],
+            [
+              "57",
+              "86",
+              "90",
+              "10",
+              "34"
+            ],
+            [
+              "15"
+            ],
+            [
+              "129",
+              "122",
+              "127"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118"
+            ],
+            [
+              "112"
+            ],
+            []
+          ],
+          "setup_ms": 3.891,
+          "warm_p50_ms": 0.006,
+          "warm_p95_ms": 0.0168,
+          "peak_process_rss_bytes": 29687808,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "index_bytes": 40960,
+          "recall_at_5": 0.6024,
+          "ndcg_at_5": 0.6765,
+          "negative_queries_with_hits": 0
+        },
+        "kiwi_fts5": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "128",
+              "16",
+              "125"
+            ],
+            [
+              "83",
+              "81",
+              "43"
+            ],
+            [
+              "51",
+              "47"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "57",
+              "10",
+              "63",
+              "73",
+              "82"
+            ],
+            [
+              "15"
+            ],
+            [
+              "6",
+              "129",
+              "127",
+              "122",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118"
+            ],
+            [
+              "112"
+            ],
+            []
+          ],
+          "setup_ms": 1802.886,
+          "warm_p50_ms": 0.036,
+          "warm_p95_ms": 0.116,
+          "peak_process_rss_bytes": 595263488,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "index_bytes": 36864,
+          "kiwi": "0.25.1",
+          "model_version": "0.25.0",
+          "model_type": "cong",
+          "workers": 1,
+          "recall_at_5": 0.7024,
+          "ndcg_at_5": 0.7498,
+          "negative_queries_with_hits": 0
+        },
+        "fts5_korean": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "85",
+              "128",
+              "16",
+              "125"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "82",
+              "10",
+              "62"
+            ],
+            [
+              "15",
+              "28",
+              "33"
+            ],
+            [
+              "129",
+              "122",
+              "127",
+              "6",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118"
+            ],
+            [
+              "112",
+              "72"
+            ],
+            []
+          ],
+          "setup_ms": 4.186,
+          "warm_p50_ms": 0.0119,
+          "warm_p95_ms": 0.029,
+          "peak_process_rss_bytes": 29753344,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "index_bytes": 45056,
+          "recall_at_5": 0.7357,
+          "ndcg_at_5": 0.8,
+          "negative_queries_with_hits": 0
+        },
+        "python_korean_bm25": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "85",
+              "128",
+              "16",
+              "125"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "82",
+              "10",
+              "62"
+            ],
+            [
+              "15",
+              "28",
+              "33"
+            ],
+            [
+              "129",
+              "122",
+              "127",
+              "6",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118"
+            ],
+            [
+              "112",
+              "72"
+            ],
+            []
+          ],
+          "setup_ms": 1.807,
+          "warm_p50_ms": 1.0514,
+          "warm_p95_ms": 1.1576,
+          "peak_process_rss_bytes": 28164096,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 0.7357,
+          "ndcg_at_5": 0.8,
+          "negative_queries_with_hits": 0
+        },
+        "local_context": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "2"
+            ],
+            [
+              "128",
+              "125",
+              "35",
+              "3",
+              "133"
+            ],
+            [
+              "43",
+              "81",
+              "83",
+              "80",
+              "40"
+            ],
+            [
+              "51",
+              "47",
+              "49",
+              "92",
+              "46"
+            ],
+            [],
+            [
+              "86",
+              "90",
+              "73",
+              "57",
+              "63"
+            ],
+            [
+              "15",
+              "28",
+              "86",
+              "90",
+              "74"
+            ],
+            [
+              "122",
+              "129",
+              "127",
+              "133",
+              "26"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118",
+              "113"
+            ],
+            [
+              "112",
+              "113",
+              "119",
+              "116",
+              "118"
+            ],
+            []
+          ],
+          "setup_ms": 1.886,
+          "warm_p50_ms": 5.8867,
+          "warm_p95_ms": 6.1158,
+          "peak_process_rss_bytes": 28311552,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 0.8024,
+          "ndcg_at_5": 0.8336,
+          "negative_queries_with_hits": 0
+        },
+        "numpy_lsa": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "128",
+              "16",
+              "85",
+              "125",
+              "99"
+            ],
+            [
+              "43",
+              "3",
+              "83",
+              "81",
+              "24"
+            ],
+            [
+              "47",
+              "46",
+              "49",
+              "51",
+              "44"
+            ],
+            [
+              "110",
+              "109",
+              "111",
+              "22",
+              "21"
+            ],
+            [
+              "90",
+              "86",
+              "67",
+              "57",
+              "63"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "31",
+              "37"
+            ],
+            [
+              "129",
+              "122",
+              "127",
+              "17",
+              "18"
+            ],
+            [
+              "118",
+              "117",
+              "119",
+              "116",
+              "113"
+            ],
+            [
+              "112",
+              "6",
+              "42",
+              "114",
+              "72"
+            ],
+            []
+          ],
+          "setup_ms": 104.018,
+          "warm_p50_ms": 0.0441,
+          "warm_p95_ms": 0.0483,
+          "peak_process_rss_bytes": 47415296,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "numpy": "2.3.5",
+          "rank": 32,
+          "native_extension_sha256": "108c36748e7d5928f5fe8eca9a84643bac97e9fe5505abba5e14cc447bead6d2",
+          "recall_at_5": 0.7357,
+          "ndcg_at_5": 0.7759,
+          "negative_queries_with_hits": 0
+        },
+        "fusion": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "2"
+            ],
+            [
+              "128",
+              "125",
+              "85",
+              "16",
+              "35"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "122",
+              "129",
+              "127",
+              "6",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118",
+              "113"
+            ],
+            [
+              "112",
+              "72",
+              "113",
+              "119",
+              "116"
+            ],
+            []
+          ],
+          "setup_ms": 1.775,
+          "warm_p50_ms": 7.3965,
+          "warm_p95_ms": 7.5994,
+          "peak_process_rss_bytes": 28442624,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9237,
+          "negative_queries_with_hits": 0
+        },
+        "personal_semantic": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "2"
+            ],
+            [
+              "128",
+              "125",
+              "85",
+              "16",
+              "35"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "122",
+              "129",
+              "127",
+              "6",
+              "133"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118",
+              "112"
+            ],
+            [
+              "112",
+              "72",
+              "119",
+              "116",
+              "118"
+            ],
+            []
+          ],
+          "setup_ms": 98.135,
+          "warm_p50_ms": 34.0421,
+          "warm_p95_ms": 34.6825,
+          "peak_process_rss_bytes": 39813120,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "profile": "generated interests and synthetic category, no eligibility evidence",
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9237,
+          "negative_queries_with_hits": 0
+        },
+        "personal_ranked_031": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [],
+            [
+              "81",
+              "43",
+              "83"
+            ],
+            [
+              "47",
+              "51"
+            ],
+            [],
+            [
+              "86",
+              "34",
+              "62",
+              "90",
+              "10"
+            ],
+            [
+              "15"
+            ],
+            [],
+            [],
+            [
+              "112"
+            ],
+            []
+          ],
+          "setup_ms": 146.39,
+          "warm_p50_ms": 11.6125,
+          "warm_p95_ms": 12.097,
+          "peak_process_rss_bytes": 42369024,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "profile": "generated interests and synthetic category, no eligibility evidence",
+          "recall_at_5": 0.4024,
+          "ndcg_at_5": 0.4765,
+          "negative_queries_with_hits": 0
+        },
+        "fts_compare": {
+          "compared_query_document_pairs": 1474,
+          "max_absolute_fusion_score_difference": 0.0,
+          "build_ms": 3.029,
+          "p50_ms": {
+            "reference": 7.3273,
+            "fts5_cold": 8.1056,
+            "fts5_warm": 5.9137
+          },
+          "p95_ms": {
+            "reference": 8.17,
+            "fts5_cold": 8.8908,
+            "fts5_warm": 6.5081
+          }
+        }
+      }
+    },
+    "transfer": {
+      "titles": 4,
+      "queries": [
+        [
+          "연재 장학금",
+          "scholarship",
+          [
+            "19216"
+          ]
+        ],
+        [
+          "말레이시아 버디",
+          "education",
+          [
+            "19208"
+          ]
+        ],
+        [
+          "수강 신청",
+          "education",
+          [
+            "19046"
+          ]
+        ],
+        [
+          "리포트 지도",
+          "education",
+          [
+            "19137"
+          ]
+        ],
+        [
+          "우주 발사체",
+          "education",
+          []
+        ]
+      ],
+      "corpus_sha256": "3bb188d8f6dcf1b379394c7f273ef440b603b7e8ecf4d36704d9415f87d10828",
+      "methods": {
+        "overlap_031": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "19208"
+            ],
+            [],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "setup_ms": 31.551,
+          "warm_p50_ms": 0.0147,
+          "warm_p95_ms": 0.0195,
+          "peak_process_rss_bytes": 31244288,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 0.5,
+          "ndcg_at_5": 0.5,
+          "negative_queries_with_hits": 0
+        },
+        "fts5_words": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "19208"
+            ],
+            [],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "setup_ms": 2.204,
+          "warm_p50_ms": 0.0055,
+          "warm_p95_ms": 0.0105,
+          "peak_process_rss_bytes": 29343744,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "index_bytes": 24576,
+          "recall_at_5": 0.5,
+          "ndcg_at_5": 0.5,
+          "negative_queries_with_hits": 0
+        },
+        "kiwi_fts5": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [
+              "19208"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "setup_ms": 1099.278,
+          "warm_p50_ms": 0.034,
+          "warm_p95_ms": 0.0557,
+          "peak_process_rss_bytes": 629243904,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "index_bytes": 24576,
+          "kiwi": "0.25.1",
+          "model_version": "0.25.0",
+          "model_type": "cong",
+          "workers": 1,
+          "recall_at_5": 0.75,
+          "ndcg_at_5": 0.75,
+          "negative_queries_with_hits": 0
+        },
+        "fts5_korean": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "setup_ms": 2.678,
+          "warm_p50_ms": 0.0103,
+          "warm_p95_ms": 0.0212,
+          "peak_process_rss_bytes": 29491200,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "index_bytes": 24576,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0
+        },
+        "python_korean_bm25": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "setup_ms": 1.851,
+          "warm_p50_ms": 0.0319,
+          "warm_p95_ms": 0.066,
+          "peak_process_rss_bytes": 28016640,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0
+        },
+        "local_context": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208",
+              "19216"
+            ],
+            [],
+            [
+              "19137",
+              "19046",
+              "19216"
+            ],
+            []
+          ],
+          "setup_ms": 1.692,
+          "warm_p50_ms": 0.7872,
+          "warm_p95_ms": 0.83,
+          "peak_process_rss_bytes": 28131328,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 0.75,
+          "ndcg_at_5": 0.75,
+          "negative_queries_with_hits": 0
+        },
+        "numpy_lsa": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "19216",
+              "19046",
+              "19208"
+            ],
+            [
+              "19208",
+              "19137",
+              "19216"
+            ],
+            [
+              "19046",
+              "19137",
+              "19216"
+            ],
+            [
+              "19137",
+              "19046",
+              "19208"
+            ],
+            []
+          ],
+          "setup_ms": 31.862,
+          "warm_p50_ms": 0.0082,
+          "warm_p95_ms": 0.0166,
+          "peak_process_rss_bytes": 41418752,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "numpy": "2.3.5",
+          "rank": 3,
+          "native_extension_sha256": "108c36748e7d5928f5fe8eca9a84643bac97e9fe5505abba5e14cc447bead6d2",
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0
+        },
+        "fusion": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208",
+              "19216"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137",
+              "19046",
+              "19216"
+            ],
+            []
+          ],
+          "setup_ms": 1.69,
+          "warm_p50_ms": 0.8464,
+          "warm_p95_ms": 0.8817,
+          "peak_process_rss_bytes": 27869184,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0
+        },
+        "personal_semantic": {
+          "status": "MEASURED",
+          "answers": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208",
+              "19216"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137",
+              "19046",
+              "19216"
+            ],
+            []
+          ],
+          "setup_ms": 67.941,
+          "warm_p50_ms": 2.6772,
+          "warm_p95_ms": 2.9571,
+          "peak_process_rss_bytes": 38535168,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "profile": "generated interests and synthetic category, no eligibility evidence",
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0
+        },
+        "personal_ranked_031": {
+          "status": "MEASURED",
+          "answers": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "setup_ms": 119.312,
+          "warm_p50_ms": 1.1146,
+          "warm_p95_ms": 1.212,
+          "peak_process_rss_bytes": 41697280,
+          "python": "3.12.16",
+          "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+          "profile": "generated interests and synthetic category, no eligibility evidence",
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "negative_queries_with_hits": 0
+        },
+        "fts_compare": {
+          "compared_query_document_pairs": 20,
+          "max_absolute_fusion_score_difference": 0.0,
+          "build_ms": 1.003,
+          "p50_ms": {
+            "reference": 0.8312,
+            "fts5_cold": 1.0761,
+            "fts5_warm": 0.8243
+          },
+          "p95_ms": {
+            "reference": 0.872,
+            "fts5_cold": 1.1785,
+            "fts5_warm": 0.8856
+          }
+        }
+      }
+    }
+  }
+}

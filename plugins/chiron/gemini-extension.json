@@ -1,6 +1,6 @@
 {
   "name": "chiron",
-  "version": "0.3.1",
+  "version": "0.3.2-rc.1",
   "description": "Search locally stored career opportunities and inspect the original source, evidence and collection coverage.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

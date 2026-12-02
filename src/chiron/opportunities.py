@@ -30,6 +30,7 @@ from .hybrid_extraction import (
 )
 from .infrastructure import Database
 from .notice_semantics import application_tracks, structured_evidence
+from .proposal_scope import METHOD, WITNESS
 
 LOG = logging.getLogger("chiron.opportunities")
 EVIDENCE_RANK = {
@@ -270,7 +271,7 @@ class OpportunityStore:
                 # A new official detail replaces the whole node set. Older snapshots
                 # remain in history; a stronger status on the old row is not transferable.
                 if refreshed_document and (
-                    field == MARKER
+                    field in {MARKER, WITNESS}
                     or field.startswith(NODE_PREFIX)
                     or MARKER in current
                     and field.startswith("eligibility_excerpt_")
@@ -557,6 +558,7 @@ class OpportunityStore:
         field_presence=(),
         after_id="",
         requested_source="",
+        reselect=False,
     ):
         """Read one snapshot in ID order. Preference scores are never required for admission."""
         with self.db.transaction() as connection:
@@ -574,18 +576,17 @@ class OpportunityStore:
                 (real_partition,),
             ).fetchone()[0]
             if matches is None:
-                rows = connection.execute(
-                    f"SELECT DISTINCT opportunity_id FROM observations WHERE {partition} "
-                    "AND opportunity_id > ? ORDER BY opportunity_id",
-                    (real_partition, after_id),
-                )
-                yield (
-                    (
-                        self._get(connection, row[0], fixture_view=not real_partition)
-                        for row in rows
-                    ),
-                    total,
-                )
+
+                def read_items():
+                    rows = connection.execute(
+                        f"SELECT DISTINCT opportunity_id FROM observations WHERE {partition} "
+                        "AND opportunity_id > ? ORDER BY opportunity_id",
+                        (real_partition, after_id),
+                    )
+                    for row in rows:
+                        yield self._get(connection, row[0], fixture_view=not real_partition)
+
+                yield (read_items if reselect else read_items(), total)
                 return
             rows = connection.execute(
                 "SELECT opportunity_id, source_id, external_id, version, observed_at, fields FROM observations "
@@ -800,6 +801,20 @@ class OpportunityStore:
             ).fetchone()
             if stored:
                 reviewed_row = json.loads(stored["evidence"])
+                if reviewed_row.get("method") == METHOD:
+                    base = fields.get("eligibility", {})
+                    spans = fields.get(WITNESS, {}).get("value")
+                    if not isinstance(spans, str) or reviewed_row.get("witness_sha256") != digest(
+                        spans
+                    ):
+                        return result
+                    if not all(
+                        reviewed_row.get(k) == base.get(k)
+                        for k in ("quote", "locator", "content_sha256", "url")
+                    ) or not attests_reviewed_rule(
+                        result, structured_evidence(reviewed_row, verified=True)
+                    ):
+                        return result
                 if MARKER in fields or reviewed_row.get("method") == "reviewed-document-nodes":
                     if reviewed_row.get("method") != "reviewed-document-nodes":
                         return result
@@ -1084,54 +1099,55 @@ class OpportunityStore:
         if frozen:
             raise ChironError("FROZEN", "Rule changes are disabled in freeze mode")
         with self.db.transaction(write=True) as connection:
-            row = connection.execute(
-                "SELECT r.state,r.report,b.source_config,s.config FROM rules r JOIN sources s ON s.id=r.source_id "
-                "JOIN rule_source_scopes b USING(source_id,version) WHERE r.source_id=? AND r.version=?",
-                (source_id, version),
-            ).fetchone()
-            if not row or row["state"] != "validated":
-                raise ChironError("RULE_UNVALIDATED", "Only independently validated rules may run")
-            if self._source_scope(Source(**json.loads(row["source_config"]))) != self._source_scope(
-                Source(**json.loads(row["config"]))
-            ):
-                raise ChironError(
-                    "RULE_SCOPE_CHANGED", "Revalidate the rule against the current source settings"
-                )
-            current = connection.execute(
-                "SELECT a.version,r.report FROM active_rules a JOIN rules r USING(source_id,version) "
-                "WHERE a.source_id=?",
-                (source_id,),
-            ).fetchone()
-            old = current["version"] if current else None
-            if (
-                current
-                and json.loads(current["report"]).get("mode") in {"live", "live_snapshot"}
-                and json.loads(row["report"]).get("mode") == "fixture"
-            ):
-                raise ChironError(
-                    "RULE_VALIDATION_MODE", "A fixture cannot replace a real source rule"
-                )
-            if rollback_from is not None:
-                if old != rollback_from or old == version:
-                    raise ChironError(
-                        "VERSION_CONFLICT",
-                        "Current active version differs from the rollback request",
-                    )
-                if not connection.execute(
-                    "SELECT 1 FROM rule_events WHERE source_id=? AND version=? AND state='ACTIVE' LIMIT 1",
-                    (source_id, version),
-                ).fetchone():
-                    raise ChironError(
-                        "RULE_UNVALIDATED", "Rollback requires a previously active version"
-                    )
-            if old != version:
-                if old:
-                    self._rule_event(
-                        connection, source_id, old, "ROLLED_BACK" if rollback_from else "DEPRECATED"
-                    )
-                connection.execute(
-                    "INSERT INTO active_rules VALUES (?, ?) ON CONFLICT(source_id) DO UPDATE SET version=excluded.version",
-                    (source_id, version),
-                )
-                self._rule_event(connection, source_id, version, "ACTIVE", {"previous": old})
+            self._switch_rule_in_transaction(connection, source_id, version, rollback_from)
         return self.rule(source_id)
+
+    def _switch_rule_in_transaction(self, connection, source_id, version, rollback_from=None):
+        row = connection.execute(
+            "SELECT r.state,r.report,b.source_config,s.config FROM rules r JOIN sources s ON s.id=r.source_id "
+            "JOIN rule_source_scopes b USING(source_id,version) WHERE r.source_id=? AND r.version=?",
+            (source_id, version),
+        ).fetchone()
+        if not row or row["state"] != "validated":
+            raise ChironError("RULE_UNVALIDATED", "Only independently validated rules may run")
+        if self._source_scope(Source(**json.loads(row["source_config"]))) != self._source_scope(
+            Source(**json.loads(row["config"]))
+        ):
+            raise ChironError(
+                "RULE_SCOPE_CHANGED", "Revalidate the rule against the current source settings"
+            )
+        current = connection.execute(
+            "SELECT a.version,r.report FROM active_rules a JOIN rules r USING(source_id,version) "
+            "WHERE a.source_id=?",
+            (source_id,),
+        ).fetchone()
+        old = current["version"] if current else None
+        if (
+            current
+            and json.loads(current["report"]).get("mode") in {"live", "live_snapshot"}
+            and json.loads(row["report"]).get("mode") == "fixture"
+        ):
+            raise ChironError("RULE_VALIDATION_MODE", "A fixture cannot replace a real source rule")
+        if rollback_from is not None:
+            if old != rollback_from or old == version:
+                raise ChironError(
+                    "VERSION_CONFLICT",
+                    "Current active version differs from the rollback request",
+                )
+            if not connection.execute(
+                "SELECT 1 FROM rule_events WHERE source_id=? AND version=? AND state='ACTIVE' LIMIT 1",
+                (source_id, version),
+            ).fetchone():
+                raise ChironError(
+                    "RULE_UNVALIDATED", "Rollback requires a previously active version"
+                )
+        if old != version:
+            if old:
+                self._rule_event(
+                    connection, source_id, old, "ROLLED_BACK" if rollback_from else "DEPRECATED"
+                )
+            connection.execute(
+                "INSERT INTO active_rules VALUES (?, ?) ON CONFLICT(source_id) DO UPDATE SET version=excluded.version",
+                (source_id, version),
+            )
+            self._rule_event(connection, source_id, version, "ACTIVE", {"previous": old})

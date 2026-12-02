@@ -136,8 +136,10 @@ def investigate(store, job, scan, fetcher, source, clock, mutable):
     except Exception as exc:
         if isinstance(exc, ChironError) and exc.code == "FROZEN":
             raise
+        cause = exc.__cause__
         return {
             "code": exc.code if isinstance(exc, ChironError) else "REPAIR_ERROR",
+            "cause": cause.code if isinstance(cause, ChironError) else None,
             **pages.usage(),
             "attempts": (),
         }
@@ -216,6 +218,8 @@ def finish(c, store, job, source, result, at):
         "next_action": "operator_review",
         "unconfirmed": "replacement_rule_and_recollection",
     }
+    if result.get("cause") in {"HOLDOUT_TITLE_COLUMN_UNCONFIRMED", "NEXT_PAGE_UNCONFIRMED"}:
+        validation["cause"] = result["cause"]
     candidate = next((entry for entry in attempts if entry.get("passed")), None)
     state, code, version, followup = "failed", result["code"], None, "none"
     if (

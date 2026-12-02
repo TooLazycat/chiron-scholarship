@@ -1,0 +1,182 @@
+{
+  "manifest_sha256": "ea98eef78b1a54c36cae94ab3f5e0454bdc36e8b4c783ad595e06065ea0cc36e",
+  "sites": {
+    "bucheon": {
+      "empty_registry_at_start": true,
+      "seed": "https://bcjh.bucheon.go.kr/site/main/index177",
+      "application_transport_requests": 0,
+      "onboard_logical_reads": 5,
+      "board_pinned_by_operator": false,
+      "candidate_attempts": [
+        {
+          "source_id": "bucheon-308e8f2fda8e",
+          "url": "https://bcjh.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=177002001",
+          "validated": false,
+          "failure_code": "HOLDOUT_REQUIRED"
+        },
+        {
+          "source_id": "bucheon-f5536cffa659",
+          "url": "https://bcjh.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=177001001",
+          "validated": false,
+          "failure_code": "HOLDOUT_REQUIRED"
+        },
+        {
+          "source_id": "bucheon-62772804686d",
+          "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/list?boardtypeid=28648&menuid=177004001",
+          "validated": true,
+          "version": "9cfc13bb7a2ec36b2694"
+        }
+      ],
+      "validated": true,
+      "failure_code": null,
+      "separate_direct_homepage": {
+        "retrieved": false,
+        "code": "ROBOTS_UNVERIFIED",
+        "cause": "DNS_ERROR",
+        "request_budget_used_including_dns_failure": 1
+      },
+      "second_page": {
+        "expected": 10,
+        "returned": 10,
+        "precision_hits": 10,
+        "novel_holdout_rows": 10,
+        "labels_sha256": "ecb62658e9d3994913d5995445ffc895cdf2edc7fd882252e6444dfbb0fa3cb1"
+      },
+      "collection": {
+        "pages_parsed": 2,
+        "listing_pages": [
+          {
+            "url_sha256": "62772804686d68a961eb1ee4bd4010f49c124cf230093f58f57652b66fbd9685",
+            "novel_records": 10
+          },
+          {
+            "url_sha256": "588749131f34449994a9325fbf7d783cfe9ed5346260acb0add3db5ebe0ea42a",
+            "novel_records": 10
+          }
+        ],
+        "unique_records": 20,
+        "details_parsed": 0,
+        "details_attempted": 4,
+        "field_states": {
+          "deadline_at": {
+            "UNVERIFIED": 20
+          },
+          "eligibility": {
+            "UNVERIFIED": 20
+          },
+          "published_at": {
+            "UNVERIFIED": 20
+          }
+        },
+        "requests": 6,
+        "request_count_kind": "logical",
+        "failures": [
+          {
+            "stage": "detail",
+            "code": "DETAIL_PARSE_FAILED",
+            "resource": "f78a91361f5b3816909972f8",
+            "cause": "DETAIL_IDENTITY_UNCONFIRMED"
+          },
+          {
+            "stage": "detail",
+            "code": "DETAIL_PARSE_FAILED",
+            "resource": "b7107b0c019c4b840b2bf7ed",
+            "cause": "DETAIL_IDENTITY_UNCONFIRMED"
+          },
+          {
+            "stage": "detail",
+            "code": "DETAIL_PARSE_FAILED",
+            "resource": "d93b42fc2379839f8ed9a1ac",
+            "cause": "DETAIL_IDENTITY_UNCONFIRMED"
+          },
+          {
+            "stage": "detail",
+            "code": "DETAIL_PARSE_FAILED",
+            "resource": "2035109b0c82c4fc14efdad3",
+            "cause": "DETAIL_IDENTITY_UNCONFIRMED"
+          }
+        ],
+        "end_reason": "DETAIL_PARSE_FAILED",
+        "status": "PARTIAL"
+      },
+      "persisted_records": 20,
+      "labelled": [
+        {
+          "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1196946",
+          "listing_title_and_url_match": true,
+          "source_detail_identity": false,
+          "document_sha256_matches_input": false,
+          "warnings": [
+            "DETAIL_IDENTITY_UNCONFIRMED"
+          ]
+        },
+        {
+          "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1195746",
+          "listing_title_and_url_match": true,
+          "source_detail_identity": false,
+          "document_sha256_matches_input": false,
+          "warnings": [
+            "DETAIL_IDENTITY_UNCONFIRMED"
+          ]
+        },
+        {
+          "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1192886",
+          "listing_title_and_url_match": true,
+          "source_detail_identity": false,
+          "document_sha256_matches_input": false,
+          "warnings": [
+            "DETAIL_IDENTITY_UNCONFIRMED"
+          ]
+        },
+        {
+          "url": "https://bcjh.bucheon.go.kr/site/program/board/basicboard/view?menuid=177004001&pagesize=10&boardtypeid=28648&boardid=1192581",
+          "listing_title_and_url_match": true,
+          "source_detail_identity": false,
+          "document_sha256_matches_input": false,
+          "warnings": [
+            "DETAIL_IDENTITY_UNCONFIRMED"
+          ]
+        }
+      ],
+      "swapped_detail_identity": {
+        "accepted": 0,
+        "total": 12
+      }
+    },
+    "hyupsung": {
+      "empty_registry_at_start": true,
+      "seed": "https://hscf.co.kr/kor/index.php",
+      "application_transport_requests": 0,
+      "onboard_logical_reads": 2,
+      "board_pinned_by_operator": true,
+      "candidate_attempts": [
+        {
+          "source_id": "hyupsung-0ff6732fb544",
+          "url": "https://hscf.co.kr/kor/sub6_01.php",
+          "validated": false,
+          "failure_code": "HOLDOUT_REQUIRED"
+        }
+      ],
+      "validated": false,
+      "failure_code": "HOLDOUT_REQUIRED",
+      "separate_direct_homepage": {
+        "retrieved": false,
+        "code": "ROBOTS_UNVERIFIED",
+        "cause": "DNS_ERROR",
+        "request_budget_used_including_dns_failure": 1
+      },
+      "operator_inner_pages": {
+        "validated": false,
+        "code": "HOLDOUT_REQUIRED",
+        "cause": "HOLDOUT_TITLE_COLUMN_UNCONFIRMED"
+      },
+      "persisted_records": 0
+    }
+  },
+  "product_files_sha256": {
+    "M01_M03_discovery": "5a0cf74c9cd7728d7b942705946c5945ab090339c8f988449277377c7b4d6e1e",
+    "M03_listing": "01608ac5e8f2baba9ae1ad4187cc454dc388310c05087b70cc7e116d615b131c",
+    "M03_detail": "fcbf7e56d2ee15033f775af0161748450524ffb8f896aa82ff54b110b5aa000c",
+    "cli": "f3871b9d8f9ee5b06665a19682bb34a55be7f0689c4b9b2fb2004ac96aa00064"
+  }
+}

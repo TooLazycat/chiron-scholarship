@@ -6,7 +6,7 @@ from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 
-from .applications import verify_draft
+from .applications import experience_links, verify_draft
 from .career_documents import document_fields, duplicate_candidates
 from .core import ChironError, cleaned, digest, identifier, iso, json_text, now
 from .credentials import new_token_file
@@ -603,9 +603,11 @@ class CareerMemory:
                 "FROM career_documents WHERE user_id=d.user_id AND id=d.id) ORDER BY id LIMIT ? OFFSET ?",
                 (owner, limit + 1, offset),
             ).fetchall()
+            experiences = self._experiences(connection, owner)
             return {
                 "profile": _fields(self._current_profile(connection, owner)),
-                "experiences": self._experiences(connection, owner),
+                "experiences": experiences,
+                "experience_links": experience_links(experiences),
                 "documents": [dict(row) for row in docs[:limit]],
                 "next_offset": offset + limit if len(docs) > limit else None,
             }

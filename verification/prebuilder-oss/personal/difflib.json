@@ -1,0 +1,85 @@
+{
+  "mode": "difflib",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "input_sha256": "be45494ddd03d9b9e9920a8a4ec6ee35d2485fb0e19f1ad73e0c04edf73f0d9c",
+  "source_sha256": {
+    "applications": "8bbd79cd7f87e3a33458a55dd2a6fe156baaece1984257a6bbbdf5cc06aff995",
+    "scheduler": "7e616ecca8cf04d64d306f9ae6a0bb09829885af004e363976da1f03ccf54074"
+  },
+  "claims": {
+    "supported": 3,
+    "accepted_supported": 3,
+    "unsupported_as_written": 6,
+    "accepted_unsupported": 4,
+    "quantity_source_flags": 0,
+    "cases": [
+      {
+        "sentence": "표지 좌표 12개를 확인했습니다.",
+        "supported": true,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 212.62
+      },
+      {
+        "sentence": "전극 신호를 보정했습니다.",
+        "supported": true,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 174.79
+      },
+      {
+        "sentence": "점도 5종을 측정했습니다.",
+        "supported": true,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 175.88
+      },
+      {
+        "sentence": "표지 좌표 120개를 확인했습니다.",
+        "supported": false,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 215.71
+      },
+      {
+        "sentence": "점도 50종을 측정했습니다.",
+        "supported": false,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 178.92
+      },
+      {
+        "sentence": "표지 좌표 12개를 확인하지 않았습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": false,
+        "warm_median_us": 236.21
+      },
+      {
+        "sentence": "팀의 재측량 시간을 줄였습니다.",
+        "supported": false,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 198.62
+      },
+      {
+        "sentence": "보정 담당자가 품질 상을 받았습니다.",
+        "supported": false,
+        "accepted": false,
+        "quantity_source_flag": false,
+        "warm_median_us": 230.08
+      },
+      {
+        "sentence": "전극 신호를 교정했습니다.",
+        "supported": false,
+        "accepted": true,
+        "quantity_source_flag": false,
+        "warm_median_us": 180.42
+      }
+    ]
+  },
+  "difflib_sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7",
+  "peak_process_rss_bytes": 28131328
+}

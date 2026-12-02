@@ -70,30 +70,37 @@ class Chiron:
         category = cleaned(category, 100, required=False)
         keyword = cleaned(keyword, 200, required=False).casefold()
         matches = preference_matcher(user["profile"], user["experiences"])
-        if mode not in {"ranked", "eligibility"} or (after_id and mode != "eligibility"):
+        if mode not in {"ranked", "semantic", "eligibility"} or (
+            after_id and mode != "eligibility"
+        ):
             raise ValueError("after_id is only valid in eligibility mode")
         if after_id:
             identifier(after_id)
             if len(after_id) != 32 or any(c not in "0123456789abcdef" for c in after_id):
                 raise ValueError("Expected an opportunity ID cursor")
-        with self.public.recommendation_pool(after_id=after_id) as (items, total):
+        with self.public.recommendation_pool(after_id=after_id, reselect=mode == "semantic") as (
+            items,
+            total,
+        ):
             scanned = 0
 
             def scoped():
                 nonlocal scanned
-                for item in items:
+                scanned = 0
+                for item in items() if mode == "semantic" else items:
                     scanned += 1
                     if category and category not in item["categories"]:
                         continue
-                    if not keyword or keyword in item["title"].casefold():
+                    if mode == "semantic" or not keyword or keyword in item["title"].casefold():
                         yield item
 
             results = recommend(
-                scoped(),
+                scoped if mode == "semantic" else scoped(),
                 user["profile"],
                 user["experiences"],
                 clock=clock,
                 matches=matches,
+                query=keyword,
                 limit=limit + (mode == "eligibility"),
                 mode=mode,
             )
@@ -116,7 +123,7 @@ class Chiron:
             "input_truncated": False,
             "stored_opportunities": total,
             "omitted_by_candidate_limit": 0,
-            "candidate_selection": "all" if mode == "ranked" else "id_cursor",
+            "candidate_selection": "id_cursor" if mode == "eligibility" else "all",
             "coverage": self.public.coverage(),
         }
 

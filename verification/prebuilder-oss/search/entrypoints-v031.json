@@ -1,0 +1,23 @@
+{
+  "profiles": 4,
+  "postings": 3,
+  "input_sha256": "fa920e2522544aca0b40996c13904ffcac691bc7cc19c890ac4407db7ec117bb",
+  "synthetic_gold_sha256": "81fd011c1001c847f6696f21041e910347cf201b1a0db2c3405b21d014dd128d",
+  "ordered_cli_stdio_agreement": true,
+  "mode_queries": {
+    "ranked/": {
+      "expected_eligible": 3,
+      "true_eligible": 3,
+      "false_eligible": 0,
+      "other": 9,
+      "total_returned": 9
+    },
+    "eligibility/": {
+      "expected_eligible": 3,
+      "true_eligible": 3,
+      "false_eligible": 0,
+      "other": 9,
+      "total_returned": 9
+    }
+  }
+}

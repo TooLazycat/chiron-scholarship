@@ -135,7 +135,7 @@ def rendered_status(root, contract):
         if (kit["git_commit"], kit["version"]) != (product, tested_version):
             raise ValueError("distribution and device refer to different products")
 
-    registration = tree(root / "src/chiron/integrations/mcp_server.py")
+    registration = tree(root / "src/chiron/integrations/public_api.py")
     # Read the production declaration without starting the SDK, creating a DB or editing client configuration.
     declaration = next(
         n.value
@@ -149,11 +149,11 @@ def rendered_status(root, contract):
         for n in ast.walk(registration)
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
         and any(
-            isinstance(d, ast.Call) and getattr(d.func, "id", "") == "tool"
+            isinstance(d, ast.Name) and d.id == "public"
             for d in n.decorator_list
         )
     }
-    if not set(public) <= registered:
+    if set(public) != registered:
         raise ValueError("a declared public MCP tool has no decorated entry point")
     stdio, http = (sorted(stages[k]["called_tools"]) for k in ("stdio", "http"))
     if stdio != http or (code_version == tested_version and stdio != public):
@@ -188,11 +188,11 @@ def rendered_status(root, contract):
         "|---|---|",
         f"| 현재 소스 패키지 | `{code_version}` |",
         f"| 공개 배포 | [{released['tag']}]({released['release_url']}) |",
-        f"| 검증한 제품 | `{tested_version}`, `{product}` |",
-        f"| Mac 회귀 시험 | {tests['ran']}개 중 {tests['passed']}개 통과, {tests['skipped']}개 생략, 실패 {len(tests['failures'])}개 |",
-        f"| 복원된 공고 | ID와 대표 URL {stages['sample']['records']}쌍 |",
-        f"| 실제 stdio와 Streamable HTTP | 공개 도구 {len(stdio)}개. {', '.join(f'`{tool}`' for tool in stdio)} |",
-        f"| 네이티브 Codex Mac | L3 {client['l3']['status']}, L4 {client['l4']['status']} |",
+        f"| 공개판 검증 제품 | `{tested_version}`, `{product}` |",
+        f"| 공개판 Mac 회귀 시험 | {tests['ran']}개 중 {tests['passed']}개 통과, {tests['skipped']}개 생략, 실패 {len(tests['failures'])}개 |",
+        f"| 공개판에서 복원한 공고 | ID와 대표 URL {stages['sample']['records']}쌍 |",
+        f"| 공개판 stdio와 Streamable HTTP | 공개 도구 {len(stdio)}개. {', '.join(f'`{tool}`' for tool in stdio)} |",
+        f"| 공개판 Mac Codex | L3 {client['l3']['status']}, L4 {client['l4']['status']} |",
         f"| 인하대 장학 개발 자료 (`{replay_version}` 재생) | 게시일 포함 마감 {calendar['candidate']['uncontested']}/{calendar['candidate']['applicable']}, "
         f"VERIFIED {level['VERIFIED']}건, PARTIAL {level['PARTIAL']}건. 본문만으로 {calendar['body_only']['uncontested']}/{calendar['body_only']['applicable']} |",
         "| M01~M17 명세 전체의 판정 | "

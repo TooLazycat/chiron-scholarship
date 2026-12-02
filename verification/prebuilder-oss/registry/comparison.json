@@ -1,0 +1,204 @@
+{
+  "schema": "chiron.m16-comparison/1",
+  "measured_at": "2026-12-02T01:51:37.545754+00:00",
+  "platform": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "abi": "cpython-314-darwin"
+  },
+  "pypdf_wheel_sha256": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1",
+  "defusedxml_source_tree_sha256": "6f15ebd61a0327d4ed87fafcf4f2c4c14d1f643f34256dbf9c9735dd566362c3",
+  "catalog_sha256": "22fc55d413432df50255869a61c3cb492ec5a2d7b53a00f6e13ad20aae4bb4f8",
+  "public_alpha": {
+    "commit": "13a8d814a75d58b34c5c038f580eb86c543a6747",
+    "pdf_preference": "stock auto (pypdf installed)",
+    "cases": [
+      {
+        "name": "portable-korean-notice.pdf",
+        "sha256": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8",
+        "observed": [
+          "공고 안내",
+          "접수 마감: 2027년 1월 15일 17:00"
+        ],
+        "passed": true
+      },
+      {
+        "name": "portable-image-only.pdf",
+        "sha256": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8",
+        "observed": "ATTACHMENT_OCR_REQUIRED",
+        "passed": true
+      },
+      {
+        "name": "atom",
+        "sha256": "b958721999be4554ee9bf109c3286d1ea0db7a42924f809f79c79d50c07aaac6",
+        "observed": [
+          "공지",
+          "장학"
+        ],
+        "passed": true
+      },
+      {
+        "name": "rss-cdata",
+        "sha256": "36a6f1d357c2bb6609f949185af32a8c1f3df6de3b23636d556c828fe8e919e6",
+        "observed": [
+          "학교",
+          "A & B"
+        ],
+        "passed": true
+      },
+      {
+        "name": "malformed",
+        "sha256": "817696e0cc0f6d8968c6101e519efba12d64254a287905caa5ae6de17897cedb",
+        "observed": "REJECTED",
+        "passed": true
+      },
+      {
+        "name": "document-type",
+        "sha256": "3786fc2d9f45eed85429ce930b3fb99d28193c7582ef1fb513425b7377a15736",
+        "observed": "REJECTED",
+        "passed": true
+      }
+    ],
+    "wall_seconds": 0.525832,
+    "parent_peak_rss_bytes": 35209216,
+    "largest_child_peak_rss_bytes": 91389952
+  },
+  "probes": {
+    "ATTACHMENT_FAILED": {
+      "scope": "fixed synthetic development inputs; no package installation or activation",
+      "results": [
+        {
+          "name": "pypdf",
+          "installed_version": "7.2.0",
+          "catalog_commit": "1aa10eccead290884dde46849bead23ed0fdee2a",
+          "package_sha256": "be583183d7faa25d7dc8157fbf25b9729967a29a9e148d063ae33bf12d16e37c",
+          "benchmark": "synthetic-pdf-text-and-ocr-routing-v1",
+          "baseline_backend": "pdfkit",
+          "candidate_backend": "pypdf",
+          "product_default_with_candidate_installed": "pypdf",
+          "status": "IMPROVED_ON_SAMPLE",
+          "cases": [
+            {
+              "case": "portable-korean-notice.pdf",
+              "input_sha256": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8",
+              "expected": [
+                "공고 안내",
+                "접수 마감: 2027년 1월 15일 17:00"
+              ],
+              "baseline": [
+                "공고 안내",
+                "접수 마감: 2027년 1월 15일 17:00"
+              ],
+              "candidate": [
+                "공고 안내",
+                "접수 마감: 2027년 1월 15일 17:00"
+              ],
+              "baseline_passed": true,
+              "candidate_passed": true
+            },
+            {
+              "case": "portable-image-only.pdf",
+              "input_sha256": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8",
+              "expected": "ATTACHMENT_OCR_REQUIRED",
+              "baseline": "ATTACHMENT_NO_TEXT",
+              "candidate": "ATTACHMENT_OCR_REQUIRED",
+              "baseline_passed": false,
+              "candidate_passed": true
+            }
+          ],
+          "total": 2,
+          "baseline_passed": 1,
+          "candidate_passed": 2,
+          "delta": 1
+        }
+      ],
+      "wall_seconds": 1.08809,
+      "parent_peak_rss_bytes": 35618816,
+      "largest_child_peak_rss_bytes": 91471872
+    },
+    "FEED_PARSE_FAILED": {
+      "scope": "fixed synthetic development inputs; no package installation or activation",
+      "results": [
+        {
+          "name": "defusedxml",
+          "installed_version": "0.7.1",
+          "catalog_commit": "ebff1b493751e2f0775314bdd4188d64f07ea184",
+          "package_sha256": "6f15ebd61a0327d4ed87fafcf4f2c4c14d1f643f34256dbf9c9735dd566362c3",
+          "benchmark": "synthetic-feed-xml-titles-v1",
+          "baseline_backend": "chiron.formats._xml",
+          "candidate_backend": "defusedxml",
+          "status": "NO_MEASURED_GAIN",
+          "cases": [
+            {
+              "case": "atom",
+              "input_sha256": "b958721999be4554ee9bf109c3286d1ea0db7a42924f809f79c79d50c07aaac6",
+              "expected": [
+                "공지",
+                "장학"
+              ],
+              "baseline": [
+                "공지",
+                "장학"
+              ],
+              "candidate": [
+                "공지",
+                "장학"
+              ],
+              "baseline_passed": true,
+              "candidate_passed": true
+            },
+            {
+              "case": "rss-cdata",
+              "input_sha256": "36a6f1d357c2bb6609f949185af32a8c1f3df6de3b23636d556c828fe8e919e6",
+              "expected": [
+                "학교",
+                "A & B"
+              ],
+              "baseline": [
+                "학교",
+                "A & B"
+              ],
+              "candidate": [
+                "학교",
+                "A & B"
+              ],
+              "baseline_passed": true,
+              "candidate_passed": true
+            },
+            {
+              "case": "malformed",
+              "input_sha256": "817696e0cc0f6d8968c6101e519efba12d64254a287905caa5ae6de17897cedb",
+              "expected": "REJECTED",
+              "baseline": "REJECTED",
+              "candidate": "REJECTED",
+              "baseline_passed": true,
+              "candidate_passed": true
+            },
+            {
+              "case": "document-type",
+              "input_sha256": "3786fc2d9f45eed85429ce930b3fb99d28193c7582ef1fb513425b7377a15736",
+              "expected": "REJECTED",
+              "baseline": "REJECTED",
+              "candidate": "REJECTED",
+              "baseline_passed": true,
+              "candidate_passed": true
+            }
+          ],
+          "total": 4,
+          "baseline_passed": 4,
+          "candidate_passed": 4,
+          "delta": 0
+        },
+        {
+          "name": "feedparser",
+          "status": "NO_LOCAL_EVALUATOR"
+        }
+      ],
+      "wall_seconds": 0.35198,
+      "parent_peak_rss_bytes": 35209216,
+      "largest_child_peak_rss_bytes": 30113792
+    }
+  },
+  "limitations": "One cold process per comparison; timings include child startup. Synthetic files, two backends per task. No production speed, independent or accuracy claim."
+}

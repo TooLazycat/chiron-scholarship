@@ -1,0 +1,350 @@
+{
+  "input_sha256": "4aef4e1e9a4a67704bb2212e6592466b9ea36c4f38b8d58ed502285ad0f5cbad",
+  "gold_sha256": "2fdd242583482136d5bfe1039fd88d3c0504b51ac96cc8603f4ea027c649d531",
+  "reference_structure_sha256": "24699a145e6e1dcb281dd855b5d9d16e5c9bd7a04b496cb90b2fb8c93a4f215d",
+  "arms": {
+    "rc5_rules": {
+      "decision_accuracy": {
+        "numerator": 24,
+        "denominator": 52,
+        "value": 0.46153846153846156
+      },
+      "eligible_recall": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 40,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      },
+      "resolvable_deferral": {
+        "numerator": 28,
+        "denominator": 28,
+        "value": 1.0
+      },
+      "closed_accuracy": {
+        "numerator": 5,
+        "denominator": 13,
+        "value": 0.38461538461538464
+      },
+      "tree_accuracy": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "logical_scope_accuracy": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "leaf_precision": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "leaf_recall": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "node_location_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "node_location_recall": {
+        "numerator": 0,
+        "denominator": 24,
+        "value": 0.0
+      },
+      "requests_per_notice": {
+        "numerator": 13,
+        "denominator": 13,
+        "value": 1.0
+      },
+      "requests_for_absent_external_material": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      }
+    },
+    "rc6_rules": {
+      "decision_accuracy": {
+        "numerator": 30,
+        "denominator": 52,
+        "value": 0.5769230769230769
+      },
+      "eligible_recall": {
+        "numerator": 3,
+        "denominator": 12,
+        "value": 0.25
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 40,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      },
+      "resolvable_deferral": {
+        "numerator": 22,
+        "denominator": 28,
+        "value": 0.7857142857142857
+      },
+      "closed_accuracy": {
+        "numerator": 7,
+        "denominator": 13,
+        "value": 0.5384615384615384
+      },
+      "tree_accuracy": {
+        "numerator": 2,
+        "denominator": 8,
+        "value": 0.25
+      },
+      "logical_scope_accuracy": {
+        "numerator": 2,
+        "denominator": 8,
+        "value": 0.25
+      },
+      "leaf_precision": {
+        "numerator": 4,
+        "denominator": 11,
+        "value": 0.36363636363636365
+      },
+      "leaf_recall": {
+        "numerator": 4,
+        "denominator": 17,
+        "value": 0.23529411764705882
+      },
+      "node_location_precision": {
+        "numerator": 13,
+        "denominator": 15,
+        "value": 0.8666666666666667
+      },
+      "node_location_recall": {
+        "numerator": 13,
+        "denominator": 24,
+        "value": 0.5416666666666666
+      },
+      "requests_per_notice": {
+        "numerator": 4,
+        "denominator": 13,
+        "value": 0.3076923076923077
+      },
+      "requests_for_absent_external_material": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "rc6_hybrid": {
+      "decision_accuracy": {
+        "numerator": 33,
+        "denominator": 52,
+        "value": 0.6346153846153846
+      },
+      "eligible_recall": {
+        "numerator": 5,
+        "denominator": 12,
+        "value": 0.4166666666666667
+      },
+      "false_eligible": {
+        "numerator": 0,
+        "denominator": 40,
+        "value": 0.0
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      },
+      "resolvable_deferral": {
+        "numerator": 19,
+        "denominator": 28,
+        "value": 0.6785714285714286
+      },
+      "closed_accuracy": {
+        "numerator": 8,
+        "denominator": 13,
+        "value": 0.6153846153846154
+      },
+      "tree_accuracy": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375
+      },
+      "logical_scope_accuracy": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375
+      },
+      "leaf_precision": {
+        "numerator": 6,
+        "denominator": 12,
+        "value": 0.5
+      },
+      "leaf_recall": {
+        "numerator": 6,
+        "denominator": 17,
+        "value": 0.35294117647058826
+      },
+      "node_location_precision": {
+        "numerator": 13,
+        "denominator": 15,
+        "value": 0.8666666666666667
+      },
+      "node_location_recall": {
+        "numerator": 13,
+        "denominator": 24,
+        "value": 0.5416666666666666
+      },
+      "requests_per_notice": {
+        "numerator": 3,
+        "denominator": 13,
+        "value": 0.23076923076923078
+      },
+      "requests_for_absent_external_material": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "work_model_only": {
+      "decision_accuracy": {
+        "numerator": 46,
+        "denominator": 52,
+        "value": 0.8846153846153846
+      },
+      "eligible_recall": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "false_eligible": {
+        "numerator": 2,
+        "denominator": 40,
+        "value": 0.05
+      },
+      "false_ineligible": {
+        "numerator": 0,
+        "denominator": 36,
+        "value": 0.0
+      },
+      "resolvable_deferral": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0
+      },
+      "closed_accuracy": {
+        "numerator": 13,
+        "denominator": 13,
+        "value": 1.0
+      },
+      "tree_accuracy": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "logical_scope_accuracy": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "leaf_precision": {
+        "numerator": 14,
+        "denominator": 17,
+        "value": 0.8235294117647058
+      },
+      "leaf_recall": {
+        "numerator": 14,
+        "denominator": 17,
+        "value": 0.8235294117647058
+      },
+      "node_location_precision": {
+        "numerator": 21,
+        "denominator": 27,
+        "value": 0.7777777777777778
+      },
+      "node_location_recall": {
+        "numerator": 21,
+        "denominator": 24,
+        "value": 0.875
+      },
+      "requests_per_notice": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "requests_for_absent_external_material": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    }
+  },
+  "review_changed": [
+    {
+      "case": "birch",
+      "profile": "s1",
+      "before": "NEEDS_VERIFICATION",
+      "after": "ELIGIBLE",
+      "gold": "ELIGIBLE"
+    },
+    {
+      "case": "birch",
+      "profile": "s2",
+      "before": "NEEDS_VERIFICATION",
+      "after": "ELIGIBLE",
+      "gold": "ELIGIBLE"
+    },
+    {
+      "case": "birch",
+      "profile": "s3",
+      "before": "NEEDS_VERIFICATION",
+      "after": "INELIGIBLE",
+      "gold": "INELIGIBLE"
+    }
+  ],
+  "individual_model_claims": {
+    "supported_meanings_not_corroborated": {
+      "numerator": 2,
+      "denominator": 4,
+      "value": 0.5
+    },
+    "incorrect_meanings_corroborated": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "supported_meanings_not_stored": {
+      "numerator": 3,
+      "denominator": 4,
+      "value": 0.75
+    },
+    "incorrect_meanings_stored": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "appropriate_abstentions": 1,
+    "source": "Retrospective claim review; production authority to store is a separate question."
+  },
+  "routing": {
+    "RULE_SUFFICIENT": 2,
+    "SEMANTIC_REVIEW_REQUIRED": 4,
+    "DOCUMENT_STRUCTURE_REQUIRED": 6,
+    "EXTERNAL_EVIDENCE_REQUIRED": 1
+  },
+  "corrected_by_review": 3,
+  "worsened_by_review": 0
+}

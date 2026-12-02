@@ -2,7 +2,7 @@
 
 ## 현재 후보와 역사 기록
 
-현재 동작을 인용할 때는 [v0.3.1 공개 알파 안내](RELEASE-0.3.1.md)를 사용합니다. rc2부터 rc6까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
+일반 사용자의 설치와 업데이트는 [v0.3.1 공개 알파 안내](RELEASE-0.3.1.md)를 기준으로 합니다. 개발판의 동작과 측정값은 [0.3.2rc1 검증 기록](../verification/prebuilder-oss/README.md)에서 확인합니다. rc2부터 rc6까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
 
 공개 알파를 시험할 때는 [장비별 실행 절차](DEVICE-VERIFICATION.md)와 [v0.3.1 독립 평가 절차](../benchmarks/scholarship/PUBLIC-ALPHA-INDEPENDENT.md)를 사용합니다. [rc6 독립 평가 절차](../benchmarks/scholarship/RC6-INDEPENDENT.md)는 동결된 rc6에서 당시 결과를 재현할 때 사용합니다.
 

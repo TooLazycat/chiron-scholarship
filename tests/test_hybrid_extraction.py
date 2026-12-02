@@ -401,7 +401,7 @@ class HybridExtractionTest(unittest.TestCase):
         try:
             import mcp  # noqa: F401
         except ImportError:
-            self.skipTest("Optional MCP SDK")
+            self.skipTest("Optional MCP SDK is required")
 
         async def run():
             server = create_mcp(self.chiron, collection=True)

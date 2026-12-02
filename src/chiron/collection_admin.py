@@ -7,8 +7,10 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
+from .collectors.discovery import auto_develop, discover_boards
 from .collectors.factory import board_hosts
 from .collectors.network import Document, Page, PublicHTTPS, validate_destination
+from .collectors.runtime import STOP
 from .core import ChironError, Source
 from .directory import UniversityDirectory, config_path
 
@@ -21,6 +23,7 @@ COMMANDS = {
     "university-import",
     "university-discover",
     "university-onboard",
+    "source-onboard",
     "inventory-import",
     "jobs",
     "schedule-collection",
@@ -92,13 +95,18 @@ def add_commands(commands) -> None:
     catalog = commands.add_parser("university-import")
     catalog.add_argument("csv", nargs="?", type=Path)
     catalog.add_argument("--encoding", choices=["utf-8-sig", "cp949"], default="utf-8-sig")
-    for command in ("university-discover", "university-onboard"):
+    for command in ("university-discover", "university-onboard", "source-onboard"):
         item = commands.add_parser(command)
-        item.add_argument("school")
+        if command == "source-onboard":
+            item.add_argument("source_id")
+            item.add_argument("--homepage", help="Official homepage on a registered host")
+        else:
+            item.add_argument("school")
         item.add_argument("--discovery-pages", type=int, default=3)
         _input_options(item)
-        if command == "university-onboard":
-            item.add_argument("--board-url", required=True)
+        if command.endswith("-onboard"):
+            item.add_argument("--board-url", help="Validate only this discovered candidate")
+            item.add_argument("--max-candidates", type=int, choices=range(1, 6), default=3)
             item.add_argument("--holdout-url")
             item.add_argument("--labels", type=Path)
             item.add_argument("--activate", action="store_true")
@@ -132,7 +140,16 @@ def add_commands(commands) -> None:
         item.add_argument("--registry", type=Path)
         if command == "skill-discover":
             item.add_argument("--github", action="store_true")
+            item.add_argument(
+                "--evaluate",
+                action="store_true",
+                help="Compare available local candidates on fixed cases",
+            )
         if command == "skill-review":
+            item.add_argument(
+                "--comparison", type=Path, help="Paired benchmark receipt for EVALUATED"
+            )
+            item.add_argument("--expected-revision", help="Catalog revision seen by the operator")
             for flag in ("--expected", "--target", "--reason", "--evidence"):
                 item.add_argument(flag, required=True)
 
@@ -149,18 +166,30 @@ def _universities(store, options) -> dict:
         return directory.import_catalog(
             options.csv or config_path("universities.csv"), encoding=options.encoding
         )
-    candidate = directory.lookup(options.school)
     mode = input_mode(options)
-    home = directory.homepage(candidate)
+    registered = options.command == "source-onboard"
+    if registered:
+        home = store.source(options.source_id)
+        homepage = directory.registered_homepage(home, options.homepage)
+    else:
+        candidate = directory.lookup(options.school)
+        home = directory.homepage(candidate)
+        homepage = home.listing_url
+    if (
+        options.command.endswith("-onboard")
+        and not options.board_url
+        and (options.holdout_url or options.labels)
+    ):
+        raise ValueError("Operator-supplied holdout or labels require --board-url")
     fetcher = PublicHTTPS(board_hosts(home)) if options.live else Capture.open(options.bundle)
-    discovery = directory.discover(candidate, fetcher, max_pages=options.discovery_pages)
+    discovery = discover_boards(home, homepage, fetcher, max_pages=options.discovery_pages)
     if options.command == "university-discover":
         return {"mode": mode, "university": candidate, **discovery}
-    from .collectors.discovery import auto_develop
-
+    if not options.board_url or registered:
+        return _onboard_candidates(directory, home, discovery, fetcher, options, mode, registered)
     if not discovery["candidates"]:
         return {"mode": mode, "discovery": discovery, "validated": False, "active": False}
-    source = directory.board(candidate, discovery, options.board_url)
+    source = directory.discovered_source(home, discovery, options.board_url)
     holdout_url = (
         validate_destination(options.holdout_url, board_hosts(source))
         if options.holdout_url
@@ -189,6 +218,75 @@ def _universities(store, options) -> dict:
         "source": asdict(source),
         "mode": mode,
         "active": bool(options.activate and result["validated"]),
+    }
+
+
+def _onboard_candidates(directory, home, discovery, fetcher, options, mode, registered):
+    candidates = discovery["candidates"]
+    urls = [row["url"] for row in candidates[: options.max_candidates]]
+    if options.board_url:
+        urls = [options.board_url]
+    probes = []
+    policy_stop = next((row["code"] for row in discovery["failures"] if row["code"] in STOP), None)
+    base = {
+        "mode": mode,
+        "discovery": discovery,
+        "candidate_attempts": probes,
+        "validated": False,
+        "active": False,
+    }
+    if policy_stop or not candidates:
+        discovery_error = next(
+            (row["code"] for row in discovery["failures"]), "NO_BOARD_CANDIDATES"
+        )
+        return {
+            **base,
+            "failure_code": policy_stop or discovery_error,
+            "unattempted_candidates": len(candidates),
+        }
+    labels = read_json(options.labels, 65536) if options.labels else None
+    for url in urls:
+        board = directory.discovered_source(home, discovery, url)
+        probe = {"source_id": board.id, "url": board.listing_url, "validated": False}
+        probes.append(probe)
+        try:
+            result = auto_develop(
+                directory.store,
+                board,
+                fetcher,
+                mode=mode,
+                frozen=True,
+                holdout_url=options.holdout_url,
+                expected=labels,
+            )
+            passing = next((item for item in result["attempts"] if item["passed"]), None)
+            if passing is None:
+                probe["failure_code"] = next(
+                    (item["code"] for item in result["attempts"] if item.get("code")),
+                    "RULE_UNVALIDATED",
+                )
+                if probe["failure_code"] in STOP:
+                    break
+                continue
+            directory.admit(home, board, passing, registered=registered, activate=options.activate)
+        except ChironError as exc:
+            probe["failure_code"] = exc.code
+            if exc.code in STOP or exc.code in {"FROZEN", "VERSION_CONFLICT", "RULE_SCOPE_CHANGED"}:
+                break
+            continue
+        probe.update(validated=True, version=passing["version"])
+        return {
+            **base,
+            **result,
+            "frozen": False,
+            "active": options.activate,
+            "source": asdict(board),
+            "unattempted_candidates": len(candidates) - len(probes),
+        }
+    return {
+        **base,
+        "failure_code": probes[-1]["failure_code"],
+        "unattempted_candidates": len(candidates) - len(probes),
     }
 
 
@@ -248,14 +346,16 @@ def execute(store, options) -> dict:
             expected_active=options.expected_active,
             frozen=frozen,
         )
-    if command.startswith("university-"):
-        if frozen and command in {"university-import", "university-onboard"}:
+    if command.startswith("university-") or command == "source-onboard":
+        if frozen and command in {"university-import", "university-onboard", "source-onboard"}:
             raise ChironError("FROZEN", "Catalog and rule changes are frozen")
         return _universities(store, options)
     if command.startswith("skill-"):
         path = options.registry or config_path("skill_registry.json")
         if command == "skill-discover":
-            return discover_skills(path, options.name, github=options.github, db=store.db)
+            return discover_skills(
+                path, options.name, github=options.github, evaluate=options.evaluate, db=store.db
+            )
         if command == "skill-inspect":
             return inspect_skill(path, options.name, db=store.db)
         return review_skill(
@@ -266,6 +366,8 @@ def execute(store, options) -> dict:
             target=options.target,
             reason=options.reason,
             evidence=options.evidence,
+            expected_revision=options.expected_revision,
+            comparison=read_json(options.comparison, 8192) if options.comparison else None,
             frozen=frozen,
         )
     jobs = CollectionJobs(store, frozen=frozen)

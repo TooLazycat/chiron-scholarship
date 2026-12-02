@@ -89,6 +89,7 @@ class RepairJobTests(WorkspaceTest):
         bad = self.work(capture)
         self.assertEqual(bad["repair"]["state"], "failed")
         self.assertEqual(bad["repair"]["diagnostic"], "HOLDOUT_REQUIRED")
+        self.assertEqual(bad["repair"]["report"]["cause"], "HOLDOUT_TITLE_COLUMN_UNCONFIRMED")
         self.assertEqual(bad["repair"]["candidate_version"], None)
         self.at += 60
         self.assertIsNone(self.work())
@@ -96,6 +97,16 @@ class RepairJobTests(WorkspaceTest):
         self.work()
         self.assertEqual(len(self.queue.status()["repairs"]), 1)
         self.assertEqual(self.store.rule(self.source.id)["version"], self.original)
+
+    def test_missing_next_page_identifies_training_page_failure(self):
+        self.policy("propose")
+        capture = _bundle(changed=True)
+        capture.pages[LISTING] = capture.pages[LISTING].split('<a rel="next"')[0] + "</main>"
+        repair = self.work(capture)["repair"]
+        self.assertEqual(repair["diagnostic"], "HOLDOUT_REQUIRED")
+        self.assertEqual(repair["report"]["cause"], "NEXT_PAGE_UNCONFIRMED")
+        self.assertEqual(repair["report"]["additional_pages"], 1)
+        self.assertIsNone(repair["candidate_version"])
 
     def test_access_failure_skips_repair(self):
         self.policy("activate_validated")

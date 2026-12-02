@@ -1,0 +1,345 @@
+{
+  "checked_at": "2026-12-02T01:42:18.283747+00:00",
+  "inputs": "Rendered public university HTML returned by Firecrawl rawHtml; contact-free metrics only",
+  "benchmark_sha256": "80fad42dfd9630125affb6970f40955d20eb69ee241813c66b13852fec30aff6",
+  "arms": {
+    "release": {
+      "package": null,
+      "candidate": "CHIRON",
+      "input_sha256": {
+        "https://sees.snu.ac.kr/community/notice?page=4": "000ab45422dced5de23037d629fb501adaa21aa5094429f7f7fdb7a40b49bed3",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=18568&md=v&page=4": "7f61e59f4adf65419671214855a73c3475669f0567e8c4a1e5ed4e87671702a4",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=19069&md=v&page=4": "7aaf42903065747fe35d07ee4e9f5c3789432b8093dd322611014d8ff03e9aaa"
+      },
+      "listing_rows": 25,
+      "labelled_listing_matches": [
+        true,
+        true
+      ],
+      "page_five_discovered": true,
+      "candidate_purpose": "list parsing",
+      "positive_details": [
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [
+            "DETAIL_TABLE_SCOPE_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": true
+        },
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": true,
+          "reported_deadline": "2026-09-28T09:00:00+00:00",
+          "source_hash_preserved": true
+        }
+      ],
+      "swapped_notice_accepted": [
+        false,
+        false
+      ],
+      "warm_two_detail_median_ms": 13.928354,
+      "warm_trials": 10,
+      "peak_process_rss_mib": 39.0,
+      "network_requests": 0
+    },
+    "checkpoint": {
+      "package": null,
+      "candidate": "CHIRON",
+      "input_sha256": {
+        "https://sees.snu.ac.kr/community/notice?page=4": "000ab45422dced5de23037d629fb501adaa21aa5094429f7f7fdb7a40b49bed3",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=18568&md=v&page=4": "7f61e59f4adf65419671214855a73c3475669f0567e8c4a1e5ed4e87671702a4",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=19069&md=v&page=4": "7aaf42903065747fe35d07ee4e9f5c3789432b8093dd322611014d8ff03e9aaa"
+      },
+      "listing_rows": 25,
+      "labelled_listing_matches": [
+        true,
+        true
+      ],
+      "page_five_discovered": true,
+      "candidate_purpose": "list parsing",
+      "positive_details": [
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [
+            "DETAIL_TABLE_SCOPE_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": true
+        },
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": true,
+          "reported_deadline": "2026-09-28T09:00:00+00:00",
+          "source_hash_preserved": true
+        }
+      ],
+      "swapped_notice_accepted": [
+        false,
+        false
+      ],
+      "warm_two_detail_median_ms": 14.2152085,
+      "warm_trials": 10,
+      "peak_process_rss_mib": 38.921875,
+      "network_requests": 0
+    },
+    "lxml": {
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "6.2.1",
+        "recorded_bytes": 20525087,
+        "hashed_files": 174,
+        "file_manifest_sha256": "ff02fd9b34678e23709d78e516e12ec8df98d6a81469cc66daf1f95761b43cf3"
+      },
+      "candidate": "lxml",
+      "input_sha256": {
+        "https://sees.snu.ac.kr/community/notice?page=4": "000ab45422dced5de23037d629fb501adaa21aa5094429f7f7fdb7a40b49bed3",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=18568&md=v&page=4": "7f61e59f4adf65419671214855a73c3475669f0567e8c4a1e5ed4e87671702a4",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=19069&md=v&page=4": "7aaf42903065747fe35d07ee4e9f5c3789432b8093dd322611014d8ff03e9aaa"
+      },
+      "listing_rows": 25,
+      "labelled_listing_matches": [
+        true,
+        true
+      ],
+      "page_five_discovered": true,
+      "candidate_purpose": "list parsing",
+      "positive_details": [
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [
+            "DETAIL_TABLE_SCOPE_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": true
+        },
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": true,
+          "reported_deadline": "2026-09-28T09:00:00+00:00",
+          "source_hash_preserved": true
+        }
+      ],
+      "swapped_notice_accepted": [
+        false,
+        false
+      ],
+      "warm_two_detail_median_ms": 15.0320625,
+      "warm_trials": 10,
+      "peak_process_rss_mib": 42.875,
+      "network_requests": 0
+    },
+    "scrapy": {
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "2.20.0",
+        "recorded_bytes": 1421582,
+        "hashed_files": 219,
+        "file_manifest_sha256": "c8640e1cd1b953bc070307753283a2819ec2e2a3b2d22b281dd7a4bab68cf6e5"
+      },
+      "candidate": "Scrapy",
+      "input_sha256": {
+        "https://sees.snu.ac.kr/community/notice?page=4": "000ab45422dced5de23037d629fb501adaa21aa5094429f7f7fdb7a40b49bed3",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=18568&md=v&page=4": "7f61e59f4adf65419671214855a73c3475669f0567e8c4a1e5ed4e87671702a4",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=19069&md=v&page=4": "7aaf42903065747fe35d07ee4e9f5c3789432b8093dd322611014d8ff03e9aaa"
+      },
+      "listing_rows": 25,
+      "labelled_listing_matches": [
+        true,
+        true
+      ],
+      "page_five_discovered": true,
+      "candidate_purpose": "list parsing",
+      "positive_details": [
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [
+            "DETAIL_TABLE_SCOPE_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": true
+        },
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": true,
+          "reported_deadline": "2026-09-28T09:00:00+00:00",
+          "source_hash_preserved": true
+        }
+      ],
+      "swapped_notice_accepted": [
+        false,
+        false
+      ],
+      "warm_two_detail_median_ms": 13.9042085,
+      "warm_trials": 10,
+      "peak_process_rss_mib": 63.625,
+      "network_requests": 0
+    },
+    "scrapling": {
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "0.5.2",
+        "recorded_bytes": 685019,
+        "hashed_files": 72,
+        "file_manifest_sha256": "23da2aefb347ddf262dd788e3a2809d5254f7394a4704fb44c6dbc5e58a31d1e"
+      },
+      "candidate": "scrapling",
+      "input_sha256": {
+        "https://sees.snu.ac.kr/community/notice?page=4": "000ab45422dced5de23037d629fb501adaa21aa5094429f7f7fdb7a40b49bed3",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=18568&md=v&page=4": "7f61e59f4adf65419671214855a73c3475669f0567e8c4a1e5ed4e87671702a4",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=19069&md=v&page=4": "7aaf42903065747fe35d07ee4e9f5c3789432b8093dd322611014d8ff03e9aaa"
+      },
+      "listing_rows": 25,
+      "labelled_listing_matches": [
+        true,
+        true
+      ],
+      "page_five_discovered": true,
+      "candidate_purpose": "list parsing",
+      "positive_details": [
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [
+            "DETAIL_TABLE_SCOPE_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": true
+        },
+        {
+          "same_notice": true,
+          "parsed": true,
+          "warnings": [],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": true,
+          "reported_deadline": "2026-09-28T09:00:00+00:00",
+          "source_hash_preserved": true
+        }
+      ],
+      "swapped_notice_accepted": [
+        false,
+        false
+      ],
+      "warm_two_detail_median_ms": 13.782062,
+      "warm_trials": 10,
+      "peak_process_rss_mib": 45.546875,
+      "network_requests": 0
+    },
+    "trafilatura": {
+      "package": {
+        "status": "LOCALLY_VERIFIED",
+        "version": "2.4.0",
+        "recorded_bytes": 645271,
+        "hashed_files": 33,
+        "file_manifest_sha256": "e3266e23556e329f1a72276f3c96c9df49056602588c28a844873fe37c760ecf"
+      },
+      "candidate": "trafilatura",
+      "input_sha256": {
+        "https://sees.snu.ac.kr/community/notice?page=4": "000ab45422dced5de23037d629fb501adaa21aa5094429f7f7fdb7a40b49bed3",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=18568&md=v&page=4": "7f61e59f4adf65419671214855a73c3475669f0567e8c4a1e5ed4e87671702a4",
+        "https://sees.snu.ac.kr/community/notice?bbsidx=19069&md=v&page=4": "7aaf42903065747fe35d07ee4e9f5c3789432b8093dd322611014d8ff03e9aaa"
+      },
+      "listing_rows": 25,
+      "labelled_listing_matches": [
+        true,
+        true
+      ],
+      "page_five_discovered": true,
+      "candidate_purpose": "detail extraction",
+      "positive_details": [
+        {
+          "same_notice": false,
+          "parsed": false,
+          "warnings": [
+            "DETAIL_IDENTITY_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": false
+        },
+        {
+          "same_notice": false,
+          "parsed": false,
+          "warnings": [
+            "DETAIL_IDENTITY_UNCONFIRMED"
+          ],
+          "retained_labelled_spans": [
+            true,
+            true
+          ],
+          "labelled_deadline_extracted": false,
+          "reported_deadline": null,
+          "source_hash_preserved": false
+        }
+      ],
+      "swapped_notice_accepted": [
+        false,
+        false
+      ],
+      "warm_two_detail_median_ms": 16.085875,
+      "warm_trials": 10,
+      "peak_process_rss_mib": 53.703125,
+      "network_requests": 0
+    }
+  }
+}

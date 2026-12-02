@@ -1,0 +1,22 @@
+{
+  "status": "PASSED",
+  "scope": "asgi_in_process",
+  "graceful_shutdown": true,
+  "protocol_version": "2025-11-25",
+  "server_version": "0.3.1",
+  "tools": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "initialized_clients": 2,
+  "stateless": true,
+  "same_notice_after_reconnect": true,
+  "unicode_matches_in_first_page": 1,
+  "stored_unique_opportunities": 218,
+  "checked_at": "2026-12-02T00:42:41.187869+00:00"
+}

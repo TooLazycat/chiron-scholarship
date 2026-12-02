@@ -19,7 +19,8 @@ from .notice_semantics import (
     scoped_field,
     structured_evidence,
 )
-from .reviewed_nodes import leaf_meaning
+from .proposal_scope import METHOD, WITNESS, verify_list_scope
+from .reviewed_nodes import equivalent_meaning, leaf_meaning
 from .reviewed_nodes import ordered as _ordered
 
 ROLES = {
@@ -639,6 +640,7 @@ def _review_task(opportunity, task, proposal):
     segments = {s["segment_id"]: s for s in task["segments"]}
     seen, reviews, required = set(), [], []
     leaves = {}
+    scope_review = None
     structure = task.get("condition_structure", [])
     unresolved = bool(task["blockers"])
     conflict = bool({"CONFLICTING_EVIDENCE", "EVIDENCE_CONFLICT"}.intersection(task["blockers"]))
@@ -670,12 +672,25 @@ def _review_task(opportunity, task, proposal):
                 validate_rule(expected)
             except (TypeError, ValueError, KeyError):
                 expected = {"kind": "unparsed", "value": ""}
-            if not _unknown(expected) and not _unknown(proposed):
-                verdict = (
-                    "CORROBORATED"
-                    if _ordered(expected) == _ordered(proposed)
-                    else "CONFLICTING_EVIDENCE"
-                )
+            proof = None
+            if (
+                WITNESS in opportunity["evidence"]
+                and not segment["program"]
+                and segment["role"] == "required"
+                and segment["basis"] == "labelled"
+                and segment["quote"] == opportunity["evidence"][WITNESS].get("quote")
+                and segment["locator"] == opportunity["evidence"][WITNESS].get("locator")
+            ):
+                proof = verify_list_scope(opportunity["evidence"], task["official_url"], proposed)
+            if proof:
+                scope_review = proof
+                verdict = proof["status"]
+                if verdict == "CORROBORATED":
+                    expected = proposed
+            elif not _unknown(expected) and not _unknown(proposed):
+                matches = equivalent_meaning(expected, proposed)
+                if matches is not None:
+                    verdict = "CORROBORATED" if matches else "CONFLICTING_EVIDENCE"
         reviews.append({"segment_id": key, "status": verdict})
         conflict |= verdict == "CONFLICTING_EVIDENCE"
         # Scoped, preferred and exceptional rules must never be promoted into a
@@ -744,6 +759,7 @@ def _review_task(opportunity, task, proposal):
         "claims": reviews,
         "status": status,
         "decision_trace": {
+            **({"list_scope_proof": scope_review} if scope_review else {}),
             "action": "READ_ONLY_REVIEW",
             "requested": task["supplement_requested"],
             "route": task["route"],
@@ -805,11 +821,15 @@ def supplemental_field(opportunity, task, review):
     if prior.get("value") and not (parsed and _all_unknown(parsed)):
         raise ChironError("EXISTING_RULE", "The stored rule is already interpreted or unresolved")
     row = required[0]
+    proof = review["decision_trace"].get("list_scope_proof")
+    if proof and not review["requirements_complete"]:
+        raise ChironError("REVIEW_REQUIRED", "A closed list must cover every mandatory condition")
     return {
         key: row[key] for key in ("url", "content_sha256", "locator", "quote", "observed_at")
     } | {
         "value": json_text(rule),
         "status": EvidenceStatus.VERIFIED,
-        "method": "reviewed-public-clause",
+        "method": METHOD if proof else "reviewed-public-clause",
+        **({"witness_sha256": proof["witness_sha256"]} if proof else {}),
         "precision": None,
     }

@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "accessed_at_utc": "2026-12-02T00:38:16+00:00",
+    "basis": "Selected official web-rendered links, dates, titles, and two short article excerpts reconstructed in abbreviated HTML, distinct from raw HTML and direct collector HTTPS.",
+    "source": "https://sees.snu.ac.kr/",
+    "listing": "https://sees.snu.ac.kr/community/notice",
+    "next_listing": "https://sees.snu.ac.kr/community/notice?page=2",
+    "source_ids": [
+      19216,
+      19208,
+      19046,
+      19137
+    ],
+    "scope": "Two sampled entries per list. Full listings and unrelated menus omitted. Student names, credentials and attachments omitted. Catalog row is a test operator seed for a department (not an independent university discovery)."
+  },
+  "pages": {
+    "https://sees.snu.ac.kr/": "<nav><a href=\"/academics/scholarship\">장학</a><a href=\"/community/notice\">공지사항</a></nav>",
+    "https://sees.snu.ac.kr/academics/scholarship": "<h1>장학</h1><table><tr><th>구분</th><th>종류</th><th>신청</th></tr></table>",
+    "https://sees.snu.ac.kr/community/notice": "<h1>공지사항</h1><table><thead><tr><th>제목</th><th>날짜</th></tr></thead><tbody><tr><td><a href=\"https://sees.snu.ac.kr/community/notice?bbsidx=19216&amp;md=v&amp;page=1\">2027학년도 연재장학회 장학생 선발 안내</a></td><td>2026-11-30</td></tr><tr><td><a href=\"https://sees.snu.ac.kr/community/notice?bbsidx=19208&amp;md=v&amp;page=1\">서울대학교 언어교육원 한국어교육센터 한국어 버디(말레이시아 정부 장학생) 모집 공고</a></td><td>2026-11-24</td></tr></tbody></table><nav><a href=\"https://sees.snu.ac.kr/community/notice?page=2\">2</a></nav>",
+    "https://sees.snu.ac.kr/community/notice?page=2": "<h1>공지사항</h1><table><thead><tr><th>제목</th><th>날짜</th></tr></thead><tbody><tr><td><a href=\"https://sees.snu.ac.kr/community/notice?bbsidx=19046&amp;md=v&amp;page=2\">2026학년도 2학기 수강신청 안내</a></td><td>2026-10-20</td></tr><tr><td><a href=\"https://sees.snu.ac.kr/community/notice?bbsidx=19137&amp;md=v&amp;page=2\">2026학년도 2학기 리포트 집중지도 프로그램(2차) 안내</a></td><td>2026-10-16</td></tr></tbody></table><nav><a href=\"https://sees.snu.ac.kr/community/notice?page=3\">3</a></nav>",
+    "https://sees.snu.ac.kr/community/notice?bbsidx=19216&md=v&page=1": "<article><h1>2027학년도 연재장학회 장학생 선발 안내</h1><p>2026-11-30</p><p>마. 제출기한: 2026.12.3.(목) 17시까지</p></article>",
+    "https://sees.snu.ac.kr/community/notice?bbsidx=19208&md=v&page=1": "<article><h1>서울대학교 언어교육원 한국어교육센터 한국어 버디(말레이시아 정부 장학생) 모집 공고</h1><p>2026-11-24</p><p>② 모집 대상: 현재 재학 중인 서울대학(원)생</p></article>"
+  }
+}

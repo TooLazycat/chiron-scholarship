@@ -5,9 +5,9 @@ flowchart TD
         official["공식 게시판"]
         %% 인하대, 교외 공고
         legacy["기존 공개 MCP"]
-        %% 검증한 규칙으로 목록과 상세 조회 / 실패 원인과 재검증 범위 기록
+        %% 후보 게시판 선택과 독립 목록 검증 / 실패 원인과 재검증 범위 기록
         collector["M01–M03  발견, 수집, 복구"]
-        %% 목록, 표, 프로그램별 조건과 일정 / 문서 버전, 인용, 위치 대조
+        %% 목록, 표, 프로그램별 조건과 일정 / 문서 버전, 인용 위치와 논리 범위 대조
         evidence["M04–M07  문서와 근거 검증"]
         %% public.sqlite3 / 공고와 근거, 출처, 수집 및 정정 이력
         store["공개 공고 SQLite"]
@@ -17,21 +17,21 @@ flowchart TD
         clients["GPT, Claude, Gemini 계열"]
         %% loopback 전용 WSGI
         rest["REST"]
-        %% 로컬 stdio 기본, Streamable HTTP 선택
-        gateway["MCP Gateway"]
+        %% 빌더는 공개 조회 7개만 제공
+        gateway["MCP와 로컬 빌더 어댑터"]
         %% 공개 조회와 승인된 개인 요청 처리
         core["CHIRON Core"]
         %% 공고, 근거, 이력, 조회 범위
         read["공개 조회"]
         %% 로컬 권한 또는 요청별 인증과 scope
         grant["개인 데이터 접근 검사"]
-        %% 자격, 추천, 금액과 지급 조건 / 문항별 경험, 사실 검토와 일정
-        personal["M08, M10–M15  Scholarship Mode"]
-        %% private.sqlite3 / 프로필, 경험, 지원 이력과 인수인계
+        %% 필수 자격, 한국어 검색과 추천 / 문항별 경험, 주장 검토와 일정
+        personal["M08, M10–M15  개인 지원 판단"]
+        %% private.sqlite3 / 경험별 역할, 역량, 성과와 인용
         memory["M09  사용자 커리어 메모리"]
     end
     subgraph evaluation["운영자의 기술 검토와 팀 독립 평가"]
-        %% 실패 유형에 맞는 기술 후보 조회 / 도입 전 라이선스와 의존성 검토
+        %% 실패 유형에 맞는 기술 후보 조회 / 격리 비교와 버전별 승인 이력
         skills["M16  외부 기술 검토"]
         %% 공개 원문, 첨부, 합성 프로필 고정 / 규칙, 모델 단독, 하이브리드 비교
         predictions["M17  고정된 제품으로 예측"]
@@ -46,7 +46,7 @@ flowchart TD
     gateway -->|"공통 도구 계약"| core
     rest -->|"독립 WSGI 진입점"| core
     core -->|"공개 요청"| read
-    core -->|"개인 요청"| grant
+    core -->|"개인 권한을 지원하는 연결"| grant
     read -->|"공고와 관측 범위 조회"| store
     grant -->|"승인한 범위"| personal
     personal -->|"공고별 자격과 근거 조회"| store
@@ -54,5 +54,5 @@ flowchart TD
     predictions -->|"예측을 먼저 봉인"| scoring
     %% 공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.
     %% 검증 범위와 다음 단계
-    %% rc6 실기 기준  |  M1 설치, REST, 두 MCP 전송. 네이티브 L3는 Mac Codex 1/9, 네이티브 L4는 0/9.
-    %% 후속 검증  |  Windows와 Ubuntu 실기, 직접 HTTPS 수집, 독립 장학금 20건. 이후 인턴십, 채용, 공모전과 대외활동으로 확대.
+    %% 0.3.2rc1 M1 실측  |  설치한 빌더 공개 조회 7/7, 전체 회귀 591/593 통과. 나머지 2개는 다른 OS 전용.
+    %% 남은 검증  |  Windows와 Linux 설치, 수집기 직접 HTTPS, 주최 측 빌더 호출, 팀원 보관 독립 장학금 20건.

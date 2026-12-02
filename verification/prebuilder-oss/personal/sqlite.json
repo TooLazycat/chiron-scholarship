@@ -1,0 +1,165 @@
+{
+  "mode": "fts5",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "input_sha256": "be45494ddd03d9b9e9920a8a4ec6ee35d2485fb0e19f1ad73e0c04edf73f0d9c",
+  "source_sha256": {
+    "applications": "8bbd79cd7f87e3a33458a55dd2a6fe156baaece1984257a6bbbdf5cc06aff995",
+    "scheduler": "7e616ecca8cf04d64d306f9ae6a0bb09829885af004e363976da1f03ccf54074"
+  },
+  "retrieval": {
+    "panels": {
+      "initial": {
+        "positive": 3,
+        "top1_hits": 3,
+        "field_and_experience_hits": 3,
+        "unrelated": 1,
+        "false_retrievals": 0,
+        "cases": [
+          {
+            "prompt": "연안측량에서 맡은 역할을 설명하세요.",
+            "expected": "A",
+            "hit": "A",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 55.71
+          },
+          {
+            "prompt": "판화전에서 맡은 역할을 설명하세요.",
+            "expected": "B",
+            "hit": "B",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 48.88
+          },
+          {
+            "prompt": "수질센서의 역량을 설명하세요.",
+            "expected": "C",
+            "hit": "C",
+            "expected_first_field": "competencies",
+            "first_field": "competencies",
+            "warm_median_us": 51.38
+          },
+          {
+            "prompt": "자기장 위상측정을 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 8.96
+          }
+        ]
+      },
+      "additional_synthetic": {
+        "positive": 4,
+        "top1_hits": 4,
+        "field_and_experience_hits": 4,
+        "unrelated": 2,
+        "false_retrievals": 0,
+        "cases": [
+          {
+            "prompt": "항만지도로 발휘한 역량을 설명하세요.",
+            "expected": "D",
+            "hit": "D",
+            "expected_first_field": "competencies",
+            "first_field": "competencies",
+            "warm_median_us": 49.58
+          },
+          {
+            "prompt": "공기노즐의 담당 역할을 설명하세요.",
+            "expected": "E",
+            "hit": "E",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 47.54
+          },
+          {
+            "prompt": "절연코팅에서 거둔 성과를 설명하세요.",
+            "expected": "F",
+            "hit": "F",
+            "expected_first_field": "individual_result",
+            "first_field": "individual_result",
+            "warm_median_us": 50.88
+          },
+          {
+            "prompt": "연안측량의 팀 성과를 설명하세요.",
+            "expected": "A",
+            "hit": "A",
+            "expected_first_field": "team_result",
+            "first_field": "team_result",
+            "warm_median_us": 53.79
+          },
+          {
+            "prompt": "항공 관제 면허를 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 6.79
+          },
+          {
+            "prompt": "고전문헌 복원 방법을 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 8.33
+          }
+        ]
+      },
+      "post_change_synthetic": {
+        "positive": 3,
+        "top1_hits": 3,
+        "field_and_experience_hits": 3,
+        "unrelated": 2,
+        "false_retrievals": 0,
+        "cases": [
+          {
+            "prompt": "광학회로 역할을 설명하세요.",
+            "expected": "G",
+            "hit": "G",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 45.17
+          },
+          {
+            "prompt": "광학회 역할을 설명하세요.",
+            "expected": "Z",
+            "hit": "Z",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 41.42
+          },
+          {
+            "prompt": "파도부이로 수행한 역할을 설명하세요.",
+            "expected": "H",
+            "hit": "H",
+            "expected_first_field": "role",
+            "first_field": "role",
+            "warm_median_us": 49.12
+          },
+          {
+            "prompt": "로마 신전 위치를 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 6.5
+          },
+          {
+            "prompt": "결정구조를 설명하세요.",
+            "expected": null,
+            "hit": null,
+            "expected_first_field": null,
+            "first_field": null,
+            "warm_median_us": 7.92
+          }
+        ]
+      }
+    },
+    "index_build_us": 2713.88
+  },
+  "sqlite_source_id": "2026-05-05 10:34:17 c88b22011a54b4f6fbd149e9f8e4de77658ce58143a1af0e3785e4e6475127e9",
+  "peak_process_rss_bytes": 29442048
+}
