@@ -270,6 +270,10 @@ class DetailResult:
 
 @dataclass(slots=True)
 class _FormTable:
+    board_caption: bool = False
+    board_title: str = ""
+    header_cells: int = 0
+    editable: bool = False
     caption_matches: bool = False
     confirmed: bool = False
 
@@ -294,6 +298,7 @@ class _Tag:
     in_form: bool = False
     form_table: _FormTable | None = None
     view_header: bool = False
+    board_heading: bool = False
     pending_title: str | None = None
     grid: int = 0
     grid_row: _GridRow | None = None
@@ -329,7 +334,7 @@ def _same_title(value, expected):
 
 
 class _Reader(HTMLParser):
-    def __init__(self, selector, expected_title):
+    def __init__(self, selector, expected_title, publisher_owned):
         super().__init__(convert_charrefs=True)
         if selector and not re.fullmatch(r"[.#]?[A-Za-z_][-\w]{0,79}", selector):
             raise ChironError(
@@ -337,6 +342,8 @@ class _Reader(HTMLParser):
             )
         self.selector = selector
         self.expected_title = expected_title
+        self.publisher_owned = publisher_owned
+        self.board_tables = []
         self.document_titles = []
         self.headings = []
         self.stack = [_Tag("", 0, False, False)]
@@ -446,6 +453,34 @@ class _Reader(HTMLParser):
             table = None
         elif in_form and tag == "table":
             table = _FormTable()
+        board_heading = False
+        if table is not None:
+            if tag == "a" and table.board_caption:
+                # Linked labels are common on a listing or a related-notices table.
+                for ancestor in self.stack:
+                    if ancestor.form_table is table and ancestor.board_heading:
+                        ancestor.board_heading = False
+            if (
+                tag in {"textarea", "select", "button"}
+                or tag == "input"
+                and (attrs.get("type") or "").lower() != "hidden"
+                or "contenteditable" in attrs
+                and attrs["contenteditable"] != "false"
+            ):
+                table.editable = True
+            if (
+                table.board_caption
+                and tag in {"td", "th"}
+                and any(node.name == "thead" and node.form_table is table for node in self.stack)
+            ):
+                table.header_cells += 1
+                board_heading = (
+                    tag == "th"
+                    and "board-title" in classes
+                    and (attrs.get("scope") or "").casefold() == "col"
+                    and re.fullmatch(r"[2-9]|[1-9][0-9]+", attrs.get("colspan") or "") is not None
+                    and [n.name for n in self.stack[-3:]] == ["table", "thead", "tr"]
+                )
         form_readable = not in_form or (table is not None and table.confirmed)
         rank = self._rank(tag, attrs, classes) if form_readable else 0
         scope = max(parent.scope, rank) if form_readable else 0
@@ -485,6 +520,7 @@ class _Reader(HTMLParser):
             node = _Tag(
                 tag, scope, skipped, heading, anchor, in_form, table, "view-thead" in classes
             )
+            node.board_heading = board_heading
             node.list_path = parent.list_path
             node.heading_level = (
                 int(tag[1]) if re.fullmatch(r"h[1-6]", tag) else parent.heading_level
@@ -532,21 +568,34 @@ class _Reader(HTMLParser):
     def _form_title(self, node, index, label):
         table = node.form_table
         if node.name == "caption":
+            if (
+                self.publisher_owned
+                and _norm("".join(node.anchor[2])) == "게시판 상세"
+                and self.stack[index - 1].name == "table"
+                and not table.board_caption
+            ):
+                table.board_caption = True
+                self.board_tables.append(table)
             suffix = re.search(r"(?:에\s*대한|의)\s*상세\s*(?:정보|내용)\s*$", label)
             table.caption_matches = bool(
                 suffix and _key(label[: suffix.start()]) == _key(self.expected_title)
             )
+        elif node.board_heading:
+            table.board_title = _norm("".join(node.anchor[2]))
         elif (
             node.name == "th" and table.caption_matches and _key(label) == _key(self.expected_title)
         ):
-            table.confirmed = True
-            self.titles.append(label)
-            self.headings.append(label)
-            if not self.selector:
-                self.regions[3] += 1
-                for ancestor in self.stack[:index]:
-                    if ancestor.form_table is table:
-                        ancestor.scope = 3
+            self._confirm_form_table(table, index, label)
+
+    def _confirm_form_table(self, table, index, label):
+        table.confirmed = True
+        self.titles.append(label)
+        self.headings.append(label)
+        if not self.selector:
+            self.regions[3] += 1
+            for ancestor in self.stack[:index]:
+                if ancestor.form_table is table:
+                    ancestor.scope = 3
 
     def _finish_label(self, node, index):
         if not node.anchor or node.skipped:
@@ -584,6 +633,17 @@ class _Reader(HTMLParser):
                 for index in range(i, len(self.stack)):
                     self._finish_label(self.stack[index], index)
                 for index, node in enumerate(self.stack[i:], i):
+                    table = node.form_table
+                    if (
+                        node.name == "thead"
+                        and not node.skipped
+                        and table is not None
+                        and table.board_title
+                        and not table.confirmed
+                        and table.header_cells == 1
+                        and _key(table.board_title) == _key(self.expected_title)
+                    ):
+                        self._confirm_form_table(table, index, table.board_title)
                     if (
                         node.visible()
                         and node.name in {"ul", "ol", "li"}
@@ -670,6 +730,15 @@ class _Reader(HTMLParser):
 
 
 def _confirmed_title(reader, expected):
+    # A second public detail table or editable input discovered after the header
+    # makes the body association ambiguous, even if some other label matches.
+    if any(t.board_title for t in reader.board_tables) and (
+        len(reader.board_tables) != 1
+        or not reader.board_tables[0].confirmed
+        or reader.board_tables[0].editable
+        or reader.board_tables[0].header_cells != 1
+    ):
+        return None
     for value in reader.titles:
         if _same_title(value, expected):
             return value
@@ -1750,8 +1819,9 @@ def extract_detail(
     if "\x00" in text:
         return DetailResult(record, False, False, warnings=("INVALID_RESPONSE",))
     text = re.sub(r"[\x01-\x08\x0b\x0c\x0e-\x1f]", " ", text)
+    owned = source.owns(url)
     if mime in {"text/html", "application/xhtml+xml"}:
-        reader = _Reader(body_selector, record.title)
+        reader = _Reader(body_selector, record.title, owned)
         reader.feed(text)
         reader.finish()
         matched_title = _confirmed_title(reader, record.title)
@@ -1781,7 +1851,6 @@ def extract_detail(
         return DetailResult(record, True, False, warnings=("DETAIL_TEXT_LIMIT",))
     if not lines:
         return DetailResult(record, True, False, warnings=("DETAIL_BODY_MISSING",))
-    owned = source.owns(url)
     sha = digest(raw)
     sections = None
     if mime == "text/plain" and len(lines) == 1:

@@ -23,6 +23,8 @@ def main():
     data = sys.stdin.buffer.read(4097)
     if len(data) > 4096:
         return {"error": "PROBE_LIMIT"}
+    # Read the reviewed source from disk, independently of installed bytecode caches.
+    sys.pycache_prefix = str(Path.cwd() / "bytecode")
     spec = find_spec("defusedxml")
     if not spec or not spec.origin:
         return {"error": "CANDIDATE_UNAVAILABLE"}

@@ -80,7 +80,7 @@
       "collector-factory"
     ],
     "dependencies": [],
-    "tests": "Stored official pages: 25/25 holdout pairs and 2/2 detail identities. Same results as v0.3.1 on this sample and one synthetic drift. See verification/prebuilder-oss/collection/comparison.json.",
+    "tests": "공식 보관 목록의 제목·URL 25/25, 신규 공식 목록의 표시 제목 2/2, 상세 동일성 2/2로 경량 기준과 동률. verification/prebuilder-oss/collection/comparison.json 및 official-pages.json.",
     "security_review": "자체 다운로드 및 middleware의 네트워크 권한을 따로 검토합니다. 현재 CHIRON 연결 권한 없음.",
     "state": "candidate",
     "replacement": "현재 내장 선언형 HTML 실행기",
@@ -324,7 +324,7 @@
       "extraction"
     ],
     "dependencies": [],
-    "tests": "The record reader returned 3/3 authored paragraph records in CPython 3.14.7. OLE container and real HWP extraction remain unmeasured. See verification/prebuilder-oss/documents/distributions.json.",
+    "tests": "Python 3.14.7에서 직접 작성한 문단 레코드 3/3의 텍스트·위치 일치. 실제 HWP·OLE 컨테이너 미실험. verification/prebuilder-oss/documents/distributions.json.",
     "security_review": "별도 도입 검토가 필요한 라이선스이고 현재 호환성 검증과 시험이 없어 승인 조건을 충족하지 않습니다.",
     "state": "DISCOVERED",
     "replacement": "이 형식의 첨부는 미확인 상태로 표시하고 공식 본문 또는 대체 파일을 찾습니다.",
@@ -407,7 +407,7 @@
     "permissions": [
       "격리한 공개 표본 또는 합성 입력 읽기"
     ],
-    "tests": "Stored official pages: 25/25 holdout pairs and 2/2 detail identities. Same results as v0.3.1 on this sample and one synthetic drift. See verification/prebuilder-oss/collection/comparison.json.",
+    "tests": "공식 보관 목록의 제목·URL 25/25, 신규 공식 목록의 표시 제목 2/2, 상세 동일성 2/2로 경량 기준과 동률. verification/prebuilder-oss/collection/comparison.json 및 official-pages.json.",
     "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
     "state": "DISCOVERED",
     "replacement": "Use the existing lightweight CHIRON implementation for this module.",
@@ -443,7 +443,7 @@
     "permissions": [
       "격리한 공개 표본 또는 합성 입력 읽기"
     ],
-    "tests": "See verification/prebuilder-oss/catalog/candidates.json for the versioned review and observed availability.",
+    "tests": "공식 공고 2건에서 본문 표지 4/4, CHIRON 상세 동일성 0/2, 마감 0/2. 경량 기준은 각각 4/4, 2/2, 1/2. verification/prebuilder-oss/collection/official-pages.json.",
     "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
     "state": "DISCOVERED",
     "replacement": "Use the existing lightweight CHIRON implementation for this module.",
@@ -479,7 +479,7 @@
     "permissions": [
       "격리한 공개 표본 또는 합성 입력 읽기"
     ],
-    "tests": "Offline wheel resolver could not satisfy the requested document stack. No Docling inference result. See verification/prebuilder-oss/documents/distributions.json.",
+    "tests": "Python 3.14.7, M1 8GB에서 Slim HTML 백엔드의 구조 검사 2/4, CHIRON 4/4. PDF 및 OCR 미실행. verification/prebuilder-oss/documents/docling-html.json.",
     "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
     "state": "DISCOVERED",
     "replacement": "Use the existing lightweight CHIRON implementation for this module.",
@@ -515,7 +515,7 @@
     "permissions": [
       "격리한 공개 표본 또는 합성 입력 읽기"
     ],
-    "tests": "Local pinned model 0.25.0, 134-title development panel, Recall@5 0.7024 and NDCG@5 0.7498. Below lexical/context fusion. See verification/prebuilder-oss/search/results.json.",
+    "tests": "고정 모델 0.25.0. 134개 제목에서 Recall@5 0.7024, NDCG@5 0.7498. 추가 제목 4개에서는 두 지표 모두 0.75. verification/prebuilder-oss/search/results.json.",
     "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
     "state": "DISCOVERED",
     "replacement": "Use the existing lightweight CHIRON implementation for this module.",
