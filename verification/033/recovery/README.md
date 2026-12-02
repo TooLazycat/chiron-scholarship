@@ -34,3 +34,11 @@ GitHub에서 읽은 [원격 main](https://github.com/jhchoi0309/Project-CHIRON/c
 | 전송 | [프로세스 내부 HTTP](integrated/asgi.json)는 클라이언트 2개, 조회 도구 7개, 고유 공고 218건을 확인했다. [TCP](integrated/tcp.json)는 포트 바인딩에서 EPERM을 반환했다. |
 
 피드 오류의 기술 후보 분류, 고정 표본에서의 파서 비교와 거절한 출처의 재발견 방지는 [기술 검토 기록](../technology/routing-smoke/README.md)에 있다. 검토한 defusedxml 0.7.1에서 성능 개선이 관측되지 않아 기존 파서를 유지했다.
+
+## 체크포인트 재검증
+
+`CHIRON-v0.3.3-0310085.bundle`을 별도 저장소에 복원해 `7a23d3e → 951d887 → 4a309ec → 508712a → e30de53 → 0310085` 순서와 Git 객체 무결성을 확인했다. 번들의 SHA-256은 `7060caab08c5edc376539432cb340354a79d1436957b9d648d303475cc728e36`이다. [복원 기록](checkpoint-0310085/restore.json)
+
+복원한 커밋에서 Ruff 0.16.10 린트와 포맷 검사를 통과했다. Mac 개발 회귀 666개 중 664개가 통과했고 Windows DACL과 Linux 확장 속성 시험 2개는 생략했다. 문서 160개와 내부 링크 1,731개를 검사했다. 원격 기준 `9664890` 이후 신규 blob 407개와 복원한 트리의 1,110개 경로에서 검사 대상 민감정보가 검출된 항목은 0건이었다. [전체 게이트](checkpoint-0310085/integration.json), [문서 인벤토리](checkpoint-0310085/documents.json), [현재 트리 검사](checkpoint-0310085/head-scan.json)
+
+두 번 빌드한 wheel과 ZIP은 각각 바이트 단위로 일치했다. 오프라인 설치와 0.3.1 및 0.3.2에서의 업그레이드를 실행해 합성 데이터와 승인된 초안의 보존을 확인했다. [패키지 해시와 설치 결과](checkpoint-0310085/package.json)

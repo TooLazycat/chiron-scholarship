@@ -1,0 +1,10 @@
+{
+  "head": "0310085be67a79b9ad12f5ee35769deb0dbc967e",
+  "paths": 1110,
+  "unique_blobs": 1097,
+  "matched_prohibited_paths": 0,
+  "matched_secret_patterns": 0,
+  "sqlite_blobs": 0,
+  "matched_custodian_gold": 0,
+  "scope": "All tracked HEAD paths and blobs; repository patterns plus AWS access key ID, Slack token, and DSA private key patterns. No assurance for unknown patterns."
+}
