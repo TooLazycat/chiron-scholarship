@@ -1,0 +1,365 @@
+{
+  "measured_at": "2026-12-02T02:49:15.089176+00:00",
+  "hwp_evidence": "verification/032-next/documents/hwp5.json",
+  "scope": "Authored truncated XML and listing/detail, upstream HWP5 file. Offline source replay in temporary public databases.",
+  "before": {
+    "commit": "25405d88857bc5b68573e7e3b9ecf6786e2ee901",
+    "input_sha256": {
+      "rss": "d8a02cdba089a364dccf32f8bc6041c6a12e0427fb58f30668202761932c1700",
+      "atom": "13d8b879f02f934b4fb15fc6da03eaf8c5aaf7892f9275ec3d333ab5afbd3801",
+      "hwp_listing": "ca1f1cf8ecbf466f596fd246acddcab8f4707f8cf47efd81b53fe3dc3349bae1",
+      "hwp_detail": "529382110c10dd33152f01ac54b59417b8ed1ac92cf16de6529c7d79c7c9dc55",
+      "hwp": "ff3faae938610fcfbedc21c27c507ca0cc038b44872b65d10fcad0b55af67ba2"
+    },
+    "observations": {
+      "rss": {
+        "scan_id": "1b168b56169925410f7921c89bea2e02",
+        "scan_code": "INVALID_RESPONSE",
+        "stage_diagnostics": [
+          {
+            "stage": "listing",
+            "code": "INVALID_RESPONSE",
+            "resource": "96b0b03f0924c3735156f8d3",
+            "cause": 3
+          }
+        ],
+        "candidates": {
+          "INVALID_RESPONSE": [
+            "Scrapy",
+            "defusedxml",
+            "Scrapling",
+            "trafilatura"
+          ]
+        },
+        "evaluations_started": 0,
+        "runs": []
+      },
+      "atom": {
+        "scan_id": "643758c30c944a3a7fcedf58b9126219",
+        "scan_code": "INVALID_RESPONSE",
+        "stage_diagnostics": [
+          {
+            "stage": "listing",
+            "code": "INVALID_RESPONSE",
+            "resource": "96b0b03f0924c3735156f8d3",
+            "cause": 3
+          }
+        ],
+        "candidates": {
+          "INVALID_RESPONSE": [
+            "Scrapy",
+            "defusedxml",
+            "Scrapling",
+            "trafilatura"
+          ]
+        },
+        "evaluations_started": 0,
+        "runs": []
+      },
+      "hwp": {
+        "scan_id": "368998cfac5958b04304a283fc4c916b",
+        "scan_code": "ATTACHMENT_UNSUPPORTED",
+        "stage_diagnostics": [
+          {
+            "stage": "attachment",
+            "code": "ATTACHMENT_UNSUPPORTED",
+            "resource": "b1e0452e0978868c011ccf1b"
+          }
+        ],
+        "candidates": {
+          "ATTACHMENT_UNSUPPORTED": [
+            "pypdf",
+            "pyhwp"
+          ]
+        },
+        "evaluations_started": 1,
+        "runs": [
+          {
+            "name": "pypdf",
+            "revision_key": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+            "state": "FINISHED",
+            "run_id": 1,
+            "status": "IMPROVED_ON_SAMPLE",
+            "next_action": "KEEP_EXISTING_ADAPTER",
+            "comparison": {
+              "baseline_backend": "pdfkit",
+              "baseline_passed": 1,
+              "benchmark": "synthetic-pdf-text-and-ocr-routing-v1",
+              "candidate_backend": "pypdf",
+              "candidate_passed": 2,
+              "cases": [
+                {
+                  "baseline": [
+                    "공고 안내",
+                    "접수 마감: 2027년 1월 15일 17:00"
+                  ],
+                  "baseline_passed": true,
+                  "candidate": [
+                    "공고 안내",
+                    "접수 마감: 2027년 1월 15일 17:00"
+                  ],
+                  "candidate_passed": true,
+                  "case": "portable-korean-notice.pdf",
+                  "expected": [
+                    "공고 안내",
+                    "접수 마감: 2027년 1월 15일 17:00"
+                  ],
+                  "input_sha256": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8"
+                },
+                {
+                  "baseline": "ATTACHMENT_NO_TEXT",
+                  "baseline_passed": false,
+                  "candidate": "ATTACHMENT_OCR_REQUIRED",
+                  "candidate_passed": true,
+                  "case": "portable-image-only.pdf",
+                  "expected": "ATTACHMENT_OCR_REQUIRED",
+                  "input_sha256": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8"
+                }
+              ],
+              "catalog_commit": "1aa10eccead290884dde46849bead23ed0fdee2a",
+              "delta": 1,
+              "installed_version": "7.2.0",
+              "name": "pypdf",
+              "package_sha256": "be583183d7faa25d7dc8157fbf25b9729967a29a9e148d063ae33bf12d16e37c",
+              "product_default_with_candidate_installed": "pypdf",
+              "status": "IMPROVED_ON_SAMPLE",
+              "total": 2
+            },
+            "review_state": "REVIEWED"
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "commit": "7a23d3e95772a2e22136f342083484d20dd66a17",
+    "input_sha256": {
+      "rss": "d8a02cdba089a364dccf32f8bc6041c6a12e0427fb58f30668202761932c1700",
+      "atom": "13d8b879f02f934b4fb15fc6da03eaf8c5aaf7892f9275ec3d333ab5afbd3801",
+      "hwp_listing": "ca1f1cf8ecbf466f596fd246acddcab8f4707f8cf47efd81b53fe3dc3349bae1",
+      "hwp_detail": "529382110c10dd33152f01ac54b59417b8ed1ac92cf16de6529c7d79c7c9dc55",
+      "hwp": "ff3faae938610fcfbedc21c27c507ca0cc038b44872b65d10fcad0b55af67ba2"
+    },
+    "observations": {
+      "rss": {
+        "scan_id": "4c4c3b7faa8751b437ce5d2f7cf395b0",
+        "scan_code": "INVALID_RESPONSE",
+        "stage_diagnostics": [
+          {
+            "stage": "listing",
+            "code": "INVALID_RESPONSE",
+            "resource": "96b0b03f0924c3735156f8d3",
+            "cause": "FEED_PARSE_FAILED"
+          }
+        ],
+        "candidates": {
+          "FEED_PARSE_FAILED": [
+            "defusedxml",
+            "feedparser"
+          ]
+        },
+        "evaluations_started": 1,
+        "runs": [
+          {
+            "name": "defusedxml",
+            "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+            "state": "FINISHED",
+            "run_id": 1,
+            "status": "NO_MEASURED_GAIN",
+            "next_action": "KEEP_BASELINE",
+            "comparison": {
+              "baseline_backend": "chiron.formats._xml",
+              "baseline_passed": 4,
+              "benchmark": "synthetic-feed-xml-titles-v1",
+              "candidate_backend": "defusedxml",
+              "candidate_passed": 4,
+              "cases": [
+                {
+                  "baseline": [
+                    "공지",
+                    "장학"
+                  ],
+                  "baseline_passed": true,
+                  "candidate": [
+                    "공지",
+                    "장학"
+                  ],
+                  "candidate_passed": true,
+                  "case": "atom",
+                  "expected": [
+                    "공지",
+                    "장학"
+                  ],
+                  "input_sha256": "b958721999be4554ee9bf109c3286d1ea0db7a42924f809f79c79d50c07aaac6"
+                },
+                {
+                  "baseline": [
+                    "학교",
+                    "A & B"
+                  ],
+                  "baseline_passed": true,
+                  "candidate": [
+                    "학교",
+                    "A & B"
+                  ],
+                  "candidate_passed": true,
+                  "case": "rss-cdata",
+                  "expected": [
+                    "학교",
+                    "A & B"
+                  ],
+                  "input_sha256": "36a6f1d357c2bb6609f949185af32a8c1f3df6de3b23636d556c828fe8e919e6"
+                },
+                {
+                  "baseline": "REJECTED",
+                  "baseline_passed": true,
+                  "candidate": "REJECTED",
+                  "candidate_passed": true,
+                  "case": "malformed",
+                  "expected": "REJECTED",
+                  "input_sha256": "817696e0cc0f6d8968c6101e519efba12d64254a287905caa5ae6de17897cedb"
+                },
+                {
+                  "baseline": "REJECTED",
+                  "baseline_passed": true,
+                  "candidate": "REJECTED",
+                  "candidate_passed": true,
+                  "case": "document-type",
+                  "expected": "REJECTED",
+                  "input_sha256": "3786fc2d9f45eed85429ce930b3fb99d28193c7582ef1fb513425b7377a15736"
+                }
+              ],
+              "catalog_commit": "ebff1b493751e2f0775314bdd4188d64f07ea184",
+              "delta": 0,
+              "installed_version": "0.7.1",
+              "name": "defusedxml",
+              "package_sha256": "6f15ebd61a0327d4ed87fafcf4f2c4c14d1f643f34256dbf9c9735dd566362c3",
+              "status": "NO_MEASURED_GAIN",
+              "total": 4
+            },
+            "review_state": "REVIEWED"
+          }
+        ]
+      },
+      "atom": {
+        "scan_id": "e59d682d468d8e60559b20867a56b3bf",
+        "scan_code": "INVALID_RESPONSE",
+        "stage_diagnostics": [
+          {
+            "stage": "listing",
+            "code": "INVALID_RESPONSE",
+            "resource": "96b0b03f0924c3735156f8d3",
+            "cause": "FEED_PARSE_FAILED"
+          }
+        ],
+        "candidates": {
+          "FEED_PARSE_FAILED": [
+            "defusedxml",
+            "feedparser"
+          ]
+        },
+        "evaluations_started": 0,
+        "runs": [
+          {
+            "name": "defusedxml",
+            "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+            "state": "CACHED",
+            "run_id": 1,
+            "next_action": "KEEP_BASELINE",
+            "status": "NO_MEASURED_GAIN",
+            "comparison": {
+              "baseline_backend": "chiron.formats._xml",
+              "baseline_passed": 4,
+              "benchmark": "synthetic-feed-xml-titles-v1",
+              "candidate_backend": "defusedxml",
+              "candidate_passed": 4,
+              "cases": [
+                {
+                  "baseline": [
+                    "공지",
+                    "장학"
+                  ],
+                  "baseline_passed": true,
+                  "candidate": [
+                    "공지",
+                    "장학"
+                  ],
+                  "candidate_passed": true,
+                  "case": "atom",
+                  "expected": [
+                    "공지",
+                    "장학"
+                  ],
+                  "input_sha256": "b958721999be4554ee9bf109c3286d1ea0db7a42924f809f79c79d50c07aaac6"
+                },
+                {
+                  "baseline": [
+                    "학교",
+                    "A & B"
+                  ],
+                  "baseline_passed": true,
+                  "candidate": [
+                    "학교",
+                    "A & B"
+                  ],
+                  "candidate_passed": true,
+                  "case": "rss-cdata",
+                  "expected": [
+                    "학교",
+                    "A & B"
+                  ],
+                  "input_sha256": "36a6f1d357c2bb6609f949185af32a8c1f3df6de3b23636d556c828fe8e919e6"
+                },
+                {
+                  "baseline": "REJECTED",
+                  "baseline_passed": true,
+                  "candidate": "REJECTED",
+                  "candidate_passed": true,
+                  "case": "malformed",
+                  "expected": "REJECTED",
+                  "input_sha256": "817696e0cc0f6d8968c6101e519efba12d64254a287905caa5ae6de17897cedb"
+                },
+                {
+                  "baseline": "REJECTED",
+                  "baseline_passed": true,
+                  "candidate": "REJECTED",
+                  "candidate_passed": true,
+                  "case": "document-type",
+                  "expected": "REJECTED",
+                  "input_sha256": "3786fc2d9f45eed85429ce930b3fb99d28193c7582ef1fb513425b7377a15736"
+                }
+              ],
+              "catalog_commit": "ebff1b493751e2f0775314bdd4188d64f07ea184",
+              "delta": 0,
+              "installed_version": "0.7.1",
+              "name": "defusedxml",
+              "package_sha256": "6f15ebd61a0327d4ed87fafcf4f2c4c14d1f643f34256dbf9c9735dd566362c3",
+              "status": "NO_MEASURED_GAIN",
+              "total": 4
+            },
+            "review_state": "REVIEWED"
+          }
+        ]
+      },
+      "hwp": {
+        "scan_id": "6d23b7c1ef3e2b99e55197e0a681710e",
+        "scan_code": "ATTACHMENT_UNSUPPORTED",
+        "stage_diagnostics": [
+          {
+            "stage": "attachment",
+            "code": "ATTACHMENT_UNSUPPORTED",
+            "resource": "b1e0452e0978868c011ccf1b",
+            "cause": "HWP_UNSUPPORTED"
+          }
+        ],
+        "candidates": {
+          "HWP_UNSUPPORTED": [
+            "pyhwp"
+          ]
+        },
+        "evaluations_started": 0,
+        "runs": []
+      }
+    }
+  }
+}

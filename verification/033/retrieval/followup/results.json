@@ -1,0 +1,2028 @@
+{
+  "baseline": "4a309ec02f716b93a61a86dbe97a0361c30fe9fb",
+  "source_sha256": "105ea9493c026281e00967d585da8c0ee4c6eeec686e6d77c1ba1bb75fd6ea79",
+  "runner_sha256": "ed53a0fdf658a35ca568d48d21faf8a970a892ba937c3707ddf611e843b1c100",
+  "frozen_panel_sha256": "34958f740444216efd30f5abb0eb171bdd51884a8a32800030cfb103f0020a07",
+  "model": "Xenova/bge-m3 INT8 dense CPU, file digests checked by Dense, two threads",
+  "weights_sha256": "0826f8c1ab9edf1801db86c61919d4d108e8bfc0b809ec823ad366882ff0b77d",
+  "tokenizer_sha256": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790",
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.3.5"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "results": {
+    "baseline": {
+      "panels": {
+        "development": {
+          "raw_score_sha256": "76f1d648302ca61163d75afb2df4951f99e423dfcb9e8a1c29ca11ff075522b3",
+          "input_and_labels_sha256": "8b4ceb51e424a7e006fbff464c030dcdff588304de9bc567da5ece643a15ef22",
+          "title_count": 134,
+          "query_count": 11,
+          "rejected": 1,
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9237,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "로봇 제어",
+            "기업 법무",
+            "간호사",
+            "운전원",
+            "상수도 시설 운영",
+            "체험형 인턴",
+            "장학금",
+            "광고 마케팅 교육",
+            "물류 배송",
+            "방사선사",
+            "지질연대측정"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "2"
+            ],
+            [
+              "128",
+              "125",
+              "85",
+              "16",
+              "35"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "122",
+              "129",
+              "127",
+              "6",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118",
+              "113"
+            ],
+            [
+              "112",
+              "72",
+              "113",
+              "119",
+              "116"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 89.122,
+          "warm_p50_ms": 8.021,
+          "warm_p95_ms": 8.611
+        },
+        "transfer": {
+          "raw_score_sha256": "e1945c85617caa333b41df73e79da9045fd97c006b00d04ecba1be0eef447978",
+          "input_and_labels_sha256": "967458305af039fd25170ddae48947fc2620c09be707a5baf70c22dfac883910",
+          "title_count": 4,
+          "query_count": 5,
+          "rejected": 1,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "연재 장학금",
+            "말레이시아 버디",
+            "수강 신청",
+            "리포트 지도",
+            "우주 발사체"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208",
+              "19216"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137",
+              "19046",
+              "19216"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 4.591,
+          "warm_p50_ms": 0.912,
+          "warm_p95_ms": 1.035
+        },
+        "fresh_public_titles": {
+          "raw_score_sha256": "c9b13bec29ba9ef33e4a502456445a2be82f99d46fefe458e730659869013cb3",
+          "input_and_labels_sha256": "b6abacd55c80bdb32ecfe37107c7c55276accf25d8cdbade25d9956bcba25f37",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 5,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 1,
+          "queries": [
+            "영어졸업인증",
+            "공무원 진로 설명회",
+            "동계 학부 연구생 선발",
+            "학부 연구생 결과 보고서",
+            "자율 주행 자동차 개발자 교육",
+            "대학원 입학 설명회",
+            "지도교수 상담",
+            "학기 중 강의 평가 조사",
+            "AI를 사용할 때 지켜야 할 윤리 원칙",
+            "우수인재인증",
+            "등록금 장학금 신청 안내",
+            "제과 제빵사 모집",
+            "야생 조류 관찰 캠페인 공고",
+            "심해 음향 측량 접수",
+            "산악구조사",
+            "한옥 목수 채용공고"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "195632",
+              "195429",
+              "193305"
+            ],
+            [
+              "195629",
+              "192855"
+            ],
+            [
+              "195023",
+              "193305",
+              "191244"
+            ],
+            [
+              "193305",
+              "195023",
+              "191244"
+            ],
+            [
+              "194738",
+              "191244",
+              "191354",
+              "195023"
+            ],
+            [
+              "192855",
+              "195629",
+              "195023",
+              "193305"
+            ],
+            [
+              "191361",
+              "191356",
+              "195429",
+              "192572",
+              "193305"
+            ],
+            [
+              "191356",
+              "191244",
+              "191361",
+              "195429",
+              "192572"
+            ],
+            [
+              "191354",
+              "194738"
+            ],
+            [
+              "195429",
+              "195632",
+              "191356",
+              "191361",
+              "192572"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              "191244"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 21.442,
+          "warm_p50_ms": 1.379,
+          "warm_p95_ms": 1.485
+        },
+        "synthetic_transfer": {
+          "raw_score_sha256": "c82ed2debf45893a56cb914770eada6f1078c93c39ffaad062d52cdf4879390e",
+          "input_and_labels_sha256": "765b31591df62bfd8308fc281534941327798319854bc62a152b58774bdbe43e",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 4,
+          "recall_at_5": 0.9,
+          "ndcg_at_5": 0.9,
+          "negative_queries_with_hits": 3,
+          "queries": [
+            "고주파증폭",
+            "문화재 보존",
+            "전동기 진단",
+            "영문초록 첨삭",
+            "수중음향신호처리",
+            "무선중계기",
+            "현장 기상 예보 실습",
+            "기상예보관",
+            "surface treatment",
+            "제빵 기능사",
+            "산림조사원",
+            "빗물도시농업",
+            "디자인보존학회",
+            "천체관측소",
+            "세무사 시험",
+            "앵무새 조련사 모집"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "C"
+            ],
+            [
+              "F"
+            ],
+            [
+              "J",
+              "B"
+            ],
+            [
+              "I"
+            ],
+            [
+              "H",
+              "B"
+            ],
+            [
+              "K"
+            ],
+            [
+              "A",
+              "B",
+              "J"
+            ],
+            [
+              "A"
+            ],
+            [],
+            [
+              "L"
+            ],
+            [
+              "D"
+            ],
+            [
+              "E"
+            ],
+            [
+              "F"
+            ],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 18.055,
+          "warm_p50_ms": 1.131,
+          "warm_p95_ms": 1.245
+        },
+        "ambiguity_challenge": {
+          "raw_score_sha256": "11e2670ded43e252fd9f4ab100b299849e9495ea5c025b4b6fb4b130c91fe06d",
+          "input_and_labels_sha256": "8c65916dcc2c8e1d02600de53e5100e083338970d93f7a07dccf1f0ef3e47b36",
+          "title_count": 3,
+          "query_count": 4,
+          "rejected": 0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 2,
+          "queries": [
+            "천문관측자",
+            "암석감정사",
+            "산악구조사",
+            "수상구조사"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse"
+          ],
+          "top_five_ids": [
+            [
+              "night"
+            ],
+            [
+              "gem"
+            ],
+            [
+              "survey"
+            ],
+            [
+              "survey"
+            ]
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 3.024,
+          "warm_p50_ms": 0.754,
+          "warm_p95_ms": 0.849
+        }
+      },
+      "peak_rss_bytes": 32096256
+    },
+    "cached": {
+      "panels": {
+        "development": {
+          "raw_score_sha256": "76f1d648302ca61163d75afb2df4951f99e423dfcb9e8a1c29ca11ff075522b3",
+          "input_and_labels_sha256": "8b4ceb51e424a7e006fbff464c030dcdff588304de9bc567da5ece643a15ef22",
+          "title_count": 134,
+          "query_count": 11,
+          "rejected": 1,
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9237,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "로봇 제어",
+            "기업 법무",
+            "간호사",
+            "운전원",
+            "상수도 시설 운영",
+            "체험형 인턴",
+            "장학금",
+            "광고 마케팅 교육",
+            "물류 배송",
+            "방사선사",
+            "지질연대측정"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "2"
+            ],
+            [
+              "128",
+              "125",
+              "85",
+              "16",
+              "35"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "122",
+              "129",
+              "127",
+              "6",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118",
+              "113"
+            ],
+            [
+              "112",
+              "72",
+              "113",
+              "119",
+              "116"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 83.47,
+          "warm_p50_ms": 7.487,
+          "warm_p95_ms": 7.821
+        },
+        "transfer": {
+          "raw_score_sha256": "e1945c85617caa333b41df73e79da9045fd97c006b00d04ecba1be0eef447978",
+          "input_and_labels_sha256": "967458305af039fd25170ddae48947fc2620c09be707a5baf70c22dfac883910",
+          "title_count": 4,
+          "query_count": 5,
+          "rejected": 1,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "연재 장학금",
+            "말레이시아 버디",
+            "수강 신청",
+            "리포트 지도",
+            "우주 발사체"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208",
+              "19216"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137",
+              "19046",
+              "19216"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 1.388,
+          "warm_p50_ms": 0.284,
+          "warm_p95_ms": 0.296
+        },
+        "fresh_public_titles": {
+          "raw_score_sha256": "c9b13bec29ba9ef33e4a502456445a2be82f99d46fefe458e730659869013cb3",
+          "input_and_labels_sha256": "b6abacd55c80bdb32ecfe37107c7c55276accf25d8cdbade25d9956bcba25f37",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 5,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 1,
+          "queries": [
+            "영어졸업인증",
+            "공무원 진로 설명회",
+            "동계 학부 연구생 선발",
+            "학부 연구생 결과 보고서",
+            "자율 주행 자동차 개발자 교육",
+            "대학원 입학 설명회",
+            "지도교수 상담",
+            "학기 중 강의 평가 조사",
+            "AI를 사용할 때 지켜야 할 윤리 원칙",
+            "우수인재인증",
+            "등록금 장학금 신청 안내",
+            "제과 제빵사 모집",
+            "야생 조류 관찰 캠페인 공고",
+            "심해 음향 측량 접수",
+            "산악구조사",
+            "한옥 목수 채용공고"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "195632",
+              "195429",
+              "193305"
+            ],
+            [
+              "195629",
+              "192855"
+            ],
+            [
+              "195023",
+              "193305",
+              "191244"
+            ],
+            [
+              "193305",
+              "195023",
+              "191244"
+            ],
+            [
+              "194738",
+              "191244",
+              "191354",
+              "195023"
+            ],
+            [
+              "192855",
+              "195629",
+              "195023",
+              "193305"
+            ],
+            [
+              "191361",
+              "191356",
+              "195429",
+              "192572",
+              "193305"
+            ],
+            [
+              "191356",
+              "191244",
+              "191361",
+              "195429",
+              "192572"
+            ],
+            [
+              "191354",
+              "194738"
+            ],
+            [
+              "195429",
+              "195632",
+              "191356",
+              "191361",
+              "192572"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [
+              "191244"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 11.717,
+          "warm_p50_ms": 0.741,
+          "warm_p95_ms": 0.859
+        },
+        "synthetic_transfer": {
+          "raw_score_sha256": "c82ed2debf45893a56cb914770eada6f1078c93c39ffaad062d52cdf4879390e",
+          "input_and_labels_sha256": "765b31591df62bfd8308fc281534941327798319854bc62a152b58774bdbe43e",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 4,
+          "recall_at_5": 0.9,
+          "ndcg_at_5": 0.9,
+          "negative_queries_with_hits": 3,
+          "queries": [
+            "고주파증폭",
+            "문화재 보존",
+            "전동기 진단",
+            "영문초록 첨삭",
+            "수중음향신호처리",
+            "무선중계기",
+            "현장 기상 예보 실습",
+            "기상예보관",
+            "surface treatment",
+            "제빵 기능사",
+            "산림조사원",
+            "빗물도시농업",
+            "디자인보존학회",
+            "천체관측소",
+            "세무사 시험",
+            "앵무새 조련사 모집"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "C"
+            ],
+            [
+              "F"
+            ],
+            [
+              "J",
+              "B"
+            ],
+            [
+              "I"
+            ],
+            [
+              "H",
+              "B"
+            ],
+            [
+              "K"
+            ],
+            [
+              "A",
+              "B",
+              "J"
+            ],
+            [
+              "A"
+            ],
+            [],
+            [
+              "L"
+            ],
+            [
+              "D"
+            ],
+            [
+              "E"
+            ],
+            [
+              "F"
+            ],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 8.114,
+          "warm_p50_ms": 0.458,
+          "warm_p95_ms": 0.577
+        },
+        "ambiguity_challenge": {
+          "raw_score_sha256": "11e2670ded43e252fd9f4ab100b299849e9495ea5c025b4b6fb4b130c91fe06d",
+          "input_and_labels_sha256": "8c65916dcc2c8e1d02600de53e5100e083338970d93f7a07dccf1f0ef3e47b36",
+          "title_count": 3,
+          "query_count": 4,
+          "rejected": 0,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 2,
+          "queries": [
+            "천문관측자",
+            "암석감정사",
+            "산악구조사",
+            "수상구조사"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse"
+          ],
+          "top_five_ids": [
+            [
+              "night"
+            ],
+            [
+              "gem"
+            ],
+            [
+              "survey"
+            ],
+            [
+              "survey"
+            ]
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 0.618,
+          "warm_p50_ms": 0.148,
+          "warm_p95_ms": 0.158
+        }
+      },
+      "peak_rss_bytes": 31719424
+    },
+    "guard": {
+      "panels": {
+        "development": {
+          "raw_score_sha256": "76f1d648302ca61163d75afb2df4951f99e423dfcb9e8a1c29ca11ff075522b3",
+          "input_and_labels_sha256": "8b4ceb51e424a7e006fbff464c030dcdff588304de9bc567da5ece643a15ef22",
+          "title_count": 134,
+          "query_count": 11,
+          "rejected": 1,
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9237,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "로봇 제어",
+            "기업 법무",
+            "간호사",
+            "운전원",
+            "상수도 시설 운영",
+            "체험형 인턴",
+            "장학금",
+            "광고 마케팅 교육",
+            "물류 배송",
+            "방사선사",
+            "지질연대측정"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "2"
+            ],
+            [
+              "128",
+              "125",
+              "85",
+              "16",
+              "35"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "122",
+              "129",
+              "127",
+              "6",
+              "17"
+            ],
+            [
+              "116",
+              "117",
+              "119",
+              "118",
+              "113"
+            ],
+            [
+              "112",
+              "72",
+              "113",
+              "119",
+              "116"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 81.514,
+          "warm_p50_ms": 7.373,
+          "warm_p95_ms": 8.016
+        },
+        "transfer": {
+          "raw_score_sha256": "e1945c85617caa333b41df73e79da9045fd97c006b00d04ecba1be0eef447978",
+          "input_and_labels_sha256": "967458305af039fd25170ddae48947fc2620c09be707a5baf70c22dfac883910",
+          "title_count": 4,
+          "query_count": 5,
+          "rejected": 1,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "연재 장학금",
+            "말레이시아 버디",
+            "수강 신청",
+            "리포트 지도",
+            "우주 발사체"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "19216",
+              "19208"
+            ],
+            [
+              "19208",
+              "19216"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137",
+              "19046",
+              "19216"
+            ],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 3.367,
+          "warm_p50_ms": 0.319,
+          "warm_p95_ms": 0.783
+        },
+        "fresh_public_titles": {
+          "raw_score_sha256": "c9b13bec29ba9ef33e4a502456445a2be82f99d46fefe458e730659869013cb3",
+          "input_and_labels_sha256": "b6abacd55c80bdb32ecfe37107c7c55276accf25d8cdbade25d9956bcba25f37",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 6,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "영어졸업인증",
+            "공무원 진로 설명회",
+            "동계 학부 연구생 선발",
+            "학부 연구생 결과 보고서",
+            "자율 주행 자동차 개발자 교육",
+            "대학원 입학 설명회",
+            "지도교수 상담",
+            "학기 중 강의 평가 조사",
+            "AI를 사용할 때 지켜야 할 윤리 원칙",
+            "우수인재인증",
+            "등록금 장학금 신청 안내",
+            "제과 제빵사 모집",
+            "야생 조류 관찰 캠페인 공고",
+            "심해 음향 측량 접수",
+            "산악구조사",
+            "한옥 목수 채용공고"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "195632",
+              "193305"
+            ],
+            [
+              "195629",
+              "192855"
+            ],
+            [
+              "195023",
+              "193305",
+              "191244"
+            ],
+            [
+              "193305",
+              "195023",
+              "191244"
+            ],
+            [
+              "194738",
+              "191244",
+              "191354",
+              "195023"
+            ],
+            [
+              "192855",
+              "195629",
+              "195023",
+              "193305"
+            ],
+            [
+              "191361",
+              "191356",
+              "195429",
+              "192572",
+              "193305"
+            ],
+            [
+              "191356",
+              "191244",
+              "191361",
+              "195429",
+              "192572"
+            ],
+            [
+              "191354",
+              "194738"
+            ],
+            [
+              "195429",
+              "191356",
+              "191361",
+              "192572",
+              "193305"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 12.436,
+          "warm_p50_ms": 0.771,
+          "warm_p95_ms": 1.379
+        },
+        "synthetic_transfer": {
+          "raw_score_sha256": "c82ed2debf45893a56cb914770eada6f1078c93c39ffaad062d52cdf4879390e",
+          "input_and_labels_sha256": "765b31591df62bfd8308fc281534941327798319854bc62a152b58774bdbe43e",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 7,
+          "recall_at_5": 0.9,
+          "ndcg_at_5": 0.9,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "고주파증폭",
+            "문화재 보존",
+            "전동기 진단",
+            "영문초록 첨삭",
+            "수중음향신호처리",
+            "무선중계기",
+            "현장 기상 예보 실습",
+            "기상예보관",
+            "surface treatment",
+            "제빵 기능사",
+            "산림조사원",
+            "빗물도시농업",
+            "디자인보존학회",
+            "천체관측소",
+            "세무사 시험",
+            "앵무새 조련사 모집"
+          ],
+          "routes": [
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "sparse",
+            "reject",
+            "sparse",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "C"
+            ],
+            [
+              "F"
+            ],
+            [
+              "J",
+              "B"
+            ],
+            [
+              "I"
+            ],
+            [
+              "H"
+            ],
+            [
+              "K"
+            ],
+            [
+              "A",
+              "B",
+              "J"
+            ],
+            [
+              "A"
+            ],
+            [],
+            [
+              "L"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 7.635,
+          "warm_p50_ms": 0.459,
+          "warm_p95_ms": 0.584
+        },
+        "ambiguity_challenge": {
+          "raw_score_sha256": "11e2670ded43e252fd9f4ab100b299849e9495ea5c025b4b6fb4b130c91fe06d",
+          "input_and_labels_sha256": "8c65916dcc2c8e1d02600de53e5100e083338970d93f7a07dccf1f0ef3e47b36",
+          "title_count": 3,
+          "query_count": 4,
+          "rejected": 4,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "천문관측자",
+            "암석감정사",
+            "산악구조사",
+            "수상구조사"
+          ],
+          "routes": [
+            "reject",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 0,
+          "vector_bytes_in_session": 0,
+          "first_pass_sum_ms": 0.7,
+          "warm_p50_ms": 0.154,
+          "warm_p95_ms": 0.209
+        }
+      },
+      "peak_rss_bytes": 32014336
+    },
+    "full": {
+      "panels": {
+        "development": {
+          "raw_score_sha256": "76f1d648302ca61163d75afb2df4951f99e423dfcb9e8a1c29ca11ff075522b3",
+          "input_and_labels_sha256": "8b4ceb51e424a7e006fbff464c030dcdff588304de9bc567da5ece643a15ef22",
+          "title_count": 134,
+          "query_count": 11,
+          "rejected": 1,
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9613,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "로봇 제어",
+            "기업 법무",
+            "간호사",
+            "운전원",
+            "상수도 시설 운영",
+            "체험형 인턴",
+            "장학금",
+            "광고 마케팅 교육",
+            "물류 배송",
+            "방사선사",
+            "지질연대측정"
+          ],
+          "routes": [
+            "dense",
+            "dense",
+            "literal",
+            "literal",
+            "literal",
+            "literal",
+            "literal",
+            "dense",
+            "dense",
+            "literal",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "2"
+            ],
+            [
+              "3"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "129",
+              "122",
+              "127"
+            ],
+            [
+              "116",
+              "117",
+              "118",
+              "119"
+            ],
+            [
+              "112",
+              "72",
+              "113",
+              "119",
+              "116"
+            ],
+            []
+          ],
+          "encoded_title_count": 134,
+          "vector_bytes_in_session": 548864,
+          "first_pass_sum_ms": 9038.9,
+          "warm_p50_ms": 8.244,
+          "warm_p95_ms": 48.742
+        },
+        "transfer": {
+          "raw_score_sha256": "e1945c85617caa333b41df73e79da9045fd97c006b00d04ecba1be0eef447978",
+          "input_and_labels_sha256": "967458305af039fd25170ddae48947fc2620c09be707a5baf70c22dfac883910",
+          "title_count": 4,
+          "query_count": 5,
+          "rejected": 1,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "연재 장학금",
+            "말레이시아 버디",
+            "수강 신청",
+            "리포트 지도",
+            "우주 발사체"
+          ],
+          "routes": [
+            "dense",
+            "dense",
+            "literal",
+            "dense",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "19216"
+            ],
+            [
+              "19208"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "encoded_title_count": 4,
+          "vector_bytes_in_session": 16384,
+          "first_pass_sum_ms": 236.115,
+          "warm_p50_ms": 21.72,
+          "warm_p95_ms": 26.347
+        },
+        "fresh_public_titles": {
+          "raw_score_sha256": "c9b13bec29ba9ef33e4a502456445a2be82f99d46fefe458e730659869013cb3",
+          "input_and_labels_sha256": "b6abacd55c80bdb32ecfe37107c7c55276accf25d8cdbade25d9956bcba25f37",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 6,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "영어졸업인증",
+            "공무원 진로 설명회",
+            "동계 학부 연구생 선발",
+            "학부 연구생 결과 보고서",
+            "자율 주행 자동차 개발자 교육",
+            "대학원 입학 설명회",
+            "지도교수 상담",
+            "학기 중 강의 평가 조사",
+            "AI를 사용할 때 지켜야 할 윤리 원칙",
+            "우수인재인증",
+            "등록금 장학금 신청 안내",
+            "제과 제빵사 모집",
+            "야생 조류 관찰 캠페인 공고",
+            "심해 음향 측량 접수",
+            "산악구조사",
+            "한옥 목수 채용공고"
+          ],
+          "routes": [
+            "literal",
+            "literal",
+            "dense",
+            "dense",
+            "dense",
+            "dense",
+            "literal",
+            "dense",
+            "dense",
+            "literal",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "dense",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "195632",
+              "195429",
+              "193305"
+            ],
+            [
+              "195629",
+              "192855"
+            ],
+            [
+              "195023",
+              "193305",
+              "191244"
+            ],
+            [
+              "193305",
+              "191244"
+            ],
+            [
+              "194738"
+            ],
+            [
+              "192855",
+              "195629"
+            ],
+            [
+              "191361",
+              "191356",
+              "195429",
+              "192572",
+              "193305"
+            ],
+            [
+              "191356",
+              "191244",
+              "191361",
+              "193305",
+              "192572"
+            ],
+            [
+              "191354"
+            ],
+            [
+              "195429",
+              "195632",
+              "191356",
+              "191361",
+              "192572"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 12,
+          "vector_bytes_in_session": 49152,
+          "first_pass_sum_ms": 722.208,
+          "warm_p50_ms": 1.231,
+          "warm_p95_ms": 30.775
+        },
+        "synthetic_transfer": {
+          "raw_score_sha256": "c82ed2debf45893a56cb914770eada6f1078c93c39ffaad062d52cdf4879390e",
+          "input_and_labels_sha256": "765b31591df62bfd8308fc281534941327798319854bc62a152b58774bdbe43e",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 7,
+          "recall_at_5": 0.9,
+          "ndcg_at_5": 0.9,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "고주파증폭",
+            "문화재 보존",
+            "전동기 진단",
+            "영문초록 첨삭",
+            "수중음향신호처리",
+            "무선중계기",
+            "현장 기상 예보 실습",
+            "기상예보관",
+            "surface treatment",
+            "제빵 기능사",
+            "산림조사원",
+            "빗물도시농업",
+            "디자인보존학회",
+            "천체관측소",
+            "세무사 시험",
+            "앵무새 조련사 모집"
+          ],
+          "routes": [
+            "literal",
+            "literal",
+            "dense",
+            "literal",
+            "literal",
+            "literal",
+            "dense",
+            "dense",
+            "reject",
+            "literal",
+            "dense",
+            "dense",
+            "dense",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "C"
+            ],
+            [
+              "F"
+            ],
+            [
+              "J"
+            ],
+            [
+              "I"
+            ],
+            [
+              "H",
+              "B"
+            ],
+            [
+              "K"
+            ],
+            [
+              "A",
+              "B",
+              "J"
+            ],
+            [
+              "A"
+            ],
+            [],
+            [
+              "L"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 12,
+          "vector_bytes_in_session": 49152,
+          "first_pass_sum_ms": 434.271,
+          "warm_p50_ms": 0.7,
+          "warm_p95_ms": 22.279
+        },
+        "ambiguity_challenge": {
+          "raw_score_sha256": "11e2670ded43e252fd9f4ab100b299849e9495ea5c025b4b6fb4b130c91fe06d",
+          "input_and_labels_sha256": "8c65916dcc2c8e1d02600de53e5100e083338970d93f7a07dccf1f0ef3e47b36",
+          "title_count": 3,
+          "query_count": 4,
+          "rejected": 2,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "천문관측자",
+            "암석감정사",
+            "산악구조사",
+            "수상구조사"
+          ],
+          "routes": [
+            "dense",
+            "dense",
+            "dense",
+            "dense"
+          ],
+          "top_five_ids": [
+            [
+              "night"
+            ],
+            [
+              "gem"
+            ],
+            [],
+            []
+          ],
+          "encoded_title_count": 3,
+          "vector_bytes_in_session": 12288,
+          "first_pass_sum_ms": 131.828,
+          "warm_p50_ms": 18.078,
+          "warm_p95_ms": 22.072
+        }
+      },
+      "peak_rss_bytes": 792018944
+    },
+    "shortlist": {
+      "panels": {
+        "development": {
+          "raw_score_sha256": "76f1d648302ca61163d75afb2df4951f99e423dfcb9e8a1c29ca11ff075522b3",
+          "input_and_labels_sha256": "8b4ceb51e424a7e006fbff464c030dcdff588304de9bc567da5ece643a15ef22",
+          "title_count": 134,
+          "query_count": 11,
+          "rejected": 1,
+          "recall_at_5": 0.8857,
+          "ndcg_at_5": 0.9613,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "로봇 제어",
+            "기업 법무",
+            "간호사",
+            "운전원",
+            "상수도 시설 운영",
+            "체험형 인턴",
+            "장학금",
+            "광고 마케팅 교육",
+            "물류 배송",
+            "방사선사",
+            "지질연대측정"
+          ],
+          "routes": [
+            "dense",
+            "dense",
+            "literal",
+            "literal",
+            "literal",
+            "literal",
+            "literal",
+            "dense",
+            "dense",
+            "literal",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "2"
+            ],
+            [
+              "3"
+            ],
+            [
+              "83",
+              "81",
+              "43",
+              "3",
+              "35"
+            ],
+            [
+              "51",
+              "47",
+              "44",
+              "49",
+              "92"
+            ],
+            [
+              "111",
+              "109",
+              "110",
+              "21",
+              "22"
+            ],
+            [
+              "86",
+              "90",
+              "57",
+              "34",
+              "37"
+            ],
+            [
+              "15",
+              "28",
+              "33",
+              "86",
+              "90"
+            ],
+            [
+              "129",
+              "122",
+              "127"
+            ],
+            [
+              "116",
+              "117",
+              "118",
+              "119"
+            ],
+            [
+              "112",
+              "72",
+              "113",
+              "119",
+              "116"
+            ],
+            []
+          ],
+          "encoded_title_count": 94,
+          "vector_bytes_in_session": 385024,
+          "first_pass_sum_ms": 7161.266,
+          "warm_p50_ms": 8.742,
+          "warm_p95_ms": 28.841
+        },
+        "transfer": {
+          "raw_score_sha256": "e1945c85617caa333b41df73e79da9045fd97c006b00d04ecba1be0eef447978",
+          "input_and_labels_sha256": "967458305af039fd25170ddae48947fc2620c09be707a5baf70c22dfac883910",
+          "title_count": 4,
+          "query_count": 5,
+          "rejected": 1,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "연재 장학금",
+            "말레이시아 버디",
+            "수강 신청",
+            "리포트 지도",
+            "우주 발사체"
+          ],
+          "routes": [
+            "dense",
+            "dense",
+            "literal",
+            "dense",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "19216"
+            ],
+            [
+              "19208"
+            ],
+            [
+              "19046"
+            ],
+            [
+              "19137"
+            ],
+            []
+          ],
+          "encoded_title_count": 4,
+          "vector_bytes_in_session": 16384,
+          "first_pass_sum_ms": 266.149,
+          "warm_p50_ms": 25.337,
+          "warm_p95_ms": 36.172
+        },
+        "fresh_public_titles": {
+          "raw_score_sha256": "c9b13bec29ba9ef33e4a502456445a2be82f99d46fefe458e730659869013cb3",
+          "input_and_labels_sha256": "b6abacd55c80bdb32ecfe37107c7c55276accf25d8cdbade25d9956bcba25f37",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 6,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "영어졸업인증",
+            "공무원 진로 설명회",
+            "동계 학부 연구생 선발",
+            "학부 연구생 결과 보고서",
+            "자율 주행 자동차 개발자 교육",
+            "대학원 입학 설명회",
+            "지도교수 상담",
+            "학기 중 강의 평가 조사",
+            "AI를 사용할 때 지켜야 할 윤리 원칙",
+            "우수인재인증",
+            "등록금 장학금 신청 안내",
+            "제과 제빵사 모집",
+            "야생 조류 관찰 캠페인 공고",
+            "심해 음향 측량 접수",
+            "산악구조사",
+            "한옥 목수 채용공고"
+          ],
+          "routes": [
+            "literal",
+            "literal",
+            "dense",
+            "dense",
+            "dense",
+            "dense",
+            "literal",
+            "dense",
+            "dense",
+            "literal",
+            "reject",
+            "reject",
+            "reject",
+            "reject",
+            "dense",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "195632",
+              "195429",
+              "193305"
+            ],
+            [
+              "195629",
+              "192855"
+            ],
+            [
+              "195023",
+              "193305",
+              "191244"
+            ],
+            [
+              "193305",
+              "191244"
+            ],
+            [
+              "194738"
+            ],
+            [
+              "192855",
+              "195629"
+            ],
+            [
+              "191361",
+              "191356",
+              "195429",
+              "192572",
+              "193305"
+            ],
+            [
+              "191356",
+              "191244",
+              "191361",
+              "193305",
+              "192572"
+            ],
+            [
+              "191354"
+            ],
+            [
+              "195429",
+              "195632",
+              "191356",
+              "191361",
+              "192572"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 12,
+          "vector_bytes_in_session": 49152,
+          "first_pass_sum_ms": 857.003,
+          "warm_p50_ms": 1.335,
+          "warm_p95_ms": 35.678
+        },
+        "synthetic_transfer": {
+          "raw_score_sha256": "c82ed2debf45893a56cb914770eada6f1078c93c39ffaad062d52cdf4879390e",
+          "input_and_labels_sha256": "765b31591df62bfd8308fc281534941327798319854bc62a152b58774bdbe43e",
+          "title_count": 12,
+          "query_count": 16,
+          "rejected": 7,
+          "recall_at_5": 0.9,
+          "ndcg_at_5": 0.9,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "고주파증폭",
+            "문화재 보존",
+            "전동기 진단",
+            "영문초록 첨삭",
+            "수중음향신호처리",
+            "무선중계기",
+            "현장 기상 예보 실습",
+            "기상예보관",
+            "surface treatment",
+            "제빵 기능사",
+            "산림조사원",
+            "빗물도시농업",
+            "디자인보존학회",
+            "천체관측소",
+            "세무사 시험",
+            "앵무새 조련사 모집"
+          ],
+          "routes": [
+            "literal",
+            "literal",
+            "dense",
+            "literal",
+            "literal",
+            "literal",
+            "dense",
+            "dense",
+            "reject",
+            "literal",
+            "dense",
+            "dense",
+            "dense",
+            "reject",
+            "reject",
+            "reject"
+          ],
+          "top_five_ids": [
+            [
+              "C"
+            ],
+            [
+              "F"
+            ],
+            [
+              "J"
+            ],
+            [
+              "I"
+            ],
+            [
+              "H",
+              "B"
+            ],
+            [
+              "K"
+            ],
+            [
+              "A",
+              "B",
+              "J"
+            ],
+            [
+              "A"
+            ],
+            [],
+            [
+              "L"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "encoded_title_count": 12,
+          "vector_bytes_in_session": 49152,
+          "first_pass_sum_ms": 492.442,
+          "warm_p50_ms": 1.296,
+          "warm_p95_ms": 40.294
+        },
+        "ambiguity_challenge": {
+          "raw_score_sha256": "11e2670ded43e252fd9f4ab100b299849e9495ea5c025b4b6fb4b130c91fe06d",
+          "input_and_labels_sha256": "8c65916dcc2c8e1d02600de53e5100e083338970d93f7a07dccf1f0ef3e47b36",
+          "title_count": 3,
+          "query_count": 4,
+          "rejected": 2,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "negative_queries_with_hits": 0,
+          "queries": [
+            "천문관측자",
+            "암석감정사",
+            "산악구조사",
+            "수상구조사"
+          ],
+          "routes": [
+            "dense",
+            "dense",
+            "dense",
+            "dense"
+          ],
+          "top_five_ids": [
+            [
+              "night"
+            ],
+            [
+              "gem"
+            ],
+            [],
+            []
+          ],
+          "encoded_title_count": 3,
+          "vector_bytes_in_session": 12288,
+          "first_pass_sum_ms": 136.144,
+          "warm_p50_ms": 21.324,
+          "warm_p95_ms": 22.427
+        }
+      },
+      "peak_rss_bytes": 985825280
+    }
+  }
+}

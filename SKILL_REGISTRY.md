@@ -1,5 +1,9 @@
 # 외부 기술 및 스킬 레지스트리
 
+## v0.3.3 권고와 재평가
+
+공개 DB에 후보별 권고 원본 개정과 지문을 보존한다. 같은 증거는 재사용하고, 새 개정이나 설치 버전 및 평가 입력의 변경은 재검토한다. 영향을 받는 후보는 비활성화한다. [권고 대조와 운영자 경로](verification/033/technology/README.md)
+
 `chiron-install`은 CHIRON 저장소에 있는 설치 안내 스킬입니다. 운영 도구인 `skill-discover`의 외부 후보와 별도로 버전 관리합니다. 설치 요청을 받은 앱에서 런타임과 MCP 연결을 준비하고 실제 호출을 확인합니다. [설치 스킬](plugins/chiron/skills/chiron-install/SKILL.md), [연결 절차](docs/AGENT-INSTALL.md)
 
 `im-poet`, `k-humanizer`, `humanize-korean`은 저장소의 한국어 문서를 작성하고 검수할 때 적용합니다. 이 중 im-poet은 레지스트리에 발견 후보로 등록돼 있습니다. 제품은 이 세 스킬을 자동 설치하거나 호출하지 않습니다. [저장소의 문서 작성 기준](docs/DOCUMENTATION.md)
@@ -16,6 +20,24 @@ python run_chiron.py skills configs/skill_registry.json --module collector-facto
 ```
 
 12월 2일 추가한 연구 카탈로그는 Scrapling, Scrapy, trafilatura, Docling, Playwright, Kiwi, FlagEmbedding, Tesseract, pyhwp의 공식 버전과 소스 및 배포물 지문을 다룹니다. im-poet 0.8.2.3은 지원서 문장 검토 후보로 기록했습니다. 운영자가 고정한 개정에서 두 표본의 개선과 회귀 및 보안 검토를 확인한 뒤 승인할 수 있습니다. [후보별 비교와 도입 판단](verification/prebuilder-oss/catalog/candidates.json), [M16 실험](verification/prebuilder-oss/registry/README.md)
+
+실행할 PDF 및 XML 후보의 소스 지문은 격리 자식이 import 직전에 확인한다. 비교마다 새 바이트코드 캐시 경로를 지정한다. 실제 수집 단계에서 읽은 RSS/Atom 문법 오류는 XML 후보에, HWP 확장자와 OLE 서명을 확인한 첨부는 수동 형식 검토에 연결한다. [자식 검증 회귀](tests/test_probe_imports.py), [수집 단계와 후보 평가](verification/032-next/registry/README.md)
+
+## 수집 실패에서 평가 실행
+
+`skill-monitor`는 공개 DB에 쌓인 수집 실패를 읽고, 원인과 맞는 카탈로그 후보를 찾습니다. 이미 검토한 개정과 설치 파일 지문이 맞으면 내장된 pypdf 또는 defusedxml 비교를 실행합니다. `worker --evaluate-skills`를 쓰면 수집 배치가 끝날 때 이 작업도 한 번 실행합니다. 기본 범위는 실제 HTTPS 스캔입니다. 보관본은 `--mode live_snapshot`, 개발 자료는 `--mode fixture`로 조회합니다. [측정 기록](verification/032-next/registry/README.md)
+
+```sh
+python run_chiron.py skill-monitor --max-scans 64 --max-evaluations 2
+python run_chiron.py skill-inspect pypdf
+python run_chiron.py worker --live --max-jobs 1 --evaluate-skills
+```
+
+`skill-inspect`의 `recent_monitor_runs`에는 최근 30회까지의 원인 스캔 ID, 후보 개정, 실행 환경과 평가 입력의 지문, 사례별 결과와 후속 조치가 남습니다. `CACHED`는 이전 측정의 재사용을 뜻합니다. 운영자가 해당 버전을 거절했다가 다시 심사하면 새 평가를 실행합니다. 그사이에 끝난 이전 심사의 평가는 이력에 `SUPERSEDED`로 남습니다. [재심사 전후의 비교](verification/033/technology/review-cycle.md) 실행 환경을 확인한 뒤 미완료 비교를 다시 요청하려면 `skill-monitor --retry-incomplete`를 사용합니다. 채택은 `skill-review`에서 별도 비교 자료와 회귀·보안 검토 결과를 확인한 운영자가 결정합니다. [모듈 명세](docs/modules/discovery-and-recovery-algorithms.md)
+
+RSS·Atom의 루트를 읽은 뒤 XML 구문 오류가 발생하면 수집 기록의 `INVALID_RESPONSE`에 `FEED_PARSE_FAILED`가 붙습니다. 모니터는 검토된 XML 비교기를 선택합니다. `.hwp` 파일명과 OLE 시그니처가 함께 확인된 첨부는 `HWP_UNSUPPORTED`로 분류해 pyhwp 수동 심사 대상으로 남깁니다. [수집부터 비교까지의 실행 기록](verification/032-next/registry/routing.json)
+
+9개 연구 후보의 `experiment_records`에 이전 출처 검토와 비교 자료가 있습니다. 이번 BGE-M3 실험은 ONNX 양자화 모델, 한국어 OCR 실험은 Tesseract.js와 한국어 학습 데이터의 조합을 사용했습니다. pyhwp는 공개 HWP 5.0.1.7 표본 두 개에서 표 셀과 각주·미주 레코드를 읽었습니다. [BGE-M3 원자료](verification/032-next/models/bge-result.json), [OCR 원자료](verification/032-next/models/ocr-result.json), [HWP 원자료](verification/032-next/documents/hwp5.json)
 
 새 도구는 내부 모듈로 해결할 수 있는 범위부터 살핍니다. 공식 소스와 시험, 라이선스, 의존성, 자료 접근, 비용과 교체 경로를 확인한 뒤 후보로 등록합니다. 연동할 때는 버전이나 커밋을 고정하고 회귀 결과를 기록합니다. 레지스트리는 원본 파일과 사용자 자료를 실행하지 않습니다.
 

@@ -1,0 +1,175 @@
+{
+  "product": "v0.3.3 working tree based on 951d887",
+  "algorithm_file_sha256": {
+    "financial_portfolios.py": "78108232cbdd41af1feced521c29fab85446a2de56eaa81b1402ef9e2faa8598",
+    "portfolio_schedule.py": "521f4320fc8cfe778cc5991ea7c176889c1ed3c482d013e168f591c089636d91",
+    "scholarship.py": "745ecd40125ddc6dad303ae19b7fa099b2be49f40a07c6bac3c6895d364eb6f1",
+    "service.py": "1902c69239a94f5806763577c10f3f0f1165af72ff396cc1ea1842d985f398b0",
+    "collectors/extraction.py": "bf901da6da764213fc4d4f59ca159bbcc84130e9fd33bc9e8890f853d4213ffd",
+    "financial_opportunities.py": "7438e366daf3109840ed9258a0d4059b89ad98089fa14593c6a2406c4d8efdb7",
+    "opportunities.py": "b44479de3cfa979a53f689470c4a0ee59fd7873b8113491afd72b0110290cc96",
+    "matching.py": "28bef21ea1de9aebc1a26880e9a6e68cde2b9fa782774cc616a64b74f8532c8f"
+  },
+  "harness_sha256": "2aba48d80c3484fc3e0176e0c48b5a6c1156b28693bfa3dc80d0ff76e686f0cd",
+  "clock": "2026-12-01T09:00:00+00:00",
+  "public_excerpt_sha256": "5ccff3eb5556b09e286a6b71b4111f44de28a60855adb4f5ede6eaf6c7874f9b",
+  "model_calls": 0,
+  "panel_sha256": "49d9eb53f14e51e479fa7de69c8154cd68dbb4ebfc0659868223303c564e070e",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "rows": {
+    "development": [
+      {
+        "case": "coincident",
+        "expected": "overlap",
+        "observed": "overlap",
+        "application": "compatible",
+        "award": "compatible"
+      },
+      {
+        "case": "touching",
+        "expected": "no_overlap_in_published_intervals",
+        "observed": "no_overlap_in_published_intervals",
+        "application": "compatible",
+        "award": "compatible"
+      },
+      {
+        "case": "work-intern",
+        "expected": "overlap",
+        "observed": "overlap",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "starts-only",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      },
+      {
+        "case": "period",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "option",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      },
+      {
+        "case": "no-event",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "compatible",
+        "award": "compatible"
+      },
+      {
+        "case": "work-types",
+        "expected": "no_overlap_in_published_intervals",
+        "observed": "no_overlap_in_published_intervals",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      }
+    ],
+    "fresh_synthetic": [
+      {
+        "case": "containment",
+        "expected": "overlap",
+        "observed": "overlap",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "same-day-gap",
+        "expected": "no_overlap_in_published_intervals",
+        "observed": "no_overlap_in_published_intervals",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "point",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      },
+      {
+        "case": "open-duty",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "note",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "crossover",
+        "expected": "overlap",
+        "observed": "overlap",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      },
+      {
+        "case": "multi-day",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "not_applicable"
+      },
+      {
+        "case": "disagree",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "compatible",
+        "award": "compatible"
+      }
+    ],
+    "public_excerpt_replay": [
+      {
+        "case": "hallym-summer-2025",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      },
+      {
+        "case": "knou-north-2025",
+        "expected": "needs_verification",
+        "observed": "needs_verification",
+        "application": "needs_verification",
+        "award": "needs_verification"
+      }
+    ]
+  },
+  "checks": {
+    "development": {
+      "correct": 8,
+      "total": 8
+    },
+    "fresh_synthetic": {
+      "correct": 8,
+      "total": 8
+    },
+    "public_excerpt_replay": {
+      "correct": 2,
+      "total": 2
+    },
+    "legacy_application_award_amount": {
+      "correct": 26,
+      "total": 26
+    }
+  },
+  "shortlist_service_sum_ms": 50.727,
+  "process_peak_rss_bytes": 45711360
+}

@@ -1,5 +1,16 @@
 # 환경과 의존성
 
+## v0.3.3 설치와 실험 의존성
+
+경량 제품의 기본 의존성 추가는 0개다. 빌더 점검은 기존 MCP 설치 프로필에 잠긴 jsonschema를 사용한다. 임베딩과 한국어 OCR은 연구 환경에서 실행했다. [버전별 권고 대조](verification/033/technology/pypa-review.json), [실험 기록](verification/033/README.md)
+
+## 0.3.2 개발 환경
+
+Python 기본 패키지의 외부 의존성은 0개다. BGE-M3 INT8 제목 비교는 별도 Python에서 ONNX Runtime을 사용했고, Tesseract.js는 별도 Node 프로세스에서 한국어 `traineddata`를 읽었다. 모델 파일과 이들 런타임은 제품 wheel과 기본 설치에 포함하지 않는다. [임베딩 실험](verification/032-next/models/bge-result.json), [OCR 실험](verification/032-next/models/ocr-result.json)
+
+
+별도 문서 실험에는 pdfplumber 0.11.9, pyhwp 0.1b15 및 olefile 0.47을 사용했다. 제품에서는 기존 PDF 어댑터와 HWPX 파서를 사용하며 바이너리 HWP는 미지원으로 돌려준다. [표 판독](verification/032-next/documents/pdfplumber.json), [HWP 레코드 시험](verification/032-next/documents/hwp5.json)
+
 ## 0.3.2rc1 개발판
 
 새로 시험한 수집 파서, 형태소 분석기, 임베딩 모델은 제품 설치 목록에 추가하지 않았다. 빌더는 기존 MCP 설치 환경의 Pydantic을 이용하고, 규칙 검토 및 근거 검색은 기존 Python과 SQLite 경로에서 실행한다. 연구용 wheel은 별도 환경에서 공급자가 공개한 파일 지문과 대조했다. 잠금 파일은 배포하는 패키지만 고정한다. [후보 버전과 의존성](verification/prebuilder-oss/catalog/candidates.json), [실제 비교](verification/prebuilder-oss/README.md), [제품 SBOM](configs/release-sbom.cdx.json)

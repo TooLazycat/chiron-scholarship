@@ -101,6 +101,10 @@
     ],
     "artifact_sha256s": [
       "e425ff161422de4916206cef4381ac31a5df50c47fab39ad16d9c7551597dd47"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/prebuilder-oss/collection/comparison.json"
     ]
   },
   {
@@ -271,6 +275,9 @@
     "replacement": "렌더러를 연결하지 않고 공식 API와 정적 어댑터 결과를 사용합니다.",
     "artifact_sha256s": [
       "eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json"
     ]
   },
   {
@@ -288,7 +295,7 @@
       "Leptonica",
       "별도 한국어 언어 데이터"
     ],
-    "tests": "No installed 5.5.5 executable or Korean traineddata on this host. OCR accuracy and runtime unmeasured. See verification/prebuilder-oss/documents/README.md.",
+    "tests": "네이티브 Tesseract 5.5.5 실행 파일은 미시험입니다. 별도 Tesseract.js 7.0.0 WASM과 한국어 traineddata를 사용한 개발 시험에서 지정 필드 9개 중 4개가 원래 행에서 정확히 일치했습니다.",
     "security_review": "외부 바이너리와 언어 자료의 권리, 자원 상한 및 격리 여부를 각각 확인합니다.",
     "state": "REVIEWED",
     "replacement": "이미지 첨부를 부분 확인으로 표시하고 공식 텍스트 대체 자료를 찾습니다.",
@@ -310,6 +317,10 @@
     ],
     "artifact_sha256s": [
       "b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/032-next/models/ocr-result.json"
     ]
   },
   {
@@ -324,8 +335,8 @@
       "extraction"
     ],
     "dependencies": [],
-    "tests": "Python 3.14.7에서 직접 작성한 문단 레코드 3/3의 텍스트·위치 일치. 실제 HWP·OLE 컨테이너 미실험. verification/prebuilder-oss/documents/distributions.json.",
-    "security_review": "별도 도입 검토가 필요한 라이선스이고 현재 호환성 검증과 시험이 없어 승인 조건을 충족하지 않습니다.",
+    "tests": "CPython 3.14.7에서 합성 문단 레코드 3/3의 텍스트와 위치가 일치했습니다. 공개 HWP 5.0.1.7 파일 두 개에서 표 셀 9개와 각주·미주 각 2개를 읽었고, 지정한 두 레코드의 필드가 업스트림 검사와 일치했습니다.",
+    "security_review": "격리 환경에서 pyhwp 0.1b15, olefile 0.47과 두 공개 입력의 지문을 확인했습니다. 제품 연동에는 AGPL-3.0-or-later 배포 조건과 의존성 검토, 실제 공고의 원문 근거 및 자원 한도 검증이 필요합니다.",
     "state": "DISCOVERED",
     "replacement": "이 형식의 첨부는 미확인 상태로 표시하고 공식 본문 또는 대체 파일을 찾습니다.",
     "verified_on": "2026-12-02",
@@ -346,6 +357,11 @@
     ],
     "artifact_sha256s": [
       "85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/prebuilder-oss/documents/distributions.json",
+      "verification/032-next/documents/hwp5.json"
     ]
   },
   {
@@ -414,6 +430,10 @@
     "verified_on": "2026-12-02",
     "artifact_sha256s": [
       "b5a6b5fb98d8c61e60af69ebc7d420dbffcd7c5ea94f2a81491333f57c6a6bda"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/prebuilder-oss/collection/selector-drift.json"
     ]
   },
   {
@@ -450,6 +470,10 @@
     "verified_on": "2026-12-02",
     "artifact_sha256s": [
       "49dec72fb60d8bc0bb393a8b447706b511593fe88cfb1fd10d47e35ea2e2bf77"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/prebuilder-oss/collection/comparison.json"
     ]
   },
   {
@@ -486,6 +510,10 @@
     "verified_on": "2026-12-02",
     "artifact_sha256s": [
       "37dd8d713fe0961b6ad6c9ade62b19a572a85b440644e8f3c717d415dda925d8"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/prebuilder-oss/documents/README.md"
     ]
   },
   {
@@ -522,6 +550,10 @@
     "verified_on": "2026-12-02",
     "artifact_sha256s": [
       "98e29d6a2cff85387a81d5eb4806f0c8f532b8cc3affd7607e29ba4b0c0f8dbc"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/prebuilder-oss/search/results.json"
     ]
   },
   {
@@ -551,13 +583,17 @@
     "permissions": [
       "격리한 공개 표본 또는 합성 입력 읽기"
     ],
-    "tests": "Reviewed the 1.4.2 wheel and optional model provenance. No model inference or measured improvement. See verification/prebuilder-oss/catalog/candidates.json.",
+    "tests": "FlagEmbedding 1.4.2 wheel의 소스와 모델 출처를 검토했습니다. 이 Python 라이브러리의 추론 경로는 미실행입니다. 별도 ONNX Runtime과 BGE-M3 INT8 모델을 사용한 한국어 제목 검색의 품질·시간·메모리를 두 개발 패널에서 측정했습니다.",
     "security_review": "Review the named distribution, transitive dependencies and model terms separately. No execution privileges supplied by the catalog.",
     "state": "DISCOVERED",
     "replacement": "Use the existing lightweight CHIRON implementation for this module.",
     "verified_on": "2026-12-02",
     "artifact_sha256s": [
       "35e33a08e8ed5e299eabbe3bc23518eb66a424dd29ee08fb3802bf9aef9e9bf2"
+    ],
+    "experiment_records": [
+      "verification/prebuilder-oss/catalog/candidates.json",
+      "verification/032-next/models/bge-result.json"
     ]
   }
 ]

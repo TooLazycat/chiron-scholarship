@@ -1,0 +1,44 @@
+{
+  "pdf": {
+    "reader": "pdfplumber-0.11.9",
+    "parse_ms": 22.78,
+    "same_page_track_requirement": [
+      true,
+      true
+    ],
+    "same_page_distinct_footnotes": [
+      true,
+      true
+    ],
+    "exact_cell_grids": [
+      true,
+      true
+    ],
+    "grids": [
+      [
+        [
+          "유형",
+          "학적"
+        ],
+        [
+          "가형",
+          "재학생"
+        ]
+      ],
+      [
+        [
+          "유형",
+          "학적"
+        ],
+        [
+          "나형",
+          "휴학생"
+        ]
+      ]
+    ]
+  },
+  "pdf_sha256": "6fd7d1a16850d8c200394ab44ae103bb369ae52865b6a685db64cbb53225f253",
+  "python": "3.12.16",
+  "process_peak_rss_bytes": 46448640,
+  "child_peak_rss_bytes": 0
+}

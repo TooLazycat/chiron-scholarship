@@ -1,0 +1,20 @@
+{
+  "official_homepage": "https://www.kunsan.ac.kr/electrical/index.kunsan",
+  "selected_menus": [
+    "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000007904001000000",
+    "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000007904008000000"
+  ],
+  "gallery_selected": false,
+  "requests": [
+    "https://www.kunsan.ac.kr/electrical/index.kunsan",
+    "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000007904001000000"
+  ],
+  "landing_to_own_page_2_same_context": false,
+  "landing_to_graduate_page_2_same_context": false,
+  "numbered_to_own_page_2_same_context": true,
+  "numbered_to_graduate_page_2_same_context": false,
+  "onboarding_from_discovered_menu": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  }
+}

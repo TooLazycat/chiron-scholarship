@@ -17,7 +17,7 @@ else:
 HERE = Path(__file__).resolve().parent
 
 
-def run(rc2, product, release="0.3.0rc6"):
+def run(baseline, product, release="0.3.0rc6"):
     with tempfile.TemporaryDirectory(prefix="chiron-rc6-rehearsal-") as tmp:
         folder = Path(tmp)
         run = folder / "sealed"
@@ -51,6 +51,22 @@ def run(rc2, product, release="0.3.0rc6"):
                 },
             }
         )
+        if release in rc6_gate.POST_ALPHA_TARGETS:
+            # Exercise the panel size without using any of the independent inputs or labels.
+            template = data["cases"][0]
+            label = truth["cases"][0]
+            for i in range(len(data["cases"]), 20):
+                identity = {
+                    "id": f"synthetic-size-{i}",
+                    "official_url": f"https://example.edu/gate/size/{i}",
+                }
+                title = f"[합성] 입력 건수 시험 {i}"
+                data["cases"].append(
+                    template
+                    | identity
+                    | {"title": title, "body": template["body"].replace(template["title"], title)}
+                )
+                truth["cases"].append(label | identity)
         source = folder / "input.json"
         gold = folder / "synthetic.gold.json"
         config = folder / "config.json"
@@ -76,8 +92,16 @@ def run(rc2, product, release="0.3.0rc6"):
                 raise RuntimeError(result.stderr)
             return json.loads(result.stdout) if result.stdout.strip() else None
 
+        preflight = None
+        if release in rc6_gate.POST_ALPHA_TARGETS:
+            preflight = cli("rc6_gate.py", "preflight", "--input", source)
+            if (
+                preflight["input_sha256"] != evaluate.sha(source)
+                or preflight["cohort"]["notices"] != 20
+            ):
+                raise ValueError("Unexpected source-only preflight")
         common = ["--input", source, "--run", run]
-        engines = ["--rc2", rc2, "--product", product]
+        engines = ["--baseline", baseline, "--product", product]
         base = cli(
             "rc6_gate.py",
             "freeze",
@@ -166,10 +190,12 @@ def run(rc2, product, release="0.3.0rc6"):
                 rc6_gate.write(fake, meta | {"request_sha256": "0" * 64})
                 cli("rc6_gate.py", *cmd, "--receipt", fake, reject="Model receipt must bind")
             cli("rc6_gate.py", *cmd, "--receipt", receipt)
-        sealed = cli("rc6_gate.py", "seal", *common)
+        sealed = cli("rc6_gate.py", "seal", *common, "--product", product)
         grade = folder / "grade.json"
         score = [
             *common,
+            "--product",
+            product,
             "--predictions-sha256",
             sealed["predictions_sha256"],
             "--gold",
@@ -179,6 +205,54 @@ def run(rc2, product, release="0.3.0rc6"):
         ]
         cli("rc6_score.py", *score)
         report = evaluate.read(grade)
+        rules_status = None
+        if release in rc6_gate.POST_ALPHA_TARGETS:
+            modified_gold = folder / "changed-synthetic-gold.json"
+            modified_gold.write_bytes(gold.read_bytes() + b"\n")
+            invalid = [modified_gold if value == gold else value for value in score]
+            cli("rc6_score.py", *invalid, reject="Answer key differs")
+            offline = ["--input", source, "--run", folder / "rules-only"]
+            rule_lock = cli(
+                "rc6_gate.py",
+                "freeze",
+                *offline,
+                *engines,
+                "--gold-sha256",
+                evaluate.sha(gold),
+                "--partition",
+                "synthetic",
+                "--release",
+                release,
+                "--experiment",
+                "scholarship-rules-only-smoke",
+                "--rules-only",
+            )
+            offline += ["--lock-sha256", rule_lock["lock_sha256"]]
+            cli("rc6_gate.py", "predict", *offline, *engines)
+            rule_seal = cli("rc6_gate.py", "seal", *offline, "--product", product)
+            rules_grade = folder / "rules-grade.json"
+            cli(
+                "rc6_score.py",
+                *offline,
+                "--product",
+                product,
+                "--predictions-sha256",
+                rule_seal["predictions_sha256"],
+                "--gold",
+                gold,
+                "--output",
+                rules_grade,
+            )
+            rules_status = {
+                arm: row["status"] for arm, row in evaluate.read(rules_grade)["arms"].items()
+            }
+            if rules_status != {
+                "A": "MEASURED",
+                "B": "MEASURED",
+                "C": "NOT_TESTED",
+                "D": "NOT_TESTED",
+            }:
+                raise ValueError("Rules-only score reported an unrun model arm")
         case_d = evaluate.read(run / "D.json")["records"][key]
         if (
             case_d.get("proposal_review") != "CORROBORATED"
@@ -195,7 +269,15 @@ def run(rc2, product, release="0.3.0rc6"):
             "partition": "synthetic",
             "release": release,
             "completed": True,
-            "products": {"A": rc6_gate.RC2, "B_D": rc6_gate.target_revision(release)},
+            "products": {
+                "A": rc6_gate.baseline_revision(release),
+                "B_D": rc6_gate.target_revision(release),
+            },
+            **(
+                {"source_only_preflight": preflight, "rules_only_arm_status": rules_status}
+                if preflight
+                else {}
+            ),
             "source_cases": len(data["cases"]),
             "profiles": len(data["synthetic_profiles"]),
             "attachments": sum(len(x.get("attachments", [])) for x in data["cases"]),
@@ -209,6 +291,7 @@ def run(rc2, product, release="0.3.0rc6"):
                 "changed input",
                 "different request receipt",
                 "modified sealed predictions",
+                *(["changed committed synthetic gold"] if preflight else []),
             ],
             "harness": evaluate.read(run / "lock.json")["harness"],
             "environment": rc6_gate.environment(),
@@ -222,8 +305,8 @@ def run(rc2, product, release="0.3.0rc6"):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--product", "--rc6", dest="product", required=True, type=Path)
-    p.add_argument("--release", choices=("0.3.0rc6", "0.3.1"), default="0.3.0rc6")
-    for name in ("rc2", "output"):
-        p.add_argument("--" + name, required=True, type=Path)
+    p.add_argument("--release", choices=rc6_gate.RELEASES, default="0.3.0rc6")
+    p.add_argument("--baseline", "--rc2", dest="baseline", required=True, type=Path)
+    p.add_argument("--output", required=True, type=Path)
     a = p.parse_args()
-    rc6_gate.write(a.output, run(a.rc2.resolve(), a.product.resolve(), a.release))
+    rc6_gate.write(a.output, run(a.baseline.resolve(), a.product.resolve(), a.release))

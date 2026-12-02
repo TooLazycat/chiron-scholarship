@@ -1,0 +1,124 @@
+{
+  "development": {
+    "cases": [
+      {
+        "selected": [
+          "누리",
+          "가람"
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 2
+      },
+      {
+        "selected": [
+          "가람",
+          "누리"
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 2
+      },
+      {
+        "selected": [
+          null,
+          null
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 0
+      },
+      {
+        "selected": [
+          "가람",
+          "가람"
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 1
+      }
+    ],
+    "correct_questions": 8,
+    "total_questions": 8,
+    "correct_forms": 4,
+    "negative_questions": 2,
+    "negative_with_assignment": 0
+  },
+  "transfer": {
+    "cases": [
+      {
+        "selected": [
+          "바람",
+          "모래"
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 2
+      },
+      {
+        "selected": [
+          "바람",
+          "모래"
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 2
+      },
+      {
+        "selected": [
+          null,
+          null
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 0
+      },
+      {
+        "selected": [
+          "모래",
+          "모래"
+        ],
+        "correct": [
+          true,
+          true
+        ],
+        "distinct": 1
+      }
+    ],
+    "correct_questions": 8,
+    "total_questions": 8,
+    "correct_forms": 4,
+    "negative_questions": 2,
+    "negative_with_assignment": 0
+  },
+  "source_sha256": {
+    "applications.py": "2f1af7fbfa669be5a257fda11300e913973e061815bf0a1209d5f28fc65c477d",
+    "career_memory.py": "fcb252bedcd14c343467b976a18a459637c6c9db1fff78f19c87830ec46ff302"
+  },
+  "panel_sha256": "18ddaa006089a4e479716effdfd2686506eb431ceafbf52779760f148ca41010",
+  "inputs_sha256": "71c5cec9e7b1fea1ae9d64e0c9db416a70b8787f9f027e5be4504c353713d08b",
+  "gold_sha256": "ea993e8dc2925f45cad3a325a19b8720aa7c9cf39213a1e9a3e445e066a41ac0",
+  "benchmark_sha256": "f0e74e8fc8e0acda3c90cbc996d6a492d566d030d235262fedf68e92789aef39",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "sqlite": "3.54.1",
+  "measured_seconds": 0.1712,
+  "peak_process_rss_bytes": 43614208,
+  "model_calls": 0,
+  "private_user_documents": 0,
+  "independent_team_cases": 0
+}

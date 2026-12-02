@@ -1,0 +1,246 @@
+{
+  "panel_sha256": "eaa76419c68fd63dce664308fb6252ae40e432f9724748c8f45381da8bc01e67",
+  "source_commit": "11160782126cdbe2446927a793a9f4df5070458e",
+  "source_tree": "development_worktree",
+  "reader_sha256": {
+    "extraction.py": "bf901da6da764213fc4d4f59ca159bbcc84130e9fd33bc9e8890f853d4213ffd",
+    "office_rows.py": "00ed8bfaa04aeb24b5fefc94e5fa6e405a1bfcbb5d677b76879097951c9e8dfc"
+  },
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "elapsed_ms": 16.04,
+  "peak_rss_native": 41549824,
+  "cases": {
+    "html_plain": {
+      "input_sha256": "1c104e21c80d399ff4ebd4ce1226ff049e8a5e0844ae6f778059a219ddff8657",
+      "observed": [
+        [
+          "R1C1",
+          "R1C2"
+        ]
+      ],
+      "expected": [
+        [
+          "R1C1",
+          "R1C2"
+        ]
+      ],
+      "correct": true
+    },
+    "html_row_and_col_span": {
+      "input_sha256": "d17122a5ae53210b5b24ac9fee7aed644838cb1d6fd9879b644991e17e85cb5a",
+      "observed": [
+        [
+          "R1C1",
+          "R1C2",
+          "R1C4"
+        ],
+        [
+          "R2C2",
+          "R2C3",
+          "R2C4"
+        ]
+      ],
+      "expected": [
+        [
+          "R1C1",
+          "R1C2",
+          "R1C4"
+        ],
+        [
+          "R2C2",
+          "R2C3",
+          "R2C4"
+        ]
+      ],
+      "correct": true
+    },
+    "html_group_end": {
+      "input_sha256": "561fe9b586bb55a350e25a83278cc514ce0e7b27227a12aa0e0336c7555de5fa",
+      "observed": [
+        [
+          "R1C1",
+          "R1C2"
+        ],
+        [
+          "R2C2"
+        ],
+        [
+          "R3C1",
+          "R3C2"
+        ]
+      ],
+      "expected": [
+        [
+          "R1C1",
+          "R1C2"
+        ],
+        [
+          "R2C2"
+        ],
+        [
+          "R3C1",
+          "R3C2"
+        ]
+      ],
+      "correct": true
+    },
+    "html_ambiguous_overlap": {
+      "input_sha256": "3480f05f9db6f1d8003e7e11029c17c7631b7c602e6ad57770dabd006be7cfcf",
+      "observed": [
+        [
+          "row 1 source cell 1",
+          "row 1 source cell 2"
+        ],
+        [
+          "row 2 source cell 1"
+        ]
+      ],
+      "expected": [
+        [
+          "row 1 source cell 1",
+          "row 1 source cell 2"
+        ],
+        [
+          "row 2 source cell 1"
+        ]
+      ],
+      "correct": true
+    },
+    "html_invalid_span": {
+      "input_sha256": "662f5d4109d38753a1a5115113ded0909530e6cf16eaab6466f40a14f2ab4289",
+      "observed": [
+        [
+          "row 1 source cell 1",
+          "row 1 source cell 2"
+        ]
+      ],
+      "expected": [
+        [
+          "row 1 source cell 1",
+          "row 1 source cell 2"
+        ]
+      ],
+      "correct": true
+    },
+    "docx_grid_before_and_span": {
+      "input_sha256": "4b4470763103eb734dae1d614cdcbcbbcf4345f0b47ff5b9ce398bd276299b73",
+      "observed": [
+        [
+          "R1C3",
+          "R1C6"
+        ]
+      ],
+      "expected": [
+        [
+          "R1C3",
+          "R1C6"
+        ]
+      ],
+      "correct": true
+    },
+    "docx_malformed_width": {
+      "input_sha256": "c17197911691fc7403e57c36a0cd8ba1928f37d0ce9dd877aec9555e6c2509bb",
+      "observed": [
+        [
+          "R1C1",
+          "row 1 source cell 2"
+        ]
+      ],
+      "expected": [
+        [
+          "R1C1",
+          "row 1 source cell 2"
+        ]
+      ],
+      "correct": true
+    }
+  },
+  "public_transfer": {
+    "source": "https://www.w3.org/WAI/tutorials/tables/irregular/",
+    "snippet_caption": "Poster availability",
+    "markup_token_sha256": "f57e8ff7efd626bb87607fd791f0e58614cbb24f1899bec4104c2a4351c33c10",
+    "observed": [
+      [
+        "R1C1",
+        "R1C2",
+        "R1C3"
+      ],
+      [
+        "R2C1",
+        "R2C2",
+        "R2C3",
+        "R2C4",
+        "R2C5"
+      ],
+      [
+        "R3C2",
+        "R3C3",
+        "R3C4",
+        "R3C5"
+      ],
+      [
+        "R4C2",
+        "R4C3",
+        "R4C4",
+        "R4C5"
+      ],
+      [
+        "R5C1",
+        "R5C2",
+        "R5C3",
+        "R5C4",
+        "R5C5"
+      ],
+      [
+        "R6C2",
+        "R6C3",
+        "R6C4",
+        "R6C5"
+      ]
+    ],
+    "expected": [
+      [
+        "R1C1",
+        "R1C2",
+        "R1C3"
+      ],
+      [
+        "R2C1",
+        "R2C2",
+        "R2C3",
+        "R2C4",
+        "R2C5"
+      ],
+      [
+        "R3C2",
+        "R3C3",
+        "R3C4",
+        "R3C5"
+      ],
+      [
+        "R4C2",
+        "R4C3",
+        "R4C4",
+        "R4C5"
+      ],
+      [
+        "R5C1",
+        "R5C2",
+        "R5C3",
+        "R5C4",
+        "R5C5"
+      ],
+      [
+        "R6C2",
+        "R6C3",
+        "R6C4",
+        "R6C5"
+      ]
+    ],
+    "correct_source_cells": 25,
+    "total_source_cells": 25
+  },
+  "whole_table_exact": 7,
+  "total": 7
+}

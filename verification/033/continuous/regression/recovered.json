@@ -1,0 +1,57 @@
+{
+  "product_commit": "508712a850cac4bc19e15c1b192da5866d179a59",
+  "version": "0.3.3",
+  "algorithm_src_tree": "b349502a967481712631eb9f069e632b50fd29d7",
+  "inputs_sha256": "25c83277dcb38efe2d1ba14b3f0989f6bcfb39aa43bc94cc9d2fb4981ee37584",
+  "harness_sha256": "600d899b110b20a06e4a660e3e1f9ff57631d30067af61eceef5eacc3e273311",
+  "model_mode": "none",
+  "settings": {
+    "probe": "pypdf@7.2.0",
+    "monitor": "fixture",
+    "advisories_sha256": "467e6d7d08982cbe33bae5b998b445989c062e0b6eac3872ddfdd7e2cc330ed0"
+  },
+  "environment": [
+    "Darwin",
+    "27.2.0",
+    "arm64",
+    "3.14.7"
+  ],
+  "elapsed_seconds": 3.688167042011628,
+  "peak_parent_rss_bytes": 56901632,
+  "api_calls": 0,
+  "api_cost": 0,
+  "cases": {
+    "same-review": {
+      "status": "observed",
+      "value": 0
+    },
+    "new-review": {
+      "status": "observed",
+      "value": 1
+    },
+    "blocked": {
+      "status": "observed",
+      "value": "DISABLED"
+    },
+    "withdrawn": {
+      "status": "observed",
+      "value": "DISABLED"
+    },
+    "public-responses": {
+      "status": "observed",
+      "value": 7
+    },
+    "private-block": {
+      "status": "observed",
+      "value": "UNKNOWN_OPERATION"
+    },
+    "official-builder": {
+      "status": "not_run",
+      "reason": "external_builder"
+    },
+    "team-20": {
+      "status": "not_run",
+      "reason": "custodian"
+    }
+  }
+}

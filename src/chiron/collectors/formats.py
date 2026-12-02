@@ -1,5 +1,6 @@
 """Bounded parsers and candidate configurations for public listing formats."""
 
+import io
 import json
 import re
 from dataclasses import asdict, dataclass
@@ -168,13 +169,29 @@ def _json_listing(page, config, hosts):
     )
 
 
-def _xml(page):
+def _started_feed(html):
+    # Confirm a feed root before attributing broken markup to RSS/Atom. A login page
+    # or an HTML error returned at a feed endpoint is not evidence about an XML feed.
+    try:
+        with io.StringIO(html) as stream:
+            _, root = next(ElementTree.iterparse(stream, events=("start",)))
+    except (ElementTree.ParseError, ValueError, RecursionError, StopIteration):
+        return False
+    return root.tag.rpartition("}")[2] == "rss" or root.tag == "{http://www.w3.org/2005/Atom}feed"
+
+
+def _xml(page, *, feed_listing=False):
     if re.search(r"<!\s*(?:ENTITY|DOCTYPE)", page.html, re.I):
         raise ChironError("INVALID_RESPONSE", "External declarations are not accepted")
     try:
         return ElementTree.fromstring(page.html)
     except (ElementTree.ParseError, ValueError, RecursionError) as exc:
-        raise ChironError("INVALID_RESPONSE", "Unrecognized feed document") from exc
+        cause = None
+        if feed_listing and isinstance(exc, ElementTree.ParseError) and _started_feed(page.html):
+            cause = "FEED_PARSE_FAILED"
+        raise ChironError(
+            "INVALID_RESPONSE", "Unrecognized feed document", diagnostic_cause=cause
+        ) from exc
 
 
 def _elements(node, name):
@@ -182,7 +199,7 @@ def _elements(node, name):
 
 
 def _feed_listing(page, hosts):
-    root = _xml(page)
+    root = _xml(page, feed_listing=True)
     kind = root.tag.rpartition("}")[2]
     if kind == "rss":
         channels = _elements(root, "channel")

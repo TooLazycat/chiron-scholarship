@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-02T05:13:28.854551+00:00",
+  "repo": "jhchoi0309/Project-CHIRON",
+  "provider": "authenticated GitHub connector",
+  "remote_main": "966489024e0f5d098838cb825de0829ece8d6045",
+  "main_pr": {
+    "url": "https://github.com/jhchoi0309/Project-CHIRON/pull/15",
+    "number": 15,
+    "merged_at": "2026-12-02T02:17:06Z",
+    "base_sha": "a757a39939b2723dfed450c0e58ace11b700276d",
+    "head_sha": "eed451115ac43794a4ffc6944dd46ed4b1a183fc"
+  },
+  "open_pr_count": 0,
+  "main_statuses": [],
+  "workflow_changes_to_recovery": 0,
+  "main_pr_default_action_trigger": false,
+  "effective_repository_branch_protection": "not queried",
+  "local_dag": {
+    "7a23d3e95772a2e22136f342083484d20dd66a17": {
+      "ahead": 3,
+      "behind": 0
+    },
+    "951d887eadee9b90a6a8ff8401e2c6f641de1a65": {
+      "ahead": 4,
+      "behind": 0
+    },
+    "4a309ec02f716b93a61a86dbe97a0361c30fe9fb": {
+      "ahead": 12,
+      "behind": 0
+    }
+  },
+  "provider_full_sha_lookup_http": {
+    "7a23d3e95772a2e22136f342083484d20dd66a17": 422,
+    "951d887eadee9b90a6a8ff8401e2c6f641de1a65": 422,
+    "4a309ec02f716b93a61a86dbe97a0361c30fe9fb": 422
+  },
+  "native_git_ls_remote": {
+    "status": "failed",
+    "reason": "Could not resolve host: github.com",
+    "attempts": 1
+  },
+  "remote_write_actions": 0
+}

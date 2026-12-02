@@ -1,0 +1,19 @@
+{
+  "reported_controls": {
+    "projects": [{"title":"수질","project":"수질","role":"현장 담당 역할 및 성과 기록","action":"탁도를 기록했습니다."}],
+    "forms": [
+      {"prompts":["본인이 맡았던 역할을 설명하세요.","본인의 역할과 성과를 말씀해 주세요."],"acceptable":[["수질"],["수질"]],"distinct":1},
+      {"prompts":["본인이 수행한 업무와 역할을 알려주세요.","어떤 역할을 맡았나요?"],"acceptable":[["수질"],["수질"]],"distinct":1}
+    ]
+  },
+  "additional_controls": {
+    "projects": [{"title":"음향","project":"음향","role":"팀 담당 역할","task":"장비 과제","action":"레벨을 점검했습니다.","individual_result":"분석 성과 기록"}],
+    "forms": [
+      {"prompts":["어떤 과제를 맡으셨나요?","팀에서 맡았던 역할을 소개하세요."],"acceptable":[["음향"],["음향"]],"distinct":1},
+      {"prompts":["조직에서 맡은 역할이 무엇이었나요?","본인의 업무 성과를 소개하세요."],"acceptable":[["음향"],["음향"]],"distinct":1},
+      {"prompts":["기상에 관한 역할을 소개하세요.","음향에 관한 역할을 소개하세요."],"acceptable":[[],["음향"]],"distinct":1},
+      {"prompts":["점토와 관련된 성과를 설명하세요.","음향과 관련된 성과를 설명하세요."],"acceptable":[[],["음향"]],"distinct":1},
+      {"prompts":["제본에서 맡은 역할을 설명하세요.","음향에서 맡은 역할을 설명하세요."],"acceptable":[[],["음향"]],"distinct":1}
+    ]
+  }
+}

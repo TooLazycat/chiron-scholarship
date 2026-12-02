@@ -132,6 +132,46 @@ class CareerQuestionEvidenceTests(WorkspaceTest):
         )
         self.assertEqual(foreign["experience_links"], [])
 
+    def test_role_word_alone_cannot_ground_a_different_project(self):
+        exp = self.mem.put_experience(
+            self.owner,
+            {
+                "title": "수질",
+                "role": "현장 담당 역할",
+                "action": "탁도를 기록했습니다.",
+                "status": "user_confirmed",
+            },
+        )
+        for topic, expected in (("항해", set()), ("수질", {exp["id"]})):
+            with self.subTest(topic=topic):
+                question = {"prompt": f"{topic}에서 맡은 역할을 설명하세요."}
+                context = self.chiron.application_context(self.owner, self.key, question=question)
+                proposal = self.chiron.prepare(self.owner, self.key, question=question)
+                self.assertEqual({fact["experience_id"] for fact in context["facts"]}, expected)
+                self.assertEqual({claim["experience_id"] for claim in proposal["claims"]}, expected)
+
+    def test_general_role_questions_keep_confirmed_evidence(self):
+        exp = self.mem.put_experience(
+            self.owner,
+            {
+                "title": "음향",
+                "role": "담당 역할",
+                "action": "트랙을 확인했습니다.",
+                "status": "user_confirmed",
+            },
+        )
+        for prompt in (
+            "본인이 맡았던 역할을 설명하세요.",
+            "어떤 역할을 맡았나요?",
+            "조직에서 맡았던 역할을 소개하세요.",
+            "음향에 관한 역할을 소개하세요.",
+        ):
+            with self.subTest(prompt=prompt):
+                result = self.chiron.prepare(self.owner, self.key, question={"prompt": prompt})
+                self.assertEqual(
+                    {claim["experience_id"] for claim in result["claims"]}, {exp["id"]}
+                )
+
     def test_contradictory_quantity_points_to_source_and_never_saves(self):
         review = self.chiron.review_application(
             self.owner, self.key, "파형 120개를 확인했습니다.", question_id="study", save=True

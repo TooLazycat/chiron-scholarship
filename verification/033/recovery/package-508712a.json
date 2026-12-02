@@ -1,0 +1,157 @@
+{
+  "schema": "chiron.033.installed-upgrade/1",
+  "observed_at": "2026-12-02T05:14:44.978668+00:00",
+  "input_kind": "git-commit",
+  "git_commit": "508712a850cac4bc19e15c1b192da5866d179a59",
+  "git_tree": "784190d3610f2022f61c0b3bd6ee1f030156ea23",
+  "version": "0.3.3",
+  "python": "3.14.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "build": {
+    "project_chiron-0.3.3-py3-none-any.whl": {
+      "sha256": "b73be44cdb9b6988e2a79ae290c1f16a67d66ce0ffe6b07accb6d85661162e4f",
+      "bytes": 333900
+    },
+    "project-chiron-v0.3.3.zip": {
+      "sha256": "8408948be1562510e423572c0463ede6ea97667b6e2c88cc8c55c048f54ce341",
+      "bytes": 9672450
+    }
+  },
+  "zip_verified_members": 168,
+  "offline_target": "macos-arm64-cp314",
+  "installed_from_wheel": true,
+  "pip_check": true,
+  "archived_wheel_identical": true,
+  "fresh_public_records": 1,
+  "builder_operations_called": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "source_id": "fixture:install",
+  "fixture_id": "669fafaa5c4fb9ec6c811486dc0662d3",
+  "public_upgrade": {
+    "baseline": "v0.3.1",
+    "before": {
+      "version": 7,
+      "comparison_column": false
+    },
+    "after": {
+      "version": 10,
+      "comparison_column": true
+    },
+    "full_item_identical": true
+  },
+  "registry_sha256": "7610162ade4da27eb579ec05aa66048b53fad965b91a606a001755b787d75745",
+  "pdf_evaluation": {
+    "installed_version": "7.2.0",
+    "total": 2,
+    "baseline_passed": 1,
+    "candidate_passed": 2,
+    "status": "IMPROVED_ON_SAMPLE"
+  },
+  "external_release_created": false,
+  "public_only_gate_created_private_db": false,
+  "stable_upgrade": {
+    "baseline_product_commit": "7a23d3e95772a2e22136f342083484d20dd66a17",
+    "baseline_wheel_sha256": "15c227abb5e0b45093f13596dd3094bbe8583c389197286214ce5786fe027361",
+    "previous_public_schema": 9,
+    "new_public_schema": 10,
+    "unchanged_previous_public_tables": [
+      "active_rules",
+      "collection_attempts",
+      "collection_checkpoints",
+      "collection_host_limits",
+      "collection_jobs",
+      "collection_repairs",
+      "collection_schedule_hosts",
+      "collection_schedules",
+      "eligibility_supplements",
+      "observation_versions",
+      "observations",
+      "opportunities",
+      "rule_events",
+      "rule_source_scopes",
+      "rules",
+      "scans",
+      "skill_monitor_runs",
+      "skill_observed_needs",
+      "skill_reviews",
+      "skill_scan_queue",
+      "sources",
+      "university_candidates"
+    ],
+    "public_tables_added_empty": [
+      "skill_advisory_reviews"
+    ],
+    "private_schema": 3,
+    "unchanged_private_tables": [
+      "accounts",
+      "applications",
+      "career_documents",
+      "draft_experiences",
+      "drafts",
+      "events",
+      "experiences",
+      "local_client_grants",
+      "profiles",
+      "work_states"
+    ],
+    "approved_draft_preserved": true,
+    "owner_profile_and_experience_read": true,
+    "sqlite_integrity_and_foreign_keys": true,
+    "public_and_private_rows_equal_after_builder_rehearsal": true
+  },
+  "installed_builder_preflight": {
+    "contract": "chiron.public/v1",
+    "version": "0.3.3",
+    "protocol": "2025-11-25",
+    "transport": "local MCP stdio",
+    "schema_sha256": "d1a28546a9999bcab4612c323166d1009fc170230059deff9a06c1b1703e8c43",
+    "matching_operations": [
+      "get_coverage",
+      "get_opportunity",
+      "get_opportunity_evidence",
+      "get_opportunity_history",
+      "get_source_status",
+      "list_sources",
+      "search_opportunities"
+    ],
+    "rejected_calls": [
+      {
+        "operation": "list_sources",
+        "argument_keys": [
+          "limit"
+        ]
+      },
+      {
+        "operation": "list_sources",
+        "argument_keys": [
+          "unexpected"
+        ]
+      },
+      {
+        "operation": "get_profile",
+        "argument_keys": []
+      }
+    ],
+    "evidence_notice_id": "0bcf4a8dd11b8845b48fb037f33b1f0a",
+    "organizer_builder": "NOT_TESTED",
+    "synthetic_notices": 5,
+    "public_db_unchanged": true
+  },
+  "second_build_equal": {
+    "project_chiron-0.3.3-py3-none-any.whl": {
+      "bytes": 333900,
+      "sha256": "b73be44cdb9b6988e2a79ae290c1f16a67d66ce0ffe6b07accb6d85661162e4f"
+    },
+    "project-chiron-v0.3.3.zip": {
+      "bytes": 9672450,
+      "sha256": "8408948be1562510e423572c0463ede6ea97667b6e2c88cc8c55c048f54ce341"
+    }
+  }
+}

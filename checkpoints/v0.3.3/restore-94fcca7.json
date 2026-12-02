@@ -1,0 +1,19 @@
+{
+  "bundle": "CHIRON-v0.3.3-94fcca7.bundle",
+  "bytes": 5550311,
+  "sha256": "9ab4d423461ccaa47644cd75ea2cd21f1ae88f5363d349d1d885dcb582d8ab98",
+  "restored_head": "94fcca789d37ebda9beafd3ee3572196a7b6e0e5",
+  "restored_tree": "ba5ad2c31a5d4e58ca8aecd5964a6e680a4100b9",
+  "branch": "develop/033-recovery-advancement",
+  "full_history": true,
+  "fsck_strict": true,
+  "verified_ancestor_chain": [
+    "7a23d3e95772a2e22136f342083484d20dd66a17",
+    "951d887eadee9b90a6a8ff8401e2c6f641de1a65",
+    "4a309ec02f716b93a61a86dbe97a0361c30fe9fb",
+    "508712a850cac4bc19e15c1b192da5866d179a59",
+    "e30de5397edc4e880916cae0d1213fd9db4a34a2",
+    "0310085be67a79b9ad12f5ee35769deb0dbc967e",
+    "94fcca789d37ebda9beafd3ee3572196a7b6e0e5"
+  ]
+}

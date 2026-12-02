@@ -1,0 +1,92 @@
+{
+  "schema": "chiron.paired-evaluation/1",
+  "inputs_sha256": "50cfdbbfeab2319fc7aaaf1a28848935315668650fb6ab4305b7d7df2915d6a0",
+  "gold_sha256": "2781e625f4e2cf93ca5c184cb538f611e8a33937c69a71f739673b450b51b825",
+  "runs": [
+    {
+      "product_commit": "7a23d3e95772a2e22136f342083484d20dd66a17",
+      "version": "0.3.2",
+      "algorithm_src_tree": "9da246620377439c6a636e075186e5965a21d796",
+      "inputs_sha256": "50cfdbbfeab2319fc7aaaf1a28848935315668650fb6ab4305b7d7df2915d6a0",
+      "harness_sha256": "3b8dac49fb93e2a930a939ab144b0eb2f48eaf317e70d78dd54a9e5dcf5216ba",
+      "model_mode": "none",
+      "settings": {
+        "probe": "pypdf@7.2.0",
+        "monitor": "fixture",
+        "advisories_sha256": "467e6d7d08982cbe33bae5b998b445989c062e0b6eac3872ddfdd7e2cc330ed0"
+      },
+      "environment": [
+        "Darwin",
+        "27.2.0",
+        "arm64",
+        "3.14.7"
+      ],
+      "elapsed_seconds": 2.825404665985843,
+      "peak_parent_rss_bytes": 56393728,
+      "api_calls": 0,
+      "api_cost": 0
+    },
+    {
+      "product_commit": "3d023aeee0e417c91ce6e380221fb39b6e249efb",
+      "version": "0.3.3",
+      "algorithm_src_tree": "092e7504889237daaabf633f14a7cb6d93d64a1f",
+      "inputs_sha256": "50cfdbbfeab2319fc7aaaf1a28848935315668650fb6ab4305b7d7df2915d6a0",
+      "harness_sha256": "3b8dac49fb93e2a930a939ab144b0eb2f48eaf317e70d78dd54a9e5dcf5216ba",
+      "model_mode": "none",
+      "settings": {
+        "probe": "pypdf@7.2.0",
+        "monitor": "fixture",
+        "advisories_sha256": "467e6d7d08982cbe33bae5b998b445989c062e0b6eac3872ddfdd7e2cc330ed0"
+      },
+      "environment": [
+        "Darwin",
+        "27.2.0",
+        "arm64",
+        "3.14.7"
+      ],
+      "elapsed_seconds": 4.066698374983389,
+      "peak_parent_rss_bytes": 48791552,
+      "api_calls": 0,
+      "api_cost": 0
+    }
+  ],
+  "run_sha256": [
+    "92f469957d76d3485bbc390c246184edd9ee8f9706aefe90121ee7f4b025b364",
+    "6ffaaaee5f23cd5292dd2ad27dbd53bb266680de49cf074c2f3294d6b68c7f31"
+  ],
+  "changes": {
+    "fixed": [
+      "new-review",
+      "blocked",
+      "withdrawn",
+      "public-responses"
+    ],
+    "regressed": [],
+    "both_correct": [
+      "same-review",
+      "private-block"
+    ],
+    "both_wrong": [],
+    "not_compared": [
+      "official-builder",
+      "team-20"
+    ]
+  },
+  "by_scope": {
+    "synthetic_operator": {
+      "pairs": 4,
+      "before_correct": 1,
+      "after_correct": 4
+    },
+    "synthetic_builder": {
+      "pairs": 2,
+      "before_correct": 1,
+      "after_correct": 2
+    },
+    "external": {
+      "pairs": 0,
+      "before_correct": 0,
+      "after_correct": 0
+    }
+  }
+}

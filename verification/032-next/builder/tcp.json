@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "scope": "tcp_loopback",
+  "stage": "bind",
+  "errno": 1,
+  "checked_at": "2026-12-02T02:32:22.324176+00:00"
+}

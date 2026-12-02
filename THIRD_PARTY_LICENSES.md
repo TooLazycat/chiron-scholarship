@@ -1,5 +1,16 @@
 # 외부 구성 요소 및 권리
 
+## v0.3.3 연구 환경
+
+이번 개발로 추가 배포하는 제삼자 라이브러리 또는 모델 가중치는 없다. 실험에 사용한 패키지와 모델의 기존 라이선스, 검토한 버전 및 지문은 실험 기록에 연결했다. [실험별 출처](verification/033/README.md)
+
+## 0.3.2 선택 모델과 문서 파서 실험
+
+원본 BAAI BGE-M3와 Xenova ONNX 변환본의 모델 카드는 각각 MIT를 표시한다. 한국어 OCR은 Apache-2.0인 Tesseract.js 및 tessdata_fast를 썼다. 배포 키트에는 두 모델의 가중치가 들어가지 않는다. 학습 데이터 원문은 확보하거나 재배포하지 않았다. [원본 모델](https://huggingface.co/BAAI/bge-m3), [변환본](https://huggingface.co/Xenova/bge-m3), [OCR 엔진](https://github.com/naptha/tesseract.js), [한국어 모델 저장소](https://github.com/tesseract-ocr/tessdata_fast)
+
+pdfplumber(MIT)는 한국어 PDF의 표 구조를, pyhwp(AGPL-3.0-or-later)는 업스트림 HWP 표본의 레코드를 각각 격리 환경에서 읽었다. 두 파서와 HWP 원본 파일은 제품에 포함하지 않는다. [pdfplumber](https://github.com/jsvine/pdfplumber), [pyhwp](https://github.com/mete0r/pyhwp), [HWP 검증 기록](verification/032-next/documents/hwp5.json)
+
+
 ## 0.3.2rc1에서 검토한 후보
 
 연구에 사용한 외부 wheel, 사전, 브라우저, 모델 가중치 및 제3자 Agent Skill은 개발판에 동봉하지 않는다. 코드 라이선스와 모델 또는 사전의 이용 조건은 각각 후보별로 기록했다. 실험에 쓴 CHIRON 합성 PDF 두 개는 패키지에 포함한다. [후보별 라이선스와 공식 근거](verification/prebuilder-oss/catalog/candidates.json), [im-poet 검토 및 개인 자료 처리 범위](verification/prebuilder-oss/personal/README.md), [제품에 포함한 파일](scripts/public_distribution.py)

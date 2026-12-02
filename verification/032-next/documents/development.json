@@ -1,0 +1,128 @@
+{
+  "reviewed_nodes_sha256": "c8b8ae6910dd9c132d9d93cf4111be83ad4382781b1e44810e9c83846f3a8557",
+  "office_rows_sha256": "169578b495ffc9704bcb9518d6f81a220d8c6c38a6509f668c1e4be76331426a",
+  "hybrid": {
+    "source_sha256": "1d4dc3f6d7061e8f4634a4ab4d62a3bcf9ee6ad50b460197162014c4baa163fc",
+    "source_quote": "지원 자격 다음 중 하나 이상을 충족해야 합니다. 2~4학년 재학생 추가 지원 요건이나 제외 사항은 없습니다.",
+    "proposal": {
+      "operator": "any",
+      "conditions": [
+        {
+          "kind": "year_in",
+          "value": [
+            4
+          ]
+        },
+        {
+          "kind": "enrollment",
+          "value": "enrolled"
+        },
+        {
+          "kind": "year_in",
+          "value": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "valid_review": "CORROBORATED",
+    "valid_complete": true,
+    "wrong_reviews": {
+      "omitted_year": "CONFLICTING_EVIDENCE",
+      "extra_year": "CONFLICTING_EVIDENCE",
+      "missing_enrollment": "CONFLICTING_EVIDENCE",
+      "conjunction": "CONFLICTING_EVIDENCE"
+    },
+    "extra_restriction_complete": false,
+    "profiles": [
+      {
+        "year": 3,
+        "enrollment": "leave"
+      },
+      {
+        "year": 5,
+        "enrollment": "enrolled"
+      },
+      {
+        "year": 5,
+        "enrollment": "leave"
+      },
+      {
+        "enrollment": "leave"
+      },
+      {
+        "year": 5
+      }
+    ],
+    "decisions": [
+      "ELIGIBLE",
+      "ELIGIBLE",
+      "INELIGIBLE",
+      "NEEDS_VERIFICATION",
+      "NEEDS_VERIFICATION"
+    ],
+    "expected": [
+      "ELIGIBLE",
+      "ELIGIBLE",
+      "INELIGIBLE",
+      "NEEDS_VERIFICATION",
+      "NEEDS_VERIFICATION"
+    ]
+  },
+  "pdf": {
+    "reader": "pypdf-7.2.0",
+    "parse_ms": 509.22,
+    "same_page_track_requirement": [
+      true,
+      true
+    ],
+    "same_page_distinct_footnotes": [
+      true,
+      true
+    ],
+    "exact_cell_grids": [
+      false,
+      false
+    ]
+  },
+  "hwp": {
+    "sample-5017": "ATTACHMENT_UNSUPPORTED",
+    "footnote-endnote": "ATTACHMENT_UNSUPPORTED"
+  },
+  "hwpx": {
+    "source_sha256": "9081a489ba110cfa167743d24cf67ec7a186e6a9b2ff5e165ba3e07a1e635251",
+    "identity_confirmed": true,
+    "cell_text": [
+      [
+        "지원 자격",
+        "재학생"
+      ],
+      [
+        "유형 B"
+      ]
+    ],
+    "notes": [
+      {
+        "text": "휴학생 제외",
+        "locator": "Contents/section0.xml table 1 R1C2 footNote 1, block 2, chars 0:6",
+        "review": true
+      },
+      {
+        "text": "끝주",
+        "locator": "Contents/section0.xml table 2 R1C1 endNote 2, block 4, chars 0:2",
+        "review": true
+      },
+      {
+        "text": "다른 각주",
+        "locator": "Contents/section0.xml footNote 3, block 6, chars 0:5",
+        "review": true
+      }
+    ],
+    "requirements_complete": false
+  },
+  "pdf_sha256": "6fd7d1a16850d8c200394ab44ae103bb369ae52865b6a685db64cbb53225f253",
+  "python": "3.14.7",
+  "process_peak_rss_bytes": 40697856,
+  "child_peak_rss_bytes": 93175808
+}

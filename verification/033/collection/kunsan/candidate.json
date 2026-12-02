@@ -1,0 +1,44 @@
+{
+  "normal": {
+    "validated": true,
+    "training_rows": 6,
+    "holdout_rows": 6,
+    "holdout_exact": 6,
+    "holdout_new": 4,
+    "pages_parsed": 2,
+    "unique_records": 10,
+    "duplicate_occurrences": 2,
+    "published_ids_exact": true
+  },
+  "wrong_board": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "jump": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "wrong_label": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "different_filter": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "disabled_flag": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "repeated_page": {
+    "validated": false,
+    "reason": "HOLDOUT_MISMATCH"
+  },
+  "synthetic_reversal": {
+    "executed": true,
+    "candidate_activated": true,
+    "followup_state": "failed",
+    "next_action": "review_restored_rule",
+    "active_is_original": true
+  }
+}

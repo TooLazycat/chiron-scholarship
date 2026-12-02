@@ -1,0 +1,38 @@
+{
+  "contract": "chiron.public/v1",
+  "version": "0.3.3",
+  "protocol": "2025-11-25",
+  "transport": "local MCP stdio",
+  "schema_sha256": "d1a28546a9999bcab4612c323166d1009fc170230059deff9a06c1b1703e8c43",
+  "matching_operations": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "rejected_calls": [
+    {
+      "operation": "list_sources",
+      "argument_keys": [
+        "limit"
+      ]
+    },
+    {
+      "operation": "list_sources",
+      "argument_keys": [
+        "unexpected"
+      ]
+    },
+    {
+      "operation": "get_profile",
+      "argument_keys": []
+    }
+  ],
+  "evidence_notice_id": "0bcf4a8dd11b8845b48fb037f33b1f0a",
+  "organizer_builder": "NOT_TESTED",
+  "synthetic_notices": 5,
+  "public_db_unchanged": true
+}

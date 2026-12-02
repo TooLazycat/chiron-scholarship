@@ -207,8 +207,11 @@ class Chiron:
         ):
             raise ValueError("Select a specific scholarship group when using after_id")
         anchor = self.public.get(after_id) if after_id else None
+
         with self.public.recommendation_pool(
-            possibly_funding, field_presence=("funding_type", "support_purpose")
+            possibly_funding,
+            field_presence=("funding_type", "support_purpose"),
+            include_ids=compare_ids or (),
         ) as (items, total):
             result = compare_support(
                 items,

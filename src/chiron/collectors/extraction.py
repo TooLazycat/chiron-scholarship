@@ -14,7 +14,7 @@ from time import monotonic
 from urllib.parse import unquote, urljoin, urlsplit
 
 from ..completeness import rule_gaps
-from ..compositional_requirements import compose_requirements
+from ..compositional_requirements import NO_EXTRA_EXCEPTIONS, compose_requirements
 from ..core import (
     KST,
     ChironError,
@@ -37,7 +37,12 @@ from ..notice_semantics import (
     mandatory_rule,
     scoped_field,
 )
-from ..proposal_scope import WITNESS, capture_list_witness
+from ..proposal_scope import (
+    REVISION_WITNESS,
+    WITNESS,
+    capture_list_witness,
+    capture_revision_witness,
+)
 from .attachments import AttachmentDocument, DocumentLine
 from .connector_sections import numbered_sections
 from .document_structure import DocumentView, document_view
@@ -283,7 +288,9 @@ class _GridRow:
     table: int
     number: int
     start: int
+    group: int
     cells: list[TableCell] = dataclass_field(default_factory=list)
+    spans: list[tuple[int, int]] = dataclass_field(default_factory=list)
     end: int = 0
     nested: bool = False
 
@@ -301,8 +308,10 @@ class _Tag:
     board_heading: bool = False
     pending_title: str | None = None
     grid: int = 0
+    grid_group: int = 0
     grid_row: _GridRow | None = None
     span: str = ""
+    cell_size: tuple[int, int] = (1, 1)
     list_path: tuple[ListPosition, ...] = ()
     list_id: int = 0
     next_item: int = 1
@@ -314,6 +323,46 @@ class _Tag:
         return not self.skipped and (
             not self.in_form or (self.form_table is not None and self.form_table.confirmed)
         )
+
+
+def _span_size(attrs, key, minimum):
+    value = attrs.get(key, "1") or ""
+    if re.fullmatch(r"[0-9]{1,3}", value) and minimum <= int(value) <= 256:
+        return int(value)
+    return -1
+
+
+def _locate_html_cells(rows):
+    """Assign source grid columns across merges, keeping ambiguous tables in source order."""
+    if not any(cell.span for row in rows for cell in row.cells):
+        return
+    active = {}
+    previous_group = None
+    for row in rows:
+        if row.group != previous_group:
+            active.clear()
+            previous_group = row.group
+        col = 1
+        for i, (height, width) in enumerate(row.spans):
+            while active.get(col, 0) >= row.number:
+                col += 1
+            if (
+                height < 0
+                or width < 1
+                or col + width - 1 > 256
+                or any(active.get(c, 0) >= row.number for c in range(col, col + width))
+            ):
+                for source_row in rows:
+                    source_row.cells = [
+                        replace(cell, address=f"row {source_row.number} source cell {j}")
+                        for j, cell in enumerate(source_row.cells, 1)
+                    ]
+                return
+            row.cells[i] = replace(row.cells[i], address=f"R{row.number}C{col}")
+            if height != 1:
+                end = row.number + height - 1 if height else len(rows)
+                active.update(dict.fromkeys(range(col, col + width), end))
+            col += width
 
 
 def _norm(value):
@@ -548,16 +597,21 @@ class _Reader(HTMLParser):
                     parent.next_item = ordinal + 1
                     parent.list_children += 1
             node.grid, node.grid_row = parent.grid, parent.grid_row
+            node.grid_group = parent.grid_group
             if tag == "table" and not skipped:
                 self.grid_count += 1
                 node.grid, node.grid_row = self.grid_count, None
+                node.grid_group = 0
                 if parent.grid_row:
                     parent.grid_row.nested = True
+            elif tag in {"thead", "tbody", "tfoot"} and node.grid:
+                node.grid_group = self.elements
             elif tag == "tr" and node.grid and not skipped:
                 rows = self.grid_rows[node.grid]
-                node.grid_row = _GridRow(node.grid, len(rows) + 1, len(self.lines))
+                node.grid_row = _GridRow(node.grid, len(rows) + 1, len(self.lines), node.grid_group)
                 rows.append(node.grid_row)
             elif tag in {"th", "td"} and not skipped:
+                node.cell_size = (_span_size(attrs, "rowspan", 0), _span_size(attrs, "colspan", 1))
                 node.span = ",".join(
                     f"{k}={attrs[k]}"
                     for k in ("rowspan", "colspan")
@@ -605,6 +659,7 @@ class _Reader(HTMLParser):
         if node.name in {"th", "td"} and node.grid_row and node.visible():
             row = node.grid_row
             row.cells.append(TableCell(f"R{row.number}C{len(row.cells) + 1}", label, node.span))
+            row.spans.append(node.cell_size)
         if node.in_form and node.form_table is not None and not node.form_table.confirmed:
             self._form_title(node, index, label)
         elif node.heading and label and node.visible():
@@ -707,6 +762,7 @@ class _Reader(HTMLParser):
             data_rows = [r for r in rows if len(r.cells) > 1 or any(c.span for c in r.cells)]
             if not data_rows:
                 continue  # Many bulletin boards wrap the entire article in one layout cell.
+            _locate_html_cells(rows)
             located = []
             for row in rows:
                 if row.end <= row.start:
@@ -1089,6 +1145,7 @@ def _labelled(lines):
                 continue
         parts = [raw] if raw else []
         note = [current.text]
+        attendance = role in {"interview_at", "work_window"}
         multi = role in {
             "overlap_policy",
             "eligibility",
@@ -1098,7 +1155,18 @@ def _labelled(lines):
             "preferred_conditions",
             "documents",
         }
-        while i < len(lines) and (not parts or multi) and not _label(lines[i].text)[0]:
+        while (
+            i < len(lines) and (not parts or multi or attendance) and not _label(lines[i].text)[0]
+        ):
+            if (
+                attendance
+                and parts
+                and not re.match(
+                    r"^(?:[※*]|단[,，\s]|다만|시간대|시간은|일정은|선택|개별|변경|택일|추후)",
+                    lines[i].text,
+                )
+            ):
+                break
             if current.table or lines[i].table or lines[i].review:
                 break
             if application_section(lines[i].text) or common_section(lines[i].text) is not None:
@@ -1181,6 +1249,8 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 "opportunity_status",
                 "closure_reason",
                 "result_at",
+                "interview_statement",
+                "activity_statement",
                 "interview_starts_at",
                 "interview_ends_at",
                 "funding_type",
@@ -1279,6 +1349,11 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
             "activity_ends_at",
             "first_payday",
         }:
+            if role in {"interview_at", "work_window"}:
+                statement = (
+                    "interview_statement" if role == "interview_at" else "activity_statement"
+                )
+                add(statement, line.text)
             moments, is_range = _dates(raw, reference)
             if active_scope and role in {
                 "window",
@@ -1674,7 +1749,9 @@ def _review_cues(lines, url, sha):
                 field == "exception" and role in {"preferred_conditions", "exception_conditions"}
             ):
                 continue
-            if pattern.search(line.text):
+            if pattern.search(line.text) and not (
+                field == "exception" and NO_EXTRA_EXCEPTIONS.fullmatch(line.text)
+            ):
                 # Store only the public flag and location. Free prose may contain contact data.
                 result[key] = Evidence(
                     reason,
@@ -1886,7 +1963,7 @@ def extract_detail(
     fields = {
         k: v
         for k, v in fields.items()
-        if k not in {"requirements_declaration", "requirements_coverage", WITNESS}
+        if k not in {"requirements_declaration", "requirements_coverage", WITNESS, REVISION_WITNESS}
         and not k.startswith(("requirements_review_", "requirement_node_"))
         and v.method not in {"document-composed-rule", "document-requirement-heading"}
     }
@@ -1963,6 +2040,7 @@ def extract_detail(
                 updated = replace(updated, evidence=fields, requirements_complete=False)
             updated = compose_requirements(updated, view, exhaustive_count=_exhaustive_count)
             updated = capture_list_witness(updated, view)
+            updated = capture_revision_witness(updated, view)
     if unresolved_table:
         updated = replace(updated, requirements_complete=False)
         warnings = (*warnings, "DETAIL_TABLE_SCOPE_UNCONFIRMED")

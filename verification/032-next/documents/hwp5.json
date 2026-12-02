@@ -1,0 +1,83 @@
+{
+  "pyhwp_source_sha256": "85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328",
+  "pyhwp_commit": "1b9f3eb82c1e488e0c5259f16dfc679840596898",
+  "olefile_commit": "ae8e110e90965f2648052b29f1b3da2c39465001",
+  "olefile_version": "0.47",
+  "olefile_sha256": {
+    "__init__.py": "719e959251c94a8332354270e733ff8638781bf1ec6a9f921902a0b055692456",
+    "olefile.py": "17256b61ff3108dcc2ac3e6c6af8b61d359fa1c3ed647424be556331b892e93d",
+    "LICENSE.txt": "cf1498d5b834b3758a89d06d224a1502c54a28b3a852f46130b761deaa4890d1"
+  },
+  "six_version": "1.17.0",
+  "six_sha256": "c51c91f703d3d4b3696c923cb5fec213e05e75d9215393befac7f2fa6a3904df",
+  "fixture_sha256": {
+    "sample-5017.hwp": "ff3faae938610fcfbedc21c27c507ca0cc038b44872b65d10fcad0b55af67ba2",
+    "footnote-endnote.hwp": "4f580388ac5d320a4abe141d0886b7aff296a14a573c2ceac6dcc5fbda05b820"
+  },
+  "observed": {
+    "sample-5017.hwp": {
+      "version": [
+        5,
+        0,
+        1,
+        7
+      ],
+      "sections": [
+        0
+      ],
+      "section0_records": 128,
+      "model_counts": {
+        "TableBody": 3,
+        "TableCell": 9,
+        "FootNote": 0,
+        "EndNote": 0
+      },
+      "upstream_check": {
+        "section": 0,
+        "record": 32,
+        "type": "TableCell",
+        "fields": {
+          "col": 0,
+          "row": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "width": 20227,
+          "height": 282
+        },
+        "matches": true
+      },
+      "wall_ms": 6.85
+    },
+    "footnote-endnote.hwp": {
+      "version": [
+        5,
+        0,
+        1,
+        7
+      ],
+      "sections": [
+        0
+      ],
+      "section0_records": 44,
+      "model_counts": {
+        "TableBody": 0,
+        "TableCell": 0,
+        "FootNote": 2,
+        "EndNote": 2
+      },
+      "upstream_check": {
+        "section": 0,
+        "record": 6,
+        "type": "FootnoteShape",
+        "fields": {
+          "splitter_margin_top": 850,
+          "splitter_margin_bottom": 567
+        },
+        "matches": true
+      },
+      "wall_ms": 1.94
+    }
+  },
+  "python": "3.14.7",
+  "process_peak_rss_bytes": 37126144
+}

@@ -1,0 +1,34 @@
+{
+  "normal": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "wrong_board": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "jump": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "wrong_label": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "different_filter": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "disabled_flag": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "repeated_page": {
+    "validated": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  },
+  "synthetic_reversal": {
+    "executed": false,
+    "reason": "NEXT_PAGE_UNCONFIRMED"
+  }
+}

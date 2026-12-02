@@ -33,20 +33,35 @@ class DocumentLine:
     structure_issues: tuple[str, ...] = ()
 
 
-def _cell_text(node, nested):
-    if node.tag == "tbl":
+def _visible_text(node, nested=None):
+    if nested is not None and node.tag in {"tbl", "footNote", "endNote"}:
         nested.append(node)
     elif node.tag == "t":
         yield node.text or ""
     else:
         for child in node:
-            yield from _cell_text(child, nested)
+            yield from _visible_text(child, nested)
             if child.tag == "p":
                 yield " "
 
 
+def _word_grid_number(tag, default, minimum):
+    if tag is None:
+        return default
+    value = tag.get("val", "")
+    if re.fullmatch(r"[0-9]{1,5}", value) and int(value) >= minimum:
+        return int(value)
+    return None
+
+
 def word_lines(root, part, fail):
-    paragraph_count = table_count = 0
+    paragraph_count = table_count = note_count = 0
+
+    def note_line(note, anchor):
+        nonlocal note_count
+        note_count += 1
+        text = "".join(_visible_text(note))
+        return DocumentLine(f"{anchor} {note.tag} {note_count}", text, review=True)
 
     def table_rows(table):
         nonlocal table_count
@@ -56,9 +71,15 @@ def word_lines(root, part, fail):
         if caption is not None and caption.get("val"):
             yield DocumentLine(f"{name} caption", caption.get("val"), name, review=True)
         for r, row in enumerate(table.findall("tr"), 1):
-            cells, nested = [], []
+            cells, embedded = [], []
+            skipped = _word_grid_number(row.find("trPr/gridBefore"), 0, 0)
+            column = skipped + 1 if skipped is not None else None
             for c, cell in enumerate(row.findall("tc"), 1):
                 address = f"R{r}C{c}"
+                if part.startswith("word/"):
+                    address = f"row {r} source cell {c}" if column is None else f"R{r}C{column}"
+                    width = _word_grid_number(cell.find("tcPr/gridSpan"), 1, 1)
+                    column = column + width if column is not None and width is not None else None
                 addr = cell.find("cellAddr")
                 if addr is not None:
                     if not all(
@@ -79,22 +100,27 @@ def word_lines(root, part, fail):
                         if span.get(k, "1") != "1"
                     )
 
-                value = " ".join("".join(_cell_text(cell, nested)).split())
+                nested = []
+                value = " ".join("".join(_visible_text(cell, nested)).split())
+                embedded.extend((address, item) for item in nested)
                 cells.append(TableCell(address, value, ",".join(spans)))
             yield DocumentLine(
                 f"{name} row {r}",
                 " ".join(cell.text for cell in cells),
                 name,
                 tuple(cells),
-                bool(nested)
+                bool(embedded)
                 or row.find("./trPr/gridBefore") is not None
                 or any(
                     el.tag in {"footNote", "endNote", "footnoteReference", "endnoteReference"}
                     for el in row.iter()
                 ),
             )
-            for inner in nested:
-                yield from table_rows(inner)
+            for address, item in embedded:
+                if item.tag == "tbl":
+                    yield from table_rows(item)
+                else:
+                    yield note_line(item, f"{name} {address}")
 
     def walk(node, buf=None, locator="", *, heading=0, issues=()):
         nonlocal paragraph_count
@@ -108,8 +134,7 @@ def word_lines(root, part, fail):
                 yield from table_rows(node)
                 return
             if node.tag in {"footNote", "endNote"}:
-                text = " ".join(v.text for v in node.iter("t") if v.text)
-                yield DocumentLine(f"{part} {node.tag}", text, review=True)
+                yield note_line(node, locator or part)
                 return
             paragraph_count += 1
             locator, buf = f"{part} p{paragraph_count}", []

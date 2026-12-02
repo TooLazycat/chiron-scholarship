@@ -30,7 +30,7 @@ from .hybrid_extraction import (
 )
 from .infrastructure import Database
 from .notice_semantics import application_tracks, structured_evidence
-from .proposal_scope import METHOD, WITNESS
+from .proposal_scope import REVISION_WITNESS, WITNESS, WITNESS_FOR_METHOD
 
 LOG = logging.getLogger("chiron.opportunities")
 EVIDENCE_RANK = {
@@ -224,6 +224,21 @@ class OpportunityStore:
             ),
         )
         field_times = {field: scan.observed_at for field in current}
+        if old and current["title"].method == "legacy-unconfirmed-detail":
+            # rc1 could mark the heading of a different article as verified at this URL.
+            # Keep its historical version, but do not inherit its fields on a conflicting replay.
+            old_title = old["record"].get("evidence", {}).get("title", {})
+            if (
+                source.adapter in {"legacy-inha", "legacy-radar"}
+                and old_title.get("method") == source.adapter
+                and old_title.get("locator") == "detail title"
+                and old_title.get("value") != record.title
+                and not (
+                    source.adapter == "legacy-inha"
+                    and record.title.removesuffix(" 새글") == old_title.get("value")
+                )
+            ):
+                old = None
         if old:
             prior = Record.load(old["record"])
             official_dates = {
@@ -271,7 +286,7 @@ class OpportunityStore:
                 # A new official detail replaces the whole node set. Older snapshots
                 # remain in history; a stronger status on the old row is not transferable.
                 if refreshed_document and (
-                    field in {MARKER, WITNESS}
+                    field in {MARKER, WITNESS, REVISION_WITNESS}
                     or field.startswith(NODE_PREFIX)
                     or MARKER in current
                     and field.startswith("eligibility_excerpt_")
@@ -556,6 +571,7 @@ class OpportunityStore:
         *,
         evidence_fields=(),
         field_presence=(),
+        include_ids=(),
         after_id="",
         requested_source="",
         reselect=False,
@@ -613,7 +629,7 @@ class OpportunityStore:
             candidates = (
                 self._get(connection, key, fixture_view=not real_partition)
                 for key, records in groupby(rows, lambda row: row["opportunity_id"])
-                if relevant(records)
+                if key in include_ids or relevant(records)
             )
             yield candidates, total
 
@@ -801,9 +817,9 @@ class OpportunityStore:
             ).fetchone()
             if stored:
                 reviewed_row = json.loads(stored["evidence"])
-                if reviewed_row.get("method") == METHOD:
+                if witness := WITNESS_FOR_METHOD.get(reviewed_row.get("method")):
                     base = fields.get("eligibility", {})
-                    spans = fields.get(WITNESS, {}).get("value")
+                    spans = fields.get(witness, {}).get("value")
                     if not isinstance(spans, str) or reviewed_row.get("witness_sha256") != digest(
                         spans
                     ):

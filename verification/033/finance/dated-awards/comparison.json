@@ -1,0 +1,131 @@
+{
+  "base": "508712a850cac4bc19e15c1b192da5866d179a59",
+  "interpreter": "CPython 3.14.7, macOS arm64",
+  "product_file_sha256": "f9df2209ff9e11eb4c8785f1212f46bfbc16b413124a76e7bbec52c59926a190",
+  "panels_sha256": "b7acdd4932d552331857f302e7ddd1d13c65acac79cd8cd170d183c7e11f44ba",
+  "before": {
+    "greedy_conflict": {
+      "actual": [],
+      "matches": 0,
+      "expected_count": 3,
+      "exact": false
+    },
+    "same_purpose_and_touching": {
+      "actual": [],
+      "matches": 0,
+      "expected_count": 2,
+      "exact": false
+    },
+    "cash_evidence": {
+      "actual": [],
+      "matches": 0,
+      "expected_count": 1,
+      "exact": false
+    },
+    "application_limit_and_joint_ties": {
+      "actual": [],
+      "matches": 0,
+      "expected_count": 2,
+      "exact": false
+    }
+  },
+  "after": {
+    "greedy_conflict": {
+      "actual": [
+        [
+          5,
+          9,
+          [
+            "A"
+          ]
+        ],
+        [
+          7,
+          12,
+          [
+            "BC"
+          ]
+        ],
+        [
+          9,
+          20,
+          [
+            "BCD"
+          ]
+        ]
+      ],
+      "matches": 3,
+      "expected_count": 3,
+      "exact": true
+    },
+    "same_purpose_and_touching": {
+      "actual": [
+        [
+          5,
+          8,
+          [
+            "A",
+            "BC"
+          ]
+        ],
+        [
+          7,
+          9,
+          [
+            "D"
+          ]
+        ]
+      ],
+      "matches": 2,
+      "expected_count": 2,
+      "exact": true
+    },
+    "cash_evidence": {
+      "actual": [
+        [
+          8,
+          15,
+          [
+            "D"
+          ]
+        ]
+      ],
+      "matches": 1,
+      "expected_count": 1,
+      "exact": true
+    },
+    "application_limit_and_joint_ties": {
+      "actual": [
+        [
+          3,
+          7,
+          [
+            "A"
+          ]
+        ],
+        [
+          5,
+          7,
+          [
+            "A",
+            "BC",
+            "BD"
+          ]
+        ]
+      ],
+      "matches": 2,
+      "expected_count": 2,
+      "exact": true
+    }
+  },
+  "external_reference": {
+    "kernel": "Wolfram Language 15.0.1 Linux x86-64",
+    "constraints": "independently encoded binary restrictions, objective in units of 10,000 KRW",
+    "observations": 8,
+    "optimum_values_and_all_ties_equal": true,
+    "higher_objective_satisfiable": false,
+    "diagnostics_emitted": true,
+    "output": "reference-output.txt",
+    "product_dependency_added": false
+  }
+}

@@ -143,6 +143,15 @@ def compare_support(
     for opportunity in opportunities:
         item = assess_support(opportunity, profile, clock)
         if item["decision"] == "NOT_APPLICABLE":
+            if opportunity["id"] in requested and "internship" in opportunity["categories"]:
+                members[opportunity["id"]] = portfolio_member(
+                    opportunity,
+                    {
+                        "decision": eligibility(opportunity, profile)["decision"],
+                        "window": application_window(opportunity, clock),
+                        "financial": {"kind": "internship", "amount": None},
+                    },
+                )
             continue
         financial = item["financial"]
         if item["id"] in requested:

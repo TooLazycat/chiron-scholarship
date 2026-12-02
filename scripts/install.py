@@ -266,7 +266,9 @@ def _verify_stage(python, profile, data, *, probe=True):
     if profile != "core" and probe:
         doctor = json.loads(_chiron(python, data, ["doctor", "--json", "--probe"]).stdout)
         if doctor.get("ok") is not True or doctor.get("probe", {}).get("status") != "passed":
-            raise ValueError("The staged MCP runtime failed its public scholarship search and evidence check")
+            raise ValueError(
+                "The staged MCP runtime failed its public scholarship search and evidence check"
+            )
     return version
 
 
@@ -453,7 +455,9 @@ def _client(program, action, entry, prefix, data, *, preview=False):
         except ValueError:
             failure = {}
         code = failure.get("error") if isinstance(failure, dict) else None
-        safe_code = code if isinstance(code, str) and re.fullmatch("[A-Z_]{1,64}", code) else "CHECK_FAILED"
+        safe_code = (
+            code if isinstance(code, str) and re.fullmatch("[A-Z_]{1,64}", code) else "CHECK_FAILED"
+        )
         raise ValueError(f"{entry['client']} client {action} failed ({safe_code})")
     result = json.loads(process.stdout)
     if entry.get("config_path") and result["config_path"] != entry["config_path"]:
@@ -497,10 +501,7 @@ def _clients(args):
         {
             "client": value,
             "scope": args.scope,
-            "client_scope": {
-                k: os.environ.get(k)
-                for k in CLIENT_HOME_VARS
-            }
+            "client_scope": {k: os.environ.get(k) for k in CLIENT_HOME_VARS}
             if not args.client_home
             else {},
             "project_dir": str(args.project_dir.absolute()),

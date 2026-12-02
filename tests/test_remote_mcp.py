@@ -170,6 +170,16 @@ class RemoteProtocolTests(unittest.IsolatedAsyncioTestCase):
                     (await local.list_tools()).model_dump(),
                     (await remote.list_tools()).model_dump(),
                 )
+                from chiron.integrations.builder import BuilderAdapter
+
+                contract = BuilderAdapter(self.root).contract()
+                self.assertEqual(
+                    {row["name"]: row["input_schema"] for row in contract["operations"]},
+                    {tool.name: tool.inputSchema for tool in (await remote.list_tools()).tools},
+                )
+                for client in (local, remote):
+                    for invalid in ({"limit": "1"}, {"unexpected": True}):
+                        self.assertTrue((await client.call_tool("list_sources", invalid)).isError)
                 args = {"keyword": "장학", "limit": 1}
                 local_rows = (await local.call_tool("search_opportunities", args)).structuredContent
                 remote_rows = (

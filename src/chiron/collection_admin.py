@@ -31,6 +31,8 @@ COMMANDS = {
     "skill-discover",
     "skill-review",
     "skill-inspect",
+    "skill-advisory",
+    "skill-monitor",
 }
 
 
@@ -130,10 +132,34 @@ def add_commands(commands) -> None:
     jobs.add_argument("--limit", type=int, default=50)
     worker = commands.add_parser("worker")
     _input_options(worker)
+    worker.add_argument(
+        "--evaluate-skills",
+        action="store_true",
+        help="Process queued diagnostics and run up to two reviewed offline comparisons after this worker batch",
+    )
     worker.add_argument("--max-jobs", type=int, default=1)
     worker.add_argument(
         "--seconds", type=int, default=0, help="Poll for due jobs during this many seconds"
     )
+    monitor = commands.add_parser(
+        "skill-monitor", help="Evaluate reviewed candidates for recorded public scan failures"
+    )
+    monitor.add_argument("--registry", type=Path)
+    monitor.add_argument("--mode", choices=("live", "live_snapshot", "fixture"), default="live")
+    monitor.add_argument("--max-scans", type=int, default=64)
+    monitor.add_argument("--max-evaluations", type=int, default=2)
+    monitor.add_argument(
+        "--retry-incomplete",
+        action="store_true",
+        help="Retry an inconclusive probe in the same environment",
+    )
+    advisory = commands.add_parser(
+        "skill-advisory", help="Apply a reviewed PyPA report to a pinned probe"
+    )
+    advisory.add_argument("name")
+    advisory.add_argument("report", type=Path)
+    advisory.add_argument("--previous", help="Current advisory revision for this package")
+    advisory.add_argument("--registry", type=Path)
     for command in ("skill-discover", "skill-inspect", "skill-review"):
         item = commands.add_parser(command)
         item.add_argument("name")
@@ -352,6 +378,23 @@ def execute(store, options) -> dict:
         return _universities(store, options)
     if command.startswith("skill-"):
         path = options.registry or config_path("skill_registry.json")
+        if command == "skill-advisory":
+            from .skill_advisories import apply_report
+
+            return apply_report(
+                path, store.db, options.name, read_json(options.report), options.previous
+            )
+        if command == "skill-monitor":
+            from .skill_monitor import monitor_skills
+
+            return monitor_skills(
+                path,
+                store.db,
+                mode=options.mode,
+                max_scans=options.max_scans,
+                max_evaluations=options.max_evaluations,
+                retry_incomplete=options.retry_incomplete,
+            )
         if command == "skill-discover":
             return discover_skills(
                 path, options.name, github=options.github, evaluate=options.evaluate, db=store.db
@@ -385,4 +428,11 @@ def execute(store, options) -> dict:
             mode=options.mode,
             repair_policy=options.repair_policy,
         )
-    return _worker(jobs, options)
+    result = _worker(jobs, options)
+    if options.evaluate_skills:
+        from .skill_monitor import monitor_skills
+
+        result["skill_monitor"] = monitor_skills(
+            config_path("skill_registry.json"), store.db, mode=result["mode"]
+        )
+    return result

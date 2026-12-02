@@ -38,14 +38,27 @@ def verify(directory, direct):
         assert [d["value"] for d in deadlines if d["status"] == "VERIFIED"] == [
             "2026-12-03T08:00:00+00:00"
         ]
-        passes.append({
-            **{key: report[key] for key in (
-                "mode", "pages_parsed", "unique_records", "details_attempted", "details_parsed",
-                "details_unattempted", "requests", "request_count_kind", "field_states", "end_reason"
-            )},
-            "status": scan["status"],
-            "search_ids": sorted(item["id"] for item in items),
-        })
+        passes.append(
+            {
+                **{
+                    key: report[key]
+                    for key in (
+                        "mode",
+                        "pages_parsed",
+                        "unique_records",
+                        "details_attempted",
+                        "details_parsed",
+                        "details_unattempted",
+                        "requests",
+                        "request_count_kind",
+                        "field_states",
+                        "end_reason",
+                    )
+                },
+                "status": scan["status"],
+                "search_ids": sorted(item["id"] for item in items),
+            }
+        )
     assert passes[0] == passes[1]
     results = {
         "verified_at": datetime.now(UTC).isoformat(),
@@ -68,6 +81,10 @@ def verify(directory, direct):
 
 if __name__ == "__main__":
     options = argparse.ArgumentParser(description=__doc__)
-    options.add_argument("--direct", action="store_true", help="Also try the reviewed public HTTPS board")
+    options.add_argument(
+        "--direct", action="store_true", help="Also try the reviewed public HTTPS board"
+    )
     with TemporaryDirectory(prefix="chiron-collection-replay-") as database:
-        print(json.dumps(verify(database, options.parse_args().direct), ensure_ascii=False, indent=2))
+        print(
+            json.dumps(verify(database, options.parse_args().direct), ensure_ascii=False, indent=2)
+        )

@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "3d023aeee0e417c91ce6e380221fb39b6e249efb",
+  "candidate_commit": "5a8a5d10f507e3b7aa03b0b63a08b40d11e97d86",
+  "baseline_source_sha256": "a3fdb71df31cdcd144a9042e92b4c7596a33583ca8ca632175d82dda42c66855",
+  "candidate_source_sha256": "bfc00a06dbe1ff2ec005b3e336d9122315b6bb16220817292a3d8b4a34111987",
+  "input_sha256": "aff7dc57aa5c7850c2b5c625b14fd20ed51d285afd60e09189a79baf2c9f7b20",
+  "runner_sha256": "25420864ae15007a2461ad51f59eadf2cafbb0dfdf506c3ce2578b8b8af799ec",
+  "baseline_output_sha256": "c3810645a4c21c8c6186d0a766e5d9d3ee2dba526266053347dcaf9cdedaf67e",
+  "candidate_output_sha256": "eea2c45f16f42f3d70fce203934833a20d20d4073793049b4a02ebac767e12ac",
+  "candidate_resource_report": "        0.52 real         0.33 user         0.08 sys\ntime: sysctl kern.clockrate: Operation not permitted\n",
+  "peak_memory": "not measured: time -l could not read sysctl",
+  "input_mode": "archived connector HTML replay",
+  "transport_requests": 0,
+  "model_calls": 0,
+  "environment": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+}

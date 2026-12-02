@@ -252,6 +252,10 @@ def finish(c, store, job, source, result, at):
                     (at, source.id),
                 )
                 followup = "pending"
+                validation["activation_event"] = c.execute(
+                    "SELECT max(id) FROM rule_events WHERE source_id=? AND version=?",
+                    (source.id, version),
+                ).fetchone()[0]
             validation.update(
                 next_action="scheduled_recollection" if activate else "operator_activation",
                 unconfirmed="recollection",
@@ -266,26 +270,27 @@ def finish(c, store, job, source, result, at):
 def inspect_followup(c, job, scan, detail_urls):
     """Compare newly read fields before the public store merges in historical evidence."""
     pending = c.execute(
-        """SELECT json_extract(v.report,'$.holdout_url') FROM collection_repairs r JOIN rules v
+        """SELECT json_extract(v.report,'$.holdout_url') AS holdout_url, r.job_id
+           FROM collection_repairs r JOIN rules v
            ON (v.source_id,v.version)=(r.source_id,r.candidate_version)
            WHERE r.source_id=? AND r.mode=? AND r.candidate_version=? AND r.followup_state='pending'
-           LIMIT 1""",
+           ORDER BY r.original_event DESC LIMIT 1""",
         (job["source_id"], job["mode"], job["rule_version"]),
     ).fetchone()
     if not pending:
         return None
     stages = scan.stages or {}
-    target = digest(canonical_url(pending[0])) if pending[0] else None
+    target = digest(canonical_url(pending["holdout_url"])) if pending["holdout_url"] else None
     holdout = next(
         (page for page in stages.get("listing_pages", ())[1:] if page["url_sha256"] == target), None
     )
     checked = set(detail_urls)
     unconfirmed = {}
-    fields = {
-        "published_at": ("published_at",),
-        "deadline_at": ("deadline_at", "deadline_mode", "application_schedule"),
-        "eligibility": ("eligibility",),
-    }
+    field_groups = (
+        ("published_at",),
+        ("deadline_at", "deadline_mode", "application_schedule"),
+        ("eligibility",),
+    )
     for record in scan.records:
         if record.url not in checked:
             continue
@@ -299,19 +304,24 @@ def inspect_followup(c, job, scan, detail_urls):
         previous = json.loads(row[0])
         if previous.get("mode") != job["mode"]:
             continue
-        for name, alternatives in fields.items():
-            prior = previous["record"]["evidence"].get(name, {})
-            if (
-                prior.get("status") == EvidenceStatus.VERIFIED
-                and prior.get("method", "").startswith("detail-labelled-text")
-                and prior.get("url") == record.url
-                and not any(
-                    (value := record.evidence.get(field))
-                    and value.status == EvidenceStatus.VERIFIED
-                    for field in alternatives
-                )
+        old_fields = previous["record"]["evidence"]
+        for alternatives in field_groups:
+            if any(
+                (value := record.evidence.get(field)) and value.status == EvidenceStatus.VERIFIED
+                for field in alternatives
             ):
-                unconfirmed[name] = unconfirmed.get(name, 0) + 1
+                continue
+            # A rolling deadline can precede a fixed deadline or follow one. Report the
+            # previously witnessed form, once per notice, when all alternatives disappear.
+            for field in alternatives:
+                prior = old_fields.get(field, {})
+                if (
+                    prior.get("status") == EvidenceStatus.VERIFIED
+                    and prior.get("method", "").startswith("detail-labelled-text")
+                    and prior.get("url") == record.url
+                ):
+                    unconfirmed[field] = unconfirmed.get(field, 0) + 1
+                    break
     code = scan.failure_code
     if not code:
         if holdout is None:
@@ -323,6 +333,8 @@ def inspect_followup(c, job, scan, detail_urls):
         elif unconfirmed:
             code = "FOLLOWUP_FIELDS_UNCONFIRMED"
     return {
+        "repair_job_id": pending["job_id"],
+        "stage_failure_codes": sorted({problem["code"] for problem in stages.get("failures", ())}),
         "code": code,
         "holdout_reached": holdout is not None,
         "novel_holdout_rows": holdout["novel_records"] if holdout else None,
@@ -335,7 +347,43 @@ def inspect_followup(c, job, scan, detail_urls):
     }
 
 
-def followup(c, job, inspection, scan_id):
+def _restore_after_regression(c, store, job, inspection):
+    """Roll back only the automatic activation that authorized this probe."""
+    if (
+        inspection["code"] not in STRUCTURAL | {"FOLLOWUP_FIELDS_UNCONFIRMED"}
+        or set(inspection["stage_failure_codes"]) - STRUCTURAL
+    ):
+        return None
+    row = c.execute(
+        """SELECT r.original_version FROM collection_repairs r
+           JOIN collection_schedules s USING(source_id)
+           JOIN active_rules a ON a.source_id=r.source_id AND a.version=r.candidate_version
+           JOIN rule_events e ON e.id=json_extract(r.report,'$.activation_event')
+               AND e.source_id=r.source_id AND e.version=a.version AND e.state='ACTIVE'
+           WHERE r.job_id=? AND r.followup_state='pending' AND r.state='activated'
+               AND s.enabled=1 AND s.mode=r.mode AND s.repair_policy=r.policy
+               AND r.policy='activate_validated' AND e.id=?
+               AND e.id=(SELECT max(id) FROM rule_events WHERE source_id=r.source_id
+                         AND version IN (r.original_version,r.candidate_version))""",
+        (inspection["repair_job_id"], job["active_event"]),
+    ).fetchone()
+    if row is None:
+        return None
+    try:
+        store._switch_rule_in_transaction(c, job["source_id"], row[0], job["rule_version"])
+    except ChironError as exc:
+        if exc.code not in {
+            "RULE_UNVALIDATED",
+            "RULE_SCOPE_CHANGED",
+            "RULE_VALIDATION_MODE",
+            "VERSION_CONFLICT",
+        }:
+            raise
+        return None
+    return row[0]
+
+
+def followup(c, store, job, inspection, scan_id):
     """Record one terminal probe while preserving an in-progress transient retry."""
     if (
         inspection is None
@@ -344,19 +392,22 @@ def followup(c, job, inspection, scan_id):
     ):
         return
     success = inspection["code"] is None
+    action = "resume_schedule" if success else "operator_review"
+    restored = _restore_after_regression(c, store, job, inspection)
+    if restored is not None:
+        inspection["restored_version"] = restored
+        action = "review_restored_rule"
     c.execute(
         """UPDATE collection_repairs SET followup_state=?,followup_scan_id=?,
            report=json_set(report,'$.next_action',?,'$.unconfirmed',?,'$.followup',json(?)) WHERE
-           source_id=? AND mode=? AND candidate_version=? AND followup_state='pending'""",
+           job_id=? AND followup_state='pending'""",
         (
             "recollected" if success else "failed",
             scan_id,
-            "resume_schedule" if success else "operator_review",
+            action,
             "outside_observed_scope" if success else "recollection",
             json_text(inspection),
-            job["source_id"],
-            job["mode"],
-            job["rule_version"],
+            inspection["repair_job_id"],
         ),
     )
     if not success:

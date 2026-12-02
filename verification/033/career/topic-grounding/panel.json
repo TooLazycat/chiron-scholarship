@@ -1,0 +1,24 @@
+{
+  "development": {
+    "projects": [
+      {"title": "모래", "project": "수질", "role": "현장 담당 역할", "action": "탁도를 기록했습니다.", "individual_result": "측정표를 작성했습니다."},
+      {"title": "소리", "project": "음향", "role": "녹음 담당", "action": "레벨을 점검했습니다.", "team_result": "공동 성과 목록을 정리했습니다."}
+    ],
+    "forms": [
+      {"prompts": ["항해에서 맡은 역할을 설명하세요.", "수질에서 맡은 역할을 설명하세요."], "acceptable": [[], ["모래"]], "distinct": 1},
+      {"prompts": ["발효 성과를 소개하세요.", "음향 성과를 소개하세요."], "acceptable": [[], ["소리"]], "distinct": 1},
+      {"prompts": ["본인의 역할을 소개하세요.", "항공 담당 경험을 소개하세요."], "acceptable": [["모래", "소리"], []], "distinct": 1}
+    ]
+  },
+  "transfer": {
+    "projects": [
+      {"title": "문서", "project": "편집", "role": "교정 담당", "action": "원고를 교정했습니다.", "context": "교육 경험 공유회"},
+      {"title": "기록", "project": "회계", "role": "결산 담당", "action": "장부를 정리했습니다.", "task": "회계 과제 정리"}
+    ],
+    "forms": [
+      {"prompts": ["천문 경험을 소개하세요.", "편집 경험을 소개하세요."], "acceptable": [[], ["문서"]], "distinct": 1},
+      {"prompts": ["잠수 과제를 설명하세요.", "회계 과제를 설명하세요."], "acceptable": [[], ["기록"]], "distinct": 1},
+      {"prompts": ["재배 담당 사례를 소개하세요.", "편집 담당 사례를 소개하세요."], "acceptable": [[], ["문서"]], "distinct": 1}
+    ]
+  }
+}

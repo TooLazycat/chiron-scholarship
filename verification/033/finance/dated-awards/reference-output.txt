@@ -1,0 +1,9 @@
+LinearProgramming::lpsnf: -- Message text not found --
+LinearProgramming::lpsnf: -- Message text not found --
+LinearProgramming::lpsnf: -- Message text not found --
+General::stop: Further output of LinearProgramming::lpsnf will be suppressed during this calculation.
+General::stop: Further output of LinearProgramming::lpsnf will be suppressed during this calculation.
+General::stop: Further output of LinearProgramming::lpsnf will be suppressed during this calculation.
+General::messages: Messages were generated which may indicate errors.
+
+Out[1]= {"15.0.1 for Linux x86 (64-bit) (July 2, 2026)", {{{5, 9, {"A"}, False}, {7, 12, {"BC"}, False}, {9, 20, {"BCD"}, False}}, {{5, 8, {"A", "BC"}, False}, {7, 9, {"D"}, False}}, {{8, 15, {"D"}, False}}, {{3, 7, {"A"}, False}, {5, 7, {"A", "BC", "BD"}, False}}}}

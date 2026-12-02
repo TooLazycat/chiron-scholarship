@@ -111,6 +111,7 @@ def local_gate(base, head, ruff):
     run("git", "diff", "--check", base, head)
     scanned = scan_history(base, head)
     subprocess.run([ruff, "check", "."], cwd=ROOT, check=True)
+    subprocess.run([ruff, "format", "--check", "."], cwd=ROOT, check=True)
     docs = json.loads(run(sys.executable, "scripts/verify_docs.py", "--inventory"))
     require(docs["ok"], "Documentation validation failed")
     with tempfile.TemporaryDirectory(prefix="chiron-integration-") as tmp:

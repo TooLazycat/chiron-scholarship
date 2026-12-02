@@ -135,7 +135,12 @@ def run_collection(
             batch = _listing(page, config, hosts)
         except ChironError as exc:
             failures.append(
-                _diagnostic(exc.code, "listing", cursor, getattr(exc.__cause__, "code", None))
+                _diagnostic(
+                    exc.code,
+                    "listing",
+                    cursor,
+                    exc.diagnostic_cause or getattr(exc.__cause__, "code", None),
+                )
             )
             break
         parsed += 1
@@ -251,7 +256,10 @@ def run_collection(
                 except (ChironError, ValueError) as exc:
                     failures.append(
                         _diagnostic(
-                            getattr(exc, "code", "ATTACHMENT_FAILED"), "attachment", address
+                            getattr(exc, "code", "ATTACHMENT_FAILED"),
+                            "attachment",
+                            address,
+                            getattr(exc, "diagnostic_cause", None),
                         )
                     )
             records[key] = record

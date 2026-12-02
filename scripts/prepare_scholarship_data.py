@@ -120,7 +120,9 @@ def overlap_report(inventory, notices):
     """Compare only public references. The custodian keeps decisions and labels separately."""
     columns = {"id", "url", "title", "program_key", "source_text_sha256", "representation"}
     if not isinstance(inventory, list) or any(
-        not isinstance(row, dict) or row.keys() - columns or not {"id", "url", "title"} <= row.keys()
+        not isinstance(row, dict)
+        or row.keys() - columns
+        or not {"id", "url", "title"} <= row.keys()
         for row in inventory
     ):
         raise ValueError("Supply a public inventory array with id, url and title only or metadata")
@@ -148,8 +150,9 @@ def overlap_report(inventory, notices):
             if title and SequenceMatcher(None, title, title_key(notice["title"])).ratio() >= 0.85:
                 reasons.append("similar_title_review")
             if reasons:
-                matches.append({"inventory_id": row["id"], "development_id": notice["id"],
-                                "reasons": reasons})
+                matches.append(
+                    {"inventory_id": row["id"], "development_id": notice["id"], "reasons": reasons}
+                )
     return {"inventory_rows": len(inventory), "development_rows": len(notices), "matches": matches}
 
 
@@ -174,12 +177,19 @@ def import_official(data_dir, data):
         if proof:
             method = "reviewed-" + proof["method"].replace("_", "-")
             fingerprint = proof["source_text_sha256"]
-            stages = {**proof, "source_record_id": item["id"], "publisher": item["publisher"],
-                      "window_at_review": item["window_at_review"], "scope_note": item.get("scope_note"),
-                      "native_https": False}
+            stages = {
+                **proof,
+                "source_record_id": item["id"],
+                "publisher": item["publisher"],
+                "window_at_review": item["window_at_review"],
+                "scope_note": item.get("scope_note"),
+                "native_https": False,
+            }
         else:
             method = "reviewed-official-excerpt"
-            fingerprint = digest(json_text({key: value["quote"] for key, value in item["fields"].items()}))
+            fingerprint = digest(
+                json_text({key: value["quote"] for key, value in item["fields"].items()})
+            )
             stages = None
         evidence = {
             key: Evidence(
@@ -211,7 +221,8 @@ def import_official(data_dir, data):
             )
         )
     return {
-        "method": "reviewed_development_observations" if data["schema_version"] == 2
+        "method": "reviewed_development_observations"
+        if data["schema_version"] == 2
         else "reviewed_official_web_excerpt",
         "native_https": False,
         "records": len(scans),
@@ -227,23 +238,29 @@ def main():
     catalog.add_argument("--limit", type=int, choices=range(1, 101), default=10)
     official = commands.add_parser("official")
     official.add_argument("--data-dir", type=Path, required=True)
-    official.add_argument("--development", action="store_true",
-                          help="Import the additional rc3 development observations")
-    overlap = commands.add_parser("overlap", help="Compare a public metadata inventory on the custodian's machine")
+    official.add_argument(
+        "--development",
+        action="store_true",
+        help="Import the additional rc3 development observations",
+    )
+    overlap = commands.add_parser(
+        "overlap", help="Compare a public metadata inventory on the custodian's machine"
+    )
     overlap.add_argument("inventory", type=Path)
     options = parser.parse_args()
     if options.command == "catalog":
         result = catalog_candidates(options.csv, limit=options.limit)
     elif options.command == "overlap":
         inventory = json.loads(options.inventory.read_text(encoding="utf-8"))
-        notices = [item for path in (OBSERVATIONS, DEVELOPMENT)
-                   for item in json.loads(path.read_text(encoding="utf-8"))["notices"]]
+        notices = [
+            item
+            for path in (OBSERVATIONS, DEVELOPMENT)
+            for item in json.loads(path.read_text(encoding="utf-8"))["notices"]
+        ]
         result = overlap_report(inventory, notices)
     else:
         source = DEVELOPMENT if options.development else OBSERVATIONS
-        result = import_official(
-            options.data_dir, json.loads(source.read_text(encoding="utf-8"))
-        )
+        result = import_official(options.data_dir, json.loads(source.read_text(encoding="utf-8")))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

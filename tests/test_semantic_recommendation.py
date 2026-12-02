@@ -51,6 +51,24 @@ class SemanticRecommendationTests(WorkspaceTest):
         self.assertEqual(ranked(category="scholarship", keyword="로봇")["items"], [])
         self.assertEqual(ranked(keyword="망원경")["items"], [])
 
+    def test_boilerplate_does_not_turn_an_unrelated_explicit_query_into_a_match(self):
+        token = self.chiron.memory.create_account()["token"]
+        self.store.apply([scan(notice("intern", title="하반기 제빵 인턴 모집 공고"))])
+        for query in ("심해 측량 모집 공고", "모집 안내"):
+            with self.subTest(query=query):
+                report = self.chiron.recommendations(
+                    token, mode="semantic", keyword=query, clock=CLOCK
+                )
+                self.assertEqual(report["items"], [])
+        period = self.chiron.recommendations(token, mode="semantic", keyword="하반기", clock=CLOCK)
+        self.assertEqual(len(period["items"]), 1)
+        matching = self.chiron.recommendations(
+            token, mode="semantic", keyword="제빵 모집 안내", clock=CLOCK
+        )
+        self.assertEqual(
+            [r["opportunity"]["title"] for r in matching["items"]], ["하반기 제빵 인턴 모집 공고"]
+        )
+
     def test_eligibility_and_literal_modes_keep_their_original_contracts(self):
         token = self.chiron.memory.create_account()["token"]
         item = notice("intern", title="Global Internship")

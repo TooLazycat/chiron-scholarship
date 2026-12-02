@@ -1,5 +1,6 @@
 """Transport-independent public operations used by MCP and builder adapters."""
 
+from inspect import Parameter, signature
 from typing import Annotated, Any, Literal
 
 from ..core import ChironError
@@ -18,8 +19,23 @@ PUBLIC_TOOLS = frozenset(
 )
 
 
+def public_input_model(handler):
+    from pydantic import ConfigDict, create_model
+
+    fields = {
+        key: (field.annotation, ... if field.default is Parameter.empty else field.default)
+        for key, field in signature(handler).parameters.items()
+    }
+    return create_model(
+        handler.__name__, __config__=ConfigDict(extra="forbid", strict=True), **fields
+    )
+
+
 def public_operations(chiron, *, collection=True):
-    from pydantic import Field
+    try:
+        from pydantic import Field
+    except ImportError as exc:
+        raise ChironError("BUILDER_DEPENDENCY", "Install the CHIRON MCP dependencies") from exc
 
     handlers = {}
 
@@ -66,12 +82,17 @@ def public_operations(chiron, *, collection=True):
     if collection:
 
         @public
-        def list_sources(limit: int = 50, offset: int = 0) -> dict[str, Any]:
+        def list_sources(
+            limit: Annotated[int, Field(ge=1, le=100)] = 50,
+            offset: Annotated[int, Field(ge=0, le=100000)] = 0,
+        ) -> dict[str, Any]:
             """List registered sources with pagination."""
             return chiron.public.list_sources(limit=limit, offset=offset)
 
         @public
-        def get_source_status(source_id: str, limit: int = 10) -> dict[str, Any]:
+        def get_source_status(
+            source_id: str, limit: Annotated[int, Field(ge=1, le=50)] = 10
+        ) -> dict[str, Any]:
             """Read the recent collection scope and failures for a registered source."""
             return chiron.public.source_status(source_id, limit=limit)
 

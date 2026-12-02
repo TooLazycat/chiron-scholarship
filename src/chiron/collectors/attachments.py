@@ -197,12 +197,23 @@ function run() {
 """
 
 
-def _run_pdf(command: list[str], data: bytes, deadline: float) -> object:
+def _run_pdf(
+    command: list[str], data: bytes, deadline: float, *, reviewed_python: bool = False
+) -> object:
     with (
         TemporaryDirectory(prefix="chiron-pdf-") as directory,
         TemporaryFile() as source,
         TemporaryFile() as result,
     ):
+        if reviewed_python:
+            # -B disables writes. Set the read location before interpreter startup too,
+            # so every import in this comparison uses source in its fresh worker directory.
+            command = [
+                command[0],
+                "-X",
+                f"pycache_prefix={Path(directory) / 'bytecode'}",
+                *command[1:],
+            ]
         source.write(data)
         source.seek(0)
         env = {"HOME": directory, "TMPDIR": directory, "TEMP": directory, "TMP": directory}
@@ -255,7 +266,7 @@ def _run_pdf(command: list[str], data: bytes, deadline: float) -> object:
         raise _fail("ATTACHMENT_INVALID") from exc
 
 
-def _pdf(data: bytes, deadline: float, backend: str):
+def _pdf(data: bytes, deadline: float, backend: str, *, review_package: bool = False):
     if backend not in {"auto", "pypdf", "pdfkit"}:
         raise ValueError("Unknown PDF backend")
     installed = pdf_worker.installed_version() if backend != "pdfkit" else None
@@ -267,7 +278,10 @@ def _pdf(data: bytes, deadline: float, backend: str):
         if installed != pdf_worker.PDF_VERSION:
             raise _fail("ATTACHMENT_DEPENDENCY_VERSION")
         worker = str(Path(pdf_worker.__file__).resolve())
-        output = _run_pdf([sys.executable, "-I", "-B", worker], data, deadline)
+        command = [sys.executable, "-I", "-B", worker]
+        if review_package:
+            command.append("--review-package")
+        output = _run_pdf(command, data, deadline, reviewed_python=review_package)
         if not isinstance(output, dict):
             raise _fail("ATTACHMENT_INVALID")
         if output.get("error") in {
@@ -280,6 +294,8 @@ def _pdf(data: bytes, deadline: float, backend: str):
             "ATTACHMENT_UNSUPPORTED",
             "ATTACHMENT_ISOLATION_UNAVAILABLE",
         }:
+            raise _fail(output["error"])
+        if review_package and output.get("error") in {"ARTIFACT_MISMATCH", "CANDIDATE_UNAVAILABLE"}:
             raise _fail(output["error"])
         pages = output.get("pages")
         parser = f"pypdf-{installed}"
@@ -338,6 +354,12 @@ def parse_attachment(
             zlib.error,
         ) as exc:
             raise _fail("ATTACHMENT_INVALID") from exc
+    elif suffix == "hwp" and data.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
+        raise ChironError(
+            "ATTACHMENT_UNSUPPORTED",
+            "Legacy HWP container requires review",
+            diagnostic_cause="HWP_UNSUPPORTED",
+        )
     elif (
         suffix == "txt"
         or mime == "text/plain"

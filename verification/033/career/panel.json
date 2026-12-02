@@ -1,0 +1,28 @@
+{
+  "development": {
+    "projects": [
+      {"title":"가람","project":"파형 검토","role":"기술 기록","action":"계측값을 기록했습니다.","individual_result":"표준 양식을 작성했습니다.","team_result":"팀에서 SQL 쿼리 12개를 작성했습니다.","competencies":["품질 관리","시스템 검증"],"inferred_competencies":["드론비행"]},
+      {"title":"누리","project":"검사표 개편","role":"자료 취합","action":"체크리스트를 갱신했습니다.","individual_result":"입력표를 완성했습니다.","competencies":["품질 관리"]},
+      {"title":"미승인","project":"평가","action":"드론을 조종했습니다.","competencies":["드론비행"],"status":"proposed"}
+    ],
+    "forms": [
+      {"prompts":["품질 관리 역량을 설명하세요.","품질 관리 기술을 소개하세요."],"acceptable":[["가람","누리"],["가람","누리"]],"distinct":2},
+      {"prompts":["시스템검증 역량을 설명하세요.","품질관리 역량을 설명하세요."],"acceptable":[["가람"],["누리"]],"distinct":2},
+      {"prompts":["SQL 역량을 설명하세요.","드론비행 역량을 소개하세요."],"acceptable":[[],[]],"distinct":0},
+      {"prompts":["시스템 검증 역량을 설명하세요.","시스템 검증 기술을 소개하세요."],"acceptable":[["가람"],["가람"]],"distinct":1}
+    ]
+  },
+  "transfer": {
+    "projects": [
+      {"title":"모래","project":"분기 결산","role":"재고 집계","action":"재고표를 작성했습니다.","team_result":"팀이 Swift 실습을 마쳤습니다.","competencies":["재고 관리","C++"]},
+      {"title":"바람","project":"지역 행사","role":"현장 진행","action":"안내 순서를 조정했습니다.","competencies":["재고 관리","C#"]},
+      {"title":"소리","project":"지도 정리","action":"경로를 표시했습니다.","inferred_competencies":["잠수교육"]}
+    ],
+    "forms": [
+      {"prompts":["재고관리 역량을 설명하세요.","C++ 역량을 소개하세요."],"acceptable":[["바람"],["모래"]],"distinct":2},
+      {"prompts":["C# 역량을 설명하세요.","재고 관리 기술을 작성하세요."],"acceptable":[["바람"],["모래"]],"distinct":2},
+      {"prompts":["Swift 역량을 설명하세요.","잠수교육 역량을 작성하세요."],"acceptable":[[],[]],"distinct":0},
+      {"prompts":["C++ 역량을 설명하세요.","C++ 기술을 소개하세요."],"acceptable":[["모래"],["모래"]],"distinct":1}
+    ]
+  }
+}

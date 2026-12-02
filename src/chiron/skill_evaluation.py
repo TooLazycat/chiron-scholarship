@@ -1,16 +1,18 @@
 """Offline comparisons for explicitly supported, previously reviewed local components."""
 
-import hashlib
+import platform
 import sys
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 from time import monotonic
 
 from .collectors import pdf_worker
-from .collectors.attachments import _run_pdf, parse_attachment
+from .collectors.attachments import _pdf, _run_pdf
 from .collectors.formats import _xml
 from .collectors.network import Page
-from .core import ChironError, digest
+from .core import ChironError, digest, json_text
+from .skill_artifacts import PACKAGE_TREES
+from .skill_artifacts import package_tree as _package_tree
 from .skill_xml_probe import projection
 
 # A provider or operator catalog can supply metadata but cannot supply an evaluator or command.
@@ -26,38 +28,6 @@ PINS = {
         "ebff1b493751e2f0775314bdd4188d64f07ea184",
     ),
 }
-# Serialized path + NUL + SHA-256 bytes, sorted by path, in the official wheel
-# (pypdf) or matching the exact upstream release commit (defusedxml).
-PACKAGE_TREES = {
-    "pypdf": "be583183d7faa25d7dc8157fbf25b9729967a29a9e148d063ae33bf12d16e37c",
-    "defusedxml": "6f15ebd61a0327d4ed87fafcf4f2c4c14d1f643f34256dbf9c9735dd566362c3",
-}
-
-
-def _package_tree(root: Path):
-    if not root.is_dir() or root.is_symlink():
-        return None
-    h = hashlib.sha256()
-    size = count = 0
-    for entry in sorted(root.rglob("*"), key=lambda p: p.as_posix()):
-        if "__pycache__" in entry.relative_to(root).parts:
-            continue
-        if entry.is_symlink():
-            return None
-        if entry.is_dir():
-            continue
-        if not entry.is_file():
-            return None
-        size += entry.stat().st_size
-        count += 1
-        if size > 8_000_000 or count > 256:
-            return None
-        name = entry.relative_to(root.parent).as_posix()
-        with entry.open("rb") as handle:
-            h.update(name.encode() + b"\0" + hashlib.file_digest(handle, "sha256").digest())
-    return h.hexdigest()
-
-
 PDF_CASES = (
     (
         "portable-korean-notice.pdf",
@@ -93,6 +63,7 @@ UNAVAILABLE = {
     "VERSION_MISMATCH",
     "PROBE_LIMIT",
     "PROBE_FAILED",
+    "ARTIFACT_MISMATCH",
 }
 
 
@@ -136,10 +107,10 @@ def _summary(rows):
 
 def _pdf_outcome(data, backend):
     try:
-        doc = parse_attachment(data, filename="probe.pdf", pdf_backend=backend)
+        lines, _ = _pdf(data, monotonic() + 4, backend, review_package=backend == "pypdf")
     except ChironError as exc:
         return exc.code
-    return [line.text for line in doc.lines]
+    return [line.text for line in lines]
 
 
 def _pdf_comparison():
@@ -181,7 +152,12 @@ def _xml_comparison():
             baseline = "REJECTED" if exc.code == "INVALID_RESPONSE" else "PROBE_FAILED"
         try:
             # The existing JSON reader harness bounds child time, output and process memory.
-            reply = _run_pdf([sys.executable, "-I", "-B", worker], xml.encode(), monotonic() + 4)
+            reply = _run_pdf(
+                [sys.executable, "-I", "-B", worker],
+                xml.encode(),
+                monotonic() + 4,
+                reviewed_python=True,
+            )
             actual = reply["observed"] if "observed" in reply else reply["error"]
             if actual not in ("REJECTED", *UNAVAILABLE) and not isinstance(actual, list):
                 actual = "PROBE_FAILED"
@@ -196,21 +172,64 @@ def _xml_comparison():
     }
 
 
+def probe_available(candidate, capability):
+    capabilities = {
+        "pypdf": {"attachment-text", "attachment-format-review"},
+        "defusedxml": {"feed-parsing"},
+    }
+    return candidate["source"] == "registry" and capability in capabilities.get(
+        candidate["name"], set()
+    )
+
+
+def pin_reviewed(candidate):
+    return candidate["state"] in {"REVIEWED", "EVALUATED", "APPROVED", "TESTED", "ACTIVE"} and (
+        candidate["origin"],
+        candidate["version"],
+        candidate["commit"],
+    ) == PINS.get(candidate["name"])
+
+
+def probe_revision(name):
+    """Identify the local runner, installed tree, platform and panel used for cache reuse."""
+    root = Path(__file__).parent
+    inputs = [
+        "skill_evaluation.py",
+        "skill_artifacts.py",
+        "collectors/attachments.py",
+        "collectors/pdf_worker.py",
+    ]
+    if name == "pypdf":
+        inputs.extend(f"skill_samples/{row[0]}" for row in PDF_CASES)
+    else:
+        inputs.extend(["skill_xml_probe.py", "collectors/formats.py"])
+    try:
+        dist = distribution(name)
+        installed = [dist.version, _package_tree(Path(dist.locate_file(name)))]
+    except (PackageNotFoundError, OSError):
+        installed = None
+    files = {f: digest((root / f).read_bytes()) if (root / f).is_file() else None for f in inputs}
+    return digest(
+        json_text(
+            [
+                files,
+                installed,
+                list(sys.version_info[:3]),
+                platform.system(),
+                platform.machine(),
+                platform.release(),
+            ]
+        )
+    )
+
+
 def _evaluate(candidate, capability):
     name = candidate["name"]
-    pin = PINS.get(name)
-    if not pin or candidate["source"] != "registry":
+    if not probe_available(candidate, capability):
         return {"status": "NO_LOCAL_EVALUATOR"}
-    if name == "defusedxml" and capability != "feed-parsing":
-        return {"status": "NO_LOCAL_EVALUATOR"}
-    if candidate["state"] not in {
-        "REVIEWED",
-        "EVALUATED",
-        "APPROVED",
-        "TESTED",
-        "ACTIVE",
-    } or pin != (candidate["origin"], candidate["version"], candidate["commit"]):
+    if not pin_reviewed(candidate):
         return {"status": "REVISION_NOT_REVIEWED"}
+    pin = PINS[name]
     try:
         dist = distribution(name)
         installed = dist.version

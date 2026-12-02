@@ -151,6 +151,11 @@ class Anchor:
     label: str = ""
     current: bool = False
     navigation: bool = False
+    heading: str = ""
+
+
+HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+MORE_LABELS = {"more", "view more", "view all", "더보기", "더 보기", "전체보기", "전체 보기", "+"}
 
 
 VOID = {
@@ -181,6 +186,12 @@ class AnchorReader(HTMLParser):
         self.feed_links: list[Anchor] = []
         self.password_input = False
         self.nav_stack: list[str] = []
+        self.heading_tag = ""
+        self.heading_text: list[str] = []
+        self.heading_first = 0
+        self.heading_links = 0
+        self.anchor_elements: list[tuple[str, bool]] = []
+        self.badge_image_indices: set[int] = set()
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -197,6 +208,13 @@ class AnchorReader(HTMLParser):
             if tag not in VOID:
                 self.skip.append(tag)
             return
+        if tag in HEADINGS:
+            self.heading_tag = tag
+            self.heading_text = []
+            self.heading_first = len(self.anchors)
+            self.heading_links = 0
+        if tag == "a" and self.heading_tag:
+            self.heading_links += 1
         classes = (attributes.get("class") or "").casefold().split()
         navigation = (
             tag in {"nav", "header", "footer", "aside"}
@@ -225,6 +243,8 @@ class AnchorReader(HTMLParser):
                 )
         elif tag == "a":
             self.current = (attributes.get("href") or "", attributes.get("rel") or "", [])
+            self.anchor_elements = []
+            self.badge_image_indices = set()
             self.current_label = attributes.get("aria-label") or attributes.get("title") or ""
             self.current_page = str(attributes.get("aria-current", "")).casefold() in {
                 "true",
@@ -234,13 +254,19 @@ class AnchorReader(HTMLParser):
         elif tag == "img" and self.current:
             alternative = dict(attrs).get("alt")
             if alternative:
+                if alternative.strip() == "새글" and any(flag for _, flag in self.anchor_elements):
+                    self.badge_image_indices.add(len(self.current[2]))
                 self.current[2].append(alternative)
+        elif self.current and tag not in VOID:
+            self.anchor_elements.append((tag, "new" in classes))
 
     def handle_data(self, data):
         if not self.skip:
             self.document_text.append(data)
             if self.current:
                 self.current[2].append(data)
+            elif self.heading_tag:
+                self.heading_text.append(data)
 
     def handle_endtag(self, tag):
         if self.skip:
@@ -251,6 +277,11 @@ class AnchorReader(HTMLParser):
         elif tag == "a" and self.current:
             href, rel, name = self.current
             if href:
+                without_badges = [
+                    part for i, part in enumerate(name) if i not in self.badge_image_indices
+                ]
+                if any(part.strip() for part in without_badges):
+                    name = without_badges
                 title = _title(" ".join(name))
                 label = _title(self.current_label)
                 # Some boards put an accessibility badge inside the link and the
@@ -268,6 +299,17 @@ class AnchorReader(HTMLParser):
                     )
                 )
             self.current = None
+            self.anchor_elements = []
+            self.badge_image_indices = set()
+        elif self.current and self.anchor_elements:
+            matching = [i for i, (element, _) in enumerate(self.anchor_elements) if element == tag]
+            if matching:
+                del self.anchor_elements[matching[-1] :]
+        if tag == self.heading_tag:
+            if self.heading_links == 1 and len(self.anchors) == self.heading_first + 1:
+                self.anchors[-1].heading = _title(" ".join(self.heading_text))
+            self.heading_tag = ""
+            self.heading_text = []
         if not self.skip and tag in self.nav_stack:
             last = len(self.nav_stack) - 1 - self.nav_stack[::-1].index(tag)
             del self.nav_stack[last:]
@@ -307,14 +349,29 @@ def _links(page: Page, reader: AnchorReader, hosts: frozenset[str]):
             continue
         if url != page.url:
             yield Anchor(
-                url, anchor.title, anchor.rel, anchor.label, anchor.current, anchor.navigation
+                url,
+                anchor.title,
+                anchor.rel,
+                anchor.label,
+                anchor.current,
+                anchor.navigation,
+                anchor.heading,
             )
 
 
 def _ranked_menus(page: Page, links) -> list[dict]:
     result = {}
     for link in links:
-        title = link.title.casefold()
+        label = link.title
+        if label.casefold() in MORE_LABELS:
+            # Resolve a generic action only from its own accessible label or
+            # its single-link heading. A preceding or neighbouring card is ambiguous.
+            label = (
+                link.label
+                if link.label and link.label.casefold() not in MORE_LABELS
+                else link.heading
+            )
+        title = label.casefold()
         if not title or len(title) > 60 or _signature(link.url):
             continue
         score = sum(word in title for word in MENU_WORDS)
@@ -322,7 +379,10 @@ def _ranked_menus(page: Page, links) -> list[dict]:
             key = canonical_url(link.url)
             if key not in result or result[key]["score"] < score:
                 result[key] = {
-                    "url": link.url, "label": link.title, "score": score, "discovered_on": page.url
+                    "url": link.url,
+                    "label": label,
+                    "score": score,
+                    "discovered_on": page.url,
                 }
     return sorted(result.values(), key=lambda row: (-row["score"], row["url"]))
 
@@ -345,11 +405,14 @@ def _identifiers(url):
         and values[0].casefold() in DETAIL_ACTIONS
         for key, values in query.items()
     )
+    # This CMS also uses uid outside document views. Accept its narrowly
+    # identified read path, excluding any extra action or execution parameter.
+    document_view = query.get("mod") == ["document"] and query.keys() <= {"mod", "uid", "pageid"}
     for key, values in query.items():
         tier = _id_key(key)
         if (
             tier
-            and (tier == 2 or detail)
+            and (tier == 2 or detail or (key == "uid" and document_view))
             and len(values) == 1
             and re.fullmatch(r"[0-9]{1,18}", values[0])
         ):
@@ -534,19 +597,38 @@ def _default_document(left_path: str, right_path: str) -> bool:
     )
 
 
+def _page_keys(query):
+    # Some boards publish startPage as a page number only in their paged board view.
+    # Elsewhere it can select a document range; keep it in the fixed URL context.
+    board = query.get("boardId")
+    if (
+        "startPage" in query
+        and query.get("paging") == ["ok"]
+        and board
+        and len(board) == 1
+        and board[0]
+        and all(key == "startPage" or _key(key) != "startpage" for key in query)
+    ):
+        return PAGE_KEYS | {"startpage"}
+    return PAGE_KEYS
+
+
 def same_listing_context(first: str, second: str) -> bool:
     def fixed(url):
         parts = urlsplit(url)
-        query = parse_qsl(parts.query, keep_blank_values=True, max_num_fields=50)
+        query = parse_qs(parts.query, keep_blank_values=True, max_num_fields=50)
+        dynamic_keys = _page_keys(query) | OFFSET_KEYS | SIZE_KEYS | CURSOR_KEYS | PRESENTATION_KEYS
+        document_list = "list" in query.get("mod", [])
         return (
             (parts.scheme, parts.netloc),
             parts.path,
             sorted(
                 (key, value)
-                for key, value in query
+                for key, values in query.items()
+                for value in values
                 if value
-                and _key(key)
-                not in PAGE_KEYS | OFFSET_KEYS | SIZE_KEYS | CURSOR_KEYS | PRESENTATION_KEYS
+                and _key(key) not in dynamic_keys
+                and not (document_list and (key == "pageid" or (key, value) == ("mod", "list")))
                 and not (_key(key) in DEFAULT_LIST_KEYS and value.casefold() in {"list", "l"})
             ),
         )
@@ -582,7 +664,7 @@ def _number(values):
     return None
 
 
-def _adjacent(current, following, label):
+def _adjacent(current, following, label, post_key):
     """Prove numeric adjacency without changing board, keyword, category or institution filters."""
     try:
         old = parse_qs(current.query, keep_blank_values=True, max_num_fields=50)
@@ -590,9 +672,12 @@ def _adjacent(current, following, label):
     except ValueError:
         return False
     changes = [key for key in old.keys() | new.keys() if old.get(key) != new.get(key)]
-    steps = [key for key in changes if _key(key) in PAGE_KEYS | OFFSET_KEYS]
+    page_keys = _page_keys(new) | OFFSET_KEYS
+    if post_key == "uid" and new.get("mod") == ["list"]:
+        page_keys = page_keys | {"pageid"}
+    steps = [key for key in changes if _key(key) in page_keys]
     if not steps:
-        if any(_key(key) in PAGE_KEYS | OFFSET_KEYS for key in old.keys() | new.keys()):
+        if any(_key(key) in page_keys for key in old.keys() | new.keys()):
             return False
         cursors = [key for key in changes if _key(key) in CURSOR_KEYS and new.get(key)]
         consistent = all(
@@ -605,11 +690,14 @@ def _adjacent(current, following, label):
     for other in changes:
         if other == key:
             continue
+        if other == post_key and old.get(other) == [""] and other not in new:
+            # Some boards publish the first list with an empty detail selector.
+            continue
         if other not in new and _key(other) in PRESENTATION_KEYS:
             continue
         if (
             other not in old
-            and _key(other) in DEFAULT_LIST_KEYS
+            and (_key(other) in DEFAULT_LIST_KEYS or (other == "mod" and post_key == "uid"))
             and new[other] in (["list"], ["l"])
         ):
             continue
@@ -620,6 +708,10 @@ def _adjacent(current, following, label):
     previous = _number(old.get(key))
     if target is None or (key in old and previous is None):
         return False
+    if _key(key) == "startpage":
+        # The observed scheme is one-based and publishes a visible page number.
+        position = previous if previous is not None else 1
+        return position >= 1 and target == position + 1 and label == target
     if _key(key) in OFFSET_KEYS:
         sizes = {
             _number(value)
@@ -662,7 +754,7 @@ def board_parts(page: Page, rule: Rule, hosts: frozenset[str], reader: AnchorRea
             continue
         if not same_listing_context(page.url, link.url):
             continue
-        adjacent = _adjacent(origin, other, number)
+        adjacent = _adjacent(origin, other, number, rule.query_key)
         if number is not None and adjacent is True:
             numbered.add(link.url)
         elif explicit and (
@@ -686,9 +778,15 @@ def post_identity(url, rule, source=None):
     navigation = set(source.navigation_query_keys if source else ())
     paging = defaultdict(list)
     for key, value in pairs:
-        if _key(key) in PAGE_KEYS | OFFSET_KEYS | SIZE_KEYS:
-            paging[key].append(value)
-    navigation.update(key for key, values in paging.items() if _number(values) is not None)
+        paging[key].append(value)
+    page_keys = _page_keys(paging) | OFFSET_KEYS | SIZE_KEYS
+    if rule.query_key == "uid" and ("mod", "document") in pairs:
+        page_keys = page_keys | {"pageid"}
+    navigation.update(
+        key
+        for key, values in paging.items()
+        if _key(key) in page_keys and _number(values) is not None
+    )
     query = [(key, value) for key, value in pairs if key == rule.query_key or key not in navigation]
     return canonical_url(urlunsplit(parsed._replace(query=urlencode(query), fragment="")))
 

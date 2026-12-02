@@ -64,7 +64,8 @@ def _navigation(page, hosts):
                 r"(?:notice|scholarship|recruit|internship|artcllist|취업|장학|공지)", path, re.I
             ):
                 candidates.setdefault(
-                    canonical_url(url), {"url": url, "label": path, "score": 1, "discovered_on": page.url}
+                    canonical_url(url),
+                    {"url": url, "label": path, "score": 1, "discovered_on": page.url},
                 )
         return list(candidates.values())[:40], hubs, list(candidates)[40:], len(entries) > 500
     reader = _read(page)
@@ -162,9 +163,7 @@ def discover_boards(
         "limited": limited,
         "max_pages": max_pages,
         "max_depth": max_depth,
-        "status": (
-            "UNVERIFIED" if not found else "PARTIAL" if errors or limited else "SCANNED"
-        ),
+        "status": ("UNVERIFIED" if not found else "PARTIAL" if errors or limited else "SCANNED"),
     }
 
 
@@ -174,6 +173,8 @@ class _ColumnNode:
     role: str
     section: str = ""
     list_grid: bool = False
+    board_list: bool = False
+    named_columns: bool = False
     body_seen: bool = False
     badge: bool = False
 
@@ -217,7 +218,33 @@ class _TitleTables(HTMLParser):
         node.badge = bool(classes & {"sr-only", "visually-hidden"}) or bool(parent and parent.badge)
         # Accessible list grids publish a header UL and body ULs under sibling
         # containers. Never infer a title column from a naked collection of links.
-        if parent and tag == "div" and not self.level and classes & {"dhead", "thead"}:
+        node.board_list = tag == "div" and "board-list" in classes
+        if (
+            parent
+            and parent.board_list
+            and tag == "ul"
+            and classes & {"board_header", "board_body"}
+        ):
+            if "board_header" in classes:
+                if parent.list_grid or self.level:
+                    self.invalid = True
+                else:
+                    parent.list_grid = True
+                    self._start("table", {})
+                node.role, node.section = "board-group", "head"
+            elif parent.list_grid:
+                if parent.body_seen:
+                    self.invalid = True
+                parent.body_seen = True
+                node.role, node.section = "board-group", "body"
+        elif parent and parent.role == "board-group" and tag == "li":
+            node.role, node.section = "board-item", parent.section
+        elif parent and parent.role == "board-item" and tag == "div" and "inner" in classes:
+            node.role, node.section = "tr", parent.section
+            node.named_columns = True
+        elif parent and parent.named_columns and tag in {"span", "div"}:
+            node.role, node.section = ("th" if parent.section == "head" else "td"), parent.section
+        elif parent and tag == "div" and not self.level and classes & {"dhead", "thead"}:
             parent.list_grid = True
             self._start("table", {})
             node.role, node.section = "rowgroup", "head"
@@ -255,6 +282,8 @@ class _TitleTables(HTMLParser):
                     "text": [],
                     "links": [],
                     "grid": bool(self.nodes[-1].section),
+                    "title_allowed": not (len(self.nodes) > 1 and self.nodes[-2].named_columns)
+                    or "subject" in (attributes.get("class") or "").split(),
                 }
                 self.row.append(self.cell)
                 self.anchor = None
@@ -317,6 +346,7 @@ def independent_labels(page, hosts) -> dict[str, str]:
                 i
                 for i, cell in enumerate(row)
                 if cell["tag"] == "th"
+                and cell["title_allowed"]
                 and "".join(cell["text"]).strip().casefold()
                 in {"제목", "공고명", "게시물 제목", "title", "subject"}
             ]
@@ -329,6 +359,7 @@ def independent_labels(page, hosts) -> dict[str, str]:
             if (
                 (width is not None and len(row) != width)
                 or len(row) <= column
+                or not row[column]["title_allowed"]
                 or len(row[column]["links"]) != 1
             ):
                 rows.clear()

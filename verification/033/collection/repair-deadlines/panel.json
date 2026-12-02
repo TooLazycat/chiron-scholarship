@@ -1,0 +1,11 @@
+[
+  {"id":"until_filled_disappears","prior":"채용 시 마감","next":null,"restored":true},
+  {"id":"first_come_disappears","prior":"예산 소진 시","next":null,"restored":true},
+  {"id":"rolling_disappears","prior":"상시 접수","next":null,"restored":true},
+  {"id":"track_deadlines_disappear","prior":["1차 전형 접수 마감: 2028년 3월 7일","2차 전형 접수 마감: 2028년 3월 21일"],"next":null,"restored":true},
+  {"id":"fixed_to_track_deadlines","prior":"2026년 12월 20일","next":["1차 전형 접수 마감: 2028년 3월 7일","2차 전형 접수 마감: 2028년 3월 21일"],"restored":false},
+  {"id":"mode_is_preserved","prior":"채용 시 마감","next":"채용 시 마감","restored":false},
+  {"id":"conditional_to_fixed","prior":"예산 소진 시","next":"2026년 12월 20일","restored":false},
+  {"id":"fixed_to_rolling","prior":"2026년 12월 20일","next":"상시 접수","restored":false},
+  {"id":"field_never_observed","prior":null,"next":null,"restored":false}
+]

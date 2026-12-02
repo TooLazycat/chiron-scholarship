@@ -470,7 +470,7 @@ class CollectionJobs:
                     else ("partial" if scan.listing_parsed else "failed")
                 )
                 self._close(c, job, at, outcome, failure, stats, run["run_id"])
-                collection_repair.followup(c, job, inspection, run["run_id"])
+                collection_repair.followup(c, self.store, job, inspection, run["run_id"])
                 if repair is None:
                     collection_repair.interrupt(c, job["id"], at, "failed", "REPAIR_INCOMPLETE")
                 else:

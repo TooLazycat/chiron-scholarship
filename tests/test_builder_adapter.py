@@ -1,5 +1,7 @@
+import asyncio
 from importlib.util import find_spec
 from unittest import skipUnless
+from unittest.mock import patch
 
 from chiron.cli import execute, parser
 from chiron.core import ChironError
@@ -64,3 +66,17 @@ class BuilderTests(WorkspaceTest):
                 adapter.call(request | change)
             self.assertEqual(error.exception.code, code)
         self.assertFalse(root.exists())
+
+    def test_whole_rehearsal_has_one_deadline(self):
+        from chiron.integrations import builder_check
+
+        async def blocked(*_):
+            await asyncio.Event().wait()
+
+        with (
+            patch.object(builder_check, "_compare", blocked),
+            patch.object(builder_check, "PREFLIGHT_TIMEOUT", 0),
+            self.assertRaises(ChironError) as exc,
+        ):
+            builder_check.preflight()
+        self.assertEqual(exc.exception.code, "MCP_TIMEOUT")

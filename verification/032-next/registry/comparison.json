@@ -1,0 +1,349 @@
+{
+  "product_commit": "7a23d3e95772a2e22136f342083484d20dd66a17",
+  "baseline_commit": "966489024e0f5d098838cb825de0829ece8d6045",
+  "measured_at": "2026-12-02T02:49:36.792383+00:00",
+  "python": "3.14.7",
+  "os": "Darwin",
+  "arch": "arm64",
+  "scope": "Six authored diagnostic records, fixed PDF/XML panels, one archived direct HTTPS diagnostic replay.",
+  "development_codes": [
+    "ATTACHMENT_FAILED",
+    "FEED_PARSE_FAILED",
+    "ATTACHMENT_FAILED",
+    "ROBOTS_UNVERIFIED",
+    "FEED_PARSE_FAILED",
+    "ATTACHMENT_FAILED"
+  ],
+  "source_files_sha256": {
+    "src/chiron/skill_monitor.py": "3a58be14356b5d234e2d9f00d51f457045c5511fd3f9a339a0faf8fd7ce8277c",
+    "src/chiron/skill_evaluation.py": "984fbbcd4f45840d50942ddefd5c83b31215391d04702c11bd8115bafea5b323",
+    "src/chiron/migrations/public_009.sql": "13931de91336c7481e7459c398252eb18b5baefd3a32ee520b5191b3d5a31767",
+    "configs/skill_registry.json": "7610162ade4da27eb579ec05aa66048b53fad965b91a606a001755b787d75745"
+  },
+  "rc1_manual_runs": [
+    {
+      "name": "pypdf",
+      "benchmark": "synthetic-pdf-text-and-ocr-routing-v1",
+      "status": "IMPROVED_ON_SAMPLE"
+    },
+    {
+      "name": "defusedxml",
+      "benchmark": "synthetic-feed-xml-titles-v1",
+      "status": "NO_MEASURED_GAIN"
+    },
+    {
+      "name": "pypdf",
+      "benchmark": "synthetic-pdf-text-and-ocr-routing-v1",
+      "status": "IMPROVED_ON_SAMPLE"
+    },
+    {
+      "name": "defusedxml",
+      "benchmark": "synthetic-feed-xml-titles-v1",
+      "status": "NO_MEASURED_GAIN"
+    },
+    {
+      "name": "pypdf",
+      "benchmark": "synthetic-pdf-text-and-ocr-routing-v1",
+      "status": "IMPROVED_ON_SAMPLE"
+    }
+  ],
+  "rc1_manual_seconds": 6.636,
+  "monitor_seconds": 2.498,
+  "cached_seconds": 0.187,
+  "first": {
+    "mode": "fixture",
+    "scans_processed": 6,
+    "more_scans": false,
+    "signals": [
+      {
+        "code": "ATTACHMENT_FAILED",
+        "observations": 3,
+        "scan_id": "a93a865c38279bfa08d4acef83dab9b2",
+        "capability": "attachment-text",
+        "internal_action": "파일 형식과 텍스트 추출 결과를 확인하고 첨부 어댑터를 재검토합니다.",
+        "candidates": [
+          {
+            "name": "pypdf",
+            "revision_key": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+            "action": "COMPARE_PINNED_PROBE"
+          }
+        ]
+      },
+      {
+        "code": "FEED_PARSE_FAILED",
+        "observations": 2,
+        "scan_id": "60232b5ac710b9f1567448c4a5bc6923",
+        "capability": "feed-parsing",
+        "internal_action": "공개 피드의 MIME, 문서 구조와 공식 항목 링크를 확인합니다.",
+        "candidates": [
+          {
+            "name": "defusedxml",
+            "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+            "action": "COMPARE_PINNED_PROBE"
+          },
+          {
+            "name": "feedparser",
+            "revision_key": "e6fe75d1e6eb99624775db4d81bc63abc684a09a61c1db02cc9ca43ed9744446",
+            "action": "REVIEW_CANDIDATE"
+          }
+        ]
+      },
+      {
+        "code": "ROBOTS_UNVERIFIED",
+        "observations": 1,
+        "scan_id": "9dccffb30effed969aea0bd6b41044cb",
+        "capability": "access-policy",
+        "internal_action": "해당 정보원 접근을 중단하고 공식 공개 대체 정보원을 확인합니다.",
+        "candidates": []
+      }
+    ],
+    "evaluations_started": 2,
+    "runs": [
+      {
+        "name": "pypdf",
+        "revision_key": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+        "state": "FINISHED",
+        "run_id": 1,
+        "status": "IMPROVED_ON_SAMPLE",
+        "next_action": "KEEP_EXISTING_ADAPTER"
+      },
+      {
+        "name": "defusedxml",
+        "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+        "state": "FINISHED",
+        "run_id": 2,
+        "status": "NO_MEASURED_GAIN",
+        "next_action": "KEEP_BASELINE"
+      }
+    ]
+  },
+  "repeat": {
+    "mode": "fixture",
+    "scans_processed": 0,
+    "more_scans": false,
+    "signals": [
+      {
+        "code": "ATTACHMENT_FAILED",
+        "observations": 3,
+        "scan_id": "a93a865c38279bfa08d4acef83dab9b2",
+        "capability": "attachment-text",
+        "internal_action": "파일 형식과 텍스트 추출 결과를 확인하고 첨부 어댑터를 재검토합니다.",
+        "candidates": [
+          {
+            "name": "pypdf",
+            "revision_key": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+            "action": "COMPARE_PINNED_PROBE"
+          }
+        ]
+      },
+      {
+        "code": "FEED_PARSE_FAILED",
+        "observations": 2,
+        "scan_id": "60232b5ac710b9f1567448c4a5bc6923",
+        "capability": "feed-parsing",
+        "internal_action": "공개 피드의 MIME, 문서 구조와 공식 항목 링크를 확인합니다.",
+        "candidates": [
+          {
+            "name": "defusedxml",
+            "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+            "action": "COMPARE_PINNED_PROBE"
+          },
+          {
+            "name": "feedparser",
+            "revision_key": "e6fe75d1e6eb99624775db4d81bc63abc684a09a61c1db02cc9ca43ed9744446",
+            "action": "REVIEW_CANDIDATE"
+          }
+        ]
+      },
+      {
+        "code": "ROBOTS_UNVERIFIED",
+        "observations": 1,
+        "scan_id": "9dccffb30effed969aea0bd6b41044cb",
+        "capability": "access-policy",
+        "internal_action": "해당 정보원 접근을 중단하고 공식 공개 대체 정보원을 확인합니다.",
+        "candidates": []
+      }
+    ],
+    "evaluations_started": 0,
+    "runs": [
+      {
+        "name": "pypdf",
+        "revision_key": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+        "state": "CACHED",
+        "run_id": 1,
+        "next_action": "KEEP_EXISTING_ADAPTER",
+        "status": "IMPROVED_ON_SAMPLE"
+      },
+      {
+        "name": "defusedxml",
+        "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+        "state": "CACHED",
+        "run_id": 2,
+        "next_action": "KEEP_BASELINE",
+        "status": "NO_MEASURED_GAIN"
+      }
+    ]
+  },
+  "archived_diagnostic": {
+    "path": "verification/prebuilder-oss/collection/onboarding.json",
+    "sha256": "135c0b3523c4ec7db3dfc7f7e58e6c1669d1e7ccaf4dae1fe2886f149aa1e190",
+    "original_scan_id": "4dca138cf6a90c4d4efc506f992da5b7",
+    "replay": {
+      "mode": "live_snapshot",
+      "scans_processed": 1,
+      "more_scans": false,
+      "signals": [
+        {
+          "code": "ROBOTS_UNVERIFIED",
+          "observations": 1,
+          "scan_id": "93d764ac6b4d31f9f140f9217e7b180a",
+          "capability": "access-policy",
+          "internal_action": "해당 정보원 접근을 중단하고 공식 공개 대체 정보원을 확인합니다.",
+          "candidates": []
+        }
+      ],
+      "evaluations_started": 0,
+      "runs": []
+    }
+  },
+  "recorded_comparisons": {
+    "pypdf": {
+      "id": 1,
+      "mode": "fixture",
+      "revision_key": "fd840089bf8b42871c3cb2a5e902bafd48fd2b937bfd46a3ba328f22d31c8e1b",
+      "suite_key": "b12b949042af2c57ba97093c17a8d3a2e30cf9c87be82a711d59f2b7e9a0806f",
+      "scan_id": "a93a865c38279bfa08d4acef83dab9b2",
+      "code": "ATTACHMENT_FAILED",
+      "state": "FINISHED",
+      "started_at": "2026-12-02T02:49:33.682315+00:00",
+      "finished_at": "2026-12-02T02:49:34.952446+00:00",
+      "result": {
+        "baseline_backend": "pdfkit",
+        "baseline_passed": 1,
+        "benchmark": "synthetic-pdf-text-and-ocr-routing-v1",
+        "candidate_backend": "pypdf",
+        "candidate_passed": 2,
+        "cases": [
+          {
+            "baseline": [
+              "공고 안내",
+              "접수 마감: 2027년 1월 15일 17:00"
+            ],
+            "baseline_passed": true,
+            "candidate": [
+              "공고 안내",
+              "접수 마감: 2027년 1월 15일 17:00"
+            ],
+            "candidate_passed": true,
+            "case": "portable-korean-notice.pdf",
+            "expected": [
+              "공고 안내",
+              "접수 마감: 2027년 1월 15일 17:00"
+            ],
+            "input_sha256": "62ed3453654f283c7b7928a68b293c56b78009a914154bc9256217f110e051d8"
+          },
+          {
+            "baseline": "ATTACHMENT_NO_TEXT",
+            "baseline_passed": false,
+            "candidate": "ATTACHMENT_OCR_REQUIRED",
+            "candidate_passed": true,
+            "case": "portable-image-only.pdf",
+            "expected": "ATTACHMENT_OCR_REQUIRED",
+            "input_sha256": "2a6e6d304258267bdc506e816bbf8d2a8f4afc255b15b58a54285ce24e7cded8"
+          }
+        ],
+        "catalog_commit": "1aa10eccead290884dde46849bead23ed0fdee2a",
+        "delta": 1,
+        "installed_version": "7.2.0",
+        "name": "pypdf",
+        "package_sha256": "be583183d7faa25d7dc8157fbf25b9729967a29a9e148d063ae33bf12d16e37c",
+        "product_default_with_candidate_installed": "pypdf",
+        "status": "IMPROVED_ON_SAMPLE",
+        "total": 2
+      },
+      "next_action": "KEEP_EXISTING_ADAPTER"
+    },
+    "defusedxml": {
+      "id": 2,
+      "mode": "fixture",
+      "revision_key": "649e8cf0b54924886410cff02943879a9d49a4be1fea223374ba58e8e9527c0f",
+      "suite_key": "3a71423af694e3d241dabf126cfc67634a4c5a07c960504a079d8689254130c4",
+      "scan_id": "60232b5ac710b9f1567448c4a5bc6923",
+      "code": "FEED_PARSE_FAILED",
+      "state": "FINISHED",
+      "started_at": "2026-12-02T02:49:34.956275+00:00",
+      "finished_at": "2026-12-02T02:49:35.984184+00:00",
+      "result": {
+        "baseline_backend": "chiron.formats._xml",
+        "baseline_passed": 4,
+        "benchmark": "synthetic-feed-xml-titles-v1",
+        "candidate_backend": "defusedxml",
+        "candidate_passed": 4,
+        "cases": [
+          {
+            "baseline": [
+              "공지",
+              "장학"
+            ],
+            "baseline_passed": true,
+            "candidate": [
+              "공지",
+              "장학"
+            ],
+            "candidate_passed": true,
+            "case": "atom",
+            "expected": [
+              "공지",
+              "장학"
+            ],
+            "input_sha256": "b958721999be4554ee9bf109c3286d1ea0db7a42924f809f79c79d50c07aaac6"
+          },
+          {
+            "baseline": [
+              "학교",
+              "A & B"
+            ],
+            "baseline_passed": true,
+            "candidate": [
+              "학교",
+              "A & B"
+            ],
+            "candidate_passed": true,
+            "case": "rss-cdata",
+            "expected": [
+              "학교",
+              "A & B"
+            ],
+            "input_sha256": "36a6f1d357c2bb6609f949185af32a8c1f3df6de3b23636d556c828fe8e919e6"
+          },
+          {
+            "baseline": "REJECTED",
+            "baseline_passed": true,
+            "candidate": "REJECTED",
+            "candidate_passed": true,
+            "case": "malformed",
+            "expected": "REJECTED",
+            "input_sha256": "817696e0cc0f6d8968c6101e519efba12d64254a287905caa5ae6de17897cedb"
+          },
+          {
+            "baseline": "REJECTED",
+            "baseline_passed": true,
+            "candidate": "REJECTED",
+            "candidate_passed": true,
+            "case": "document-type",
+            "expected": "REJECTED",
+            "input_sha256": "3786fc2d9f45eed85429ce930b3fb99d28193c7582ef1fb513425b7377a15736"
+          }
+        ],
+        "catalog_commit": "ebff1b493751e2f0775314bdd4188d64f07ea184",
+        "delta": 0,
+        "installed_version": "0.7.1",
+        "name": "defusedxml",
+        "package_sha256": "6f15ebd61a0327d4ed87fafcf4f2c4c14d1f643f34256dbf9c9735dd566362c3",
+        "status": "NO_MEASURED_GAIN",
+        "total": 4
+      },
+      "next_action": "KEEP_BASELINE"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "ran": 653,
+  "passed": 610,
+  "skipped": [
+    {
+      "test": "tests.test_builder_adapter.BuilderTests.test_public_operations_round_trip_matches_existing_store",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_builder_adapter.BuilderTests.test_versioned_manifest_without_side_effects_and_invalid_calls",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_builder_adapter.BuilderTests.test_whole_rehearsal_has_one_deadline",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+      "reason": "Linux extended attribute test"
+    },
+    {
+      "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+      "reason": "Windows DACL test"
+    },
+    {
+      "test": "tests.test_client_plugins.PluginProtocolTests.test_each_packaged_client_entry_calls_the_same_public_database",
+      "reason": "optional MCP SDK and Node.js required"
+    },
+    {
+      "test": "tests.test_client_session.TestClientReceipts.test_observer_forwards_an_actual_stdio_session_and_records_only_public_ids",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_collection_gateway.GatewayTests.test_collection_mcp_stdio_does_not_publish_mutators",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_collection_portability.DocumentPortability.test_portable_korean_text_and_field_evidence",
+      "reason": "Install the pinned pdf extra"
+    },
+    {
+      "test": "tests.test_collection_portability.DocumentPortability.test_scan_blank_corrupt_encrypted_and_page_limit",
+      "reason": "Install the pinned pdf extra"
+    },
+    {
+      "test": "tests.test_financial_portfolios.FinancialPortfolioTests.test_native_stdio_shortlist",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_hardening_benchmark.HardeningBenchmarkTests.test_two_novel_detail_records_roundtrip_over_actual_stdio",
+      "reason": "Install optional MCP requirements for stdio protocol tests"
+    },
+    {
+      "test": "tests.test_hybrid_extraction.HybridExtractionTest.test_mcp_review_default_and_task_are_read_only",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_legacy_command.LegacyRouteTests.test_installed_command_registry_doctor_and_private_environment_isolation",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_mcp.MCPContractTests.test_opt_in_personal_token_is_bound_to_one_account",
+      "reason": "Install optional MCP requirements for stdio protocol tests"
+    },
+    {
+      "test": "tests.test_mcp.MCPContractTests.test_public_stdio_tools_schema_and_validated_call",
+      "reason": "Install optional MCP requirements for stdio protocol tests"
+    },
+    {
+      "test": "tests.test_notice_details.StoredNoticeDetails.test_public_stdio_returns_the_stored_field_quote_hash_and_observation_time",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_operational_v022.LanguageTests.test_cross_client_answer_must_retrieve_registered_profile",
+      "reason": "MCP test dependencies are optional"
+    },
+    {
+      "test": "tests.test_operational_v022.LanguageTests.test_model_failure_is_distinct_from_a_measured_tool_choice",
+      "reason": "MCP test dependencies are optional"
+    },
+    {
+      "test": "tests.test_operational_v022.LanguageTests.test_oracle_checks_all_tools_without_model_credit",
+      "reason": "MCP test dependencies are optional"
+    },
+    {
+      "test": "tests.test_operational_v022.LanguageTests.test_replay_rejects_wrong_parameters_and_ungrounded_citation",
+      "reason": "MCP test dependencies are optional"
+    },
+    {
+      "test": "tests.test_platform_runtime.PlatformProtocol.test_empty_store_probe_marks_unexercised_record_lookups",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_platform_runtime.PlatformProtocol.test_nonempty_store_without_scholarship_reports_fallback_as_partial",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_platform_runtime.PlatformProtocol.test_public_probe_on_fresh_seed_and_independent_working_directories",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_platform_runtime.PlatformProtocol.test_raw_server_stdout_contains_only_utf8_jsonrpc_and_ignores_personal_env",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_platform_runtime.PlatformProtocol.test_two_private_clients_conflict_persist_and_isolate_synthetic_accounts",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_platform_runtime.PlatformProtocol.test_unicode_probe_checks_the_matching_observation_of_a_shared_notice",
+      "reason": "Install the optional MCP SDK for subprocess protocol checks"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_binding_store_keeps_private_bytes_and_excludes_credentials",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_bindings_are_per_resource_and_client_rate_limit_is_per_subject",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_foreign_experience_frozen_remote_mutation_and_local_token_separation",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_metadata_scope_challenges_and_local_provider_config",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_same_subject_http_quota_across_peer_addresses",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_stateless_private_http_sdk_two_accounts_challenges_and_discovery",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_three_users_thread_handoff_scope_specific_listing_and_no_id_parameters",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_unknown_account_local_grants_operator_and_user_revocation",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_auth.RequestAuthorizationTests.test_verifier_accepts_only_configured_recipient_issuer_client_and_access_tokens",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_mcp.RemoteProtocolTests.test_front_end_https_policy",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_mcp.RemoteProtocolTests.test_http_method_version_and_browser_contracts",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_mcp.RemoteProtocolTests.test_lifecycle_readiness_and_recovery",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_mcp.RemoteProtocolTests.test_peer_rate_and_concurrent_request_recovery",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_mcp.RemoteProtocolTests.test_two_sdk_clients_and_stdio_tool_parity",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_remote_mcp.RemoteProtocolTests.test_work_budgets_and_metadata_only_metrics",
+      "reason": "Optional MCP SDK is required"
+    },
+    {
+      "test": "tests.test_shared_local_memory.SharedClientProtocolTests.test_native_stdio_sessions_share_state_memory_and_application_context",
+      "reason": "Optional MCP SDK is required"
+    }
+  ],
+  "unexpected_skips": [],
+  "failures": [],
+  "expected_failures": [],
+  "unexpected_successes": []
+}

@@ -1,3 +1,4 @@
+import copy
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,3 +55,44 @@ class IndependentGateTests(unittest.TestCase):
             rc6_gate.write(run / "D-receipt.json", {"session_id": "first"})
             with self.assertRaisesRegex(ValueError, "separate model sessions"):
                 rc6_gate.receipt_ok(receipt, "C", lock, run, response)
+
+    def test_public_preflight_accepts_exactly_twenty_distinct_sources_and_no_notice_labels(self):
+        notice = {"title": "합성 공고", "body": "합성 평가 자료"}
+        cases = [
+            {**notice, "id": str(i), "official_url": f"https://example.edu/synthetic/{i}"}
+            for i in range(21)
+        ]
+        data = {"cases": cases[:20], "synthetic_profiles": {"synthetic-student": {}}}
+        self.assertEqual(rc6_gate.check_inputs(data, "independent")["notices"], 20)
+        for count in (19, 21):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "all 20"):
+                rc6_gate.check_inputs({**data, "cases": cases[:count]}, "independent")
+        for field, value, message in (
+            ("official_url", cases[1]["official_url"], "Duplicate"),
+            ("id", cases[1]["id"], "Duplicate"),
+            ("decisions", {"synthetic-student": "ELIGIBLE"}, "answer fields"),
+            (
+                "attachments",
+                [{"url": "https://example.edu/a", "filename": "a", "bytes_b64": "$"}],
+                "base64",
+            ),
+        ):
+            packet = copy.deepcopy(data)
+            packet["cases"][0][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, message):
+                rc6_gate.check_inputs(packet, "independent")
+
+    def test_frozen_rc1_uses_public_alpha_baseline_and_rules_only_rejects_model_receipts(self):
+        self.assertEqual(rc6_gate.baseline_revision("0.3.2rc1"), rc6_gate.target_revision("0.3.1"))
+        self.assertEqual(
+            rc6_gate.target_revision("0.3.2rc1"), "4766e2651990b545e2f86dfc4ce0f5f84f72d6ec"
+        )
+        self.assertIsNone(rc6_gate.model_control(None, "independent"))
+        with self.assertRaisesRegex(ValueError, "not preregistered"):
+            rc6_gate.receipt_ok({}, "D", {"model_control": None}, None, None)
+
+    def test_032_product_and_rc1_comparisons_freeze_distinct_sources_against_public_alpha(self):
+        dev = "7a23d3e95772a2e22136f342083484d20dd66a17"
+        self.assertEqual(rc6_gate.target_from_lock({"release": "0.3.2"}), dev)
+        self.assertNotEqual(rc6_gate.target_from_lock({"release": "0.3.2rc1"}), dev)
+        self.assertEqual(rc6_gate.baseline_revision("0.3.2"), rc6_gate.target_revision("0.3.1"))

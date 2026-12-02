@@ -1,0 +1,26 @@
+{
+  "bundle": "CHIRON-v0.3.3-0310085.bundle",
+  "bytes": 5545405,
+  "sha256": "7060caab08c5edc376539432cb340354a79d1436957b9d648d303475cc728e36",
+  "original": {
+    "name": "CHIRON-v0.3.3-4a309ec.bundle",
+    "bytes": 5091857,
+    "sha256": "7198575d737baad5757d275bdad42d8d44b8e7993685a6e0d323b2d95baed396"
+  },
+  "restored_head": "0310085be67a79b9ad12f5ee35769deb0dbc967e",
+  "restored_tree": "2ce90b42bba7c15293a3a47c9424c2eb8cc61c4f",
+  "branch": "develop/033-recovery-advancement",
+  "full_history": true,
+  "fsck_strict": true,
+  "verified_ancestor_chain": [
+    "7a23d3e95772a2e22136f342083484d20dd66a17",
+    "951d887eadee9b90a6a8ff8401e2c6f641de1a65",
+    "4a309ec02f716b93a61a86dbe97a0361c30fe9fb",
+    "508712a850cac4bc19e15c1b192da5866d179a59",
+    "e30de5397edc4e880916cae0d1213fd9db4a34a2",
+    "0310085be67a79b9ad12f5ee35769deb0dbc967e"
+  ],
+  "behind": 0,
+  "ahead": 45,
+  "upstream": "966489024e0f5d098838cb825de0829ece8d6045"
+}

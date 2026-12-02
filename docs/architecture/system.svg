@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1130" viewBox="0 0 1320 1130" role="img" aria-labelledby="title desc">
-  <title id="title">PROJECT CHIRON v0.3.2rc1 개발 아키텍처</title>
+  <title id="title">PROJECT CHIRON v0.3.3 개발 아키텍처</title>
   <desc id="desc">공개 공고는 공식 사이트와 기존 MCP에서 수집해 근거와 함께 저장한다. AI 클라이언트와 REST는 하나의 Core를 사용한다. 장학금 판정과 지원서 준비는 권한을 확인한 뒤 사용자 메모리를 읽는다. 독립 평가는 별도 환경에서 수행한다.</desc>
   <defs>
     <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#435e71"/></marker>
@@ -19,7 +19,7 @@
     .evaluation rect {fill:white;stroke:#8c88a3;stroke-width:1.5}
   </style>
   <rect width="1320" height="1130" fill="#fff"/>
-  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.3.2rc1  /  DEVELOPMENT</text>
+  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.3.3  /  DEVELOPMENT</text>
   <text x="38" y="86" class="heading">공고와 개인 기록이 만나는 곳</text>
   <text x="40" y="119" class="subtitle">공식 원문에서 지원 자격을 읽고, 사용자가 확인한 사실과 대조하는 과정</text>
   <rect x="38" y="144" width="425" height="612" rx="14" fill="#edf5f2" stroke="#c0d7cf"/>
@@ -55,14 +55,14 @@
   <g id="collector" data-zone="collection" class="public">
     <rect x="80" y="311" width="335" height="86" rx="8"/>
     <text x="96" y="339" class="n">M01–M03  발견, 수집, 복구</text>
-    <text x="96" y="363" class="body">후보 게시판 선택과 독립 목록 검증</text>
-    <text x="96" y="387" class="body">실패 원인과 재검증 범위 기록</text>
+    <text x="96" y="363" class="body">게시판 후보, 번호 링크와 글 식별자 검증</text>
+    <text x="96" y="387" class="body">마감 근거 소실 시 이전 규칙 복원</text>
   </g>
   <g id="evidence" data-zone="collection" class="public">
     <rect x="80" y="421" width="335" height="93" rx="8"/>
     <text x="96" y="449" class="n">M04–M07  문서와 근거 검증</text>
     <text x="96" y="473" class="body">목록, 표, 프로그램별 조건과 일정</text>
-    <text x="96" y="497" class="body">문서 버전, 인용 위치와 논리 범위 대조</text>
+    <text x="96" y="497" class="body">셀 좌표, 제외 조건과 정정 범위</text>
   </g>
   <g id="store" data-zone="collection" class="public">
     <rect x="80" y="572" width="335" height="98" rx="8"/>
@@ -83,7 +83,7 @@
   <g id="gateway" data-zone="service" class="service">
     <rect x="523" y="295" width="421" height="78" rx="8"/>
     <text x="539" y="323" class="n">MCP와 로컬 빌더 어댑터</text>
-    <text x="539" y="347" class="body">빌더는 공개 조회 7개만 제공</text>
+    <text x="539" y="347" class="body">공개 조회 7개 요청과 응답 검증</text>
   </g>
   <g id="core" data-zone="service" class="service">
     <rect x="698" y="412" width="443" height="68" rx="8"/>
@@ -104,25 +104,25 @@
     <rect x="515" y="642" width="355" height="86" rx="8"/>
     <text x="531" y="670" class="n">M08, M10–M15  개인 지원 판단</text>
     <text x="531" y="694" class="body">필수 자격, 한국어 검색과 추천</text>
-    <text x="531" y="718" class="body">문항별 경험, 주장 검토와 일정</text>
+    <text x="531" y="718" class="body">문항 주제와 경험 근거, 일정 충돌</text>
   </g>
   <g id="memory" data-zone="service" class="private">
     <rect x="957" y="642" width="293" height="86" rx="8"/>
     <text x="973" y="670" class="n">M09  사용자 커리어 메모리</text>
     <text x="973" y="694" class="body">private.sqlite3</text>
-    <text x="973" y="718" class="body">경험별 역할, 역량, 성과와 인용</text>
+    <text x="973" y="718" class="body">역할, 개인과 팀의 성과 및 증빙</text>
   </g>
   <g id="skills" data-zone="evaluation" class="evaluation">
     <rect x="64" y="833" width="342" height="105" rx="8"/>
     <text x="80" y="861" class="n">M16  외부 기술 검토</text>
     <text x="80" y="885" class="body">실패 유형에 맞는 기술 후보 조회</text>
-    <text x="80" y="909" class="body">격리 비교와 버전별 승인 이력</text>
+    <text x="80" y="909" class="body">권고 개정과 재심사 후 새 평가</text>
   </g>
   <g id="predictions" data-zone="evaluation" class="evaluation">
     <rect x="462" y="833" width="384" height="105" rx="8"/>
     <text x="478" y="861" class="n">M17  고정된 제품으로 예측</text>
     <text x="478" y="885" class="body">공개 원문, 첨부, 합성 프로필 고정</text>
-    <text x="478" y="909" class="body">규칙, 모델 단독, 하이브리드 비교</text>
+    <text x="478" y="909" class="body">사례와 알고리즘별 오판 및 관측 소실</text>
   </g>
   <g id="scoring" data-zone="evaluation" class="evaluation">
     <rect x="890" y="833" width="360" height="105" rx="8"/>
@@ -132,6 +132,6 @@
   </g>
   <text data-note="true" x="65" y="968" class="body">공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.</text>
   <text data-note="true" x="40" y="1029" class="zone">검증 범위와 다음 단계</text>
-  <text data-note="true" x="40" y="1065" class="body">0.3.2rc1 M1 실측  |  설치한 빌더 공개 조회 7/7, 전체 회귀 591/593 통과. 나머지 2개는 다른 OS 전용.</text>
+  <text data-note="true" x="40" y="1065" class="body">0.3.3 개발판  |  군산대 번호형 목록은 재생에서 검증했다. 학과 홈페이지 메뉴에서 시작한 자동 등록은 다음 쪽에서 중단됐다.</text>
   <text data-note="true" x="40" y="1094" class="body">남은 검증  |  Windows와 Linux 설치, 수집기 직접 HTTPS, 주최 측 빌더 호출, 팀원 보관 독립 장학금 20건.</text>
 </svg>

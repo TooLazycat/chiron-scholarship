@@ -5,7 +5,7 @@
 
 | 항목 | 관측값 |
 |---|---|
-| 현재 소스 패키지 | `0.3.2rc1` |
+| 현재 소스 패키지 | `0.3.3` |
 | 공개 배포 | [v0.3.1](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.1) |
 | 공개판 검증 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
 | 공개판 Mac 회귀 시험 | 554개 중 552개 통과, 2개 생략, 실패 0개 |
@@ -17,6 +17,16 @@
 
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
+
+## 0.3.3 개발 이력 복원
+
+`CHIRON-v0.3.3-4a309ec.bundle`을 별도 저장소에 복원했다. 저장한 파일의 SHA-256은 `7198575d737baad5757d275bdad42d8d44b8e7993685a6e0d323b2d95baed396`이다. 복원한 `4a309ec`에서 Git 객체 무결성을 검사했고, 조상 이력에 v0.3.2 제품 `7a23d3e`와 검증 커밋 `951d887`이 차례로 들어 있음을 확인했다.
+
+수집기 수정은 `5a8a5d1`, 모델 호출과 응답 재생의 비교 기록을 검사하는 코드는 `14f53f6`에 있다. 수집 결과는 보관한 원문에서 재생했고 팀원이 보관한 장학금 20건은 계속 봉인했다. [엔진별 측정 기록](../verification/033/README.md), [모델 비교 조건](../verification/033/continuous/README.md)
+
+## 0.3.2 통합 개발
+
+제품 `7a23d3e`를 설치했고, 개발 회귀 624건 중 622건 통과, 다른 OS 전용 2건 생략, 실패 0건이었다. PR #15 이후 소스의 결과는 [이번 개발 검증](../verification/032-next/README.md)에 기록했다. 팀원 보관 장학금 20건, 실제 빌더 호출, 운영 수집기의 직접 접속은 각각 별도 결과가 필요하다.
 
 ## 0.3.2rc1 개발 측정
 

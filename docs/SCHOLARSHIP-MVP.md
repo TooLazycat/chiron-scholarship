@@ -10,7 +10,7 @@
 
 ## 동시에 신청하거나 수혜할 수 있는 공고
 
-두 개에서 다섯 개의 장학금을 선택하면 각 부분집합의 신청과 수혜 제약, 확인하지 못한 조건을 볼 수 있습니다. 같은 기간의 일회성 확정 단가 등 계산 조건을 갖춘 경우에만 합계를 제공합니다. [금융 조합의 입력과 한계](modules/financial-combinations.md), [실제 공고에서 확보한 조건 범위](INHA-DEVELOPMENT-REPLAY.md)
+장학금, 생활비 지원, 교내 근로, 인턴 공고 중 2~5건을 선택하면 조합별 신청과 수혜 제약, 겹치는 면접·근무 시간, 확인이 필요한 공고를 볼 수 있습니다. 같은 기간의 일회성 확정 단가 등 계산 조건을 갖춘 경우에만 합계를 제공합니다. [금융 조합의 입력과 한계](modules/financial-combinations.md), [실제 공고에서 확보한 조건 범위](INHA-DEVELOPMENT-REPLAY.md)
 
 rc3에서 공식 모집 자료 33건을 별도 개발 세트에 추가했습니다. 사용자의 전공과 단어가 겹치지 않아도 신청 요건과 모집 시기를 확인할 수 있습니다. 지급 주기와 최대 금액을 따로 표시하며, 원문이나 사용자 정보가 부족하면 추가 확인 목록에서 확인할 수 있습니다. [33건의 출처와 가져오기](SCHOLARSHIP-SOURCES-rc3.md), [후보와 금융 조건](modules/retrieval-and-ranking-algorithms.md), [팀원 추출 계약](../benchmarks/scholarship/EXTRACTION-CONTRACT.md)
 

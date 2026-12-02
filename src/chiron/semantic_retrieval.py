@@ -4,7 +4,7 @@ import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from itertools import pairwise
+from itertools import chain, pairwise
 
 # Short, hand-authored reference contexts supplement the current titles when two
 # names for a concept do not co-occur there (especially across Korean and English).
@@ -28,23 +28,8 @@ REFERENCE_CONTEXTS = (
     "음악 연주 공연 콘서트 버스킹 music performance concert",
     "마케팅 광고 홍보 브랜딩 marketing advertising brand",
 )
-BOILERPLATE = frozenset(
-    [
-        "공고",
-        "모집",
-        "공고문",
-        "안내",
-        "채용공고",
-        "모집공고",
-        "신청",
-        "접수",
-        "사업",
-        "대상",
-        "년도",
-        "하반기",
-        "상반기",
-    ]
-)
+POSTING_TERMS = frozenset({"공고", "공고문", "모집", "모집공고", "안내", "신청", "접수"})
+BOILERPLATE = POSTING_TERMS | {"채용공고", "사업", "대상", "년도", "하반기", "상반기"}
 WORDS = re.compile("[가-힣]+|[a-z0-9]+")
 
 
@@ -99,6 +84,9 @@ def _content_words(text):
     )
 
 
+_REFERENCE_TERMS = tuple(_content_words(line) for line in REFERENCE_CONTEXTS)
+
+
 def _context_scores(titles, query):
     """Each term vector has one axis per context in which that term occurred.
 
@@ -107,12 +95,12 @@ def _context_scores(titles, query):
     Sparse postings avoid constructing a document-by-document matrix.
     """
     docs = [_content_words(title) for title in titles]
-    contexts = docs + [_content_words(line) for line in REFERENCE_CONTEXTS]
+    context_count = len(docs) + len(_REFERENCE_TERMS)
     postings = defaultdict(list)
-    for axis, tokens in enumerate(contexts):
+    for axis, tokens in enumerate(chain(docs, _REFERENCE_TERMS)):
         for token in tokens:
             postings[token].append(axis)
-    idf = {t: math.log1p(len(contexts) / len(axes)) for t, axes in postings.items()}
+    idf = {t: math.log1p(context_count / len(axes)) for t, axes in postings.items()}
     query_vector = Counter()
     for token in _content_words(query):
         axes = postings.get(token, ())
@@ -137,9 +125,15 @@ def score_titles(documents, query):
     """Scores for one request. No profile, title, index or query is persisted."""
     documents = list(documents)
     titles = [title for _, title in documents]
-    bm25 = _bm25([words(t) for t in titles], words(query))
-    korean = _bm25([list(korean_terms(t)) for t in titles], korean_terms(query))
-    context = _context_scores(titles, query)
+    # A posting that shares only recruitment boilerplate offers no evidence of a topic.
+    # Keep the query's original punctuation between meaningful words for Hangul bigrams.
+    topic = WORDS.sub(
+        lambda token: "." if token[0] in POSTING_TERMS else token[0],
+        unicodedata.normalize("NFKC", query).casefold(),
+    )
+    bm25 = _bm25([words(t) for t in titles], words(topic))
+    korean = _bm25([list(korean_terms(t)) for t in titles], korean_terms(topic))
+    context = _context_scores(titles, topic)
     return {
         key: {
             "word_bm25": word,

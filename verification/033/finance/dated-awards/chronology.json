@@ -1,0 +1,32 @@
+{
+  "previous_commit": "602faf93a8533a6902c7ed1916fe19fd92bcc5d4",
+  "origin": "new development counterexamples; official-data extraction and normal service calls on fabricated notices",
+  "test_module": "tests.test_portfolio_schedule.MixedPortfolioTests",
+  "tests": [
+    "test_payout_before_verified_interview_and_internal_overlap_do_not_rank",
+    "test_local_day_touching_events_and_later_work_keep_conditional_awards"
+  ],
+  "pre_fix_failed": 2,
+  "post_fix_passed": 2,
+  "all_related_tests": 14,
+  "skipped": 0,
+  "original_eight_payout_cutoffs_identical": true,
+  "observed_review_pair": {
+    "before_krw_by_date": {
+      "2027-01-05": 100000,
+      "2027-01-20": 200000
+    },
+    "after_krw_by_date": {},
+    "source_terms_retained": true
+  },
+  "confirmed_positive_and_negative_controls": {
+    "after_krw_by_date": {
+      "2027-01-10": 100000,
+      "2027-01-12": 200000
+    },
+    "same_day_interview_payment_allowed_with_intraday_order_unknown": true,
+    "later_work_allowed": true,
+    "touching_intervals_allowed": true,
+    "next_korean_day_early_interview_excluded": true
+  }
+}

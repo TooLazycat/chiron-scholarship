@@ -1,12 +1,13 @@
 import json
 import os
+import re
 import secrets
 import uuid
 from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 
-from .applications import experience_links, verify_draft
+from .applications import competency_index, experience_links, reviewed_draft, verify_draft
 from .career_documents import document_fields, duplicate_candidates
 from .core import ChironError, cleaned, digest, identifier, iso, json_text, now
 from .credentials import new_token_file
@@ -41,6 +42,9 @@ EXPERIENCE_TEXT = {
     "project",
     "role",
 }
+_DOCUMENT_EXPERIENCE = re.compile(
+    r"career-doc:([a-zA-Z0-9_.:-]{1,128})@([1-9][0-9]{0,17})#experience:([1-9][0-9]?)"
+)
 EXPERIENCE_STATES = {"proposed", "user_confirmed"}
 APPLICATION_STATES = (
     "interested",
@@ -312,11 +316,16 @@ class CareerMemory:
         ).fetchone()
 
     @staticmethod
-    def _experiences(connection, actor: str) -> list[dict]:
+    def _experiences(connection, actor: str, *, for_application: str | None = None) -> list[dict]:
+        sql = "SELECT id, version, fields FROM experiences e WHERE user_id=?"
+        params = [actor]
+        if for_application is not None:
+            sql += " AND id IN (SELECT experience_id FROM draft_experiences WHERE user_id=? AND opportunity_id=?)"
+            params.extend([actor, for_application])
         rows = connection.execute(
-            "SELECT id, version, fields FROM experiences e WHERE user_id=? AND version=("
-            "SELECT MAX(version) FROM experiences WHERE user_id=e.user_id AND id=e.id) ORDER BY id",
-            (actor,),
+            sql + " AND version=(SELECT MAX(version) FROM experiences "
+            "WHERE user_id=e.user_id AND id=e.id) ORDER BY id",
+            params,
         )
         return [_fields(row) | {"id": row["id"]} for row in rows]
 
@@ -591,6 +600,35 @@ class CareerMemory:
                 ]
             return result
 
+    def _material_links(self, connection, owner, experiences):
+        links = experience_links(experiences)
+        for link in links:
+            match = _DOCUMENT_EXPERIENCE.fullmatch(link["evidence_ref"] or "")
+            if not match:
+                continue
+            key, revision, entry_number = match.groups()
+            row = self._document_row(connection, owner, key, int(revision))
+            if row is None:
+                continue
+            document = json.loads(row["fields"])
+            index = int(entry_number) - 1
+            approved = document.get("approved", {}).get("experiences", [])
+            if index >= len(approved):
+                continue
+            binding = approved[index]
+            if binding["id"] != link["experience_id"] or binding["status"] != "confirmed":
+                continue
+            entry = document["experiences"][index]
+            for field, fact in link["facts"].items():
+                if entry["fields"].get(field) == fact["value"] and field in entry["evidence"]:
+                    fact["source_span"] = entry["evidence"][field]
+            link["source_document"] = {
+                "id": key,
+                "version": row["version"],
+                "source_sha256": document["source_sha256"],
+            }
+        return links
+
     def material_index(self, token, *, limit=30, offset=0) -> dict:
         if type(limit) is not int or not 1 <= limit <= 100 or type(offset) is not int or offset < 0:
             raise ValueError("Invalid pagination")
@@ -604,10 +642,12 @@ class CareerMemory:
                 (owner, limit + 1, offset),
             ).fetchall()
             experiences = self._experiences(connection, owner)
+            links = self._material_links(connection, owner, experiences)
             return {
                 "profile": _fields(self._current_profile(connection, owner)),
                 "experiences": experiences,
-                "experience_links": experience_links(experiences),
+                "experience_links": links,
+                "competency_index": competency_index(links),
                 "documents": [dict(row) for row in docs[:limit]],
                 "next_offset": offset + limit if len(docs) > limit else None,
             }
@@ -753,17 +793,23 @@ class CareerMemory:
             "SELECT fields, review_status, reviewed_at FROM drafts "
             "WHERE user_id=? AND opportunity_id=? ORDER BY id",
             (actor, key),
+        ).fetchall()
+        latest = (
+            {
+                exp["id"]: exp
+                for exp in CareerMemory._experiences(connection, actor, for_application=key)
+            }
+            if drafts
+            else {}
         )
         return {
             "opportunity_id": key,
             **dict(row),
             "events": [json.loads(item["fields"]) for item in events],
             "drafts": [
-                json.loads(item["fields"])
-                | {
-                    "review_status": item["review_status"],
-                    "reviewed_at": item["reviewed_at"],
-                }
+                reviewed_draft(
+                    json.loads(item["fields"]), item["review_status"], item["reviewed_at"], latest
+                )
                 for item in drafts
             ],
         }
@@ -883,7 +929,7 @@ class CareerMemory:
                 "WHERE user_id=? AND opportunity_id=? AND id=?",
                 (actor, key, draft["id"]),
             ).fetchone()
-            return draft | dict(row)
+            return reviewed_draft(draft, row["review_status"], row["reviewed_at"], latest)
 
     def approve_draft(self, token: str, key: str, draft_id: str) -> dict:
         identifier(key)
@@ -909,4 +955,4 @@ class CareerMemory:
                 "WHERE user_id=? AND opportunity_id=? AND id=?",
                 (reviewed_at, actor, key, draft_id),
             )
-            return draft | {"review_status": "approved", "reviewed_at": reviewed_at}
+            return reviewed_draft(draft, "approved", reviewed_at, latest)

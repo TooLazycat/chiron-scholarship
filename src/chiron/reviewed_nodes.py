@@ -40,8 +40,18 @@ def ordered(rule):
         elif rule["kind"] == "year_in":
             rule = rule | {"value": sorted(set(rule["value"]))}
         return rule
-    children = sorted((ordered(r) for r in rule["conditions"]), key=json_text)
-    return {"operator": rule["operator"], "conditions": children}
+    children = [ordered(r) for r in rule["conditions"]]
+    if rule["operator"] == "any":
+        # All year_in predicates read the same profile field. A missing year is
+        # unknown for every branch, so union also preserves the unknown case.
+        years = {y for r in children if r.get("kind") == "year_in" for y in r["value"]}
+        if years:
+            children = [r for r in children if r.get("kind") != "year_in"]
+            years_rule = {"kind": "year_in", "value": sorted(years)}
+            if not children:
+                return years_rule
+            children.append(years_rule)
+    return {"operator": rule["operator"], "conditions": sorted(children, key=json_text)}
 
 
 def leaf_meaning(quote):
@@ -59,10 +69,24 @@ def match_leaf(quote, proposed):
     return equivalent_meaning(leaf_meaning(quote), proposed) is True
 
 
+def _constraint_atom(rule):
+    """Ages, brackets and credit counts are integral; residence uses anniversary dates."""
+    if rule["kind"] not in {"age", "aid_bracket", "credits"}:
+        return json_text(rule)
+    op, value = rule["op"], rule["value"]
+    if op == "gt":
+        rule = rule | {"op": "gte", "value": value + 1}
+    elif op == "lt":
+        rule = rule | {"op": "lte", "value": value - 1}
+    elif op == "between" and value[0] == value[1]:
+        rule = rule | {"op": "eq", "value": value[0]}
+    return json_text(rule)
+
+
 def _compile(rule, atoms):
     if "operator" in rule:
         return rule["operator"], tuple(_compile(c, atoms) for c in rule["conditions"])
-    key = json_text(ordered(rule))
+    key = _constraint_atom(rule)
     atoms.add(key)
     return key
 
@@ -90,10 +114,12 @@ def equivalent_meaning(expected, proposed):
         if rule.get("kind") == "unparsed":
             return None
         pending.extend(rule.get("conditions", ()))
+    expected, proposed = ordered(expected), ordered(proposed)
+    if expected == proposed:
+        return True
     known, offered = set(), set()
     left, right = _compile(expected, known), _compile(proposed, offered)
-    matched = ordered(expected) == ordered(proposed)
-    if not matched and known == offered and len(known) <= 6:
+    if known == offered and len(known) <= 6:
         # False, unknown and true. Binary truth tables alone would permit A OR NOT A
         # to turn absent applicant evidence into a positive decision.
         names = sorted(known)
@@ -102,6 +128,6 @@ def equivalent_meaning(expected, proposed):
             if _truth(left, values) != _truth(right, values):
                 return False
         return True
-    elif not matched and known == offered:
+    elif known == offered:
         return None  # The enumeration budget cannot establish semantic disagreement.
-    return matched
+    return False

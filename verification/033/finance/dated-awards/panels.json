@@ -1,0 +1,40 @@
+{
+  "greedy_conflict": {
+    "offers": [
+      ["A", 9, 5, "10:00 ~ 12:00", "living", "allowed"],
+      ["B", 6, 5, "10:00 ~ 11:00", "living", "allowed"],
+      ["C", 6, 7, "11:00 ~ 12:00", "living", "allowed"],
+      ["D", 8, 9, "12:00 ~ 13:00", "living", "allowed"],
+      ["E", 50, 5, "14:00 ~ 15:00", "tuition", "allowed"]
+    ],
+    "expected": [[5,9,["A"]],[7,12,["BC"]],[9,20,["BCD"]]]
+  },
+  "same_purpose_and_touching": {
+    "offers": [
+      ["A", 8, 5, "10:00 ~ 11:00", "living", "same_purpose"],
+      ["B", 4, 5, "11:00 ~ 12:00", "living", "allowed"],
+      ["C", 4, 5, "12:00 ~ 13:00", "living", "allowed"],
+      ["D", 9, 7, "14:00 ~ 15:00", "living", "forbidden"]
+    ],
+    "expected": [[5,8,["A","BC"]],[7,9,["D"]]]
+  },
+  "cash_evidence": {
+    "offers": [
+      ["A", 50, 3, "10:00 ~ 11:00", "living", "estimated_day"],
+      ["B", 40, 4, "11:00 ~ 12:00", "living", "range_amount"],
+      ["C", 35, 6, "12:00 ~ 13:00", "living", "repayable"],
+      ["D", 15, 8, "13:00 ~ 14:00", "living", "allowed"],
+      ["E", 20, 8, "pending", "living", "allowed"]
+    ],
+    "expected": [[8,15,["D"]]]
+  },
+  "application_limit_and_joint_ties": {
+    "offers": [
+      ["A", 7, 3, "10:00 ~ 11:00", "living", "forbid_application"],
+      ["B", 2, 3, "10:00 ~ 11:00", "living", "allowed"],
+      ["C", 5, 5, "13:00 ~ 14:00", "living", "allowed"],
+      ["D", 5, 5, "13:30 ~ 14:30", "living", "allowed"]
+    ],
+    "expected": [[3,7,["A"]],[5,7,["A","BC","BD"]]]
+  }
+}

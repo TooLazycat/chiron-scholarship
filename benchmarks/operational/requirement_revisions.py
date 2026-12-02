@@ -64,8 +64,7 @@ def observe(engine, data, phase):
             {"path": n["path"], "locator": n["locator"], "quote": n["quote"]} for n in nodes
         ],
         "node_sources_current": all(
-            n["content_sha256"] == sha and n["url"] == url and n["quote"] in body
-            for n in nodes
+            n["content_sha256"] == sha and n["url"] == url and n["quote"] in body for n in nodes
         ),
         "id": row["id"],
         "official_url": row["official_url"],

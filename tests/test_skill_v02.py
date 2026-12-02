@@ -166,6 +166,9 @@ class DiscoveryTests(TestCase):
                 self.assertTrue(
                     row["artifact_sha256s"] and row["verification_sources"] and row["replacement"]
                 )
+                self.assertTrue(
+                    all((CATALOG.parents[1] / ref).is_file() for ref in row["experiment_records"])
+                )
                 self.assertNotEqual(inspect_skill(CATALOG, name)["state"], "ACTIVE")
 
     def test_local_recommendations_survive_failed_provider(self):
@@ -387,12 +390,15 @@ class GovernanceTests(WorkspaceTest):
         self.assertEqual(inspect_skill(self.path, "pypdf", db=self.store.db)["state"], "REVIEWED")
 
     def test_upgrade_keeps_decisions_and_requires_new_evidence_for_activation(self):
+        from chiron import infrastructure
         from chiron.infrastructure import Database
 
+        old_dir = self.location / "old-public"
+        old_files = infrastructure._migration_files("public")[:7]
+        with patch.object(infrastructure, "_migration_files", return_value=old_files):
+            self.store.db = Database(old_dir, "public")
         row = inspect_skill(self.path, "Scrapy")
         with self.store.db.transaction(write=True) as c:
-            c.execute("ALTER TABLE skill_reviews DROP COLUMN comparison")
-            c.execute("PRAGMA user_version=7")
             c.execute(
                 "INSERT INTO skill_reviews(name,revision_key,previous,state,reason,evidence,reviewed_at) VALUES(?,?,?,?,?,?,?)",
                 (
@@ -405,7 +411,7 @@ class GovernanceTests(WorkspaceTest):
                     "2026-01-01",
                 ),
             )
-        Database(self.location, "public")
+        self.store.db = Database(old_dir, "public")
         old = inspect_skill(self.path, "Scrapy", db=self.store.db)
         self.assertEqual(old["state"], "TESTED")
         self.assertIsNone(old["recent_reviews"][0]["comparison"])

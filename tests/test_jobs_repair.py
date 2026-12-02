@@ -145,7 +145,49 @@ class RepairJobTests(WorkspaceTest):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["followup_state"], "failed")
         self.assertIsNotNone(rows[0]["followup_scan_id"])
-        self.assertEqual(self.store.rule(self.source.id)["version"], activated["candidate_version"])
+        self.assertEqual(self.store.rule(self.source.id)["version"], self.original)
+        self.assertEqual(rows[0]["report"]["followup"]["restored_version"], self.original)
+        self.assertEqual(rows[0]["report"]["next_action"], "review_restored_rule")
+        self.assertEqual(
+            self.store.rule(self.source.id, activated["candidate_version"])["lifecycle_state"],
+            "ROLLED_BACK",
+        )
+        self.at += 1000
+        self.assertIsNone(self.work())
+
+    def test_followup_transport_failure_does_not_rollback(self):
+        self.policy("activate_validated")
+        candidate = self.work()["repair"]["candidate_version"]
+        self.at += 2
+        capture = _bundle(True)
+        with patch.object(
+            capture, "get", side_effect=ChironError("ROBOTS_DISALLOWED", "restricted")
+        ):
+            self.work(capture)
+        event = self.queue.status()["repairs"][0]
+        self.assertEqual(event["report"]["followup"]["code"], "ROBOTS_DISALLOWED")
+        self.assertNotIn("restored_version", event["report"]["followup"])
+        self.assertEqual(self.store.rule(self.source.id)["version"], candidate)
+
+    def test_followup_does_not_rollback_after_operator_reactivation(self):
+        self.policy("activate_validated")
+        candidate = self.work()["repair"]["candidate_version"]
+        self.store.activate_rule(self.source.id, self.original)
+        self.store.activate_rule(self.source.id, candidate)
+        self.at += 2
+        self.work(_bundle())
+        self.assertEqual(
+            self.queue.status()["repairs"][0]["report"]["next_action"], "operator_review"
+        )
+        self.assertEqual(self.store.rule(self.source.id)["version"], candidate)
+
+    def test_followup_does_not_rollback_after_policy_revocation(self):
+        self.policy("activate_validated")
+        candidate = self.work()["repair"]["candidate_version"]
+        self.policy("manual")
+        self.at += 2
+        self.work(_bundle())
+        self.assertEqual(self.store.rule(self.source.id)["version"], candidate)
 
     def test_aba_active_pointer_change_during_holdout_is_fenced(self):
         self.policy("activate_validated")
