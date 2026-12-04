@@ -1,0 +1,531 @@
+{
+  "official": {
+    "notice_count": 10,
+    "decision_accuracy": {
+      "numerator": 60,
+      "denominator": 70,
+      "ratio": 0.8571
+    },
+    "condition_omission_rate": {
+      "numerator": 64,
+      "denominator": 67,
+      "ratio": 0.9552
+    },
+    "rule_not_returned_rate": {
+      "numerator": 0,
+      "denominator": 10,
+      "ratio": 0.0
+    },
+    "false_eligible_rate": {
+      "numerator": 0,
+      "denominator": 70,
+      "ratio": 0.0
+    },
+    "false_eligible_strict": {
+      "numerator": 0,
+      "denominator": 31,
+      "ratio": 0.0
+    },
+    "eligible_missed_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null
+    },
+    "scope": "captured_body_replay",
+    "partition": "development"
+  },
+  "additional": {
+    "accuracy": {
+      "numerator": 60,
+      "denominator": 70,
+      "rate": 0.8571
+    },
+    "unparsed_gold_leaves": 30,
+    "all_leaf_recall_strict_path": {
+      "numerator": 3,
+      "denominator": 67,
+      "rate": 0.0448
+    },
+    "supported_leaf_recall_strict_path": {
+      "numerator": 3,
+      "denominator": 37,
+      "rate": 0.0811
+    },
+    "supported_leaf_recall_ignoring_operator_path": {
+      "numerator": 3,
+      "denominator": 37,
+      "rate": 0.0811
+    },
+    "eligible_missed": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_eligible_all_noneligible": {
+      "numerator": 0,
+      "denominator": 70,
+      "rate": 0.0
+    },
+    "ineligible_recall": {
+      "numerator": 31,
+      "denominator": 31,
+      "rate": 1.0
+    },
+    "decision_coverage": {
+      "numerator": 41,
+      "denominator": 70,
+      "rate": 0.5857
+    },
+    "accuracy_within_definitive_decisions": {
+      "numerator": 31,
+      "denominator": 41,
+      "rate": 0.7561
+    },
+    "gold_leaf_kinds": {
+      "enrollment": 9,
+      "education_level": 1,
+      "unparsed": 30,
+      "aid_bracket": 9,
+      "gpa": 9,
+      "credits": 7,
+      "year_in": 2
+    },
+    "exact_match_by_kind": {
+      "education_level": 1,
+      "enrollment": 2
+    },
+    "source_checks": {
+      "applicable_returned": 28,
+      "source_url": 28,
+      "literal_quote": 28,
+      "gold_exact_quote_locator": 19
+    },
+    "notice_scope": {
+      "total": 10,
+      "complete_leaf_multiset_and_marker": 0,
+      "expired_at_cutoff": 10,
+      "included_attachments": 0
+    },
+    "confusion": {
+      "NEEDS_VERIFICATION -> NEEDS_VERIFICATION": 29,
+      "NEEDS_VERIFICATION -> INELIGIBLE": 10,
+      "INELIGIBLE -> INELIGIBLE": 31
+    },
+    "pairwise_against_frozen_reference": {
+      "improved": 31,
+      "regressed": 10,
+      "unchanged_decisions": 29,
+      "changes": [
+        {
+          "case": "dev-chosun-national-work-2026-2-3rd",
+          "profile": "highinc_y4",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-chosun-national-work-2026-2-3rd",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-chosun-national-work-2026-2-3rd",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-ssu-hana-recommend-2026-2",
+          "profile": "midinc_y2",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-ssu-hana-recommend-2026-2",
+          "profile": "highinc_y4",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-ssu-hana-recommend-2026-2",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-ssu-hana-recommend-2026-2",
+          "profile": "grad_m1",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-seoultech-woogang-2026",
+          "profile": "midinc_y2",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-seoultech-woogang-2026",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-seoultech-woogang-2026",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-seoultech-woogang-2026",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hallym-national-excellence-stem-2026",
+          "profile": "lowinc_y3",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hallym-national-excellence-stem-2026",
+          "profile": "midinc_y2",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hallym-national-excellence-stem-2026",
+          "profile": "highinc_y4",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hallym-national-excellence-stem-2026",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hallym-national-excellence-stem-2026",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hallym-national-excellence-stem-2026",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-yonsei-gyeongwon-7th-2026",
+          "profile": "lowinc_y3",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-yonsei-gyeongwon-7th-2026",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-yonsei-gyeongwon-7th-2026",
+          "profile": "leave_y3",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-yonsei-gyeongwon-7th-2026",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hanyang-kc-future-9th-2026",
+          "profile": "lowinc_y3",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hanyang-kc-future-9th-2026",
+          "profile": "highinc_y4",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hanyang-kc-future-9th-2026",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hanyang-kc-future-9th-2026",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-hanyang-kc-future-9th-2026",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-msu-national-work-2026-2-3rd",
+          "profile": "highinc_y4",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-msu-national-work-2026-2-3rd",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inha-hana-2026-corrected",
+          "profile": "midinc_y2",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inha-hana-2026-corrected",
+          "profile": "highinc_y4",
+          "gold": "NEEDS_VERIFICATION",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inha-hana-2026-corrected",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inha-hana-2026-corrected",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inha-hana-2026-corrected",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inu-insong-2026",
+          "profile": "highinc_y4",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inu-insong-2026",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inu-insong-2026",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-inu-insong-2026",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-cnu-geo-insong-2026",
+          "profile": "highinc_y4",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-cnu-geo-insong-2026",
+          "profile": "lowgpa_y1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-cnu-geo-insong-2026",
+          "profile": "leave_y3",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        },
+        {
+          "case": "dev-cnu-geo-insong-2026",
+          "profile": "grad_m1",
+          "gold": "INELIGIBLE",
+          "before": "NEEDS_VERIFICATION",
+          "after": "INELIGIBLE"
+        }
+      ]
+    },
+    "cases": {
+      "dev-chosun-national-work-2026-2-3rd": {
+        "gold_leaves": 6,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 1,
+        "known_exact_any_path": 1,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-11-04T06:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-ssu-hana-recommend-2026-2": {
+        "gold_leaves": 8,
+        "gold_unparsed": 4,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-09-23T06:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": false
+      },
+      "dev-seoultech-woogang-2026": {
+        "gold_leaves": 7,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 1,
+        "known_exact_any_path": 1,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-05-12",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-hallym-national-excellence-stem-2026": {
+        "gold_leaves": 7,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 1,
+        "known_exact_any_path": 1,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-11-23",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-yonsei-gyeongwon-7th-2026": {
+        "gold_leaves": 4,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 5,
+        "deadline_in_archived_gold": "2026-09-30",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-hanyang-kc-future-9th-2026": {
+        "gold_leaves": 6,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2025-12-29T03:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-msu-national-work-2026-2-3rd": {
+        "gold_leaves": 7,
+        "gold_unparsed": 5,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-10-02",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-inha-hana-2026-corrected": {
+        "gold_leaves": 8,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 5,
+        "deadline_in_archived_gold": "2026-09-23T08:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-inu-insong-2026": {
+        "gold_leaves": 8,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 7,
+        "deadline_in_archived_gold": "2026-10-02T02:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-cnu-geo-insong-2026": {
+        "gold_leaves": 6,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 7,
+        "deadline_in_archived_gold": "2026-10-27T02:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      }
+    }
+  }
+}

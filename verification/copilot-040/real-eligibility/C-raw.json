@@ -1,0 +1,1091 @@
+{
+  "dev-chosun-national-work-2026-2-3rd": {
+    "official_url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+    "fields": {
+      "eligibility": {
+        "value": "아래 두 가지 조건을 모두 충족하는 학부 재학생",
+        "quote": "2. 지원자격: 아래 두 가지 조건을 모두 충족하는 학부 재학생",
+        "url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+        "locator": "text line 5"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "education_level",
+              "value": "undergraduate"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "national_work_application",
+              "value": true,
+              "term": "2026-2"
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 9,
+              "period": "2026-2",
+              "op": "<=",
+              "term": "2026-2"
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "gpa",
+                  "value": 1.88,
+                  "period": "previous_term",
+                  "op": ">="
+                },
+                {
+                  "kind": "percentile",
+                  "value": 70,
+                  "period": "previous_term",
+                  "op": ">="
+                }
+              ]
+            },
+            {
+              "kind": "aid_bracket_verifiable",
+              "value": true
+            },
+            {
+              "kind": "documents_complete",
+              "value": true
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "any",
+                  "conditions": [
+                    {
+                      "kind": "excess_semester",
+                      "value": true
+                    },
+                    {
+                      "kind": "enrollment",
+                      "value": "degree_deferred"
+                    },
+                    {
+                      "kind": "enrollment",
+                      "value": "dismissed"
+                    },
+                    {
+                      "kind": "scholarship",
+                      "value": "장애대학생 봉사유형(도우미)"
+                    },
+                    {
+                      "kind": "scholarship",
+                      "value": "대학생 청소년교육지원장학생"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "2. 지원자격: 아래 두 가지 조건을 모두 충족하는 학부 재학생",
+        "url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+        "locator": "text line 5"
+      },
+      "deadline_at": {
+        "value": "2026-11-04T06:00:00Z",
+        "quote": "가. 신청기간: 2026. 10. 30.(금) 10:00 ~ 11. 4.(수) 15:00",
+        "url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+        "locator": "text line 12"
+      },
+      "hourly_wage": {
+        "value": 10320,
+        "quote": "다. 장학금액: 월 실제 근로시간 * 시급(10,320원)",
+        "url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+        "locator": "text line 21"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "NEEDS_VERIFICATION",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "NEEDS_VERIFICATION",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-ssu-hana-recommend-2026-2": {
+    "official_url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+    "fields": {
+      "eligibility": {
+        "value": "대한민국 국적자로 아래의 선발대상 학교, 학업성적, 소득 요건을 모두 충족하는 학생",
+        "quote": "– 대한민국 국적자로 아래의 선발대상 학교, 학업성적, 소득 요건을 모두 충족하는 학생",
+        "url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+        "locator": "text line 7"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "nationality",
+              "value": "대한민국"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "regular_registration",
+              "value": true
+            },
+            {
+              "kind": "school_location",
+              "value": "대한민국"
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "registered_semesters",
+                  "value": 8,
+                  "period": "2026-2",
+                  "op": "<="
+                },
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "kind": "major",
+                      "value": "건축학부 건축학전공"
+                    },
+                    {
+                      "kind": "registered_semesters",
+                      "value": 10,
+                      "period": "2026-2",
+                      "op": "<="
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "disability",
+                  "value": true
+                },
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "kind": "gpa",
+                      "value": 3.0,
+                      "period": "previous_term",
+                      "op": ">=",
+                      "scale": 4.5,
+                      "returning_student_period": "last_term_before_leave"
+                    },
+                    {
+                      "kind": "credits",
+                      "value": 12,
+                      "period": "previous_term",
+                      "op": ">=",
+                      "returning_student_period": "last_term_before_leave"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 5,
+              "period": "2026-2",
+              "op": "<=",
+              "term": "2026-2"
+            }
+          ]
+        },
+        "quote": "– 대한민국 국적자로 아래의 선발대상 학교, 학업성적, 소득 요건을 모두 충족하는 학생",
+        "url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+        "locator": "text line 7"
+      },
+      "deadline_at": {
+        "value": "2026-09-23T06:00:00Z",
+        "quote": "2. 신청기간: 2026.09.23.(수) 15:00 까지",
+        "url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+        "locator": "text line 4"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "INELIGIBLE",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "NEEDS_VERIFICATION",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-seoultech-woogang-2026": {
+    "official_url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=1&nowpage=144&bnum=5233&bidx=889704&cate=0&profboardidx=",
+    "fields": {
+      "eligibility": {
+        "value": "학업이 성실하고 학비조달에 어려움을 겪는 재학생",
+        "quote": "4. (재단)지원자격: 학업이 성실하고 학비조달에 어려움을 겪는 재학생",
+        "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=1&nowpage=144&bnum=5233&bidx=889704&cate=0&profboardidx=",
+        "locator": "text line 8"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "other",
+              "value": "학업이 성실하고 학비조달에 어려움을 겪는 재학생"
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "period": "previous_term",
+              "op": ">="
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "percentile",
+                  "value": 90,
+                  "period": "previous_term",
+                  "op": ">="
+                },
+                {
+                  "kind": "gpa",
+                  "value": 3.63,
+                  "period": "previous_term",
+                  "op": ">="
+                }
+              ]
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 5,
+              "period": "2026-1",
+              "op": "<=",
+              "term": "2026-1"
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "any",
+                  "conditions": [
+                    {
+                      "kind": "excess_semester",
+                      "value": true
+                    },
+                    {
+                      "kind": "scholarship",
+                      "value": "생활비성 장학금 기수혜자"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "4. (재단)지원자격: 학업이 성실하고 학비조달에 어려움을 겪는 재학생",
+        "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=1&nowpage=144&bnum=5233&bidx=889704&cate=0&profboardidx=",
+        "locator": "text line 8"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "INELIGIBLE",
+      "highinc_y4": "NEEDS_VERIFICATION",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-hallym-national-excellence-stem-2026": {
+    "official_url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+    "fields": {
+      "eligibility": {
+        "value": "체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체 3학년 재학생",
+        "quote": "가. 체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체 3학년 재학생",
+        "url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+        "locator": "text line 3"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "year",
+              "value": 3,
+              "period": "current",
+              "op": "=="
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "college",
+                  "value": "자연과학대학"
+                },
+                {
+                  "kind": "college",
+                  "value": "정보과학대학"
+                },
+                {
+                  "kind": "college",
+                  "value": "자연계열 스쿨"
+                }
+              ]
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "kind": "major",
+                  "value": "체육학과"
+                }
+              ]
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "gpa",
+                  "value": 3.5,
+                  "period": "previous_term",
+                  "op": ">="
+                },
+                {
+                  "kind": "percentile",
+                  "value": 87,
+                  "period": "previous_term",
+                  "op": ">="
+                }
+              ]
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "period": "previous_term",
+              "op": ">="
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "kind": "readmitted_this_term",
+                      "value": true
+                    },
+                    {
+                      "kind": "grade_calculable",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "kind": "scholarship",
+                  "value": "국가우수장학금(이공계) 선발 이력"
+                }
+              ]
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "kind": "scholarship",
+                  "value": "전액장학생"
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "가. 체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체 3학년 재학생",
+        "url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+        "locator": "text line 3"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "INELIGIBLE",
+      "midinc_y2": "INELIGIBLE",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-yonsei-gyeongwon-7th-2026": {
+    "official_url": "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRjk0Mzg5NyUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+    "fields": {
+      "eligibility": {
+        "value": "공학계 관련 학과. 전공이 확정 되지 않은 기초(공통) 학부(학년)은 지원 불가",
+        "quote": "○ 전공: 공학계 관련 학과. 전공이 확정 되지 않은 기초(공통) 학부(학년)은 지원 불가",
+        "url": "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRjk0Mzg5NyUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+        "locator": "text line 7"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "education_level",
+              "value": "undergraduate"
+            },
+            {
+              "kind": "major_field",
+              "value": "공학계 관련 학과"
+            },
+            {
+              "kind": "major_declared",
+              "value": true
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "period": "2026-1",
+              "op": ">=",
+              "term": "2026-1"
+            },
+            {
+              "kind": "gpa",
+              "value": 3.0,
+              "period": "2026-1",
+              "op": ">=",
+              "scale": 4.5,
+              "term": "2026-1",
+              "grade": "B"
+            },
+            {
+              "kind": "other",
+              "value": "경제적으로 어려운 저소득 가정의 학생"
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "kind": "other_scholarship_prohibits_concurrent_awards",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "○ 전공: 공학계 관련 학과. 전공이 확정 되지 않은 기초(공통) 학부(학년)은 지원 불가",
+        "url": "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRjk0Mzg5NyUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+        "locator": "text line 7"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "INELIGIBLE",
+      "midinc_y2": "NEEDS_VERIFICATION",
+      "highinc_y4": "NEEDS_VERIFICATION",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-hanyang-kc-future-9th-2026": {
+    "official_url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+    "fields": {
+      "eligibility": {
+        "value": "장학금 지원이 필요한 우수 인재로서 이공계 대학의 반도체 및 첨단소재산업 관련학과 2~3학년 재학생(2026년도 기준)",
+        "quote": "- 장학금 지원이 필요한 우수 인재로서 이공계 대학의 반도체 및 첨단소재산업 관련학과 2~3학년 재학생(2026년도 기준)",
+        "url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+        "locator": "text line 12"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026"
+            },
+            {
+              "kind": "college_field",
+              "value": "이공계"
+            },
+            {
+              "kind": "major_field",
+              "value": "반도체 및 첨단소재산업 관련학과"
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "year",
+                  "value": 2,
+                  "period": "2026",
+                  "op": "=="
+                },
+                {
+                  "kind": "year",
+                  "value": 3,
+                  "period": "2026",
+                  "op": "=="
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "value": "장학금 지원이 필요한 우수 인재"
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 9,
+              "period": "application",
+              "op": "<="
+            },
+            {
+              "kind": "gpa",
+              "value": 3.3,
+              "period": "cumulative",
+              "op": ">=",
+              "scale": 4.5
+            },
+            {
+              "kind": "remaining_semesters",
+              "value": 1,
+              "period": "after_selection",
+              "op": ">="
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "kind": "scholarship",
+                  "value": "타 민간장학재단 학업장려(생활비성) 장학금 중복수혜"
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "- 장학금 지원이 필요한 우수 인재로서 이공계 대학의 반도체 및 첨단소재산업 관련학과 2~3학년 재학생(2026년도 기준)",
+        "url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+        "locator": "text line 12"
+      },
+      "deadline_at": {
+        "value": "2025-12-29T03:00:00Z",
+        "quote": "★ 신청기간 : ~ 2025.12.29(월) 12시까지",
+        "url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+        "locator": "text line 4"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "INELIGIBLE",
+      "midinc_y2": "NEEDS_VERIFICATION",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-msu-national-work-2026-2-3rd": {
+    "official_url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+    "fields": {
+      "eligibility": {
+        "value": "한국장학재단에서 2026학년도 2학기 국가근로장학금을 신청한 재학생",
+        "quote": "가. 한국장학재단에서 2026학년도 2학기 국가근로장학금을 신청한 재학생",
+        "url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+        "locator": "text line 4"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "national_work_application",
+              "value": true,
+              "term": "2026-2"
+            },
+            {
+              "kind": "work_available",
+              "value": true,
+              "period": "2026-10-09/2027-02-05"
+            },
+            {
+              "kind": "percentile",
+              "value": 70,
+              "period": "previous_term",
+              "op": ">="
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 9,
+              "period": "2026-2",
+              "op": "<=",
+              "term": "2026-2"
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "any",
+                  "conditions": [
+                    {
+                      "kind": "other",
+                      "value": "과거 근태‧근로불량자"
+                    },
+                    {
+                      "kind": "other",
+                      "value": "부정근로자"
+                    },
+                    {
+                      "kind": "scholarship",
+                      "value": "국가근로 1차 합격",
+                      "term": "2026-2"
+                    },
+                    {
+                      "kind": "scholarship",
+                      "value": "국가근로 2차 합격",
+                      "term": "2026-2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "가. 한국장학재단에서 2026학년도 2학기 국가근로장학금을 신청한 재학생",
+        "url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+        "locator": "text line 4"
+      },
+      "deadline_at": {
+        "value": "2026-10-01T15:00:00Z",
+        "quote": "접수기간 : 2026. 9. 29(화) ~ 2026. 10. 02(금) 오전 12:00(시간 엄수)",
+        "url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+        "locator": "text line 10"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "NEEDS_VERIFICATION",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "NEEDS_VERIFICATION",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-inha-hana-2026-corrected": {
+    "official_url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+    "fields": {
+      "eligibility": {
+        "value": "대한민국 국적자로 2026학년도 2학기 정규 등록 재학생",
+        "quote": "가. 대한민국 국적자로 2026학년도 2학기 정규 등록 재학생",
+        "url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+        "locator": "text line 6"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "education_level",
+              "value": "undergraduate"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "regular_registration",
+              "value": true
+            },
+            {
+              "kind": "nationality",
+              "value": "대한민국"
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "period": "previous_term",
+              "op": ">="
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "disability",
+                  "value": true
+                },
+                {
+                  "kind": "gpa",
+                  "value": 3.0,
+                  "period": "previous_term",
+                  "op": ">="
+                }
+              ]
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "aid_bracket",
+                  "value": 5,
+                  "period": "2026-2",
+                  "op": "<=",
+                  "term": "2026-2"
+                },
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "kind": "aid_bracket_pending",
+                      "value": true,
+                      "term": "2026-2"
+                    },
+                    {
+                      "kind": "aid_bracket",
+                      "value": 5,
+                      "period": "2026-1",
+                      "op": "<=",
+                      "term": "2026-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "award_ceremony_attendance",
+              "value": true
+            }
+          ]
+        },
+        "quote": "가. 대한민국 국적자로 2026학년도 2학기 정규 등록 재학생",
+        "url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+        "locator": "text line 6"
+      },
+      "deadline_at": {
+        "value": "2026-09-23T08:00:00Z",
+        "quote": "5. 접수 기한 : ~ 26. 9. 23. (수) 17:00",
+        "url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+        "locator": "text line 22"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "INELIGIBLE",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-inu-insong-2026": {
+    "official_url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+    "fields": {
+      "eligibility": {
+        "value": "2026학년도 정규학기 재학생",
+        "quote": "2026학년도 정규학기 재학생",
+        "url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+        "locator": "text line 6"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "regular_registration",
+              "value": true
+            },
+            {
+              "kind": "remaining_semesters",
+              "value": 2,
+              "period": "2026-2",
+              "op": ">="
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2027-1"
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "gpa",
+                  "value": 3.0,
+                  "period": "previous_term",
+                  "op": ">="
+                },
+                {
+                  "kind": "gpa",
+                  "value": 3.0,
+                  "period": "cumulative",
+                  "op": ">="
+                }
+              ]
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "period": "previous_term",
+              "op": ">="
+            },
+            {
+              "kind": "other",
+              "value": "어려운 가정환경에서도 학구열이 높고 성적이 우수한 자"
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 8,
+              "period": "2026-2",
+              "op": "<=",
+              "term": "2026-2"
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "operator": "any",
+                      "conditions": [
+                        {
+                          "kind": "scholarship",
+                          "value": "교외장학금(타 재단, 기업, 지자체)",
+                          "term": "2026-2"
+                        },
+                        {
+                          "operator": "all",
+                          "conditions": [
+                            {
+                              "kind": "scholarship",
+                              "value": "생활비성 교내장학금",
+                              "term": "2026-2"
+                            },
+                            {
+                              "kind": "scholarship_amount",
+                              "value": 510000,
+                              "period": "2026-2",
+                              "op": ">=",
+                              "unit": "KRW"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "operator": "not",
+                      "conditions": [
+                        {
+                          "operator": "any",
+                          "conditions": [
+                            {
+                              "kind": "scholarship",
+                              "value": "국가장학금"
+                            },
+                            {
+                              "kind": "scholarship",
+                              "value": "교내 성적우수장학금"
+                            },
+                            {
+                              "kind": "scholarship",
+                              "value": "근로성 장학금"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "2026학년도 정규학기 재학생",
+        "url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+        "locator": "text line 6"
+      },
+      "deadline_at": {
+        "value": "2026-10-02T02:00:00Z",
+        "quote": "10월2일(금) 오전 11시까지 학부사무실 방문하기 바랍니다.",
+        "url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+        "locator": "text line 28"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "NEEDS_VERIFICATION",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  },
+  "dev-cnu-geo-insong-2026": {
+    "official_url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+    "fields": {
+      "eligibility": {
+        "value": "정규학기 재학생으로서 학교에서 1개 이상의 학기를 이수하였으며, 졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가)",
+        "quote": "1) 정규학기 재학생으로서 학교에서 1개 이상의 학기를 이수하였으며, 졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가)",
+        "url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+        "locator": "text line 6"
+      },
+      "required_rule": {
+        "value": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "regular_registration",
+              "value": true
+            },
+            {
+              "kind": "completed_semesters",
+              "value": 1,
+              "period": "2026-2",
+              "op": ">="
+            },
+            {
+              "kind": "remaining_semesters",
+              "value": 2,
+              "period": "2026-2",
+              "op": ">="
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "percentile",
+                  "value": 80,
+                  "period": "previous_term",
+                  "op": ">="
+                },
+                {
+                  "kind": "percentile",
+                  "value": 80,
+                  "period": "cumulative",
+                  "op": ">="
+                }
+              ]
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "period": "previous_term",
+              "op": ">="
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 8,
+              "period": "2026-2",
+              "op": "<=",
+              "term": "2026-2"
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "kind": "scholarship",
+                      "value": "타 생활비성 장학금",
+                      "term": "2026-2"
+                    },
+                    {
+                      "operator": "not",
+                      "conditions": [
+                        {
+                          "operator": "any",
+                          "conditions": [
+                            {
+                              "kind": "scholarship",
+                              "value": "국가장학금"
+                            },
+                            {
+                              "kind": "scholarship",
+                              "value": "교내장학금"
+                            },
+                            {
+                              "kind": "scholarship",
+                              "value": "근로장학금"
+                            },
+                            {
+                              "kind": "scholarship",
+                              "value": "봉사장학금"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "quote": "1) 정규학기 재학생으로서 학교에서 1개 이상의 학기를 이수하였으며, 졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가)",
+        "url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+        "locator": "text line 6"
+      },
+      "deadline_at": {
+        "value": "2026-10-27T02:00:00Z",
+        "quote": "2026학년도 인송문화재단 인송장학생 선발을 다음과 같이 안내하오니, 장학생 선발에 신청할 학생은 10/27(화) 오전 11시까지 학과사무실로 서류를 제출해주십시오.",
+        "url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+        "locator": "text line 2"
+      }
+    },
+    "decisions": {
+      "lowinc_y3": "NEEDS_VERIFICATION",
+      "midinc_y2": "NEEDS_VERIFICATION",
+      "highinc_y4": "INELIGIBLE",
+      "lowgpa_y1": "INELIGIBLE",
+      "leave_y3": "INELIGIBLE",
+      "grad_m1": "INELIGIBLE",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  }
+}

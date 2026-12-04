@@ -1,5 +1,9 @@
 # 외부 구성 요소 및 권리
 
+## v0.4.0.dev0 지원 서류와 양식 입력
+
+문서 생성 기능에는 python-docx와 ReportLab, pypdf를 사용한다. 양식 입력을 선택하면 Playwright와 greenlet이 필요하다. 두 기능을 함께 설치한 macOS arm64용 Python wheel 9개의 버전, 배포 파일 해시와 라이선스를 기록했다. lxml과 Pillow, Playwright 등은 wheel 안에도 별도 고지문이 있어 원본 파일의 위치와 해시를 함께 남겼다. Chromium 실행 파일과 사용자 장비의 한글 글꼴은 따로 설치한다. 글꼴을 PDF에 넣을 때는 해당 글꼴이 허용하는 범위를 따라야 한다. [선택 기능의 배포 파일과 라이선스](verification/copilot-040/dependencies/optional.cdx.json), [wheel 내부 고지 파일](verification/copilot-040/dependencies/wheel-notices.json), [브라우저와 권고 조회 범위](verification/copilot-040/dependencies/README.md)
+
 ## v0.3.3 연구 환경
 
 이번 개발로 추가 배포하는 제삼자 라이브러리 또는 모델 가중치는 없다. 실험에 사용한 패키지와 모델의 기존 라이선스, 검토한 버전 및 지문은 실험 기록에 연결했다. [실험별 출처](verification/033/README.md)

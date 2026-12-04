@@ -1,0 +1,16 @@
+{
+  "external_browser": {
+    "executable_sha256": "605805a90bbf1ed37d35929c086a829a7b4e67d4324032e813853de61d0b7170",
+    "name": "chromium-headless-shell",
+    "revision": "1255",
+    "scope": "local executable only; browser distribution was installed separately",
+    "version": "159.0.8154.6",
+    "version_output": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "node_in_wheel": {
+    "path": "playwright/driver/node",
+    "sha256": "dd4bddbcbdb164dad81b35c610223711f43b3ff77c6c93115eb1dfa54aed1c13",
+    "version": "v26.14.0"
+  },
+  "playwright": "1.65.3"
+}

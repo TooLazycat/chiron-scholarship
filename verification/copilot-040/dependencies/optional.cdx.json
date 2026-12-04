@@ -1,0 +1,421 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "externalReferences": [
+        {
+          "comment": "charset_normalizer-3.5.3-cp314-cp314-macosx_10_15_universal2.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8231365b03b702b516aad35c9515694177ac31c9dc6240326f07308a4c45c708"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/de/f4/8a4dd59b77e505ce3fbfd27bf3cafedf27ef946bfd6b4c074f0d4a705fc9/charset_normalizer-3.5.3-cp314-cp314-macosx_10_15_universal2.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8231365b03b702b516aad35c9515694177ac31c9dc6240326f07308a4c45c708"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "name": "charset-normalizer",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "type": "library",
+      "version": "3.5.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/greenlet@3.5.6",
+      "externalReferences": [
+        {
+          "comment": "greenlet-3.5.6-cp314-cp314-macosx_11_0_universal2.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8cddea1b8339451c2fb3388e138347b6126744f33b611bdb55b7357361cfef46"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/66/c0/d254544ae2b8bdd311aef000fafc02828c2771b17d994b3075620ea7cc6e/greenlet-3.5.6-cp314-cp314-macosx_11_0_universal2.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cddea1b8339451c2fb3388e138347b6126744f33b611bdb55b7357361cfef46"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT AND PSF-2.0"
+        }
+      ],
+      "name": "greenlet",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-browser"
+        }
+      ],
+      "purl": "pkg:pypi/greenlet@3.5.6",
+      "type": "library",
+      "version": "3.5.6"
+    },
+    {
+      "bom-ref": "pkg:pypi/lxml@6.2.1",
+      "externalReferences": [
+        {
+          "comment": "lxml-6.2.1-cp314-cp314-macosx_10_15_universal2.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5358dd5661a33aaf60022f2a2367d9296a788f3f2e2560dbcdbefb6d88fefbd3"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/c3/11/41063470d6151c5dd2c9d716f8b21f1502f4a73fc01f52dbbec46474fdeb/lxml-6.2.1-cp314-cp314-macosx_10_15_universal2.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5358dd5661a33aaf60022f2a2367d9296a788f3f2e2560dbcdbefb6d88fefbd3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "lxml",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/lxml@6.2.1",
+      "type": "library",
+      "version": "6.2.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "externalReferences": [
+        {
+          "comment": "pillow-13.0.0-cp314-cp314-macosx_11_0_arm64.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d9b0a2bee3f3e03e9f29057aedb807dbf1e1d96ee1b9d0f422d9db6c8583271d"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/b5/f4/0bf6f1ac9ba7ee2ffe9914aeb410a1035a0c1a3c42f122388d7fc950bc4b/pillow-13.0.0-cp314-cp314-macosx_11_0_arm64.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9b0a2bee3f3e03e9f29057aedb807dbf1e1d96ee1b9d0f422d9db6c8583271d"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ],
+      "name": "pillow",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "type": "library",
+      "version": "13.0.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/playwright@1.65.3",
+      "externalReferences": [
+        {
+          "comment": "playwright-1.65.3-py3-none-macosx_11_0_arm64.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/1e/f7/72b7ba0e8b7ce85e8648fb5292ebbd8f9981d87dbd081dcb071d3eb9c8e6/playwright-1.65.3-py3-none-macosx_11_0_arm64.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "playwright",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-browser"
+        }
+      ],
+      "purl": "pkg:pypi/playwright@1.65.3",
+      "type": "library",
+      "version": "1.65.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/pypdf@7.2.0",
+      "externalReferences": [
+        {
+          "comment": "pypdf-7.2.0-py3-none-any.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/9d/b5/36b52010264f40f35fcd469f62586c0d88753c16682f2e156c42347f884b/pypdf-7.2.0-py3-none-any.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "pypdf",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/pypdf@7.2.0",
+      "type": "library",
+      "version": "7.2.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-docx@1.2.0",
+      "externalReferences": [
+        {
+          "comment": "python_docx-1.2.0-py3-none-any.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "name": "python-docx",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/python-docx@1.2.0",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/reportlab@5.1.3",
+      "externalReferences": [
+        {
+          "comment": "reportlab-5.1.3-py3-none-any.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/a7/83/2aad21e8b33e2a3e04e20cf2b3d59bbd5951fce9e35a7818618f0b0a65ae/reportlab-5.1.3-py3-none-any.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+          }
+        }
+      ],
+      "name": "reportlab",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/reportlab@5.1.3",
+      "type": "library",
+      "version": "5.1.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "externalReferences": [
+        {
+          "comment": "typing_extensions-4.16.0-py3-none-any.whl",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "chiron:optional-profiles",
+          "value": "application-documents"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:pypi/playwright@1.65.3",
+        "pkg:pypi/pypdf@7.2.0",
+        "pkg:pypi/python-docx@1.2.0",
+        "pkg:pypi/reportlab@5.1.3"
+      ],
+      "ref": "pkg:pypi/project-chiron@0.4.0.dev0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/charset-normalizer@3.5.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/greenlet@3.5.6"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/lxml@6.2.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pillow@13.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/greenlet@3.5.6"
+      ],
+      "ref": "pkg:pypi/playwright@1.65.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pypdf@7.2.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/lxml@6.2.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/python-docx@1.2.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/charset-normalizer@3.5.3",
+        "pkg:pypi/pillow@13.0.0"
+      ],
+      "ref": "pkg:pypi/reportlab@5.1.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-extensions@4.16.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/project-chiron@0.4.0.dev0",
+      "name": "project-chiron",
+      "type": "application",
+      "version": "0.4.0.dev0"
+    },
+    "properties": [
+      {
+        "name": "chiron:target",
+        "value": "Darwin-arm64-CPython-3.14.7"
+      },
+      {
+        "name": "chiron:scope",
+        "value": "application-documents and application-browser Python wheels"
+      }
+    ]
+  },
+  "specVersion": "1.6",
+  "version": 1
+}

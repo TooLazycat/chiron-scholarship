@@ -1,0 +1,109 @@
+{
+  "schema": "chiron.eligibility-contract-probe/1",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "engine_source_sha256": "a05adf93326245c1a07ab5f80f3bca9e5600fdf2cacdd87fbd01b0209bfda6e4",
+  "mode": "rules + public extraction_task only",
+  "model_calls": 0,
+  "files": {
+    "src/chiron/condition_text.py": "91022be60aec7f7f6f7cb8e0d33594e394f52fb919d63389570b34531cb807a0",
+    "src/chiron/notice_semantics.py": "9db7609ce2a0633c7c1f11f108b7282b14681d2a038eb3e38ced75c5e20a631b",
+    "src/chiron/hybrid_extraction.py": "1edb6b8e4900294277afbdd7fabf5f5331dfa56bc604b48bf759fc282d378adb",
+    "src/chiron/reviewed_nodes.py": "4290b8fedb561d44547ec8a89062b881ddf600089fe83d41a16c58db027fe86f",
+    "src/chiron/eligibility.py": "a6031a0aaeb29fac0dc7068df970faa4eaa6463d055c67c1871e17e53e59944e",
+    "src/chiron/eligibility_context.py": "4649b1cf56271d8ae19ad13a7b634dd237a49621ce31cb65441b3bdaae696ec6",
+    "src/chiron/collectors/document_structure.py": "0a0e6b0ea78a78d673a208896bceb169c6854acebe230e9dea7683f6bb4bdcf6",
+    "src/chiron/collectors/extraction.py": "db5a780972e5f4be4527b1c5ecc80a37ae68ba51d7546296d7420e32bdc3b867",
+    "benchmarks/scholarship/proposal.schema.json": "c61dee5fceede62bfbc3a605918340163314b875032c73b46b2b927e56564a38"
+  },
+  "decisions": {
+    "NEEDS_VERIFICATION": 70
+  },
+  "requested": 5,
+  "cases": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ],
+      "supplement_requested": false,
+      "task_sha256": "cf27e37963fdd759d3f3cd0185d2ceb5e11e5a1514a73d8da72551a86822a8b6",
+      "next_action": "RECOVER_DOCUMENT_STRUCTURE"
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "blockers": [],
+      "supplement_requested": true,
+      "task_sha256": "db20617a16dab7fbcbf4714ed965c28e0b1d2548d8921b8571102e86c44b27fe",
+      "next_action": "ANALYZE_BOUND_EXCERPTS"
+    },
+    "dev-seoultech-woogang-2026": {
+      "route": "EXTERNAL_EVIDENCE_REQUIRED",
+      "blockers": [
+        "MULTIPLE_LOCATORS_REQUIRED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ],
+      "supplement_requested": false,
+      "task_sha256": "b27f45a17ea9ec32dafbff4170a6f0aceb3a4552d1aba6f4767474c10af01362",
+      "next_action": "OBTAIN_OFFICIAL_EXCERPTS"
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "blockers": [],
+      "supplement_requested": true,
+      "task_sha256": "005c7269e045410e4c95f85e30674fe74724b08e1cee913c7347beba2d293f48",
+      "next_action": "ANALYZE_BOUND_EXCERPTS"
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "blockers": [
+        "DOCUMENT_STRUCTURE_INVALID",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ],
+      "supplement_requested": false,
+      "task_sha256": "9cf1b82dbe8d41dac1d16d51b60c2f6c8db0d136b510a9c37e0c6fc0fd70f61d",
+      "next_action": "RECOVER_DOCUMENT_STRUCTURE"
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "blockers": [],
+      "supplement_requested": true,
+      "task_sha256": "7c05a5efb5235f8d69771ab779d5f2b046cb9765b3bb562990eba24e313f1e08",
+      "next_action": "ANALYZE_BOUND_EXCERPTS"
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "blockers": [
+        "DOCUMENT_STRUCTURE_INVALID",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ],
+      "supplement_requested": false,
+      "task_sha256": "dd4d34aaccf09da0dba6c5f7f46c629e2289807ce003864620ec373a7ad60d57",
+      "next_action": "RECOVER_DOCUMENT_STRUCTURE"
+    },
+    "dev-inha-hana-2026-corrected": {
+      "route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ],
+      "supplement_requested": false,
+      "task_sha256": "377b09dc9257337a50a5513f577c2d2ca5e4da2350fd17eb461a75325041f974",
+      "next_action": "RECOVER_DOCUMENT_STRUCTURE"
+    },
+    "dev-inu-insong-2026": {
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "blockers": [],
+      "supplement_requested": true,
+      "task_sha256": "1e925b90fed32e6ae1dbe237ed4984f5c86626931cc9666a421ae36144966112",
+      "next_action": "ANALYZE_BOUND_EXCERPTS"
+    },
+    "dev-cnu-geo-insong-2026": {
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "blockers": [],
+      "supplement_requested": true,
+      "task_sha256": "6ed3dad8ab0f63e9ca6b1dde5bf53c4293f39756b03f536f5936205a92520cf7",
+      "next_action": "ANALYZE_BOUND_EXCERPTS"
+    }
+  }
+}

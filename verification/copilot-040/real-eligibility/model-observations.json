@@ -1,0 +1,32 @@
+{
+  "engine_commit": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+  "development_input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "batch_invocations": {
+    "C": 1,
+    "D": 1
+  },
+  "D_bound_notice_tasks": 5,
+  "D_total_claims": 7,
+  "usage": {
+    "provider_snapshot": null,
+    "provider_temperature": null,
+    "provider_seed": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null
+  },
+  "hashes": {
+    "C": {
+      "prompt_sha256": "97bcfa752f36557e5a0cf34ab8bd1b1bf804d93aa3917da36612b7ee03a47ecf",
+      "packet_sha256": "3ff58dbf42c5c7fce42109b76d502130344caf39cf1cbb821e4fb4f0d5e6df9e",
+      "raw_output_sha256": "ba184494ee349faf5bbe362eda4e8c6c3f3081b248bda824787f551af02b46d4",
+      "recording_sha256": "2d01afa02f6c0e24ac2e7336598f1b9bfbb310b891258230a060ab8166968a04"
+    },
+    "D": {
+      "prompt_sha256": "fa082429e1427a6bb8c9892b8962857a5b585644dc08423c20f725d4fef1d496",
+      "packet_sha256": "2cb19c121f1d9a02f6b83637fa21d2cc5b453f2ffd51b6b00b6e69fce3ac1d36",
+      "raw_output_sha256": "d15e192668285c497d8bd45fae0a230dabf140d61014e22c1cfad0a56ff7bd7b",
+      "recording_sha256": "65e940b533237cb6399058d6826536648e8ce7e32cb1bf17f7a7c98d2019f659"
+    }
+  }
+}

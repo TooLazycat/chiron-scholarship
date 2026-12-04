@@ -98,7 +98,7 @@
   <g id="grant" data-zone="service" class="private">
     <rect x="864" y="523" width="386" height="79" rx="8"/>
     <text x="880" y="551" class="n">개인 데이터 접근 검사</text>
-    <text x="880" y="575" class="body">로컬 권한 또는 요청별 인증과 scope</text>
+    <text x="880" y="575" class="body">소유자 동의, 로컬 권한, 요청별 scope</text>
   </g>
   <g id="personal" data-zone="service" class="private">
     <rect x="515" y="642" width="355" height="86" rx="8"/>
@@ -110,7 +110,7 @@
     <rect x="957" y="642" width="293" height="86" rx="8"/>
     <text x="973" y="670" class="n">M09  사용자 커리어 메모리</text>
     <text x="973" y="694" class="body">private.sqlite3</text>
-    <text x="973" y="718" class="body">역할, 개인과 팀의 성과 및 증빙</text>
+    <text x="973" y="718" class="body">확인한 경험, 동의한 자격 항목</text>
   </g>
   <g id="skills" data-zone="evaluation" class="evaluation">
     <rect x="64" y="833" width="342" height="105" rx="8"/>
@@ -139,13 +139,13 @@
     <rect x="62" y="1058" width="353" height="94" rx="8"/>
     <text x="78" y="1086" class="n">포트폴리오와 공고</text>
     <text x="78" y="1112" class="body">원본 버전, 인용 위치, 사용자 확인</text>
-    <text x="78" y="1136" class="body">업무, 필수 및 우대 조건, 문항</text>
+    <text x="78" y="1136" class="body">공식 근거, 자격 보류 사유, 문항</text>
   </g>
   <g id="documents" data-zone="copilot" class="private">
     <rect x="471" y="1058" width="355" height="94" rx="8"/>
     <text x="487" y="1086" class="n">직무별 지원 서류</text>
     <text x="487" y="1112" class="body">문항별 경험 배정, 파일 생성</text>
-    <text x="487" y="1136" class="body">주장, 분량, 근거와 정정 대조</text>
+    <text x="487" y="1136" class="body">문장별 증거, 분량과 정정 대조</text>
   </g>
   <g id="handback" data-zone="copilot" class="private">
     <rect x="882" y="1058" width="368" height="94" rx="8"/>

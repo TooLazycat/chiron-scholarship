@@ -2,6 +2,8 @@
 
 ## v0.4.0 개발 중
 
+일반 텍스트와 HWPX에서 들여쓰기가 사라진 번호 목록을 복원한다. 자격 정보에는 성적의 기준, 적용 학기와 거주 사실의 기준일을 구분하며 민감 항목은 소유자가 선택한 범위에서만 판정에 쓴다. 지원 준비 단계는 근거가 남은 자격 보류, 검증되지 않은 서류, 사용자 제출 확인을 각각 추적한다. [목록 복원](verification/copilot-040/real-eligibility/outline.md), [선택형 자격 프로필 시험](tests/test_extended_eligibility_040.py)
+
 공통 포트폴리오를 기업별 지원서에 재사용하는 로컬 Application Copilot을 개발한다. 공고 판본과 문항별 원문을 추적하고, 사실 검토, 서류 생성, 양식 입력, 제출 확인을 구분한다. 공개 알파 설치 대상은 v0.3.3이다. [개발판 범위와 실행 방법](docs/APPLICATION-COPILOT.md)
 
 ## v0.3.3 Public Alpha

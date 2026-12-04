@@ -17,6 +17,8 @@
 
 의존성 교체는 해당 기능 단위에서 시험한다. 렌더러를 바꾸면 동일한 근거와 한글 문장을 다시 열어 대조한다. 검색기를 바꾸면 잘못 고른 경험뿐 아니라 답을 보류해야 할 문항도 채점한다. 브라우저 버전을 바꾸면 첨부 검사, 네트워크 차단, 최종 제출 전 정지를 다시 확인한다. 공개용 wheel의 추가 파일, 권고와 해시는 고정한 버전별로 기록한다.
 
+macOS arm64와 CPython 3.14에서 문서와 브라우저 선택 기능에 쓰인 Python 배포본 9개의 wheel 해시를 대조했다. 브라우저 실행 파일과 내장 Node의 지문은 Python 패키지 목록과 구분해 보관한다. [선택 기능 SBOM과 재현 절차](verification/copilot-040/dependencies/README.md)
+
 ## v0.3.3 설치와 실험 의존성
 
 경량 제품의 기본 의존성 추가는 0개다. 빌더 점검은 기존 MCP 설치 프로필에 잠긴 jsonschema를 사용한다. 임베딩과 한국어 OCR은 연구 환경에서 실행했다. [버전별 권고 대조](verification/033/technology/pypa-review.json), [실험 기록](verification/033/README.md)

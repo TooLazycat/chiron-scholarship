@@ -2,6 +2,8 @@
 
 ## v0.4.0 기능을 개발판에서 시험할 때
 
+선택 기능 설치 전에는 출력용 문서 패키지와 브라우저 구성요소의 기록을 따로 확인할 수 있다. macOS arm64에서 검사한 wheel 9개와 별도 브라우저 해시, 공식 배포본 대조 및 해시 지정 오프라인 설치 결과를 보관했다. [선택 패키지 지문과 SBOM](../verification/copilot-040/dependencies/README.md)
+
 `0.4.0.dev0`은 소스에서 선택해 설치하는 개발판이다. 공개 알파 사용자는 아래의 v0.3.3 ZIP을 사용한다. 합성 과업은 개발판 전용 가상환경과 빈 데이터 폴더에서 실행할 수 있다. [개발 환경과 명령](APPLICATION-COPILOT.md)
 
 v0.3.3 Public Alpha의 설치 파일은 `project-chiron-v0.3.3.zip`입니다. 설치 전에 GitHub에 게시된 태그와 ZIP 안의 제품 커밋, 전체 ZIP의 SHA-256을 대조합니다.

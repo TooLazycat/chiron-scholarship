@@ -1,0 +1,281 @@
+{
+  "dev-ssu-hana-recommend-2026-2": {
+    "schema": "chiron.eligibility-review/1",
+    "notice_id": "dfe1891c6a2a26a690201eed71cdf781",
+    "task_sha256": "3fc2b8b10ddb107886be2beb383f927d31ffc16b13ab8872a8cbf843ea531c3a",
+    "claims": [
+      {
+        "segment_id": "12e96316cc280fc47b0c1ff6",
+        "status": "NEEDS_VERIFICATION",
+        "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+      },
+      {
+        "segment_id": "7b2f53fda8e1031671c8e870",
+        "status": "NEEDS_VERIFICATION",
+        "reason": "NO_INTERPRETATION"
+      },
+      {
+        "segment_id": "bc18bcb744b5f3c8907dea63",
+        "status": "NEEDS_VERIFICATION",
+        "reason": "NO_INTERPRETATION"
+      }
+    ],
+    "status": "NEEDS_VERIFICATION",
+    "decision_trace": {
+      "action": "READ_ONLY_REVIEW",
+      "requested": true,
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "cited_node_count": 0,
+      "reasons": [
+        "RULE_UNPARSED",
+        "UNPARSED_CLAUSE"
+      ],
+      "previous_rule_status": "VERIFIED",
+      "previous_rule_present": true,
+      "corroborated_rule": null,
+      "source_completeness_before": "PARTIAL",
+      "source_completeness_after": "PARTIAL",
+      "official_evidence_changed": false,
+      "review": "NEEDS_VERIFICATION"
+    },
+    "requirements_complete": false,
+    "blockers": [],
+    "model_calls": 0,
+    "generic_envelope_valid": true
+  },
+  "dev-hallym-national-excellence-stem-2026": {
+    "error": "INVALID_PROPOSAL",
+    "message": "Invalid eligibility expression",
+    "submitted_kinds": [
+      [
+        "required",
+        {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "unparsed",
+              "value": "체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체"
+            },
+            {
+              "kind": "year_in",
+              "value": [
+                3
+              ]
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "unparsed",
+              "value": "직전학기 성적 3.5(백분위 87점) 이상"
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "op": "gte",
+              "period": "previous_term"
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "operator": "all",
+                  "conditions": [
+                    {
+                      "kind": "entry_type",
+                      "value": "readmitted"
+                    },
+                    {
+                      "kind": "unparsed",
+                      "value": "성적산출이 불가능한 이번 학기 재입학생"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "operator": "not",
+              "conditions": [
+                {
+                  "kind": "prior_award_type",
+                  "value": "국가우수장학금(이공계)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    ],
+    "generic_envelope_valid": true
+  },
+  "dev-hanyang-kc-future-9th-2026": {
+    "schema": "chiron.eligibility-review/1",
+    "notice_id": "d3d6b19adb7f74be3b2fc11d130ad1ba",
+    "task_sha256": "1d9b6f8c3dd174151f88847972b27b699a10503a720808dd4ff2067bc6a5fbdd",
+    "claims": [
+      {
+        "segment_id": "1055f5793f1e783cb50412dc",
+        "status": "NEEDS_VERIFICATION",
+        "reason": "NO_INTERPRETATION"
+      }
+    ],
+    "status": "NEEDS_VERIFICATION",
+    "decision_trace": {
+      "action": "READ_ONLY_REVIEW",
+      "requested": true,
+      "route": "SEMANTIC_REVIEW_REQUIRED",
+      "cited_node_count": 0,
+      "reasons": [
+        "PROGRAM_SCOPE_UNCLEAR",
+        "PROGRAM_SPECIFIC",
+        "REQUIRED_RULE_UNAVAILABLE",
+        "UNPARSED_CLAUSE"
+      ],
+      "previous_rule_status": null,
+      "previous_rule_present": false,
+      "corroborated_rule": null,
+      "source_completeness_before": "SCOPE_UNCLEAR",
+      "source_completeness_after": "SCOPE_UNCLEAR",
+      "official_evidence_changed": false,
+      "review": "NEEDS_VERIFICATION"
+    },
+    "requirements_complete": false,
+    "blockers": [],
+    "model_calls": 0,
+    "generic_envelope_valid": true
+  },
+  "dev-inu-insong-2026": {
+    "error": "INVALID_PROPOSAL",
+    "message": "Invalid eligibility expression",
+    "submitted_kinds": [
+      [
+        "required",
+        {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "unparsed",
+              "value": "2026학년도 정규학기 재학생"
+            },
+            {
+              "kind": "unparsed",
+              "value": "졸업까지 2개 이상의 학기가 남은 학생"
+            },
+            {
+              "kind": "unparsed",
+              "value": "2027학년도 1학기 재학 필수"
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "gpa",
+                  "value": 3.0,
+                  "op": "gte",
+                  "period": "previous_term"
+                },
+                {
+                  "kind": "gpa",
+                  "value": 3.0,
+                  "op": "gte",
+                  "period": "cumulative"
+                }
+              ]
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "op": "gte",
+              "period": "previous_term"
+            },
+            {
+              "kind": "unparsed",
+              "value": "어려운 가정환경에서도 학구열이 높고 성적이 우수한 자"
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 8,
+              "op": "lte",
+              "term": "2026-2"
+            },
+            {
+              "kind": "unparsed",
+              "value": "2026-2학기 현재 타 장학금을 수혜받지 않은 자 ※교외장학금(타 재단, 기업, 지자체), 생활비성 교내장학금 51만원이상 수혜자 추천 불가 ※ 단, 국가장학금 및 교내 성적우수장학금, 근로성 장학금 예외"
+            }
+          ]
+        }
+      ]
+    ],
+    "generic_envelope_valid": true
+  },
+  "dev-cnu-geo-insong-2026": {
+    "error": "INVALID_PROPOSAL",
+    "message": "Invalid eligibility expression",
+    "submitted_kinds": [
+      [
+        "required",
+        {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled",
+              "term": "2026-2"
+            },
+            {
+              "kind": "unparsed",
+              "value": "정규학기 재학생"
+            },
+            {
+              "kind": "completed_semesters",
+              "value": 1,
+              "op": "gte"
+            },
+            {
+              "kind": "unparsed",
+              "value": "졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가)"
+            },
+            {
+              "operator": "any",
+              "conditions": [
+                {
+                  "kind": "percentile",
+                  "value": 80,
+                  "op": "gte",
+                  "period": "previous_term"
+                },
+                {
+                  "kind": "unparsed",
+                  "value": "전(全)학기 평균 80점 이상"
+                }
+              ]
+            },
+            {
+              "kind": "credits",
+              "value": 12,
+              "op": "gte",
+              "period": "previous_term"
+            },
+            {
+              "kind": "aid_bracket",
+              "value": 8,
+              "op": "lte",
+              "term": "2026-2"
+            },
+            {
+              "kind": "unparsed",
+              "value": "2026-2학기 타 생활비성 장학금 수혜받지 않은 학생 ※ 국가장학금 및 교내장학금, 근로, 봉사장학금 등 수혜자는 지원 가능(중복 수혜 가능)"
+            }
+          ]
+        }
+      ]
+    ],
+    "generic_envelope_valid": true
+  }
+}
