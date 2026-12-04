@@ -1,0 +1,70 @@
+name: Validate CHIRON Builder image
+on:
+  push:
+    branches: [bemyagent-v033-build6]
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the v0.3.3 image
+        run: docker build --progress=plain --tag chiron-builder-check .
+      - name: Run build.6 boundary and engine checks in the pinned image
+        run: |
+          docker run --rm -e CHIRON_FREEZE=0 --volume "$PWD/deploy/be-my-agent/verify_build6.py:/opt/chiron/verify_build6.py:ro" chiron-builder-check python /opt/chiron/verify_build6.py
+      - name: Verify MCP readiness, identity and exposed tools
+        run: |
+          docker run --detach --name chiron-builder-check --publish 127.0.0.1:8000:8000 chiron-builder-check
+          curl --fail --retry 20 --retry-delay 1 --retry-all-errors --max-time 3 http://127.0.0.1:8000/readyz
+          python3 - <<'PY'
+          import json
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          def mcp(method, params=None):
+              body = {"jsonrpc": "2.0", "id": 1, "method": method}
+              if params is not None:
+                  body["params"] = params
+              request = Request(
+                  "http://127.0.0.1:8000/mcp",
+                  data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+              )
+              with urlopen(request, timeout=10) as response:
+                  return json.load(response)["result"]
+
+          about = mcp("initialize", {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "linux-smoke", "version": "1"}})
+          print(about["serverInfo"])
+          actual = {item["name"] for item in mcp("tools/list")["tools"]}
+          expected = {"search_opportunities", "get_opportunity", "get_opportunity_evidence", "get_opportunity_history", "get_coverage", "list_sources", "get_source_status", "evaluate_eligibility", "recommend_opportunities", "compare_funding", "prepare_application"}
+          assert actual == expected, actual
+          candidate = mcp("tools/call", {"name": "recommend_opportunities", "arguments": {"profile_id": "third_year"}})["structuredContent"]
+          assert candidate["scope"] == "synthetic_demo" and candidate["eligible"]
+          result = mcp("tools/call", {"name": "search_opportunities", "arguments": {"keyword": "장학"}})
+          key = result["structuredContent"]["items"][0]["id"]
+          evidence = mcp("tools/call", {"name": "get_opportunity_evidence", "arguments": {"opportunity_id": key}})
+          assert evidence["structuredContent"]["id"] == key
+          assert json.loads(evidence["content"][0]["text"]) == evidence["structuredContent"]
+          assert not any("quote" in v for v in evidence["structuredContent"]["evidence"].values())
+          public = mcp("tools/call", {"name": "search_opportunities", "arguments": {"keyword": "국가", "source_id": "snapshot:kosaf:20261204"}})["structuredContent"]["items"]
+          assert len(public) == 2
+          for item in public:
+              assert item["data_origin"] == "publisher_snapshot"
+              assert item["documents_deadline_at"] == "2027-01-14T18:00:00+09:00"
+              assert item["evidence"]["deadline_at"]["status"] == "VERIFIED"
+              assert item["evidence"]["eligibility"]["status"] == "PARTIAL"
+          withheld = mcp("tools/call", {"name": "get_opportunity_evidence", "arguments": {"opportunity_id": key, "action": "extraction_task"}})
+          assert withheld["isError"] and withheld["structuredContent"] == {"code": "PUBLIC_RESULT_UNAVAILABLE"}
+          try:
+              urlopen("http://127.0.0.1:8000/mcp/personal", timeout=10)
+          except HTTPError as error:
+              assert error.code == 404
+          else:
+              raise AssertionError("Personal endpoint is exposed")
+          PY
+      - name: Show container startup logs
+        if: always()
+        run: docker logs chiron-builder-check || true
