@@ -1,8 +1,13 @@
-FROM python:3.14.10-slim-bookworm
+FROM python:3.14.10-slim-trixie
 WORKDIR /opt/chiron
 LABEL org.opencontainers.image.version="0.3.3" \
       org.opencontainers.image.source="https://github.com/jhchoi0309/Project-CHIRON"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libsqlite3-0 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" ge '1:1.3.dfsg+really1.3.1-1+deb13u1' \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libsqlite3-0)" ge '3.46.1-7+deb13u2' \
+    && rm -rf /var/lib/apt/lists/*
 COPY configs/distribution-constraints.txt ./constraints.txt
 COPY deploy/be-my-agent/project_chiron-0.3.3-py3-none-any.whl deploy/be-my-agent/seed.py deploy/be-my-agent/managed.py ./
 RUN echo "804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6  project_chiron-0.3.3-py3-none-any.whl" | sha256sum -c - \
