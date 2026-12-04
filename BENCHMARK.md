@@ -1,5 +1,23 @@
 # CHIRON 성능평가
 
+## v0.4.0rc1 지원 준비
+
+동일한 합성 포트폴리오와 두 기업의 문항에서 일반 모델의 기존 파일과 CHIRON이 생성한 파일을 다시 열어 채점했다. 두 방식에서 서류 16개와 문항 4개가 필수 항목 검사를 통과했다. 별도 Work 세션은 한국어 요청과 실제 로컬 도구 목록을 보고 지원 준비 도구를 골랐다. 사람 참가자의 작성 시간과 교정량은 아직 측정하지 않았다. [공통 과업과 채점기](verification/copilot-040/workflow-study/README.md), [실제 도구 선택 기록](verification/copilot-040/workflow-study/natural-language-observation.json)
+
+지원 서류 8종에서 Work 편집자가 제안한 31건 중 21건의 표현을 반영했고, 의미 확인이 필요한 10건은 원문을 유지했다. 블라인드 Work 독자는 자연스러움에서 새 문서 7종을 선호했고 1종은 동점이었다. 직무 적합성과 역할의 명확성은 각각 8종 모두 동점이었다. PDF와 DOCX 인쇄본은 5개 지면 사례에서 비교했다. [원고와 판독 결과](verification/copilot-040/writing/README.md), [지면 검토와 글꼴 대조](verification/copilot-040/layout/README.md)
+
+처음 연결한 Work 세션은 윤문 항목의 형식을 네 번 틀렸다. 도구 목록과 응답에 필드명을 명시한 뒤 새 세션은 첫 제안부터 10개 항목을 검증기에 전달했다. 모두 뜻이 같은지 사용자가 직접 확인해야 하는 수정으로 분류됐고 원래 지원서 8개는 그대로였다. 이 결과는 형식 안내의 관측 사례 두 건이며 모델별 성공률은 측정하지 않았다. [최초 실행](verification/copilot-040/workflow-study/live-writing-observation.json), [수정 후 독립 실행](verification/copilot-040/workflow-study/live-writing-followup.json)
+
+처음 운영체제 세 곳에서 Word 표를 읽지 못한 검사기는 이력서와 경험기술서 4개의 근거를 누락했다. 같은 파일에 대해 본문 표를 포함해 검사한 결과 두 기업의 문서 16개가 모두 통과했다. 표 안의 근거만 삭제하고 해시를 새로 계산한 사본 4개는 각각 근거 검사에서 실패했다. [원본과 사본의 결과](verification/copilot-040/rc1-packaging/table-readback.json), [세 운영체제의 두 기업 전체 흐름](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47355251865)
+
+## v0.4.0rc1 실제 장학 공고의 필수 자격
+
+팀의 개발 공고 10건과 합성 프로필 7개로 같은 70건을 다시 판정했다. 기준 제품은 전부 유보해 39건이 맞았다. RC1은 직전 학기 이수 학점이나 같은 학기 지원구간이 명시된 필수 기준에 어긋난 5건을 부적격으로 판정했다. 인천대 공고에서 2건, 충남대 공고에서 3건이다. 전체 일치는 44/70, 부적격 정답은 5/31을 찾았으며, 확인 필요 정답을 부적격으로 단정한 사례는 0/39였다. 65건은 유보했다. 적격 정답이 없어 확정 적격 회수율은 측정할 수 없다. [공고별 원문과 판정](verification/copilot-040/real-eligibility/necessary-study/README.md)
+
+조건식을 반환한 공고는 7/10에서 8/10으로 늘었다. 논리 경로와 값이 모두 맞은 조건은 0/67에서 18/67로, 그중 정형 조건은 0/37에서 16/37로 늘었다. 사전 등록한 별도 합성 대조군은 두 제품 모두 27/30이었다. 추가로 특별추천 학점 면제 등 구획 밖의 주석 6개를 넣었을 때는 모두 유보했고, 일반 제출 안내 4개에서는 학점 기준을 유지했다. [고정 분모와 범위](verification/copilot-040/real-eligibility/necessary-study/registration.json), [예외 각주 회귀](tests/test_scoped_section_requirements.py)
+
+새 Work 세션에 프로필과 정답을 제외한 원문 보완 과제 5건을 보냈다. 첫 응답에 사용된 제품 공고 ID를 평가 사례 ID로 대조한 뒤, 원래 과제의 공식 URL과 지문까지 확인했다. 5건 모두 스키마 검사를 통과했다. 7개 주장 중 4개는 독립적인 의미 근거가 부족했고 3개는 해석을 제시하지 않았다. 채택한 보완은 0/5, 규칙 판정에서 바뀐 것은 0/70이었다. [실제 모델 응답과 최종 후보의 채점](verification/copilot-040/real-eligibility/necessary-study/D3-score-94a33c3.json)
+
 ## v0.4.0 실제 장학 공고의 자격 판정
 
 실제 장학 개발 공고 10건과 합성 프로필 7개를 대조했다. 공개 v0.3.3과 기준 main, 팀 PR #21은 규칙만 사용했을 때 모두 39/70이 맞았다. 팀 변경은 보완을 요청할 수 있는 공고를 0/10에서 6/10으로 늘렸지만, 그것만으로 판정 정답 수가 늘지는 않았다. 고정한 정답 67개 말단을 연산자 경로까지 정확하게 대조했을 때 원 기준과 팀 규칙에서 일치한 말단은 모두 0개다. 정답이 적격인 사례는 0건으로 이 자료에서 적격 회수율은 정의되지 않는다. [같은 입력과 채점기](verification/copilot-040/real-eligibility/baseline.json), [조건별 누락과 판정 혼동](verification/copilot-040/real-eligibility/baseline-diagnostics.json), [문서 형식 대조](verification/copilot-040/real-eligibility/outline.md)

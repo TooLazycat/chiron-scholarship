@@ -1,0 +1,190 @@
+{
+  "product": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "method": "Identical macOS candidate files; old checked-in paragraph-only readback and corrected block traversal. Same expected actions, company, role and SHA-256 for both. Altered copies have recalculated digests.",
+  "tasks": {
+    "wave": {
+      "old_files_with_evidence": 6,
+      "new_files_passing": 8,
+      "files": {
+        "resume.docx": {
+          "sha256": "0092d79399a55336bf33775f37dbf3fe5ae505d21bb195c1313e8c92c42f0900",
+          "old_selected_evidence": false,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "resume.pdf": {
+          "sha256": "a8a53c71e4313c0a862c2aa78bc12209fe83ae02ec57663f5f68182e309b23ab",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "cover_letter.docx": {
+          "sha256": "af99d8c6d4d24e0833eec5b084e17eb50639d6b793470aa18df80dda8ed5e1f0",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "cover_letter.pdf": {
+          "sha256": "f2ccd9ccc3aab7c10d851eca38de0083b8ebeb037ae21b7d77f46610f9b99eec",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "experience.docx": {
+          "sha256": "41a843176883127f08ec796682f574595b27f4f378ad380c9dc0844614909b40",
+          "old_selected_evidence": false,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "experience.pdf": {
+          "sha256": "f27359326383db4d467dd40360c423c20178cba20720a85ee339dba37a466f85",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "portfolio.docx": {
+          "sha256": "0fb73391032d45022bde0c6faaf8911436ab01190af7049bdfdf5bd2f4604a6d",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "portfolio.pdf": {
+          "sha256": "348a751c9c8dc987b7f9ca2d11eff6b1ff099f30f62dd3869a3767e4aa86aa63",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        }
+      },
+      "altered_copies": {
+        "resume.docx": {
+          "altered_cells": 2,
+          "company_role_readable": true,
+          "contains_selected_evidence": false,
+          "sha256_matches": true
+        },
+        "experience.docx": {
+          "altered_cells": 2,
+          "company_role_readable": true,
+          "contains_selected_evidence": false,
+          "sha256_matches": true
+        }
+      }
+    },
+    "desk": {
+      "old_files_with_evidence": 6,
+      "new_files_passing": 8,
+      "files": {
+        "resume.docx": {
+          "sha256": "ee3ff6d424210ae78c3eb4d933a7e4478b35f6faba9c2ec9fb46788b3e1a66ae",
+          "old_selected_evidence": false,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "resume.pdf": {
+          "sha256": "9c2df03159d39cfca972b5bfd9e614368f53c4372ba8315572f83cd5631bdbaf",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "cover_letter.docx": {
+          "sha256": "cd93c0fafd830db060dc7952d0357866e84c8baecef94e33a6196eb03e41dc21",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "cover_letter.pdf": {
+          "sha256": "4f7bacf80e27499af8b011d7260c9613dc9cc9e8a79f7d0210879820b50b1dd8",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "experience.docx": {
+          "sha256": "f6a9553e0fe94d7031c77fe82ba9f99bae9be09d66627b5d5c31adf7c4a3b087",
+          "old_selected_evidence": false,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "experience.pdf": {
+          "sha256": "d6e242392f37b3feb625cf1ce74cc1cb386e6fc32fd3bfc4759c012ee59b2590",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "portfolio.docx": {
+          "sha256": "820b97df1cb0720d56621da5231b23630e7d6830c8aa20965c83978bbfe0f913",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        },
+        "portfolio.pdf": {
+          "sha256": "e132f007da254a4bd9f4922963ad0d8d9798317ffeeeb45e6c05b265a29e767a",
+          "old_selected_evidence": true,
+          "new": {
+            "company_role_readable": true,
+            "contains_selected_evidence": true,
+            "sha256_matches": true
+          }
+        }
+      },
+      "altered_copies": {
+        "resume.docx": {
+          "altered_cells": 2,
+          "company_role_readable": true,
+          "contains_selected_evidence": false,
+          "sha256_matches": true
+        },
+        "experience.docx": {
+          "altered_cells": 2,
+          "company_role_readable": true,
+          "contains_selected_evidence": false,
+          "sha256_matches": true
+        }
+      }
+    }
+  }
+}

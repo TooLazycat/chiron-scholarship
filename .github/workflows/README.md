@@ -9,3 +9,6 @@
 `main`의 일반 커밋과 PR 병합에는 위 세 워크플로의 자동 실행 조건이 없습니다. 추가 CI는 장비별 결과와 무료 사용량을 확인한 뒤 별도로 승인받습니다.
 
 `bemyagent-image-check.yml`은 build.6 브랜치와 2026년 12월 4일 통합 브랜치에 푸시된 커밋으로 Linux 이미지를 시험한다. 공개 저장소의 표준 Ubuntu 러너에서 컨테이너의 루프백 주소로 도구를 호출한다.
+
+
+`copilot-040.yml`은 지원서 소스 및 평가 경로가 바뀐 PR에서 Ubuntu, Windows와 macOS의 설치 wheel을 시험한다. 원래 공개판으로 만든 데이터를 이전한 뒤 기존 권한, 지원서 파일, 합성 Chromium 양식과 제출 전 정지를 대조한다. Linux의 확장 속성과 Windows의 접근 제어 목록은 각 운영체제에서 확인한다. [워크플로](copilot-040.yml), [후보별 검증 기록](../../verification/copilot-040/rc1-packaging/README.md)

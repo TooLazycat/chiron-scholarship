@@ -8,6 +8,9 @@ name: Application Copilot offline browser evaluation
       - "tests/test_application_form.py"
       - "tests/test_copilot_form_mapping.py"
       - "tests/test_application_polish.py"
+      - "tests/test_application_workflow.py"
+      - "tests/test_adaptive_writing.py"
+      - "tests/test_copilot_client_scope.py"
       - "tests/fixtures/application_forms/**"
       - "verification/copilot-040/**"
       - "pyproject.toml"
@@ -18,6 +21,9 @@ name: Application Copilot offline browser evaluation
       - "tests/test_application_form.py"
       - "tests/test_copilot_form_mapping.py"
       - "tests/test_application_polish.py"
+      - "tests/test_application_workflow.py"
+      - "tests/test_adaptive_writing.py"
+      - "tests/test_copilot_client_scope.py"
       - "tests/fixtures/application_forms/**"
       - "verification/copilot-040/**"
       - "pyproject.toml"
@@ -54,7 +60,7 @@ jobs:
           subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "-w", str(directory), "."], check=True)
           (wheel,) = directory.glob("project_chiron-*.whl")
           print(wheel.name, hashlib.sha256(wheel.read_bytes()).hexdigest(), flush=True)
-          spec = "project-chiron[application-browser,application-documents] @ " + wheel.as_uri()
+          spec = "project-chiron[mcp,application-browser,application-documents] @ " + wheel.as_uri()
           subprocess.run([sys.executable, "-m", "pip", "install", spec], check=True)
       - name: Migrate pinned v0.3.3 synthetic data and verify scoped grants
         run: python -IB verification/copilot-040/native_upgrade.py
@@ -89,6 +95,8 @@ jobs:
               print("Using OS-supplied", native.name)
       - name: Verify private packet permissions and wheel location
         run: python verification/copilot-040/native_packet.py
+      - name: Preserve native client configuration permissions
+        run: python -m unittest -v tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove
       - name: Replace an explicit Windows grant and verify child inheritance
         if: runner.os == 'Windows'
         run: python -m unittest -v tests.test_windows_private_permissions
@@ -96,6 +104,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           python -m unittest -v tests.test_application_form tests.test_copilot_form_mapping tests.test_application_polish
+          python -m unittest -v tests.test_application_workflow tests.test_adaptive_writing tests.test_copilot_client_scope
           python verification/copilot-040/browser_gate.py
       - name: Run both synthetic job applications
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}

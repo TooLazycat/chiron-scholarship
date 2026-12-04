@@ -1,0 +1,2264 @@
+{
+  "registration_sha256": "7dafe22fc3460f86ede074fead09e7d22b3c4cffce1a7314a22457fffa68207e",
+  "arms": {
+    "baseline": {
+      "revision": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+      "product_source_sha256": "f22fd86ed2456fa0e9fec7b9cb40526e44e129d44d65e45b1c70da319cd2c2b3",
+      "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef",
+      "native_identity": "native_record_key",
+      "case_records_sha256": "4a54e2c83149dcae755f5f82c14358237eedff35d1bb4634d4092d241b20f27c",
+      "historical_team_score": {
+        "notice_count": 10,
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "ratio": 0.5571
+        },
+        "condition_omission_rate": {
+          "numerator": 67,
+          "denominator": 67,
+          "ratio": 1.0
+        },
+        "rule_not_returned_rate": {
+          "numerator": 3,
+          "denominator": 10,
+          "ratio": 0.3
+        },
+        "false_eligible_rate": {
+          "numerator": 0,
+          "denominator": 70,
+          "ratio": 0.0
+        },
+        "false_eligible_strict": {
+          "numerator": 0,
+          "denominator": 31,
+          "ratio": 0.0
+        },
+        "eligible_missed_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "scope": "captured_body_replay",
+        "partition": "development"
+      },
+      "supplementary": {
+        "accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "rate": 0.5571
+        },
+        "unparsed_gold_leaves": 30,
+        "all_leaf_recall_strict_path": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "supported_leaf_recall_strict_path": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "supported_leaf_recall_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "eligible_missed": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_all_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "ineligible_recall": {
+          "numerator": 0,
+          "denominator": 31,
+          "rate": 0.0
+        },
+        "decision_coverage": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "accuracy_within_definitive_decisions": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "gold_leaf_kinds": {
+          "enrollment": 9,
+          "education_level": 1,
+          "unparsed": 30,
+          "aid_bracket": 9,
+          "gpa": 9,
+          "credits": 7,
+          "year_in": 2
+        },
+        "exact_match_by_kind": {},
+        "source_checks": {
+          "applicable_returned": 18,
+          "source_url": 18,
+          "literal_quote": 3,
+          "gold_exact_quote_locator": 0
+        },
+        "notice_scope": {
+          "total": 10,
+          "complete_leaf_multiset_and_marker": 0,
+          "expired_at_cutoff": 10,
+          "included_attachments": 0
+        },
+        "confusion": {
+          "NEEDS_VERIFICATION -> NEEDS_VERIFICATION": 39,
+          "INELIGIBLE -> NEEDS_VERIFICATION": 31
+        },
+        "pairwise_against_frozen_reference": {
+          "improved": 0,
+          "regressed": 0,
+          "unchanged_decisions": 70,
+          "changes": []
+        }
+      },
+      "false_ineligible_among_non_ineligible": {
+        "numerator": 0,
+        "denominator": 39,
+        "rate": 0.0
+      },
+      "developer_synthetic_contrasts": {
+        "correct": {
+          "numerator": 27,
+          "denominator": 30,
+          "rate": 0.9
+        },
+        "definite_negative_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "false_ineligible_among_non_ineligible": {
+          "numerator": 0,
+          "denominator": 27,
+          "rate": 0.0
+        },
+        "mismatches": [
+          {
+            "probe": "probe-required",
+            "profile": "eleven",
+            "expected": "INELIGIBLE",
+            "observed": "NEEDS_VERIFICATION"
+          },
+          {
+            "probe": "probe-required-word-order",
+            "profile": "eleven",
+            "expected": "INELIGIBLE",
+            "observed": "NEEDS_VERIFICATION"
+          },
+          {
+            "probe": "probe-proof-of-negative",
+            "profile": "eleven",
+            "expected": "INELIGIBLE",
+            "observed": "NEEDS_VERIFICATION"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "revision": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+      "product_source_sha256": "c9949b46ef3b87b77e598b4158fe8131554e07dae96e14c6df66a6f850087606",
+      "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef",
+      "native_identity": "native_record_key",
+      "case_records_sha256": "b1b1f40d1ac1ef91a092f828e6d0b4607c7f941e396718d1aab7b923967a07a7",
+      "historical_team_score": {
+        "notice_count": 10,
+        "decision_accuracy": {
+          "numerator": 44,
+          "denominator": 70,
+          "ratio": 0.6286
+        },
+        "condition_omission_rate": {
+          "numerator": 49,
+          "denominator": 67,
+          "ratio": 0.7313
+        },
+        "rule_not_returned_rate": {
+          "numerator": 2,
+          "denominator": 10,
+          "ratio": 0.2
+        },
+        "false_eligible_rate": {
+          "numerator": 0,
+          "denominator": 70,
+          "ratio": 0.0
+        },
+        "false_eligible_strict": {
+          "numerator": 0,
+          "denominator": 31,
+          "ratio": 0.0
+        },
+        "eligible_missed_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "scope": "captured_body_replay",
+        "partition": "development"
+      },
+      "supplementary": {
+        "accuracy": {
+          "numerator": 44,
+          "denominator": 70,
+          "rate": 0.6286
+        },
+        "unparsed_gold_leaves": 30,
+        "all_leaf_recall_strict_path": {
+          "numerator": 18,
+          "denominator": 67,
+          "rate": 0.2687
+        },
+        "supported_leaf_recall_strict_path": {
+          "numerator": 16,
+          "denominator": 37,
+          "rate": 0.4324
+        },
+        "supported_leaf_recall_ignoring_operator_path": {
+          "numerator": 17,
+          "denominator": 37,
+          "rate": 0.4595
+        },
+        "eligible_missed": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_all_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "ineligible_recall": {
+          "numerator": 5,
+          "denominator": 31,
+          "rate": 0.1613
+        },
+        "decision_coverage": {
+          "numerator": 5,
+          "denominator": 70,
+          "rate": 0.0714
+        },
+        "accuracy_within_definitive_decisions": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "gold_leaf_kinds": {
+          "enrollment": 9,
+          "education_level": 1,
+          "unparsed": 30,
+          "aid_bracket": 9,
+          "gpa": 9,
+          "credits": 7,
+          "year_in": 2
+        },
+        "exact_match_by_kind": {
+          "year_in": 2,
+          "enrollment": 5,
+          "aid_bracket": 3,
+          "gpa": 3,
+          "unparsed": 2,
+          "credits": 3
+        },
+        "source_checks": {
+          "applicable_returned": 19,
+          "source_url": 19,
+          "literal_quote": 9,
+          "gold_exact_quote_locator": 0
+        },
+        "notice_scope": {
+          "total": 10,
+          "complete_leaf_multiset_and_marker": 0,
+          "expired_at_cutoff": 10,
+          "included_attachments": 0
+        },
+        "confusion": {
+          "NEEDS_VERIFICATION -> NEEDS_VERIFICATION": 39,
+          "INELIGIBLE -> NEEDS_VERIFICATION": 26,
+          "INELIGIBLE -> INELIGIBLE": 5
+        },
+        "pairwise_against_frozen_reference": {
+          "improved": 5,
+          "regressed": 0,
+          "unchanged_decisions": 65,
+          "changes": [
+            {
+              "case": "dev-inu-insong-2026",
+              "profile": "lowgpa_y1",
+              "gold": "INELIGIBLE",
+              "before": "NEEDS_VERIFICATION",
+              "after": "INELIGIBLE"
+            },
+            {
+              "case": "dev-inu-insong-2026",
+              "profile": "grad_m1",
+              "gold": "INELIGIBLE",
+              "before": "NEEDS_VERIFICATION",
+              "after": "INELIGIBLE"
+            },
+            {
+              "case": "dev-cnu-geo-insong-2026",
+              "profile": "highinc_y4",
+              "gold": "INELIGIBLE",
+              "before": "NEEDS_VERIFICATION",
+              "after": "INELIGIBLE"
+            },
+            {
+              "case": "dev-cnu-geo-insong-2026",
+              "profile": "lowgpa_y1",
+              "gold": "INELIGIBLE",
+              "before": "NEEDS_VERIFICATION",
+              "after": "INELIGIBLE"
+            },
+            {
+              "case": "dev-cnu-geo-insong-2026",
+              "profile": "grad_m1",
+              "gold": "INELIGIBLE",
+              "before": "NEEDS_VERIFICATION",
+              "after": "INELIGIBLE"
+            }
+          ]
+        }
+      },
+      "false_ineligible_among_non_ineligible": {
+        "numerator": 0,
+        "denominator": 39,
+        "rate": 0.0
+      },
+      "developer_synthetic_contrasts": {
+        "correct": {
+          "numerator": 27,
+          "denominator": 30,
+          "rate": 0.9
+        },
+        "definite_negative_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "false_ineligible_among_non_ineligible": {
+          "numerator": 0,
+          "denominator": 27,
+          "rate": 0.0
+        },
+        "mismatches": [
+          {
+            "probe": "probe-required",
+            "profile": "eleven",
+            "expected": "INELIGIBLE",
+            "observed": "NEEDS_VERIFICATION"
+          },
+          {
+            "probe": "probe-required-word-order",
+            "profile": "eleven",
+            "expected": "INELIGIBLE",
+            "observed": "NEEDS_VERIFICATION"
+          },
+          {
+            "probe": "probe-proof-of-negative",
+            "profile": "eleven",
+            "expected": "INELIGIBLE",
+            "observed": "NEEDS_VERIFICATION"
+          }
+        ]
+      }
+    }
+  },
+  "notices": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "official_url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+      "source_body_sha256": "b5348e31b23465d8ad2a4c1966390040d3f9087ea1fd618e7246a5802262485d",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [
+          "EVIDENCE_CONFLICT"
+        ],
+        "eligibility_evidence_fields": [
+          "application_scope_f75ff0ce105d_eligibility"
+        ],
+        "leaf_kind_counts": {},
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": null,
+          "method": null,
+          "quote_verbatim_in_source": false,
+          "content_sha256": null,
+          "matches_capture_sha256": false,
+          "official_url_matches": false
+        },
+        "completeness": {
+          "state": "SCOPE_UNCLEAR",
+          "complete": false,
+          "reasons": [
+            "LIST_STRUCTURE_UNRESOLVED",
+            "PROGRAM_SCOPE_UNCLEAR",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "application_scope_f75ff0ce105d_eligibility",
+            "requirements_review_structure"
+          ],
+          "reason_fields": {
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_review_structure"
+            ],
+            "PROGRAM_SCOPE_UNCLEAR": [
+              "application_scope_f75ff0ce105d_eligibility"
+            ],
+            "SOURCE_INCOMPLETE": []
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 6,
+          "gold_unparsed": 2,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 5,
+          "deadline_in_archived_gold": "2026-11-04T06:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [
+          "EVIDENCE_CONFLICT"
+        ],
+        "eligibility_evidence_fields": [
+          "application_scope_f75ff0ce105d_eligibility"
+        ],
+        "leaf_kind_counts": {},
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": null,
+          "method": null,
+          "quote_verbatim_in_source": false,
+          "content_sha256": null,
+          "matches_capture_sha256": false,
+          "official_url_matches": false
+        },
+        "completeness": {
+          "state": "SCOPE_UNCLEAR",
+          "complete": false,
+          "reasons": [
+            "LIST_STRUCTURE_UNRESOLVED",
+            "PROGRAM_SCOPE_UNCLEAR",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "application_scope_f75ff0ce105d_eligibility",
+            "requirements_review_structure"
+          ],
+          "reason_fields": {
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_review_structure"
+            ],
+            "PROGRAM_SCOPE_UNCLEAR": [
+              "application_scope_f75ff0ce105d_eligibility"
+            ],
+            "SOURCE_INCOMPLETE": []
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 6,
+          "gold_unparsed": 2,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 5,
+          "deadline_in_archived_gold": "2026-11-04T06:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      }
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "official_url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+      "source_body_sha256": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [
+          "EVIDENCE_CONFLICT"
+        ],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 6",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 8,
+          "gold_unparsed": 4,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 4,
+          "deadline_in_archived_gold": "2026-09-23T06:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": false
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": true,
+          "outcome": "replayed",
+          "status": "NEEDS_VERIFICATION",
+          "claims": [
+            {
+              "segment_id": "12e96316cc280fc47b0c1ff6",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+            },
+            {
+              "segment_id": "7b2f53fda8e1031671c8e870",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "NO_INTERPRETATION"
+            },
+            {
+              "segment_id": "bc18bcb744b5f3c8907dea63",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "NO_INTERPRETATION"
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [
+          {
+            "name": "section_clause_3",
+            "typed_leaf_kinds": [
+              "aid_bracket"
+            ],
+            "quote": "| 소득 | 한국장학재단 학자금 지원구간 5구간 이내 |",
+            "locator": "text line 11, block 10, chars 0:31",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          }
+        ],
+        "identity_confirmed": true,
+        "collector_warnings": [
+          "EVIDENCE_CONFLICT"
+        ],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 3,
+          "aid_bracket": 1
+        },
+        "typed_rule_values_and_paths": [
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "aid_bracket",
+              "op": "lte",
+              "value": 5
+            }
+          }
+        ],
+        "required_rule_evidence": {
+          "locator": "text line 6, block 5, chars 0:25",
+          "method": "detail-partial-section",
+          "quote_verbatim_in_source": true,
+          "content_sha256": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE",
+            "TERM_UNSPECIFIED"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "required_rule"
+            ],
+            "TERM_UNSPECIFIED": [
+              "required_rule"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 8,
+          "gold_unparsed": 4,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 4,
+          "deadline_in_archived_gold": "2026-09-23T06:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": false
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": false,
+          "outcome": "different_task"
+        }
+      }
+    },
+    "dev-seoultech-woogang-2026": {
+      "official_url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=1&nowpage=144&bnum=5233&bidx=889704&cate=0&profboardidx=",
+      "source_body_sha256": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 8",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "EXTERNAL_EVIDENCE_REQUIRED",
+        "supplement_action": "OBTAIN_OFFICIAL_EXCERPTS",
+        "scores": {
+          "gold_leaves": 7,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 4,
+          "deadline_in_archived_gold": "2026-05-12",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 8",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "EXTERNAL_EVIDENCE_REQUIRED",
+        "supplement_action": "OBTAIN_OFFICIAL_EXCERPTS",
+        "scores": {
+          "gold_leaves": 7,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 4,
+          "deadline_in_archived_gold": "2026-05-12",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      }
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "official_url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+      "source_body_sha256": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 2
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 2",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_review_exception"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "requirements_review_exception"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 7,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 2,
+          "deadline_in_archived_gold": "2026-11-23",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": true,
+          "outcome": "replayed",
+          "status": "NEEDS_VERIFICATION",
+          "claims": [
+            {
+              "segment_id": "6b1602f60c134ad23dae489d",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [
+          {
+            "name": "section_clause_0",
+            "typed_leaf_kinds": [
+              "year_in",
+              "enrollment"
+            ],
+            "quote": "가. 체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체 3학년 재학생",
+            "locator": "text line 3, block 2, chars 0:47",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          }
+        ],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 4,
+          "year_in": 1,
+          "enrollment": 1
+        },
+        "typed_rule_values_and_paths": [
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "year_in",
+              "value": [
+                3
+              ]
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          }
+        ],
+        "required_rule_evidence": {
+          "locator": "text line 2, block 1, chars 0:7",
+          "method": "detail-partial-section",
+          "quote_verbatim_in_source": true,
+          "content_sha256": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_review_exception"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "requirements_review_exception"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "required_rule"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 7,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 2,
+          "known_exact_any_path": 2,
+          "eligible_profile_count": 0,
+          "predicted_correct": 2,
+          "deadline_in_archived_gold": "2026-11-23",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": false,
+          "outcome": "different_task"
+        }
+      }
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "official_url": "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRjk0Mzg5NyUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+      "source_body_sha256": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 5",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "LIST_STRUCTURE_UNRESOLVED",
+            "RULE_SCOPE_UNCONFIRMED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_coverage",
+            "requirements_review_exception"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "required_rule",
+              "requirements_coverage",
+              "requirements_review_exception"
+            ],
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_coverage"
+            ],
+            "RULE_SCOPE_UNCONFIRMED": [
+              "requirements_coverage"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "requirements_coverage"
+            ]
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 4,
+          "gold_unparsed": 2,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 5,
+          "deadline_in_archived_gold": "2026-09-30",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 5",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "LIST_STRUCTURE_UNRESOLVED",
+            "RULE_SCOPE_UNCONFIRMED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_coverage",
+            "requirements_review_exception"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "required_rule",
+              "requirements_coverage",
+              "requirements_review_exception"
+            ],
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_coverage"
+            ],
+            "RULE_SCOPE_UNCONFIRMED": [
+              "requirements_coverage"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "requirements_coverage"
+            ]
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 4,
+          "gold_unparsed": 2,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 5,
+          "deadline_in_archived_gold": "2026-09-30",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      }
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "official_url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+      "source_body_sha256": "d10f9d6de494e696b64c8857419e62cb55ef4835bab34fc31f357425726c8258",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "application_scope_14e4b8b4e261_eligibility"
+        ],
+        "leaf_kind_counts": {},
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": null,
+          "method": null,
+          "quote_verbatim_in_source": false,
+          "content_sha256": null,
+          "matches_capture_sha256": false,
+          "official_url_matches": false
+        },
+        "completeness": {
+          "state": "SCOPE_UNCLEAR",
+          "complete": false,
+          "reasons": [
+            "PROGRAM_SCOPE_UNCLEAR",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "application_scope_14e4b8b4e261_eligibility"
+          ],
+          "reason_fields": {
+            "PROGRAM_SCOPE_UNCLEAR": [
+              "application_scope_14e4b8b4e261_eligibility"
+            ],
+            "SOURCE_INCOMPLETE": []
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 6,
+          "gold_unparsed": 2,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 3,
+          "deadline_in_archived_gold": "2025-12-29T03:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": true,
+          "outcome": "replayed",
+          "status": "NEEDS_VERIFICATION",
+          "claims": [
+            {
+              "segment_id": "1055f5793f1e783cb50412dc",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "NO_INTERPRETATION"
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [
+          {
+            "name": "section_clause_0",
+            "typed_leaf_kinds": [
+              "year_in",
+              "enrollment"
+            ],
+            "quote": "- 장학금 지원이 필요한 우수 인재로서 이공계 대학의 반도체 및 첨단소재산업 관련학과 2~3학년 재학생(2026년도 기준)",
+            "locator": "text line 12, block 11, chars 0:68",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_1",
+            "typed_leaf_kinds": [
+              "aid_bracket"
+            ],
+            "quote": "- 한국장학재단 소득분위 9분위 이하",
+            "locator": "text line 14, block 13, chars 0:20",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_2",
+            "typed_leaf_kinds": [
+              "gpa"
+            ],
+            "quote": "- 전체 학년 평점평균 3.3/4.5 이상",
+            "locator": "text line 15, block 14, chars 0:23",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          }
+        ],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "application_scope_14e4b8b4e261_eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 3,
+          "year_in": 1,
+          "enrollment": 1,
+          "aid_bracket": 1,
+          "gpa": 1
+        },
+        "typed_rule_values_and_paths": [
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "year_in",
+              "value": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "aid_bracket",
+              "op": "lte",
+              "value": 9
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "gpa",
+              "op": "gte",
+              "period": "cumulative",
+              "scale": "4.5",
+              "value": "3.3"
+            }
+          }
+        ],
+        "required_rule_evidence": {
+          "locator": "text line 11, block 10, chars 0:8",
+          "method": "detail-partial-section",
+          "quote_verbatim_in_source": true,
+          "content_sha256": "d10f9d6de494e696b64c8857419e62cb55ef4835bab34fc31f357425726c8258",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "SCOPE_UNCLEAR",
+          "complete": false,
+          "reasons": [
+            "PROGRAM_SCOPE_UNCLEAR",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE",
+            "TERM_UNSPECIFIED"
+          ],
+          "evidence_fields": [
+            "application_scope_14e4b8b4e261_eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "PROGRAM_SCOPE_UNCLEAR": [
+              "application_scope_14e4b8b4e261_eligibility"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "required_rule"
+            ],
+            "TERM_UNSPECIFIED": [
+              "required_rule"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 6,
+          "gold_unparsed": 2,
+          "matched_with_logical_path": 5,
+          "known_exact_any_path": 4,
+          "eligible_profile_count": 0,
+          "predicted_correct": 3,
+          "deadline_in_archived_gold": "2025-12-29T03:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": false,
+          "outcome": "different_task"
+        }
+      }
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "official_url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+      "source_body_sha256": "1971a0197aee09f9cc2b7b1fe733867c5277532ef015ba70e2c5fb9abdfbc80c",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [
+          "EVIDENCE_CONFLICT"
+        ],
+        "eligibility_evidence_fields": [
+          "application_scope_f75ff0ce105d_eligibility"
+        ],
+        "leaf_kind_counts": {},
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": null,
+          "method": null,
+          "quote_verbatim_in_source": false,
+          "content_sha256": null,
+          "matches_capture_sha256": false,
+          "official_url_matches": false
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "LIST_STRUCTURE_UNRESOLVED",
+            "PROGRAM_SCOPE_UNCLEAR",
+            "RULE_SCOPE_UNCONFIRMED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "application_scope_f75ff0ce105d_eligibility",
+            "requirements_coverage",
+            "requirements_review_structure"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "requirements_coverage"
+            ],
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_coverage",
+              "requirements_review_structure"
+            ],
+            "PROGRAM_SCOPE_UNCLEAR": [
+              "application_scope_f75ff0ce105d_eligibility"
+            ],
+            "RULE_SCOPE_UNCONFIRMED": [
+              "requirements_coverage"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "requirements_coverage"
+            ]
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 7,
+          "gold_unparsed": 5,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 6,
+          "deadline_in_archived_gold": "2026-10-02",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [
+          "EVIDENCE_CONFLICT"
+        ],
+        "eligibility_evidence_fields": [
+          "application_scope_f75ff0ce105d_eligibility"
+        ],
+        "leaf_kind_counts": {},
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": null,
+          "method": null,
+          "quote_verbatim_in_source": false,
+          "content_sha256": null,
+          "matches_capture_sha256": false,
+          "official_url_matches": false
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "LIST_STRUCTURE_UNRESOLVED",
+            "PROGRAM_SCOPE_UNCLEAR",
+            "RULE_SCOPE_UNCONFIRMED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "application_scope_f75ff0ce105d_eligibility",
+            "requirements_coverage",
+            "requirements_review_structure"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "requirements_coverage"
+            ],
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_coverage",
+              "requirements_review_structure"
+            ],
+            "PROGRAM_SCOPE_UNCLEAR": [
+              "application_scope_f75ff0ce105d_eligibility"
+            ],
+            "RULE_SCOPE_UNCONFIRMED": [
+              "requirements_coverage"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "requirements_coverage"
+            ]
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 7,
+          "gold_unparsed": 5,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 6,
+          "deadline_in_archived_gold": "2026-10-02",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      }
+    },
+    "dev-inha-hana-2026-corrected": {
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+      "source_body_sha256": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 5",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "LIST_STRUCTURE_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_review_structure"
+          ],
+          "reason_fields": {
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_review_structure"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 8,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 4,
+          "deadline_in_archived_gold": "2026-09-23T08:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [
+          {
+            "name": "section_clause_0",
+            "typed_leaf_kinds": [
+              "citizenship",
+              "enrollment"
+            ],
+            "quote": "가. 대한민국 국적자로 2026학년도 2학기 정규 등록 재학생",
+            "locator": "text line 6, block 5, chars 0:34",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_1",
+            "typed_leaf_kinds": [
+              "credits"
+            ],
+            "quote": "나. 직전 학기 12학점 이상 취득",
+            "locator": "text line 7, block 6, chars 0:19",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_4",
+            "typed_leaf_kinds": [
+              "aid_bracket"
+            ],
+            "quote": "라. 한국장학재단 학자금 지원구간 5구간 이내 (2026년 2학기)",
+            "locator": "text line 10, block 9, chars 0:37",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          }
+        ],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "citizenship": 1,
+          "enrollment": 1,
+          "unparsed": 6,
+          "credits": 1,
+          "aid_bracket": 1
+        },
+        "typed_rule_values_and_paths": [
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "citizenship",
+              "value": "KR"
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "credits",
+              "op": "gte",
+              "period": "previous_term",
+              "value": 12
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "aid_bracket",
+              "op": "lte",
+              "term": "2026-2",
+              "value": 5
+            }
+          }
+        ],
+        "required_rule_evidence": {
+          "locator": "text line 5, block 4, chars 0:8",
+          "method": "detail-partial-section",
+          "quote_verbatim_in_source": true,
+          "content_sha256": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "LIST_STRUCTURE_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_review_structure"
+          ],
+          "reason_fields": {
+            "LIST_STRUCTURE_UNRESOLVED": [
+              "requirements_review_structure"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "required_rule"
+            ]
+          }
+        },
+        "supplement_route": "DOCUMENT_STRUCTURE_REQUIRED",
+        "supplement_action": "RECOVER_DOCUMENT_STRUCTURE",
+        "scores": {
+          "gold_leaves": 8,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 2,
+          "known_exact_any_path": 3,
+          "eligible_profile_count": 0,
+          "predicted_correct": 4,
+          "deadline_in_archived_gold": "2026-09-23T08:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": null
+      }
+    },
+    "dev-inu-insong-2026": {
+      "official_url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+      "source_body_sha256": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 5",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_review_exception"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "requirements_review_exception"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 8,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 3,
+          "deadline_in_archived_gold": "2026-10-02T02:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": true,
+          "outcome": "replayed",
+          "status": "NEEDS_VERIFICATION",
+          "claims": [
+            {
+              "segment_id": "4f0c511080a4677a20b6caa9",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [
+          {
+            "name": "section_clause_0",
+            "typed_leaf_kinds": [
+              "enrollment"
+            ],
+            "quote": "2026학년도 정규학기 재학생",
+            "locator": "text line 6, block 5, chars 0:16",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_2",
+            "typed_leaf_kinds": [
+              "gpa",
+              "gpa"
+            ],
+            "quote": "직전학기 또는 총 평점평균 3.0 이상인 자 ※성적이 없는 경우 추천 불가",
+            "locator": "text line 8, block 7, chars 0:41",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_3",
+            "typed_leaf_kinds": [
+              "credits"
+            ],
+            "quote": "직전학기 이수학점 12학점 이상인 자",
+            "locator": "text line 9, block 8, chars 0:20",
+            "source_field_status": "VERIFIED",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_5",
+            "typed_leaf_kinds": [
+              "aid_bracket"
+            ],
+            "quote": "※2026-2학기 한국장학재단 학자금 지원구간 8구간 이내인 자",
+            "locator": "text line 11, block 10, chars 0:35",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          }
+        ],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "enrollment": 1,
+          "unparsed": 7,
+          "gpa": 2,
+          "credits": 1,
+          "aid_bracket": 1
+        },
+        "typed_rule_values_and_paths": [
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          },
+          {
+            "ancestors": [
+              "all",
+              "any"
+            ],
+            "rule": {
+              "kind": "gpa",
+              "op": "gte",
+              "period": "previous_term",
+              "value": "3.0"
+            }
+          },
+          {
+            "ancestors": [
+              "all",
+              "any"
+            ],
+            "rule": {
+              "kind": "gpa",
+              "op": "gte",
+              "period": "cumulative",
+              "value": "3.0"
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "credits",
+              "op": "gte",
+              "period": "previous_term",
+              "value": 12
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "aid_bracket",
+              "op": "lte",
+              "term": "2026-2",
+              "value": 8
+            }
+          }
+        ],
+        "required_rule_evidence": {
+          "locator": "text line 5, block 4, chars 0:26",
+          "method": "detail-partial-section",
+          "quote_verbatim_in_source": true,
+          "content_sha256": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "EXCEPTION_UNRESOLVED",
+          "complete": false,
+          "reasons": [
+            "EXCEPTION_UNRESOLVED",
+            "GPA_SCALE_UNSPECIFIED",
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule",
+            "requirements_review_exception"
+          ],
+          "reason_fields": {
+            "EXCEPTION_UNRESOLVED": [
+              "required_rule",
+              "requirements_review_exception"
+            ],
+            "GPA_SCALE_UNSPECIFIED": [
+              "required_rule"
+            ],
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "required_rule"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 8,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 6,
+          "known_exact_any_path": 5,
+          "eligible_profile_count": 0,
+          "predicted_correct": 5,
+          "deadline_in_archived_gold": "2026-10-02T02:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {
+          "lowgpa_y1": {
+            "decision": "INELIGIBLE",
+            "rule_source_field": "section_clause_3",
+            "failed_checks": [
+              {
+                "kind": "credits",
+                "op": "gte",
+                "period": "previous_term",
+                "value": 12,
+                "status": "unmet",
+                "path": "required.conditions[5]"
+              }
+            ],
+            "quote": "직전학기 이수학점 12학점 이상인 자",
+            "locator": "text line 9, block 8, chars 0:20",
+            "official_url_and_body_hash_match": true,
+            "literal_quote_present": true,
+            "requirements_complete": false
+          },
+          "grad_m1": {
+            "decision": "INELIGIBLE",
+            "rule_source_field": "section_clause_3",
+            "failed_checks": [
+              {
+                "kind": "credits",
+                "op": "gte",
+                "period": "previous_term",
+                "value": 12,
+                "status": "unmet",
+                "path": "required.conditions[5]"
+              }
+            ],
+            "quote": "직전학기 이수학점 12학점 이상인 자",
+            "locator": "text line 9, block 8, chars 0:20",
+            "official_url_and_body_hash_match": true,
+            "literal_quote_present": true,
+            "requirements_complete": false
+          }
+        },
+        "D2_recorded_response": {
+          "matches_original_task": false,
+          "outcome": "different_task"
+        }
+      }
+    },
+    "dev-cnu-geo-insong-2026": {
+      "official_url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+      "source_body_sha256": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+      "captured_attachment_count": 0,
+      "baseline": {
+        "separately_cited_typed_rows": [],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "unparsed": 1
+        },
+        "typed_rule_values_and_paths": [],
+        "required_rule_evidence": {
+          "locator": "text line 5",
+          "method": "detail-labelled-text",
+          "quote_verbatim_in_source": false,
+          "content_sha256": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 6,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 0,
+          "known_exact_any_path": 0,
+          "eligible_profile_count": 0,
+          "predicted_correct": 3,
+          "deadline_in_archived_gold": "2026-10-27T02:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {},
+        "D2_recorded_response": {
+          "matches_original_task": true,
+          "outcome": "replayed",
+          "status": "NEEDS_VERIFICATION",
+          "claims": [
+            {
+              "segment_id": "a18ccec3acde780323bdffaf",
+              "status": "NEEDS_VERIFICATION",
+              "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "separately_cited_typed_rows": [
+          {
+            "name": "section_clause_0",
+            "typed_leaf_kinds": [
+              "enrollment"
+            ],
+            "quote": "1) 정규학기 재학생으로서 학교에서 1개 이상의 학기를 이수하였으며, 졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가)",
+            "locator": "text line 6, block 5, chars 0:77",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_2",
+            "typed_leaf_kinds": [
+              "percentile"
+            ],
+            "quote": "2) (직전학기 기준) 백분위 점수 80점 이상 또는 전(全)학기 평균 80점 이상",
+            "locator": "text line 8, block 7, chars 0:46",
+            "source_field_status": "PARTIAL",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_3",
+            "typed_leaf_kinds": [
+              "credits"
+            ],
+            "quote": "3) (직전학기 기준) 12학점 이상 이수",
+            "locator": "text line 9, block 8, chars 0:23",
+            "source_field_status": "VERIFIED",
+            "quote_url_and_hash_match": true
+          },
+          {
+            "name": "section_clause_4",
+            "typed_leaf_kinds": [
+              "aid_bracket"
+            ],
+            "quote": "4) (2026-2학기 기준) 학자금 지원구간 8구간 이내",
+            "locator": "text line 10, block 9, chars 0:32",
+            "source_field_status": "VERIFIED",
+            "quote_url_and_hash_match": true
+          }
+        ],
+        "identity_confirmed": true,
+        "collector_warnings": [],
+        "eligibility_evidence_fields": [
+          "eligibility",
+          "required_rule"
+        ],
+        "leaf_kind_counts": {
+          "enrollment": 1,
+          "unparsed": 5,
+          "percentile": 1,
+          "credits": 1,
+          "aid_bracket": 1
+        },
+        "typed_rule_values_and_paths": [
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          },
+          {
+            "ancestors": [
+              "all",
+              "any"
+            ],
+            "rule": {
+              "kind": "percentile",
+              "op": "gte",
+              "period": "previous_term",
+              "value": "80"
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "credits",
+              "op": "gte",
+              "period": "previous_term",
+              "value": 12
+            }
+          },
+          {
+            "ancestors": [
+              "all"
+            ],
+            "rule": {
+              "kind": "aid_bracket",
+              "op": "lte",
+              "term": "2026-2",
+              "value": 8
+            }
+          }
+        ],
+        "required_rule_evidence": {
+          "locator": "text line 5, block 4, chars 0:11",
+          "method": "detail-partial-section",
+          "quote_verbatim_in_source": true,
+          "content_sha256": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+          "matches_capture_sha256": true,
+          "official_url_matches": true
+        },
+        "completeness": {
+          "state": "PARTIAL",
+          "complete": false,
+          "reasons": [
+            "RULE_UNPARSED",
+            "SOURCE_INCOMPLETE"
+          ],
+          "evidence_fields": [
+            "eligibility",
+            "required_rule"
+          ],
+          "reason_fields": {
+            "RULE_UNPARSED": [
+              "required_rule"
+            ],
+            "SOURCE_INCOMPLETE": [
+              "eligibility",
+              "required_rule"
+            ]
+          }
+        },
+        "supplement_route": "SEMANTIC_REVIEW_REQUIRED",
+        "supplement_action": "ANALYZE_BOUND_EXCERPTS",
+        "scores": {
+          "gold_leaves": 6,
+          "gold_unparsed": 3,
+          "matched_with_logical_path": 3,
+          "known_exact_any_path": 3,
+          "eligible_profile_count": 0,
+          "predicted_correct": 6,
+          "deadline_in_archived_gold": "2026-10-27T02:00:00+00:00",
+          "deadline_before_2026_12_04": true,
+          "input_attachment_count": 0,
+          "body_mentions_attachment_or_appendix": true
+        },
+        "definitive_decision_basis": {
+          "highinc_y4": {
+            "decision": "INELIGIBLE",
+            "rule_source_field": "section_clause_4",
+            "failed_checks": [
+              {
+                "kind": "aid_bracket",
+                "op": "lte",
+                "term": "2026-2",
+                "value": 8,
+                "status": "unmet",
+                "path": "required.conditions[5]"
+              }
+            ],
+            "quote": "4) (2026-2학기 기준) 학자금 지원구간 8구간 이내",
+            "locator": "text line 10, block 9, chars 0:32",
+            "official_url_and_body_hash_match": true,
+            "literal_quote_present": true,
+            "requirements_complete": false
+          },
+          "lowgpa_y1": {
+            "decision": "INELIGIBLE",
+            "rule_source_field": "section_clause_3",
+            "failed_checks": [
+              {
+                "kind": "credits",
+                "op": "gte",
+                "period": "previous_term",
+                "value": 12,
+                "status": "unmet",
+                "path": "required.conditions[4]"
+              }
+            ],
+            "quote": "3) (직전학기 기준) 12학점 이상 이수",
+            "locator": "text line 9, block 8, chars 0:23",
+            "official_url_and_body_hash_match": true,
+            "literal_quote_present": true,
+            "requirements_complete": false
+          },
+          "grad_m1": {
+            "decision": "INELIGIBLE",
+            "rule_source_field": "section_clause_3",
+            "failed_checks": [
+              {
+                "kind": "credits",
+                "op": "gte",
+                "period": "previous_term",
+                "value": 12,
+                "status": "unmet",
+                "path": "required.conditions[4]"
+              }
+            ],
+            "quote": "3) (직전학기 기준) 12학점 이상 이수",
+            "locator": "text line 9, block 8, chars 0:23",
+            "official_url_and_body_hash_match": true,
+            "literal_quote_present": true,
+            "requirements_complete": false
+          }
+        },
+        "D2_recorded_response": {
+          "matches_original_task": false,
+          "outcome": "different_task"
+        }
+      }
+    }
+  }
+}

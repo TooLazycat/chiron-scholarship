@@ -1,0 +1,67 @@
+{
+  "protocol": "chiron.meaning-annotation/1",
+  "record_class": "synthetic_example",
+  "case_id": "fiction-coastal-study",
+  "input_manifest_sha256": "61510cc644730b843aa2c2b1cb2b637e0e256a1623ca2188fc2b49caf8fe09f6",
+  "sources": [
+    {
+      "url": "https://example.invalid/career/contract",
+      "original_text": "모든 지원자는 직전학기에 9학점 이상을 이수해야 한다.\n지역에 기여한 활동은 심사위원의 종합 판단을 따른다.",
+      "text_sha256": "f442c9856fa07ea13f1c11ae20a305b28102cc983a5a1958319a0878e1e13322"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "semester-credit",
+      "expression_form": "typed",
+      "meaning_in_own_words": "전체 지원자에게 적용되는 직전학기 이수량의 하한은 9학점이다.",
+      "applies_to": "전체 지원자",
+      "role": "required",
+      "interpretation": "supported",
+      "facets": {
+        "operator": ">=",
+        "lower": "9",
+        "inclusive": "하한 포함",
+        "unit": "학점",
+        "period": "직전학기"
+      },
+      "evidence": [
+        {
+          "document_sha256": "f442c9856fa07ea13f1c11ae20a305b28102cc983a5a1958319a0878e1e13322",
+          "start": 0,
+          "end": 30,
+          "quote": "모든 지원자는 직전학기에 9학점 이상을 이수해야 한다.",
+          "use": "predicate"
+        }
+      ],
+      "could_one_failure_decide": "yes",
+      "reason_for_decisiveness": "이 합성 공고는 이를 전원 필수로 두고 예외나 다른 선발 경로를 제시하지 않는다.",
+      "missing_source_or_fact": [],
+      "contrasting_interpretation": "누적 이수학점이 9라면 직전학기도 9로 가정하는 해석은 틀린다."
+    },
+    {
+      "id": "community-service",
+      "expression_form": "free_text",
+      "meaning_in_own_words": "지역을 위한 활동에 관한 평가는 심사위원에게 맡긴다.",
+      "applies_to": "전체 지원자",
+      "role": "unknown",
+      "interpretation": "unresolved",
+      "facets": {},
+      "evidence": [
+        {
+          "document_sha256": "f442c9856fa07ea13f1c11ae20a305b28102cc983a5a1958319a0878e1e13322",
+          "start": 31,
+          "end": 60,
+          "quote": "지역에 기여한 활동은 심사위원의 종합 판단을 따른다.",
+          "use": "predicate"
+        }
+      ],
+      "could_one_failure_decide": "unresolved",
+      "reason_for_decisiveness": "활동의 성격과 인정 기준 및 통과선이 공고에 없다.",
+      "missing_source_or_fact": [
+        "활동 인정 기준 또는 위원회 판단"
+      ],
+      "contrasting_interpretation": "봉사 1회라는 수치만으로 지역 기여를 인정하거나 부정할 수 없다."
+    }
+  ]
+}

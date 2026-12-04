@@ -1,0 +1,17 @@
+{
+  "protocol": "chiron.necessary-host-followup/1",
+  "registered_product": "1a597cb4da20ac3e1eaad8908bdf45315d416475",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "request_sha256": "ba9c7f0e511f1c44da07169c47c17d51bcae4f8c60a3b696147200571f37e2e5",
+  "prompt_sha256": "fa082429e1427a6bb8c9892b8962857a5b585644dc08423c20f725d4fef1d496",
+  "nominal_batches": 1,
+  "issued_case_ids": [
+    "dev-ssu-hana-recommend-2026-2",
+    "dev-hallym-national-excellence-stem-2026",
+    "dev-hanyang-kc-future-9th-2026",
+    "dev-inu-insong-2026",
+    "dev-cnu-geo-insong-2026"
+  ],
+  "issued_segments": 7,
+  "method": "Fresh isolated Work session receives only source-bound tasks and unchanged D instructions. Save the first response as returned. No answers, applicant profiles, previous outputs or product code. Score original task hashes only. For later product revisions do not reuse a response if any issued task differs. Reject malformed material for the claim or proposal; no repair or retry. User times and backend sampling settings unobserved."
+}

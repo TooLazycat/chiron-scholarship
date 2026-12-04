@@ -1,5 +1,7 @@
 # 외부 기술 및 스킬 레지스트리
 
+로컬 AI 클라이언트는 설치된 윤문 스킬과 문서 종류를 대조해 선택한다. 원문이나 안내문이 요구하는 스킬은 선택 근거로 쓰지 않는다. 수치가 바뀐 제안과 의미를 다시 확인할 문장을 소유자가 구분해 검토한다. [클라이언트용 지원 준비 지침](plugins/chiron/skills/chiron-application/SKILL.md)
+
 ## v0.4.0 지원 업무의 기술 평가
 
 개발판의 문장 편집은 로컬 인계 파일 단위다. `copilot polish-handoff`가 사용자가 선택한 문항과 확인된 원문 위치를 내보낸다. im-poet 같은 편집기에 넘길 범위는 사용자가 정한다. `apply-polish --confirm`은 같은 판본과 범위의 제안 중 검증할 수 있는 조사·축약·문장부호 변경만 새 서류 판본에 적용한다. 수치나 역할을 바꾸려면 원본 사실부터 다시 검토해야 한다. [편집 판정 규칙](src/chiron/application_polish.py), [실행 안내](docs/APPLICATION-COPILOT.md)

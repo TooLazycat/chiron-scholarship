@@ -1,0 +1,264 @@
+{
+  "product_commit": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "source_file": "src/chiron/notice_semantics.py",
+  "cases": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "document_structure_issues": [
+        "LIST_SEQUENCE_UNCONFIRMED"
+      ],
+      "evidence_names_for_scope": [
+        "application_scope_f75ff0ce105d_eligibility"
+      ],
+      "has_required_rule": false,
+      "requirements_complete": false,
+      "return_sites_during_extraction": []
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_condition",
+          "source_line": 300,
+          "instruction": "return atom(\"unparsed\", text[:240])",
+          "argument_sha256": "c08911f1ea212c122e4b4c677f955535530fbbe0a7a3defa21874ad6d8066918",
+          "input_length": 289,
+          "observations": 1
+        },
+        {
+          "function": "_parse_rule",
+          "source_line": 435,
+          "instruction": "return _condition(text)",
+          "argument_sha256": "c08911f1ea212c122e4b4c677f955535530fbbe0a7a3defa21874ad6d8066918",
+          "input_length": 289,
+          "observations": 1
+        },
+        {
+          "function": "condition_rule",
+          "source_line": 318,
+          "instruction": "return validate_rule(rule)",
+          "argument_sha256": "c08911f1ea212c122e4b4c677f955535530fbbe0a7a3defa21874ad6d8066918",
+          "input_length": 289,
+          "observations": 1
+        }
+      ]
+    },
+    "dev-seoultech-woogang-2026": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_condition",
+          "source_line": 300,
+          "instruction": "return atom(\"unparsed\", text[:240])",
+          "argument_sha256": "318d6bc8367d3abd88dadf3bdf72296e9ffc7bffd31367eb269426d4939640c9",
+          "input_length": 308,
+          "observations": 1
+        },
+        {
+          "function": "_parse_rule",
+          "source_line": 435,
+          "instruction": "return _condition(text)",
+          "argument_sha256": "318d6bc8367d3abd88dadf3bdf72296e9ffc7bffd31367eb269426d4939640c9",
+          "input_length": 308,
+          "observations": 1
+        },
+        {
+          "function": "condition_rule",
+          "source_line": 318,
+          "instruction": "return validate_rule(rule)",
+          "argument_sha256": "318d6bc8367d3abd88dadf3bdf72296e9ffc7bffd31367eb269426d4939640c9",
+          "input_length": 308,
+          "observations": 1
+        }
+      ]
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_condition",
+          "source_line": 300,
+          "instruction": "return atom(\"unparsed\", text[:240])",
+          "argument_sha256": "e20ded08da5d15e730f2be0f1c773152168a4230213136fc5b23801443c182cb",
+          "input_length": 80,
+          "observations": 1
+        },
+        {
+          "function": "_parse_rule",
+          "source_line": 435,
+          "instruction": "return _condition(text)",
+          "argument_sha256": "e20ded08da5d15e730f2be0f1c773152168a4230213136fc5b23801443c182cb",
+          "input_length": 80,
+          "observations": 1
+        },
+        {
+          "function": "_condition",
+          "source_line": 300,
+          "instruction": "return atom(\"unparsed\", text[:240])",
+          "argument_sha256": "c3ea91a4bef4905fac77cd7f6f41f149da67606f2362dc56c0d72d836cf347bd",
+          "input_length": 71,
+          "observations": 1
+        },
+        {
+          "function": "_parse_rule",
+          "source_line": 435,
+          "instruction": "return _condition(text)",
+          "argument_sha256": "c3ea91a4bef4905fac77cd7f6f41f149da67606f2362dc56c0d72d836cf347bd",
+          "input_length": 71,
+          "observations": 1
+        }
+      ]
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_parse_rule",
+          "source_line": 358,
+          "instruction": "return unknown",
+          "argument_sha256": "2e0002866440d31bfd07e2bf87b615807692bd7792ea198ad343cc761d7555c4",
+          "input_length": 321,
+          "observations": 1
+        },
+        {
+          "function": "condition_rule",
+          "source_line": 318,
+          "instruction": "return validate_rule(rule)",
+          "argument_sha256": "2e0002866440d31bfd07e2bf87b615807692bd7792ea198ad343cc761d7555c4",
+          "input_length": 321,
+          "observations": 1
+        }
+      ]
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "application_scope_14e4b8b4e261_eligibility"
+      ],
+      "has_required_rule": false,
+      "requirements_complete": false,
+      "return_sites_during_extraction": []
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "document_structure_issues": [
+        "LIST_SEQUENCE_UNCONFIRMED"
+      ],
+      "evidence_names_for_scope": [
+        "application_scope_f75ff0ce105d_eligibility"
+      ],
+      "has_required_rule": false,
+      "requirements_complete": false,
+      "return_sites_during_extraction": []
+    },
+    "dev-inha-hana-2026-corrected": {
+      "document_structure_issues": [
+        "EMPTY_LIST_ITEM",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED"
+      ],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_condition",
+          "source_line": 300,
+          "instruction": "return atom(\"unparsed\", text[:240])",
+          "argument_sha256": "21de8934f68532476b46d6d4b3a540c112f035dfd81c0ffc1d137a91d11699cd",
+          "input_length": 281,
+          "observations": 1
+        },
+        {
+          "function": "_parse_rule",
+          "source_line": 435,
+          "instruction": "return _condition(text)",
+          "argument_sha256": "21de8934f68532476b46d6d4b3a540c112f035dfd81c0ffc1d137a91d11699cd",
+          "input_length": 281,
+          "observations": 1
+        },
+        {
+          "function": "condition_rule",
+          "source_line": 318,
+          "instruction": "return validate_rule(rule)",
+          "argument_sha256": "21de8934f68532476b46d6d4b3a540c112f035dfd81c0ffc1d137a91d11699cd",
+          "input_length": 281,
+          "observations": 1
+        }
+      ]
+    },
+    "dev-inu-insong-2026": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_parse_rule",
+          "source_line": 358,
+          "instruction": "return unknown",
+          "argument_sha256": "7a690da15271557df88ea325fbec95005703bb723c5966560edb435f5be9685a",
+          "input_length": 337,
+          "observations": 1
+        },
+        {
+          "function": "condition_rule",
+          "source_line": 318,
+          "instruction": "return validate_rule(rule)",
+          "argument_sha256": "7a690da15271557df88ea325fbec95005703bb723c5966560edb435f5be9685a",
+          "input_length": 337,
+          "observations": 1
+        }
+      ]
+    },
+    "dev-cnu-geo-insong-2026": {
+      "document_structure_issues": [],
+      "evidence_names_for_scope": [
+        "eligibility"
+      ],
+      "has_required_rule": true,
+      "requirements_complete": false,
+      "return_sites_during_extraction": [
+        {
+          "function": "_parse_rule",
+          "source_line": 377,
+          "instruction": "return unknown",
+          "argument_sha256": "90d03214d1c41ee50636127bbdb3c184d6e5773545f49e2b5af114abf4028cce",
+          "input_length": 516,
+          "observations": 1
+        },
+        {
+          "function": "condition_rule",
+          "source_line": 318,
+          "instruction": "return validate_rule(rule)",
+          "argument_sha256": "90d03214d1c41ee50636127bbdb3c184d6e5773545f49e2b5af114abf4028cce",
+          "input_length": 516,
+          "observations": 1
+        }
+      ]
+    }
+  }
+}

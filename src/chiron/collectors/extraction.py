@@ -43,6 +43,8 @@ from ..proposal_scope import (
     capture_list_witness,
     capture_revision_witness,
 )
+from ..section_requirements import METHOD as SECTION_METHOD
+from ..section_requirements import capture_section
 from .attachments import AttachmentDocument, DocumentLine
 from .connector_sections import numbered_sections
 from .document_structure import DocumentView, document_view
@@ -1972,7 +1974,8 @@ def extract_detail(
         for k, v in fields.items()
         if k not in {"requirements_declaration", "requirements_coverage", WITNESS, REVISION_WITNESS}
         and not k.startswith(("requirements_review_", "requirement_node_"))
-        and v.method not in {"document-composed-rule", "document-requirement-heading"}
+        and v.method
+        not in {"document-composed-rule", "document-requirement-heading", SECTION_METHOD}
     }
     if owned:
         fields.update(_review_cues(lines, url, sha))
@@ -2048,6 +2051,7 @@ def extract_detail(
             updated = compose_requirements(updated, view, exhaustive_count=_exhaustive_count)
             updated = capture_list_witness(updated, view)
             updated = capture_revision_witness(updated, view)
+            updated = capture_section(updated, view)
     if unresolved_table:
         updated = replace(updated, requirements_complete=False)
         warnings = (*warnings, "DETAIL_TABLE_SCOPE_UNCONFIRMED")

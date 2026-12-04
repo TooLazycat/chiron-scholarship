@@ -31,6 +31,7 @@ from .hybrid_extraction import (
 from .infrastructure import Database
 from .notice_semantics import application_tracks, structured_evidence
 from .proposal_scope import REVISION_WITNESS, WITNESS, WITNESS_FOR_METHOD
+from .section_requirements import METHOD as SECTION_METHOD
 
 LOG = logging.getLogger("chiron.opportunities")
 EVIDENCE_RANK = {
@@ -286,7 +287,12 @@ class OpportunityStore:
                 # A new official detail replaces the whole node set. Older snapshots
                 # remain in history; a stronger status on the old row is not transferable.
                 if refreshed_document and (
-                    field in {MARKER, WITNESS, REVISION_WITNESS}
+                    evidence.method == SECTION_METHOD
+                    or field == "required_rule"
+                    and incoming is not None
+                    and incoming.method == SECTION_METHOD
+                    and evidence.url == detail.url
+                    or field in {MARKER, WITNESS, REVISION_WITNESS}
                     or field.startswith(NODE_PREFIX)
                     or MARKER in current
                     and field.startswith("eligibility_excerpt_")

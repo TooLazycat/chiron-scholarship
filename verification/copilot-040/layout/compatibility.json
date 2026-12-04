@@ -1,0 +1,71 @@
+{
+  "whitespace_normalized_equivalent_all_old_and_new_document_texts": {
+    "blind": [
+      "cover_letter.docx",
+      "cover_letter.pdf",
+      "experience.docx",
+      "experience.pdf",
+      "portfolio.docx",
+      "portfolio.pdf",
+      "resume.docx",
+      "resume.pdf"
+    ],
+    "pagination": [
+      "cover_letter.docx",
+      "cover_letter.pdf",
+      "experience.docx",
+      "experience.pdf",
+      "portfolio.docx",
+      "portfolio.pdf",
+      "resume.docx",
+      "resume.pdf"
+    ],
+    "portfolio": [
+      "cover_letter.docx",
+      "cover_letter.pdf",
+      "experience.docx",
+      "experience.pdf",
+      "portfolio.docx",
+      "portfolio.pdf",
+      "resume.docx",
+      "resume.pdf"
+    ],
+    "resume": [
+      "cover_letter.docx",
+      "cover_letter.pdf",
+      "experience.docx",
+      "experience.pdf",
+      "portfolio.docx",
+      "portfolio.pdf",
+      "resume.docx",
+      "resume.pdf"
+    ],
+    "technical": [
+      "cover_letter.docx",
+      "cover_letter.pdf",
+      "experience.docx",
+      "experience.pdf",
+      "portfolio.docx",
+      "portfolio.pdf",
+      "resume.docx",
+      "resume.pdf"
+    ]
+  },
+  "native_office_font_control": {
+    "without_font": {
+      "selected_font_families": [
+        "FrankRuhlHofshi-Bold",
+        "LinuxLibertineG"
+      ],
+      "expected_company_extracts": false
+    },
+    "with_font": {
+      "selected_font_families": [
+        "AppleGothic"
+      ],
+      "expected_company_extracts": true
+    }
+  },
+  "fixture": "synthetic",
+  "comparison_baseline": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0"
+}

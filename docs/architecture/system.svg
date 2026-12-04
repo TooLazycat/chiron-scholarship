@@ -98,7 +98,7 @@
   <g id="grant" data-zone="service" class="private">
     <rect x="864" y="523" width="386" height="79" rx="8"/>
     <text x="880" y="551" class="n">개인 데이터 접근 검사</text>
-    <text x="880" y="575" class="body">소유자 동의, 로컬 권한, 요청별 scope</text>
+    <text x="880" y="575" class="body">로컬 클라이언트의 준비 및 윤문 권한</text>
   </g>
   <g id="personal" data-zone="service" class="private">
     <rect x="515" y="642" width="355" height="86" rx="8"/>
@@ -139,18 +139,18 @@
     <rect x="62" y="1058" width="353" height="94" rx="8"/>
     <text x="78" y="1086" class="n">포트폴리오와 공고</text>
     <text x="78" y="1112" class="body">원본 버전, 인용 위치, 사용자 확인</text>
-    <text x="78" y="1136" class="body">공식 근거, 자격 보류 사유, 문항</text>
+    <text x="78" y="1136" class="body">필수 조건 근거, 예외와 미확인 문항</text>
   </g>
   <g id="documents" data-zone="copilot" class="private">
     <rect x="471" y="1058" width="355" height="94" rx="8"/>
     <text x="487" y="1086" class="n">직무별 지원 서류</text>
-    <text x="487" y="1112" class="body">문항별 경험 배정, 파일 생성</text>
+    <text x="487" y="1112" class="body">문항별 경험 배정, 서류 생성과 윤문</text>
     <text x="487" y="1136" class="body">문장별 증거, 분량과 정정 대조</text>
   </g>
   <g id="handback" data-zone="copilot" class="private">
     <rect x="882" y="1058" width="368" height="94" rx="8"/>
     <text x="898" y="1086" class="n">양식 입력과 사용자 검토</text>
-    <text x="898" y="1112" class="body">항목 매핑, 파일 첨부, 값 재확인</text>
+    <text x="898" y="1112" class="body">작업 재개, 로컬 검토와 첨부 확인</text>
     <text x="898" y="1136" class="body">동의, 서명과 최종 제출은 사용자</text>
   </g>
   <text data-note="true" x="65" y="1178" class="body">포트폴리오에서 읽은 경험은 공고 수집 서버로 전송하지 않는다. 공고 또는 근거가 바뀌면 서류와 입력 항목을 다시 검토한다.</text>

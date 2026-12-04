@@ -18,7 +18,7 @@ PLUGIN = "plugins/chiron/"
 LAUNCHER = "server/launch.cjs"
 OPPORTUNITIES = "skills/chiron-opportunities/SKILL.md"
 INSTALL_SKILL = "skills/chiron-install/SKILL.md"
-SKILLS = (OPPORTUNITIES, INSTALL_SKILL)
+SKILLS = (OPPORTUNITIES, INSTALL_SKILL, "skills/chiron-application/SKILL.md")
 OPENAI = (
     "plugin.json",
     "mcp.json",

@@ -18,7 +18,7 @@ from .core import (
 )
 from .job_application import analyze_job, analyze_opportunity, eligibility_for_job
 from .job_intake import resolve_notice_input
-from .local_memory import _write_new
+from .local_memory import _read_regular, _write_new
 from .master_portfolio import MasterPortfolio
 from .scheduler import schedule
 
@@ -86,6 +86,10 @@ def _dependency_hash(data, inventory):
     return digest(json_text([used, profile]))
 
 
+def _selection_pool(inventory):
+    return digest(json_text([(f["id"], f["version"]) for f in inventory["facts"] if f["usable"]]))
+
+
 def _certificate_evidence(inventory):
     return [f for f in inventory["facts"] if f.get("usable") and f["field"] == "certifications"]
 
@@ -145,6 +149,7 @@ class ApplicationCopilot:
         form_text="",
         opportunity_id=None,
         synthetic=False,
+        workflow_template=None,
     ):
         if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}", key):
             raise ValueError("Use letters, numbers, hyphen or underscore for an application ID")
@@ -167,6 +172,10 @@ class ApplicationCopilot:
             available(conn, owner)
             data = {"id": key, "version": 0, "opportunity_id": item["id"] if item else None}
             data.update(_source(text, url, form_text, item))
+            if workflow_template is not None:
+                from .application_render import document_style
+
+                data["workflow_template"] = document_style(workflow_template)
             if capture:
                 data["notice_capture"] = capture
             data["synthetic"] = bool(synthetic or (item and item["modes"] == ["fixture"]))
@@ -199,6 +208,8 @@ class ApplicationCopilot:
             current = self._read(conn, owner, key)
             self._editable(current, previous["version"])
             data = {k: current[k] for k in ("id", "version", "synthetic")}
+            if "workflow_template" in current:
+                data["workflow_template"] = current["workflow_template"]
             data["opportunity_id"] = item["id"] if item else None
             if item and item["modes"] == ["fixture"]:
                 data["synthetic"] = True
@@ -240,6 +251,13 @@ class ApplicationCopilot:
             issues.append("profile_changed")
         if "dependencies" in data and _dependency_hash(data, inv) != data["dependencies"]:
             issues.append("portfolio_changed")
+        elif (
+            "selection_pool" in data
+            and (not data.get("packet") or data["packet"]["issues"])
+            and data["selection_pool"] != _selection_pool(inv)
+        ):
+            # A newly confirmed fact can resolve a missing experience or identity field.
+            issues.append("portfolio_changed")
         packet = data.get("packet")
         if packet and not issues:
             root = self.chiron.data_dir.resolve() / "application-packets" / owner / data["id"]
@@ -252,6 +270,14 @@ class ApplicationCopilot:
                 or not re.fullmatch(r"v[0-9]{6}", directory.parent.name)
             ):
                 return [*issues, "artifact_location_changed"]
+            if "manifest_sha256" in packet:
+                try:
+                    manifest_hash = digest(_read_regular(directory / "manifest.json", 2_000_000))
+                except (ChironError, OSError):
+                    manifest_hash = None
+                if manifest_hash != packet["manifest_sha256"]:
+                    issues.append("artifact_changed")
+                    return issues
             for f in packet["files"]:
                 path = Path(f["path"])
                 if (
@@ -311,6 +337,8 @@ class ApplicationCopilot:
                     "synthetic",
                 )
             }
+            if "workflow_template" in old:
+                data["workflow_template"] = old["workflow_template"]
             if old.get("notice_capture"):
                 data["notice_capture"] = old["notice_capture"]
             item = self._item(data)
@@ -326,7 +354,7 @@ class ApplicationCopilot:
             capture_issues = data.get("notice_capture", {}).get("review", [])
             job["review"] = sorted(set(job["review"]).union(capture_issues))
             credentials = _certificate_evidence(self.portfolio.inventory_for_owner(conn, owner))
-            profile_data = self.memory.decision_profile(conn, self.token, include_sensitive=True)
+            profile_data = self.memory._owner_decision_profile(conn, owner, include_sensitive=True)
             certificates = list(profile_data.get("certifications", []))
             for fact in credentials:
                 values = (
@@ -389,6 +417,7 @@ class ApplicationCopilot:
                 in {"name", "email", "phone", "certifications", "award", "public_link"}
             ]
             data["dependencies"] = _dependency_hash(data, inv)
+            data["selection_pool"] = _selection_pool(inv)
             return self._save(conn, owner, data, "MATERIALS_SELECTED")
 
     def generate(self, key, *, template=None, expected_version=None):
@@ -430,6 +459,8 @@ class ApplicationCopilot:
             evidence_facts=inv["facts"],
             polish=data.get("polish"),
         )
+        manifest = Path(data["packet"]["directory"]) / "manifest.json"
+        data["packet"]["manifest_sha256"] = digest(_read_regular(manifest, 2_000_000))
         for field in (
             "form",
             "form_draft",

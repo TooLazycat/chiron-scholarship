@@ -1,0 +1,29 @@
+{
+  "schema": "chiron.dev-to-rc-upgrade/1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "baseline_commit": "7fe10d73b2dfba644bbbfce0615ed1a69fb028f8",
+  "baseline_sha256": "2412f37bcde46525872af56b8c42f5d247e2af444e1e15778aa50c010ecfdfb6",
+  "candidate_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "candidate_sha256": "922ed9cba600329840df42189d77b74ad4cc2eea5bc88b5d78d267197a0b69df",
+  "old_schema": 6,
+  "new_schema": 7,
+  "table_count": 16,
+  "rows_checked": 27,
+  "portfolio_sources": 1,
+  "portfolio_facts": 5,
+  "documents": 8,
+  "workflow_state": "DOCUMENTS_VERIFIED",
+  "credential_files": 4,
+  "repository_access_checks": "prepare and writing denied for preexisting writer, reader and revoked tokens",
+  "checks": {
+    "schema_6_to_7": true,
+    "all_previous_table_definitions_and_row_digests": true,
+    "backup_matches_old_tables": true,
+    "new_grants_table_empty": true,
+    "existing_documents_facts_workflow_and_client_modes": true,
+    "credential_bytes_owners_modes": true,
+    "client_config_bytes": true,
+    "public_records_preserved": true
+  }
+}

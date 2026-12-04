@@ -60,3 +60,5 @@ Host는 구성한 주소, 포트와 대조합니다. Origin을 보낸 클라이�
 `chiron.integrations.remote_mcp.create_app(data_dir, settings=None, *, authorization=None, metrics=None, readiness=None)`는 Starlette ASGI 애플리케이션을 반환합니다. 호스트 서버는 lifespan을 활성화해야 합니다. 선택적인 `readiness()`가 거짓이거나 예외를 반환하면 공개 준비 상태는 503입니다. `metrics("remote_http", status=..., seconds=...)`는 동기 콜백입니다. 경로, 도구 인자, 사용자, IP, 자격증명은 이 콜백에 전달하지 않습니다. 기록만 빠르게 큐에 넣도록 구성합니다.
 
 개인 경로에는 고정된 HTTPS 발급자와 리소스, 승인한 클라이언트 ID, 검토한 RS256 검증 키, 로컬 계정 소유자가 승인한 연결을 가진 `RemoteAuth`를 주입해야 합니다. `resource`는 `settings.public_url + "/mcp/personal"`과 일치해야 합니다. 유효한 Bearer가 없으면 401, 권한이나 계정의 승인이 부족하면 403입니다. 요청 범위의 주체를 통해 권한을 다시 검사하고 그 사용자의 도구만 표시합니다. CLI 기본 서버는 공개 경로만 제공합니다. [MCP 권한 명세](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), [운영 절차](DEPLOYMENT.md)
+
+지원 패키지 준비와 윤문 요청 및 제안 검토는 소유자가 지정한 개인 stdio 클라이언트에 등록한다. 원격 계정에 부여한 지원서 초안 권한은 이 세 가지 로컬 도구의 권한과 별개다. [로컬 도구와 설정](NATIVE-AI-CONNECTION.md#현재-클라이언트에서-기업별-지원-서류-요청)

@@ -1,0 +1,37 @@
+{
+  "schema": "chiron.dev-necessary-evaluation/1",
+  "baseline": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+  "archived_product": "7fe10d73b2dfba644bbbfce0615ed1a69fb028f8",
+  "development_custodian_revision": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+  "development_hashes": {
+    "development.real.inputs.json": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+    "development.real.gold.json": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+    "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+    "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "gold.schema.json": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+    "team_metrics.py": "9168578b83c0b60c0c6ba7e4706f53700c5948f0523f0d2562ee7890bcb0b265",
+    "extraction-prompt.ko.md": "26ee7dcbd87130be4683805d20e5833b02db05692c08b4a2e27c21a1da121601",
+    "run_b_eval.py": "694d2ebe2f2d2ff4b875784e2da79f2de005f00b5ef3aa2e9205c88fee6aa8c3"
+  },
+  "predictor": {
+    "revision": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+    "script_sha256": "1783818b4fc73b2e4c0dcf9677cbb1ea543bd7b8fccaa95398f548adb049deac",
+    "metrics_sha256": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "product_notice_identity": true
+  },
+  "supplementary_scoring_sha256": "094acb06939d11405246cc61328d14d561e56456aaba9d6e17b1e4c23e017d3c",
+  "contrast_input_sha256": "a7e66b156973b9715c74414fe414214b329486f7d50a86e50f60720429959e25",
+  "contrast_labels_sha256": "d8ffb6dd88c823db893fc62bf2a7886131354975d3206fdd3095eefdf66bdf8b",
+  "frozen_units": {
+    "development_notices": 10,
+    "synthetic_profiles": 7,
+    "decision_pairs": 70,
+    "gold_eligible": 0,
+    "gold_ineligible": 31,
+    "gold_needs_verification": 39,
+    "leaves_including_unparsed": 67,
+    "typed_leaves": 37,
+    "synthetic_contrast_pairs": 30
+  },
+  "scoring": "Historical team exact leaf and ancestor path unchanged. Additional typed value without ancestors, definite errors on every pair, changes and historical body provenance reported separately. No target threshold and no positive-case recall where the denominator is zero. The synthetic contrasts have independent stage labels at the decision level only; data and expected labels are separated before any candidate predictions."
+}

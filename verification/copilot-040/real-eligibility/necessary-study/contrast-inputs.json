@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "id": "probe-required",
+      "official_url": "https://example.invalid/career/required",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 12학점 이상 이수한 자\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-required-word-order",
+      "official_url": "https://example.invalid/career/required-word-order",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전 학기에 이수한 학점이 12학점 이상인 자\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-preference",
+      "official_url": "https://example.invalid/career/preference",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 12학점 이상 이수한 학생 우대\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-alternative",
+      "official_url": "https://example.invalid/career/alternative",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 12학점 이상 이수한 자 또는 지역 활동 확인서를 소지한 자\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-waiver",
+      "official_url": "https://example.invalid/career/waiver",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 12학점 이상 이수한 자\n※ 단, 복학생은 이수학점 기준을 적용하지 않음.\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-threshold-in-attachment",
+      "official_url": "https://example.invalid/career/threshold-in-attachment",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 12학점 이상 이수한 자\n※ 이수학점 기준의 예외 대상은 별첨 선발 기준 참조.\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-other-period",
+      "official_url": "https://example.invalid/career/other-period",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n누적 12학점 이상 이수한 자\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-different-unit",
+      "official_url": "https://example.invalid/career/different-unit",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 백분위 80점 이상인 자\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-proof-of-negative",
+      "official_url": "https://example.invalid/career/proof-of-negative",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n직전학기 12학점 미만 이수자는 지원할 수 없음\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    },
+    {
+      "id": "probe-separate-tracks",
+      "official_url": "https://example.invalid/career/separate-tracks",
+      "title": "합성 지역 프로젝트 참여자 모집",
+      "content_type": "text/plain",
+      "body": "합성 지역 프로젝트 참여자 모집\n1. 공통 지원 자격\n가. 단기 지원 분야: 직전학기 12학점 이상 이수한 자\n나. 장기 지원 분야: 이수 학점 제한 없음\n지역 단체장의 활동 확인서 소지 필수\n2. 접수 방법\n온라인 접수"
+    }
+  ],
+  "synthetic_profiles": {
+    "eleven": {
+      "financial_context": {
+        "credits": {
+          "previous_term": 11
+        }
+      }
+    },
+    "twelve": {
+      "financial_context": {
+        "credits": {
+          "previous_term": 12
+        }
+      }
+    },
+    "unknown": {}
+  }
+}

@@ -1,5 +1,7 @@
 # 환경과 의존성
 
+v0.4.0rc1의 기본 Core에는 새 외부 모델이나 브라우저가 필요하지 않다. 개인 stdio 연결에는 MCP 선택 기능이, PDF와 DOCX 생성에는 문서 선택 기능과 한글 글꼴이 필요하다. 후보의 지면을 검증할 때는 LibreOffice와 Poppler로 DOCX를 인쇄하고 PDF를 읽었다. [지면 시험 환경](verification/copilot-040/layout/README.md), [로컬 윤문 스킬](docs/ADAPTIVE-WRITING.md)
+
 ## v0.4.0 지원 업무에 사용하는 기술
 
 2026년 12월 4일에 각 프로젝트의 공식 코드, 배포 메타데이터, 사용 설명서를 대조했다. 실제 설치 버전은 [패키지 설정](pyproject.toml)을 따른다. 패키지의 라이선스와 제품에 포함할 글꼴, 모델, 브라우저의 재배포 조건은 각각 확인해야 한다.

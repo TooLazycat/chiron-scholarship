@@ -1,0 +1,222 @@
+{
+  "font_sha256": "69071005e523e3a2bf276b35b0066f68a7ec0d942c860941ad188ef15ef69c51",
+  "fixture_sha256": "48cf5db616347c8d9b018afb3f3ad4935439d517dc1ba190f6e8c988eb06ad61",
+  "office": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "poppler": "pdftoppm version 26.11.0",
+  "renderer_sha256": "913417787df1c6fe7c7f9d5200df21f57f1c1fc93f9a63007d47b6ec782d2c75",
+  "cases": {
+    "resume": {
+      "kind": "resume",
+      "docx_tables": 0,
+      "docx_semantic_headings": 0,
+      "docx_images": 0,
+      "target_and_evidence": true,
+      "pdf": {
+        "pages": [
+          {
+            "words": 63,
+            "text_bounds_pt": [
+              65.5,
+              57.8,
+              495.0,
+              351.5
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      },
+      "office_docx": {
+        "pages": [
+          {
+            "words": 63,
+            "text_bounds_pt": [
+              59.6,
+              59.5,
+              489.1,
+              332.3
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      }
+    },
+    "technical": {
+      "kind": "experience",
+      "docx_tables": 0,
+      "docx_semantic_headings": 0,
+      "docx_images": 0,
+      "target_and_evidence": true,
+      "pdf": {
+        "pages": [
+          {
+            "words": 73,
+            "text_bounds_pt": [
+              65.5,
+              57.8,
+              455.0,
+              373.8
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      },
+      "office_docx": {
+        "pages": [
+          {
+            "words": 73,
+            "text_bounds_pt": [
+              59.6,
+              59.5,
+              449.0,
+              353.7
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      }
+    },
+    "portfolio": {
+      "kind": "portfolio",
+      "docx_tables": 0,
+      "docx_semantic_headings": 0,
+      "docx_images": 0,
+      "target_and_evidence": true,
+      "pdf": {
+        "pages": [
+          {
+            "words": 53,
+            "text_bounds_pt": [
+              65.5,
+              57.8,
+              455.0,
+              284.7
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      },
+      "office_docx": {
+        "pages": [
+          {
+            "words": 53,
+            "text_bounds_pt": [
+              59.6,
+              59.5,
+              449.0,
+              268.1
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      }
+    },
+    "blind": {
+      "kind": "cover_letter",
+      "docx_tables": 0,
+      "docx_semantic_headings": 0,
+      "docx_images": 0,
+      "target_and_evidence": true,
+      "pdf": {
+        "pages": [
+          {
+            "words": 62,
+            "text_bounds_pt": [
+              96.7,
+              89.0,
+              502.6,
+              336.3
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      },
+      "office_docx": {
+        "pages": [
+          {
+            "words": 62,
+            "text_bounds_pt": [
+              90.8,
+              90.7,
+              501.1,
+              317.6
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      }
+    },
+    "pagination": {
+      "kind": "experience",
+      "docx_tables": 0,
+      "docx_semantic_headings": 0,
+      "docx_images": 0,
+      "target_and_evidence": true,
+      "pdf": {
+        "pages": [
+          {
+            "words": 311,
+            "text_bounds_pt": [
+              65.5,
+              57.8,
+              527.7,
+              767.9
+            ]
+          },
+          {
+            "words": 302,
+            "text_bounds_pt": [
+              65.5,
+              61.3,
+              527.7,
+              681.8
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      },
+      "office_docx": {
+        "pages": [
+          {
+            "words": 343,
+            "text_bounds_pt": [
+              59.6,
+              59.5,
+              534.9,
+              759.1
+            ]
+          },
+          {
+            "words": 280,
+            "text_bounds_pt": [
+              59.6,
+              59.5,
+              534.9,
+              615.0
+            ]
+          }
+        ],
+        "embedded_fonts": [
+          "AppleGothic"
+        ]
+      }
+    }
+  }
+}

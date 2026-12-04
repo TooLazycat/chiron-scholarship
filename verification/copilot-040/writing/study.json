@@ -1,0 +1,64 @@
+{
+  "schema": "chiron.writing-study/1",
+  "input_type": "synthetic, two employers; one common portfolio",
+  "editor": "one live Work model session using selected installed skill instructions; no external paid API",
+  "reader": "one fresh Work model session, eight pairs counterbalanced by document, no method labels; text only",
+  "model_snapshot_sampling_tokens_and_cost": null,
+  "tasks": 2,
+  "document_pairs": 8,
+  "visible_editable_phrase_occurrences": 34,
+  "proposals": 31,
+  "dispositions": {
+    "owner_review": 10,
+    "verified": 21
+  },
+  "accepted_numeric_sequences_preserved": 21,
+  "distinct_accepted_edits_with_numbers": 3,
+  "original_files_preserved": 16,
+  "revised_files_reopened_and_checked": 16,
+  "question_limits_checked": 4,
+  "model_paired_preferences": {
+    "naturalness": {
+      "original": 0,
+      "revised": 7,
+      "tie": 1
+    },
+    "role_fit": {
+      "original": 0,
+      "revised": 0,
+      "tie": 8
+    },
+    "ownership": {
+      "original": 0,
+      "revised": 0,
+      "tie": 8
+    }
+  },
+  "skill_comparison_line_dispositions": {
+    "im-poet": [
+      "verified",
+      "verified"
+    ],
+    "k-humanizer": [
+      "owner_review",
+      "verified"
+    ],
+    "humanize-korean": [
+      "unchanged",
+      "unchanged"
+    ]
+  },
+  "human_edit_amount_before": null,
+  "human_edit_amount_after": null,
+  "human_reading_preference": null,
+  "source_sha256": {
+    "portfolio.md": "83c860223871a2bd62c197f6ca3e537dd8f2e947f06d5c008246dc61d108d32f",
+    "request.json": "7daa7e909037d719c5c038a83bca07682aa8be9e3e45a13f07779eeca03077fc",
+    "response.json": "b13954fcd179e8b51956d8249d0418bb882889de9644e165b89b0d593b46bbfa",
+    "results.json": "01850ea069ee7a76936b61f39c0fa1f63ee6d703bffa167c9753cba688908aaa",
+    "blind-documents.json": "87f10a6f28f2eee8a6f5538f37f91f000ce47049d1819c0f13dfd4b7cc3a1f6e",
+    "reader-rubric.txt": "8f78de2c70d44ce9a9e58288174a11a1c48062a58e8bce7e75539bdddac2b646",
+    "reader-response.json": "42d7d5c61bf222b4c8128a3270054dcc352996af612f71c4e97921a8e955e220",
+    "skill-comparison.json": "9a9e1514f693a47b3d51824085d4da78a21b965bbbe3a6a9a2a0b1546a3c13e4"
+  }
+}

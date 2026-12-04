@@ -83,6 +83,10 @@ def _font(path: str, fingerprint):
     )
 
 
+class ApplicationFontUnavailable(ValueError):
+    """No installed embeddable font can draw all of the user's text."""
+
+
 def select_font(blocks, font_path=None):
     import reportlab
     from reportlab.pdfbase.ttfonts import TTFError
@@ -115,11 +119,53 @@ def select_font(blocks, font_path=None):
                     return alias, family
             except (TTFError, OSError, ValueError):
                 continue
-    raise ValueError("Select a local embeddable TrueType font covering every document character")
+    raise ApplicationFontUnavailable(
+        "Select a local embeddable TrueType font covering every document character"
+    )
+
+
+# Preserve the original paragraph sequence for evidence verification. Only short
+# structured records use columns; long descriptions and essay answers flow across pages.
+_TABLE_FIELDS = {
+    "resume": {
+        "성명",
+        "이메일",
+        "연락처",
+        "활동 기간",
+        "담당 역할",
+        "수행 내용",
+        "개인 성과",
+        "확인한 역량",
+        "수상",
+        "보유 자격증",
+    },
+    "experience": {"활동 기간", "배경", "과제", "담당 역할", "수행 내용", "개인 성과", "팀 성과"},
+    "portfolio": {"프로젝트", "활동 기간", "담당 역할", "개인 성과", "팀 성과", "확인한 역량"},
+}
+
+
+def _layout(rows, kind):
+    fields = _TABLE_FIELDS.get(kind, set())
+    records = []
+    for index, (level, content) in enumerate(rows):
+        key, sep, value = content.partition(": ")
+        if level == "body" and key in fields and sep and len(value) <= 240 and "\n" not in value:
+            records.append((key + ":", value))
+            continue
+        if records:
+            yield "table", records
+            records = []
+        if index == 1 and level == "body":
+            level = "target"
+        yield level, content
+    if records:
+        yield "table", records
 
 
 def write_docx(path, rows, style, family):
     from docx import Document
+    from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+    from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.shared import Mm, Pt, RGBColor
 
@@ -132,68 +178,152 @@ def write_docx(path, rows, style, family):
     doc.core_properties.author = ""
     doc.core_properties.comments = ""
     doc.core_properties.title = rows[0][1]
+    # Use semantic Word styles without the stock blue title underline.
+    title_props = doc.styles["Title"]._element.get_or_add_pPr()
+    border = title_props.find(qn("w:pBdr"))
+    if border is not None:
+        title_props.remove(border)
     accent = RGBColor.from_string(style["accent_rgb"])
-    for level, content in rows:
-        paragraph = doc.add_paragraph()
-        paragraph.paragraph_format.space_before = Pt(9 if level == "heading" else 0)
-        paragraph.paragraph_format.space_after = Pt(style["spacing_pt"])
-        paragraph.paragraph_format.keep_with_next = level in {"title", "heading"}
+    types = {"title": "Title", "heading": "Heading 1", "target": "Subtitle"}
+    columns = (Mm(32), Mm(210 - 2 * style["margin_mm"] - 32))
+
+    def write_line(paragraph, level, content):
+        if level in types:
+            paragraph.style = doc.styles[types[level]]
+        pf = paragraph.paragraph_format
+        pf.space_before = Pt(12 if level == "heading" else 0)
+        pf.space_after = Pt(3 if level in {"title", "label", "value"} else style["spacing_pt"])
+        extra = {"title": 12, "heading": 3, "label": -0.5}.get(level, 0)
+        size = style["font_size_pt"] + extra
+        pf.line_spacing = Pt(size * 1.48)
+        pf.keep_with_next = level in {"title", "heading"}
+        pf.keep_together = level in {"title", "heading", "target"}
+        pf.widow_control = True
         run = paragraph.add_run(content)
         run.font.name = family
         run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), family)
-        run.font.size = Pt(style["font_size_pt"] + {"title": 9, "heading": 2}.get(level, 0))
-        run.bold = level in {"title", "heading"}
-        if run.bold:
-            run.font.color.rgb = accent
+        run.font.size = Pt(size)
+        run.bold = level in {"title", "heading", "label"}
+        run.italic = False
+        run.font.color.rgb = accent if run.bold else RGBColor.from_string("242424")
+
+    for level, content in _layout(rows, Path(path).stem):
+        if level != "table":
+            write_line(doc.add_paragraph(), level, content)
+            continue
+        table = doc.add_table(rows=0, cols=2)
+        table.autofit = False
+        for column, width in zip(table.columns, columns, strict=True):
+            column.width = width
+        margins = OxmlElement("w:tblCellMar")
+        for edge, width in (("top", "28"), ("bottom", "28"), ("left", "0"), ("right", "65")):
+            margin = OxmlElement(f"w:{edge}")
+            margin.set(qn("w:type"), "dxa")
+            margin.set(qn("w:w"), width)
+            margins.append(margin)
+        table._tbl.tblPr.append(margins)
+        for key, value in content:
+            row = table.add_row()
+            row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+            for cell, width, role, text in zip(
+                row.cells, columns, ("label", "value"), (key, value), strict=True
+            ):
+                cell.width = width
+                cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+                write_line(cell.paragraphs[0], role, text)
     doc.save(path)
 
 
 def write_pdf(path, rows, style, alias):
     from reportlab.lib.colors import HexColor
-    from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
-    from reportlab.platypus import Paragraph, SimpleDocTemplate
+    from reportlab.platypus import (
+        BaseDocTemplate,
+        Frame,
+        PageTemplate,
+        Paragraph,
+        Table,
+        TableStyle,
+    )
 
     margin = style["margin_mm"] * mm
-    pdf = SimpleDocTemplate(
-        str(path),
-        pagesize=A4,
-        leftMargin=margin,
-        rightMargin=margin,
-        topMargin=margin,
-        bottomMargin=margin,
-        title=rows[0][1],
-        author="",
+    pdf = BaseDocTemplate(str(path), pagesize=A4, title=rows[0][1], author="")
+    width = A4[0] - 2 * margin
+    frame = Frame(
+        margin,
+        margin,
+        width,
+        A4[1] - 2 * margin,
+        leftPadding=0,
+        rightPadding=0,
+        topPadding=0,
+        bottomPadding=0,
     )
+    pdf.addPageTemplates(PageTemplate("application", frames=[frame]))
     styles = {}
-    for level, extra in (("title", 9), ("heading", 2), ("body", 0)):
+    for level, extra in (
+        ("title", 12),
+        ("heading", 3),
+        ("target", 0),
+        ("body", 0),
+        ("label", -0.5),
+        ("value", 0),
+    ):
         size = style["font_size_pt"] + extra
         styles[level] = ParagraphStyle(
             level,
             fontName=alias,
             fontSize=size,
-            leading=size * 1.48,
-            alignment=TA_LEFT,
-            textColor=HexColor("#" + style["accent_rgb"] if extra else "#202124"),
-            spaceBefore=9 if level == "heading" else 0,
-            spaceAfter=style["spacing_pt"],
-            keepWithNext=extra > 0,
+            leading=size * 1.45,
+            textColor=HexColor(
+                "#" + style["accent_rgb"] if level in {"title", "heading", "label"} else "#242424"
+            ),
+            spaceBefore=12 if level == "heading" else 0,
+            spaceAfter=3 if level in {"title", "value", "label"} else style["spacing_pt"],
+            keepWithNext=level in {"title", "heading"},
             wordWrap="CJK",
         )
-    paragraphs = [
-        Paragraph(escape(content).replace("\n", "<br/>"), styles[level]) for level, content in rows
-    ]
-    pdf.build(paragraphs)
+
+    def paragraph(content, level):
+        return Paragraph(escape(content).replace("\n", "<br/>"), styles[level])
+
+    story = []
+    for level, content in _layout(rows, Path(path).stem):
+        if level != "table":
+            story.append(paragraph(content, level))
+            continue
+        cells = [[paragraph(k, "label"), paragraph(v, "value")] for k, v in content]
+        table = Table(cells, colWidths=[32 * mm, width - 32 * mm], hAlign="LEFT")
+        table.setStyle(
+            TableStyle(
+                [
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+                    ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+                ]
+            )
+        )
+        story.append(table)
+    pdf.build(story)
 
 
 def readback(path, *, data=None):
     source = io.BytesIO(data) if data is not None else path
     if path.suffix == ".docx":
         from docx import Document
+        from docx.table import Table
 
-        return "\n".join(p.text for p in Document(source).paragraphs)
+        lines = []
+        for item in Document(source).iter_inner_content():
+            if isinstance(item, Table):
+                lines.extend(cell.text for row in item.rows for cell in row.cells)
+            else:
+                lines.append(item.text)
+        return "\n".join(lines)
     from pypdf import PdfReader
 
     return "\n".join(page.extract_text() for page in PdfReader(source, strict=True).pages)

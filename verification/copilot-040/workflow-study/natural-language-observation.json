@@ -1,0 +1,162 @@
+{
+  "scope": "One fresh Work agent received the Korean request and the synthetic postings and used a generic list/call transport against a real local MCP server. Tool name and arguments were not specified in its request. No credit or model telemetry was exposed. This observation does not establish the response rate of other hosts.",
+  "brief_sha256": "b13913c2e78b6a6dc4376a103a65b6105e9afc4f8654b13606e56344ca40e3a1",
+  "transport_transcript_sha256_includes_temporary_local_paths": "b97f5746b8a56763abd0db38a1c6c87c35b46fe9de4c6fe028b2ce23f56d2ce3",
+  "catalog_sha256": "6331f734d7442082f365be62b186388204b3f7cfc03dde9925c4d72e759f6b1f",
+  "offered_tools": [
+    "search_opportunities",
+    "get_opportunity",
+    "get_coverage",
+    "get_profile",
+    "update_profile",
+    "save_experience",
+    "recommend_opportunities",
+    "prepare_application",
+    "get_application_status",
+    "import_career_document",
+    "confirm_career_document",
+    "get_career_memory",
+    "update_scholarship_profile",
+    "find_scholarships",
+    "check_opportunity_eligibility",
+    "get_application_context",
+    "review_application_draft",
+    "set_application_status",
+    "save_application_event",
+    "get_work_state",
+    "save_work_state",
+    "prepare_application_packet"
+  ],
+  "calls": [
+    {
+      "job": "wave",
+      "tool": "prepare_application_packet",
+      "argument_keys": [
+        "notice_text",
+        "synthetic"
+      ],
+      "source_equals_frozen_public_notice": true,
+      "source_utf8_sha256": "7429775c0038c35741295b2ac36616c835fe2c5afc8604c51f2da500de3f4641",
+      "tool_result_sha256_includes_temporary_paths": "cc285ba1952d71e05ea90c76dff0740f3e27a6becb7df7addd13881725c84be5",
+      "state": "DOCUMENTS_VERIFIED",
+      "version": 6,
+      "synthetic": true,
+      "eligibility": "ELIGIBLE",
+      "issues": [],
+      "steps": [
+        {
+          "version": 1,
+          "state": "DISCOVERED"
+        },
+        {
+          "version": 2,
+          "state": "ELIGIBILITY_REVIEW"
+        },
+        {
+          "version": 3,
+          "state": "REQUIREMENTS_ANALYZED"
+        },
+        {
+          "version": 4,
+          "state": "MATERIALS_SELECTED"
+        },
+        {
+          "version": 5,
+          "state": "DOCUMENTS_GENERATED"
+        },
+        {
+          "version": 6,
+          "state": "DOCUMENTS_VERIFIED"
+        }
+      ],
+      "form_preparation": "LOCAL_REVIEW",
+      "review_links_match_document_files": 8,
+      "reopened_files_sha256": {
+        "resume.docx": "de37324f3de5695620636d60b08454bcb0af46fbf55803ce084c66404057ff70",
+        "resume.pdf": "6d9464fc64983798d09c09fbaef6916e2d778ef93c05218e19e3a54bf4efa3c7",
+        "cover_letter.docx": "cca5230ef228ad644b7b3973c034b38a88956e0af555bc09499a0c4b07bc12b6",
+        "cover_letter.pdf": "c44e453f65076d8c53c6c2f60973f05d1627fbcf46d25e7d8624cd68c6792380",
+        "experience.docx": "d9cf3096ee0749a7626af952b7ba98c08039187ae74d7abaf934aa76395f1d02",
+        "experience.pdf": "d4645dcefe3406ac53db6363f434e8b1fbc5f357898f5a852ab97b06d7a1c68a",
+        "portfolio.docx": "bcc6ef84263e7ff272aa05255f2538ed3eb7b16567f8f0d09461f63286b41eea",
+        "portfolio.pdf": "a5a7eea81c2fb1f9c0d03511fd1711b775cb9f321831bd8291d627f7def8f4d0"
+      }
+    },
+    {
+      "job": "desk",
+      "tool": "prepare_application_packet",
+      "argument_keys": [
+        "notice_text",
+        "synthetic"
+      ],
+      "source_equals_frozen_public_notice": true,
+      "source_utf8_sha256": "ea26a7ce021331ceceb3c8402afddfcf5518cc536f8f27e669309692f4d62407",
+      "tool_result_sha256_includes_temporary_paths": "2bf1ddd50f70294be322d89728721d85736f81eafc99f69ec75bdb67e911aa0a",
+      "state": "DOCUMENTS_VERIFIED",
+      "version": 6,
+      "synthetic": true,
+      "eligibility": "ELIGIBLE",
+      "issues": [],
+      "steps": [
+        {
+          "version": 1,
+          "state": "DISCOVERED"
+        },
+        {
+          "version": 2,
+          "state": "ELIGIBILITY_REVIEW"
+        },
+        {
+          "version": 3,
+          "state": "REQUIREMENTS_ANALYZED"
+        },
+        {
+          "version": 4,
+          "state": "MATERIALS_SELECTED"
+        },
+        {
+          "version": 5,
+          "state": "DOCUMENTS_GENERATED"
+        },
+        {
+          "version": 6,
+          "state": "DOCUMENTS_VERIFIED"
+        }
+      ],
+      "form_preparation": "LOCAL_REVIEW",
+      "review_links_match_document_files": 8,
+      "reopened_files_sha256": {
+        "resume.docx": "46d7521da406e0aa57ca348a77386a9c9c463053ed388c49af5a961eb6f7139f",
+        "resume.pdf": "dd9115b48da6c618f5b1822b447103ab04f2d7d435fc2ac04c8ade0d0859f950",
+        "cover_letter.docx": "25e360fa838432ec960c131bd5352f6b4027446f6b44327d1e607165b5113c25",
+        "cover_letter.pdf": "4e7fdda4c162d1976eaef57313fada61c4a0a01b6989ed5a13c73b052c8c709d",
+        "experience.docx": "26a688ebf2e98c15e3106c7ab3fb6fc7119de2d86e23da91dda1b799948952a6",
+        "experience.pdf": "59406a9e6710d31a2f8e874cb3cb7c8efed500131056a6b0db75d5792d69c38f",
+        "portfolio.docx": "18b5005ad5f3c45c6d674b47da866e778c70b910e601e9b17235881dd07cf6bf",
+        "portfolio.pdf": "5d861e6d40ca0bba7646d4e9064e93c81538645e5fe6655ae764193d800a2210"
+      }
+    }
+  ],
+  "output_scope": "Offline review only. 2 first prepare calls; no browser or submission tool call in the recording.",
+  "independent_readback": {
+    "required_output_checks": {
+      "met": 20,
+      "total": 20
+    },
+    "targeted_readable_files": {
+      "met": 16,
+      "total": 16
+    },
+    "questions_within_limit_in_both_formats": {
+      "met": 4,
+      "total": 4
+    },
+    "human_session_seconds_including_required_wait": null,
+    "field_entry_events": null,
+    "repeat_field_entries": null,
+    "human_draft_to_final_edit": null,
+    "reviewed_factual_errors": null,
+    "reviewed_unsupported_claims": null,
+    "blind_quality_by_document": null
+  }
+}
