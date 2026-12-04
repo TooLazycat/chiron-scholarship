@@ -8,6 +8,8 @@
 
 실제 개발 공고의 판정 일치는 44/70이고, 새 Work 모델 보완으로 달라진 판정은 0/70이었다. 지원 서류 과업은 합성 공고 두 건의 PDF·DOCX 16개와 문항 네 개를 다시 읽어 검증했다. [자격 비교](verification/copilot-040/real-eligibility/necessary-study/README.md), [자연어 요청과 문서 및 양식 검토](verification/copilot-040/workflow-study/README.md)
 
+설치 후보의 첫 네이티브 검사에서는 Word 표 안의 문장을 검사기가 놓쳐 4개 DOCX의 근거 확인에 실패했다. 평가 코드를 고친 `b49cdf1`에서 같은 기준으로 다시 검사해 macOS 15, Windows 2025, Ubuntu 22.04 모두 통과했다. 로컬 전체 회귀는 783개 중 780개 통과, 다른 OS 전용 3개 생략이었다. [최초 실행](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47354123495), [세 운영체제 재검증](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47355251865), [근거를 삭제한 사본 검사](verification/copilot-040/rc1-packaging/table-readback.json)
+
 ## v0.4.0 Application Copilot 개발 체크포인트
 
 개발 패키지의 제품 커밋은 `7fe10d7`이며 검증 기록을 포함한 통합 이력은 [PR #23](https://github.com/jhchoi0309/Project-CHIRON/pull/23)에서 확인할 수 있다. 개발 분기에서 팀 PR #21의 원본과 공통 기준을 독립 체크아웃하여 회귀 시험을 재현했다. 팀원이 작성한 평문 목록 복원은 원 커밋을 인용하고 새로운 모호성 반례를 검증한 뒤 개발판에 반영했다. 실제 장학 개발 공고 10건 중 구조 경고가 사라진 문서는 7건이다. [시험 실행과 원 작성자](verification/copilot-040/real-eligibility/outline.md), [공개 제품](docs/RELEASE-0.3.3.md)

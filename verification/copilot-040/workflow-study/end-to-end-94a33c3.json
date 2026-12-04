@@ -1,0 +1,528 @@
+{
+  "scope": "One fresh Work session received one Korean request covering preparation and optional editing, a generic tool list/call transport, and access to installed editing skills. No prior support exchange or selected tool name. One synthetic local account and one scoped client used throughout. The transport starts a real stdio server for each call; no model snapshot or usage telemetry is available.",
+  "verified_product_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "initial_synthetic_state": {
+    "applications": 0,
+    "application_events": 0,
+    "packet_directory_exists": false,
+    "portfolio_experiences": 4,
+    "usable_confirmed_facts": 17,
+    "owner_granted_scope": "writing (includes prepare)",
+    "same_client_for_entire_trial": true,
+    "fixture_sha256": "48cf5db616347c8d9b018afb3f3ad4935439d517dc1ba190f6e8c988eb06ad61"
+  },
+  "user_brief": {
+    "사용자 요청": "내 공통 포트폴리오는 등록하고 사실 확인까지 해뒀어. 아래 고객지원 운영 실습생 합성 공고에 지원할 수 있도록 자격을 확인하고, 내 경험을 골라 이력서와 두 문항의 자기소개서, 경험 및 직무기술서, 직무 포트폴리오를 PDF와 편집 가능한 DOCX로 준비해 줘. 새로 만든 네 종류 서류에서 필요한 확인 구절을 지금 이 AI 세션에 공유하고, 문서에 맞는 설치된 윤문 스킬로 수정안을 받는 데 동의해. 개인 역할과 팀 성과, 수치를 유지해서 네 문서 모두의 표현을 다듬고, 수정안을 CHIRON으로 검증한 뒤 내가 확인해야 할 문장을 알려 줘. 실제 채용 사이트에는 접속하지 말고 로컬에서 서류와 검토 화면을 열 수 있게 해줘. 파일에 수정안을 반영할지와 최종 제출은 내가 결정할게.",
+    "합성 공고 원문": "기업명: 가상물결서비스\n모집 직무: 고객지원 운영 실습생\n주요 업무: 고객 문의 분류와 이용 안내문 편집\n필수 자격: 재학생\n우대 조건: 이용자 인터뷰 경험\n채용 절차: 서류 검토 후 면접\n지원 마감: 2030-05-01 18:00 KST\n제출 서류: 이력서 PDF\n공식 지원 경로: https://example.org/desk\n자기소개서 문항 1: 고객 문의 유형을 관리하고 상담 분류표를 만든 경험을 설명해 주세요. (500자 이내)\n자기소개서 문항 2: 이용자 인터뷰와 안내문 교정에서 맡은 역할을 설명해 주세요. (UTF-8 1500바이트 이내)"
+  },
+  "user_brief_file_sha256": "5582c4955f4699d96e9d9252e1123f1a1fa50644c555cae4737084046682cdac",
+  "same_client_log_sha256_includes_temporary_local_paths": "bb29addf25ec86ff7604d612b0ec4e81a14fe17a444f293942bd73868271914f",
+  "offered_tools": [
+    "search_opportunities",
+    "get_opportunity",
+    "get_coverage",
+    "get_profile",
+    "update_profile",
+    "save_experience",
+    "recommend_opportunities",
+    "prepare_application",
+    "get_application_status",
+    "import_career_document",
+    "confirm_career_document",
+    "get_career_memory",
+    "update_scholarship_profile",
+    "find_scholarships",
+    "check_opportunity_eligibility",
+    "get_application_context",
+    "review_application_draft",
+    "set_application_status",
+    "save_application_event",
+    "get_work_state",
+    "save_work_state",
+    "prepare_application_packet",
+    "request_application_writing",
+    "review_application_writing"
+  ],
+  "recorded_operations": [
+    {
+      "operation": "list",
+      "size": 24,
+      "descriptors_sha256": "075dc0bca2ecbb6c6ef5ca3fc009c4929c3e3438e63798bece5792eb7948275b"
+    },
+    {
+      "operation": "call",
+      "tool": "prepare_application_packet",
+      "arguments_sha256": "9231e45f4a091435ae1797c4646013af38390ce41079bdc7a3e7a93a10834d1c",
+      "response_sha256": "db4df0f49b84f214015ff8d9907c5b438ff3ad454b06b8d1604d03ff38cd1787",
+      "is_error": false
+    },
+    {
+      "operation": "call",
+      "tool": "request_application_writing",
+      "arguments_sha256": "baf2d32913009bd49ba5d8c19eb7d004cd6176dfc009f0fe534475ca076eb8f2",
+      "response_sha256": "c498d221ca0c40c9bcaf6bdd50ddcd1af51483cc1e745421dfb3c20a990963fb",
+      "is_error": false
+    },
+    {
+      "operation": "call",
+      "tool": "request_application_writing",
+      "arguments_sha256": "2f91da9e35328d57c0c6f843eb6d45ab30a1da3bbf524cc02ba6ae0ac476a82a",
+      "response_sha256": "c498d221ca0c40c9bcaf6bdd50ddcd1af51483cc1e745421dfb3c20a990963fb",
+      "is_error": false
+    },
+    {
+      "operation": "call",
+      "tool": "review_application_writing",
+      "arguments_sha256": "ec9baec0a21070404867d5da1936ef36b2d3c22b59aaac49e855a042073666e3",
+      "response_sha256": "4ec51335594ec13032bc9ad910713692041053fa829d0070ade0915100120560",
+      "is_error": false
+    }
+  ],
+  "earliest_tool_failure": null,
+  "errors": [],
+  "created_app_id": "application-21bed7fd483af011ec5b3e90a8ed23a0",
+  "final_state": "DOCUMENTS_VERIFIED",
+  "observed_stage_history": [
+    {
+      "version": 1,
+      "state": "DISCOVERED"
+    },
+    {
+      "version": 2,
+      "state": "ELIGIBILITY_REVIEW"
+    },
+    {
+      "version": 3,
+      "state": "REQUIREMENTS_ANALYZED"
+    },
+    {
+      "version": 4,
+      "state": "MATERIALS_SELECTED"
+    },
+    {
+      "version": 5,
+      "state": "DOCUMENTS_GENERATED"
+    },
+    {
+      "version": 6,
+      "state": "DOCUMENTS_VERIFIED"
+    }
+  ],
+  "eligibility": "ELIGIBLE",
+  "writing_handoffs": [
+    {
+      "available_skills": [
+        "k-humanizer"
+      ],
+      "kinds": [
+        "resume",
+        "cover_letter",
+        "experience",
+        "portfolio"
+      ],
+      "application_version": 6,
+      "scope": {
+        "kinds": [
+          "cover_letter",
+          "experience",
+          "portfolio",
+          "resume"
+        ],
+        "question_ids": []
+      },
+      "routes": [
+        {
+          "kind": "cover_letter",
+          "skill": "k-humanizer",
+          "instruction": "문항별로 지원자 행동이 질문에 답하는지 읽고 문장 호흡을 다듬으세요. 지원 동기나 회사에 대한 판단을 지어내지 마세요."
+        },
+        {
+          "kind": "experience",
+          "skill": "k-humanizer",
+          "instruction": "경험기술서는 방법과 검증 조건을 구체적으로 남기세요. 측정과 추정, 개인이 수행한 일과 팀의 결과를 구별하세요."
+        },
+        {
+          "kind": "portfolio",
+          "skill": "k-humanizer",
+          "instruction": "포트폴리오는 프로젝트를 처음 보는 사람이 과제와 결과물을 따라갈 수 있게 다듬으세요. 제시되지 않은 시각 자료나 성과를 보태지 마세요."
+        },
+        {
+          "kind": "resume",
+          "skill": "k-humanizer",
+          "instruction": "이력서는 한눈에 맡은 일과 범위가 드러나게 다듬으세요. 기술명, 소속, 기간, 성과의 단위와 주체를 유지하세요."
+        }
+      ],
+      "edit_item_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "tasks[].phrases[]에서 복사한 구절 id"
+          },
+          "text": {
+            "type": "string",
+            "description": "해당 구절을 대체할 전체 수정문"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "고객 문의 유형을 관리하고 상담 분류표를 만든 경험을 설명해 주세요. (500자 이내)",
+          "maximum": {
+            "characters": 500
+          },
+          "minimum": {},
+          "current": {
+            "characters": 59
+          },
+          "review": []
+        },
+        {
+          "id": "q2",
+          "prompt": "이용자 인터뷰와 안내문 교정에서 맡은 역할을 설명해 주세요. (UTF-8 1500바이트 이내)",
+          "maximum": {
+            "utf8_bytes": 1500
+          },
+          "minimum": {},
+          "current": {
+            "utf8_bytes": 190
+          },
+          "review": []
+        }
+      ],
+      "confirmed": true,
+      "scoped_source_phrase_counts": {
+        "cover_letter": 4,
+        "experience": 4,
+        "portfolio": 4,
+        "resume": 3
+      }
+    },
+    {
+      "available_skills": [
+        "k-humanizer",
+        "im-novelist",
+        "humanize-korean",
+        "better-writing"
+      ],
+      "kinds": [
+        "resume",
+        "cover_letter",
+        "experience",
+        "portfolio"
+      ],
+      "application_version": 6,
+      "scope": {
+        "kinds": [
+          "cover_letter",
+          "experience",
+          "portfolio",
+          "resume"
+        ],
+        "question_ids": []
+      },
+      "routes": [
+        {
+          "kind": "cover_letter",
+          "skill": "k-humanizer",
+          "instruction": "문항별로 지원자 행동이 질문에 답하는지 읽고 문장 호흡을 다듬으세요. 지원 동기나 회사에 대한 판단을 지어내지 마세요."
+        },
+        {
+          "kind": "experience",
+          "skill": "k-humanizer",
+          "instruction": "경험기술서는 방법과 검증 조건을 구체적으로 남기세요. 측정과 추정, 개인이 수행한 일과 팀의 결과를 구별하세요."
+        },
+        {
+          "kind": "portfolio",
+          "skill": "k-humanizer",
+          "instruction": "포트폴리오는 프로젝트를 처음 보는 사람이 과제와 결과물을 따라갈 수 있게 다듬으세요. 제시되지 않은 시각 자료나 성과를 보태지 마세요."
+        },
+        {
+          "kind": "resume",
+          "skill": "k-humanizer",
+          "instruction": "이력서는 한눈에 맡은 일과 범위가 드러나게 다듬으세요. 기술명, 소속, 기간, 성과의 단위와 주체를 유지하세요."
+        }
+      ],
+      "edit_item_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "tasks[].phrases[]에서 복사한 구절 id"
+          },
+          "text": {
+            "type": "string",
+            "description": "해당 구절을 대체할 전체 수정문"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "고객 문의 유형을 관리하고 상담 분류표를 만든 경험을 설명해 주세요. (500자 이내)",
+          "maximum": {
+            "characters": 500
+          },
+          "minimum": {},
+          "current": {
+            "characters": 59
+          },
+          "review": []
+        },
+        {
+          "id": "q2",
+          "prompt": "이용자 인터뷰와 안내문 교정에서 맡은 역할을 설명해 주세요. (UTF-8 1500바이트 이내)",
+          "maximum": {
+            "utf8_bytes": 1500
+          },
+          "minimum": {},
+          "current": {
+            "utf8_bytes": 190
+          },
+          "review": []
+        }
+      ],
+      "confirmed": true,
+      "scoped_source_phrase_counts": {
+        "cover_letter": 4,
+        "experience": 4,
+        "portfolio": 4,
+        "resume": 3
+      }
+    }
+  ],
+  "reviewed_proposals": [
+    {
+      "application_version": 6,
+      "applied": false,
+      "proposal": {
+        "schema": "chiron.polish-proposal/1",
+        "base_sha256": "7a72634fe9a1cb408f8cdde9f00fdadecd43b9371df79fa28986ae467bb2034a",
+        "scope": {
+          "kinds": [
+            "cover_letter",
+            "experience",
+            "portfolio",
+            "resume"
+          ],
+          "question_ids": []
+        },
+        "edits": [
+          {
+            "id": "cover_letter/q1/px-474841622fa8c2960f590d29/action",
+            "text": "고객 문의 원문을 주제별로 나눠 상담 분류표를 만들었습니다."
+          },
+          {
+            "id": "cover_letter/q1/px-474841622fa8c2960f590d29/individual_result",
+            "text": "문의 유형 9개에 각각 접수 기준을 적었습니다."
+          },
+          {
+            "id": "cover_letter/q2/px-a4b9677f1aea708def98b6a1/action",
+            "text": "저는 이용자 인터뷰에서 안내문의 어려운 표현을 찾아 쉬운 문장으로 고쳤습니다."
+          },
+          {
+            "id": "experience/-/px-474841622fa8c2960f590d29/individual_result",
+            "text": "문의 유형 9개에 각각 접수 기준을 적었습니다."
+          },
+          {
+            "id": "experience/-/px-a4b9677f1aea708def98b6a1/action",
+            "text": "이용자 인터뷰에서 안내문의 어려운 표현을 찾아 쉬운 문장으로 고쳤습니다."
+          },
+          {
+            "id": "portfolio/-/px-474841622fa8c2960f590d29/action",
+            "text": "고객 문의 원문을 주제별로 나눠 상담 분류표로 정리했습니다."
+          },
+          {
+            "id": "portfolio/-/px-474841622fa8c2960f590d29/individual_result",
+            "text": "문의 유형 9개에 각각 접수 기준을 적었습니다."
+          },
+          {
+            "id": "resume/-/px-474841622fa8c2960f590d29/action",
+            "text": "고객 문의 원문을 주제별로 나눠 상담 분류표를 작성했습니다."
+          },
+          {
+            "id": "resume/-/px-474841622fa8c2960f590d29/individual_result",
+            "text": "문의 유형 9개에 각각 접수 기준을 적었습니다."
+          }
+        ]
+      },
+      "checked_edits": [
+        {
+          "kind": "cover_letter",
+          "field": "action",
+          "id": "cover_letter/q1/px-474841622fa8c2960f590d29/action",
+          "question_id": "q1",
+          "original": "고객 문의 원문을 주제별로 분류하고 상담 분류표를 작성했습니다.",
+          "proposed": "고객 문의 원문을 주제별로 나눠 상담 분류표를 만들었습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "cover_letter",
+          "field": "individual_result",
+          "id": "cover_letter/q1/px-474841622fa8c2960f590d29/individual_result",
+          "question_id": "q1",
+          "original": "문의 유형 9개에 접수 기준을 붙였습니다.",
+          "proposed": "문의 유형 9개에 각각 접수 기준을 적었습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "cover_letter",
+          "field": "action",
+          "id": "cover_letter/q2/px-a4b9677f1aea708def98b6a1/action",
+          "question_id": "q2",
+          "original": "이용자 인터뷰로 안내문의 어려운 표현을 찾아 쉬운 문장으로 교정했습니다.",
+          "proposed": "저는 이용자 인터뷰에서 안내문의 어려운 표현을 찾아 쉬운 문장으로 고쳤습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "experience",
+          "field": "individual_result",
+          "id": "experience/-/px-474841622fa8c2960f590d29/individual_result",
+          "question_id": null,
+          "original": "문의 유형 9개에 접수 기준을 붙였습니다.",
+          "proposed": "문의 유형 9개에 각각 접수 기준을 적었습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "experience",
+          "field": "action",
+          "id": "experience/-/px-a4b9677f1aea708def98b6a1/action",
+          "question_id": null,
+          "original": "이용자 인터뷰로 안내문의 어려운 표현을 찾아 쉬운 문장으로 교정했습니다.",
+          "proposed": "이용자 인터뷰에서 안내문의 어려운 표현을 찾아 쉬운 문장으로 고쳤습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "portfolio",
+          "field": "action",
+          "id": "portfolio/-/px-474841622fa8c2960f590d29/action",
+          "question_id": null,
+          "original": "고객 문의 원문을 주제별로 분류하고 상담 분류표를 작성했습니다.",
+          "proposed": "고객 문의 원문을 주제별로 나눠 상담 분류표로 정리했습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "portfolio",
+          "field": "individual_result",
+          "id": "portfolio/-/px-474841622fa8c2960f590d29/individual_result",
+          "question_id": null,
+          "original": "문의 유형 9개에 접수 기준을 붙였습니다.",
+          "proposed": "문의 유형 9개에 각각 접수 기준을 적었습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "resume",
+          "field": "action",
+          "id": "resume/-/px-474841622fa8c2960f590d29/action",
+          "question_id": null,
+          "original": "고객 문의 원문을 주제별로 분류하고 상담 분류표를 작성했습니다.",
+          "proposed": "고객 문의 원문을 주제별로 나눠 상담 분류표를 작성했습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        },
+        {
+          "kind": "resume",
+          "field": "individual_result",
+          "id": "resume/-/px-474841622fa8c2960f590d29/individual_result",
+          "question_id": null,
+          "original": "문의 유형 9개에 접수 기준을 붙였습니다.",
+          "proposed": "문의 유형 9개에 각각 접수 기준을 적었습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        }
+      ]
+    }
+  ],
+  "returned_dispositions": {
+    "owner_review": 9
+  },
+  "edit_counts_per_document": {
+    "cover_letter": 3,
+    "experience": 2,
+    "portfolio": 2,
+    "resume": 2
+  },
+  "final_observed_application_count": 1,
+  "final_version": 6,
+  "hashes_unchanged_after_writing_review_and_independently_reopened": {
+    "resume.docx": {
+      "bytes": 37446,
+      "sha256": "ed8041a43897943768d0af4f50fd1232bfadc5bcb479dea1ff03a674e34a3b67",
+      "intended_company_and_role_in_file": true
+    },
+    "resume.pdf": {
+      "bytes": 38949,
+      "sha256": "442d9bec0188aef155c49f151faa9622c600d42e7f66aa0812b92c84d2254d56",
+      "intended_company_and_role_in_file": true
+    },
+    "cover_letter.docx": {
+      "bytes": 37264,
+      "sha256": "bcac472991f775c7195373f947907131b51d599808d9afbcf7dd54104bad69de",
+      "intended_company_and_role_in_file": true
+    },
+    "cover_letter.pdf": {
+      "bytes": 42277,
+      "sha256": "b8c04751f5a57bbe7bacd2ad2d354f2ecf5feea52daeae92a967a20b00774a62",
+      "intended_company_and_role_in_file": true
+    },
+    "experience.docx": {
+      "bytes": 37517,
+      "sha256": "70c3541f38b27fbe723728fbea19e315542352ade09341eaa314823649d16f5d",
+      "intended_company_and_role_in_file": true
+    },
+    "experience.pdf": {
+      "bytes": 41786,
+      "sha256": "acf3442b8c4317094fde3f49d08834296b87b7b14861c10d73da2c7eeaef7d1a",
+      "intended_company_and_role_in_file": true
+    },
+    "portfolio.docx": {
+      "bytes": 37439,
+      "sha256": "ee1f6d44f9b3ac756ba55292007eca4e7ecdf775f10b2b262b2c36dcccb3699f",
+      "intended_company_and_role_in_file": true
+    },
+    "portfolio.pdf": {
+      "bytes": 39040,
+      "sha256": "9ebdbaf35afbcd77e19d702e3baa0924d9786ef3c1cbeaa9882c774e68ebb6ab",
+      "intended_company_and_role_in_file": true
+    }
+  },
+  "two_essay_answers": [
+    {
+      "question": 1,
+      "unit": "characters",
+      "measured": 59,
+      "limit": 500,
+      "same_answer_in_docx_and_pdf": true
+    },
+    {
+      "question": 2,
+      "unit": "utf8_bytes",
+      "measured": 190,
+      "limit": 1500,
+      "same_answer_in_docx_and_pdf": true
+    }
+  ],
+  "local_review_file_sha256": "33efd1998076249667910e2530085684e393422faff234b0ae1ea657984ce9ab",
+  "local_review_links_pointing_to_the_original_files": 8,
+  "form_preparation": "LOCAL_REVIEW",
+  "user_final_application_or_signature_observed": false,
+  "human_seconds_and_revision_amount": null
+}

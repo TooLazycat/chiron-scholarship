@@ -21,3 +21,7 @@ The installer for `94a33c3` has SHA-256 `922ed9cba600329840df42189d77b74ad4cc2ee
 The OSV batch query on 2026-12-04 covered 37 distinct PyPI name and version pairs from the Core and optional wheel sets. It returned no advisory IDs for those versions. Embedded browser and native binaries were outside the query. [Package list, query and response digests](advisories-94a33c3.json)
 
 All three native runners first completed the data migration, permission and Chromium checks, then failed the final document-content check. The old evaluation reader skipped text inside Word tables in four of the 16 outputs. The original result includes per-file checks and the digest of the downloaded Actions log. [Original run on the product commit](native-94a33c3.json)
+
+With the corrected independent reader, the same two employers' files passed all evidence checks (16/16). Four copies with the action removed from the résumé and experience tables and the file hash recomputed failed exactly the evidence check. [Originals and altered copies](table-readback.json)
+
+The corrected evaluator ran both synthetic applications on macOS 15, Windows 2025 and Ubuntu 22.04. Each host verified 16 output files, stopped before submission and preserved the preexisting account permissions. Linux verified the existing configuration's extended attributes and Windows verified its access control list. [Three-runner readback and checkout identity](native-b49cdf1.json), [Mac regression on the same verification commit](local-gate-b49cdf1.json)

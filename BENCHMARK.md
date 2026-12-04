@@ -8,6 +8,8 @@
 
 처음 연결한 Work 세션은 윤문 항목의 형식을 네 번 틀렸다. 도구 목록과 응답에 필드명을 명시한 뒤 새 세션은 첫 제안부터 10개 항목을 검증기에 전달했다. 모두 뜻이 같은지 사용자가 직접 확인해야 하는 수정으로 분류됐고 원래 지원서 8개는 그대로였다. 이 결과는 형식 안내의 관측 사례 두 건이며 모델별 성공률은 측정하지 않았다. [최초 실행](verification/copilot-040/workflow-study/live-writing-observation.json), [수정 후 독립 실행](verification/copilot-040/workflow-study/live-writing-followup.json)
 
+처음 운영체제 세 곳에서 Word 표를 읽지 못한 검사기는 이력서와 경험기술서 4개의 근거를 누락했다. 같은 파일에 대해 본문 표를 포함해 검사한 결과 두 기업의 문서 16개가 모두 통과했다. 표 안의 근거만 삭제하고 해시를 새로 계산한 사본 4개는 각각 근거 검사에서 실패했다. [원본과 사본의 결과](verification/copilot-040/rc1-packaging/table-readback.json), [세 운영체제의 두 기업 전체 흐름](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47355251865)
+
 ## v0.4.0rc1 실제 장학 공고의 필수 자격
 
 팀의 개발 공고 10건과 합성 프로필 7개로 같은 70건을 다시 판정했다. 기준 제품은 전부 유보해 39건이 맞았다. RC1은 직전 학기 이수 학점이나 같은 학기 지원구간이 명시된 필수 기준에 어긋난 5건을 부적격으로 판정했다. 인천대 공고에서 2건, 충남대 공고에서 3건이다. 전체 일치는 44/70, 부적격 정답은 5/31을 찾았으며, 확인 필요 정답을 부적격으로 단정한 사례는 0/39였다. 65건은 유보했다. 적격 정답이 없어 확정 적격 회수율은 측정할 수 없다. [공고별 원문과 판정](verification/copilot-040/real-eligibility/necessary-study/README.md)
