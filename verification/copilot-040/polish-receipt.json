@@ -1,0 +1,40 @@
+{
+  "schema": "chiron.synthetic-polish-evaluation/1",
+  "sample": "synthetic, one Korean question and one reviewed action",
+  "source_text": "점검표를 사용하여 파형 표본 12건을 검토하였습니다.",
+  "local_editor_proposal": "점검표를 사용해 파형 표본 12건을 검토했습니다.",
+  "editor_process": "agent read installed im-poet instructions and edited the synthetic sentence; CHIRON performed no model call",
+  "skill": {
+    "name": "im-poet",
+    "version": "0.8.2.3",
+    "instructions_sha256": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
+    "review_rewrite_exit": 0,
+    "check_output_exit": 0,
+    "protected_literals": [
+      "점검표",
+      "파형 표본 12건",
+      "검토"
+    ]
+  },
+  "changed_number_proposal": "점검표를 사용해 파형 표본 18건을 검토했습니다.",
+  "rejection": "POLISH_EVIDENCE",
+  "previous_files_unchanged": 8,
+  "previous_files_total": 8,
+  "new_version": "v000002",
+  "previous_version": "v000001",
+  "output_readback": {
+    "docx": {
+      "sha256": "bfc63e361e63300ea22da2984230ead316652057bb356f6e832844baa9790fd3",
+      "polished_phrase_read_back": true
+    },
+    "pdf": {
+      "sha256": "bdf082a156eb2a9a7365979f24b396c8a9c1e97cd93e779100dcbba68c75f7cb",
+      "polished_phrase_read_back": true
+    }
+  },
+  "verification_state": "DOCUMENTS_VERIFIED",
+  "validation_issues": [],
+  "handoff_contact_excluded": true,
+  "python": "3.14.7",
+  "platform": "darwin"
+}

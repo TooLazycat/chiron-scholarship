@@ -6,8 +6,18 @@ import re
 from pathlib import Path
 
 from .career_matching import match_experiences, rank_experiences
-from .core import ChironError, cleaned, digest, identifier, json_text, now, public_url
-from .job_application import analyze_job, eligibility_for_job
+from .core import (
+    ChironError,
+    canonical_url,
+    cleaned,
+    digest,
+    identifier,
+    json_text,
+    now,
+    public_url,
+)
+from .job_application import analyze_job, analyze_opportunity, eligibility_for_job
+from .job_intake import resolve_notice_input
 from .local_memory import _write_new
 from .master_portfolio import MasterPortfolio
 from .scheduler import schedule
@@ -38,6 +48,7 @@ def _snapshot(item):
         json_text(
             [
                 item["official_url"],
+                item["freshness"]["data_origin"],
                 item["title"],
                 item["questions"],
                 item["requirements"],
@@ -49,12 +60,8 @@ def _snapshot(item):
 
 
 def _source(text, url, form, item):
-    if not text and item:
-        text = "\n".join(
-            str(ev["value"]) for ev in item["evidence"].values() if isinstance(ev.get("value"), str)
-        )
     return {
-        "notice_text": cleaned(text, 1_000_000),
+        "notice_text": cleaned(text, 1_000_000, required=item is None),
         "source_url": url or (item and item["official_url"]),
         "form_text": cleaned(form, 1_000_000, required=False),
         "notice_revision": _snapshot(item),
@@ -141,29 +148,63 @@ class ApplicationCopilot:
     ):
         if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}", key):
             raise ValueError("Use letters, numbers, hyphen or underscore for an application ID")
-        with self.memory.db.transaction(write=True) as conn:
-            owner = self._owner(conn)
+
+        def available(conn, owner):
             _need(
                 not conn.execute(
                     "SELECT 1 FROM copilot_applications WHERE user_id=? AND id=?", (owner, key)
                 ).fetchone(),
                 "Choose a new application ID or resume the existing one",
             )
-            data = {"id": key, "version": 0, "opportunity_id": opportunity_id}
-            item = self._item(data)
-            data.update(_source(notice_text, source_url, form_text, item))
+
+        with self.memory.db.transaction() as conn:
+            available(conn, self._owner(conn))
+        item, text, url, capture = resolve_notice_input(
+            self.chiron.public, notice_text, source_url, opportunity_id, synthetic
+        )
+        with self.memory.db.transaction(write=True) as conn:
+            owner = self._owner(conn)
+            available(conn, owner)
+            data = {"id": key, "version": 0, "opportunity_id": item["id"] if item else None}
+            data.update(_source(text, url, form_text, item))
+            if capture:
+                data["notice_capture"] = capture
             data["synthetic"] = bool(synthetic or (item and item["modes"] == ["fixture"]))
             return self._save(conn, owner, data, "DISCOVERED")
 
     def update_notice(
-        self, key, notice_text, *, source_url=None, form_text="", expected_version=None
+        self, key, notice_text="", *, source_url=None, form_text="", expected_version=None
     ):
+        with self.memory.db.transaction() as conn:
+            previous = self._read(conn, self._owner(conn), key)
+            self._editable(previous, expected_version)
+        selected_url = source_url or previous["source_url"]
+        if (
+            source_url
+            and previous["source_url"]
+            and canonical_url(source_url) != canonical_url(previous["source_url"])
+        ):
+            raise ChironError(
+                "NOTICE_IDENTITY_MISMATCH", "Use a new application for another notice"
+            )
+        item, text, url, capture = resolve_notice_input(
+            self.chiron.public,
+            notice_text,
+            selected_url,
+            previous["opportunity_id"],
+            previous["synthetic"],
+        )
         with self.memory.db.transaction(write=True) as conn:
             owner = self._owner(conn)
-            previous = self._read(conn, owner, key)
-            self._editable(previous, expected_version)
-            data = {k: previous[k] for k in ("id", "version", "opportunity_id", "synthetic")}
-            data.update(_source(notice_text, source_url, form_text, self._item(data)))
+            current = self._read(conn, owner, key)
+            self._editable(current, previous["version"])
+            data = {k: current[k] for k in ("id", "version", "synthetic")}
+            data["opportunity_id"] = item["id"] if item else None
+            if item and item["modes"] == ["fixture"]:
+                data["synthetic"] = True
+            data.update(_source(text, url, form_text, item))
+            if capture:
+                data["notice_capture"] = capture
             return self._save(conn, owner, data, "ELIGIBILITY_REVIEW")
 
     @staticmethod
@@ -174,6 +215,11 @@ class ApplicationCopilot:
 
     def _current(self, conn, owner, data, inv):
         issues = []
+        if (
+            data["state"] in {"DOCUMENTS_VERIFIED", "FORM_FILLED", "READY_FOR_USER_SUBMISSION"}
+            and data.get("eligibility", {}).get("status") != "ELIGIBLE"
+        ):
+            issues.append("eligibility_requires_review")
         if _snapshot(self._item(data)) != data["notice_revision"]:
             issues.append("opportunity_changed")
         profile = self.memory._current_profile(conn, owner)
@@ -182,6 +228,10 @@ class ApplicationCopilot:
             and "job" in data
         ):
             issues.append("profile_changed")
+        if "job" in data and "profile_changed" not in issues:
+            context = self.memory._eligibility_row(conn, owner)
+            if (context["version"] if context else 0) != data.get("eligibility_context_version", 0):
+                issues.append("profile_changed")
         if (
             "profile_changed" not in issues
             and "certificate_basis" in data
@@ -261,16 +311,22 @@ class ApplicationCopilot:
                     "synthetic",
                 )
             }
+            if old.get("notice_capture"):
+                data["notice_capture"] = old["notice_capture"]
             item = self._item(data)
             _need(_snapshot(item) == data["notice_revision"], "Refresh the corrected notice first")
             if old["state"] != "ELIGIBILITY_REVIEW":
                 self._save(conn, owner, data, "ELIGIBILITY_REVIEW")
-            job = analyze_job(
-                data["notice_text"], source_url=data["source_url"], form_text=data["form_text"]
+            options = {"source_url": data["source_url"], "form_text": data["form_text"]}
+            job = (
+                analyze_opportunity(item, data["notice_text"], **options)
+                if item
+                else analyze_job(data["notice_text"], **options)
             )
-            profile = self.memory._current_profile(conn, owner)
+            capture_issues = data.get("notice_capture", {}).get("review", [])
+            job["review"] = sorted(set(job["review"]).union(capture_issues))
             credentials = _certificate_evidence(self.portfolio.inventory_for_owner(conn, owner))
-            profile_data = json.loads(profile["fields"]) if profile else {}
+            profile_data = self.memory.decision_profile(conn, self.token, include_sensitive=True)
             certificates = list(profile_data.get("certifications", []))
             for fact in credentials:
                 values = (
@@ -281,11 +337,15 @@ class ApplicationCopilot:
                 certificates.extend(v.strip() for v in values if v.strip())
             if certificates:
                 profile_data["certifications"] = list(dict.fromkeys(certificates))
+            verdict = eligibility_for_job(job, profile_data, opportunity=item)
+            if capture_issues:
+                verdict.update(status="NEEDS_VERIFICATION", unresolved_source=True)
             data.update(
                 certificate_basis=digest(json_text(credentials)),
                 job=job,
-                profile_version=profile["version"] if profile else 0,
-                eligibility=eligibility_for_job(job, profile_data),
+                profile_version=profile_data.get("version", 0),
+                eligibility_context_version=profile_data.get("eligibility_context_version", 0),
+                eligibility=verdict,
             )
             if item:
                 data["schedule"] = schedule(item, self.memory._application(conn, owner, item["id"]))
@@ -309,6 +369,8 @@ class ApplicationCopilot:
             )
             for name in (
                 "packet",
+                "polish",
+                "polish_parent",
                 "form",
                 "template",
                 "mapped_fact_ids",
@@ -330,7 +392,6 @@ class ApplicationCopilot:
             return self._save(conn, owner, data, "MATERIALS_SELECTED")
 
     def generate(self, key, *, template=None, expected_version=None):
-        from .application_documents import generate_packet
 
         with self.memory.db.transaction(write=True) as conn:
             owner = self._owner(conn)
@@ -343,29 +404,89 @@ class ApplicationCopilot:
                 - {"artifact_changed", "artifact_location_changed"},
                 "Refresh the selection before rendering",
             )
-            folder = self.chiron.data_dir.resolve() / "application-packets" / owner
-            _need(
-                folder.resolve() == folder,
-                "Packet storage must remain in the local owner directory",
-            )
-            from .application_render import document_style
+            return self._render(conn, owner, data, inv, template)
 
-            template = document_style(template)
-            data["template"] = template
-            data["packet"] = generate_packet(
-                folder,
-                key,
-                data["job"],
-                _used_experiences(data, inv),
-                data["assignments"],
-                template=template,
-                role_matches=data["role_matches"],
-                profile_facts=[f for f in inv["facts"] if f["id"] in data["profile_fact_ids"]],
-                evidence_facts=inv["facts"],
+    def _render(self, conn, owner, data, inv, template):
+        from .application_documents import generate_packet
+
+        folder = self.chiron.data_dir.resolve() / "application-packets" / owner
+        _need(
+            folder.resolve() == folder,
+            "Packet storage must remain in the local owner directory",
+        )
+        from .application_render import document_style
+
+        template = document_style(template)
+        data["template"] = template
+        data["packet"] = generate_packet(
+            folder,
+            data["id"],
+            data["job"],
+            _used_experiences(data, inv),
+            data["assignments"],
+            template=template,
+            role_matches=data["role_matches"],
+            profile_facts=[f for f in inv["facts"] if f["id"] in data["profile_fact_ids"]],
+            evidence_facts=inv["facts"],
+            polish=data.get("polish"),
+        )
+        for field in (
+            "form",
+            "form_draft",
+            "draft_mapping",
+            "live_form_review",
+            "mapped_fact_ids",
+            "blind_reviewed",
+        ):
+            data.pop(field, None)
+        data["dependencies"] = _dependency_hash(data, inv)
+        return self._save(conn, owner, data, "DOCUMENTS_GENERATED")
+
+    def polish_handoff(self, key, *, kinds=("cover_letter",), question_ids=None):
+        from .application_polish import handoff
+
+        with self.memory.db.transaction() as conn:
+            owner = self._owner(conn)
+            data = self._read(conn, owner, key)
+            self._editable(data, None)
+            _need("packet" in data, "Generate the documents before requesting a polish")
+            inv = self.portfolio.inventory_for_owner(conn, owner)
+            _need(
+                not self._current(conn, owner, data, inv),
+                "Refresh changed evidence before polishing",
             )
-            for field in ("form", "form_draft", "draft_mapping"):
-                data.pop(field, None)
-            return self._save(conn, owner, data, "DOCUMENTS_GENERATED")
+            return handoff(data, inv, kinds=kinds, question_ids=question_ids)
+
+    def apply_polish(self, key, proposal, *, confirmed=False, expected_version=None):
+        from .application_polish import accept, handoff
+
+        _need(confirmed is True, "Review the specific wording changes first")
+        if not isinstance(proposal, dict) or not isinstance(proposal.get("scope"), dict):
+            raise ValueError("A scoped local polish proposal is required")
+        scope = proposal["scope"]
+        if set(scope) != {"kinds", "question_ids"} or not all(
+            isinstance(items, list) and all(isinstance(i, str) for i in items)
+            for items in scope.values()
+        ):
+            raise ValueError("Use the document scope in the original handoff")
+        with self.memory.db.transaction(write=True) as conn:
+            owner = self._owner(conn)
+            data = self._read(conn, owner, key)
+            self._editable(data, expected_version)
+            _need("packet" in data, "Generate the documents first")
+            inv = self.portfolio.inventory_for_owner(conn, owner)
+            _need(
+                not self._current(conn, owner, data, inv),
+                "Refresh changed evidence before polishing",
+            )
+            selected = handoff(data, inv, **scope)
+            data["polish"] = accept(selected, proposal, data.get("polish"))
+            data["polish_parent"] = {
+                "application_version": data["version"],
+                "base_sha256": selected["base_sha256"],
+                "previous_directory": data["packet"]["directory"],
+            }
+            return self._render(conn, owner, data, inv, data["template"])
 
     def verify(self, key, *, expected_version=None, eligibility_note=None, blind_reviewed=False):
         from .application_documents import verify_packet
@@ -388,6 +509,7 @@ class ApplicationCopilot:
                     blind_reviewed=blind_reviewed,
                     profile_facts=[f for f in inv["facts"] if f["id"] in data["profile_fact_ids"]],
                     evidence_facts=inv["facts"],
+                    polish=data.get("polish"),
                 )
                 if not audit["verified"]:
                     issues.extend(audit["issues"] or ["packet_verification_failed"])
@@ -401,9 +523,7 @@ class ApplicationCopilot:
                     "owner_note": cleaned(eligibility_note, 1500),
                     "checked_at": now(),
                 }
-            if decision == "INELIGIBLE" or (
-                decision != "ELIGIBLE" and not data.get("eligibility_review")
-            ):
+            if decision != "ELIGIBLE":
                 issues.append("eligibility_requires_review")
             data.pop("live_form_review", None)
             data.update(issues=issues, blind_reviewed=bool(blind_reviewed))
@@ -411,6 +531,23 @@ class ApplicationCopilot:
             return self._save(
                 conn, owner, data, "VERIFICATION_REQUIRED" if issues else "DOCUMENTS_VERIFIED"
             )
+
+    def suggest_form(self, key, html):
+        from .application_form import discover_form
+        from .form_mapping import suggest_mapping
+
+        with self.memory.db.transaction() as conn:
+            owner = self._owner(conn)
+            data = self._read(conn, owner, key)
+            inv = self.portfolio.inventory_for_owner(conn, owner)
+            _need(
+                "packet" in data and not self._current(conn, owner, data, inv),
+                "Generate and verify the current packet first",
+            )
+            schema = discover_form(html)
+            return suggest_mapping(schema, data["job"], data["packet"], inv) | {
+                "schema_sha256": schema["schema_sha256"]
+            }
 
     def fill(self, key, html, field_map, *, expected_schema, expected_version=None):
         return self._form_step(key, html, field_map, "fill", expected_schema, expected_version)
@@ -446,6 +583,10 @@ class ApplicationCopilot:
             _need(not self._current(conn, owner, data, inv), "Evidence changed; verify again")
             folder = Path(data["packet"]["directory"])
             schema = discover_form(html)
+            if field_map is None and operation != "resume":
+                from .form_mapping import suggest_mapping
+
+                field_map = suggest_mapping(schema, data["job"], data["packet"], inv)["mapping"]
             if operation == "resume":
                 _need("form_draft" in data, "Save a local draft first")
                 field_map = data["draft_mapping"]
@@ -635,8 +776,16 @@ def _check_coverage(data, result, schema, field_map):
         if "question" in binding:
             label = field.get("label", "")
             question_number = re.search(r"(?:문항|질문|question)\s*([0-9]+)", label, re.I)
+            question_ids = [q["id"] for q in data["job"]["questions"]]
+            number = int(question_number[1]) if question_number else None
+            explicitly_numbered = "q" + str(number)
+            expected_id = (
+                explicitly_numbered
+                if explicitly_numbered in question_ids
+                else (question_ids[number - 1] if number and number <= len(question_ids) else None)
+            )
             if field.get("kind") not in ("text", "textarea") or (
-                question_number and binding["question"] != "q" + str(int(question_number[1]))
+                number and binding["question"] != expected_id
             ):
                 result["issues"].append("question_field_mismatch:" + key)
         if "document" in binding:

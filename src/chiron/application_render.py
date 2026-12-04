@@ -10,6 +10,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 from zipfile import ZipFile
 
+from .core import ChironError
+
 DEFAULT_STYLE = {"font_size_pt": 11, "margin_mm": 21, "accent_rgb": "263E55", "spacing_pt": 6}
 
 
@@ -59,8 +61,9 @@ def require_renderers():
         import pypdf  # noqa: F401
         import reportlab  # noqa: F401
     except ImportError as exc:
-        raise RuntimeError(
-            "Install project-chiron[application-documents] to export documents"
+        raise ChironError(
+            "DOCUMENT_RENDERERS_REQUIRED",
+            "Install project-chiron[application-documents] to export documents",
         ) from exc
 
 

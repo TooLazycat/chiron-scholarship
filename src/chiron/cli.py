@@ -140,6 +140,11 @@ def parser() -> argparse.ArgumentParser:
             item.add_argument("--category", default="")
             item.add_argument("--keyword", default="")
             item.add_argument("--after-id", default="")
+            item.add_argument(
+                "--use-owner-context",
+                action="store_true",
+                help="Use confirmed private eligibility details for this local ranking",
+            )
         elif command == "delete-account":
             item.add_argument("--confirm", required=True, action="store_true")
 
@@ -454,6 +459,7 @@ def _personal(chiron: Chiron, options) -> dict:
             category=options.category,
             keyword=options.keyword,
             after_id=options.after_id,
+            use_owner_context=options.use_owner_context,
         )
     if command == "application":
         return chiron.application(token, options.opportunity_id)

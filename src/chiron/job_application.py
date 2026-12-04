@@ -4,8 +4,11 @@ import re
 from collections import defaultdict
 from decimal import Decimal
 
-from .core import cleaned, digest, public_url
+from .core import canonical_url, cleaned, digest, public_url
+from .decision_trace import clarification_for_condition
 from .eligibility import evaluate_rule
+from .eligibility_context import SENSITIVE_FIELDS
+from .matching import eligibility as opportunity_eligibility
 from .notice_semantics import condition_rule, exclusion_rule
 
 # Recognize complete labels only. A mention of a qualification in a preference,
@@ -249,7 +252,7 @@ def analyze_job(notice_text, *, source_url=None, form_text=""):
     return job
 
 
-def eligibility_for_job(job, profile):
+def _text_eligibility(job, profile):
     """Use M08 on mandatory/exclusion clauses alone. Free-text coverage stays open."""
     checks = []
     states = []
@@ -270,4 +273,207 @@ def eligibility_for_job(job, profile):
             status = "INELIGIBLE"
         elif job["required"] and states and all(state == "met" for state in states):
             status = "ELIGIBLE"
-    return {"status": status, "checks": checks, "unresolved_source": ambiguous}
+    questions = []
+    if not ambiguous and not job["review"] and status == "NEEDS_VERIFICATION":
+        for row in checks:
+            for check in row["checks"]:
+                if not check.get("may_resolve_decision"):
+                    continue
+                code, question = clarification_for_condition(check, profile)
+                if code == "USER_FACT_MISSING" and question:
+                    questions.append(
+                        {
+                            "field": check["kind"],
+                            "question": question,
+                            "clause": row["clause"],
+                            "requires_consent": check["kind"] in SENSITIVE_FIELDS,
+                        }
+                    )
+        questions.sort(key=lambda item: item["requires_consent"])
+    return {
+        "status": status,
+        "checks": checks,
+        "unresolved_source": ambiguous,
+        "clarification": {"user_questions": questions[:1]},
+    }
+
+
+# Only fields with the same meaning in both contracts can be promoted. In
+# particular, a notice's title or publisher does not identify an employer or role.
+_STORED_FIELDS = {
+    "employer_name": "company",
+    "job_role": "role",
+    "job_duties": "duties",
+    "eligibility": "required",
+    "required_conditions": "required",
+    "excluded_conditions": "excluded",
+    "preferred_conditions": "preferred",
+    "selection": "process",
+    "deadline_at": "deadline",
+    "documents": "attachments",
+    "application_url": "official_url",
+}
+
+
+def _stored_questions(job, item, issues, fixture):
+    supplied = list(job["questions"])
+    questions = {}
+    pages = {canonical_url(url) for url in (item["official_url"], item["canonical_url"]) if url}
+    authorized = set(pages)
+    for key, field in item["evidence"].items():
+        if (
+            key.startswith("attachment_")
+            and field.get("status") == "VERIFIED"
+            and field.get("url")
+            and canonical_url(field["url"]) in pages
+            and str(field.get("value", "")).startswith("https://")
+        ):
+            try:
+                authorized.add(canonical_url(field["value"]))
+            except ValueError:
+                continue
+    for record in item["questions"]:
+        basis = record["basis"]
+        if not (
+            (
+                basis == "official"
+                and record.get("url")
+                and canonical_url(record["url"]) in authorized
+            )
+            or (basis == "fixture" and fixture)
+        ):
+            issues.add("unscoped_stored_question")
+            continue
+        qid = record["id"]
+        question = _question(record["prompt"], qid)
+        question.update(basis=basis, url=record.get("url"), data_origin=job["data_origin"])
+        limit, unit = record.get("limit"), record.get("unit")
+        if limit is not None:
+            if not unit or (unit in question["limits"] and limit != question["limits"][unit]):
+                issues.add("conflicting_question_limit_" + qid)
+            else:
+                question.update(limit=limit, unit=unit)
+                question["limits"][unit] = limit
+        issues.update(qid + "_" + code for code in question["review"])
+        questions[qid] = question
+    # Raw form ordinals and stored hash IDs are different namespaces. Exact
+    # prompt agreement unifies them under the stored ID; changed wording needs review.
+    stored = dict(questions)
+    for parsed in supplied:
+        if parsed["id"] in stored and stored[parsed["id"]]["prompt"] != parsed["prompt"]:
+            issues.add("stored_form_questions_differ")
+        matching = [q for q in stored.values() if q["prompt"] == parsed["prompt"]]
+        if len(matching) == 1:
+            if any(matching[0]["limits"].get(k) != v for k, v in parsed["limits"].items()):
+                issues.add("conflicting_form_question_limit")
+            continue
+        if stored:
+            issues.add("stored_form_questions_differ")
+        questions.setdefault(parsed["id"], parsed)
+    return list(questions.values())
+
+
+def analyze_opportunity(item, notice_text="", *, source_url=None, form_text=""):
+    """Combine an actual OpportunityStore.get() result with optional local form text."""
+    job = analyze_job(
+        notice_text, source_url=source_url or item.get("official_url"), form_text=form_text
+    )
+    issues = set(job["review"])
+    job.update(
+        opportunity_id=item["id"],
+        data_origin=item["freshness"]["data_origin"],
+        input_requirements={key: list(job[key]) for key in ("required", "excluded")},
+    )
+    fixture = item["modes"] == ["fixture"]
+    if item["freshness"].get("legacy_fixture_conflict"):
+        issues.add("stored_origin_requires_review")
+    if item["evidence"].get("requirements_review_correction", {}).get("value"):
+        issues.add("stored_correction_requires_review")
+    for source_key, target in _STORED_FIELDS.items():
+        fact = item["evidence"].get(source_key, {})
+        value = fact.get("value")
+        if fact.get("status") == "CONFLICT" or value and fact.get("status") != "VERIFIED":
+            issues.add("unverified_stored_" + source_key)
+            continue
+        if not value:
+            continue
+        row = {
+            "field": target,
+            "stored_field": source_key,
+            "source": "opportunity",
+            "value": value,
+            **{
+                k: fact[k]
+                for k in ("url", "quote", "locator", "method", "status", "content_sha256")
+                if k in fact
+            },
+        }
+        job["evidence"].append(row)
+        if target == "official_url":
+            try:
+                value = public_url(value, https_only=True)
+            except ValueError:
+                issues.add("invalid_stored_application_url")
+                continue
+        if target in _SCALAR:
+            if job[target] and job[target] != value:
+                issues.add("conflicting_" + target)
+                job[target] = None
+            elif "conflicting_" + target not in issues:
+                job[target] = value
+        elif value not in job[target]:
+            job[target].append(value)
+        if target == "attachments":
+            rule = _attachment(row | {"line": None})
+            if rule["needs_review"]:
+                issues.add("unresolved_attachment_rule")
+            job["attachment_rules"].append(rule)
+    for field in ("required", "excluded"):
+        stored = {
+            r["value"]
+            for r in job["evidence"]
+            if r["source"] == "opportunity" and r["field"] == field
+        }
+        job["input_requirements"][field] = [
+            v for v in job["input_requirements"][field] if v not in stored
+        ]
+        if stored and job["input_requirements"][field]:
+            issues.add("stored_" + field + "_differs")
+    job["questions"] = _stored_questions(job, item, issues, fixture)
+    job["review"] = sorted(issues)
+    return job
+
+
+def eligibility_for_job(job, profile, *, opportunity=None):
+    """A linked notice retains native M08 completeness, exceptions and source checks."""
+    if opportunity is None:
+        if job.get("opportunity_id"):
+            raise ValueError("Current stored opportunity is required")
+        return _text_eligibility(job, profile)
+    if job.get("opportunity_id") != opportunity["id"]:
+        raise ValueError("Stored opportunity mismatch")
+    native = opportunity_eligibility(opportunity, profile)
+    additional = job["input_requirements"]
+    external = _text_eligibility(job | additional, profile)
+    status = native["decision"]
+    if (
+        external["unresolved_source"]
+        or status == "CONFLICTING_EVIDENCE"
+        or {
+            "stored_required_differs",
+            "stored_excluded_differs",
+            "stored_origin_requires_review",
+        }.intersection(job["review"])
+    ):
+        status = "NEEDS_VERIFICATION"
+    elif (additional["required"] or additional["excluded"]) and status == "ELIGIBLE":
+        status = external["status"]
+    return {
+        "status": status,
+        "checks": native["checks"],
+        "additional_checks": external["checks"],
+        "unresolved_source": status == "NEEDS_VERIFICATION",
+        "opportunity_decision": native["decision"],
+        "requirements_complete": native["requirements_complete"],
+        "clarification": native["clarification"],
+    }

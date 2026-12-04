@@ -878,6 +878,14 @@ class OpportunityStore:
                 "decision_trace": review["decision_trace"] | {"action": "OPERATOR_STORAGE"},
             }
 
+    def find_by_url(self, url: str) -> dict | None:
+        """Look up a single notice using its existing canonical identity."""
+        with self.db.transaction() as connection:
+            row = connection.execute(
+                "SELECT id FROM opportunities WHERE canonical_url=?", (canonical_url(url),)
+            ).fetchone()
+            return self._get(connection, row["id"]) if row else None
+
     def get(self, key: str, *, history: bool = False) -> dict:
         identifier(key)
         with self.db.transaction() as connection:

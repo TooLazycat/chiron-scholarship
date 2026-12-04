@@ -6,6 +6,8 @@ name: Application Copilot offline browser evaluation
     paths:
       - "src/chiron/**"
       - "tests/test_application_form.py"
+      - "tests/test_copilot_form_mapping.py"
+      - "tests/test_application_polish.py"
       - "tests/fixtures/application_forms/**"
       - "verification/copilot-040/**"
       - "pyproject.toml"
@@ -14,6 +16,8 @@ name: Application Copilot offline browser evaluation
     paths:
       - "src/chiron/**"
       - "tests/test_application_form.py"
+      - "tests/test_copilot_form_mapping.py"
+      - "tests/test_application_polish.py"
       - "tests/fixtures/application_forms/**"
       - "verification/copilot-040/**"
       - "pyproject.toml"
@@ -84,7 +88,7 @@ jobs:
         run: python verification/copilot-040/native_packet.py
       - name: Verify single-page and multi-stage local forms in Chromium
         run: |
-          python -m unittest -v tests.test_application_form
+          python -m unittest -v tests.test_application_form tests.test_copilot_form_mapping tests.test_application_polish
           python verification/copilot-040/browser_gate.py
       - name: Run both synthetic job applications
         shell: python

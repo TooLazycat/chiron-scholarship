@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 from . import application_render as render
+from .application_polish import phrase
 from .applications import _measure, draft, verify_draft
 from .career_matching import rank_experiences
 from .core import ChironError, Question, digest, json_text
@@ -100,7 +101,7 @@ def _selected(row, confirmed, issues):
     return exp
 
 
-def _answer(question, exp, all_experiences, issues):
+def _answer(question, exp, all_experiences, issues, edit):
     qid = question["id"]
     if len(question["prompt"]) > 1000:
         _issue(issues, "review_long_question", question_id=qid)
@@ -131,6 +132,10 @@ def _answer(question, exp, all_experiences, issues):
         ):
             parts.append(value)
             fields.append(claim["field"])
+    for index, field in enumerate(fields):
+        value = _text(exp[field])
+        value = edit("cover_letter", qid, exp, field, value)
+        parts[index] = f"팀 성과: {value}" if field == "team_result" else value
     answer = "\n".join(parts)
     if not answer:
         _issue(issues, "missing_answer", question_id=qid)
@@ -172,10 +177,26 @@ _IDENTITY_POLICY = {
 
 
 def _compose(
-    job, experiences, assignments, role_matches, profile_facts, blind_reviewed, evidence_facts
+    job,
+    experiences,
+    assignments,
+    role_matches,
+    profile_facts,
+    blind_reviewed,
+    evidence_facts,
+    *,
+    polish=None,
+    polish_rows=None,
 ):
     sources = {fact["id"]: fact for fact in evidence_facts or [] if fact.get("usable")}
     claims = []
+    edits = polish or {}
+    used_edits = set()
+
+    def edit(kind, qid, exp, field, text):
+        if not edits and polish_rows is None:
+            return text
+        return phrase(kind, qid, exp, field, text, sources, edits, used_edits, polish_rows)
 
     def evidence(kind, paragraph, field, exp):
         backing = [
@@ -253,7 +274,7 @@ def _compose(
             evidence(kind, len(docs[kind]), "title", exp)
             for field in fields:
                 if exp.get(field):
-                    value = _text(exp[field])
+                    value = edit(kind, None, exp, field, _text(exp[field]))
                     docs[kind].append(("body", f"{_FIELDS[field]}: {value}"))
                     owner_text.append(value)
                     evidence(kind, len(docs[kind]), field, exp)
@@ -289,7 +310,7 @@ def _compose(
     for question in job.get("questions", []):
         qid = question["id"]
         exp = selected.get(by_question.get(qid, {}).get("experience_id"))
-        answer, used_fields = _answer(question, exp, confirmed, issues) if exp else ("", [])
+        answer, used_fields = _answer(question, exp, confirmed, issues, edit) if exp else ("", [])
         if not answer:
             _issue(issues, "missing_answer", question_id=qid)
         answers[qid] = answer
@@ -302,12 +323,16 @@ def _compose(
     if not job.get("questions") and selected:
         docs["cover_letter"].append(("heading", "직무 관련 경험"))
         for exp in selected.values():
-            docs["cover_letter"].append(("body", exp["action"]))
+            docs["cover_letter"].append(
+                ("body", edit("cover_letter", None, exp, "action", exp["action"]))
+            )
             evidence("cover_letter", len(docs["cover_letter"]), "action", exp)
     _blind_review(job.get("blind_rules", []), "\n".join(owner_text), blind_reviewed, issues)
     for item in personal:
         if any(item["value"].casefold() in text.casefold() for text in owner_text):
             _issue(issues, "blind_identifier_in_claim", field=item["field"])
+    if set(edits) != used_edits:
+        raise ChironError("POLISH_EVIDENCE", "A polished phrase lost its original reviewed source")
     return docs, answers, versions, profile_versions, claims, issues
 
 
@@ -461,7 +486,10 @@ def _private_tree(root):
         path = path.parent
     for path in reversed(missing):
         _private_folder(path)
-    _private_folder(root)
+    # A caller may select an existing general output directory. Its ACL and
+    # unrelated contents belong to the user. Only CHIRON's new subtree is private.
+    if not missing and os.name != "nt":
+        _private_folder(root)
 
 
 def _empty_file(path):
@@ -483,6 +511,7 @@ def generate_packet(
     font_path=None,
     blind_reviewed=False,
     evidence_facts=None,
+    polish=None,
 ):
     """Export four editable DOCX files and four font-embedded PDFs for one local application."""
     if not isinstance(application_id, str) or not re.fullmatch(
@@ -492,7 +521,14 @@ def generate_packet(
     render.require_renderers()
     style = render.document_style(template)
     docs, answers, versions, profile_versions, claims, issues = _compose(
-        job, facts, assignments, role_matches, profile_facts, blind_reviewed, evidence_facts
+        job,
+        facts,
+        assignments,
+        role_matches,
+        profile_facts,
+        blind_reviewed,
+        evidence_facts,
+        polish=polish,
     )
     alias, family = render.select_font(docs, font_path)
     root = _checked_path(output_root)
@@ -521,6 +557,8 @@ def generate_packet(
             "claims": claims,
             "content_hash": digest(json_text(docs)),
         }
+        if polish:
+            manifest["polish_sha256"] = digest(json_text(polish))
         path = staging / "manifest.json"
         _empty_file(path)
         path.write_text(json_text(manifest), encoding="utf8")
@@ -539,12 +577,20 @@ def verify_packet(
     profile_facts=None,
     blind_reviewed=False,
     evidence_facts=None,
+    polish=None,
 ):
     """Re-derive expected content from current facts; inspect bytes even after manual edits."""
     render.require_renderers()
     directory = _checked_path(directory)
     docs, answers, versions, profile_versions, claims, issues = _compose(
-        job, facts, assignments, role_matches, profile_facts, blind_reviewed, evidence_facts
+        job,
+        facts,
+        assignments,
+        role_matches,
+        profile_facts,
+        blind_reviewed,
+        evidence_facts,
+        polish=polish,
     )
     files = _inventory(directory, docs, issues)
     _attachment_review(job, files, issues)
@@ -567,6 +613,8 @@ def verify_packet(
             "files": files,
             "claims": claims,
         }
+        if polish or "polish_sha256" in manifest:
+            checks["polish_sha256"] = digest(json_text(polish or {}))
         if template is not None:
             checks["style"] = render.document_style(template)
         for key, value in checks.items():

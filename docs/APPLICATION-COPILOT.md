@@ -66,13 +66,47 @@ chiron-core --data-dir "$data" copilot verify sample-job
 
 자주 쓰는 준비 단계는 `copilot prepare-packet 새작업ID --notice notice.txt --form-text instructions.txt`로 함께 실행할 수 있다. 합성 공고에는 같은 명령에 `--synthetic`을 붙인다. 자료 확인과 문서 검증에서 보류한 점은 작업의 결과로 남는다.
 
-선택 결과에는 문항별 경험과 근거가 남는다. 입력에 지원 자격이 충분히 드러나지 않으면 사용자가 공고와 증빙을 확인해야 한다. 회사 안내를 확인하고 사실에 해당하는 근거를 제시할 수 있을 때에만 `verify --eligibility-note`로 판단을 보충한다. 블라인드 규정의 수동 확인 역시 모든 출력 파일을 해당 규정과 대조한 뒤 기록한다.
+공고 URL만 있다면 `copilot start 지원ID --source-url 공식공고URL`로 시작한다. 저장소에 같은 공고가 있으면 저장된 판본을 사용한다. 처음 보는 주소에서는 공개 HTTPS 본문을 읽는다. 한 페이지에 여러 공고가 있거나 로그인 뒤에 본문이 있는 경우에는 사용자가 보유한 공고 문서를 사용한다. 읽지 못한 첨부가 자격 판단에 필요하면 검토 사유가 남는다. 지원 서류는 먼저 작성할 수 있다.
+
+개인 조건은 공고에서 요구할 때 필요한 항목만 입력한다. 예를 들어 TOEIC 점수가 필요한 지원자는 로컬 JSON 파일에 `{"language_score":{"TOEIC":785}}`처럼 확인한 점수를 적을 수 있다. 아래 예시는 합성 점수다. `set-eligibility-profile`은 전체 교체이므로 계속 사용할 항목을 함께 넣는다. 기존 설정은 `eligibility-profile`에서 필드 이름과 버전으로 확인한다.
+
+```sh
+chiron-core --data-dir "$data" copilot eligibility-profile
+chiron-core --data-dir "$data" copilot set-eligibility-profile declarations.json --expected-version 0 --confirm
+chiron-core --data-dir "$data" copilot assess 저장된공고ID
+chiron-core --data-dir "$data" recommend --mode eligibility --use-owner-context
+```
+
+국적과 장애 등록 여부는 각각 별도의 `--consent citizenship`, `--consent disability_registered`가 필요하다. 선언을 철회하려면 해당 항목을 뺀 파일로 새 버전을 저장한다. 이미 작성한 지원서는 자격을 다시 확인해야 한다. GPA, 백분위와 100점 기준 점수는 해당 척도 그대로 입력한다. [개인 저장소와 권한](LOCAL-MEMORY.md)
+
+선택 결과에는 문항별 경험과 근거가 남는다. 자격에 관해 확인한 내용은 `verify --eligibility-note`로 기록할 수 있다. 메모를 남겨도 해결되지 않은 필수 조건은 계속 검토 대상으로 남는다. 블라인드 규정의 수동 확인은 출력 파일을 회사 규정과 대조한 뒤 기록한다.
 
 생성 결과의 `packet.directory`에 서류 네 종류의 DOCX와 PDF, 파일 검사용 매니페스트가 들어간다. 같은 공고의 새 출력은 다음 버전 폴더를 사용한다. 사용자 서식은 JSON의 본문 크기, 여백, 강조색, 문단 간격이나 DOCX에서 읽은 해당 스타일을 사용한다. 회사 양식의 고정 표, 이미지와 모든 페이지 배치 재현은 별도 확인이 필요하다. 한글 PDF를 만들 때는 필요한 문자를 포함하고 PDF 삽입이 허용된 로컬 글꼴을 사용한다. 출력 후 DOCX와 PDF에서 다시 읽은 텍스트와 파일 지문을 확인한다.
+
+공고 검색이나 추천에서 고른 항목은 `start --opportunity-id ID`로 연결한다. 공고의 회사와 직무를 확인할 자료가 부족하면 채용 안내와 양식 설명을 추가한다. 공고가 정정되면 해당 지원서의 자료를 다시 검토한다.
+
+### 문장 표현을 다듬으려면
+
+문서를 생성한 뒤 로컬 편집 클라이언트로 넘길 문항을 고른다. 다음 명령은 자기소개서 첫 문항의 확인된 행동, 상황, 과제와 개인 또는 팀 성과 중 실제 답변에 들어간 구절만 새 파일에 담는다. 이력서, 경험기술서, 포트폴리오는 각각 `--kind resume`, `--kind experience`, `--kind portfolio`로 고를 수 있다. 이름과 연락처 필드, 다른 문항, 전체 포트폴리오는 넘겨주지 않는다. 선택한 경험의 서술 자체에 식별 정보가 들어갈 수 있으므로 파일을 열 환경은 소유자가 정한다.
+
+```sh
+chiron-core --data-dir "$data" copilot polish-handoff sample-job "$data/polish-q1.json" --kind cover_letter --question q1
+```
+
+신뢰하는 로컬 편집 에이전트에서 `im-poet`를 선택해 해당 파일을 연다. 편집 에이전트는 문항과 근거 구절을 읽고, `proposal_template`을 복사한 뒤 `edits`에 변경한 구절의 `id`와 `text`만 넣어 `proposal.json`을 만든다. CHIRON은 자료를 외부 모델에 전송하거나 편집기를 자동 설치하지 않는다.
+
+```sh
+chiron-core --data-dir "$data" copilot apply-polish sample-job "$data/proposal.json" --confirm
+chiron-core --data-dir "$data" copilot verify sample-job
+```
+
+사용자가 수정한 문구를 확인하면 CHIRON이 원문과 같은 주장인지 정해진 한국어 표현 규칙으로 대조한다. 예를 들어 ‘점검표를 사용하여 파형 표본 12건을 검토하였습니다’는 ‘점검표를 사용해 파형 표본 12건을 검토했습니다’로 바꿀 수 있다. 숫자, 기간, 인용, 부정, 개인과 팀의 기여를 바꾸거나 규칙으로 동등성을 확인할 수 없는 재서술은 반영을 보류한다. 사실 자체를 정정하려면 해당 포트폴리오의 근거부터 갱신한다. 새 버전으로 만든 문서와 답변은 다시 검증한 뒤 양식에 연결한다. [합성 자료의 실제 윤문과 결과 파일 판독](../verification/copilot-040/polish-receipt.json)
 
 ## 3. 양식을 작성하고 제출 전에 멈춘다
 
 `inspect-form`은 **로컬 HTML 파일**의 입력 항목과 스키마 지문을 보여 준다. 매핑 JSON의 키에는 HTML 필드 이름을, 값에는 확인한 사실 ID, 문항 ID, 생성 파일 또는 직접 지정한 값을 넣는다. 아래 예시는 합성 양식의 바인딩이다.
+
+먼저 `copilot suggest-form 지원ID form.html`을 실행하면 확인한 사실, 문항과 생성 파일에서 대응하는 항목을 찾는다. 선택지가 모호하거나 확인된 근거가 없는 항목은 직접 검토할 수 있도록 남긴다. `fill`에 매핑 파일을 생략하면 같은 제안을 사용한다. 항목을 보완할 때는 결과의 `mapping` 객체를 아래 형식으로 저장한다.
 
 ```json
 {
