@@ -1,0 +1,271 @@
+{
+  "protocol": "chiron.necessary-host-followup/1",
+  "product": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "engine_source_sha256": "c9949b46ef3b87b77e598b4158fe8131554e07dae96e14c6df66a6f850087606",
+  "request_sha256": "ba9c7f0e511f1c44da07169c47c17d51bcae4f8c60a3b696147200571f37e2e5",
+  "registered_request_sha256": "ba9c7f0e511f1c44da07169c47c17d51bcae4f8c60a3b696147200571f37e2e5",
+  "prompt_sha256": "fa082429e1427a6bb8c9892b8962857a5b585644dc08423c20f725d4fef1d496",
+  "response_sha256": "5e6661736ab59a5cc204d2d481cd309d2dd8e4ff052d5e317b67dcf3c4392cf1",
+  "historical_model_batches": 1,
+  "new_calls_during_replay": 0,
+  "provider_snapshot": null,
+  "cost_usd": null,
+  "tokens": null,
+  "historical_case_key_envelope": "invalid",
+  "secondary_native_identity_join": {
+    "dfe1891c6a2a26a690201eed71cdf781": "dev-ssu-hana-recommend-2026-2",
+    "be16eb6b91edf2e9b6c1fbdbe657df3d": "dev-hallym-national-excellence-stem-2026",
+    "d3d6b19adb7f74be3b2fc11d130ad1ba": "dev-hanyang-kc-future-9th-2026",
+    "f95f7beaa17217296fa55a0f298aa1c8": "dev-inu-insong-2026",
+    "49ed6314e63185a2088b99f084db647d": "dev-cnu-geo-insong-2026"
+  },
+  "reviews": {
+    "dev-ssu-hana-recommend-2026-2": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "12e96316cc280fc47b0c1ff6",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        },
+        {
+          "segment_id": "7b2f53fda8e1031671c8e870",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "NO_INTERPRETATION"
+        },
+        {
+          "segment_id": "bc18bcb744b5f3c8907dea63",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "NO_INTERPRETATION"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "TERM_UNSPECIFIED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "PARTIAL",
+        "source_completeness_after": "PARTIAL",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "6b1602f60c134ad23dae489d",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "EXCEPTION_UNRESOLVED",
+        "source_completeness_after": "EXCEPTION_UNRESOLVED",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "1055f5793f1e783cb50412dc",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "NO_INTERPRETATION"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "PROGRAM_SCOPE_UNCLEAR",
+          "PROGRAM_SPECIFIC",
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "TERM_UNSPECIFIED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "SCOPE_UNCLEAR",
+        "source_completeness_after": "SCOPE_UNCLEAR",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-inu-insong-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "4f0c511080a4677a20b6caa9",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "EXCEPTION_UNRESOLVED",
+        "source_completeness_after": "EXCEPTION_UNRESOLVED",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-cnu-geo-insong-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "a18ccec3acde780323bdffaf",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "PARTIAL",
+        "source_completeness_after": "PARTIAL",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    }
+  },
+  "schema_valid": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+  },
+  "runtime_valid": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+  },
+  "corroborated": {
+    "numerator": 0,
+    "denominator": 5,
+    "rate": 0.0
+  },
+  "outcome": "scored_supplementary_native_join",
+  "decision_score": {
+    "notice_count": 10,
+    "decision_accuracy": {
+      "numerator": 44,
+      "denominator": 70,
+      "ratio": 0.6286
+    },
+    "condition_omission_rate": {
+      "numerator": 49,
+      "denominator": 67,
+      "ratio": 0.7313
+    },
+    "rule_not_returned_rate": {
+      "numerator": 2,
+      "denominator": 10,
+      "ratio": 0.2
+    },
+    "false_eligible_rate": {
+      "numerator": 0,
+      "denominator": 70,
+      "ratio": 0.0
+    },
+    "false_eligible_strict": {
+      "numerator": 0,
+      "denominator": 31,
+      "ratio": 0.0
+    },
+    "eligible_missed_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null
+    },
+    "scope": "captured_body_replay",
+    "partition": "development"
+  },
+  "original_product_rules_vs_hybrid": {
+    "unchanged_decisions": 70,
+    "total_decisions": 70,
+    "unchanged_evidence_maps": 10,
+    "notices": 10
+  },
+  "judgement_changes": {
+    "improved": 0,
+    "regressed": 0,
+    "unchanged_decisions": 70,
+    "changes": []
+  },
+  "raw_claims": 7,
+  "final_action": {
+    "dev-ssu-hana-recommend-2026-2": "NEEDS_VERIFICATION",
+    "dev-hallym-national-excellence-stem-2026": "NEEDS_VERIFICATION",
+    "dev-hanyang-kc-future-9th-2026": "NEEDS_VERIFICATION",
+    "dev-inu-insong-2026": "NEEDS_VERIFICATION",
+    "dev-cnu-geo-insong-2026": "NEEDS_VERIFICATION"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "chiron.adaptive-writing-wire-replay/1",
+  "product_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "source_module_sha256": {
+    "src/chiron/adaptive_writing.py": "2476452c78558284ff6a84c14a1ae1c43c02960027a3da34feabeaccee88ce89",
+    "src/chiron/integrations/copilot_mcp.py": "174fd83b0e674f49875610a22c6e62663825a3f23c9d27e8126f660195fa42d3"
+  },
+  "scope": "Fixed calls from the first live writing trial, replayed without a model call against the same synthetic account and original v6. Earlier malformed inputs were preserved.",
+  "input_source_sha256": "3dfd18727bc10fcb8d3e211aa08c36904b6488ee36235487e33f1f00d97afec7",
+  "handoff_has_identical_original_tasks_and_binding": true,
+  "runtime_handoff_edit_schema_equals_discoverable_tool_edit_schema": true,
+  "results": [
+    {
+      "argument_sha256": "87330b6852ea71d47692b5df64aee537e43b43e1b794d6a34de682a608f9c243",
+      "advertised_schema_valid": false,
+      "tool_error": true,
+      "returned_edits": null
+    },
+    {
+      "argument_sha256": "519f54dc7e3a4901c652eb1f23ad56cd48b8532a2519ae8ac8bfba2eb0451a42",
+      "advertised_schema_valid": false,
+      "tool_error": true,
+      "returned_edits": null
+    },
+    {
+      "argument_sha256": "3c068f68a750b5a8bb4710bf9a2cba5a8bd991325eb36bea549a672c431e333c",
+      "advertised_schema_valid": false,
+      "tool_error": true,
+      "returned_edits": null
+    },
+    {
+      "argument_sha256": "fc38dd2a953926094bc51d901ff5e028005591975b1251413e2a8b19ed9508d2",
+      "advertised_schema_valid": false,
+      "tool_error": true,
+      "returned_edits": null
+    },
+    {
+      "argument_sha256": "b0c6442850e8280a343385666c4119521f4a6e4ec53ca95b7fd12ede21cf18a3",
+      "advertised_schema_valid": true,
+      "tool_error": false,
+      "returned_edits": 8
+    }
+  ],
+  "first_four_rejections_retained": true,
+  "original_valid_batch_reviewed_identically": true
+}

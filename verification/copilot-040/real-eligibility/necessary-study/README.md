@@ -2,6 +2,25 @@
 
 사전 등록 커밋 `23d5c52`에서 공개 개발 본문 10건, 합성 프로필 7개, 팀 채점기와 제품의 예측 진입점을 고정했다. 원문과 정답의 SHA-256을 매번 대조한다. 추가 대조군은 기존 공고를 복사하지 않고 작성한 합성 공고 10건이다. 같은 11학점, 12학점, 미입력 프로필로 절대 기준, 우대, 대안, 면제, 기준학기, 점수 단위와 서로 다른 모집 분야를 확인한다. 개발 공고 70쌍과 합성 30쌍은 따로 센다. [사전 등록](registration.json), [합성 입력](contrast-inputs.json), [합성 기대 판정](contrast-labels.json)
 
+## 같은 입력의 전후 판정
+
+최종 제품 `94a33c3`에서 정답과 일치한 판정은 39/70에서 44/70으로 늘었다. 인천대 2건과 충남대 2건에서 직전학기 9학점이 필수 기준 12학점에 못 미쳤다. 충남대의 다른 한 건은 같은 학기의 지원구간 10이 상한 8을 넘었다. 해당 5쌍의 최종 판정 근거와 인용 위치를 다시 읽어 원문, 공식 URL과 본문 해시를 대조했다. 나머지 65쌍의 판정은 같았다. [두 제품의 원본 채점과 공고별 근거](comparison-94a33c3.json)
+
+| 고정 지표 | 기준 e32d92f | 후보 1a597cb |
+|---|---:|---:|
+| 부적격 정답 중 부적격 확정 | 0/31 | 5/31 |
+| 확인 필요 정답 중 잘못된 부적격 확정 | 0/39 | 0/39 |
+| 확인 필요 반환 | 70/70 | 65/70 |
+| 조건식 반환 | 7/10 | 8/10 |
+| 경로와 값이 모두 맞는 조건, 자유 서술 포함 | 0/67 | 18/67 |
+| 경로와 값이 모두 맞는 정형 조건 | 0/37 | 16/37 |
+| 경로를 제외하고 값이 맞는 정형 조건 | 0/37 | 17/37 |
+| 확정 적격 재현율 | 측정 불가 (정답 0건) | 측정 불가 (정답 0건) |
+
+후보가 반환한 리프 50개 중 정형은 20개, 미해석은 30개였다. 전체 예측에서 논리 경로와 값까지 맞은 비율은 18/50이다. 별도로 인용한 정형 조건 행 16개 모두 본문과 URL, 해시가 맞았다. 인용이 정확하더라도 의미나 필수 범위에 대한 사람의 독립 주석을 대신할 수는 없다.
+
+사전 등록한 합성 대조군은 두 제품 모두 27/30이었다. 둘 다 우대, 다른 학기, 대안, 면제 가능성 또는 미입력 때문에 부적격을 단정하면 안 되는 27쌍을 보류했다. 나머지 3쌍에서는 분명한 학점 미달도 보류했다. 이 표본에서 표현이 달라진 필수 조건으로 개선이 이어졌다고 볼 근거는 없다. 이전 D2 응답의 다섯 과제 지문은 기준 제품에서 그대로 재현됐으며 후보에서는 다섯 개 모두 달라졌다. 별도 모델 호출과 기록 재생은 각각 해당 실행의 증거로 읽어야 한다.
+
 ## 기준 제품의 첫 실패 지점
 
 기준 `e32d92f`의 실제 추출 함수를 호출하고 미해석 리프를 처음 반환한 소스 줄까지 추적했다. 팀의 개발 정답은 추출기에 전달하지 않았다. 이 표의 8개는 기준 제품이 **반환한** 미해석 리프 수다. 팀 정답의 정형 조건 37개는 재학 상태 9개, 교육 단계 1개, 지원구간 9개, 평점 9개, 이수 학점 7개와 학년 2개다. 여기에 자유 서술 30개를 더한 67개가 과거 리프 채점의 분모다. [공고별 함수 실행 기록](baseline-trace.json), [기준 파서 원본](https://github.com/jhchoi0309/Project-CHIRON/blob/e32d92f/src/chiron/notice_semantics.py)
@@ -40,11 +59,20 @@
 
 이번 비교에서 기록 재생은 공고 ID와 URL은 물론 발급된 과제 지문까지 같고 제품이 여전히 보완을 요청하는 경우에만 수행한다. 과제가 달라지면 예전 답의 과제 지문을 바꾸지 않고 `different_task`로 집계한다. 따라서 재생 가능한 응답의 수는 새로운 모델 성능을 뜻하지 않는다. 정형 및 자유 서술 조건의 의미와 반례를 원문에서 독립적으로 주석할 수 있도록 [보관자용 요청안](meaning-annotation.md)을 마련했다.
 
+## 새 모델 응답 D3
+
+제품 `1a597cb`이 발급한 다섯 과제와 기존 D 지시문만 새 Work 세션에 전달해 첫 응답을 보존했다. 최종 제품 `94a33c3`에서 재생성한 요청 전체의 SHA-256은 최초 요청과 같았다. 두 제품에서 여섯 공고의 출처 범위 표식이 달라졌지만, 70쌍의 판정과 다섯 모델 제안의 검증 결과는 같았다. [최초 실행과 최종판 연결 근거](D3-initial-binding.json) 정답과 프로필은 보내지 않았다. 이전 실험은 `dev-…` 사례키를 반환했지만 이번 응답은 지시문에 적힌 제품의 `notice_id`를 반환했다. 따라서 옛 사례키로 응답을 읽는 포장은 실패했다. 보조 채점은 입력에 있던 공고 ID, 공식 URL, 과제 SHA-256이 모두 같은 다섯 건만 일대일로 연결했다. 각 제안은 모델이 반환한 그대로 검증기에 전달했다. [호출 전 요청 지문](D3-registration.json), [원래 응답](D3-raw.json), [종류별 검사와 부적격 판정](D3-score-94a33c3.json)
+
+다섯 제안이 모두 종류별 스키마와 엔진 입력 검사를 통과했다. 인용 주장 7개 중 세 주장은 해석을 비워 두었고 네 주장은 인용 전체의 뜻을 독립적으로 확인할 수 없었다. 원문 의미를 확인해 반영한 제안은 0/5였다. 규칙과 하이브리드는 같은 44/70을 기록했고 판정이 바뀐 쌍은 0/70이다. 이 호스트가 사용한 모델 세부 스냅샷, 샘플링 설정, 토큰과 금액은 확인할 수 없었다.
+
 ## 재현
 
 팀 PR의 공개 개발 커밋 및 두 제품 커밋이 로컬 Git 객체에 있어야 한다. 스크립트는 공개 개발 입력과 채점에 필요한 경로만 희소 체크아웃한다. `--candidate`에는 비교할 제품 커밋을 지정한다. [채점 코드](compare.py), [원문 인용 재검증](decision_basis.py)
 
 ```sh
 python verification/copilot-040/real-eligibility/necessary-study/baseline_trace.py --workdir /tmp/chiron-qualification-replay --output /tmp/chiron-baseline-trace.json
-python verification/copilot-040/real-eligibility/necessary-study/compare.py --candidate HEAD --workdir /tmp/chiron-qualification-replay --output /tmp/chiron-eligibility-comparison.json
+python verification/copilot-040/real-eligibility/necessary-study/compare.py --candidate 94a33c3 --workdir /tmp/chiron-qualification-replay --output /tmp/chiron-eligibility-comparison.json
+python verification/copilot-040/real-eligibility/necessary-study/hosted_followup.py --candidate 94a33c3 --workdir /tmp/chiron-qualification-replay --response verification/copilot-040/real-eligibility/necessary-study/D3-raw.json --output /tmp/chiron-d3-replay.json
 ```
+
+원 채점 기준을 고정한 뒤 팀 PR #21의 최신 공개 개발 자료와 새 조건 채점기를 대조했다. 두 판본의 개발 입력과 정답 지문은 같았다. RC1의 70개 판정은 새 채점기에서도 44개가 맞았으며, 공고 전체의 연산 구조까지 완전히 일치한 사례는 0/10이었다. [최신 팀 코드와 분모 비교](team-current.md)

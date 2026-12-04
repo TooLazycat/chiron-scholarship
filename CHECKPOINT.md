@@ -4,6 +4,10 @@
 
 `main e32d92f`와 개발 제품 `7fe10d7`을 기준으로 준비와 재개를 단일 요청으로 연결했다. 공개 설치 대상은 v0.3.3이며 후보의 사용 범위와 제한은 별도로 기록한다. [후보 안내](docs/RELEASE-0.4.0rc1.md), [워크플로 비교](verification/copilot-040/workflow-study/README.md), [실제 공고의 최초 실패 지점](verification/copilot-040/real-eligibility/necessary-study/README.md)
 
+제품 커밋은 `94a33c3`이며 통합 이력은 [PR #24](https://github.com/jhchoi0309/Project-CHIRON/pull/24)에서 확인할 수 있다. Mac 전체 회귀 782개 중 779개가 통과했고 다른 운영체제 전용 3개를 생략했다. 설치 ZIP과 wheel을 두 번 독립 빌드해 일치 여부를 확인하고 저장한 산출물 13개를 다시 읽었다. v0.3.3과 직전 개발판에서 각각 업데이트해 기존 권한과 개인 데이터를 대조했다. [로컬 회귀와 검사 분모](verification/copilot-040/rc1-packaging/local-gate-94a33c3.json), [배포 파일 지문](verification/copilot-040/rc1-packaging/identity.json), [개발판의 16개 테이블 및 지원 서류 보존](verification/copilot-040/rc1-packaging/upgrade-from-dev.json)
+
+실제 개발 공고의 판정 일치는 44/70이고, 새 Work 모델 보완으로 달라진 판정은 0/70이었다. 지원 서류 과업은 합성 공고 두 건의 PDF·DOCX 16개와 문항 네 개를 다시 읽어 검증했다. [자격 비교](verification/copilot-040/real-eligibility/necessary-study/README.md), [자연어 요청과 문서 및 양식 검토](verification/copilot-040/workflow-study/README.md)
+
 ## v0.4.0 Application Copilot 개발 체크포인트
 
 개발 패키지의 제품 커밋은 `7fe10d7`이며 검증 기록을 포함한 통합 이력은 [PR #23](https://github.com/jhchoi0309/Project-CHIRON/pull/23)에서 확인할 수 있다. 개발 분기에서 팀 PR #21의 원본과 공통 기준을 독립 체크아웃하여 회귀 시험을 재현했다. 팀원이 작성한 평문 목록 복원은 원 커밋을 인용하고 새로운 모호성 반례를 검증한 뒤 개발판에 반영했다. 실제 장학 개발 공고 10건 중 구조 경고가 사라진 문서는 7건이다. [시험 실행과 원 작성자](verification/copilot-040/real-eligibility/outline.md), [공개 제품](docs/RELEASE-0.3.3.md)

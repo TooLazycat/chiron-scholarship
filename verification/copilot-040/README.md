@@ -1,5 +1,7 @@
 # Application Copilot 합성 과업 평가
 
+로컬 후보 `94a33c3`의 자연어 도구 호출과 실제로 생성한 서류, 모델 윤문, 인쇄 지면, 장학 공고 판정은 각 실험에 기록했다. 아래의 이전 개발판 실행은 해당 커밋을 기준으로 재현한다. [자연어 워크플로](workflow-study/README.md), [윤문](writing/README.md), [지면 검토](layout/README.md), [자격 판정과 실제 모델](real-eligibility/necessary-study/README.md), [설치와 업데이트](rc1-packaging/README.md)
+
 가상 회사 두 곳의 실습생 공고에 같은 포트폴리오를 사용한다. 원본 파일을 한 번 가져와 사실을 확인하고 공고별 문항 두 개에 경험을 배정한다. 평가자는 직무별 서류 네 종류의 PDF와 DOCX를 다시 열어 회사명, 직무, 근거 문장과 파일 해시를 읽는다. 개인정보 동의와 제출을 사용자에게 남기는지도 확인한다. 기관과 경험, 성과 수치는 시험을 위해 만들었다. [합성 포트폴리오와 두 공고](tasks.json), [고정 채점 기준](rubric.json), [양식](form.html), [실행 코드](evaluate.py)
 
 ```sh

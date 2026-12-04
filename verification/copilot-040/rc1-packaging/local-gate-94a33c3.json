@@ -1,0 +1,55 @@
+{
+  "product_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "product_tree": "fb08e5024df394aef45db63333885891df5ede51",
+  "base": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+  "environment": "macOS arm64, separate clean Git clone and isolated test homes",
+  "python_development": "Python 3.14.7",
+  "python_core": "Python 3.14.7",
+  "development_suite": {
+    "ok": true,
+    "ran": 782,
+    "passed": 779,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      },
+      {
+        "test": "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  },
+  "core_only": {
+    "ok": true,
+    "ran": 778,
+    "passed": 724,
+    "skips_by_reason": {
+      "optional application-documents renderers are not installed": 5,
+      "Optional MCP SDK is required": 25,
+      "Linux extended attribute test": 1,
+      "Windows DACL test": 2,
+      "optional MCP SDK and Node.js required": 1,
+      "Install the optional MCP SDK for subprocess protocol checks": 7,
+      "Install the pinned pdf extra": 2,
+      "Install optional MCP requirements for stdio protocol tests": 3,
+      "MCP test dependencies are optional": 4,
+      "optional Draft 2020-12 schema validator": 4
+    },
+    "unexpected_skips": [],
+    "failures": []
+  },
+  "ruff_check_and_format": "ruff 0.16.10",
+  "documents": 191,
+  "local_links": 2137,
+  "scanned_new_blobs": 112,
+  "git_fsck_full_strict_no_dangling": "passed"
+}

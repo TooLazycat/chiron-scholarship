@@ -95,6 +95,8 @@ jobs:
               print("Using OS-supplied", native.name)
       - name: Verify private packet permissions and wheel location
         run: python verification/copilot-040/native_packet.py
+      - name: Preserve native client configuration permissions
+        run: python -m unittest -v tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove
       - name: Replace an explicit Windows grant and verify child inheritance
         if: runner.os == 'Windows'
         run: python -m unittest -v tests.test_windows_private_permissions

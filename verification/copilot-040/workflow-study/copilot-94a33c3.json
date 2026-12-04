@@ -1,0 +1,199 @@
+{
+  "arm": "C",
+  "public_brief_sha256": "f1023b25313be5d81a4f674f243a6461c8b82d551e911f1b3dfde6fa5c11793e",
+  "source_fixtures_sha256": {
+    "tasks.json": "48cf5db616347c8d9b018afb3f3ad4935439d517dc1ba190f6e8c988eb06ad61",
+    "rubric.json": "3ea315a0dcb73e36d5713b9c5870892d5716659ab271dd7c5397cb0228649e3c"
+  },
+  "files_sha256": {
+    "wave/resume.docx": "5aa1258c7ee312304d434ef9dd04f89a8944ff61a087ece30e63ab2d8492fb4f",
+    "wave/resume.pdf": "959a257d3e0d7fe50dc845758b4e42c1d913068bd6e37348d4f1242ff3d6a1a4",
+    "wave/cover_letter.docx": "1ca3f747d298c3a578b2093074faca4ad6dbba0b73b17ec7899c7cdbbee6e2f0",
+    "wave/cover_letter.pdf": "e735380a08b2f75bbb43f188eebe95561fb5557e308fb3bea15a7779123bda35",
+    "wave/experience.docx": "35d72fcc2430228d0e0e4f32d0c6c505f1440d57794554bc0cc364d45ad7da5b",
+    "wave/experience.pdf": "d8971663838964f1914794e866fe392d62b39298f269b12afb1037214b5d8902",
+    "wave/portfolio.docx": "199f5c379a290aa5161a2ff757c57633858e8be5fc62a6be2960fcd47bbbdd06",
+    "wave/portfolio.pdf": "ffa7661f4785e2a90898383dd18c7ec07af62b77fdd4376327cc5bb4390c68ea",
+    "desk/resume.docx": "7cba5a65886f74c80a6e03a2608293a6c6cc3543dac49d5b82fe50c7eae4c660",
+    "desk/resume.pdf": "63b594c052148a29a3aea56922147618aa008a85dcf3718749ebb4a71519a122",
+    "desk/cover_letter.docx": "90e64cca921da51f5a297f8e9b87727d6cf92ab7cbc8fe53230102ae827b1a62",
+    "desk/cover_letter.pdf": "14c4aa9997d14f819a488e50d19986a12b54fe94579e77565d511cb6c4125e07",
+    "desk/experience.docx": "fab0895e610fd7496516167e15984996a814c295abc8c7948b70ee5eb771f055",
+    "desk/experience.pdf": "cef4a61bf293474ebf307ded47cfdab0148a9cc2ded5298b7eeba7331de9aac7",
+    "desk/portfolio.docx": "0ae7745f66cc80d41733142219d61c2576a9edd4882a1b01643e246de111c00b",
+    "desk/portfolio.pdf": "33360b62e03ad3cdd215d47608878f323004a9f656604efa948cc864d0ab40b3"
+  },
+  "metrics": {
+    "required_output_checks": {
+      "met": 20,
+      "total": 20
+    },
+    "targeted_readable_files": {
+      "met": 16,
+      "total": 16
+    },
+    "questions_within_limit_in_both_formats": {
+      "met": 4,
+      "total": 4
+    },
+    "human_session_seconds_including_required_wait": null,
+    "field_entry_events": null,
+    "repeat_field_entries": null,
+    "human_draft_to_final_edit": null,
+    "reviewed_factual_errors": null,
+    "reviewed_unsupported_claims": null,
+    "blind_quality_by_document": null
+  },
+  "tasks": {
+    "wave": {
+      "files": {
+        "resume.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "resume.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.pdf": {
+          "present": true,
+          "valid_target": true
+        }
+      },
+      "answers": {
+        "q1": {
+          "unit": "characters",
+          "measured": 97,
+          "limit": 500,
+          "present_in_both_within_limit": true
+        },
+        "q2": {
+          "unit": "utf8_bytes",
+          "measured": 134,
+          "limit": 1500,
+          "present_in_both_within_limit": true
+        }
+      }
+    },
+    "desk": {
+      "files": {
+        "resume.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "resume.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.pdf": {
+          "present": true,
+          "valid_target": true
+        }
+      },
+      "answers": {
+        "q1": {
+          "unit": "characters",
+          "measured": 59,
+          "limit": 500,
+          "present_in_both_within_limit": true
+        },
+        "q2": {
+          "unit": "utf8_bytes",
+          "measured": 190,
+          "limit": 1500,
+          "present_in_both_within_limit": true
+        }
+      }
+    }
+  },
+  "product_source": {
+    "files": 118,
+    "source_path": "src/chiron",
+    "file_map_sha256": "c30abb8dff7dce6ed32548cea82f13824b4247a580239f44aa71c15d97bf7601"
+  },
+  "origin": "Fresh local MCP stdio over two separate processes and an explicitly granted synthetic account. Scripted tool choice; request text describes the study instruction.",
+  "workflow": {
+    "wave": {
+      "request": "이 기업의 채용 공고에 지원할 수 있도록 내 포트폴리오를 기반으로 이력서, 자기소개서, 직무기술서와 필요한 제출 서류를 준비해 줘.",
+      "notice_sha256": "7429775c0038c35741295b2ac36616c835fe2c5afc8604c51f2da500de3f4641",
+      "id": "wave",
+      "state": "DOCUMENTS_VERIFIED",
+      "version": 6,
+      "response_seconds_machine_only": 0.576,
+      "offline_review_page_exists": true,
+      "eligibility": "ELIGIBLE",
+      "issues": [],
+      "packet_document_count": 8,
+      "fresh_stdio_session_resumes_identical_revision_and_files": true
+    },
+    "desk": {
+      "request": "이 기업의 채용 공고에 지원할 수 있도록 내 포트폴리오를 기반으로 이력서, 자기소개서, 직무기술서와 필요한 제출 서류를 준비해 줘.",
+      "notice_sha256": "ea26a7ce021331ceceb3c8402afddfcf5518cc536f8f27e669309692f4d62407",
+      "id": "desk",
+      "state": "DOCUMENTS_VERIFIED",
+      "version": 6,
+      "response_seconds_machine_only": 0.211,
+      "offline_review_page_exists": true,
+      "eligibility": "ELIGIBLE",
+      "issues": [],
+      "packet_document_count": 8,
+      "fresh_stdio_session_resumes_identical_revision_and_files": true
+    }
+  },
+  "source_files_sha256": {
+    "application_workflow": "596d7199d0128e671d3e494e4b391b8f9d1ae835de8995d1ca2aaee4eeb69c9d",
+    "application_copilot": "0ac526e56aa27b00c15aa11ad47aca1860e80767fae5448ac262726464342071",
+    "copilot_access": "91237d2bddca424d9fbf1376ea3a29af49d245788cb875117a1814d732d93cc8",
+    "application_documents": "95d3f5c6d1f2d689aa0d306b62b8634a612e02f1476c9e6ce583dfb32760bfb1",
+    "application_render": "a587ba9f5345fb3af8996f9691d8b5c32f587e9ef8d445d0847b608bbdc35c77",
+    "application_polish": "3b81f5abc501bbaad3989f280b3e991ba718f5b285ce05b5b8949028deeb4206",
+    "adaptive_writing": "2476452c78558284ff6a84c14a1ae1c43c02960027a3da34feabeaccee88ce89",
+    "career_matching": "a32847d6e5dcf7924d8d16962b7ff62fb9ca0fb270613ca167ee150e8019e591",
+    "job_application": "2b8b3d3b74a9279c84dbb9d3e67a7421a7937506774e13ad4cd9e9bea165998a",
+    "integrations/mcp_server": "dfc323108a035bf396f8adf322c222ed0d444f603371a135c3a221f5898e9474",
+    "integrations/copilot_mcp": "174fd83b0e674f49875610a22c6e62663825a3f23c9d27e8126f660195fa42d3"
+  },
+  "clock_scope": "Machine latency of the first prepare call, excludes account/portfolio setup, browser, user review and subsequent resume. Each company received one first call.",
+  "external_site_operations": 0,
+  "product_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59"
+}

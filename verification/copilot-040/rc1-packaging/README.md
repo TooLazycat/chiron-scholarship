@@ -13,3 +13,11 @@ The builder checks out the requested commit in a temporary directory and builds 
 Each upgrade uses a disposable home directory and the actual installation command. The v0.3.3 run includes a clean RC install. The development upgrade creates and verifies one synthetic application before updating, compares every preexisting table and row with the migrated DB, checks the backup, and rereads the eight document files and credential files. An existing writer, reader, and revoked client each attempt to access the application after migration. The owner never enables the new scopes in this exercise.
 
 After validation the destination contains the source archive, installer, wheel, client packages, SBOMs, digests and both upgrade results. The builder rereads the saved files under the full commit ID. No release or tag is published.
+
+## Results for the frozen candidate
+
+The installer for `94a33c3` has SHA-256 `922ed9cba600329840df42189d77b74ad4cc2eea5bc88b5d78d267197a0b69df`. Both builds produced the same installer and wheel. All 13 saved artifacts were read back. The v0.3.3 store migrated from schema 3 to 7. The v0.4.0.dev0 store migrated from 6 to 7, preserving 27 rows across 16 existing tables and eight generated documents. [Artifact manifest](identity.json), [v0.3.3 upgrade](upgrade-from-v033.json), [development upgrade](upgrade-from-dev.json), [local quality gate](local-gate-94a33c3.json)
+
+The OSV batch query on 2026-12-04 covered 37 distinct PyPI name and version pairs from the Core and optional wheel sets. It returned no advisory IDs for those versions. Embedded browser and native binaries were outside the query. [Package list, query and response digests](advisories-94a33c3.json)
+
+All three native runners first completed the data migration, permission and Chromium checks, then failed the final document-content check. The old evaluation reader skipped text inside Word tables in four of the 16 outputs. The original result includes per-file checks and the digest of the downloaded Actions log. [Original run on the product commit](native-94a33c3.json)

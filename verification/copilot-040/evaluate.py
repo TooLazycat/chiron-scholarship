@@ -10,6 +10,7 @@ from pathlib import Path
 from time import perf_counter
 
 from docx import Document
+from docx.table import Table
 from pypdf import PdfReader
 
 from chiron.application_copilot import ApplicationCopilot
@@ -85,10 +86,34 @@ def setup(folder):
     return service, owner, copilot
 
 
+def word_text(container):
+    for block in container.iter_inner_content():
+        if isinstance(block, Table):
+            for row in block.rows:
+                for cell in row.cells:
+                    yield from word_text(cell)
+        else:
+            yield block.text
+
+
 def doc_text(file):
     if file["format"] == "docx":
-        return "\n".join(p.text for p in Document(file["path"]).paragraphs)
+        return "\n".join(word_text(Document(file["path"])))
     return "\n".join(p.extract_text() for p in PdfReader(file["path"]).pages)
+
+
+def check_file(file, task, expected_actions):
+    content = "".join(doc_text(file).split())
+    return {
+        "company_role_readable": all(
+            "".join(s.split()) in content for s in (task["company"], task["role"])
+        ),
+        "contains_selected_evidence": any(
+            "".join(action.split()) in content for action in expected_actions
+        ),
+        "sha256_matches": hashlib.sha256(Path(file["path"]).read_bytes()).hexdigest()
+        == file["sha256"],
+    }
 
 
 def task_run(service, owner, task):
@@ -156,17 +181,7 @@ def task_run(service, owner, task):
     file_checks = {}
     for file in packet["files"]:
         name = file["kind"] + "." + file["format"]
-        content = "".join(doc_text(file).split())
-        file_checks[name] = {
-            "company_role_readable": all(
-                "".join(s.split()) in content for s in (task["company"], task["role"])
-            ),
-            "contains_selected_evidence": any(
-                "".join(evidence[t]["action"].split()) in content for t in wanted.values()
-            ),
-            "sha256_matches": hashlib.sha256(Path(file["path"]).read_bytes()).hexdigest()
-            == file["sha256"],
-        }
+        file_checks[name] = check_file(file, task, [evidence[t]["action"] for t in wanted.values()])
     form = filled.get("form", {})
     return {
         "key": key,

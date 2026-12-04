@@ -1,5 +1,7 @@
+import hashlib
 import importlib.util
 import json
+import runpy
 import tempfile
 import unittest
 from pathlib import Path
@@ -160,6 +162,37 @@ class DocumentFilesTests(unittest.TestCase):
             document.save(cv)
             changed = packets.verify_packet(packet["directory"], job, [exp], assignments, **opts)
             self.assertIn("rendered_text_mismatch", {i["code"] for i in changed["issues"]})
+
+    def test_task_gate_reopens_printed_table_evidence_and_rejects_substituted_cells(self):
+        from docx import Document
+
+        evaluator = Path(__file__).resolve().parents[1] / "verification/copilot-040/evaluate.py"
+        check_file = runpy.run_path(str(evaluator))["check_file"]
+        task = {"company": "합성 연구소", "role": "계측 담당"}
+        evidence = "과전류 기록 17건의 경계 시각을 확인했습니다."
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "experience.docx"
+            document = Document()
+            document.add_paragraph("합성 연구소 / 계측 담당")
+            cell = document.add_table(rows=1, cols=1).cell(0, 0)
+            for value, expected in ((evidence, True), ("과전류 기록 18건을 확인했습니다.", False)):
+                with self.subTest(expected=expected):
+                    cell.text = value
+                    document.save(path)
+                    # A new valid file digest isolates the independent source-evidence check.
+                    file = {
+                        "format": "docx",
+                        "path": path,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    }
+                    self.assertEqual(
+                        check_file(file, task, [evidence]),
+                        {
+                            "company_role_readable": True,
+                            "sha256_matches": True,
+                            "contains_selected_evidence": expected,
+                        },
+                    )
 
     def test_user_docx_style_and_separate_resumable_revisions(self):
         from docx import Document

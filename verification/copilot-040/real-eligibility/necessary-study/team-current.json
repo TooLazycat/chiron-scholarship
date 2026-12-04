@@ -1,0 +1,216 @@
+{
+  "checked_utc_date": "2026-12-04",
+  "pull_request": "https://github.com/jhchoi0309/Project-CHIRON/pull/21",
+  "fork": "TooLazycat/chiron-scholarship",
+  "head": "800e51c6abf29449a4880be89ce900923daf26db",
+  "draft": true,
+  "registered_data_commit": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+  "public_file_hashes": {
+    "benchmarks/scholarship/evaluate.py": {
+      "pinned_sha256": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+      "pr_head_sha256": "1783818b4fc73b2e4c0dcf9677cbb1ea543bd7b8fccaa95398f548adb049deac"
+    },
+    "benchmarks/scholarship/metrics.py": {
+      "pinned_sha256": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+      "pr_head_sha256": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9"
+    },
+    "benchmarks/scholarship/gold.schema.json": {
+      "pinned_sha256": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+      "pr_head_sha256": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192"
+    },
+    "benchmarks/scholarship/real-notices/development.real.inputs.json": {
+      "pinned_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+      "pr_head_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019"
+    },
+    "benchmarks/scholarship/real-notices/development.real.gold.json": {
+      "pinned_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+      "pr_head_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e"
+    },
+    "benchmarks/scholarship/real-notices/extraction-prompt.ko.md": {
+      "pinned_sha256": "26ee7dcbd87130be4683805d20e5833b02db05692c08b4a2e27c21a1da121601",
+      "pr_head_sha256": "26ee7dcbd87130be4683805d20e5833b02db05692c08b4a2e27c21a1da121601"
+    },
+    "benchmarks/scholarship/real-notices/team_metrics.py": {
+      "pinned_sha256": "9168578b83c0b60c0c6ba7e4706f53700c5948f0523f0d2562ee7890bcb0b265",
+      "pr_head_sha256": "c11827ccb213f42f5a0978d673d517002dc1ec3bfcc2435c094da83422a146f6"
+    },
+    "benchmarks/scholarship/real-notices/run_b_eval.py": {
+      "pinned_sha256": "694d2ebe2f2d2ff4b875784e2da79f2de005f00b5ef3aa2e9205c88fee6aa8c3",
+      "pr_head_sha256": "141b23541eaf1f7fe9f14c149f861901a90b2bb960c28150eb87f5f1b294a8be"
+    },
+    "benchmarks/scholarship/real-notices/rule_metrics.py": {
+      "pinned_sha256": null,
+      "pr_head_sha256": "847822f5df69cad3175433a693ce708926edfbae93a07e32dc800bfda7563f91"
+    },
+    "benchmarks/scholarship/real-notices/development.rules-baseline.rule-metrics.json": {
+      "pinned_sha256": null,
+      "pr_head_sha256": "abe9a9fc29c13bab27490e4630e84cffdb034ba42cbe4396153b3617bec36969"
+    },
+    "benchmarks/scholarship/real-notices/README.md": {
+      "pinned_sha256": "4c4aebe0b90efdd7b38017a014ec3fff0695244bb3a222a6d5898bfac07de679",
+      "pr_head_sha256": "4455f06859a2de40603f4743c422aa050af0fc9559bb53178862cda00f4bac6b"
+    },
+    "benchmarks/scholarship/real-notices/HANDOFF-2026-12-04.md": {
+      "pinned_sha256": "1cf8ca5670276d634c0b993a051a9e97b8ba78b9bc66a92b3bc50968fa0834c8",
+      "pr_head_sha256": "8aea641435f13648f783fa97f36bdc7ac0ec5b646d7faa999b061118d52cc426"
+    },
+    "benchmarks/scholarship/real-notices/CONVENTIONS-v2.md": {
+      "pinned_sha256": null,
+      "pr_head_sha256": "d5d987b4d49b9c28bafd24efed4cd0dd6cb890f6cd16ad769f3ffe9bea753198"
+    }
+  },
+  "replay": {
+    "input_partition": "public development",
+    "notices": 10,
+    "synthetic_profiles": 7,
+    "mode": "rules, emit_tasks, product_notice_identity",
+    "predictor": {
+      "revision": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+      "script_sha256": "1783818b4fc73b2e4c0dcf9677cbb1ea543bd7b8fccaa95398f548adb049deac",
+      "metrics_sha256": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+      "product_notice_identity": true
+    },
+    "python_version": "3.14.7",
+    "fork_baseline_rule_metrics_full_json_equal": true,
+    "arms": {
+      "baseline": {
+        "product": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+        "product_source_sha256": "f22fd86ed2456fa0e9fec7b9cb40526e44e129d44d65e45b1c70da319cd2c2b3",
+        "records_sha256": "4a54e2c83149dcae755f5f82c14358237eedff35d1bb4634d4092d241b20f27c",
+        "decision_correct": [
+          39,
+          70
+        ],
+        "all_leaves_omitted": [
+          67,
+          67
+        ],
+        "rule_metrics": {
+          "supported_condition_omission_rate": [
+            37,
+            37
+          ],
+          "unsupported_condition_ratio": [
+            30,
+            67
+          ],
+          "predicted_unparsed_ratio": [
+            8,
+            8
+          ],
+          "condition_value_match_rate": [
+            0,
+            0
+          ],
+          "structure_match_rate": [
+            0,
+            10
+          ],
+          "operator_match_rate": [
+            1,
+            25
+          ]
+        }
+      },
+      "candidate": {
+        "product": "1a597cb4da20ac3e1eaad8908bdf45315d416475",
+        "product_source_sha256": "e6de5218af278d3f2ae9a2d9707a7e8e2a9467c339fa439097ff152bd968deb4",
+        "records_sha256": "119659cecd28b44273659ecd7258c015fbcd2a7d3489d7ac9497c836317a9645",
+        "decision_correct": [
+          44,
+          70
+        ],
+        "all_leaves_omitted": [
+          49,
+          67
+        ],
+        "rule_metrics": {
+          "supported_condition_omission_rate": [
+            21,
+            37
+          ],
+          "unsupported_condition_ratio": [
+            30,
+            67
+          ],
+          "predicted_unparsed_ratio": [
+            30,
+            50
+          ],
+          "condition_value_match_rate": [
+            17,
+            17
+          ],
+          "structure_match_rate": [
+            0,
+            10
+          ],
+          "operator_match_rate": [
+            7,
+            25
+          ]
+        }
+      },
+      "final": {
+        "product": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+        "product_source_sha256": "c9949b46ef3b87b77e598b4158fe8131554e07dae96e14c6df66a6f850087606",
+        "records_sha256": "b1b1f40d1ac1ef91a092f828e6d0b4607c7f941e396718d1aab7b923967a07a7",
+        "decision_correct": [
+          44,
+          70
+        ],
+        "all_leaves_omitted": [
+          49,
+          67
+        ],
+        "rule_metrics": {
+          "supported_condition_omission_rate": [
+            21,
+            37
+          ],
+          "unsupported_condition_ratio": [
+            30,
+            67
+          ],
+          "predicted_unparsed_ratio": [
+            30,
+            50
+          ],
+          "condition_value_match_rate": [
+            17,
+            17
+          ],
+          "structure_match_rate": [
+            0,
+            10
+          ],
+          "operator_match_rate": [
+            7,
+            25
+          ]
+        }
+      }
+    },
+    "same_as_registered_case_records_both_arms": true,
+    "registered_case_record_arms": [
+      "baseline",
+      "candidate"
+    ],
+    "only_different_full_score_field_all_three_arms": "scorer_sha256.evaluate.py",
+    "team_summary_byte_equal_all_three_arms": true,
+    "final_vs_candidate": {
+      "decision_pairs_equal": 70,
+      "individual_rule_metrics_reports_equal": 10,
+      "team_metrics_equal": true,
+      "only_changed_record_field": "fields.section_qualification_scope.value",
+      "affected_case_ids": [
+        "dev-ssu-hana-recommend-2026-2",
+        "dev-hallym-national-excellence-stem-2026",
+        "dev-hanyang-kc-future-9th-2026",
+        "dev-inha-hana-2026-corrected",
+        "dev-inu-insong-2026",
+        "dev-cnu-geo-insong-2026"
+      ]
+    }
+  }
+}

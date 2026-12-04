@@ -1,0 +1,47 @@
+{
+  "model_called_for": "1a597cb4da20ac3e1eaad8908bdf45315d416475",
+  "replayed_on_final": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "identical_request_sha256": "ba9c7f0e511f1c44da07169c47c17d51bcae4f8c60a3b696147200571f37e2e5",
+  "same_request": true,
+  "original_raw_response_sha256": "5e6661736ab59a5cc204d2d481cd309d2dd8e4ff052d5e317b67dcf3c4392cf1",
+  "original_product_source_sha256": "e6de5218af278d3f2ae9a2d9707a7e8e2a9467c339fa439097ff152bd968deb4",
+  "original_deterministic_case_records_sha256": "119659cecd28b44273659ecd7258c015fbcd2a7d3489d7ac9497c836317a9645",
+  "original_deterministic_score": {
+    "numerator": 44,
+    "denominator": 70,
+    "ratio": 0.6286
+  },
+  "original_model_corroborated": {
+    "numerator": 0,
+    "denominator": 5,
+    "rate": 0.0
+  },
+  "original_hybrid_score": {
+    "numerator": 44,
+    "denominator": 70,
+    "ratio": 0.6286
+  },
+  "original_judgement_changes": {
+    "improved": 0,
+    "regressed": 0,
+    "unchanged_decisions": 70,
+    "changes": []
+  },
+  "same_70_judgements_and_per_notice_report": true,
+  "identical_final_model_reviews": true,
+  "capture_records_identical": false,
+  "changed_record_fields": {
+    "section_qualification_scope": [
+      "dev-ssu-hana-recommend-2026-2",
+      "dev-hallym-national-excellence-stem-2026",
+      "dev-hanyang-kc-future-9th-2026",
+      "dev-inha-hana-2026-corrected",
+      "dev-inu-insong-2026",
+      "dev-cnu-geo-insong-2026"
+    ]
+  },
+  "original_full_reports_reproducible_with_candidate_commit": {
+    "comparison-1a597cb.json": "56947eaaca1441d5757dd54e200f4db9abcf3c7b34e797e4401aee1eef3bb103",
+    "D3-score-1a597cb.json": "be1d03edbb7f61626a756dd7d9239482117efc1ccd64d3d283460dfe87c7a878"
+  }
+}

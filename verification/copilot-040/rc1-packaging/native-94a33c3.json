@@ -1,0 +1,396 @@
+{
+  "scope": "GitHub-hosted runners with installed candidate wheels, pinned v0.3.3 data, scoped client permissions and synthetic applications",
+  "pull_request": "https://github.com/jhchoi0309/Project-CHIRON/pull/24",
+  "head_sha": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "pr_test_merge_sha": "a5192e82331bb931427324e7d2f096b3cc26bae6",
+  "pr_test_merge_tree": "fb08e5024df394aef45db63333885891df5ede51",
+  "base_sha": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+  "run": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47354123495",
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "log_source": "https://api.github.com/repos/jhchoi0309/Project-CHIRON/actions/runs/47354123495/attempts/1/logs",
+  "log_archive_sha256": "cb9ea823bd7bf93a51c7ee10718e019214fa82d9e98864bcfc740db08f322a4d",
+  "jobs": [
+    {
+      "runner": "macos-15",
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47354123495/job/145113992817",
+      "checkout_sha": "a5192e82331bb931427324e7d2f096b3cc26bae6",
+      "conclusion": "failure",
+      "candidate_wheel": "project_chiron-0.4.0rc1-py3-none-any.whl",
+      "wheel_sha256": "346563e3f8bb184b791facad1efed6e896dde5a4a8c3429a16b8e5358290a24c",
+      "migration": {
+        "step": "success",
+        "platform": "Darwin",
+        "python": "3.12.10",
+        "source_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "installed_version": "0.4.0rc1",
+        "schemas": [
+          3,
+          7
+        ],
+        "preserved_private_tables": 10,
+        "preserved_private_rows": 5,
+        "preserved_public_notices": 1,
+        "legacy_grant_checks": {
+          "owner": true,
+          "read_only": true,
+          "profile": true,
+          "confirmed_experience": true,
+          "application": true,
+          "read_only_write_denied": true,
+          "revoked_read_denied": true,
+          "client_bound": true
+        },
+        "preserved_credential_files": 3,
+        "verified_pre_migration_backup": true,
+        "new_scoped_write_and_revocation": true
+      },
+      "packet_permissions": {
+        "step": "success",
+        "platform": "Darwin",
+        "machine": "arm64",
+        "version": "0.4.0rc1",
+        "protected_documents": 8
+      },
+      "windows_explicit_grant_and_child_inheritance": "skipped",
+      "chromium_form_gate": {
+        "step": "success",
+        "unit_tests_passed": 30,
+        "suite_totals": [
+          18,
+          12,
+          2
+        ],
+        "native_tests_passed": [
+          "test_browser_replays_two_forms_stops_at_review_and_rejects_mismatch",
+          "test_native_browser_rechecks_all_suggested_values_and_hands_off"
+        ]
+      },
+      "synthetic_application_gate": {
+        "step": "failure",
+        "checks_passed": 14,
+        "checks_total": 15,
+        "failed_checks": [
+          "all_files_reopened"
+        ],
+        "failed_file_readbacks": [
+          {
+            "task": "wave",
+            "file": "resume.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "wave",
+            "file": "experience.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "desk",
+            "file": "resume.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "desk",
+            "file": "experience.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "key": "wave",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          },
+          {
+            "key": "desk",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          }
+        ],
+        "after_fact_withdrawal": {
+          "state": "VERIFICATION_REQUIRED",
+          "reasons": [
+            "portfolio_changed"
+          ]
+        }
+      }
+    },
+    {
+      "runner": "ubuntu-22.04",
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47354123495/job/145113993065",
+      "checkout_sha": "a5192e82331bb931427324e7d2f096b3cc26bae6",
+      "conclusion": "failure",
+      "candidate_wheel": "project_chiron-0.4.0rc1-py3-none-any.whl",
+      "wheel_sha256": "559bdc768e76d9336c3061fdbb1d097b93055178dc601edf866b41e73d3e6f32",
+      "migration": {
+        "step": "success",
+        "platform": "Linux",
+        "python": "3.12.16",
+        "source_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "installed_version": "0.4.0rc1",
+        "schemas": [
+          3,
+          7
+        ],
+        "preserved_private_tables": 10,
+        "preserved_private_rows": 5,
+        "preserved_public_notices": 1,
+        "legacy_grant_checks": {
+          "owner": true,
+          "read_only": true,
+          "profile": true,
+          "confirmed_experience": true,
+          "application": true,
+          "read_only_write_denied": true,
+          "revoked_read_denied": true,
+          "client_bound": true
+        },
+        "preserved_credential_files": 3,
+        "verified_pre_migration_backup": true,
+        "new_scoped_write_and_revocation": true
+      },
+      "packet_permissions": {
+        "step": "success",
+        "platform": "Linux",
+        "machine": "x86_64",
+        "version": "0.4.0rc1",
+        "protected_documents": 8
+      },
+      "windows_explicit_grant_and_child_inheritance": "skipped",
+      "chromium_form_gate": {
+        "step": "success",
+        "unit_tests_passed": 30,
+        "suite_totals": [
+          18,
+          12,
+          2
+        ],
+        "native_tests_passed": [
+          "test_browser_replays_two_forms_stops_at_review_and_rejects_mismatch",
+          "test_native_browser_rechecks_all_suggested_values_and_hands_off"
+        ]
+      },
+      "synthetic_application_gate": {
+        "step": "failure",
+        "checks_passed": 14,
+        "checks_total": 15,
+        "failed_checks": [
+          "all_files_reopened"
+        ],
+        "failed_file_readbacks": [
+          {
+            "task": "wave",
+            "file": "resume.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "wave",
+            "file": "experience.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "desk",
+            "file": "resume.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "desk",
+            "file": "experience.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "key": "wave",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          },
+          {
+            "key": "desk",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          }
+        ],
+        "after_fact_withdrawal": {
+          "state": "VERIFICATION_REQUIRED",
+          "reasons": [
+            "portfolio_changed"
+          ]
+        }
+      }
+    },
+    {
+      "runner": "windows-2025",
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47354123495/job/145113992435",
+      "checkout_sha": "a5192e82331bb931427324e7d2f096b3cc26bae6",
+      "conclusion": "failure",
+      "candidate_wheel": "project_chiron-0.4.0rc1-py3-none-any.whl",
+      "wheel_sha256": "a2c95c9dd53c23f386612314bdf2d5f3c97a89dd91187bb55b25e40919697878",
+      "migration": {
+        "step": "success",
+        "platform": "Windows",
+        "python": "3.12.10",
+        "source_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "installed_version": "0.4.0rc1",
+        "schemas": [
+          3,
+          7
+        ],
+        "preserved_private_tables": 10,
+        "preserved_private_rows": 5,
+        "preserved_public_notices": 1,
+        "legacy_grant_checks": {
+          "owner": true,
+          "read_only": true,
+          "profile": true,
+          "confirmed_experience": true,
+          "application": true,
+          "read_only_write_denied": true,
+          "revoked_read_denied": true,
+          "client_bound": true
+        },
+        "preserved_credential_files": 3,
+        "verified_pre_migration_backup": true,
+        "new_scoped_write_and_revocation": true
+      },
+      "packet_permissions": {
+        "step": "success",
+        "platform": "Windows",
+        "machine": "AMD64",
+        "version": "0.4.0rc1",
+        "protected_documents": 8
+      },
+      "windows_explicit_grant_and_child_inheritance": "success",
+      "chromium_form_gate": {
+        "step": "success",
+        "unit_tests_passed": 30,
+        "suite_totals": [
+          18,
+          12,
+          2
+        ],
+        "native_tests_passed": [
+          "test_browser_replays_two_forms_stops_at_review_and_rejects_mismatch",
+          "test_native_browser_rechecks_all_suggested_values_and_hands_off"
+        ]
+      },
+      "synthetic_application_gate": {
+        "step": "failure",
+        "checks_passed": 14,
+        "checks_total": 15,
+        "failed_checks": [
+          "all_files_reopened"
+        ],
+        "failed_file_readbacks": [
+          {
+            "task": "wave",
+            "file": "resume.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "wave",
+            "file": "experience.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "desk",
+            "file": "resume.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          },
+          {
+            "task": "desk",
+            "file": "experience.docx",
+            "checks": {
+              "company_role_readable": true,
+              "contains_selected_evidence": false,
+              "sha256_matches": true
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "key": "wave",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          },
+          {
+            "key": "desk",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          }
+        ],
+        "after_fact_withdrawal": {
+          "state": "VERIFICATION_REQUIRED",
+          "reasons": [
+            "portfolio_changed"
+          ]
+        }
+      }
+    }
+  ],
+  "first_failure": "On each runner 4 of 16 reopened files failed the selected-evidence check (resume.docx and experience.docx for both tasks). Company/role and SHA-256 checks passed for all 16. The candidate evaluator reads only top-level DOCX paragraphs in doc_text; the candidate renderer writes the selected evidence to table cells in these two document types. This run did not pass the synthetic workflow gate.",
+  "evaluator_source": "https://github.com/jhchoi0309/Project-CHIRON/blob/94a33c3032cc7bf48951e8247f6e13b74c0f9f59/verification/copilot-040/evaluate.py",
+  "renderer_source": "https://github.com/jhchoi0309/Project-CHIRON/blob/94a33c3032cc7bf48951e8247f6e13b74c0f9f59/src/chiron/application_render.py"
+}
