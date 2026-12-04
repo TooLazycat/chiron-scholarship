@@ -1,0 +1,1884 @@
+{
+  "protocol": "chiron.frozen-development-metrics/2",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "gold_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+  "source_commit": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+  "scorer_sha256": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+  "notice_count": 10,
+  "profile_count": 7,
+  "evaluation_as_of": "2026-12-04",
+  "arms": {
+    "v033": {
+      "engine_revision": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "method": "rules",
+      "records_sha256_sorted_json_compact": "007859b48a3d9b4a48d73d174a338ec61fbee4a02d9065ef715426a73cce5ab2",
+      "metrics": {
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "rate": 0.5571
+        },
+        "confirmed_eligible_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_among_gold_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_nonineligible": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_eligible": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "abstention": {
+          "numerator": 70,
+          "denominator": 70,
+          "rate": 1.0
+        },
+        "rule_return": {
+          "numerator": 4,
+          "denominator": 10,
+          "rate": 0.4
+        },
+        "leaf_precision_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "leaf_recall_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "exact_leaf_precision": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "exact_leaf_recall": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "original_omission": {
+          "numerator": 67,
+          "denominator": 67,
+          "rate": 1.0
+        },
+        "logical_shape_exact": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "logical_shape_by_gold_operator": {
+          "all": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "any": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "not": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        },
+        "leaf_evidence_semantic_accuracy": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "개별 리프에 독립적으로 배정한 원문 위치·인용이 없다. 67개 조건은 조건식 전체의 단일 근거 필드와 연결돼 있다."
+        },
+        "gold_leaf_individual_citation_availability": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "fields_literal_quote_in_original_body": {
+          "numerator": 3,
+          "denominator": 12,
+          "rate": 0.25
+        },
+        "fields_exact_gold_quote_and_locator": {
+          "numerator": 0,
+          "denominator": 12,
+          "rate": 0.0
+        },
+        "unsupported_condition_fraction": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "자유 서술 30개에 동결 엔진별 표현 가능 여부를 독립 판정한 정답이 없다. 미해석 표시는 지원 불가 판정과 다르다."
+        },
+        "original_gold_unparsed_fraction": {
+          "numerator": 30,
+          "denominator": 67,
+          "rate": 0.4478
+        },
+        "typed_gold_rejected_by_native_validator": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "omission_among_validator_supported_typed_gold": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "all_supported_conditions_omission": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "확인된 정형 조건 이외 30개의 지원 가능성을 독립 주석하지 않아 전체 지원 조건의 분모가 확정되지 않았다."
+        },
+        "completeness_prediction_coverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "completeness_accuracy_all_notices": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "completeness_accuracy_among_returned": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "complete_true_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "complete_false_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "supplement_request_rate": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "supplement_acceptance_rate_per_submitted": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "보완 모델 제안을 제출한 군은 D뿐이다."
+        }
+      }
+    },
+    "original_main": {
+      "engine_revision": "d4572c2176082aa926645593751c7d3da62050c8",
+      "method": "rules",
+      "records_sha256_sorted_json_compact": "007859b48a3d9b4a48d73d174a338ec61fbee4a02d9065ef715426a73cce5ab2",
+      "metrics": {
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "rate": 0.5571
+        },
+        "confirmed_eligible_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_among_gold_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_nonineligible": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_eligible": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "abstention": {
+          "numerator": 70,
+          "denominator": 70,
+          "rate": 1.0
+        },
+        "rule_return": {
+          "numerator": 4,
+          "denominator": 10,
+          "rate": 0.4
+        },
+        "leaf_precision_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "leaf_recall_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "exact_leaf_precision": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "exact_leaf_recall": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "original_omission": {
+          "numerator": 67,
+          "denominator": 67,
+          "rate": 1.0
+        },
+        "logical_shape_exact": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "logical_shape_by_gold_operator": {
+          "all": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "any": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "not": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        },
+        "leaf_evidence_semantic_accuracy": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "개별 리프에 독립적으로 배정한 원문 위치·인용이 없다. 67개 조건은 조건식 전체의 단일 근거 필드와 연결돼 있다."
+        },
+        "gold_leaf_individual_citation_availability": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "fields_literal_quote_in_original_body": {
+          "numerator": 3,
+          "denominator": 12,
+          "rate": 0.25
+        },
+        "fields_exact_gold_quote_and_locator": {
+          "numerator": 0,
+          "denominator": 12,
+          "rate": 0.0
+        },
+        "unsupported_condition_fraction": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "자유 서술 30개에 동결 엔진별 표현 가능 여부를 독립 판정한 정답이 없다. 미해석 표시는 지원 불가 판정과 다르다."
+        },
+        "original_gold_unparsed_fraction": {
+          "numerator": 30,
+          "denominator": 67,
+          "rate": 0.4478
+        },
+        "typed_gold_rejected_by_native_validator": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "omission_among_validator_supported_typed_gold": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "all_supported_conditions_omission": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "확인된 정형 조건 이외 30개의 지원 가능성을 독립 주석하지 않아 전체 지원 조건의 분모가 확정되지 않았다."
+        },
+        "completeness_prediction_coverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "completeness_accuracy_all_notices": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "completeness_accuracy_among_returned": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "complete_true_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "complete_false_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "supplement_request_rate": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "supplement_acceptance_rate_per_submitted": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "보완 모델 제안을 제출한 군은 D뿐이다."
+        }
+      }
+    },
+    "team": {
+      "engine_revision": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+      "method": "rules",
+      "records_sha256_sorted_json_compact": "0a1bdb7a41c8e45d662045c4c1d1c9350d4c5a21910cf55dfd103191a52dae35",
+      "metrics": {
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "rate": 0.5571
+        },
+        "confirmed_eligible_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_among_gold_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_nonineligible": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_eligible": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "abstention": {
+          "numerator": 70,
+          "denominator": 70,
+          "rate": 1.0
+        },
+        "rule_return": {
+          "numerator": 7,
+          "denominator": 10,
+          "rate": 0.7
+        },
+        "leaf_precision_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "leaf_recall_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "exact_leaf_precision": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "exact_leaf_recall": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "original_omission": {
+          "numerator": 67,
+          "denominator": 67,
+          "rate": 1.0
+        },
+        "logical_shape_exact": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "logical_shape_by_gold_operator": {
+          "all": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "any": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "not": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        },
+        "leaf_evidence_semantic_accuracy": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "개별 리프에 독립적으로 배정한 원문 위치·인용이 없다. 67개 조건은 조건식 전체의 단일 근거 필드와 연결돼 있다."
+        },
+        "gold_leaf_individual_citation_availability": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "fields_literal_quote_in_original_body": {
+          "numerator": 3,
+          "denominator": 18,
+          "rate": 0.1667
+        },
+        "fields_exact_gold_quote_and_locator": {
+          "numerator": 0,
+          "denominator": 18,
+          "rate": 0.0
+        },
+        "unsupported_condition_fraction": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "자유 서술 30개에 동결 엔진별 표현 가능 여부를 독립 판정한 정답이 없다. 미해석 표시는 지원 불가 판정과 다르다."
+        },
+        "original_gold_unparsed_fraction": {
+          "numerator": 30,
+          "denominator": 67,
+          "rate": 0.4478
+        },
+        "typed_gold_rejected_by_native_validator": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "omission_among_validator_supported_typed_gold": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "all_supported_conditions_omission": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "확인된 정형 조건 이외 30개의 지원 가능성을 독립 주석하지 않아 전체 지원 조건의 분모가 확정되지 않았다."
+        },
+        "completeness_prediction_coverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "completeness_accuracy_all_notices": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "completeness_accuracy_among_returned": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "complete_true_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "complete_false_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "supplement_request_rate": {
+          "numerator": 6,
+          "denominator": 10,
+          "rate": 0.6
+        },
+        "supplement_acceptance_rate_per_submitted": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "보완 모델 제안을 제출한 군은 D뿐이다."
+        }
+      }
+    },
+    "candidate": {
+      "engine_revision": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+      "method": "rules",
+      "records_sha256_sorted_json_compact": "76638c5ea7d7e27beac030cf90188421900f22f8bb27d194bdb13edce6a5102b",
+      "metrics": {
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "rate": 0.5571
+        },
+        "confirmed_eligible_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_among_gold_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_nonineligible": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_eligible": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "abstention": {
+          "numerator": 70,
+          "denominator": 70,
+          "rate": 1.0
+        },
+        "rule_return": {
+          "numerator": 7,
+          "denominator": 10,
+          "rate": 0.7
+        },
+        "leaf_precision_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "leaf_recall_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "exact_leaf_precision": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "exact_leaf_recall": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "original_omission": {
+          "numerator": 67,
+          "denominator": 67,
+          "rate": 1.0
+        },
+        "logical_shape_exact": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "logical_shape_by_gold_operator": {
+          "all": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "any": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "not": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        },
+        "leaf_evidence_semantic_accuracy": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "개별 리프에 독립적으로 배정한 원문 위치·인용이 없다. 67개 조건은 조건식 전체의 단일 근거 필드와 연결돼 있다."
+        },
+        "gold_leaf_individual_citation_availability": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "fields_literal_quote_in_original_body": {
+          "numerator": 3,
+          "denominator": 18,
+          "rate": 0.1667
+        },
+        "fields_exact_gold_quote_and_locator": {
+          "numerator": 0,
+          "denominator": 18,
+          "rate": 0.0
+        },
+        "unsupported_condition_fraction": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "자유 서술 30개에 동결 엔진별 표현 가능 여부를 독립 판정한 정답이 없다. 미해석 표시는 지원 불가 판정과 다르다."
+        },
+        "original_gold_unparsed_fraction": {
+          "numerator": 30,
+          "denominator": 67,
+          "rate": 0.4478
+        },
+        "typed_gold_rejected_by_native_validator": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "omission_among_validator_supported_typed_gold": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "all_supported_conditions_omission": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "확인된 정형 조건 이외 30개의 지원 가능성을 독립 주석하지 않아 전체 지원 조건의 분모가 확정되지 않았다."
+        },
+        "completeness_prediction_coverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "completeness_accuracy_all_notices": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "completeness_accuracy_among_returned": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "complete_true_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "complete_false_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "supplement_request_rate": {
+          "numerator": 5,
+          "denominator": 10,
+          "rate": 0.5
+        },
+        "supplement_acceptance_rate_per_submitted": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "보완 모델 제안을 제출한 군은 D뿐이다."
+        }
+      }
+    },
+    "C-model": {
+      "engine_revision": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+      "method": "llm",
+      "records_sha256_sorted_json_compact": "d12b6248bed1464986b6a17ced792e927f7e8ec35e818542b13ee0cd13720e69",
+      "metrics": {
+        "decision_accuracy": {
+          "numerator": 60,
+          "denominator": 70,
+          "rate": 0.8571
+        },
+        "confirmed_eligible_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_among_gold_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_nonineligible": {
+          "numerator": 10,
+          "denominator": 39,
+          "rate": 0.2564
+        },
+        "false_ineligible_among_gold_eligible": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "abstention": {
+          "numerator": 29,
+          "denominator": 70,
+          "rate": 0.4143
+        },
+        "rule_return": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "leaf_precision_ignoring_operator_path": {
+          "numerator": 3,
+          "denominator": 110,
+          "rate": 0.0273
+        },
+        "leaf_recall_ignoring_operator_path": {
+          "numerator": 3,
+          "denominator": 67,
+          "rate": 0.0448
+        },
+        "exact_leaf_precision": {
+          "numerator": 3,
+          "denominator": 110,
+          "rate": 0.0273
+        },
+        "exact_leaf_recall": {
+          "numerator": 3,
+          "denominator": 67,
+          "rate": 0.0448
+        },
+        "original_omission": {
+          "numerator": 64,
+          "denominator": 67,
+          "rate": 0.9552
+        },
+        "logical_shape_exact": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "logical_shape_by_gold_operator": {
+          "all": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "any": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "not": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        },
+        "leaf_evidence_semantic_accuracy": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "개별 리프에 독립적으로 배정한 원문 위치·인용이 없다. 67개 조건은 조건식 전체의 단일 근거 필드와 연결돼 있다."
+        },
+        "gold_leaf_individual_citation_availability": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "fields_literal_quote_in_original_body": {
+          "numerator": 28,
+          "denominator": 28,
+          "rate": 1.0
+        },
+        "fields_exact_gold_quote_and_locator": {
+          "numerator": 19,
+          "denominator": 28,
+          "rate": 0.6786
+        },
+        "unsupported_condition_fraction": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "자유 서술 30개에 동결 엔진별 표현 가능 여부를 독립 판정한 정답이 없다. 미해석 표시는 지원 불가 판정과 다르다."
+        },
+        "original_gold_unparsed_fraction": {
+          "numerator": 30,
+          "denominator": 67,
+          "rate": 0.4478
+        },
+        "typed_gold_rejected_by_native_validator": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "omission_among_validator_supported_typed_gold": {
+          "numerator": 34,
+          "denominator": 37,
+          "rate": 0.9189
+        },
+        "all_supported_conditions_omission": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "확인된 정형 조건 이외 30개의 지원 가능성을 독립 주석하지 않아 전체 지원 조건의 분모가 확정되지 않았다."
+        },
+        "completeness_prediction_coverage": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "completeness_accuracy_all_notices": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "이 군의 프롬프트는 완전성 출력을 요구하지 않았고 공고별 예측이 없다."
+        },
+        "completeness_accuracy_among_returned": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "complete_true_recall": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "완전성 미출력"
+        },
+        "complete_false_recall": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "완전성 미출력"
+        },
+        "supplement_request_rate": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "일반 모델 직접 답변군으로 보완 요청 단계가 없다."
+        },
+        "supplement_acceptance_rate_per_submitted": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "보완 모델 제안을 제출한 군은 D뿐이다."
+        }
+      }
+    },
+    "D-model": {
+      "engine_revision": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+      "method": "hybrid",
+      "records_sha256_sorted_json_compact": "f64c9c0544a51f399c32f37e3fb89ce8772c6d3a3f58a942968c2a0865e5b38f",
+      "metrics": {
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "rate": 0.5571
+        },
+        "confirmed_eligible_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "false_eligible_among_gold_noneligible": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_nonineligible": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "false_ineligible_among_gold_eligible": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "abstention": {
+          "numerator": 70,
+          "denominator": 70,
+          "rate": 1.0
+        },
+        "rule_return": {
+          "numerator": 7,
+          "denominator": 10,
+          "rate": 0.7
+        },
+        "leaf_precision_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "leaf_recall_ignoring_operator_path": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "exact_leaf_precision": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "exact_leaf_recall": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "original_omission": {
+          "numerator": 67,
+          "denominator": 67,
+          "rate": 1.0
+        },
+        "logical_shape_exact": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "logical_shape_by_gold_operator": {
+          "all": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "any": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "not": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        },
+        "leaf_evidence_semantic_accuracy": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "개별 리프에 독립적으로 배정한 원문 위치·인용이 없다. 67개 조건은 조건식 전체의 단일 근거 필드와 연결돼 있다."
+        },
+        "gold_leaf_individual_citation_availability": {
+          "numerator": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "fields_literal_quote_in_original_body": {
+          "numerator": 3,
+          "denominator": 18,
+          "rate": 0.1667
+        },
+        "fields_exact_gold_quote_and_locator": {
+          "numerator": 0,
+          "denominator": 18,
+          "rate": 0.0
+        },
+        "unsupported_condition_fraction": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "자유 서술 30개에 동결 엔진별 표현 가능 여부를 독립 판정한 정답이 없다. 미해석 표시는 지원 불가 판정과 다르다."
+        },
+        "original_gold_unparsed_fraction": {
+          "numerator": 30,
+          "denominator": 67,
+          "rate": 0.4478
+        },
+        "typed_gold_rejected_by_native_validator": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "omission_among_validator_supported_typed_gold": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "all_supported_conditions_omission": {
+          "numerator": null,
+          "denominator": null,
+          "rate": null,
+          "reason": "확인된 정형 조건 이외 30개의 지원 가능성을 독립 주석하지 않아 전체 지원 조건의 분모가 확정되지 않았다."
+        },
+        "completeness_prediction_coverage": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "completeness_accuracy_all_notices": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "completeness_accuracy_among_returned": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1
+        },
+        "complete_true_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "complete_false_recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "supplement_request_rate": {
+          "numerator": 5,
+          "denominator": 10,
+          "rate": 0.5
+        },
+        "supplement_acceptance_rate_per_submitted": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "supplement_decisions_improved": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "supplement_decisions_regressed": {
+          "numerator": 0,
+          "denominator": 70,
+          "rate": 0.0
+        },
+        "supplement_decisions_unchanged": {
+          "numerator": 70,
+          "denominator": 70,
+          "rate": 1.0
+        },
+        "supplement_acceptance_rate_per_requested": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "model_batches": 1
+      }
+    }
+  },
+  "cases": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "[장학금 접수] 2026-2학기 국가근로장학생 3차 선발 안내",
+      "notice_type": "국가근로 3차",
+      "interpretation_issue_ko": "배정표·선발기준 첨부 명시",
+      "official_url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+      "input_case_id": "dev-chosun-national-work-2026-2-3rd",
+      "source_body_sha256_utf8": "b5348e31b23465d8ad2a4c1966390040d3f9087ea1fd618e7246a5802262485d",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-11-04T06:00:00+00:00",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 6,
+      "legacy_unparsed_gold": 2,
+      "candidate_route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "candidate_route_ko": "문서 목록·범위 재검토",
+      "candidate_scope_state": "SCOPE_UNCLEAR",
+      "candidate_reasons": [
+        "LIST_STRUCTURE_UNRESOLVED",
+        "PROGRAM_SCOPE_UNCLEAR",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": null,
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [
+            "highinc_y4"
+          ],
+          "returned_leaves": 13,
+          "matching_leaves": 1,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "★ 2026학년도 2학기 하나금융나눔재단 하나장학생 추천자 선발 공고(~9.23수 15시)",
+      "notice_type": "재단 장학생 교내 추천",
+      "interpretation_issue_ko": "납작해진 표의 성적 예외와 국적",
+      "official_url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+      "input_case_id": "dev-ssu-hana-recommend-2026-2",
+      "source_body_sha256_utf8": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": false,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-09-23T06:00:00+00:00",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 8,
+      "legacy_unparsed_gold": 4,
+      "candidate_route": "SEMANTIC_REVIEW_REQUIRED",
+      "candidate_route_ko": "조건의 의미 확인 필요",
+      "candidate_scope_state": "PARTIAL",
+      "candidate_reasons": [
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": "NEEDS_VERIFICATION",
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [
+            "grad_m1"
+          ],
+          "returned_leaves": 11,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-seoultech-woogang-2026": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "[우강장학재단] 2026년도 우강장학재단 장학생 추천대상자 선발 안내(장학복지팀 자체 선발 후 추천)(선발 및 지급완료)",
+      "notice_type": "재단 장학생 교내 추천",
+      "interpretation_issue_ko": "신편입생 환산·우선순위와 복수 근거",
+      "official_url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=1&nowpage=144&bnum=5233&bidx=889704&cate=0&profboardidx=",
+      "input_case_id": "dev-seoultech-woogang-2026",
+      "source_body_sha256_utf8": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-05-12",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 7,
+      "legacy_unparsed_gold": 3,
+      "candidate_route": "EXTERNAL_EVIDENCE_REQUIRED",
+      "candidate_route_ko": "추가 원문 근거 필요",
+      "candidate_scope_state": "PARTIAL",
+      "candidate_reasons": [
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": null,
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [
+            "midinc_y2"
+          ],
+          "returned_leaves": 8,
+          "matching_leaves": 1,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "2026년도 국가우수장학금(이공계) 일시지원 유형 선발 안내",
+      "notice_type": "국가우수 이공계 일시지원",
+      "interpretation_issue_ko": "학과 범위와 재입학 예외",
+      "official_url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+      "input_case_id": "dev-hallym-national-excellence-stem-2026",
+      "source_body_sha256_utf8": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-11-23",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 7,
+      "legacy_unparsed_gold": 3,
+      "candidate_route": "SEMANTIC_REVIEW_REQUIRED",
+      "candidate_route_ko": "조건의 의미 확인 필요",
+      "candidate_scope_state": "EXCEPTION_UNRESOLVED",
+      "candidate_reasons": [
+        "EXCEPTION_UNRESOLVED",
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": "REVIEW_REQUIRED",
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 2,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 2,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 2,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 2,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 2,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 2,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 2,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 2,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [
+            "lowinc_y3"
+          ],
+          "returned_leaves": 13,
+          "matching_leaves": 1,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 2,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 2,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "2026년도 제 7기 경원장학재단 장학생 선발 안내",
+      "notice_type": "외부 재단 선발",
+      "interpretation_issue_ko": "기타 사항의 첨부 참조와 불완전한 제외 목록",
+      "official_url": "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRjk0Mzg5NyUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+      "input_case_id": "dev-yonsei-gyeongwon-7th-2026",
+      "source_body_sha256_utf8": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-09-30",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": false,
+      "count_gold_leaves": 4,
+      "legacy_unparsed_gold": 2,
+      "candidate_route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "candidate_route_ko": "문서 목록·범위 재검토",
+      "candidate_scope_state": "EXCEPTION_UNRESOLVED",
+      "candidate_reasons": [
+        "EXCEPTION_UNRESOLVED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "RULE_SCOPE_UNCONFIRMED",
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": null,
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [
+            "lowinc_y3",
+            "leave_y3"
+          ],
+          "returned_leaves": 7,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "[외부장학] 2026년도 KC미래장학재단 제9기 장학생 선발 안내",
+      "notice_type": "외부 재단 선발",
+      "interpretation_issue_ko": "세부 전공·학교 추천·중복 수혜",
+      "official_url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+      "input_case_id": "dev-hanyang-kc-future-9th-2026",
+      "source_body_sha256_utf8": "d10f9d6de494e696b64c8857419e62cb55ef4835bab34fc31f357425726c8258",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2025-12-29T03:00:00+00:00",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 6,
+      "legacy_unparsed_gold": 2,
+      "candidate_route": "SEMANTIC_REVIEW_REQUIRED",
+      "candidate_route_ko": "조건의 의미 확인 필요",
+      "candidate_scope_state": "SCOPE_UNCLEAR",
+      "candidate_reasons": [
+        "PROGRAM_SCOPE_UNCLEAR",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": "NEEDS_VERIFICATION",
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [
+            "lowinc_y3"
+          ],
+          "returned_leaves": 10,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "2026-2학기 국가근로장학생 3차 모집공고",
+      "notice_type": "국가근로 3차",
+      "interpretation_issue_ko": "근로 선발 이력·우선순위와 점수 체계",
+      "official_url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+      "input_case_id": "dev-msu-national-work-2026-2-3rd",
+      "source_body_sha256_utf8": "1971a0197aee09f9cc2b7b1fe733867c5277532ef015ba70e2c5fb9abdfbc80c",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-10-02",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 7,
+      "legacy_unparsed_gold": 5,
+      "candidate_route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "candidate_route_ko": "문서 목록·범위 재검토",
+      "candidate_scope_state": "EXCEPTION_UNRESOLVED",
+      "candidate_reasons": [
+        "EXCEPTION_UNRESOLVED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "PROGRAM_SCOPE_UNCLEAR",
+        "RULE_SCOPE_UNCONFIRMED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": null,
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [
+            "highinc_y4"
+          ],
+          "returned_leaves": 9,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 6,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-inha-hana-2026-corrected": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "[학부-교외장학] 2026년 하나장학생 선발 공고(수정)",
+      "notice_type": "외부 재단 수정 공고",
+      "interpretation_issue_ko": "수정본·성적 예외·장학금 용도",
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+      "input_case_id": "dev-inha-hana-2026-corrected",
+      "source_body_sha256_utf8": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": true,
+      "historical_deadline": "2026-09-23T08:00:00+00:00",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 8,
+      "legacy_unparsed_gold": 3,
+      "candidate_route": "DOCUMENT_STRUCTURE_REQUIRED",
+      "candidate_route_ko": "문서 목록·범위 재검토",
+      "candidate_scope_state": "PARTIAL",
+      "candidate_reasons": [
+        "LIST_STRUCTURE_UNRESOLVED",
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": null,
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 5,
+          "false_ineligible_profiles": [
+            "midinc_y2",
+            "highinc_y4"
+          ],
+          "returned_leaves": 11,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 4,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-inu-insong-2026": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "2026학년도 인송문화재단 장학생 신청 안내",
+      "notice_type": "외부 재단 장학 신청",
+      "interpretation_issue_ko": "선택 가능한 성적 기준·잔여 학기",
+      "official_url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+      "input_case_id": "dev-inu-insong-2026",
+      "source_body_sha256_utf8": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-10-02T02:00:00+00:00",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 8,
+      "legacy_unparsed_gold": 3,
+      "candidate_route": "SEMANTIC_REVIEW_REQUIRED",
+      "candidate_route_ko": "조건의 의미 확인 필요",
+      "candidate_scope_state": "EXCEPTION_UNRESOLVED",
+      "candidate_reasons": [
+        "EXCEPTION_UNRESOLVED",
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": "REVIEW_REQUIRED",
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 7,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 15,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    },
+    "dev-cnu-geo-insong-2026": {
+      "origin": "team_development_official_notice_text_capture",
+      "title": "2026학년도 인송문화재단 장학생 선발",
+      "notice_type": "학과 게시 외부 재단 장학",
+      "interpretation_issue_ko": "학과 게시 범위·성적 기준·추천",
+      "official_url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+      "input_case_id": "dev-cnu-geo-insong-2026",
+      "source_body_sha256_utf8": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+      "record_maturity": "captured_plaintext_only",
+      "capture_timestamp": null,
+      "content_type": "text/plain",
+      "included_attachment_count": 0,
+      "attachment_or_appendix_mentioned": true,
+      "title_indicates_correction": false,
+      "historical_deadline": "2026-10-27T02:00:00+00:00",
+      "expired_on_reporting_date": true,
+      "gold_requirements_complete": true,
+      "count_gold_leaves": 6,
+      "legacy_unparsed_gold": 3,
+      "candidate_route": "SEMANTIC_REVIEW_REQUIRED",
+      "candidate_route_ko": "조건의 의미 확인 필요",
+      "candidate_scope_state": "PARTIAL",
+      "candidate_reasons": [
+        "RULE_UNPARSED",
+        "SOURCE_INCOMPLETE"
+      ],
+      "proposal_review": "REVIEW_REQUIRED",
+      "by_arm": {
+        "v033": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "original_main": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 0,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "team": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "candidate": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        },
+        "C-model": {
+          "correct_decisions_of_seven": 7,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 13,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": null
+        },
+        "D-model": {
+          "correct_decisions_of_seven": 3,
+          "false_ineligible_profiles": [],
+          "returned_leaves": 1,
+          "matching_leaves": 0,
+          "logical_shape_exact": false,
+          "complete_prediction": false
+        }
+      }
+    }
+  }
+}
