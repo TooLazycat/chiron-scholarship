@@ -13,6 +13,7 @@ from .notice_semantics import condition_rule, conjunction, structured_evidence
 METHOD = "detail-partial-section"
 PREFIX = "section_clause_"
 SCOPE = "section_qualification_scope"
+_SCOPE_VERSION = 2
 _HEADING = re.compile(
     r"(?P<common>공통\s*)?(?:(?:지원|신청|선발|추천)\s*(?:자격|요건|대상)|자격\s*요건)"
     r"(?:\s*요건)?\s*[:：]?\s*(?P<all>[※(]?\s*(?:다음|아래)(?:의)?\s*(?:자격|조건|요건)"
@@ -24,7 +25,7 @@ _END = re.compile(
 )
 _WIDENING = re.compile(
     r"예외|다만|(?:^|\s)단\s*[,，:]|미적용|면제|완화|대체|갈음|특례|불문|상관없|관계없이|"
-    r"무관|별도\s*(?:심사|기준)|인정|지원\s*가능|신청\s*가능|지원할\s*수|신청할\s*수|"
+    r"무관|별도\s*(?:심사|기준)|인정(?!보)|지원\s*가능|신청\s*가능|지원할\s*수|신청할\s*수|"
     r"가능(?:함|하다|합니다)|포함(?:된다|함|한다)|미충족|충족하지\s*않|해당하지\s*않아도|"
     r"한하여|유예|그럼에도|불구하고|또는|혹은|이거나|중\s*(?:어느|하나|택)|대신|"
     r"않아도|없어도|부족해도|미달해도|여부와|무방|허용|상당하는|동등한|이외에도|가운데|무관하게|"
@@ -41,6 +42,28 @@ _FORM_ONLY = re.compile(
     r"(?:[가-힣0-9 ·]{0,28}(?:추천서|원서|계획서|신청서|동의서)\s*\d*부?\s*[【(\[]\s*"
     r"붙임\s*\d+\s*(?:참고)?\s*[】)\]](?:\s*참고|\s*※\s*인적사항만\s*작성\s*후\s*제출)?"
     r"|[가-힣 ]{1,20}(?:제출|작성)\s*양식\s*[(:：]\s*붙임\s*\d+\)?)"
+)
+# An unmarked sentence can amend a preceding section just as a footnote can.
+_QUALIFICATION_SUBJECT = re.compile(
+    r"요건|자격(?!상실)|학점|학업\s*성적|평점|백분위|지원\s*구간|지원\s*기준|"
+    r"심사\s*(?:생략|제외)|특별\s*추천|재량|적용받|위\s*(?:조건|기준)|상기\s*(?:조건|기준)"
+)
+_DOCUMENT_NOTE = re.compile(
+    r"(?:(?:원본|사본)\s*)?(?:서류|신청서|증명서)(?:를|을)?\s*"
+    r"(?:제출|첨부)(?:하세요|해\s*주세요|하시기\s*바랍니다)?[.]?|"
+    r"(?:성적|재학|졸업)\s*증명서\s*(?:\d+\s*부|\(제출\s*생략\s*가능\))?|"
+    r"학자금\s*지원구간\s*통지서\s*(?:\d+\s*부)?\s*(?:[※(]\s*"
+    r"(?:한국장학재단\s*)?20\d{2}\s*(?:학년도|년|-)?\s*[12]\s*학기\s*(?:자료\s*)?기준\s*\)?)?"
+)
+# A quota note may rank already-nominated candidates if nominations exceed
+# the stated cap. Bind both the trigger and the ranking action to that scope.
+_QUOTA_RANKING_NOTE = re.compile(
+    r"(?:\([가-힣→ ]+\)\s*)?(?:추천|선발)\s*인원\s*[:：]\s*\d+\s*명\s*"
+    r"(?:\([가-힣]+별\s*\d+\s*명\s*추천\s*가능\))?\s*※\s*"
+    r"(?:추천|선발)\s*인원이\s*\d+\s*명을\s*초과할\s*(?:시|경우),?\s*"
+    r"(?:[가-힣]{1,8}\s*)?(?:자체\s*)?선발\s*기준\("
+    r"(?:(?:(?:직전\s*학기|누적|총)\s*)?(?:평점평균|취득학점|백분위)(?:,\s*|\s*등)?\s*)+"
+    r"\)에\s*따라\s*선발"
 )
 _UNKNOWN = "unparsed"
 
@@ -278,10 +301,21 @@ def _necessary_scope(doc, head, blocks, explicit):
         ):
             return False
         if _EXTERNAL.search(t):
-            if not _FORM_ONLY.fullmatch(t):
+            if (
+                not _FORM_ONLY.fullmatch(t)
+                or _QUALIFICATION_SUBJECT.search(t)
+                or _WIDENING.search(t)
+            ):
                 return False
             previous = t
             continue
+        if (
+            block != head
+            and block not in blocks
+            and (block.kind == "footnote" or "※" in t or _QUALIFICATION_SUBJECT.search(t))
+            and not (_DOCUMENT_NOTE.fullmatch(t) or _QUOTA_RANKING_NOTE.fullmatch(t))
+        ):
+            return False
         award_exception = (
             block in blocks
             and _AWARD_NOTE.fullmatch(t)
@@ -405,6 +439,7 @@ def capture_section(record, doc):
         signed.append([key, row.value, row.locator, row.quote, row.status])
     value = json_text(
         [
+            _SCOPE_VERSION,
             doc.notice_id,
             digest(json_text(signed)),
             digest(json_text(combined)),
@@ -461,6 +496,7 @@ def section_proof(opportunity):
     rule = structured_evidence(primary)
     expected = json_text(
         [
+            _SCOPE_VERSION,
             notice_id,
             digest(json_text(signed)),
             digest(json_text(rule)),

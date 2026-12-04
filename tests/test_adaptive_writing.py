@@ -91,6 +91,21 @@ class AdaptiveWriting(unittest.TestCase):
         self.assertNotIn("private-internal-id", str(payload))
         self.assertNotIn("private-position", str(payload))
 
+    def test_request_describes_edits_that_can_be_sent_for_review(self):
+        payload = writing_request(self.app, "x", kinds=["cover_letter"], confirmed=True)
+        schema = payload["edit_item_schema"]
+        self.assertEqual(set(schema["properties"]), {"id", "text"})
+        self.assertEqual(set(schema["required"]), {"id", "text"})
+        self.assertFalse(schema["additionalProperties"])
+        template = payload["proposal_template"]
+        self.assertEqual(template["edits"], [])
+        phrase = payload["tasks"][0]["phrases"][0]
+        edit = {key: phrase[key] for key in schema["required"]}
+        edit["text"] = "12건을 검토하였습니다."
+        result = review_writing(self.app, "x", template | {"edits": [edit]})
+        self.assertEqual(result["edits"][0]["disposition"], "verified")
+        self.assertFalse(result["applied"])
+
     def test_mixed_batch_never_commits_and_unknown_scope_is_rejected(self):
         proposal = self.proposal | {
             "edits": [

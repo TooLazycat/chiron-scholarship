@@ -18,7 +18,7 @@ def visible(name, scope):
 def register(chiron, token, tool, read_only, local_write):
     from pydantic import Field
 
-    from ..adaptive_writing import review_writing, writing_request
+    from ..adaptive_writing import EDIT_ITEM_SCHEMA, review_writing, writing_request
     from ..application_workflow import prepare_application
 
     @tool(local_write, local_only=True)
@@ -57,7 +57,8 @@ def register(chiron, token, tool, read_only, local_write):
         question_ids: Annotated[list[str], Field(max_length=100)] | None = None,
     ) -> dict[str, Any]:
         """사용자가 현재 AI 세션에 해당 문서 구절을 공유하도록 승인했을 때만 요청합니다.
-        설치된 윤문 스킬 이름을 전달하고 종류별 지침과 구절로 제안을 작성합니다. 빈 스킬 목록은 수동 인계입니다."""
+        설치된 윤문 스킬 이름을 전달합니다. 빈 목록이면 수동으로 인계합니다.
+        응답의 proposal_template을 복사하고 edits에 바꿀 구절의 id와 전체 수정문 text를 넣습니다."""
         return writing_request(
             LocalApplicationSession(chiron, token, writing=True),
             key,
@@ -70,8 +71,24 @@ def register(chiron, token, tool, read_only, local_write):
     @tool(read_only, local_only=True)
     def review_application_writing(
         key: Annotated[str, Field(min_length=1, max_length=96)],
-        proposal: dict[str, Any],
+        proposal: Annotated[
+            dict[str, Any],
+            Field(
+                description="request_application_writing이 반환한 proposal_template에서 edits만 채운 제안",
+                json_schema_extra={
+                    "properties": {
+                        "schema": {"type": "string"},
+                        "base_sha256": {"type": "string"},
+                        "scope": {"type": "object"},
+                        "edits": {"type": "array", "items": EDIT_ITEM_SCHEMA, "maxItems": 500},
+                    },
+                    "required": ["schema", "base_sha256", "scope", "edits"],
+                    "additionalProperties": False,
+                },
+            ),
+        ],
     ) -> dict[str, Any]:
         """현재 지원서의 승인된 구절에 대한 윤문 제안을 반환 전 검증합니다.
+        proposal_template의 schema, base_sha256, scope를 유지하고 edits에는 구절의 id와 전체 수정문 text만 넣습니다.
         수치 변경, 의미 재확인과 검증된 수정을 구분합니다. 기존 제출 파일을 수정하지 않습니다."""
         return review_writing(LocalApplicationSession(chiron, token, writing=True), key, proposal)

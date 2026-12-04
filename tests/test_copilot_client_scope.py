@@ -82,6 +82,13 @@ class CopilotAccessTests(WorkspaceTest):
                 await personal.call_tool("request_application_writing", {})
             set_client_access(self.memory, self.owner, "client", "writing")
             self.assertEqual(await names(personal), set(SCOPES))
+            catalog = {tool.name: tool for tool in await personal.list_tools()}
+            review = catalog["review_application_writing"]
+            proposal = review.inputSchema["properties"]["proposal"]
+            self.assertEqual(set(proposal["required"]), {"schema", "base_sha256", "scope", "edits"})
+            item = proposal["properties"]["edits"]["items"]
+            self.assertEqual(set(item["required"]), {"id", "text"})
+            self.assertFalse(item["additionalProperties"])
             with self.assertRaisesRegex(ToolError, "INVALID_TOOL_ARGUMENTS"):
                 await personal.call_tool("prepare_application_packet", {"template": "from-host"})
             with self.assertRaisesRegex(ToolError, "WRITING_CONSENT"):

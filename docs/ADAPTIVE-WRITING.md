@@ -22,7 +22,7 @@ chiron-core copilot review-writing my-job proposal.json --apply-verified --confi
 chiron-core copilot verify my-job
 ```
 
-제안은 인계 파일의 `proposal_template`에 있는 스키마, 지문과 범위를 그대로 사용한다. 바꿀 구절만 `edits`에 `id`와 전체 수정문 `text`로 담는다. 그대로 둘 문장은 생략할 수 있다. 검토 결과에는 원문과 제안 문구, 판정 이유가 함께 나온다.
+제안은 인계 파일의 `proposal_template`에 있는 스키마, 지문과 범위를 그대로 사용한다. 바꿀 구절만 `edits`에 `id`와 전체 수정문 `text`로 담는다. 클라이언트는 도구 목록과 인계 응답 양쪽에서 이 두 필드의 형식을 읽을 수 있다. 그대로 둘 문장은 생략할 수 있다. 검토 결과에는 원문과 제안 문구, 판정 이유가 함께 나온다.
 
 | 결과 | 다음 처리 |
 |---|---|

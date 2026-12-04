@@ -1,7 +1,9 @@
+import json
 from copy import deepcopy
 from dataclasses import replace
 
 from chiron.collectors.extraction import extract_detail
+from chiron.core import json_text
 from chiron.matching import eligibility
 from chiron.notice_semantics import condition_rule
 from chiron.section_requirements import METHOD, PREFIX
@@ -75,6 +77,7 @@ class PartialSections(WorkspaceTest):
     def test_inconsistent_receipts_versions_and_conflicts_cannot_exclude(self):
         stored = opportunity(capture())
         self.assertEqual(stored["evidence"]["required_rule"]["method"], METHOD)
+        old_scope = json.loads(stored["evidence"]["section_qualification_scope"]["value"])[1:]
         for field, key, value in [
             ("section_clause_0", "value", '{"kind":"enrollment","value":"leave"}'),
             ("section_clause_0", "quote", "직전 학기 30학점 이상"),
@@ -82,6 +85,7 @@ class PartialSections(WorkspaceTest):
             ("title", "content_sha256", "b" * 64),
             ("section_clause_0", "status", "CONFLICT"),
             ("section_qualification_scope", "value", "[]"),
+            ("section_qualification_scope", "value", json_text(old_scope)),
         ]:
             o = deepcopy(stored)
             o["evidence"][field][key] = value
@@ -92,6 +96,29 @@ class PartialSections(WorkspaceTest):
         o["id"] = stored["id"]
         o["evidence"]["eligibility"] = {**o["evidence"]["title"], "status": "CONFLICT"}
         self.assertEqual(eligibility(o, LOW)["decision"], "CONFLICTING_EVIDENCE")
+
+    def test_notes_outside_section_need_an_independent_procedural_scope(self):
+        for note in (
+            "※ 특별 추천자는 학점 요건을 적용받지 않습니다.",
+            "대학의 특별추천을 받은 학생은 위 학점 요건 심사를 생략합니다.",
+            "※ 상황에 따라 달리 결정합니다.",
+            "신청서 1부 ※ 선발위원회는 위의 지원 요건을 조정할 수 있습니다.",
+            "※ 학점 기준 완화 신청서 1부【붙임 1】",
+            "성적증명서(학점 미달자도 특별 심사)",
+        ):
+            with self.subTest(note=note):
+                result = eligibility(opportunity(capture(BASE + "\n" + note)), LOW)
+                self.assertEqual(result["decision"], "NEEDS_VERIFICATION")
+        for note in (
+            "※ 원본 서류를 제출하세요.",
+            "성적증명서(제출 생략 가능)",
+            "학자금 지원구간 통지서 1부 ※ 2026학년도 2학기 자료 기준",
+            "지원 신청서 1부【붙임 1】",
+        ):
+            with self.subTest(note=note):
+                result = eligibility(opportunity(capture(BASE + "\n" + note)), LOW)
+                self.assertEqual(result["decision"], "INELIGIBLE")
+                self.assertEqual(result["evidence"]["quote"], "가. " + CREDIT)
 
     def test_refresh_replaces_complete_clause_set_in_sqlite(self):
         first = capture()
