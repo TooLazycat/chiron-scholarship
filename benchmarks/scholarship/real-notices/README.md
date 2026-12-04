@@ -22,6 +22,7 @@
 | `rule_metrics.py`, `test_rule_metrics.py` | 조건식을 조건 단위로 채점하는 보조 지표 4개(아래)와 그 검사 |
 | `development.rules-baseline.rule-metrics.json` | 규칙 엔진 단독의 보조 지표 4개 기준값(공고별 내역 포함) |
 | `extraction-prompt.ko.md` | B 프롬프트 |
+| `CONVENTIONS-v2.md` | 정답 작성 규약 v2(새 세트부터 적용)와 '지원 가능' 재현율 세트 설계 |
 
 다시 만들기: `python benchmarks/scholarship/real-notices/src/build.py --partition development --out-dir <새 폴더> --engine-root .`
 
