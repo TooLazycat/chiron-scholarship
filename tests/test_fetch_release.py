@@ -16,10 +16,8 @@ class ReleaseAcquisitionTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.destination = self.root / "received"
-        self.tag = (
-            "v"
-            + fetch.tomllib.loads((fetch.ROOT / "pyproject.toml").read_text())["project"]["version"]
-        )
+        sources = json.loads((fetch.ROOT / "docs/verification-sources.json").read_bytes())
+        self.tag = sources["release_target"]
         self.name = f"project-chiron-{self.tag}.zip"
         self.commit = "a" * 40
         wheel = "dist/project_chiron-1-py3-none-any.whl"

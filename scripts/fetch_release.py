@@ -143,9 +143,10 @@ def select(release, tag, filename, expected_sha):
 
 
 def fetch(directory, expected_sha=None, *, tag=None):
-    version = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     if tag is None:
-        tag = f"v{version}"
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))
+        version = project["project"]["version"]
+        tag = project["tool"]["chiron"]["published-tag"] if ".dev" in version else f"v{version}"
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?", tag):
         raise ValueError("Expected an exact CHIRON release tag such as v0.3.1")
     filename = f"project-chiron-{tag}.zip"

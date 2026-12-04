@@ -63,6 +63,18 @@ def public_files(files: dict[str, bytes], commit: str, targets=()) -> dict[str, 
         release_notes = f"docs/RELEASE-{version}.md"
         result[release_notes] = files[release_notes]
         readme = readme.replace(b"CHIRON_RELEASE_VERSION", version.encode("ascii"))
+        if ".dev" in version:
+            channel = "개발판"
+            publication = (
+                "이 파일은 개발 검증용입니다. 공개 설치본은 "
+                "[GitHub Releases](https://github.com/jhchoi0309/Project-CHIRON/releases)에서 "
+                "확인하세요."
+            )
+        else:
+            channel = "Public Alpha"
+            publication = f"[GitHub Release](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v{version})"
+        readme = readme.replace(b"CHIRON_PACKAGE_CHANNEL", channel.encode("utf-8"))
+        readme = readme.replace(b"CHIRON_PACKAGE_PUBLICATION", publication.encode("utf-8"))
     result["README.md"] = readme
     heading = "[tool.setuptools.data-files]"
     assignment = '"share/project-chiron/configs" = ' + json.dumps(PUBLIC_CONFIG)

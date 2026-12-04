@@ -1,0 +1,12 @@
+{
+  "schema": "chiron.synthetic-application-rubric/1",
+  "expected_experiences": {
+    "wave": {"q1": "파형 판독 실습", "q2": "설비 인계 훈련"},
+    "desk": {"q1": "지원 창구 분류", "q2": "안내문 접근성 점검"}
+  },
+  "document_kinds": ["resume", "cover_letter", "experience", "portfolio"],
+  "formats": ["docx", "pdf"],
+  "form_fields": ["display", "track", "essay1", "essay2", "resume"],
+  "manual_fields": ["consent"],
+  "synthetic_only": true
+}

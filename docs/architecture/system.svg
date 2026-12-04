@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1130" viewBox="0 0 1320 1130" role="img" aria-labelledby="title desc">
-  <title id="title">PROJECT CHIRON v0.3.3 개발 아키텍처</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1290" viewBox="0 0 1320 1290" role="img" aria-labelledby="title desc">
+  <title id="title">PROJECT CHIRON v0.4.0 개발 아키텍처</title>
   <desc id="desc">공개 공고는 공식 사이트와 기존 MCP에서 수집해 근거와 함께 저장한다. AI 클라이언트와 REST는 하나의 Core를 사용한다. 장학금 판정과 지원서 준비는 권한을 확인한 뒤 사용자 메모리를 읽는다. 독립 평가는 별도 환경에서 수행한다.</desc>
   <defs>
     <marker id="tip" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#435e71"/></marker>
@@ -18,10 +18,10 @@
     .private rect {fill:#fff8e7;stroke:#a9802d;stroke-width:1.5}
     .evaluation rect {fill:white;stroke:#8c88a3;stroke-width:1.5}
   </style>
-  <rect width="1320" height="1130" fill="#fff"/>
-  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.3.3  /  DEVELOPMENT</text>
-  <text x="38" y="86" class="heading">공고와 개인 기록이 만나는 곳</text>
-  <text x="40" y="119" class="subtitle">공식 원문에서 지원 자격을 읽고, 사용자가 확인한 사실과 대조하는 과정</text>
+  <rect width="1320" height="1290" fill="#fff"/>
+  <text x="40" y="35" class="cap">PROJECT CHIRON   /   v0.4.0  /  DEVELOPMENT</text>
+  <text x="38" y="86" class="heading">공고에서 기업별 지원 자료까지</text>
+  <text x="40" y="119" class="subtitle">공고의 요구 조건, 사용자가 확인한 사실, 지원 직전의 검토가 만나는 경로</text>
   <rect x="38" y="144" width="425" height="612" rx="14" fill="#edf5f2" stroke="#c0d7cf"/>
   <text x="60" y="178" class="zone" data-zone-name="collection">공개 출처와 공고 저장소</text>
   <rect x="483" y="144" width="799" height="612" rx="14" fill="#f0f4f8" stroke="#c5d4e0"/>
@@ -131,7 +131,29 @@
     <text x="906" y="909" class="body">근거, 재현율, 오판, 유보를 분리</text>
   </g>
   <text data-note="true" x="65" y="968" class="body">공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.</text>
-  <text data-note="true" x="40" y="1029" class="zone">검증 범위와 다음 단계</text>
-  <text data-note="true" x="40" y="1065" class="body">0.3.3 개발판  |  군산대 번호형 목록은 재생에서 검증했다. 학과 홈페이지 메뉴에서 시작한 자동 등록은 다음 쪽에서 중단됐다.</text>
-  <text data-note="true" x="40" y="1094" class="body">남은 검증  |  Windows와 Linux 설치, 수집기 직접 HTTPS, 주최 측 빌더 호출, 팀원 보관 독립 장학금 20건.</text>
+  <rect x="38" y="1004" width="1244" height="194" rx="14" fill="#faf6ed" stroke="#deceac"/>
+  <text x="60" y="1038" class="zone" data-zone-name="copilot">v0.4.0 개발판의 로컬 지원 절차</text>
+  <path class="wire" data-from="master" data-to="documents" data-label="현행 판본에서 확인한 사실" d="M415 1105 H471"/>
+  <path class="wire" data-from="documents" data-to="handback" data-label="검증된 파일과 항목" d="M826 1105 H882"/>
+  <g id="master" data-zone="copilot" class="private">
+    <rect x="62" y="1058" width="353" height="94" rx="8"/>
+    <text x="78" y="1086" class="n">포트폴리오와 공고</text>
+    <text x="78" y="1112" class="body">원본 버전, 인용 위치, 사용자 확인</text>
+    <text x="78" y="1136" class="body">업무, 필수 및 우대 조건, 문항</text>
+  </g>
+  <g id="documents" data-zone="copilot" class="private">
+    <rect x="471" y="1058" width="355" height="94" rx="8"/>
+    <text x="487" y="1086" class="n">직무별 지원 서류</text>
+    <text x="487" y="1112" class="body">문항별 경험 배정, 파일 생성</text>
+    <text x="487" y="1136" class="body">주장, 분량, 근거와 정정 대조</text>
+  </g>
+  <g id="handback" data-zone="copilot" class="private">
+    <rect x="882" y="1058" width="368" height="94" rx="8"/>
+    <text x="898" y="1086" class="n">양식 입력과 사용자 검토</text>
+    <text x="898" y="1112" class="body">항목 매핑, 파일 첨부, 값 재확인</text>
+    <text x="898" y="1136" class="body">동의, 서명과 최종 제출은 사용자</text>
+  </g>
+  <text data-note="true" x="65" y="1178" class="body">포트폴리오에서 읽은 경험은 공고 수집 서버로 전송하지 않는다. 공고 또는 근거가 바뀌면 서류와 입력 항목을 다시 검토한다.</text>
+  <text data-note="true" x="40" y="1238" class="zone">공개 제품과 평가 범위</text>
+  <text data-note="true" x="40" y="1269" class="body">현재 공개 제품은 v0.3.3이다. 합성 양식 시험, 실제 사업자의 입력 허용, 사용자 과업 시간은 각각 따로 확인한다.</text>
 </svg>

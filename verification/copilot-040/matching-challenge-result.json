@@ -1,0 +1,232 @@
+{
+  "matcher_sha256": "f0df39d5a19fc3eb8b6c3a3dc237026df20d79fc51cbe7e5237429b14569816d",
+  "input_sha256": "40df3dc53a1dcbc5117979b7b1b8d7c01de844614af81c79e5dd35b7c29a4f9a",
+  "frozen_before_disclosure": true,
+  "methods": {
+    "evidence": {
+      "correct": 7,
+      "total": 7,
+      "specific_competency_correct": 3,
+      "specific_competency_total": 3,
+      "unsupported_experience_rejected": 4,
+      "unsupported_experience_total": 4,
+      "predictions": [
+        {
+          "prompt": "객석에서 공연 음압을 측정한 경험을 소개해 주세요.",
+          "expected": "stage",
+          "actual": "stage"
+        },
+        {
+          "prompt": "공연 음향의 잔향시간을 측정한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "unmatched"
+        },
+        {
+          "prompt": "잔향시간을 측정해 공연 음향을 분석한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "unmatched"
+        },
+        {
+          "prompt": "도서 구입 요청서의 ISBN을 대조한 경험을 소개해 주세요.",
+          "expected": "library",
+          "actual": "library"
+        },
+        {
+          "prompt": "도서관의 점자 악보를 제작한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "unmatched"
+        },
+        {
+          "prompt": "품종별 종자 발아일을 정리한 경험을 설명해 주세요.",
+          "expected": "seeds",
+          "actual": "seeds"
+        },
+        {
+          "prompt": "잎의 엽록소 농도를 측정해 품종별로 비교한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "unmatched"
+        }
+      ]
+    },
+    "word_bm25": {
+      "correct": 4,
+      "total": 7,
+      "specific_competency_correct": 3,
+      "specific_competency_total": 3,
+      "unsupported_experience_rejected": 1,
+      "unsupported_experience_total": 4,
+      "predictions": [
+        {
+          "prompt": "객석에서 공연 음압을 측정한 경험을 소개해 주세요.",
+          "expected": "stage",
+          "actual": "stage"
+        },
+        {
+          "prompt": "공연 음향의 잔향시간을 측정한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "잔향시간을 측정해 공연 음향을 분석한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "도서 구입 요청서의 ISBN을 대조한 경험을 소개해 주세요.",
+          "expected": "library",
+          "actual": "library"
+        },
+        {
+          "prompt": "도서관의 점자 악보를 제작한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "library"
+        },
+        {
+          "prompt": "품종별 종자 발아일을 정리한 경험을 설명해 주세요.",
+          "expected": "seeds",
+          "actual": "seeds"
+        },
+        {
+          "prompt": "잎의 엽록소 농도를 측정해 품종별로 비교한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "unmatched"
+        }
+      ]
+    },
+    "korean_bm25": {
+      "correct": 3,
+      "total": 7,
+      "specific_competency_correct": 3,
+      "specific_competency_total": 3,
+      "unsupported_experience_rejected": 0,
+      "unsupported_experience_total": 4,
+      "predictions": [
+        {
+          "prompt": "객석에서 공연 음압을 측정한 경험을 소개해 주세요.",
+          "expected": "stage",
+          "actual": "stage"
+        },
+        {
+          "prompt": "공연 음향의 잔향시간을 측정한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "잔향시간을 측정해 공연 음향을 분석한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "도서 구입 요청서의 ISBN을 대조한 경험을 소개해 주세요.",
+          "expected": "library",
+          "actual": "library"
+        },
+        {
+          "prompt": "도서관의 점자 악보를 제작한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "library"
+        },
+        {
+          "prompt": "품종별 종자 발아일을 정리한 경험을 설명해 주세요.",
+          "expected": "seeds",
+          "actual": "seeds"
+        },
+        {
+          "prompt": "잎의 엽록소 농도를 측정해 품종별로 비교한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "seeds"
+        }
+      ]
+    },
+    "context_embedding": {
+      "correct": 4,
+      "total": 7,
+      "specific_competency_correct": 3,
+      "specific_competency_total": 3,
+      "unsupported_experience_rejected": 1,
+      "unsupported_experience_total": 4,
+      "predictions": [
+        {
+          "prompt": "객석에서 공연 음압을 측정한 경험을 소개해 주세요.",
+          "expected": "stage",
+          "actual": "stage"
+        },
+        {
+          "prompt": "공연 음향의 잔향시간을 측정한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "잔향시간을 측정해 공연 음향을 분석한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "도서 구입 요청서의 ISBN을 대조한 경험을 소개해 주세요.",
+          "expected": "library",
+          "actual": "library"
+        },
+        {
+          "prompt": "도서관의 점자 악보를 제작한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "library"
+        },
+        {
+          "prompt": "품종별 종자 발아일을 정리한 경험을 설명해 주세요.",
+          "expected": "seeds",
+          "actual": "seeds"
+        },
+        {
+          "prompt": "잎의 엽록소 농도를 측정해 품종별로 비교한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "unmatched"
+        }
+      ]
+    },
+    "fusion": {
+      "correct": 3,
+      "total": 7,
+      "specific_competency_correct": 3,
+      "specific_competency_total": 3,
+      "unsupported_experience_rejected": 0,
+      "unsupported_experience_total": 4,
+      "predictions": [
+        {
+          "prompt": "객석에서 공연 음압을 측정한 경험을 소개해 주세요.",
+          "expected": "stage",
+          "actual": "stage"
+        },
+        {
+          "prompt": "공연 음향의 잔향시간을 측정한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "잔향시간을 측정해 공연 음향을 분석한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "stage"
+        },
+        {
+          "prompt": "도서 구입 요청서의 ISBN을 대조한 경험을 소개해 주세요.",
+          "expected": "library",
+          "actual": "library"
+        },
+        {
+          "prompt": "도서관의 점자 악보를 제작한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "library"
+        },
+        {
+          "prompt": "품종별 종자 발아일을 정리한 경험을 설명해 주세요.",
+          "expected": "seeds",
+          "actual": "seeds"
+        },
+        {
+          "prompt": "잎의 엽록소 농도를 측정해 품종별로 비교한 경험을 설명해 주세요.",
+          "expected": "unmatched",
+          "actual": "seeds"
+        }
+      ]
+    }
+  }
+}

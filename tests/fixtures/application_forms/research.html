@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>합성 공고 A 연구 기록 담당</title>
+<h1>합성 공고 A 연구 기록 담당</h1>
+<form method="post">
+  <label for="alias">지원자 표기</label><input id="alias" name="alias" required maxlength="20">
+  <label for="track">모집 직무</label>
+  <select id="track" name="track" required>
+    <option value="">선택하세요</option><option value="research">연구 기록</option>
+    <option value="qa">품질 관리</option>
+  </select>
+  <label for="answer">지원 직무와 관련된 경험</label>
+  <textarea id="answer" name="answer" required maxlength="60"></textarea>
+  <label for="portfolio">포트폴리오</label>
+  <input id="portfolio" name="portfolio" type="file" accept=".txt,.pdf,.docx" data-max-bytes="1048576" required>
+  <label><input name="privacy" type="checkbox" required>개인정보 제공 동의</label>
+  <label>전자서명<input name="attestation"></label>
+  <button name="final" type="submit">최종 제출</button>
+</form>
+</html>

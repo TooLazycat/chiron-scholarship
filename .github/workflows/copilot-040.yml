@@ -1,0 +1,54 @@
+name: Application Copilot offline browser evaluation
+
+"on":
+  push:
+    branches: ["develop/application-copilot-040"]
+    paths:
+      - "src/chiron/**"
+      - "tests/test_application_form.py"
+      - "tests/fixtures/application_forms/**"
+      - "verification/copilot-040/**"
+      - "pyproject.toml"
+      - ".github/workflows/copilot-040.yml"
+  pull_request:
+    paths:
+      - "src/chiron/**"
+      - "tests/test_application_form.py"
+      - "tests/fixtures/application_forms/**"
+      - "verification/copilot-040/**"
+      - "pyproject.toml"
+      - ".github/workflows/copilot-040.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  local-forms:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      CHIRON_FORM_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - name: Install optional browser, Korean font and document writers
+        run: |
+          python -m pip install '.[application-browser,application-documents]'
+          python -m playwright install --with-deps chromium
+          sudo apt-get install --yes fonts-nanum
+      - name: Verify single-page and multi-stage local forms in Chromium
+        run: |
+          python -m unittest -v tests.test_application_form
+          python verification/copilot-040/browser_gate.py
+      - name: Run both synthetic job applications
+        run: python verification/copilot-040/evaluate.py --require-pass --output "$RUNNER_TEMP/copilot-evaluation.json"
+      - name: Show synthetic task results
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/copilot-evaluation.json"; then
+            cat "$RUNNER_TEMP/copilot-evaluation.json"
+          fi

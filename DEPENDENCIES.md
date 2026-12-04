@@ -1,5 +1,22 @@
 # 환경과 의존성
 
+## v0.4.0 지원 업무에 사용하는 기술
+
+2026년 12월 4일에 각 프로젝트의 공식 코드, 배포 메타데이터, 사용 설명서를 대조했다. 실제 설치 버전은 [패키지 설정](pyproject.toml)을 따른다. 패키지의 라이선스와 제품에 포함할 글꼴, 모델, 브라우저의 재배포 조건은 각각 확인해야 한다.
+
+| 작업과 후보 | 장점과 비용 | 개발판의 선택 |
+| --- | --- | --- |
+| 파일 읽기와 pypdf (BSD-3-Clause) | 기존 M04의 크기 제한 및 원문 위치를 재사용할 수 있다. 텍스트 없는 스캔에는 별도 OCR이 필요하다. | 기존 PDF 선택 의존성을 재사용하며 출력한 PDF를 다시 열 때도 사용한다. [프로젝트와 라이선스](https://github.com/py-pdf/pypdf) |
+| DOCX와 python-docx (MIT) | 구조화된 문단과 스타일을 쓰고 같은 파일을 다시 열 수 있다. XML 처리 의존성이 추가된다. | 문서 생성 선택 기능에 둔다. 사용자 템플릿은 지원하는 스타일만 읽고 원본은 보존한다. [프로젝트](https://github.com/python-openxml/python-docx) |
+| PDF와 ReportLab (BSD) | 로컬에서 서류를 조판할 수 있다. 글리프가 없는 폰트로는 한글 서류를 완성할 수 없다. | 문서 생성 선택 기능에 둔다. 필요한 글자가 있는 임베딩 가능 글꼴을 확인한다. [배포 정보](https://pypi.org/project/reportlab/), [릴리스와 문서](https://docs.reportlab.com/) |
+| 브라우저와 Playwright (Apache-2.0) | 실제 입력값과 선택값, 첨부를 다시 읽을 수 있다. 브라우저 실행 파일과 호환 버전이 별도로 필요하다. | 브라우저 선택 기능으로 분리한다. 외부에 쓰지 않는 합성 입력 시험을 실시한다. [라이선스](https://github.com/microsoft/playwright-python), [입력 API](https://playwright.dev/python/docs/input), [브라우저 설치](https://playwright.dev/python/docs/browsers) |
+| 한국어 검색과 Kiwi | Python 바인딩과 모델의 현재 배포 메타데이터는 Apache-2.0이다. 버전에 맞는 모델, 메모리, 첫 로드 비용이 따른다. | 필수 의존성에 추가하지 않았다. 문항별 정답과 무관 문항 거절률을 경량 기준과 비교한다. [바인딩](https://pypi.org/project/kiwipiepy/), [모델](https://pypi.org/project/kiwipiepy-model/) |
+| BM25와 rank_bm25 (Apache-2.0), BGE-M3 (MIT) | BM25는 단어 분리 방식에 영향을 받는다. 임베딩은 다른 표현을 찾을 수 있지만 모델 가중치, 메모리와 무관 질의 거절을 검증해야 한다. | 기본 설치는 외부 가중치를 내려받지 않는다. 과거 공고 제목 순위와 새 경험 선택 성능을 따로 평가한다. [BM25 구현](https://github.com/dorianbrown/rank_bm25), [BGE-M3 모델](https://huggingface.co/BAAI/bge-m3), [기존 비교 원자료](verification/033/retrieval/followup/README.md) |
+| 다국어 MiniLM과 ONNX Runtime | 고정된 가중치와 토크나이저로 사용자의 문장을 로컬에서 벡터로 바꿀 수 있다. 변환 모델과 원본의 개정 번호, 실행 라이브러리, 자연어 보류 기준을 함께 확인해야 한다. | 격리한 연구용 경로에서 실제 경량 및 형태소 기준과 비교했다. 보류 실패를 기록하고 기본 검색에는 편입하지 않았다. [모델 카드](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2), [실험 원자료](benchmarks/career_matching/macos-arm64.json) |
+| 경험 배정과 OR-Tools (Apache-2.0) | 문항 수가 늘고 필수 조건이 복잡해지면 외부 제약 풀이기를 비교할 수 있다. 운영체제별 바이너리가 추가된다. | 기본 제품에는 작은 후보 집합을 다루는 기존 배정 로직을 둔다. 지원금 조합 시험 결과는 채용 경험 배정의 성능 증거로 간주하지 않는다. [공식 프로젝트](https://github.com/google/or-tools), [기존 경험 배정 시험](verification/033/career/README.md) |
+
+의존성 교체는 해당 기능 단위에서 시험한다. 렌더러를 바꾸면 동일한 근거와 한글 문장을 다시 열어 대조한다. 검색기를 바꾸면 잘못 고른 경험뿐 아니라 답을 보류해야 할 문항도 채점한다. 브라우저 버전을 바꾸면 첨부 검사, 네트워크 차단, 최종 제출 전 정지를 다시 확인한다. 공개용 wheel의 추가 파일, 권고와 해시는 고정한 버전별로 기록한다.
+
 ## v0.3.3 설치와 실험 의존성
 
 경량 제품의 기본 의존성 추가는 0개다. 빌더 점검은 기존 MCP 설치 프로필에 잠긴 jsonschema를 사용한다. 임베딩과 한국어 OCR은 연구 환경에서 실행했다. [버전별 권고 대조](verification/033/technology/pypa-review.json), [실험 기록](verification/033/README.md)

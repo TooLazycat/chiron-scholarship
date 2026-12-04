@@ -1,0 +1,71 @@
+{
+  "prior_release_lifecycle": {
+    "measured_at_utc": "2026-12-04T12:45:02.146090+00:00",
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python": "3.14.7",
+    "old_version": "0.3.1",
+    "target_version": "0.3.3",
+    "checks": {
+      "fresh_public_only": true,
+      "prior_public_probe": true,
+      "prior_public_notice_count": true,
+      "version": true,
+      "runtime_generation": true,
+      "stable_interpreter": true,
+      "data_path": true,
+      "codex_configuration": true,
+      "shared_runtime": true,
+      "public_backup": true,
+      "new_probe": true,
+      "skill_install": true,
+      "generation_idempotent": true,
+      "registration_idempotent": true,
+      "skill_idempotent": true,
+      "detected_missing_registration": true,
+      "selected_repair": true,
+      "other_registration_untouched": true,
+      "two_clients_healthy": true,
+      "all_public_tools": true,
+      "restart": true,
+      "all_private_checks_preserved": true,
+      "sqlite_integrity_and_identity": true,
+      "backup_includes_personal": true,
+      "restored_private_rows": true,
+      "restored_public_identities": true,
+      "restored_field_evidence_and_history": true,
+      "runtime_removed": true,
+      "config_restored": true,
+      "stores_preserved_after_remove": true,
+      "separate_skill_lifecycle": true
+    },
+    "private_checks": {
+      "owner": true,
+      "read_only": true,
+      "profile": true,
+      "confirmed_experience": true,
+      "application": true,
+      "read_only_write_denied": true,
+      "revoked_read_denied": true,
+      "client_bound": true
+    },
+    "public_notice_count": 1,
+    "passed": true
+  },
+  "first_same_fixture_run": {
+    "correct": 3,
+    "total": 4,
+    "missed": [
+      {
+        "job": "desk",
+        "question": "q2"
+      }
+    ],
+    "input_sha256": {
+      "tasks.json": "48cf5db616347c8d9b018afb3f3ad4935439d517dc1ba190f6e8c988eb06ad61",
+      "rubric.json": "3ea315a0dcb73e36d5713b9c5870892d5716659ab271dd7c5397cb0228649e3c",
+      "form.html": "0420c4e137a4536b840989bbfc0feefbbffeb382da3f71c90e767cfd952a8a5c"
+    },
+    "missing_output": "VERIFICATION_REQUIRED"
+  }
+}

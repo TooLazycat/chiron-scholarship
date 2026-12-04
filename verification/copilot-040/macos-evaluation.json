@@ -1,0 +1,292 @@
+{
+  "negative_cases": {
+    "missing_experience": {
+      "state": "VERIFICATION_REQUIRED",
+      "issues": [
+        {
+          "code": "missing_answer",
+          "question_id": "q1"
+        }
+      ]
+    },
+    "character_and_byte_overflow": {
+      "state": "VERIFICATION_REQUIRED",
+      "issues": [
+        {
+          "code": "length_exceeded",
+          "question_id": "q1",
+          "unit": "characters",
+          "observed": 35,
+          "limit": 3
+        },
+        {
+          "code": "length_exceeded",
+          "question_id": "q2",
+          "unit": "utf8_bytes",
+          "observed": 86,
+          "limit": 4
+        }
+      ]
+    },
+    "blind_school": {
+      "state": "VERIFICATION_REQUIRED",
+      "issues": [
+        {
+          "code": "blind_violation",
+          "rule": "학교명 기재 금지"
+        },
+        {
+          "code": "blind_review_required",
+          "rule": "학교명 기재 금지"
+        }
+      ]
+    },
+    "conflicting_numbers": {
+      "conflicts": 1,
+      "both_disputed_facts_withheld": true
+    }
+  },
+  "schema": "chiron.synthetic-application-evaluation/1",
+  "synthetic_only": true,
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.7",
+  "input_sha256": {
+    "tasks.json": "48cf5db616347c8d9b018afb3f3ad4935439d517dc1ba190f6e8c988eb06ad61",
+    "rubric.json": "3ea315a0dcb73e36d5713b9c5870892d5716659ab271dd7c5397cb0228649e3c",
+    "form.html": "0420c4e137a4536b840989bbfc0feefbbffeb382da3f71c90e767cfd952a8a5c"
+  },
+  "product_modules_sha256": {
+    "application_copilot": "a5c4772ca41ade18f4551a69a20d095029dc6be24c8159d85b15eea99cecbbcb",
+    "application_form": "17a89236e7db1cba37fb15048425dd88d2674cdb7a78c3eb66f1e4a404755b48",
+    "application_documents": "0c5e14ff1dc8176bb9173caa794d7dce61bdcb05406caf9ecadec29744992252",
+    "application_render": "197c471059498cb41f45dba42f89012ba9387fc6565ef100b2dc296fe137fd76",
+    "career_matching": "33192c00568f7e37a2f2cbf5b20a2de51ab112076b9a730567e3b4857849ebf4",
+    "job_application": "0b063659e09b2f0d417beb2b923473bfbb3809488de3e5b4b122e08058ee2215",
+    "master_portfolio": "34421bcb70c7591d9b88f6b9c396089835cd9f52844310030253456aac2463d2"
+  },
+  "scorer_sha256": "0d8c5f23fd845a04b2d665d23b4bb63b509fb0e51d02c2fde098aa61beddda9d",
+  "human_elapsed_seconds": null,
+  "human_revision_amount": null,
+  "tasks": [
+    {
+      "key": "wave",
+      "eligibility": "ELIGIBLE",
+      "resume_revision_matched": true,
+      "state": "VERIFICATION_REQUIRED",
+      "verification_issues": [],
+      "browser_issues": [
+        "browser_execution_failed"
+      ],
+      "form_verified_fields": [],
+      "manual_fields": [
+        "@control-7",
+        "consent"
+      ],
+      "submit_event_count": null,
+      "explicit_confirmation_required": true,
+      "experience_titles": {
+        "q1": "파형 판독 실습",
+        "q2": "설비 인계 훈련"
+      },
+      "selection_correct": 2,
+      "selection_total": 2,
+      "answers": {
+        "q1": "오실로스코프 파형에서 과전류 구간을 찾아 측정표에 표시했습니다.\n계측 담당\n과전류 기록 17건의 경계 시각을 확인했습니다.\n팀 성과: 팀은 보호계전 시험 기준을 정리했습니다.",
+        "q2": "교대 근무자의 설비 인계 순서를 관찰해 점검표를 작성했습니다.\n인계 절차 6단계를 문서화했습니다."
+      },
+      "exact_source_lines": 6,
+      "answer_lines": 6,
+      "files": {
+        "resume.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "resume.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "cover_letter.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "cover_letter.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "experience.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "experience.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "portfolio.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "portfolio.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        }
+      },
+      "negative_checks": {
+        "missing_identity": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "missing_required:display"
+          ]
+        },
+        "schema_change": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "schema_changed"
+          ]
+        },
+        "attachment_type": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "attachment_type:resume"
+          ]
+        },
+        "readback_invalid": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "browser_execution_failed"
+          ]
+        }
+      },
+      "elapsed_machine_seconds_including_negative_replays": 1.113
+    },
+    {
+      "key": "desk",
+      "eligibility": "ELIGIBLE",
+      "resume_revision_matched": true,
+      "state": "VERIFICATION_REQUIRED",
+      "verification_issues": [],
+      "browser_issues": [
+        "browser_execution_failed"
+      ],
+      "form_verified_fields": [],
+      "manual_fields": [
+        "@control-7",
+        "consent"
+      ],
+      "submit_event_count": null,
+      "explicit_confirmation_required": true,
+      "experience_titles": {
+        "q1": "지원 창구 분류",
+        "q2": "안내문 접근성 점검"
+      },
+      "selection_correct": 2,
+      "selection_total": 2,
+      "answers": {
+        "q1": "고객 문의 원문을 주제별로 분류하고 상담 분류표를 작성했습니다.\n문의 유형 9개에 접수 기준을 붙였습니다.",
+        "q2": "이용자 인터뷰로 안내문의 어려운 표현을 찾아 쉬운 문장으로 교정했습니다.\n콘텐츠 편집 담당\n팀 성과: 팀은 안내문 시안 3편을 게시했습니다."
+      },
+      "exact_source_lines": 5,
+      "answer_lines": 5,
+      "files": {
+        "resume.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "resume.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "cover_letter.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "cover_letter.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "experience.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "experience.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "portfolio.docx": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        },
+        "portfolio.pdf": {
+          "company_role_readable": true,
+          "contains_selected_evidence": true,
+          "sha256_matches": true
+        }
+      },
+      "negative_checks": {
+        "missing_identity": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "missing_required:display"
+          ]
+        },
+        "schema_change": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "schema_changed"
+          ]
+        },
+        "attachment_type": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "attachment_type:resume"
+          ]
+        },
+        "readback_invalid": {
+          "state": "VERIFICATION_REQUIRED",
+          "issues": [
+            "browser_execution_failed"
+          ]
+        }
+      },
+      "elapsed_machine_seconds_including_negative_replays": 0.636
+    }
+  ],
+  "after_fact_withdrawal": {
+    "state": "VERIFICATION_REQUIRED",
+    "reasons": [
+      "portfolio_changed"
+    ]
+  },
+  "checks": {
+    "expected_experience": true,
+    "source_lines": true,
+    "all_files_reopened": true,
+    "form_ready": false,
+    "manual_handoff": false,
+    "resume": true,
+    "withdrawal": true,
+    "conflicting_numbers": true,
+    "missing_experience": true,
+    "blind_school": true,
+    "limits": true,
+    "schema_change": true,
+    "attachment_type": true,
+    "missing_identity": true,
+    "readback_invalid": false
+  }
+}

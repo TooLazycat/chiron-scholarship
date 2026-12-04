@@ -13,7 +13,7 @@ from unittest import skipUnless
 
 from chiron.career_memory import CareerMemory
 from chiron.core import ChironError, digest
-from chiron.infrastructure import KINDS, MIGRATIONS, Database
+from chiron.infrastructure import KINDS, MIGRATIONS, Database, installed_schema_version
 from chiron.local_memory import (
     apply_profile_file,
     apply_work_state_files,
@@ -173,7 +173,7 @@ class SharedMemoryTests(SharedMemoryFixture):
                 CareerMemory(root)
             self.assertEqual(private.read_bytes(), original)
             report = migrate_personal(root, root / "before-upgrade")
-            self.assertEqual(report["private_schema_version"], 3)
+            self.assertEqual(report["private_schema_version"], installed_schema_version("private"))
             with closing(sqlite3.connect(root / "before-upgrade/private.sqlite3")) as saved:
                 self.assertEqual(saved.execute("PRAGMA user_version").fetchone()[0], 1)
                 self.assertEqual(

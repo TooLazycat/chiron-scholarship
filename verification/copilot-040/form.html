@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>합성 채용 양식</title>
+<form>
+  <label>지원자 표시명 <input name="display" required></label>
+  <label>지원 경로
+    <select name="track" required>
+      <option value="">선택</option>
+      <option value="regular">일반 지원</option>
+    </select>
+  </label>
+  <label>문항 1 <textarea name="essay1" required></textarea></label>
+  <label>문항 2 <textarea name="essay2" required></textarea></label>
+  <label>이력서 <input type="file" name="resume" accept=".pdf" required></label>
+  <label><input type="checkbox" name="consent" required>개인정보 제공 동의</label>
+  <button type="submit">최종 제출</button>
+</form>
+</html>

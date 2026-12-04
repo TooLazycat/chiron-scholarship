@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>합성 공고 B 운영 직무</title>
+<h1>합성 공고 B 운영 직무</h1>
+<form>
+  <fieldset data-chiron-step="1">
+    <legend>직무 선택</legend>
+    <label for="alias">표시 이름</label><input name="alias" id="alias" required maxlength="20">
+    <label for="track">직무</label>
+    <select id="track" name="track" required>
+      <option value="">선택하세요</option><option value="ops">운영</option><option value="qa">품질</option>
+    </select>
+  </fieldset>
+  <fieldset data-chiron-step="2" hidden>
+    <legend>지원 경험</legend>
+    <label for="answer">사례</label><textarea name="answer" id="answer" required maxlength="40"></textarea>
+    <label for="check">품질 검증 경험</label>
+    <textarea name="check" id="check" data-chiron-when="track" data-chiron-equals="qa"
+              hidden required maxlength="25"></textarea>
+    <label for="portfolio">경험기술서</label>
+    <input id="portfolio" name="portfolio" type="file" required accept=".txt,.pdf,.docx">
+  </fieldset>
+  <fieldset data-chiron-step="3" hidden>
+    <legend>최종 검토</legend>
+    <label><input name="privacy" type="checkbox" required>개인정보 제공 동의</label>
+    <label>전자서명<input name="attestation"></label>
+    <button name="final" type="submit">최종 제출</button>
+  </fieldset>
+</form>
+</html>

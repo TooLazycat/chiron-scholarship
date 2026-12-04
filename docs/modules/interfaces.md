@@ -1,5 +1,9 @@
 # 모듈별 계약과 검증
 
+## 개발판의 지원 준비 인터페이스
+
+로컬 CLI는 포트폴리오 등록, 사실 확인, 지원서 상태 조회와 기업별 서류 생성을 연결한다. 공개 MCP와 채용 사이트 측 권한은 별도로 관리한다. [입력과 단계별 결과](../APPLICATION-COPILOT.md), [M01~M17 연결](application-copilot.md)
+
 빌더 JSON 호출과 공개 MCP stdio 및 HTTP가 같은 입력 스키마를 제공합니다. 등록되지 않은 인수와 숫자로 변환할 수 있는 문자열도 거절합니다. `builder-preflight`는 합성 공고로 로컬 JSON과 stdio에서 공개 조회 7개의 응답을 대조합니다. [빌더 실행 안내](../BUILDER.md)
 
 ## rc4 인터페이스

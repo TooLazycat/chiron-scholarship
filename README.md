@@ -8,6 +8,10 @@ PROJECT CHIRON(Autonomous Career Intelligence System)은 대학생과 취업 준
 
 v0.3.3은 장학금 자격 판정에서 정정된 조건을 반영하고, 게시판 수집 규칙을 복구한 뒤 마감 근거가 사라졌는지 다시 확인합니다. 지원서를 준비할 때에는 문항의 주제와 경험을 대조하고, 지원금 조합은 지급일과 참석 일정까지 고려합니다. 과거 개발 커밋은 [Git 번들](checkpoints/v0.3.3/README.md)로 복원할 수 있습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
 
+## 기업별 지원 서류 준비하기
+
+`0.4.0.dev0` 개발판에서는 공통 이력서와 증빙을 등록한 뒤 확인한 사실을 직무와 문항에 맞춰 고르는 흐름을 시험할 수 있습니다. 실제 사이트의 임시 저장이나 최종 제출은 합성 양식 시험과 구분합니다. [개발판 사용 가이드](docs/APPLICATION-COPILOT.md), [ATS별 시험 권한](docs/ATS-COMPATIBILITY.md)
+
 ## 내 AI에 설치
 
 파일과 터미널을 사용할 수 있는 AI 에이전트에 다음 메시지를 보내세요.

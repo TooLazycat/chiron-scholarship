@@ -71,6 +71,9 @@ def parser() -> argparse.ArgumentParser:
     )
     commands = root.add_subparsers(dest="command", required=True)
 
+    from .copilot_cli import register as register_copilot
+
+    register_copilot(commands)
     diagnose = commands.add_parser("doctor")
     diagnose.add_argument(
         "--json", action="store_true", help="Write a machine-readable UTF-8 report"
@@ -406,6 +409,10 @@ def _personal(chiron: Chiron, options) -> dict:
 
         return client_config(memory, options.client_id, options.token_file)
     token = _token()
+    if command == "copilot":
+        from .copilot_cli import execute as execute_copilot
+
+        return execute_copilot(chiron, token, options)
     if command == "profile":
         return memory.read(token)
     if command == "export":
