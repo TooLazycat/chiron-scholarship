@@ -5,6 +5,7 @@ import unicodedata
 from decimal import Decimal
 from itertools import product
 
+from .condition_text import corroborated_interval
 from .core import json_text
 from .eligibility import validate_rule
 from .notice_semantics import condition_rule
@@ -26,7 +27,7 @@ _STATUS = re.compile(
 
 def ordered(rule):
     if "operator" not in rule:
-        if rule["kind"] == "gpa":
+        if rule["kind"] in {"gpa", "percentile", "score_100", "language_score"}:
 
             def number(v):
                 return format(Decimal(str(v)).normalize(), "f")
@@ -41,6 +42,29 @@ def ordered(rule):
             rule = rule | {"value": sorted(set(rule["value"]))}
         return rule
     children = [ordered(r) for r in rule["conditions"]]
+    if rule["operator"] == "all" and len(children) == 2:
+        # Two closed comparisons read the same datum (including unknown) only
+        # when every contextual qualifier is identical, e.g. term and GPA scale.
+        bounds = {child.get("op"): child for child in children}
+        if bounds.keys() == {"gte", "lte"}:
+            lower, upper = bounds["gte"], bounds["lte"]
+            attrs = {k: v for k, v in lower.items() if k not in ("op", "value")}
+            if (
+                attrs.get("kind")
+                in {
+                    "aid_bracket",
+                    "credits",
+                    "gpa",
+                    "percentile",
+                    "score_100",
+                    "language_score",
+                    "completed_semesters",
+                    "registered_semesters",
+                }
+                and attrs == {k: v for k, v in upper.items() if k not in ("op", "value")}
+                and Decimal(str(lower["value"])) <= Decimal(str(upper["value"]))
+            ):
+                return attrs | {"op": "between", "value": [lower["value"], upper["value"]]}
     if rule["operator"] == "any":
         # All year_in predicates read the same profile field. A missing year is
         # unknown for every branch, so union also preserves the unknown case.
@@ -59,7 +83,7 @@ def leaf_meaning(quote):
     status = _STATUS.fullmatch(text)
     if status:
         return {"kind": "enrollment", "value": _ENROLLMENT[status[1] or status[2]]}
-    return condition_rule(text)
+    return corroborated_interval(text) or condition_rule(text)
 
 
 def match_leaf(quote, proposed):

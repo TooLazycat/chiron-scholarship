@@ -1,5 +1,6 @@
 """Explain a personal eligibility decision using public evidence and minimal fact references."""
 
+from .eligibility_context import QUESTIONS, SENSITIVE_FIELDS
 from .hybrid_extraction import supplement_policy
 
 SOURCE_ACTIONS = {
@@ -53,16 +54,31 @@ SIMPLE_QUESTIONS = {
 PERIOD = {"previous_term": "직전 학기", "cumulative": "누적"}
 
 
-def _resolution(check, profile):
+def clarification_for_condition(check, profile):
     """Resolve a single unknown from either a missing fact or an authoritative source."""
     k = check["kind"]
     if k == "unparsed":
         return "RULE_UNPARSED", None
+    if k in QUESTIONS:
+        question = QUESTIONS[k]
+        if "period" in check:
+            question = question.replace("해당 기간", PERIOD[check["period"]])
+        if "term" in check:
+            question = f"{check['term']} 기준입니다. {question}"
+        if "test" in check or "domain" in check:
+            question += f" ({check.get('test') or check['domain']})"
+        if k in {"activity", "reference"}:
+            question += f" ({check['value']})"
+        elif k == "work_period":
+            question += f" ({check['value']['start']} ~ {check['value']['end']})"
+        return "USER_FACT_MISSING", question
     fin = profile.get("financial_context", {})
     if k == "gpa":
         if "scale" not in check:
             return "GPA_SCALE_UNSPECIFIED", None
-        if fin.get("gpa", {}).get(check["period"]):
+        if (record := fin.get("gpa", {}).get(check["period"])) and (
+            not check.get("term") or check["term"] == record.get("term")
+        ):
             return "GPA_SCALES_DIFFER", None
         question = f"{PERIOD[check['period']]} 평점과 만점 기준은 무엇인가요?"
     elif k == "credits":
@@ -91,7 +107,9 @@ def _resolution(check, profile):
         if not residence.get("region") or (
             check.get("basis") and residence.get("basis") != check["basis"]
         ):
-            basis = "주민등록상 " if check.get("basis") else ""
+            basis = {"resident_registration": "주민등록상 ", "current": "실제 "}.get(
+                check.get("basis"), ""
+            )
             question = (
                 f"공고에서 요구하는 {basis}거주 지역은 어디인가요? 상세 주소는 필요하지 않습니다."
             )
@@ -137,7 +155,7 @@ def explain_decision(opportunity, profile, verdict, coverage):
     pending = []
     for check in verdict["checks"]:
         field = PROFILE_FIELDS.get(check["kind"], check["kind"])
-        if check["kind"] in {"gpa", "credits"}:
+        if check["kind"] in {"gpa", "credits", "percentile", "score_100"}:
             field += "." + check["period"]
         if check["status"] != "unknown":
             # A comparison outcome is enough; never return GPA, income brackets, or award lists.
@@ -145,7 +163,7 @@ def explain_decision(opportunity, profile, verdict, coverage):
                 {"condition_path": check["path"], "field": field, "result": check["status"]}
             )
         elif check.get("may_resolve_decision"):
-            code, question = _resolution(check, profile)
+            code, question = clarification_for_condition(check, profile)
             if code != "USER_FACT_MISSING":
                 reasons.append(code)
                 reason_fields.setdefault(code, [supporting] if supporting else [])
@@ -172,7 +190,9 @@ def explain_decision(opportunity, profile, verdict, coverage):
             "residence",
             "age_at_date",
         }
-        field, question, _ = min(pending, key=lambda item: item[0] in private_financial)
+        field, question, _ = min(
+            pending, key=lambda item: (item[0] in SENSITIVE_FIELDS, item[0] in private_financial)
+        )
         questions.append(
             {
                 "field": field,

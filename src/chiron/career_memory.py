@@ -12,6 +12,7 @@ from .career_documents import document_fields, duplicate_candidates
 from .core import ChironError, cleaned, digest, identifier, iso, json_text, now
 from .credentials import new_token_file
 from .eligibility import private_financial_profile
+from .eligibility_context import SENSITIVE_FIELDS, private_eligibility_context
 from .infrastructure import KINDS, Database, installed_schema_version
 
 PROFILE_TEXT = {
@@ -374,6 +375,82 @@ class CareerMemory:
             if isinstance(token, LinkedCareerAccount):
                 result.pop("financial_context", None)
             return result
+
+    @staticmethod
+    def _eligibility_row(connection, owner):
+        return connection.execute(
+            "SELECT version,fields,consent_fields FROM eligibility_contexts WHERE user_id=?",
+            (owner,),
+        ).fetchone()
+
+    @staticmethod
+    def _eligibility_summary(row):
+        if not row:
+            return {"version": 0, "provided_fields": [], "consented_fields": []}
+        return {
+            "version": row["version"],
+            "provided_fields": sorted(json.loads(row["fields"])),
+            "consented_fields": json.loads(row["consent_fields"]),
+        }
+
+    def eligibility_context(self, token):
+        """Read the owner's revision and field names without disclosing the declarations."""
+        with self.db.transaction() as connection:
+            owner = self._actor(connection, token, admin=True)
+            return self._eligibility_summary(self._eligibility_row(connection, owner))
+
+    def put_eligibility_context(
+        self, token, data, *, expected_version, confirmed=False, consent_fields=()
+    ):
+        """Explicit replacement. Omitted fields are removed, including withdrawn consent."""
+        if confirmed is not True or type(expected_version) is not int:
+            raise ChironError(
+                "CONFIRMATION_REQUIRED", "Confirm eligibility details and the observed revision"
+            )
+        with self.db.transaction(write=True) as connection:
+            owner = self._actor(connection, token, admin=True)
+            values = private_eligibility_context(data, consent_fields)
+            row = self._eligibility_row(connection, owner)
+            version = row["version"] if row else 0
+            _version_check(expected_version, version)
+            fields, consent = json_text(values), json_text(sorted(set(consent_fields)))
+            if (
+                row
+                and (row["fields"], row["consent_fields"]) == (fields, consent)
+                or not row
+                and not values
+            ):
+                return self._eligibility_summary(row)
+            connection.execute(
+                "INSERT INTO eligibility_contexts VALUES (?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET "
+                "version=excluded.version, fields=excluded.fields, consent_fields=excluded.consent_fields",
+                (owner, version + 1, fields, consent),
+            )
+            return self._eligibility_summary(self._eligibility_row(connection, owner))
+
+    def decision_profile(self, connection, token, *, include_sensitive=False):
+        """Internal comparison only. Never put this dictionary in connector or export output."""
+        owner = self._actor(connection, token)
+        profile = _fields(self._current_profile(connection, owner))
+        if isinstance(token, LinkedCareerAccount):
+            profile.pop("financial_context", None)
+            return profile
+        _, permission = self._local_principal(connection, token)
+        if permission == "owner":
+            row = self._eligibility_row(connection, owner)
+            if row:
+                values = json.loads(row["fields"])
+                if include_sensitive is not True:
+                    values = {
+                        key: value for key, value in values.items() if key not in SENSITIVE_FIELDS
+                    }
+                profile["eligibility_context"] = values
+                profile["eligibility_context_version"] = row["version"]
+        return profile
+
+    def decision_profile_for(self, token, *, include_sensitive=False):
+        with self.db.transaction() as connection:
+            return self.decision_profile(connection, token, include_sensitive=include_sensitive)
 
     def put_financial_context(
         self,

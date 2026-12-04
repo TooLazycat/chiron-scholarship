@@ -9,26 +9,43 @@
           "properties": {
             "kind": {
               "enum": [
+                "academic_term",
+                "activity",
                 "age",
                 "aid_bracket",
                 "campus",
+                "citizenship",
+                "completed_semesters",
                 "credential",
                 "credits",
+                "disability_registered",
                 "education_level",
+                "employment_status",
                 "enrollment",
+                "entry_type",
                 "gpa",
                 "graduation_by",
                 "institution",
                 "institution_name",
+                "institution_type",
+                "language_score",
                 "major",
                 "multichild",
+                "percentile",
                 "prior_award",
                 "prior_award_type",
+                "reference",
                 "region",
+                "registered_semesters",
+                "regular_semester_exceeded",
                 "residency_months",
+                "score_100",
                 "skill",
                 "unparsed",
                 "work_available",
+                "work_experience_months",
+                "work_period",
+                "work_study_status",
                 "year_in"
               ]
             },
@@ -43,12 +60,34 @@
               ]
             },
             "value": {
-              "type": [
-                "string",
-                "integer",
-                "number",
-                "boolean",
-                "array"
+              "anyOf": [
+                {
+                  "type": [
+                    "string",
+                    "integer",
+                    "number",
+                    "boolean",
+                    "array"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "start": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "end": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ]
+                }
               ]
             },
             "period": {
@@ -73,6 +112,15 @@
               "type": "string"
             },
             "region": {
+              "type": "string"
+            },
+            "test": {
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "grade": {
               "type": "string"
             }
           },

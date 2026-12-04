@@ -5,6 +5,7 @@ import re
 import unicodedata
 from datetime import date
 
+from .condition_text import explicit_condition
 from .core import EvidenceStatus, digest
 from .eligibility import validate_rule
 
@@ -143,6 +144,18 @@ def _dated_condition(text):
         result = {"kind": "age", "value": int(age[1]), "op": _COMPARISONS[age[2]]}
         if age[3]:
             result.update(op="between", value=[int(age[1]), int(age[3])])
+    elif registration := re.fullmatch(
+        _REGION + r"에\s*주민등록(?:을\s*둔\s*(?:학생|자)|이\s*되어\s*있는\s*(?:학생|자))", text
+    ):
+        result = {
+            "kind": "region",
+            "value": registration["region"],
+            "basis": "resident_registration",
+        }
+    elif current := re.fullmatch(
+        r"현재\s*" + _REGION + r"에\s*(?:실)?거주(?:하는\s*(?:학생|자)|\s*중인\s*(?:학생|자))", text
+    ):
+        result = {"kind": "region", "value": current["region"], "basis": "current"}
     elif residence := re.fullmatch(
         _REGION
         + r"에\s*(?P<basis>주민등록을\s*두고\s*)?"
@@ -216,7 +229,11 @@ def _condition(value: str) -> dict:
         return {"kind": kind, "value": value}
 
     text = value.strip().rstrip(".").strip()
-    if parsed := _academic_condition(text) or _dated_condition(text):
+    if (
+        parsed := explicit_condition(text, _academic_condition)
+        or _academic_condition(text)
+        or _dated_condition(text)
+    ):
         return parsed
     if re.fullmatch(r"다자녀(?:\s*가구)?(?:에\s*해당하는\s*학생)?", text):
         return atom("multichild", True)

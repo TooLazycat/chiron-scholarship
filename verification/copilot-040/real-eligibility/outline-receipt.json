@@ -1,0 +1,572 @@
+{
+  "development": {
+    "base": {
+      "development_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+      "modules_sha256": {
+        "chiron.collectors.document_structure": "5fae69f2ee4c88d29adcf08495dd32ddba49e18134d971851a5ecd049e54058a",
+        "chiron.collectors.extraction": "bf901da6da764213fc4d4f59ca159bbcc84130e9fd33bc9e8890f853d4213ffd"
+      },
+      "synthetic_formats": {
+        "plain": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              0,
+              null,
+              1
+            ],
+            [
+              "성적 기준",
+              0,
+              null,
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "hwpx": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              0,
+              null,
+              1
+            ],
+            [
+              "성적 기준",
+              0,
+              null,
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "semantic_html": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "legacy_hwp_signature": {
+          "code": "ATTACHMENT_UNSUPPORTED",
+          "cause": "HWP_UNSUPPORTED"
+        }
+      },
+      "development": {
+        "dev-chosun-national-work-2026-2-3rd": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 30
+        },
+        "dev-ssu-hana-recommend-2026-2": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 14
+        },
+        "dev-seoultech-woogang-2026": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 21
+        },
+        "dev-hallym-national-excellence-stem-2026": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 14
+        },
+        "dev-yonsei-gyeongwon-7th-2026": {
+          "issues": [
+            "EMPTY_LIST_ITEM",
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 12
+        },
+        "dev-hanyang-kc-future-9th-2026": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 23
+        },
+        "dev-msu-national-work-2026-2-3rd": {
+          "issues": [
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 7
+        },
+        "dev-inha-hana-2026-corrected": {
+          "issues": [
+            "EMPTY_LIST_ITEM",
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 26
+        },
+        "dev-inu-insong-2026": {
+          "issues": [
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 5
+        },
+        "dev-cnu-geo-insong-2026": {
+          "issues": [
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 18
+        }
+      },
+      "issue_counts": {
+        "LIST_MARKER_SCOPE_UNCLEAR": 8,
+        "LIST_SEQUENCE_UNCONFIRMED": 10,
+        "EMPTY_LIST_ITEM": 2
+      }
+    },
+    "team": {
+      "development_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+      "modules_sha256": {
+        "chiron.collectors.document_structure": "439527f0ea0b3bae6137789142e2fdd91d67f7c9edd6359c89462d5774aef6fd",
+        "chiron.collectors.extraction": "ed114c310b7ebcc68f9ff56d6716f267aad74ab5f6628c40f858c163587eacc0"
+      },
+      "synthetic_formats": {
+        "plain": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "hwpx": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "semantic_html": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "legacy_hwp_signature": {
+          "code": "ATTACHMENT_UNSUPPORTED",
+          "cause": "HWP_UNSUPPORTED"
+        }
+      },
+      "development": {
+        "dev-chosun-national-work-2026-2-3rd": {
+          "issues": [
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 27
+        },
+        "dev-ssu-hana-recommend-2026-2": {
+          "issues": [],
+          "items": 14
+        },
+        "dev-seoultech-woogang-2026": {
+          "issues": [],
+          "items": 21
+        },
+        "dev-hallym-national-excellence-stem-2026": {
+          "issues": [],
+          "items": 14
+        },
+        "dev-yonsei-gyeongwon-7th-2026": {
+          "issues": [],
+          "items": 11
+        },
+        "dev-hanyang-kc-future-9th-2026": {
+          "issues": [],
+          "items": 23
+        },
+        "dev-msu-national-work-2026-2-3rd": {
+          "issues": [
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 7
+        },
+        "dev-inha-hana-2026-corrected": {
+          "issues": [
+            "EMPTY_LIST_ITEM",
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 24
+        },
+        "dev-inu-insong-2026": {
+          "issues": [],
+          "items": 5
+        },
+        "dev-cnu-geo-insong-2026": {
+          "issues": [],
+          "items": 18
+        }
+      },
+      "issue_counts": {
+        "LIST_SEQUENCE_UNCONFIRMED": 3,
+        "EMPTY_LIST_ITEM": 1,
+        "LIST_MARKER_SCOPE_UNCLEAR": 1
+      }
+    },
+    "candidate": {
+      "development_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+      "modules_sha256": {
+        "chiron.collectors.document_structure": "0a0e6b0ea78a78d673a208896bceb169c6854acebe230e9dea7683f6bb4bdcf6",
+        "chiron.collectors.extraction": "db5a780972e5f4be4527b1c5ecc80a37ae68ba51d7546296d7420e32bdc3b867"
+      },
+      "synthetic_formats": {
+        "plain": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "hwpx": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "semantic_html": {
+          "issues": [],
+          "items": [
+            [
+              "지원자격",
+              0,
+              null,
+              1
+            ],
+            [
+              "재학생",
+              1,
+              "b1",
+              1
+            ],
+            [
+              "성적 기준",
+              1,
+              "b1",
+              2
+            ],
+            [
+              "제출서류",
+              0,
+              null,
+              2
+            ]
+          ]
+        },
+        "legacy_hwp_signature": {
+          "code": "ATTACHMENT_UNSUPPORTED",
+          "cause": "HWP_UNSUPPORTED"
+        }
+      },
+      "development": {
+        "dev-chosun-national-work-2026-2-3rd": {
+          "issues": [
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 27
+        },
+        "dev-ssu-hana-recommend-2026-2": {
+          "issues": [],
+          "items": 14
+        },
+        "dev-seoultech-woogang-2026": {
+          "issues": [],
+          "items": 21
+        },
+        "dev-hallym-national-excellence-stem-2026": {
+          "issues": [],
+          "items": 14
+        },
+        "dev-yonsei-gyeongwon-7th-2026": {
+          "issues": [],
+          "items": 10
+        },
+        "dev-hanyang-kc-future-9th-2026": {
+          "issues": [],
+          "items": 23
+        },
+        "dev-msu-national-work-2026-2-3rd": {
+          "issues": [
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 7
+        },
+        "dev-inha-hana-2026-corrected": {
+          "issues": [
+            "EMPTY_LIST_ITEM",
+            "LIST_MARKER_SCOPE_UNCLEAR",
+            "LIST_SEQUENCE_UNCONFIRMED"
+          ],
+          "items": 24
+        },
+        "dev-inu-insong-2026": {
+          "issues": [],
+          "items": 5
+        },
+        "dev-cnu-geo-insong-2026": {
+          "issues": [],
+          "items": 18
+        }
+      },
+      "issue_counts": {
+        "LIST_SEQUENCE_UNCONFIRMED": 3,
+        "EMPTY_LIST_ITEM": 1,
+        "LIST_MARKER_SCOPE_UNCLEAR": 1
+      }
+    }
+  },
+  "full_suite": {
+    "python": "3.14.7",
+    "mcp": "1.30.0",
+    "ruff": "0.16.10",
+    "pypdf": "7.2.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "suites": {
+      "base": {
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-t",
+          ".",
+          "-v"
+        ],
+        "commit": "d4572c2176082aa926645593751c7d3da62050c8",
+        "exit_code": 0,
+        "elapsed_seconds": 63.39,
+        "tests": [
+          "667"
+        ],
+        "test_summary": [
+          "OK (skipped=2)"
+        ],
+        "failures": [],
+        "skipped": [
+          [
+            "test_linux_existing_attributes_survive_register_and_remove (tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove)",
+            "'Linux extended attribute test'"
+          ],
+          [
+            "test_windows_explicit_dacl_survives_register_and_remove (tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove)",
+            "'Windows DACL test'"
+          ]
+        ]
+      },
+      "team": {
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-t",
+          ".",
+          "-v"
+        ],
+        "commit": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+        "exit_code": 0,
+        "elapsed_seconds": 64.63,
+        "tests": [
+          "673"
+        ],
+        "test_summary": [
+          "OK (skipped=2)"
+        ],
+        "failures": [],
+        "skipped": [
+          [
+            "test_linux_existing_attributes_survive_register_and_remove (tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove)",
+            "'Linux extended attribute test'"
+          ],
+          [
+            "test_windows_explicit_dacl_survives_register_and_remove (tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove)",
+            "'Windows DACL test'"
+          ]
+        ]
+      }
+    }
+  }
+}
