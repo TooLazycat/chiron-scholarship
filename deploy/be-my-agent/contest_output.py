@@ -172,9 +172,20 @@ def contest_tools(entries):
     return tools
 
 
-def safe_envelope(request, response):
+def result_envelope(response, projected):
+    output = projected if projected is not None else {"code": "PUBLIC_RESULT_UNAVAILABLE"}
+    return {
+        "jsonrpc": "2.0", "id": response.get("id"),
+        "result": {
+            "structuredContent": output, "isError": projected is None,
+            "content": [{"type": "text", "text": json.dumps(output, ensure_ascii=False, separators=(",", ":"))}],
+        },
+    }
+
+
+def safe_envelope(request, response, extra_tools=()):
     if request.get("method") == "tools/list" and "result" in response:
-        return {**response, "result": {"tools": contest_tools(response["result"]["tools"])}}
+        return {**response, "result": {"tools": [*contest_tools(response["result"]["tools"]), *extra_tools]}}
     if request.get("method") != "tools/call":
         if isinstance(response.get("error"), dict):
             return {
@@ -188,11 +199,4 @@ def safe_envelope(request, response):
     data = result.get("structuredContent")
     allowed = name != "get_opportunity_evidence" or set(params.get("arguments", {})) == {"opportunity_id"}
     projected = safe_result(name, data) if allowed and isinstance(data, dict) and not result.get("isError") else None
-    output = projected if projected is not None else {"code": "PUBLIC_RESULT_UNAVAILABLE"}
-    return {
-        "jsonrpc": "2.0", "id": response.get("id"),
-        "result": {
-            "structuredContent": output, "isError": projected is None,
-            "content": [{"type": "text", "text": json.dumps(output, ensure_ascii=False, separators=(",", ":"))}],
-        },
-    }
+    return result_envelope(response, projected)

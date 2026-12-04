@@ -6,10 +6,11 @@ from pathlib import Path
 from chiron.integrations.remote_guard import reply
 from chiron.integrations.remote_mcp import create_app
 
-from contest_output import safe_envelope
+from contest_engines import ENGINE_TOOLS, engine_result
+from contest_output import result_envelope, safe_envelope
 
 
-async def serve_mcp(app, scope, receive, send):
+async def serve_mcp(app, scope, receive, send, data_dir):
     request_bytes = bytearray()
     start = None
 
@@ -34,7 +35,11 @@ async def serve_mcp(app, scope, receive, send):
                 response = json.loads(body)
                 if response.get("jsonrpc") == "2.0":
                     request = json.loads(request_bytes)
-                    response = safe_envelope(request, response)
+                    extended, output = await engine_result(request, response, data_dir)
+                    response = (
+                        result_envelope(response, output)
+                        if extended else safe_envelope(request, response, ENGINE_TOOLS)
+                    )
                     body = json.dumps(response, ensure_ascii=False, separators=(",", ":")).encode()
             except (ValueError, TypeError, AttributeError, KeyError, RecursionError):
                 await reply(send, 502, {"error": "PUBLIC_RESULT_UNAVAILABLE"})
@@ -48,8 +53,9 @@ async def serve_mcp(app, scope, receive, send):
 
 
 class ManagedIngress:
-    def __init__(self, public_app):
+    def __init__(self, public_app, data_dir):
         self.public_app = public_app
+        self.data_dir = data_dir
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -79,7 +85,7 @@ class ManagedIngress:
             "headers": forwarded,
         }
         if path == "/mcp" and scope["method"] == "POST":
-            await serve_mcp(self.public_app, local, receive, send)
+            await serve_mcp(self.public_app, local, receive, send, self.data_dir)
         else:
             await self.public_app(local, receive, send)
 
@@ -87,8 +93,9 @@ class ManagedIngress:
 if __name__ == "__main__":
     import uvicorn
 
+    data_dir = Path("/opt/chiron/public-data")
     uvicorn.run(
-        ManagedIngress(create_app(Path("/opt/chiron/public-data"))),
+        ManagedIngress(create_app(data_dir), data_dir),
         host="0.0.0.0",
         port=8000,
         proxy_headers=False,

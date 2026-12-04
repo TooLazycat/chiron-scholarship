@@ -10,6 +10,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 COPY configs/distribution-constraints.txt ./constraints.txt
 COPY deploy/be-my-agent/project_chiron-0.3.3-py3-none-any.whl deploy/be-my-agent/seed.py deploy/be-my-agent/managed.py deploy/be-my-agent/contest_output.py deploy/be-my-agent/official_seed.py ./
+COPY deploy/be-my-agent/contest_engines.py deploy/be-my-agent/contest_intelligence.py deploy/be-my-agent/contest_optimization.py ./
 RUN echo "804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6  project_chiron-0.3.3-py3-none-any.whl" | sha256sum -c - \
     && python -m pip install --no-cache-dir --only-binary=:all: --constraint constraints.txt './project_chiron-0.3.3-py3-none-any.whl[mcp]' \
     && python -m pip check \
