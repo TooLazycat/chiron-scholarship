@@ -1,0 +1,54 @@
+name: Validate CHIRON Builder image
+on:
+  push:
+    branches: [bemyagent-v033-linux-check]
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the v0.3.3 image
+        run: docker build --progress=plain --tag chiron-builder-check .
+      - name: Verify MCP readiness, identity and exposed tools
+        run: |
+          docker run --detach --name chiron-builder-check --publish 127.0.0.1:8000:8000 chiron-builder-check
+          curl --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/readyz
+          python3 - <<'PY'
+          import json
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          def mcp(method, params=None):
+              body = {"jsonrpc": "2.0", "id": 1, "method": method}
+              if params is not None:
+                  body["params"] = params
+              request = Request(
+                  "http://127.0.0.1:8000/mcp",
+                  data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+              )
+              with urlopen(request, timeout=10) as response:
+                  return json.load(response)["result"]
+
+          about = mcp("initialize", {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "linux-smoke", "version": "1"}})
+          print(about["serverInfo"])
+          actual = {item["name"] for item in mcp("tools/list")["tools"]}
+          expected = {"search_opportunities", "get_opportunity", "get_opportunity_evidence", "get_opportunity_history", "get_coverage", "list_sources", "get_source_status"}
+          assert actual == expected, actual
+          result = mcp("tools/call", {"name": "search_opportunities", "arguments": {"keyword": "장학"}})
+          key = result["structuredContent"]["items"][0]["id"]
+          evidence = mcp("tools/call", {"name": "get_opportunity_evidence", "arguments": {"opportunity_id": key}})
+          assert evidence["structuredContent"]["id"] == key
+          try:
+              urlopen("http://127.0.0.1:8000/mcp/personal", timeout=10)
+          except HTTPError as error:
+              assert error.code == 404
+          else:
+              raise AssertionError("Personal endpoint is exposed")
+          PY
+      - name: Show container startup logs
+        if: always()
+        run: docker logs chiron-builder-check || true
