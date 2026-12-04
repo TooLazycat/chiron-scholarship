@@ -48,6 +48,7 @@ class LocalConditionInspectionTests(TestCase):
         self.assertFalse(rows[0]["qualifiers"])
         self.assertIn("optional", rows[1]["qualifiers"])
         self.assertIn("stage_limited", rows[2]["qualifiers"])
+        self.assertTrue(any("단계" in message for message in rows[2]["scope_checks"]))
         self.assertIn("preference", rows[3]["qualifiers"])
         self.assertIn("exception", rows[4]["qualifiers"])
         self.assertEqual(result["omitted"]["contact"], 1)

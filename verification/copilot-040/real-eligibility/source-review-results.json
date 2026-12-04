@@ -1,0 +1,176 @@
+{
+  "scope": "supplementary_source_inspection_public_development",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "targets_sha256": "84237319023a41f416b4d8db4cd33e062bb48315df266f73fd41bd89cb3663c1",
+  "cases": [
+    {
+      "id": "dev-chosun-national-work-2026-2-3rd",
+      "source_body_sha256": "b5348e31b23465d8ad2a4c1966390040d3f9087ea1fd618e7246a5802262485d",
+      "source_lines": 34,
+      "target_line": 6,
+      "matched_target": true,
+      "observations": 9,
+      "exact_lines": 9,
+      "cue_spans": 14,
+      "exact_spans": 14,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-ssu-hana-recommend-2026-2",
+      "source_body_sha256": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+      "source_lines": 25,
+      "target_line": 10,
+      "matched_target": true,
+      "observations": 10,
+      "exact_lines": 10,
+      "cue_spans": 19,
+      "exact_spans": 19,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-seoultech-woogang-2026",
+      "source_body_sha256": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+      "source_lines": 25,
+      "target_line": 21,
+      "matched_target": true,
+      "observations": 12,
+      "exact_lines": 12,
+      "cue_spans": 16,
+      "exact_spans": 16,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-hallym-national-excellence-stem-2026",
+      "source_body_sha256": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+      "source_lines": 15,
+      "target_line": 3,
+      "matched_target": true,
+      "observations": 7,
+      "exact_lines": 7,
+      "cue_spans": 12,
+      "exact_spans": 12,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-yonsei-gyeongwon-7th-2026",
+      "source_body_sha256": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+      "source_lines": 16,
+      "target_line": 10,
+      "matched_target": true,
+      "observations": 6,
+      "exact_lines": 6,
+      "cue_spans": 11,
+      "exact_spans": 11,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-hanyang-kc-future-9th-2026",
+      "source_body_sha256": "d10f9d6de494e696b64c8857419e62cb55ef4835bab34fc31f357425726c8258",
+      "source_lines": 28,
+      "target_line": 6,
+      "matched_target": true,
+      "observations": 17,
+      "exact_lines": 17,
+      "cue_spans": 24,
+      "exact_spans": 24,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-msu-national-work-2026-2-3rd",
+      "source_body_sha256": "1971a0197aee09f9cc2b7b1fe733867c5277532ef015ba70e2c5fb9abdfbc80c",
+      "source_lines": 21,
+      "target_line": 7,
+      "matched_target": true,
+      "observations": 8,
+      "exact_lines": 8,
+      "cue_spans": 12,
+      "exact_spans": 12,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-inha-hana-2026-corrected",
+      "source_body_sha256": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+      "source_lines": 30,
+      "target_line": 9,
+      "matched_target": true,
+      "observations": 14,
+      "exact_lines": 14,
+      "cue_spans": 25,
+      "exact_spans": 25,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-inu-insong-2026",
+      "source_body_sha256": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+      "source_lines": 28,
+      "target_line": 14,
+      "matched_target": true,
+      "observations": 14,
+      "exact_lines": 14,
+      "cue_spans": 21,
+      "exact_spans": 21,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    },
+    {
+      "id": "dev-cnu-geo-insong-2026",
+      "source_body_sha256": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+      "source_lines": 22,
+      "target_line": 17,
+      "matched_target": true,
+      "observations": 10,
+      "exact_lines": 10,
+      "cue_spans": 14,
+      "exact_spans": 14,
+      "omitted": {
+        "contact": 0,
+        "long_line": 0,
+        "result_limit": 0
+      }
+    }
+  ],
+  "notice_count": 10,
+  "totals": {
+    "matched_target": 10,
+    "source_lines": 244,
+    "observations": 107,
+    "exact_lines": 107,
+    "cue_spans": 168,
+    "exact_spans": 168
+  }
+}

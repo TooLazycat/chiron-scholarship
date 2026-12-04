@@ -1,0 +1,42 @@
+{
+  "schema": "chiron.post-run-proposal-wire-replay/1",
+  "input_experiment": "D",
+  "product_revision_at_model_run": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+  "original_model_response_sha256": "d15e192668285c497d8bd45fae0a230dabf140d61014e22c1cfad0a56ff7bd7b",
+  "frozen_input_tasks_sha256": "2cb19c121f1d9a02f6b83637fa21d2cc5b453f2ffd51b6b00b6e69fce3ac1d36",
+  "original_decision_accuracy": {
+    "numerator": 39,
+    "denominator": 70,
+    "ratio": 0.5571
+  },
+  "new_model_calls": 0,
+  "changed_runtime_decisions": null,
+  "schemas": {
+    "frozen": {
+      "file_sha256": "c61dee5fceede62bfbc3a605918340163314b875032c73b46b2b927e56564a38",
+      "compact_json_bytes": 2387,
+      "accepted": 5,
+      "rejected": 0,
+      "valid_by_case": {
+        "dev-ssu-hana-recommend-2026-2": true,
+        "dev-hallym-national-excellence-stem-2026": true,
+        "dev-hanyang-kc-future-9th-2026": true,
+        "dev-inu-insong-2026": true,
+        "dev-cnu-geo-insong-2026": true
+      }
+    },
+    "hardened": {
+      "file_sha256": "041182a088ab08cf757c62a51c43a28d43fe2588422147fc75b8fbd19937c95c",
+      "compact_json_bytes": 8535,
+      "accepted": 2,
+      "rejected": 3,
+      "valid_by_case": {
+        "dev-ssu-hana-recommend-2026-2": true,
+        "dev-hallym-national-excellence-stem-2026": false,
+        "dev-hanyang-kc-future-9th-2026": true,
+        "dev-inu-insong-2026": false,
+        "dev-cnu-geo-insong-2026": false
+      }
+    }
+  }
+}

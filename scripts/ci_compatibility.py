@@ -28,6 +28,7 @@ NATIVE = {
     "windows-2025": ("Windows", "x64"),
 }
 CORE_SKIPS = {
+    "optional Draft 2020-12 schema validator",
     "Install optional MCP requirements for stdio protocol tests",
     "Optional MCP SDK is required",
     "Install the optional MCP SDK for subprocess protocol checks",

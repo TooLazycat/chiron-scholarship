@@ -85,6 +85,16 @@ chiron-core --data-dir "$data" recommend --mode eligibility --use-owner-context
 
 공고 검색이나 추천에서 고른 항목은 `start --opportunity-id ID`로 연결한다. 공고의 회사와 직무를 확인할 자료가 부족하면 채용 안내와 양식 설명을 추가한다. 공고가 정정되면 해당 지원서의 자료를 다시 검토한다.
 
+### 자격을 확인하는 동안 공고에서 준비할 항목 찾기
+
+공고 본문을 UTF-8 텍스트로 저장한 뒤 다음 명령을 실행한다. 원본에 표시할 공식 주소를 알고 있으면 `--source-url`로 함께 기록할 수 있다.
+
+```sh
+chiron-core copilot inspect-conditions notice.txt
+```
+
+`observations`에서 인용문과 줄 번호를 읽는다. `topics`와 `qualifiers`에는 어느 구절에서 서류, 학업 성적, 예외, 선택 제출, 선발 단계 등을 찾았는지 표시한다. `review_actions`와 `scope_checks`에서 다음 확인 사항을 읽을 수 있다. 가령 1차 선발자에게만 증빙을 요구하는 줄은 서류와 선발 단계가 함께 표시된다. 복사본의 SHA-256과 원문 위치로 같은 줄을 다시 찾을 수 있다. 여러 줄에 걸친 예외와 첨부 원문은 직접 확인한다. 개인 프로필, 자격 판정과 지원서 진행 상태는 별도의 `assess` 및 지원 준비 절차에서 관리한다. [공개 개발 공고 10건의 원문 위치 검사](../verification/copilot-040/real-eligibility/source-review.md)
+
 ### 문장 표현을 다듬으려면
 
 문서를 생성한 뒤 로컬 편집 클라이언트로 넘길 문항을 고른다. 다음 명령은 자기소개서 첫 문항의 확인된 행동, 상황, 과제와 개인 또는 팀 성과 중 실제 답변에 들어간 구절만 새 파일에 담는다. 이력서, 경험기술서, 포트폴리오는 각각 `--kind resume`, `--kind experience`, `--kind portfolio`로 고를 수 있다. 이름과 연락처 필드, 다른 문항, 전체 포트폴리오는 넘겨주지 않는다. 선택한 경험의 서술 자체에 식별 정보가 들어갈 수 있으므로 파일을 열 환경은 소유자가 정한다.

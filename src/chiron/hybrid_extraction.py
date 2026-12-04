@@ -13,7 +13,7 @@ from .condition_text import corroborated_interval
 from .core import ChironError, EvidenceStatus, canonical_url, digest, json_text
 from .document_certificate import CITATION, MARKER, NODE_PREFIX, document_certificate
 from .eligibility import BOOL_KINDS, COUNTS, TEXT_KINDS, validate_rule
-from .eligibility_context import EXTENDED_KINDS
+from .eligibility_context import ENUMS, PERIODS, SCORES, TERM_FIELDS
 from .notice_semantics import (
     condition_rule,
     conjunction,
@@ -63,7 +63,7 @@ ENUMERATION = re.compile(
 
 
 def proposal_schema():
-    """JSON wire shape. validate_rule additionally checks per-kind periods, types and ranges."""
+    """Draft 2020-12 response contract; the engine rechecks tree budgets and related values."""
     string = {"type": "string"}
 
     def obj(properties, required=None):
@@ -74,44 +74,172 @@ def proposal_schema():
             "required": list(properties) if required is None else required,
         }
 
-    ref = {"$ref": "#/$defs/rule"}
-    atom = obj(
-        {
-            "kind": {
-                "enum": sorted(
-                    TEXT_KINDS | BOOL_KINDS | set(COUNTS) | EXTENDED_KINDS | {"gpa", "year_in"}
-                )
-            },
-            "op": {"enum": ["eq", "gt", "gte", "lt", "lte", "between"]},
-            "value": {
-                "anyOf": [
-                    {"type": ["string", "integer", "number", "boolean", "array"]},
-                    obj(
-                        {
-                            "start": {"type": "string", "format": "date"},
-                            "end": {"type": "string", "format": "date"},
-                        }
-                    ),
-                ]
-            },
-            "period": {"enum": ["previous_term", "cumulative"]},
-            "scale": {"type": ["string", "number"]},
-            "as_of": string,
-            "term": string,
-            "basis": string,
-            "region": string,
-            "test": string,
-            "domain": string,
-            "grade": string,
+    def ref(name):
+        return {"$ref": "#/$defs/" + name}
+
+    def decimal_limit(high, digits):
+        # Both integer strings and bounded decimal strings are legal engine inputs.
+        places = len(str(high)) - 1
+        return {
+            "anyOf": [
+                {"type": "number", "minimum": 0, "maximum": high},
+                {
+                    "type": "string",
+                    "pattern": rf"^(?=[0-9]{{1,{digits}}}(?:\.[0-9]{{1,4}})?$)"
+                    rf"0*(?:[0-9]{{1,{places}}}(?:\.[0-9]{{1,4}})?|{high}(?:\.0{{1,4}})?)$",
+                },
+            ]
+        }
+
+    def short_label(limit):
+        # Names may contain outer spaces; the engine measures their stripped length.
+        return {
+            "type": "string",
+            "pattern": rf"^(?!.*[\x00-\x1f\x7f-\x9f]) *\S(?:.{{0,{limit - 2}}}\S)? *$",
+        }
+
+    defs = {
+        "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
         },
-        ["kind", "value"],
+        "term": {"type": "string", "pattern": "^20[0-9]{2}-[12]$"},
+        "period": {"enum": sorted(PERIODS)},
+        "basis": {"enum": ["current", "resident_registration"]},
+        "label": short_label(120),
+        "contextLabel": short_label(100),
+        "comparison": {"enum": ["eq", "gt", "gte", "lt", "lte", "between"]},
+    }
+    for high, digits in [(10, 4), (100, 5), (10000, 5)]:
+        defs[f"decimal{high}"] = decimal_limit(high, digits)
+    defs["positive"] = {
+        "not": {
+            "anyOf": [
+                {"const": 0},
+                {"type": "string", "pattern": "^0+(?:\\.0+)?$"},
+            ]
+        }
+    }
+
+    atoms = []
+
+    def atom(kinds, value, required=(), **optional):
+        kind = {"const": kinds} if isinstance(kinds, str) else {"enum": sorted(kinds)}
+        branch = {
+            "properties": {"kind": kind, "value": value, **optional},
+            "additionalProperties": False,
+        }
+        if required:
+            branch["required"] = list(required)
+        atoms.append(branch)
+
+    def numeric(kinds, scalar, required=(), **context):
+        value = {"anyOf": [scalar, {"type": "array", "items": scalar}]}
+        atom(kinds, value, ("op", *required), op=ref("comparison"), **context)
+
+    term, day = ref("term"), ref("date")
+    period, basis = ref("period"), ref("basis")
+    label, context_label = ref("label"), ref("contextLabel")
+    special_text = {
+        "region",
+        "credential",
+        "prior_award",
+        "prior_award_type",
+        "graduation_by",
+        "unparsed",
+    }
+    atom(TEXT_KINDS - special_text, label)
+    atom("region", label, as_of=day, basis=basis)
+    atom("credential", label, as_of=day, grade=label)
+    atom("prior_award", label, term=term)
+    atom("prior_award_type", {"enum": ["living", "tuition"]}, term=term)
+    atom("graduation_by", day)
+    atom("unparsed", {"type": "string", "maxLength": 240})
+    atom(
+        "year_in",
+        {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1, "maximum": 8}},
     )
-    expr = obj(
+    atom(BOOL_KINDS | {"disability_registered"}, {"type": "boolean"})
+    atom("regular_semester_exceeded", {"type": "boolean"}, term=term)
+    atom({"activity", "reference"}, context_label)
+    atom("academic_term", term)
+    atom("work_period", obj({"start": day, "end": day}))
+    atom("citizenship", {"type": "string", "pattern": "^[A-Z]{2}$"})
+    for kind, values in ENUMS.items():
+        atom(kind, {"enum": sorted(values)})
+    for kind, values in TERM_FIELDS.items():
+        if isinstance(values, set):
+            atom(kind, {"enum": sorted(values)}, term=term)
+
+    numeric(
+        "gpa",
+        ref("decimal10"),
+        ("period",),
+        period=period,
+        term=term,
+        scale={"allOf": [ref("decimal10"), ref("positive")]},
+    )
+    count_context = {
+        "credits": {"period": period, "term": term},
+        "aid_bracket": {"term": term},
+        "age": {"as_of": day},
+        "residency_months": {"as_of": day, "region": label, "basis": basis},
+    }
+    for kind, maximum in COUNTS.items():
+        numeric(
+            kind,
+            {"type": "integer", "minimum": 0, "maximum": maximum},
+            ("period",) if kind == "credits" else (),
+            **count_context[kind],
+        )
+    numeric(SCORES, ref("decimal100"), ("period",), period=period, term=term)
+    numeric(
+        {"registered_semesters", "completed_semesters"},
+        {"type": "integer", "minimum": 0, "maximum": 100},
+        term=term,
+    )
+    numeric(
+        "language_score",
+        ref("decimal10000"),
+        ("test",),
+        test=context_label,
+        scale={"allOf": [ref("decimal10000"), ref("positive")]},
+    )
+    numeric(
+        "work_experience_months",
+        {"type": "integer", "minimum": 0, "maximum": 1200},
+        ("domain",),
+        domain=context_label,
+    )
+    logic = obj(
         {
             "operator": {"enum": ["all", "any", "not"]},
-            "conditions": {"type": "array", "minItems": 1, "maxItems": 49, "items": ref},
+            "conditions": {"type": "array", "minItems": 1, "maxItems": 49, "items": ref("rule")},
         }
     )
+    logic.update(
+        {
+            "if": {"properties": {"operator": {"const": "not"}}},
+            "then": {"properties": {"conditions": {"maxItems": 1}}},
+        }
+    )
+    defs["rule"] = {
+        "type": "object",
+        "if": {"required": ["operator"]},
+        "then": logic,
+        "else": {
+            "required": ["kind", "value"],
+            "oneOf": atoms,
+            # Only between takes a two-element operand. year_in has no op.
+            "if": {"required": ["op"]},
+            "then": {
+                "if": {"properties": {"op": {"const": "between"}}},
+                "then": {"properties": {"value": {"type": "array", "minItems": 2, "maxItems": 2}}},
+                "else": {"properties": {"value": {"not": {"type": "array"}}}},
+            },
+        },
+    }
     claim = obj(
         {
             "segment_id": {"type": "string", "pattern": "^[a-f0-9]{24}$"},
@@ -119,12 +247,12 @@ def proposal_schema():
             "program": {"type": ["string", "null"]},
             "quote": {"type": "string", "minLength": 1, "maxLength": 1000},
             "locator": {"type": "string", "minLength": 1, "maxLength": 160},
-            "rule": {"anyOf": [ref, {"type": "null"}]},
+            "rule": {"anyOf": [ref("rule"), {"type": "null"}]},
         }
     )
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$defs": {"rule": {"oneOf": [atom, expr]}},
+        "$defs": defs,
         **obj(
             {
                 "schema": {"const": PROPOSAL},
