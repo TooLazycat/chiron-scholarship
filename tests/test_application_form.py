@@ -52,6 +52,25 @@ class FormTests(FormFixture, unittest.TestCase):
         self.assertEqual(by_key["check"]["when"], "track")
         self.assertEqual(by_key["alias"]["label"], "직무 선택 표시 이름")
 
+    def test_select_labels_exclude_disabled_options_and_context(self):
+        html = """<form><fieldset><legend>직무 선택</legend><label>희망 직무
+        <select name="role"><option value="">선택<option label="연구" value="r">분석
+        <optgroup disabled><option value="x">보류</optgroup>
+        <option disabled>차단</option><option>운영</select></label>
+        <input name="experience" placeholder="주요 경험"></fieldset></form>"""
+        role, experience = discover_form(html)["fields"]
+        self.assertEqual(role["control_label"], "희망 직무")
+        self.assertEqual(role["label"], "직무 선택 희망 직무")
+        self.assertEqual(
+            role["option_labels"],
+            [
+                {"value": "", "label": "선택"},
+                {"value": "r", "label": "연구"},
+                {"value": "운영", "label": "운영"},
+            ],
+        )
+        self.assertEqual(experience["control_label"], "주요 경험")
+
     def test_changed_form_and_protected_actions_return_before_browser(self):
         changed = self.fill(
             html=self.html.replace('maxlength="40"', 'maxlength="30"'),

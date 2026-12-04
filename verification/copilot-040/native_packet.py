@@ -15,15 +15,25 @@ import chiron
 WINDOWS_ACL = """
 $ErrorActionPreference = 'Stop'
 $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$target = Get-Item -LiteralPath $env:CHIRON_QA_PACKET
-$paths = @($target) + @(Get-ChildItem -LiteralPath $target.FullName -Recurse -Force)
+$dir = $env:CHIRON_QA_PACKET
+$paths = @($dir) + [System.IO.Directory]::GetFileSystemEntries(
+    $dir, '*', [System.IO.SearchOption]::AllDirectories)
 foreach ($path in $paths) {
-    $acl = Get-Acl -LiteralPath $path.FullName
-    $rules = @($acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]) |
-        Where-Object { $_.AccessControlType -eq 'Allow' })
-    if (!$rules.Count -or @($rules | Where-Object { $_.IdentityReference.Value -ne $sid }).Count) {
-        throw 'Application packet has a non-owner access rule or lacks owner access.'
+    if ([System.IO.Directory]::Exists($path)) {
+        $acl = [System.IO.Directory]::GetAccessControl($path)
+    } else {
+        $acl = [System.IO.File]::GetAccessControl($path)
     }
+    $ownerAllowed = $false
+    foreach ($rule in $acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])) {
+        if ($rule.AccessControlType -eq 'Allow') {
+            if ($rule.IdentityReference.Value -ne $sid) {
+                throw 'Application packet has a non-owner access rule.'
+            }
+            $ownerAllowed = $true
+        }
+    }
+    if (!$ownerAllowed) { throw 'Application packet lacks owner access.' }
 }
 """
 

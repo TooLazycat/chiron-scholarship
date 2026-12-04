@@ -6,6 +6,7 @@ import io
 import json
 import mimetypes
 import re
+import time
 import zipfile
 from html import escape
 from html.parser import HTMLParser
@@ -36,6 +37,7 @@ class _FormParser(HTMLParser):
         self.label = None
         self.select = None
         self.option = None
+        self.disabled_optgroup = False
         self.issues = []
         self.fieldsets = []
         self.legend = False
@@ -74,6 +76,7 @@ class _FormParser(HTMLParser):
                 "required": "required" in attrs or attrs.get("aria-required") == "true",
                 "accept": attrs.get("accept") or "",
                 "options": [],
+                "option_labels": [],
                 "maxlength": attrs.get("maxlength"),
                 "max_bytes": attrs.get("data-max-bytes"),
                 "step": next((g["step"] for g in reversed(self.fieldsets) if g["step"]), "1"),
@@ -104,8 +107,30 @@ class _FormParser(HTMLParser):
             self.fields.append(control)
             if tag == "select":
                 self.select = control
+                self.disabled_optgroup = False
+        elif tag == "optgroup" and self.select is not None:
+            self._finish_option()
+            self.disabled_optgroup = "disabled" in attrs
         elif tag == "option" and self.select is not None:
-            self.option = {"value": attrs.get("value"), "text": [], "disabled": "disabled" in attrs}
+            self._finish_option()
+            self.option = {
+                "value": attrs.get("value"),
+                "label": attrs.get("label"),
+                "text": [],
+                "disabled": self.disabled_optgroup
+                or "disabled" in attrs
+                or "hidden" in attrs
+                or attrs.get("aria-disabled") == "true",
+            }
+
+    def _finish_option(self):
+        option = self.option
+        if option is not None and not option["disabled"]:
+            text = " ".join("".join(option["text"]).split())
+            value = option["value"] if option["value"] is not None else text
+            self.select["options"].append(value)
+            self.select["option_labels"].append({"value": value, "label": option["label"] or text})
+        self.option = None
 
     def handle_endtag(self, tag):
         if tag == "form":
@@ -116,19 +141,18 @@ class _FormParser(HTMLParser):
             self.fieldsets.pop()
         elif tag == "legend":
             self.legend = False
-        elif tag == "option" and self.option is not None and self.select is not None:
-            value = self.option["value"]
-            if not self.option["disabled"]:
-                self.select["options"].append(
-                    value if value is not None else " ".join(self.option["text"]).strip()
-                )
-            self.option = None
+        elif tag == "option":
+            self._finish_option()
+        elif tag == "optgroup":
+            self._finish_option()
+            self.disabled_optgroup = False
         elif tag == "select":
+            self._finish_option()
             self.select = None
-            self.option = None
+            self.disabled_optgroup = False
 
     def handle_data(self, data):
-        if self.label is not None:
+        if self.label is not None and self.select is None:
             self.label["text"].append(data)
         if self.legend and self.fieldsets:
             self.fieldsets[-1]["text"].append(data)
@@ -157,8 +181,8 @@ def discover_form(html: str) -> dict:
             or any(item is field for item in label["fields"])
         ]
         groups = [" ".join(group["text"]) for group in field.pop("_groups")]
-        label_text = " ".join(filter(None, [*groups, *labels, field["label"]]))
-        field["label"] = " ".join(label_text.split())
+        field["control_label"] = " ".join(" ".join(filter(None, [*labels, field["label"]])).split())
+        field["label"] = " ".join(" ".join([*groups, field["control_label"]]).split())
         hints = " ".join((key, field["id"], field["label"], field.pop("_hints")))
         if _MANUAL_LABEL.search(hints) and field["mode"] != "ignored":
             field["mode"] = "manual"
@@ -414,16 +438,27 @@ def _fill_page(page, html, schema, inputs, uploads, report):
             continue
         element = controls.nth(i)
         if key in uploads:
-            observed = element.evaluate("""async el => {
-                if (el.files.length !== 1) return null;
-                const file = el.files[0];
-                const data = await new Promise((ok, fail) => {
+            # Page callbacks are disabled. The browser still services FileReader I/O;
+            # poll its native state through the driver with a fixed deadline.
+            element.evaluate("""el => {
+                window.__chironReader = null;
+                if (el.files.length === 1) {
                     const reader = new FileReader();
-                    reader.onload = () => ok(reader.result.split(',')[1]);
-                    reader.onerror = fail;
-                    reader.readAsDataURL(file);
-                });
-                return [file.name, data];
+                    window.__chironReader = reader;
+                    reader.readAsDataURL(el.files[0]);
+                }
+            }""")
+            deadline = time.monotonic() + 5
+            while not page.evaluate(
+                "() => !window.__chironReader || window.__chironReader.readyState === 2"
+            ):
+                if time.monotonic() >= deadline:
+                    break
+                time.sleep(0.05)
+            observed = element.evaluate("""el => {
+                const reader = window.__chironReader;
+                if (!reader || reader.error || typeof reader.result !== 'string') return null;
+                return [el.files[0].name, reader.result.split(',')[1]];
             }""")
             correct = bool(
                 observed
