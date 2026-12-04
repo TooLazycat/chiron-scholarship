@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CHIRON 독립 자격 평가 v2 / 공고 한 건",
+  "$comment": "판정 절차 independent-v2-protocol.md, 합성 예시 independent-v2-synthetic.json. 공개 저장소에는 실제 평가 레코드를 넣지 않는다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_class", "case_id", "as_of", "operational_as_of", "sources", "correction_review", "clauses", "rule", "profiles", "decisions", "adjudication"],
+  "properties": {
+    "$schema": {"const": "independent-v2.schema.json"},
+    "protocol": {"const": "independent-v2-protocol.md"},
+    "schema_version": {"const": 2},
+    "record_class": {"enum": ["synthetic_example", "custodian_private"]},
+    "case_id": {"$ref": "#/$defs/id"},
+    "as_of": {"$ref": "#/$defs/instant"},
+    "operational_as_of": {"$ref": "#/$defs/instant"},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "correction_review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "checked_at", "urls_checked", "explanation"],
+      "properties": {
+        "status": {"enum": ["none_found", "applied", "unresolved", "not_checked"]},
+        "checked_at": {"oneOf": [{"$ref": "#/$defs/instant"}, {"type": "null"}]},
+        "urls_checked": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/url"}},
+        "explanation": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"status": {"const": "not_checked"}}},
+      "then": {"properties": {"checked_at": {"type": "null"}, "urls_checked": {"maxItems": 0}}},
+      "else": {"properties": {"checked_at": {"$ref": "#/$defs/instant"}, "urls_checked": {"minItems": 1}}}
+    },
+    "clauses": {"type": "array", "items": {"$ref": "#/$defs/clause"}},
+    "rule": {"oneOf": [{"$ref": "#/$defs/expr"}, {"type": "null"}]},
+    "profiles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/profile"}},
+    "decisions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/decision"}},
+    "adjudication": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reviews", "status", "adjudicator", "resolution", "locked_at"],
+      "properties": {
+        "reviews": {
+          "type": "array", "minItems": 2, "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["annotator", "independent_review_sha256"],
+            "properties": {"annotator": {"$ref": "#/$defs/id"}, "independent_review_sha256": {"$ref": "#/$defs/hash"}}
+          }
+        },
+        "status": {"enum": ["agreed", "resolved", "unresolved"]},
+        "adjudicator": {"$ref": "#/$defs/id"},
+        "resolution": {"$ref": "#/$defs/text"},
+        "locked_at": {"$ref": "#/$defs/instant"}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "url": {"type": "string", "format": "uri", "pattern": "^https?://[^/ ]+"},
+    "instant": {"type": "string", "format": "date-time"},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "role", "publisher", "url", "observed_at", "published_at", "maturity", "limitations", "supersedes"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/id"},
+        "role": {"enum": ["notice", "attachment", "correction", "application_portal", "index", "other"]},
+        "publisher": {"$ref": "#/$defs/text"},
+        "url": {"$ref": "#/$defs/url"},
+        "resolved_url": {"$ref": "#/$defs/url"},
+        "observed_at": {"$ref": "#/$defs/instant"},
+        "published_at": {"oneOf": [{"$ref": "#/$defs/instant"}, {"type": "null"}]},
+        "maturity": {"enum": ["captured_original", "partial_original", "index_only", "unavailable"]},
+        "limitations": {"type": "string"},
+        "supersedes": {"$ref": "#/$defs/ids"},
+        "raw_sha256": {"$ref": "#/$defs/hash"},
+        "text_sha256": {"$ref": "#/$defs/hash"},
+        "extraction": {"$ref": "#/$defs/text"},
+        "text": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"maturity": {"const": "unavailable"}}},
+         "then": {
+           "properties": {"text": false, "raw_sha256": false, "text_sha256": false, "extraction": false, "limitations": {"minLength": 1}}
+         },
+         "else": {"required": ["raw_sha256", "text_sha256", "text", "extraction", "resolved_url"]}},
+        {"if": {"properties": {"maturity": {"const": "captured_original"}}},
+         "then": {"properties": {"text": {"minLength": 1}}},
+         "else": {"properties": {"limitations": {"minLength": 1}}}}
+      ]
+    },
+    "span": {
+      "type": "object", "additionalProperties": false, "required": ["source_id", "start", "end", "quote"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/id"}, "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1}, "quote": {"$ref": "#/$defs/text"},
+        "location": {"$ref": "#/$defs/text"}
+      }
+    },
+    "spans": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "predicate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operator", "value_type", "value"],
+      "properties": {
+        "operator": {"$ref": "#/$defs/text"},
+        "value_type": {"enum": ["boolean", "number", "text", "date", "set", "structured", "unquantified"]},
+        "value": true,
+        "unit": {"$ref": "#/$defs/text"}
+      },
+      "oneOf": [
+        {"properties": {"value_type": {"const": "boolean"}, "value": {"type": "boolean"}}},
+        {"properties": {"value_type": {"const": "number"}, "value": {"type": "number"}}},
+        {"properties": {"value_type": {"const": "text"}, "value": {"$ref": "#/$defs/text"}}},
+        {"properties": {"value_type": {"const": "date"}, "value": {"type": "string", "format": "date"}}},
+        {"properties": {"value_type": {"const": "set"}, "value": {"type": "array", "minItems": 1, "uniqueItems": true}}},
+        {"properties": {"value_type": {"const": "structured"}, "value": {"type": "object", "minProperties": 1}}},
+        {"properties": {"value_type": {"const": "unquantified"}, "value": {"type": "null"}}}
+      ]
+    },
+    "clause": {
+      "type": "object", "additionalProperties": false,
+      "required": ["clause_id", "label", "description", "scope", "predicate", "evidence"],
+      "properties": {
+        "clause_id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "scope": {
+          "type": "object", "additionalProperties": false, "required": ["role", "applies_to"],
+          "properties": {
+            "role": {"enum": ["requirement", "exclusion", "exception", "scope_guard", "preference", "administrative", "other"]},
+            "applies_to": {"$ref": "#/$defs/text"}
+          }
+        },
+        "predicate": {"$ref": "#/$defs/predicate"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/span"}}
+      }
+    },
+    "expr": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["op", "clause_id"],
+         "properties": {"op": {"const": "clause"}, "clause_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "args"],
+         "properties": {"op": {"enum": ["and", "or"]}, "args": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/expr"}}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "arg"],
+         "properties": {"op": {"const": "not"}, "arg": {"$ref": "#/$defs/expr"}}}
+      ]
+    },
+    "profile": {
+      "type": "object", "additionalProperties": false, "required": ["profile_id", "facts"],
+      "properties": {
+        "profile_id": {"$ref": "#/$defs/id"},
+        "facts": {"type": "object", "description": "합성 또는 승인된 비식별 사실. 누락과 명시적 false를 구별한다."}
+      }
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_id", "eligibility", "reason_codes", "clause_ids", "missing_facts", "rationale", "intake_status", "intake_evidence", "intake_basis"],
+      "properties": {
+        "profile_id": {"$ref": "#/$defs/id"},
+        "eligibility": {"enum": ["eligible", "ineligible", "needs_review"]},
+        "reason_codes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["rule_met", "rule_failed", "missing_profile_fact", "missing_source", "ambiguous_clause", "conflicting_evidence", "unresolved_review"]}},
+        "clause_ids": {"$ref": "#/$defs/ids"},
+        "missing_facts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "rationale": {"$ref": "#/$defs/text"},
+        "intake_status": {"enum": ["not_yet_open", "open", "expired", "cancelled", "unknown"]},
+        "intake_evidence": {"$ref": "#/$defs/spans"},
+        "intake_basis": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}

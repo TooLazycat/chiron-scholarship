@@ -1,0 +1,18 @@
+{
+  "source":"New synthetic transfer fixture written after the development fix and before its first prediction run. Labels are not independent teammate evaluation.",
+  "experiences":[
+    {"id":"archive","title":"구술자료 목록 작성","action":"녹취록과 원본 파일을 대조해 화자의 이름을 정리했습니다.","role":"기록 담당","competencies":["구술자료","녹취록"]},
+    {"id":"seed","title":"종자 보관 기록","action":"발아율 측정을 위해 표본의 보관 조건을 대조했습니다.","competencies":["발아율","종자 보관"]},
+    {"id":"label","title":"다국어 표지 감수","action":"철도 표지판의 외국어 오역을 검토했습니다.","competencies":["번역","철도"],"team_result":"팀이 수화 통역을 제공했습니다."},
+    {"id":"signal","title":"수신 신호 기록","action":"R 분석으로 패킷 손실률 추이를 그렸습니다.","competencies":["R","무선 통신"]},
+    {"id":"consult","title":"매장 상담 실습","action":"초기 문의를 정리해 지원 담당자에게 보냈습니다.","competencies":["상담"],"inferred_competencies":["노무"]},
+    {"id":"surgery","title":"심장 수술","action":"수술 기록을 작성했습니다.","status":"proposed"}
+  ],
+  "jobs":[
+    {"role":"기록물 감정","questions":[["구술자료에서 맡은 역할을 써 주세요.","archive"],["인터뷰 음성의 전사본을 검증한 사례","archive"],["유물 복원 경험을 작성하세요.","unmatched"]]},
+    {"role":"작물 연구","questions":[["발아율을 조사한 경험을 소개하세요.","seed"],["종자를 보존한 경험을 구체적으로 알려주세요.","seed"],["병충해 방제 사례","unmatched"]]},
+    {"role":"안내문 감수","questions":[["표지판의 오역을 점검한 경험","label"],["수화 통역 사례","unmatched"],["철도 관련 역할을 서술하세요.","label"]]},
+    {"role":"네트워크 운영","questions":[["R 분석 경험","signal"],["C# 분석 역량","unmatched"],["무선통신 관련 사례를 알려주세요.","signal"]]},
+    {"role":"상담 운영","questions":[["초기 문의를 정리한 경험","consult"],["노무 상담에 참여한 경험","unmatched"],["심장 수술 기록 경험","unmatched"]]}
+  ]
+}

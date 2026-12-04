@@ -1,0 +1,73 @@
+{
+  "schema": "chiron.final-development-region-replay/1",
+  "primary_commit": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+  "wire_commit": "deb3ce477c73554c78adce59bf9d2e0c2e119f3d",
+  "reference_input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "D1_response_sha256": "d15e192668285c497d8bd45fae0a230dabf140d61014e22c1cfad0a56ff7bd7b",
+  "D2_response_sha256": "e92e9441023a88f444daf247e1b9ccd953279937cd337dff39914ba1245263ad",
+  "due_task_ids": [
+    "dev-ssu-hana-recommend-2026-2",
+    "dev-hallym-national-excellence-stem-2026",
+    "dev-hanyang-kc-future-9th-2026",
+    "dev-inu-insong-2026",
+    "dev-cnu-geo-insong-2026"
+  ],
+  "identical_task_count": 5,
+  "final_request_sha256": "19e03905cccb849a32d85db62bff358b41b6f02b73d04ff5fec7177f099f9ce6",
+  "frozen_D2_request_sha256": "19e03905cccb849a32d85db62bff358b41b6f02b73d04ff5fec7177f099f9ce6",
+  "final_D2_official": {
+    "notice_count": 10,
+    "decision_accuracy": {
+      "numerator": 39,
+      "denominator": 70,
+      "ratio": 0.5571
+    },
+    "condition_omission_rate": {
+      "numerator": 67,
+      "denominator": 67,
+      "ratio": 1.0
+    },
+    "rule_not_returned_rate": {
+      "numerator": 3,
+      "denominator": 10,
+      "ratio": 0.3
+    },
+    "false_eligible_rate": {
+      "numerator": 0,
+      "denominator": 70,
+      "ratio": 0.0
+    },
+    "false_eligible_strict": {
+      "numerator": 0,
+      "denominator": 31,
+      "ratio": 0.0
+    },
+    "eligible_missed_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null
+    },
+    "scope": "captured_body_replay",
+    "partition": "development"
+  },
+  "commit": "7fe10d73b2dfba644bbbfce0615ed1a69fb028f8",
+  "new_hosted_calls": 0,
+  "frozen_b_vs_region_rules": {
+    "unchanged_decisions": 70,
+    "total_decisions": 70,
+    "unchanged_evidence_maps": 10,
+    "notices": 10
+  },
+  "frozen_d1_vs_region_d1": {
+    "unchanged_decisions": 70,
+    "total_decisions": 70,
+    "unchanged_evidence_maps": 10,
+    "notices": 10
+  },
+  "wire_d2_vs_region_d2": {
+    "unchanged_decisions": 70,
+    "total_decisions": 70,
+    "unchanged_evidence_maps": 10,
+    "notices": 10
+  }
+}

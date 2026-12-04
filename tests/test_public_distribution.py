@@ -54,10 +54,27 @@ class PublicDistributionTests(unittest.TestCase):
         self.assertTrue(set(data_files["share/project-chiron/configs"]).issubset(public))
         self.assertIn(b"a" * 40, public["README.md"])
         self.assertNotIn(b"CHIRON_SOURCE_REVISION", public["README.md"])
-        self.assertIn(f"/releases/tag/v{version}".encode(), public["README.md"])
+        if ".dev" in version:
+            self.assertNotIn(f"/releases/tag/v{version}".encode(), public["README.md"])
+            self.assertIn("개발 검증용".encode(), public["README.md"])
+        else:
+            self.assertIn(f"/releases/tag/v{version}".encode(), public["README.md"])
+        self.assertNotIn(b"CHIRON_PACKAGE_", public["README.md"])
         self.assertIn(note.encode(), public["README.md"])
         self.assertEqual(public[note], files[note])
         self.assertNotIn(b"CHIRON_RELEASE_VERSION", public["README.md"])
+
+        # Exercise the release path on development branches and the inverse on release branches.
+        other = "0.3.3" if ".dev" in version else "0.4.0.dev0"
+        other_note = f"docs/RELEASE-{other}.md"
+        files[other_note] = b"Packaged release notes"
+        files["pyproject.toml"] = files["pyproject.toml"].replace(
+            f'version = "{version}"'.encode(), f'version = "{other}"'.encode(), 1
+        )
+        alternate = public_files(files, "b" * 40)["README.md"]
+        self.assertEqual(f"/releases/tag/v{other}".encode() in alternate, ".dev" not in other)
+        self.assertNotIn(b"CHIRON_PACKAGE_", alternate)
+        self.assertIn(other_note.encode(), alternate)
 
     def test_seed_identifies_synthetic_origin_and_preserves_existing_qa_database(self):
         with tempfile.TemporaryDirectory() as temporary:

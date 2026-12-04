@@ -1,0 +1,267 @@
+{
+  "scope": "GitHub-hosted runners, installed candidate wheels, pinned v0.3.3 store and synthetic applications",
+  "pull_request": "https://github.com/jhchoi0309/Project-CHIRON/pull/23",
+  "head_sha": "7fe10d73b2dfba644bbbfce0615ed1a69fb028f8",
+  "pr_test_merge_sha": "0a83bf78afeb90348cd2ff1cdb4838247f2f1946",
+  "pr_test_merge_tree": "b7ca081c42d48c4d01e30987f68eb8eeeba626a7",
+  "base_sha": "3f3f65140414cad4c2c1175dbbcc9ce2279721a8",
+  "run": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47346795414",
+  "conclusion": "success",
+  "log_source": "https://api.github.com/repos/jhchoi0309/Project-CHIRON/actions/runs/47346795414/logs",
+  "jobs": [
+    {
+      "runner": "macos-15",
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47346795414/job/145088508970",
+      "checkout_sha": "0a83bf78afeb90348cd2ff1cdb4838247f2f1946",
+      "conclusion": "success",
+      "candidate_wheel": "project_chiron-0.4.0.dev0-py3-none-any.whl",
+      "wheel_sha256": "90a7ea7e85a494b4de0a54e9ffa61fd44335f63f59d59ad0b3effc3ae88cb9b9",
+      "migration": {
+        "step": "success",
+        "platform": "Darwin",
+        "python": "3.12.10",
+        "source_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "installed_version": "0.4.0.dev0",
+        "schemas": [
+          3,
+          6
+        ],
+        "preserved_private_tables": 10,
+        "preserved_private_rows": 5,
+        "preserved_public_notices": 1,
+        "legacy_grant_checks": {
+          "owner": true,
+          "read_only": true,
+          "profile": true,
+          "confirmed_experience": true,
+          "application": true,
+          "read_only_write_denied": true,
+          "revoked_read_denied": true,
+          "client_bound": true
+        },
+        "preserved_credential_files": 3,
+        "verified_pre_migration_backup": true,
+        "new_scoped_write_and_revocation": true
+      },
+      "packet_permissions": {
+        "step": "success",
+        "platform": "Darwin",
+        "machine": "arm64",
+        "version": "0.4.0.dev0",
+        "protected_documents": 8
+      },
+      "windows_explicit_grant_and_child_inheritance": "skipped",
+      "chromium_form_gate": {
+        "step": "success",
+        "unit_tests_passed": 18,
+        "native_tests_passed": [
+          "test_browser_replays_two_forms_stops_at_review_and_rejects_mismatch",
+          "test_native_browser_rechecks_all_suggested_values_and_hands_off"
+        ]
+      },
+      "synthetic_application_gate": {
+        "step": "success",
+        "checks_passed": 15,
+        "tasks": [
+          {
+            "key": "wave",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          },
+          {
+            "key": "desk",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          }
+        ],
+        "after_fact_withdrawal": {
+          "state": "VERIFICATION_REQUIRED",
+          "reasons": [
+            "portfolio_changed"
+          ]
+        }
+      }
+    },
+    {
+      "runner": "ubuntu-22.04",
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47346795414/job/145088509483",
+      "checkout_sha": "0a83bf78afeb90348cd2ff1cdb4838247f2f1946",
+      "conclusion": "success",
+      "candidate_wheel": "project_chiron-0.4.0.dev0-py3-none-any.whl",
+      "wheel_sha256": "fd16916a47b1779194e3a68d0d15406e81fb1eff1c513ba1c9e9629fa042aaaf",
+      "migration": {
+        "step": "success",
+        "platform": "Linux",
+        "python": "3.12.16",
+        "source_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "installed_version": "0.4.0.dev0",
+        "schemas": [
+          3,
+          6
+        ],
+        "preserved_private_tables": 10,
+        "preserved_private_rows": 5,
+        "preserved_public_notices": 1,
+        "legacy_grant_checks": {
+          "owner": true,
+          "read_only": true,
+          "profile": true,
+          "confirmed_experience": true,
+          "application": true,
+          "read_only_write_denied": true,
+          "revoked_read_denied": true,
+          "client_bound": true
+        },
+        "preserved_credential_files": 3,
+        "verified_pre_migration_backup": true,
+        "new_scoped_write_and_revocation": true
+      },
+      "packet_permissions": {
+        "step": "success",
+        "platform": "Linux",
+        "machine": "x86_64",
+        "version": "0.4.0.dev0",
+        "protected_documents": 8
+      },
+      "windows_explicit_grant_and_child_inheritance": "skipped",
+      "chromium_form_gate": {
+        "step": "success",
+        "unit_tests_passed": 18,
+        "native_tests_passed": [
+          "test_browser_replays_two_forms_stops_at_review_and_rejects_mismatch",
+          "test_native_browser_rechecks_all_suggested_values_and_hands_off"
+        ]
+      },
+      "synthetic_application_gate": {
+        "step": "success",
+        "checks_passed": 15,
+        "tasks": [
+          {
+            "key": "wave",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          },
+          {
+            "key": "desk",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          }
+        ],
+        "after_fact_withdrawal": {
+          "state": "VERIFICATION_REQUIRED",
+          "reasons": [
+            "portfolio_changed"
+          ]
+        }
+      }
+    },
+    {
+      "runner": "windows-2025",
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47346795414/job/145088509472",
+      "checkout_sha": "0a83bf78afeb90348cd2ff1cdb4838247f2f1946",
+      "conclusion": "success",
+      "candidate_wheel": "project_chiron-0.4.0.dev0-py3-none-any.whl",
+      "wheel_sha256": "5daece33d97db0b2cc88786c44dc9b47e6dc84e43afb1950881c9c051d9c5107",
+      "migration": {
+        "step": "success",
+        "platform": "Windows",
+        "python": "3.12.10",
+        "source_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "installed_version": "0.4.0.dev0",
+        "schemas": [
+          3,
+          6
+        ],
+        "preserved_private_tables": 10,
+        "preserved_private_rows": 5,
+        "preserved_public_notices": 1,
+        "legacy_grant_checks": {
+          "owner": true,
+          "read_only": true,
+          "profile": true,
+          "confirmed_experience": true,
+          "application": true,
+          "read_only_write_denied": true,
+          "revoked_read_denied": true,
+          "client_bound": true
+        },
+        "preserved_credential_files": 3,
+        "verified_pre_migration_backup": true,
+        "new_scoped_write_and_revocation": true
+      },
+      "packet_permissions": {
+        "step": "success",
+        "platform": "Windows",
+        "machine": "AMD64",
+        "version": "0.4.0.dev0",
+        "protected_documents": 8
+      },
+      "windows_explicit_grant_and_child_inheritance": "success",
+      "chromium_form_gate": {
+        "step": "success",
+        "unit_tests_passed": 18,
+        "native_tests_passed": [
+          "test_browser_replays_two_forms_stops_at_review_and_rejects_mismatch",
+          "test_native_browser_rechecks_all_suggested_values_and_hands_off"
+        ]
+      },
+      "synthetic_application_gate": {
+        "step": "success",
+        "checks_passed": 15,
+        "tasks": [
+          {
+            "key": "wave",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          },
+          {
+            "key": "desk",
+            "verified_fields": 5,
+            "manual_controls": 2,
+            "generated_files": 8,
+            "state": "READY_FOR_USER_SUBMISSION",
+            "submit_events": 0
+          }
+        ],
+        "after_fact_withdrawal": {
+          "state": "VERIFICATION_REQUIRED",
+          "reasons": [
+            "portfolio_changed"
+          ]
+        }
+      }
+    }
+  ],
+  "application_checks": [
+    "expected_experience",
+    "source_lines",
+    "all_files_reopened",
+    "form_ready",
+    "manual_handoff",
+    "resume",
+    "withdrawal",
+    "conflicting_numbers",
+    "missing_experience",
+    "blind_school",
+    "limits",
+    "schema_change",
+    "attachment_type",
+    "missing_identity",
+    "readback_invalid"
+  ]
+}

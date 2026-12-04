@@ -28,11 +28,13 @@ NATIVE = {
     "windows-2025": ("Windows", "x64"),
 }
 CORE_SKIPS = {
+    "optional Draft 2020-12 schema validator",
     "Install optional MCP requirements for stdio protocol tests",
     "Optional MCP SDK is required",
     "Install the optional MCP SDK for subprocess protocol checks",
     "optional MCP SDK and Node.js required",
     "Install the pinned pdf extra",
+    "PDF extraction backend unavailable",
     "Optional MCP SDK is required for the HTTP transport",
     "Optional MCP and JWT dependencies",
     "MCP test dependencies are optional",
@@ -92,6 +94,9 @@ def suite(profile, output):
     cases = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
     result = unittest.TextTestRunner(verbosity=1).run(cases)
     allowed = CORE_SKIPS.copy() if profile == "core" else set()
+    # Rendering is exercised separately with the application-documents extra and Korean font.
+    if any(importlib.util.find_spec(pkg) is None for pkg in ("docx", "reportlab", "pypdf")):
+        allowed.add("optional application-documents renderers are not installed")
     if sys.platform != "darwin":
         allowed |= MAC_ONLY
     if os.name == "nt":

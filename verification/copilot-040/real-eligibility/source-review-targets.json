@@ -1,0 +1,16 @@
+{
+  "protocol": "Manually selected one review question per public development notice before implementing the read-only source inspection. This measures retrieval of the named source line and qualifiers, not extraction completeness or eligibility accuracy.",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "targets": [
+    ["dev-chosun-national-work-2026-2-3rd",6,"program_application",null],
+    ["dev-ssu-hana-recommend-2026-2",10,"academic_score","exception"],
+    ["dev-seoultech-woogang-2026",21,"document",null],
+    ["dev-hallym-national-excellence-stem-2026",3,"affiliation","exclusion"],
+    ["dev-yonsei-gyeongwon-7th-2026",10,"other_awards","conditional"],
+    ["dev-hanyang-kc-future-9th-2026",6,"document","stage_limited"],
+    ["dev-msu-national-work-2026-2-3rd",7,"program_application","exclusion"],
+    ["dev-inha-hana-2026-corrected",9,"academic_score","exception"],
+    ["dev-inu-insong-2026",14,"other_awards","exception"],
+    ["dev-cnu-geo-insong-2026",17,"document","optional"]
+  ]
+}

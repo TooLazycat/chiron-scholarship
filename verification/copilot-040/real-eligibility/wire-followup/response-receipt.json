@@ -1,0 +1,14 @@
+{
+  "arm": "D2",
+  "raw_sha256": "e92e9441023a88f444daf247e1b9ccd953279937cd337dff39914ba1245263ad",
+  "source": "single fresh isolated ChatGPT Work Mode response to the preregistered request and identical D instructions",
+  "observed_batches": 1,
+  "retries": 0,
+  "deployed_model_id": null,
+  "temperature": null,
+  "reasoning_effort": null,
+  "seed": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null
+}

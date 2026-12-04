@@ -56,6 +56,23 @@ class ScholarshipScoring(unittest.TestCase):
             "synthetic_profiles": {"sample": {}},
         }
 
+    def test_native_task_identity_preserves_case_join_and_historical_replay(self):
+        from chiron.core import Record
+
+        case = self.input["cases"][0]
+        case["body"] = "grant\n지원 자격: 다음 중 하나 충족: ① 재학생 ② 휴학생"
+        legacy = bench.predict(self.input, ROOT, emit_tasks=True)
+        native = bench.predict(self.input, ROOT, emit_tasks=True, product_notice_identity=True)
+        stable_id = Record("x", URL, "grant", ("scholarship",), URL).key
+        self.assertEqual(set(native["records"]), {"x"})
+        for actual, expected in ((legacy, "x"), (native, stable_id)):
+            proposal_task = actual["records"]["x"]["extraction_task"]
+            self.assertEqual(proposal_task["notice_id"], expected)
+        self.assertNotEqual(
+            legacy["records"]["x"]["extraction_task"]["task_sha256"],
+            native["records"]["x"]["extraction_task"]["task_sha256"],
+        )
+
     def test_exact_normalized_logical_scope_and_abstentions(self):
         score = bench.score(self.pred, self.gold)
         self.assertEqual(score["fields"]["required_rule"]["correct"], 0)

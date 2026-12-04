@@ -1,5 +1,29 @@
 # CHIRON 성능평가
 
+## v0.4.0 실제 장학 공고의 자격 판정
+
+실제 장학 개발 공고 10건과 합성 프로필 7개를 대조했다. 공개 v0.3.3과 기준 main, 팀 PR #21은 규칙만 사용했을 때 모두 39/70이 맞았다. 팀 변경은 보완을 요청할 수 있는 공고를 0/10에서 6/10으로 늘렸지만, 그것만으로 판정 정답 수가 늘지는 않았다. 고정한 정답 67개 말단을 연산자 경로까지 정확하게 대조했을 때 원 기준과 팀 규칙에서 일치한 말단은 모두 0개다. 정답이 적격인 사례는 0건으로 이 자료에서 적격 회수율은 정의되지 않는다. [같은 입력과 채점기](verification/copilot-040/real-eligibility/baseline.json), [조건별 누락과 판정 혼동](verification/copilot-040/real-eligibility/baseline-diagnostics.json), [문서 형식 대조](verification/copilot-040/real-eligibility/outline.md)
+
+제품 식별자로 평가한 개발 커밋 `0c72187`의 B 실행에서는 7/10 공고에 조건식이 있었고, 5/10에서 모델 보완을 요청할 수 있었다. 규칙만으로 내린 판정은 70건 모두 미확인으로, 정답이 미확인인 39건과 일치했다. 연산자 경로를 맞춘 말단은 0/67, 타입을 표현할 수 있는 정답만 따져도 0/37이었다. [제품 ID로 고정한 실행](verification/copilot-040/real-eligibility/native-rules-comparison.json), [원문 결합과 보완 계약](verification/copilot-040/real-eligibility/hybrid-contract.md)
+
+같은 개발 자료를 일반 모델에 한 묶음으로 준 C 실행은 60/70을 맞혔다. 부적격 31건을 모두 찾아냈으나 미확인 39건 중 10건을 부적격으로 단정했다. 단정한 41건 중 31건이 맞았고, 연산자 경로를 포함해 정답과 일치한 말단은 3/67이었다. 캡처에 첨부 원본은 없었다. [첫 응답과 채점 범위](verification/copilot-040/real-eligibility/C-recording.json), [C 조건·판정 지표](verification/copilot-040/real-eligibility/C-scores.json)
+
+D에서는 별도 모델이 B의 원문 보완 과제 5개에 제안 5건과 주장 7개를 반환했다. 2건은 확인 필요로 남았고 3건은 값의 형식이나 학기 조건이 스키마와 맞지 않아 거부됐다. 정식 조건식으로 채택된 제안은 0/5였고 B에서 달라진 판정은 0/70이었다. 응답의 모델 세부 버전, 토큰과 금액은 제공되지 않았다. [모델 응답](verification/copilot-040/real-eligibility/D-recording.json), [제안별 입구 검증](verification/copilot-040/real-eligibility/D-validation.json), [최종 판정](verification/copilot-040/real-eligibility/D-scores.json)
+
+후속 실험에서는 공고, 발췌문과 프롬프트를 고정하고 모델에 제공하는 조건별 응답 스키마를 고쳤다. 새 응답 5건 모두 엔진의 필드 검사를 통과했다. 원문에서 필수 조건과 예외의 범위까지 입증된 제안은 없어, 확정한 판정은 여전히 0/70이었다. 연구 기록에는 첫 실험과 후속 실험의 원본 응답을 각각 보존했다. [후속 실험과 실제 응답](verification/copilot-040/real-eligibility/wire-followup/README.md), [추출 정확도와 지원 범위별 분모](verification/copilot-040/real-eligibility/development-metrics-v2.json)
+
+## v0.4.0 문항별 경험 배정
+
+macOS arm64, Python 3.12에서 동일한 합성 개발 문항 14개를 사용했다. 수행 근거를 대조하는 방식은 첫 실행에서 13/14였고, ‘맡은 역할’의 일반 어구를 기술명으로 읽은 오류를 고친 뒤 14/14였다. 마지막 실행에서 단어 BM25, 한글 문자 BM25, 고정 문맥, 경량 결합, Kiwi 형태소와 BM25는 각각 12/14, 다국어 MiniLM은 7/14였다. 보류 대상 5문항에서 근거 방식은 5개, 단어 BM25는 4개, 문자 BM25와 Kiwi는 3개, MiniLM은 0개를 올바르게 보류했다. [첫 개발 실행](benchmarks/career_matching/development-before-fix.json), [최종 개발 결과](benchmarks/career_matching/macos-arm64.json)
+
+새 직무 다섯 곳의 전이 문항 15개에서는 처음에 12/15였고 보류 대상 6개 중 4개를 올바르게 보류했다. ‘상담’, ‘기록’만 겹치는 두 전문 분야를 잘못 연결한 점을 고친 뒤 같은 문항을 다시 시험했다. 결과는 14/15, 보류는 6/6이었다. 녹취록 대조 경험을 ‘전사본 검증’과 연결하지 못한 한 건은 남았다. 이 재시험의 단어 BM25는 10/15, 한글 문자 BM25는 11/15, 고정 문맥은 9/15, 경량 결합과 Kiwi는 각 11/15, MiniLM은 5/15였다. [첫 전이 결과](benchmarks/career_matching/transfer-before-grounding.json), [수정 후 같은 입력의 결과](benchmarks/career_matching/transfer-macos-arm64.json)
+
+별도 QA 담당자가 경험 세 건과 문항 일곱 개의 정답을 규칙 보완 전에 고정해 뒀다. 동결한 제품은 경험이 있는 문항 3/3과 근거가 없는 문항 4/4를 맞혔다. 같은 입력에서 단어 BM25는 4/7, 문자 BM25는 3/7, 고정 문맥은 4/7, 경량 결합은 3/7이었다. 연구팀의 합성 시험이며 팀원이 봉인한 독립 장학금 평가와 별도다. [동결한 문항](verification/copilot-040/matching-challenge.json), [출력과 채점 결과](verification/copilot-040/matching-challenge-result.json)
+
+두 직무의 통합 과업은 동일한 합성 포트폴리오에서 시작한다. 문항별 정답과 누락, 원문에 없는 주장, 개인 및 팀 성과의 혼동, 수정한 글자 수, 생성 성공 파일 수, 양식에서 다시 읽은 값, 사용자 제출 전 정지를 별도 지표로 다룬다. 실제 지원자가 같은 과업을 수동으로 완료한 시간과 수정량은 미측정이다. [합성 과업](verification/copilot-040/tasks.json), [공통 채점 기준](verification/copilot-040/rubric.json), [비교 입력](verification/copilot-040/comparison.py)
+
+동일한 합성 과업에서 일반 LLM의 첫 응답과 CHIRON은 각각 경험 선택 4/4, 답변 작성 4/4였다. CHIRON 서류 16개에서 회사명, 직무명, 증빙 문장과 해시를 대조했다. 별도의 일반 모델도 같은 두 직무용 PDF와 DOCX 16개를 작성해 텍스트를 다시 읽었고 파일 지문을 남겼다. 문항 답변 비교와 파일 생성 비교는 서로 다른 일반 모델 실행이며, 파일 생성 팀은 브라우저를 사용하지 않았다. 두 방식 간 전체 소요 시간이나 사람의 수정량에 대한 결론은 내리지 않았다. [원본 응답과 평가 범위](verification/copilot-040/README.md), [일반 모델의 파일별 기록](verification/copilot-040/general-document-packet/receipt.json)
+
 복원 후 같은 응답으로 자격 추론을 비교한 20개 커밋, 새 개발 표본과 다섯 가지 기능별 반례는 [자격 추론 비교](verification/033/eligibility/attribution/README.md)에 있다. 검색의 첫 질의와 반복 질의 지연, 최대 메모리와 순위 보존은 [52개 질의 재생](verification/033/retrieval/followup/README.md)에서 각각 확인할 수 있다. [엔진별 후속 측정](verification/033/README.md)
 
 ## v0.3.3 비교 실험

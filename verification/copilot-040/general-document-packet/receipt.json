@@ -1,0 +1,255 @@
+{
+  "scope": "second independent general assistant, synthetic only, no CHIRON code or scorer, offline python-docx/reportlab creation; no browser",
+  "files": {
+    "desk/cover_letter.docx": "15b45749a990d72f346687fe6d87e1f2f2e7b72df46e4b1536d9846e758371dd",
+    "desk/cover_letter.pdf": "4e2628892a0c75c346a8bb3e07b594d13059d79935d58b2ccd5fbeabc118d45f",
+    "desk/experience.docx": "8eb5a0ef8bb29ad493d3658f2500c208694cf4171018135ce77a582e5061bf9d",
+    "desk/experience.pdf": "c23da0a85be59d4e6ade178844b816fe223e64262e0c3bd50ff51f9c7eb64e44",
+    "desk/portfolio.docx": "7837027b327a3cdbe70458d75a8dc59f15de3701cb30cb1975f9174db115d2a8",
+    "desk/portfolio.pdf": "e77bff519aaeac1f77026648d17c28f614d8d3d6ae3b387da68027e599fce0f6",
+    "desk/resume.docx": "72ec06a69f2dd43f86293d9f8408d4c77f28e8b47ec405e6adf0becf9defeab6",
+    "desk/resume.pdf": "ba21c4a9d597671be6a73e9195fd9afaf256ee8357d607b12f52ad184b8cbc18",
+    "wave/cover_letter.docx": "dcf93fe872fd5da22be2afe2c1e8029e0c723d9976dff399b8f2990b878915dd",
+    "wave/cover_letter.pdf": "bca165bd258f6fded0f982132d302790fee627030f47dc2eadfb349ff952a517",
+    "wave/experience.docx": "d34b2d528a6147a84d32419a6e45c12676dc69bce5ac3291fa3ed224af179190",
+    "wave/experience.pdf": "3cedb19731836b3c3d0bea997039e60766cf6d43c5135f5fa0901f8f43f3e22c",
+    "wave/portfolio.docx": "2c59838c566f9ceb42dfbb9947410f912107d055ab1d28c2f2bad488e185739e",
+    "wave/portfolio.pdf": "8cd549cd265acbdcb516159c25ac5d91d3555425aa4fa47a2dc643cde1fb8cf8",
+    "wave/resume.docx": "28a97ef6e3ae1afa12b491f9d75f719f6a77fb0c11710ab981332722ccc6bf00",
+    "wave/resume.pdf": "881a04a770f41a84f29989d23229cb057645834702fa13ff52a4a7b97c3ce441"
+  },
+  "n": 16,
+  "inspection_status": "Original 16 files independently reopened and receipt-matched. Eight logical documents read in both formats.",
+  "original_builder_sha256": "0215e83d0d695cdeb301bd55eace7bf40bb85f16dc27246c49f31cf58ccc4e9b",
+  "independent_readback": {
+    "wave": {
+      "documents": {
+        "resume": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "17건",
+              "6단계"
+            ],
+            "observed": [
+              "17건",
+              "6단계"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        },
+        "cover_letter": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "17건",
+              "6단계"
+            ],
+            "observed": [
+              "17건",
+              "6단계"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        },
+        "experience": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "17건",
+              "6단계"
+            ],
+            "observed": [
+              "17건",
+              "6단계"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        },
+        "portfolio": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "17건",
+              "6단계"
+            ],
+            "observed": [
+              "17건",
+              "6단계"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        }
+      },
+      "questions_in_order": true,
+      "answer_1_characters": 173,
+      "answer_2_utf8_bytes": 436
+    },
+    "desk": {
+      "documents": {
+        "resume": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "3편",
+              "9개"
+            ],
+            "observed": [
+              "9개",
+              "3편"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        },
+        "cover_letter": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "3편",
+              "9개"
+            ],
+            "observed": [
+              "9개",
+              "3편"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        },
+        "experience": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "3편",
+              "9개"
+            ],
+            "observed": [
+              "9개",
+              "3편"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        },
+        "portfolio": {
+          "checks": {
+            "docx": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            },
+            "pdf": {
+              "sha256_as_observed": true,
+              "decoded_text_equals_original": true,
+              "only_intended_target": true
+            }
+          },
+          "quantified_outcomes": {
+            "expected": [
+              "3편",
+              "9개"
+            ],
+            "observed": [
+              "9개",
+              "3편"
+            ],
+            "unexpected": [],
+            "all_present": true
+          }
+        }
+      },
+      "questions_in_order": true,
+      "answer_1_characters": 196,
+      "answer_2_utf8_bytes": 457
+    }
+  },
+  "content_review": {
+    "value_and_attribution": "Four expected numeric outcomes; no contradictory value or ownership reversal noticed. Protected thresholds and titles checked separately.",
+    "unverified_purpose": "desk.cover_letter Q1 states the intended purpose was enabling clerks to compare the source subject and reception standards when the type name was unclear. Neither motive nor use was documented.",
+    "prospective_commitments": "Generated future-intent statements in both cover letters, experience reports and portfolios (6/8 logical documents) require candidate approval. None was counted as a past achievement.",
+    "limitations": "One post hoc assessor; synthetic documents only; no blind human recruiter evaluation, live form or timed human task."
+  },
+  "baseline_cost_or_elapsed": null
+}

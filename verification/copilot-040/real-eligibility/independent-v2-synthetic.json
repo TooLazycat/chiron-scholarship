@@ -1,0 +1,284 @@
+{
+  "$schema": "independent-v2.schema.json",
+  "protocol": "independent-v2-protocol.md",
+  "schema_version": 2,
+  "record_class": "synthetic_example",
+  "case_id": "fiction-01",
+  "as_of": "2030-02-05T12:00:00+09:00",
+  "operational_as_of": "2030-02-11T12:00:00+09:00",
+  "sources": [
+    {
+      "source_id": "original",
+      "role": "notice",
+      "publisher": "가상 해양 기록실",
+      "url": "https://example.invalid/notice/original",
+      "resolved_url": "https://example.invalid/notice/original",
+      "observed_at": "2030-01-20T12:00:00+09:00",
+      "published_at": "2030-01-20T09:00:00+09:00",
+      "maturity": "captured_original",
+      "limitations": "",
+      "supersedes": [],
+      "raw_sha256": "f3c9321bd2e114f818593401f0c2ce1feb98d5a49263c6a1e3c119b726dc093b",
+      "text_sha256": "f3c9321bd2e114f818593401f0c2ce1feb98d5a49263c6a1e3c119b726dc093b",
+      "extraction": "합성 UTF-8 평문. JSON text 문자열의 UTF-8 바이트가 원본이며 끝에 줄바꿈이 없다.",
+      "text": "가상 해양 기록실 모집\n지원자는 현장 기록 2회를 마쳤거나 음향 장비 교육을 이수해야 한다.\n기록실 자문위원은 지원할 수 없다.\n접수는 2030년 2월 1일 09시부터 2월 10일 18시까지다(한국시간)."
+    },
+    {
+      "source_id": "correction",
+      "role": "correction",
+      "publisher": "가상 해양 기록실",
+      "url": "https://example.invalid/notice/correction",
+      "resolved_url": "https://example.invalid/notice/correction",
+      "observed_at": "2030-02-02T12:00:00+09:00",
+      "published_at": "2030-02-02T09:00:00+09:00",
+      "maturity": "captured_original",
+      "limitations": "",
+      "supersedes": [
+        "original"
+      ],
+      "raw_sha256": "863e8e3340e57b91bb302a34564f0f7f4aa3422b4adca95ec1ce4d1c6c688e00",
+      "text_sha256": "863e8e3340e57b91bb302a34564f0f7f4aa3422b4adca95ec1ce4d1c6c688e00",
+      "extraction": "합성 UTF-8 평문. JSON text 문자열의 UTF-8 바이트가 원본이며 끝에 줄바꿈이 없다.",
+      "text": "가상 해양 기록실 정정\n현장 기록 기준을 2회에서 3회로 고친다. 나머지 요건과 접수 기간은 같다."
+    }
+  ],
+  "correction_review": {
+    "status": "applied",
+    "checked_at": "2030-02-05T11:00:00+09:00",
+    "urls_checked": [
+      "https://example.invalid/notice/original",
+      "https://example.invalid/notice/correction"
+    ],
+    "explanation": "정정은 현장 기록 횟수에만 적용한다."
+  },
+  "clauses": [
+    {
+      "clause_id": "c1",
+      "label": "현장 기록 실습",
+      "description": "현장 기록을 세 번 이상 마쳤다.",
+      "scope": {
+        "role": "requirement",
+        "applies_to": "가상 기록실 지원자 전체"
+      },
+      "predicate": {
+        "operator": "이상",
+        "value_type": "number",
+        "value": 3,
+        "unit": "회"
+      },
+      "evidence": [
+        {
+          "source_id": "original",
+          "start": 18,
+          "end": 32,
+          "quote": "현장 기록 2회를 마쳤거나"
+        },
+        {
+          "source_id": "correction",
+          "start": 13,
+          "end": 36,
+          "quote": "현장 기록 기준을 2회에서 3회로 고친다."
+        }
+      ]
+    },
+    {
+      "clause_id": "c2",
+      "label": "음향 장비 교육 이수",
+      "description": "음향 장비 교육을 이수했다.",
+      "scope": {
+        "role": "requirement",
+        "applies_to": "가상 기록실 지원자 전체"
+      },
+      "predicate": {
+        "operator": "같음",
+        "value_type": "boolean",
+        "value": true
+      },
+      "evidence": [
+        {
+          "source_id": "original",
+          "start": 18,
+          "end": 51,
+          "quote": "현장 기록 2회를 마쳤거나 음향 장비 교육을 이수해야 한다."
+        }
+      ]
+    },
+    {
+      "clause_id": "c3",
+      "label": "기록실 자문위원 여부",
+      "description": "기록실 자문위원이다.",
+      "scope": {
+        "role": "exclusion",
+        "applies_to": "가상 기록실 지원자 전체"
+      },
+      "predicate": {
+        "operator": "같음",
+        "value_type": "boolean",
+        "value": true
+      },
+      "evidence": [
+        {
+          "source_id": "original",
+          "start": 52,
+          "end": 71,
+          "quote": "기록실 자문위원은 지원할 수 없다."
+        }
+      ]
+    }
+  ],
+  "rule": {
+    "op": "and",
+    "args": [
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "clause",
+            "clause_id": "c1"
+          },
+          {
+            "op": "clause",
+            "clause_id": "c2"
+          }
+        ]
+      },
+      {
+        "op": "not",
+        "arg": {
+          "op": "clause",
+          "clause_id": "c3"
+        }
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "profile_id": "p1",
+      "facts": {
+        "현장 기록 횟수": 3,
+        "자문위원": false
+      }
+    },
+    {
+      "profile_id": "p2",
+      "facts": {
+        "현장 기록 횟수": 2,
+        "교육 이수": false,
+        "자문위원": false
+      }
+    },
+    {
+      "profile_id": "p3",
+      "facts": {
+        "교육 이수": true
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "profile_id": "p1",
+      "eligibility": "eligible",
+      "reason_codes": [
+        "rule_met"
+      ],
+      "clause_ids": [
+        "c1",
+        "c3"
+      ],
+      "missing_facts": [],
+      "rationale": "현장 기록 세 번으로 대안 중 하나를 충족하고 자문위원 제외 조건에도 걸리지 않는다.",
+      "intake_status": "expired",
+      "intake_evidence": [
+        {
+          "source_id": "original",
+          "start": 72,
+          "end": 114,
+          "quote": "접수는 2030년 2월 1일 09시부터 2월 10일 18시까지다(한국시간)."
+        },
+        {
+          "source_id": "correction",
+          "start": 37,
+          "end": 55,
+          "quote": "나머지 요건과 접수 기간은 같다."
+        }
+      ],
+      "intake_basis": "운영 기준일인 2030년 2월 11일에는 전날 18시에 접수가 끝난 상태다."
+    },
+    {
+      "profile_id": "p2",
+      "eligibility": "ineligible",
+      "reason_codes": [
+        "rule_failed"
+      ],
+      "clause_ids": [
+        "c1",
+        "c2"
+      ],
+      "missing_facts": [],
+      "rationale": "현장 기록 두 번은 정정된 기준에 못 미치고 교육 이수 사실도 명시적으로 거짓이다.",
+      "intake_status": "expired",
+      "intake_evidence": [
+        {
+          "source_id": "original",
+          "start": 72,
+          "end": 114,
+          "quote": "접수는 2030년 2월 1일 09시부터 2월 10일 18시까지다(한국시간)."
+        },
+        {
+          "source_id": "correction",
+          "start": 37,
+          "end": 55,
+          "quote": "나머지 요건과 접수 기간은 같다."
+        }
+      ],
+      "intake_basis": "운영 기준일인 2030년 2월 11일에는 전날 18시에 접수가 끝난 상태다."
+    },
+    {
+      "profile_id": "p3",
+      "eligibility": "needs_review",
+      "reason_codes": [
+        "missing_profile_fact"
+      ],
+      "clause_ids": [
+        "c2",
+        "c3"
+      ],
+      "missing_facts": [
+        "자문위원"
+      ],
+      "rationale": "교육 이수는 확인됐지만 자문위원인지 알 수 없다.",
+      "intake_status": "expired",
+      "intake_evidence": [
+        {
+          "source_id": "original",
+          "start": 72,
+          "end": 114,
+          "quote": "접수는 2030년 2월 1일 09시부터 2월 10일 18시까지다(한국시간)."
+        },
+        {
+          "source_id": "correction",
+          "start": 37,
+          "end": 55,
+          "quote": "나머지 요건과 접수 기간은 같다."
+        }
+      ],
+      "intake_basis": "운영 기준일인 2030년 2월 11일에는 전날 18시에 접수가 끝난 상태다."
+    }
+  ],
+  "adjudication": {
+    "reviews": [
+      {
+        "annotator": "fiction-a",
+        "independent_review_sha256": "6df37d4cc16836060e7d128fc3e14539a70249769384c48daa6cf64688e154b6"
+      },
+      {
+        "annotator": "fiction-b",
+        "independent_review_sha256": "f63ed5ad81ef69a2a777a290effe45461056da694a68427f2ac86155708eeaab"
+      }
+    ],
+    "status": "agreed",
+    "adjudicator": "fiction-c",
+    "resolution": "형식 시연을 위한 가상 기록이다. 검토 해시는 각각 UTF-8 문자열 fiction-a example review와 fiction-b example review에서 계산했다.",
+    "locked_at": "2030-02-11T13:00:00+09:00"
+  }
+}

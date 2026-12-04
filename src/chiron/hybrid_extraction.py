@@ -9,9 +9,11 @@ import unicodedata
 
 from .collectors.eligibility_excerpts import CONTACT, candidate
 from .completeness import attests_reviewed_rule, requirement_completeness
+from .condition_text import corroborated_interval
 from .core import ChironError, EvidenceStatus, canonical_url, digest, json_text
 from .document_certificate import CITATION, MARKER, NODE_PREFIX, document_certificate
 from .eligibility import BOOL_KINDS, COUNTS, TEXT_KINDS, validate_rule
+from .eligibility_context import ENUMS, PERIODS, SCORES, TERM_FIELDS
 from .notice_semantics import (
     condition_rule,
     conjunction,
@@ -61,7 +63,7 @@ ENUMERATION = re.compile(
 
 
 def proposal_schema():
-    """JSON wire shape. validate_rule additionally checks per-kind periods, types and ranges."""
+    """Draft 2020-12 response contract; the engine rechecks tree budgets and related values."""
     string = {"type": "string"}
 
     def obj(properties, required=None):
@@ -72,27 +74,172 @@ def proposal_schema():
             "required": list(properties) if required is None else required,
         }
 
-    ref = {"$ref": "#/$defs/rule"}
-    atom = obj(
-        {
-            "kind": {"enum": sorted(TEXT_KINDS | BOOL_KINDS | set(COUNTS) | {"gpa", "year_in"})},
-            "op": {"enum": ["eq", "gt", "gte", "lt", "lte", "between"]},
-            "value": {"type": ["string", "integer", "number", "boolean", "array"]},
-            "period": {"enum": ["previous_term", "cumulative"]},
-            "scale": {"type": ["string", "number"]},
-            "as_of": string,
-            "term": string,
-            "basis": string,
-            "region": string,
+    def ref(name):
+        return {"$ref": "#/$defs/" + name}
+
+    def decimal_limit(high, digits):
+        # Both integer strings and bounded decimal strings are legal engine inputs.
+        places = len(str(high)) - 1
+        return {
+            "anyOf": [
+                {"type": "number", "minimum": 0, "maximum": high},
+                {
+                    "type": "string",
+                    "pattern": rf"^(?=[0-9]{{1,{digits}}}(?:\.[0-9]{{1,4}})?$)"
+                    rf"0*(?:[0-9]{{1,{places}}}(?:\.[0-9]{{1,4}})?|{high}(?:\.0{{1,4}})?)$",
+                },
+            ]
+        }
+
+    def short_label(limit):
+        # Names may contain outer spaces; the engine measures their stripped length.
+        return {
+            "type": "string",
+            "pattern": rf"^(?!.*[\x00-\x1f\x7f-\x9f]) *\S(?:.{{0,{limit - 2}}}\S)? *$",
+        }
+
+    defs = {
+        "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
         },
-        ["kind", "value"],
+        "term": {"type": "string", "pattern": "^20[0-9]{2}-[12]$"},
+        "period": {"enum": sorted(PERIODS)},
+        "basis": {"enum": ["current", "resident_registration"]},
+        "label": short_label(120),
+        "contextLabel": short_label(100),
+        "comparison": {"enum": ["eq", "gt", "gte", "lt", "lte", "between"]},
+    }
+    for high, digits in [(10, 4), (100, 5), (10000, 5)]:
+        defs[f"decimal{high}"] = decimal_limit(high, digits)
+    defs["positive"] = {
+        "not": {
+            "anyOf": [
+                {"const": 0},
+                {"type": "string", "pattern": "^0+(?:\\.0+)?$"},
+            ]
+        }
+    }
+
+    atoms = []
+
+    def atom(kinds, value, required=(), **optional):
+        kind = {"const": kinds} if isinstance(kinds, str) else {"enum": sorted(kinds)}
+        branch = {
+            "properties": {"kind": kind, "value": value, **optional},
+            "additionalProperties": False,
+        }
+        if required:
+            branch["required"] = list(required)
+        atoms.append(branch)
+
+    def numeric(kinds, scalar, required=(), **context):
+        value = {"anyOf": [scalar, {"type": "array", "items": scalar}]}
+        atom(kinds, value, ("op", *required), op=ref("comparison"), **context)
+
+    term, day = ref("term"), ref("date")
+    period, basis = ref("period"), ref("basis")
+    label, context_label = ref("label"), ref("contextLabel")
+    special_text = {
+        "region",
+        "credential",
+        "prior_award",
+        "prior_award_type",
+        "graduation_by",
+        "unparsed",
+    }
+    atom(TEXT_KINDS - special_text, label)
+    atom("region", label, as_of=day, basis=basis)
+    atom("credential", label, as_of=day, grade=label)
+    atom("prior_award", label, term=term)
+    atom("prior_award_type", {"enum": ["living", "tuition"]}, term=term)
+    atom("graduation_by", day)
+    atom("unparsed", {"type": "string", "maxLength": 240})
+    atom(
+        "year_in",
+        {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1, "maximum": 8}},
     )
-    expr = obj(
+    atom(BOOL_KINDS | {"disability_registered"}, {"type": "boolean"})
+    atom("regular_semester_exceeded", {"type": "boolean"}, term=term)
+    atom({"activity", "reference"}, context_label)
+    atom("academic_term", term)
+    atom("work_period", obj({"start": day, "end": day}))
+    atom("citizenship", {"type": "string", "pattern": "^[A-Z]{2}$"})
+    for kind, values in ENUMS.items():
+        atom(kind, {"enum": sorted(values)})
+    for kind, values in TERM_FIELDS.items():
+        if isinstance(values, set):
+            atom(kind, {"enum": sorted(values)}, term=term)
+
+    numeric(
+        "gpa",
+        ref("decimal10"),
+        ("period",),
+        period=period,
+        term=term,
+        scale={"allOf": [ref("decimal10"), ref("positive")]},
+    )
+    count_context = {
+        "credits": {"period": period, "term": term},
+        "aid_bracket": {"term": term},
+        "age": {"as_of": day},
+        "residency_months": {"as_of": day, "region": label, "basis": basis},
+    }
+    for kind, maximum in COUNTS.items():
+        numeric(
+            kind,
+            {"type": "integer", "minimum": 0, "maximum": maximum},
+            ("period",) if kind == "credits" else (),
+            **count_context[kind],
+        )
+    numeric(SCORES, ref("decimal100"), ("period",), period=period, term=term)
+    numeric(
+        {"registered_semesters", "completed_semesters"},
+        {"type": "integer", "minimum": 0, "maximum": 100},
+        term=term,
+    )
+    numeric(
+        "language_score",
+        ref("decimal10000"),
+        ("test",),
+        test=context_label,
+        scale={"allOf": [ref("decimal10000"), ref("positive")]},
+    )
+    numeric(
+        "work_experience_months",
+        {"type": "integer", "minimum": 0, "maximum": 1200},
+        ("domain",),
+        domain=context_label,
+    )
+    logic = obj(
         {
             "operator": {"enum": ["all", "any", "not"]},
-            "conditions": {"type": "array", "minItems": 1, "maxItems": 49, "items": ref},
+            "conditions": {"type": "array", "minItems": 1, "maxItems": 49, "items": ref("rule")},
         }
     )
+    logic.update(
+        {
+            "if": {"properties": {"operator": {"const": "not"}}},
+            "then": {"properties": {"conditions": {"maxItems": 1}}},
+        }
+    )
+    defs["rule"] = {
+        "type": "object",
+        "if": {"required": ["operator"]},
+        "then": logic,
+        "else": {
+            "required": ["kind", "value"],
+            "oneOf": atoms,
+            # Only between takes a two-element operand. year_in has no op.
+            "if": {"required": ["op"]},
+            "then": {
+                "if": {"properties": {"op": {"const": "between"}}},
+                "then": {"properties": {"value": {"type": "array", "minItems": 2, "maxItems": 2}}},
+                "else": {"properties": {"value": {"not": {"type": "array"}}}},
+            },
+        },
+    }
     claim = obj(
         {
             "segment_id": {"type": "string", "pattern": "^[a-f0-9]{24}$"},
@@ -100,12 +247,12 @@ def proposal_schema():
             "program": {"type": ["string", "null"]},
             "quote": {"type": "string", "minLength": 1, "maxLength": 1000},
             "locator": {"type": "string", "minLength": 1, "maxLength": 160},
-            "rule": {"anyOf": [ref, {"type": "null"}]},
+            "rule": {"anyOf": [ref("rule"), {"type": "null"}]},
         }
     )
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$defs": {"rule": {"oneOf": [atom, expr]}},
+        "$defs": defs,
         **obj(
             {
                 "schema": {"const": PROPOSAL},
@@ -175,7 +322,7 @@ def _meaning(segment):
                     "operator": "any" if group["join"].startswith("하나") else "all",
                     "conditions": [condition_rule(piece.strip()) for piece in items],
                 }
-    return condition_rule(raw)
+    return corroborated_interval(raw) or condition_rule(raw)
 
 
 def _scoped(name, evidence, permitted=ROLES):
@@ -320,6 +467,41 @@ def check_decision_sources(fields, notice_title, url):
         }
 
 
+def _located_excerpts(value, row, field, program, basis):
+    """Recover line coordinates inside one stored quote only when each line proves its role."""
+    from .collectors.extraction import _label
+    from .notice_semantics import application_section, common_section
+
+    if not isinstance(value, str):
+        return []
+    quote, locator = row["quote"], row["locator"]
+    if "\n" not in value and "\n" not in quote:
+        return [(value, quote, locator)]
+    lines, quotes = value.splitlines(), quote.splitlines()
+    if basis != "labelled" or len(lines) != len(quotes) or not 2 <= len(lines) <= 20:
+        return []
+    excerpts = []
+    for index, (line, raw) in enumerate(zip(lines, quotes, strict=True), 1):
+        label_text = raw
+        own_program = None
+        if (common := common_section(raw)) is not None:
+            label_text = common
+        elif section := application_section(raw):
+            own_program, label_text = section
+        role, wording = _label(label_text)
+        location = f"{locator} [quote line {index}]"
+        if (
+            role != field
+            or own_program != program
+            or not line.strip()
+            or wording.strip() != line.strip()
+            or len(location) > 160
+        ):
+            return []
+        excerpts.append((line.strip(), raw, location))
+    return excerpts
+
+
 def _source_material(opportunity, *, citation_ids):
     fields = opportunity["evidence"]
     title = fields.get("title", {})
@@ -374,34 +556,41 @@ def _source_material(opportunity, *, citation_ids):
         if len(segments) >= 50:
             blockers.add("SEGMENT_LIMIT")
             break
-        if not isinstance(value, str) or "\n" in value or "\n" in row["quote"]:
+        parts = _located_excerpts(value, row, field, program, basis)
+        if not parts:
             blockers.add("MULTIPLE_LOCATORS_REQUIRED")
             continue
-        segment = {
-            "role": role,
-            "basis": basis,
-            "program": program,
-            "text": value,
-            "quote": row["quote"],
-            "locator": row["locator"],
-            "url": row["url"],
-            "content_sha256": row["content_sha256"],
-            "attachment": attach.get(row["url"]),
-            "observed_at": row.get("observed_at"),
-        }
-        identity = json_text(segment)
-        if identity in segment_keys:
-            continue
-        segment_keys.add(identity)
-        if citation_ids:
-            segment["segment_id"] = digest(json_text([opportunity["id"], name, segment]))[:24]
-        segments.append(segment)
-        if program:
-            reasons.add("PROGRAM_SPECIFIC")
-        if segment["role"] in {"exception", "excluded"}:
-            reasons.add("EXCEPTION_OR_EXCLUSION")
-        if _unknown(condition_rule(value)):
-            reasons.add("UNPARSED_CLAUSE")
+        if len(segments) + len(parts) > 50:
+            blockers.add("SEGMENT_LIMIT")
+            break
+        for text, quote, locator in parts:
+            segment = {
+                "role": role,
+                "basis": basis,
+                "program": program,
+                "text": text,
+                "quote": quote,
+                "locator": locator,
+                "url": row["url"],
+                "content_sha256": row["content_sha256"],
+                "attachment": attach.get(row["url"]),
+                "observed_at": row.get("observed_at"),
+            }
+            if len(parts) > 1:
+                segment["combined_scope_unknown"] = True
+            identity = json_text(segment)
+            if identity in segment_keys:
+                continue
+            segment_keys.add(identity)
+            if citation_ids:
+                segment["segment_id"] = digest(json_text([opportunity["id"], name, segment]))[:24]
+            segments.append(segment)
+            if program:
+                reasons.add("PROGRAM_SPECIFIC")
+            if segment["role"] in {"exception", "excluded"}:
+                reasons.add("EXCEPTION_OR_EXCLUSION")
+            if _unknown(condition_rule(text)):
+                reasons.add("UNPARSED_CLAUSE")
     if attach.keys() - {s["url"] for s in segments}:
         blockers.add("ATTACHMENT_REVIEW_REQUIRED")
     if certificate:
@@ -708,12 +897,27 @@ def _review_task(opportunity, task, proposal):
                 matches = equivalent_meaning(expected, proposed)
                 if matches is not None:
                     verdict = "CORROBORATED" if matches else "CONFLICTING_EVIDENCE"
-        reviews.append({"segment_id": key, "status": verdict})
+        diagnostic = None
+        if proposed is None:
+            diagnostic = "NO_INTERPRETATION"
+        elif verdict == "CONFLICTING_EVIDENCE":
+            diagnostic = "MEANING_CONTRADICTS_SOURCE"
+        elif verdict == "NEEDS_VERIFICATION":
+            diagnostic = "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        elif segment.get("combined_scope_unknown"):
+            diagnostic = "JOINT_LOGIC_UNCONFIRMED"
+        reviews.append(
+            {"segment_id": key, "status": verdict, **({"reason": diagnostic} if diagnostic else {})}
+        )
         conflict |= verdict == "CONFLICTING_EVIDENCE"
         # Scoped, preferred and exceptional rules must never be promoted into a
         # notice-wide mandatory rule. Even a true exception has unknown scope here.
         if segment["role"] == "preferred":
             continue
+        # Line order within a joined excerpt does not prove AND, OR, or the
+        # scope of a footnote. Individual atoms can be corroborated separately.
+        if segment.get("combined_scope_unknown"):
+            unresolved = True
         if (
             verdict != "CORROBORATED"
             or segment["program"]

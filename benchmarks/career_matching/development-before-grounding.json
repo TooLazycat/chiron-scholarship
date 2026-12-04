@@ -1,0 +1,177 @@
+{
+  "schema": "chiron.career-matching-evaluation/1",
+  "fixture": "development.json",
+  "fixture_sha256": "460a815a2b565aa70408fd267b613ae0b4752d350ae59e7c2f54ff413365882e",
+  "protocol": "Synthetic development only. Four passes over identical jobs, preloaded portfolio; timings are per batch, not end-user task times.",
+  "platform": "Darwin arm64",
+  "python": "3.12.16",
+  "versions": {
+    "kiwipiepy": "0.25.1",
+    "dense_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "methods": {
+    "word_bm25": {
+      "correct": 12,
+      "total": 14,
+      "correct_abstentions": 4,
+      "expected_abstentions": 5,
+      "misses": [
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "qa"
+        },
+        {
+          "case": 11,
+          "expected": "stage",
+          "actual": "unmatched"
+        }
+      ],
+      "cold_batch_ms": 8.8,
+      "warm_batch_median_ms": 8.22
+    },
+    "korean_bm25": {
+      "correct": 12,
+      "total": 14,
+      "correct_abstentions": 3,
+      "expected_abstentions": 5,
+      "misses": [
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "qa"
+        },
+        {
+          "case": 13,
+          "expected": "unmatched",
+          "actual": "grid"
+        }
+      ],
+      "cold_batch_ms": 8.19,
+      "warm_batch_median_ms": 7.98
+    },
+    "context_embedding": {
+      "correct": 12,
+      "total": 14,
+      "correct_abstentions": 4,
+      "expected_abstentions": 5,
+      "misses": [
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "qa"
+        },
+        {
+          "case": 11,
+          "expected": "stage",
+          "actual": "unmatched"
+        }
+      ],
+      "cold_batch_ms": 8.28,
+      "warm_batch_median_ms": 8.1
+    },
+    "fusion": {
+      "correct": 12,
+      "total": 14,
+      "correct_abstentions": 3,
+      "expected_abstentions": 5,
+      "misses": [
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "qa"
+        },
+        {
+          "case": 13,
+          "expected": "unmatched",
+          "actual": "grid"
+        }
+      ],
+      "cold_batch_ms": 7.96,
+      "warm_batch_median_ms": 8.04
+    },
+    "evidence": {
+      "correct": 14,
+      "total": 14,
+      "correct_abstentions": 5,
+      "expected_abstentions": 5,
+      "misses": [],
+      "cold_batch_ms": 8.25,
+      "warm_batch_median_ms": 8.16
+    },
+    "kiwi_bm25": {
+      "correct": 11,
+      "total": 14,
+      "correct_abstentions": 3,
+      "expected_abstentions": 5,
+      "misses": [
+        {
+          "case": 3,
+          "expected": "grid",
+          "actual": "unmatched"
+        },
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "qa"
+        },
+        {
+          "case": 13,
+          "expected": "unmatched",
+          "actual": "water"
+        }
+      ],
+      "cold_batch_ms": 556.48,
+      "warm_batch_median_ms": 25.92
+    },
+    "dense_local": {
+      "correct": 7,
+      "total": 14,
+      "correct_abstentions": 0,
+      "expected_abstentions": 5,
+      "misses": [
+        {
+          "case": 3,
+          "expected": "grid",
+          "actual": "press"
+        },
+        {
+          "case": 6,
+          "expected": "unmatched",
+          "actual": "water"
+        },
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "press"
+        },
+        {
+          "case": 9,
+          "expected": "qa",
+          "actual": "press"
+        },
+        {
+          "case": 12,
+          "expected": "unmatched",
+          "actual": "water"
+        },
+        {
+          "case": 13,
+          "expected": "unmatched",
+          "actual": "press"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "water"
+        }
+      ],
+      "cold_batch_ms": 830.31,
+      "warm_batch_median_ms": 836.74
+    }
+  },
+  "not_run": {}
+}

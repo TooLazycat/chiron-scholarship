@@ -1,5 +1,7 @@
 # PROJECT CHIRON Public Alpha installation
 
+The source branch develops Application Copilot as `0.4.0.dev0`. To try it, use a separate virtual environment and a fresh, local data directory. The public update target is v0.3.3. [Development guide (Korean)](../APPLICATION-COPILOT.md)
+
 Use the v0.3.3 Public Alpha installation ZIP for a new installation or an update. GitHub lists the alpha as a pre-release. [Changes and verification limits](../RELEASE-0.3.3.md)
 
 For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For a frozen device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)

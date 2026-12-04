@@ -1,0 +1,38 @@
+{
+  "schema": "chiron.application-model-observation/1",
+  "response_source": "Fresh ChatGPT Work Mode collaborator, no prior conversation supplied, no tool use, no scorer or labels; one generation. Model selection inherited from current session; API model snapshot, seed, and sampling parameters not independently exposed.",
+  "prompt_sha256": "3d5663bb4c37063d1ac4c80be237b731c1d178c223e522f2976fe1c418d42241",
+  "response_file_sha256": "7d4f9832a42cdb533b117de49f846a177313ed8a4f213d045934fc8691a988fa",
+  "objective_scores": {
+    "title_selection": {
+      "correct": 4,
+      "total": 4
+    },
+    "questions_answered": {
+      "count": 4,
+      "total": 4
+    }
+  },
+  "assessment": {
+    "method": "Post hoc assessor inspection of each model sentence against its selected synthetic portfolio item, not independently blind adjudication. Count sentences, not atomic claims.",
+    "sentences": 10,
+    "contradicted": 0,
+    "source_grounded_without_qualification": 9,
+    "inferences_or_qualification_required": 1,
+    "flag": {
+      "question": "wave.q2",
+      "sentence": 2,
+      "source_support": "Individual observed shift handover, made a checklist and documented six steps.",
+      "qualification": "The source does not explicitly say that the checklist itself enabled sequential checking. This is a plausible functional description; actual user benefit was not observed."
+    }
+  },
+  "out_of_scope": {
+    "manual_time": null,
+    "human_edit_amount": null,
+    "elapsed_model_seconds": null,
+    "generated_artifact_count": null,
+    "form_fill_accuracy": null,
+    "submission_prevention": null
+  },
+  "paired_scope": "Two roles, four question choices and Korean answers only. This is not a comparison of full end-to-end workflows."
+}

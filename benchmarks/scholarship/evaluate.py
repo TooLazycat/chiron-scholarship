@@ -37,7 +37,9 @@ def read(path):
     return read_snapshot(path)[0]
 
 
-def predict(data, root, *, method="rules", recording=None, emit_tasks=False):
+def predict(
+    data, root, *, method="rules", recording=None, emit_tasks=False, product_notice_identity=False
+):
     metrics.validate_input(data)
     sys.path.insert(0, str(root / "src"))
     from chiron.collectors.attachments import parse_attachment
@@ -113,7 +115,10 @@ def predict(data, root, *, method="rules", recording=None, emit_tasks=False):
                 supplemental_field,
             )
 
-            opportunity = {"id": key, "title": title, "official_url": url, "evidence": fields}
+            # Keep capture case IDs for score joins. Production certificates and proposals
+            # bind the stable notice identity, which differs from a human fixture label.
+            notice_id = record.key if product_notice_identity else key
+            opportunity = {"id": notice_id, "title": title, "official_url": url, "evidence": fields}
             task = extraction_task(opportunity)
             response = recording["records"][key] if method == "hybrid" else {}
             proposal = response.get("proposal")
@@ -137,16 +142,16 @@ def predict(data, root, *, method="rules", recording=None, emit_tasks=False):
                 except ChironError as error:
                     notices.append(error.code)
                     review_status = "REVIEW_REQUIRED"
+        decision_input = {
+            "evidence": fields,
+            "requirements": result.storage()["requirements"],
+            "requirements_complete": complete,
+        }
+        if product_notice_identity:
+            decision_input.update(id=record.key, title=title, official_url=url)
         decisions = {}
         for name, profile in data.get("synthetic_profiles", {}).items():
-            answer = eligibility(
-                {
-                    "evidence": fields,
-                    "requirements": result.storage()["requirements"],
-                    "requirements_complete": complete,
-                },
-                profile,
-            )
+            answer = eligibility(decision_input, profile)
             decisions[name] = answer.get(
                 "decision",
                 {
@@ -413,6 +418,11 @@ def main():
         action="store_true",
         help="Include public source-bound tasks for a recording",
     )
+    run.add_argument(
+        "--product-notice-identity",
+        action="store_true",
+        help="Bind tasks to the native record key; default replays historical case-ID recordings",
+    )
     grade = commands.add_parser("score")
     grade.add_argument("--predictions", type=Path, required=True)
     compare = commands.add_parser("compare")
@@ -455,8 +465,15 @@ def main():
             validate_recording(data, digest, recording)
         root = options.engine_root.resolve()
         result = predict(
-            data, root, method=options.method, recording=recording, emit_tasks=options.emit_tasks
+            data,
+            root,
+            method=options.method,
+            recording=recording,
+            emit_tasks=options.emit_tasks,
+            product_notice_identity=options.product_notice_identity,
         )
+        if options.product_notice_identity:
+            result["task_identity"] = "native_record_key"
         experiment = options.experiment_id or "scholarship-" + digest[:16]
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,100}", experiment):
             raise ValueError("Invalid experiment identifier")
@@ -465,6 +482,8 @@ def main():
             if recording
             else {"method": options.method, "emit_tasks": options.emit_tasks}
         )
+        if options.product_notice_identity:
+            cfg = cfg | {"task_identity": "native_record_key"}
         result["experiment_id"] = experiment
         result["run"] = {
             "recorded_at_utc": datetime.now(UTC).isoformat(),

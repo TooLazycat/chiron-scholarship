@@ -1,5 +1,9 @@
 # 온보딩
 
+## Application Copilot을 처음 검증할 때
+
+개발판을 빈 가상환경에 설치한 뒤 합성 포트폴리오 하나로 두 직무의 질문에 답한다. 원문을 바꿨을 때 그 경험을 사용하는 지원서가 재검토로 돌아가는지, 로컬 양식에서 정지한 상태가 실제 기업의 제출로 표시되지 않는지 확인한다. [등록과 명령](docs/APPLICATION-COPILOT.md), [측정 자료와 한계](verification/copilot-040/README.md)
+
 ## 팀원 첫 검증
 
 v0.3.3의 새 설치에는 [공식 알파 설치 절차](docs/RELEASE-0.3.3.md)를 사용한다. 장비별 검증은 [버전별 실행 안내](docs/DEVICE-VERIFICATION.md)에서 대상 커밋을 먼저 확인한다. 제품 커밋, Python ABI, 자료의 SHA-256과 최초 실패 단계가 JSON에 남는다. 독립 장학금 정답은 담당자가 따로 보관하며 [평가 계약](benchmarks/scholarship/RC4-INDEPENDENT.md)에 따라 예측 이후 채점한다.

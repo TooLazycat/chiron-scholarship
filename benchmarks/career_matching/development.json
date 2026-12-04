@@ -1,0 +1,19 @@
+{
+  "source": "Hand-authored synthetic development observations. All organizations, projects and applicants are fictional.",
+  "experiences": [
+    {"id":"grid","title":"배전망 보호 협조","action":"계전기 오동작 기록을 분류했습니다.","competencies":["보호 협조","배전망"],"role":"전력 실험 담당자","individual_result":"기록 6건을 검토했습니다."},
+    {"id":"water","title":"수질 시료 분석","action":"탁도와 수온 측정표를 검산했습니다.","competencies":["탁도","수질"],"role":"측정 담당자"},
+    {"id":"press","title":"보도자료 편집","action":"인터뷰 원고와 보도자료를 교정했습니다.","role":"교정 담당자","competencies":["교정","홍보"]},
+    {"id":"qa","title":"C++ 검사기 개발","action":"로그를 파싱하는 도구를 개발했습니다.","role":"개발자","competencies":["C++","로그"]},
+    {"id":"schedule","title":"면접 일정 조정","action":"중복 면접 일정을 찾아 새 시간을 안내했습니다.","competencies":["면접","일정"],"team_result":"팀이 의료 장비 행사를 지원했습니다."},
+    {"id":"stage","title":"공연 기획","action":"무대 리허설을 계획했습니다.","competencies":["공연"],"inferred_competencies":["잠수"]},
+    {"id":"dive","title":"잠수","action":"잠수 장비를 점검했습니다.","status":"proposed"}
+  ],
+  "jobs": [
+    {"role":"배전망 운전","questions":[["계전기 기록을 점검한 경험","grid"],["탁도 측정 경험을 소개하세요.","water"],["배전망에서 맡은 역할을 설명하세요.","grid"]]},
+    {"role":"콘텐츠 홍보","questions":[["보도자료 교정 경험","press"],["교정한 인터뷰 사례","press"],["해양 잠수 역량","unmatched"]]},
+    {"role":"소프트웨어 개발","questions":[["C++ 개발 역량을 작성하세요.","qa"],["R 개발 경험을 소개하세요.","unmatched"],["로그 파싱 경험","qa"]]},
+    {"role":"채용 운영","questions":[["면접 일정 조정 경험을 소개하세요.","schedule"],["리허설을 계획한 경험","stage"],["의료 장비 수리 경험","unmatched"]]},
+    {"role":"재무 분석","questions":[["현금흐름표를 검토한 경험","unmatched"],["SQL 최적화 사례","unmatched"]]}
+  ]
+}

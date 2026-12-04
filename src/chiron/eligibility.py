@@ -5,6 +5,15 @@ import unicodedata
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
+from .eligibility_context import (
+    EXTENDED_KINDS,
+    compare_context,
+    compare_credential,
+    compare_residence,
+    validate_context_rule,
+)
+from .region_scope import compare_region
+
 PERIODS = {"previous_term", "cumulative"}
 COUNTS = {"credits": 500, "aid_bracket": 10, "age": 120, "residency_months": 1440}
 TEXT_KINDS = {
@@ -99,7 +108,11 @@ def private_financial_profile(data):
             rows = {}
             for period, item in value.items():
                 if key == "gpa":
-                    _dict(item, ("value", "scale"))
+                    if not isinstance(item, dict) or set(item) not in (
+                        {"value", "scale"},
+                        {"value", "scale", "term"},
+                    ):
+                        raise ValueError("Supply an explicit GPA and scale")
                     scale = decimal(item["scale"], 10)
                     if scale == 0:
                         raise ValueError("GPA scale must be positive")
@@ -107,8 +120,17 @@ def private_financial_profile(data):
                         "value": str(decimal(item["value"], scale)),
                         "scale": str(scale),
                     }
+                    if "term" in item:
+                        rows[period]["term"] = _term(item["term"])
                 else:
-                    rows[period] = _integer(item, COUNTS["credits"])
+                    if isinstance(item, dict):
+                        _dict(item, ("value", "term"))
+                        rows[period] = {
+                            "value": _integer(item["value"], COUNTS["credits"]),
+                            "term": _term(item["term"]),
+                        }
+                    else:
+                        rows[period] = _integer(item, COUNTS["credits"])
             result[key] = rows
         elif key == "aid_bracket":
             _dict(value, ("value", "term"))
@@ -184,12 +206,16 @@ def validate_rule(rule):
                 visit(child, depth + 1)
             return
         kind, operand = node.get("kind"), node.get("value")
+        if isinstance(kind, str) and kind in EXTENDED_KINDS:
+            validate_context_rule(node)
+            return
         contextual = {
-            "gpa": {"period", "scale"},
-            "credits": {"period"},
+            "gpa": {"period", "scale", "term"},
+            "credits": {"period", "term"},
             "aid_bracket": {"term"},
             "residency_months": {"as_of", "region", "basis"},
-            "region": {"basis"},
+            "region": {"basis", "as_of"},
+            "credential": {"grade", "as_of"},
             "age": {"as_of"},
             "prior_award": {"term"},
             "prior_award_type": {"term"},
@@ -198,7 +224,7 @@ def validate_rule(rule):
             {"kind", "value", "op"} | contextual.get(kind, set())
         ):
             raise ValueError("Unsupported qualification field")
-        if "basis" in node and node["basis"] != "resident_registration":
+        if "basis" in node and node["basis"] not in ("resident_registration", "current"):
             raise ValueError("Unknown required residence basis")
         if kind in COUNTS or kind == "gpa":
             op = node.get("op")
@@ -245,8 +271,12 @@ def validate_rule(rule):
                 _name(operand)
             if kind == "prior_award_type" and operand not in ("living", "tuition"):
                 raise ValueError("Unknown award purpose")
+            if "grade" in node:
+                _name(node["grade"])
             if kind == "graduation_by":
                 _date(operand)
+            if "as_of" in node:
+                _date(node["as_of"])
             if "term" in node:
                 _term(node["term"])
         else:
@@ -317,6 +347,8 @@ def _numeric_condition(node, financial) -> bool | None:
     if kind == "gpa":
         if (reported := financial.get("gpa", {}).get(node["period"])) and "scale" in node:
             scale = decimal(node["scale"], 10)
+            if node.get("term") and reported.get("term") != node["term"]:
+                return None
             if decimal(reported["scale"], 10) == scale:
                 actual = decimal(reported["value"], scale)
             expected = (
@@ -325,7 +357,12 @@ def _numeric_condition(node, financial) -> bool | None:
                 else decimal(expected, scale)
             )
     elif kind == "credits":
-        actual = financial.get("credits", {}).get(node["period"])
+        record = financial.get("credits", {}).get(node["period"])
+        if isinstance(record, dict):
+            if not node.get("term") or record.get("term") == node["term"]:
+                actual = record.get("value")
+        elif not node.get("term"):
+            actual = record
     elif kind == "aid_bracket":
         reported = financial.get("aid_bracket", {})
         if node.get("term") and reported.get("term") == node["term"]:
@@ -340,8 +377,9 @@ def _numeric_condition(node, financial) -> bool | None:
         if node.get("basis") and reported.get("basis") != node["basis"]:
             return None
         if target and since and node.get("region"):
-            if _key(reported["region"]) != _key(node["region"]):
-                return False
+            location = compare_region(reported["region"], node["region"], as_of=target, since=since)
+            if location is not True:
+                return location
             start, end = _date(since), _date(target)
             if end < start:
                 return False
@@ -362,7 +400,22 @@ def _numeric_condition(node, financial) -> bool | None:
 def check_condition(node, profile) -> str:
     kind, expected = node["kind"], node["value"]
     financial = profile.get("financial_context", {})
-    if kind in COUNTS or kind == "gpa":
+    extra = profile.get("eligibility_context", {})
+    if kind in EXTENDED_KINDS:
+        matched = compare_context(node, extra)
+    elif kind in {"region", "residency_months"} and "residences" in extra:
+        matched = compare_residence(node, extra["residences"])
+    elif kind == "region":
+        # v0.3.3 records identify a place and optional basis, but no observation date.
+        residence = financial.get("residence", {})
+        matched = None
+        if (
+            residence.get("region")
+            and not node.get("as_of")
+            and (not node.get("basis") or node["basis"] == residence.get("basis"))
+        ):
+            matched = compare_region(residence["region"], expected)
+    elif kind in COUNTS or kind == "gpa":
         matched = _numeric_condition(node, financial)
     elif kind in BOOL_KINDS:
         matched = None if kind not in financial else financial[kind] is expected
@@ -385,6 +438,10 @@ def check_condition(node, profile) -> str:
                 for record in history
             )
         )
+    elif kind == "credential" and (
+        "grade" in node or "as_of" in node or expected.casefold() in extra.get("qualifications", {})
+    ):
+        matched = compare_credential(node, extra.get("qualifications", {}))
     elif kind in {"credential", "skill"}:
         keys = ("skills", "certifications") if kind == "skill" else ("certifications",)
         declared = [profile[key] for key in keys if key in profile]
@@ -418,17 +475,7 @@ def check_condition(node, profile) -> str:
             "institution_name": "institution",
             "year_in": "year",
         }
-        value = (
-            financial.get("residence", {}).get("region")
-            if kind == "region"
-            else profile.get(lookup.get(kind, kind))
-        )
-        if (
-            kind == "region"
-            and node.get("basis")
-            and financial.get("residence", {}).get("basis") != node["basis"]
-        ):
-            value = None
+        value = profile.get(lookup.get(kind, kind))
         matched = (
             None
             if value is None

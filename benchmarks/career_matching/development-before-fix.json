@@ -1,0 +1,9 @@
+{
+  "schema": "chiron.career-matching-observation/1",
+  "scope": "Initial observed counts and failure from macOS ARM64 before restricting the single-letter technology predicate to ASCII letters. Raw initial timing file was replaced during the same session; no timings reconstructed.",
+  "fixture": "development.json",
+  "total": 14,
+  "correct": {"word_bm25":12,"korean_bm25":12,"context_embedding":12,"fusion":12,"evidence":13,"kiwi_bm25":11},
+  "evidence_false_abstentions":[{"case":3,"expected":"grid","actual":"unmatched"}],
+  "dense_local":"not_run_in_first_pass"
+}

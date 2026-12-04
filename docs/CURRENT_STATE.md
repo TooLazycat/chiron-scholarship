@@ -5,7 +5,7 @@
 
 | 항목 | 관측값 |
 |---|---|
-| 현재 소스 패키지 | `0.3.3` |
+| 현재 소스 패키지 | `0.4.0.dev0` |
 | 공개 알파 설치 대상 | `v0.3.3` |
 | 게시를 확인한 릴리스 | [v0.3.3](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3) |
 | v0.3.1 기기 시험에 사용한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
@@ -18,6 +18,12 @@
 
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
+
+## v0.4.0 개발판
+
+v0.4.0 개발 패키지는 제품 커밋 `7fe10d7`에서 빌드했다. Linux, Windows, macOS에서 기존 개인 DB의 스키마 3을 6으로 이전하고 권한과 합성 기록을 대조했다. [운영체제별 결과](../verification/copilot-040/native-7fe10d7.json) 공모전 빌더와 공개 설치본은 v0.3.3 계열이다. 공개 장학 개발 입력에서 공고 구조와 판정 결과를 따로 측정했고, 소유자가 승인한 자료만 사용하는 로컬 프로필 경계를 시험했다. [개발 PR](https://github.com/jhchoi0309/Project-CHIRON/pull/23), [목록 재현](../verification/copilot-040/real-eligibility/outline.md), [프로필 경계 시험](../tests/test_extended_eligibility_040.py)
+
+소스 패키지는 `0.4.0.dev0`으로 개발한다. 현재 공개 설치본과 분리된 CLI에서 개인 포트폴리오를 읽고, 합성 채용 과업으로 서류와 양식을 검증한다. 전이 문항을 보완한 뒤 같은 문항 14/15와 별도 QA 문항 7/7을 맞혔다. 실제 지원 준비 시간과 특정 기업의 운영 시스템 호환성은 별도로 측정해야 한다. [개발판 사용 가이드](APPLICATION-COPILOT.md), [지원 업무 평가](../BENCHMARK.md), [실제 ATS와 모의 양식](ATS-COMPATIBILITY.md)
 
 ## v0.3.3 공개 알파
 

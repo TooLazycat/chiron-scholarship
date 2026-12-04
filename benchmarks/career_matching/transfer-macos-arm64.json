@@ -1,0 +1,258 @@
+{
+  "schema": "chiron.career-matching-evaluation/1",
+  "fixture": "transfer.json",
+  "fixture_sha256": "7de023165887017ccaf1fd2e8a59a2051f9361e79222db634a351d65e5f9f93e",
+  "protocol": "Synthetic development only. Four passes over identical jobs, preloaded portfolio; timings are per batch, not end-user task times.",
+  "platform": "Darwin arm64",
+  "python": "3.12.16",
+  "versions": {
+    "kiwipiepy": "0.25.1",
+    "dense_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "methods": {
+    "word_bm25": {
+      "correct": 10,
+      "total": 15,
+      "correct_abstentions": 4,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "unmatched"
+        },
+        {
+          "case": 7,
+          "expected": "label",
+          "actual": "unmatched"
+        },
+        {
+          "case": 12,
+          "expected": "signal",
+          "actual": "unmatched"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 15,
+          "expected": "unmatched",
+          "actual": "signal"
+        }
+      ],
+      "cold_batch_ms": 9.74,
+      "warm_batch_median_ms": 8.68
+    },
+    "korean_bm25": {
+      "correct": 11,
+      "total": 15,
+      "correct_abstentions": 3,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "unmatched"
+        },
+        {
+          "case": 11,
+          "expected": "unmatched",
+          "actual": "signal"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 15,
+          "expected": "unmatched",
+          "actual": "signal"
+        }
+      ],
+      "cold_batch_ms": 8.48,
+      "warm_batch_median_ms": 8.47
+    },
+    "context_embedding": {
+      "correct": 9,
+      "total": 15,
+      "correct_abstentions": 3,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "unmatched"
+        },
+        {
+          "case": 7,
+          "expected": "label",
+          "actual": "unmatched"
+        },
+        {
+          "case": 11,
+          "expected": "unmatched",
+          "actual": "signal"
+        },
+        {
+          "case": 12,
+          "expected": "signal",
+          "actual": "unmatched"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 15,
+          "expected": "unmatched",
+          "actual": "seed"
+        }
+      ],
+      "cold_batch_ms": 8.71,
+      "warm_batch_median_ms": 8.17
+    },
+    "fusion": {
+      "correct": 11,
+      "total": 15,
+      "correct_abstentions": 3,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "unmatched"
+        },
+        {
+          "case": 11,
+          "expected": "unmatched",
+          "actual": "signal"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 15,
+          "expected": "unmatched",
+          "actual": "seed"
+        }
+      ],
+      "cold_batch_ms": 8.45,
+      "warm_batch_median_ms": 8.27
+    },
+    "evidence": {
+      "correct": 14,
+      "total": 15,
+      "correct_abstentions": 6,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "unmatched"
+        }
+      ],
+      "cold_batch_ms": 9.46,
+      "warm_batch_median_ms": 9.23
+    },
+    "kiwi_bm25": {
+      "correct": 11,
+      "total": 15,
+      "correct_abstentions": 3,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "unmatched"
+        },
+        {
+          "case": 11,
+          "expected": "unmatched",
+          "actual": "signal"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 15,
+          "expected": "unmatched",
+          "actual": "signal"
+        }
+      ],
+      "cold_batch_ms": 583.06,
+      "warm_batch_median_ms": 27.55
+    },
+    "dense_local": {
+      "correct": 5,
+      "total": 15,
+      "correct_abstentions": 0,
+      "expected_abstentions": 6,
+      "misses": [
+        {
+          "case": 2,
+          "expected": "archive",
+          "actual": "label"
+        },
+        {
+          "case": 3,
+          "expected": "unmatched",
+          "actual": "seed"
+        },
+        {
+          "case": 4,
+          "expected": "seed",
+          "actual": "archive"
+        },
+        {
+          "case": 6,
+          "expected": "unmatched",
+          "actual": "label"
+        },
+        {
+          "case": 7,
+          "expected": "label",
+          "actual": "consult"
+        },
+        {
+          "case": 8,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 9,
+          "expected": "label",
+          "actual": "signal"
+        },
+        {
+          "case": 11,
+          "expected": "unmatched",
+          "actual": "signal"
+        },
+        {
+          "case": 14,
+          "expected": "unmatched",
+          "actual": "consult"
+        },
+        {
+          "case": 15,
+          "expected": "unmatched",
+          "actual": "archive"
+        }
+      ],
+      "cold_batch_ms": 650.44,
+      "warm_batch_median_ms": 631.66
+    }
+  },
+  "not_run": {}
+}

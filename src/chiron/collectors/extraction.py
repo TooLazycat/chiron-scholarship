@@ -188,7 +188,7 @@ ROLES = [
     ("required_conditions", r"필수\s*(?:조건|요건|자격(?:증)?|사항)"),
     (
         "eligibility",
-        r"(?:(?:지원|응시|신청|참가|선발|모집|접수)\s*(?:대\s*상|자격(?:\s*요건)?|요건|조건)|자격\s*요건|대\s*상(?=\s*[:：]))",
+        r"(?:(?:지원|응시|신청|참가|선발|모집|접수|추천)\s*(?:대\s*상|자격(?:\s*요건)?|요건|조건)|(?:공통\s*)?자격\s*요건|대\s*상(?=\s*[:：]))",
     ),
     (
         "document_deadline",
@@ -870,6 +870,13 @@ def _label(line):
         for field, pattern in LABELS:
             if pattern.fullmatch(bracket[1].strip()):
                 return field, text[bracket.end() :]
+        # "(재단)지원자격", "(자체) 지원자격": a short qualifier names whose
+        # requirement follows; the label after it still names the field.
+        if bracket[1].strip() in {"재단", "자체"}:
+            rest = text[bracket.end() :]
+            for field, pattern in LABELS:
+                if field == "eligibility" and (m := pattern.match(rest)):
+                    return field, rest[m.end() :].lstrip(" \t:：-~～∼")
     for field, pattern in LABELS:
         if m := pattern.match(text):
             return field, text[m.end() :].lstrip(" \t:：-~～∼")

@@ -1,0 +1,20 @@
+{
+  "source":"QA-authored synthetic challenge after initial development; questions and labels fixed before the second matcher revision",
+  "experiences":[
+    {"id":"stage","title":"무대 음향 기록","role":"음향 측정 담당","action":"객석에서 공연 음압을 측정하고 좌석별 측정값을 기록했습니다.","competencies":["음압 측정","객석 음향"]},
+    {"id":"library","title":"도서관 수서 보조","role":"수서 담당","action":"도서 구입 요청서의 ISBN 중복을 확인하고 구입 목록을 정리했습니다.","competencies":["수서","ISBN 대조"]},
+    {"id":"seeds","title":"온실 씨앗 관찰","role":"기록 담당","action":"온실 종자 발아율을 기록하고 발아일을 품종별로 정리했습니다.","competencies":["품종 비교","발아 기록"]}
+  ],
+  "jobs":[
+    {"role":"행사장 음향 보조","questions":[
+      ["객석에서 공연 음압을 측정한 경험을 소개해 주세요.","stage"],
+      ["공연 음향의 잔향시간을 측정한 경험을 설명해 주세요.","unmatched"],
+      ["잔향시간을 측정해 공연 음향을 분석한 경험을 설명해 주세요.","unmatched"]]},
+    {"role":"도서관 자료 운영","questions":[
+      ["도서 구입 요청서의 ISBN을 대조한 경험을 소개해 주세요.","library"],
+      ["도서관의 점자 악보를 제작한 경험을 설명해 주세요.","unmatched"]]},
+    {"role":"온실 재배 보조","questions":[
+      ["품종별 종자 발아일을 정리한 경험을 설명해 주세요.","seeds"],
+      ["잎의 엽록소 농도를 측정해 품종별로 비교한 경험을 설명해 주세요.","unmatched"]]}
+  ]
+}

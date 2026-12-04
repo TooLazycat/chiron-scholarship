@@ -1,0 +1,191 @@
+{
+  "referee_commit": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+  "validation": {
+    "cases": 10,
+    "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+    "gold_checked": true
+  },
+  "hashes": {
+    "development.real.inputs.json": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+    "development.real.gold.json": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+    "evaluate.py": "6dad8338eb5e294c481c04bd14a6f9ffb7370ef81b891a6a0f79f9a1958f3415",
+    "metrics.py": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+    "gold.schema.json": "115c66e5176958f50322fb21248676c4b5a852203a2803044913193cea266192",
+    "team_metrics.py": "9168578b83c0b60c0c6ba7e4706f53700c5948f0523f0d2562ee7890bcb0b265",
+    "extraction-prompt.ko.md": "26ee7dcbd87130be4683805d20e5833b02db05692c08b4a2e27c21a1da121601",
+    "run_b_eval.py": "694d2ebe2f2d2ff4b875784e2da79f2de005f00b5ef3aa2e9205c88fee6aa8c3"
+  },
+  "arms": {
+    "v033": {
+      "commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "source_sha256": "e4ee131958456bda17cea9bcdae37f7bd5ddce99a2fc00f06c5fad1b736478ae",
+      "metrics": {
+        "notice_count": 10,
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "ratio": 0.5571
+        },
+        "condition_omission_rate": {
+          "numerator": 67,
+          "denominator": 67,
+          "ratio": 1.0
+        },
+        "rule_not_returned_rate": {
+          "numerator": 6,
+          "denominator": 10,
+          "ratio": 0.6
+        },
+        "false_eligible_rate": {
+          "numerator": 0,
+          "denominator": 70,
+          "ratio": 0.0
+        },
+        "false_eligible_strict": {
+          "numerator": 0,
+          "denominator": 31,
+          "ratio": 0.0
+        },
+        "eligible_missed_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "scope": "captured_body_replay",
+        "partition": "development"
+      },
+      "supplement_tasks": 0,
+      "task_ids": []
+    },
+    "original_main": {
+      "commit": "d4572c2176082aa926645593751c7d3da62050c8",
+      "source_sha256": "e4ee131958456bda17cea9bcdae37f7bd5ddce99a2fc00f06c5fad1b736478ae",
+      "metrics": {
+        "notice_count": 10,
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "ratio": 0.5571
+        },
+        "condition_omission_rate": {
+          "numerator": 67,
+          "denominator": 67,
+          "ratio": 1.0
+        },
+        "rule_not_returned_rate": {
+          "numerator": 6,
+          "denominator": 10,
+          "ratio": 0.6
+        },
+        "false_eligible_rate": {
+          "numerator": 0,
+          "denominator": 70,
+          "ratio": 0.0
+        },
+        "false_eligible_strict": {
+          "numerator": 0,
+          "denominator": 31,
+          "ratio": 0.0
+        },
+        "eligible_missed_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "scope": "captured_body_replay",
+        "partition": "development"
+      },
+      "supplement_tasks": 0,
+      "task_ids": []
+    },
+    "team": {
+      "commit": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+      "source_sha256": "743ded9100b0a1928e7f5c63c5623fee52c28e1cec3b6c923758dc87ebfeb7f5",
+      "metrics": {
+        "notice_count": 10,
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "ratio": 0.5571
+        },
+        "condition_omission_rate": {
+          "numerator": 67,
+          "denominator": 67,
+          "ratio": 1.0
+        },
+        "rule_not_returned_rate": {
+          "numerator": 3,
+          "denominator": 10,
+          "ratio": 0.3
+        },
+        "false_eligible_rate": {
+          "numerator": 0,
+          "denominator": 70,
+          "ratio": 0.0
+        },
+        "false_eligible_strict": {
+          "numerator": 0,
+          "denominator": 31,
+          "ratio": 0.0
+        },
+        "eligible_missed_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "scope": "captured_body_replay",
+        "partition": "development"
+      },
+      "supplement_tasks": 6,
+      "task_ids": [
+        "dev-ssu-hana-recommend-2026-2",
+        "dev-seoultech-woogang-2026",
+        "dev-hallym-national-excellence-stem-2026",
+        "dev-hanyang-kc-future-9th-2026",
+        "dev-inu-insong-2026",
+        "dev-cnu-geo-insong-2026"
+      ]
+    },
+    "candidate": {
+      "commit": "9b5bdb8648806223331e8edca8a477d9cb20be34",
+      "source_sha256": "192eb6828f11af4fe5afd52b3b8bf50a9bedd2483a35abbb8c16f5ab2fb1b2dc",
+      "metrics": {
+        "notice_count": 10,
+        "decision_accuracy": {
+          "numerator": 39,
+          "denominator": 70,
+          "ratio": 0.5571
+        },
+        "condition_omission_rate": {
+          "numerator": 67,
+          "denominator": 67,
+          "ratio": 1.0
+        },
+        "rule_not_returned_rate": {
+          "numerator": 6,
+          "denominator": 10,
+          "ratio": 0.6
+        },
+        "false_eligible_rate": {
+          "numerator": 0,
+          "denominator": 70,
+          "ratio": 0.0
+        },
+        "false_eligible_strict": {
+          "numerator": 0,
+          "denominator": 31,
+          "ratio": 0.0
+        },
+        "eligible_missed_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "ratio": null
+        },
+        "scope": "captured_body_replay",
+        "partition": "development"
+      },
+      "supplement_tasks": 0,
+      "task_ids": []
+    }
+  }
+}

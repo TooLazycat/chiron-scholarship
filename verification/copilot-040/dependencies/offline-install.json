@@ -1,0 +1,27 @@
+{
+  "environment": {
+    "machine": "arm64",
+    "os": "Darwin",
+    "python": "3.14.7"
+  },
+  "imported": [
+    "pypdf.PdfReader",
+    "docx.Document",
+    "reportlab.pdfbase.ttfonts.TTFont",
+    "playwright.sync_api.sync_playwright"
+  ],
+  "installation": "fresh virtual environment, pip install --no-index --only-binary=:all: --require-hashes --find-links WHEELHOUSE -r macos-arm64-cp314.lock",
+  "installed": {
+    "charset-normalizer": "3.5.3",
+    "greenlet": "3.5.6",
+    "lxml": "6.2.1",
+    "pillow": "13.0.0",
+    "playwright": "1.65.3",
+    "pypdf": "7.2.0",
+    "python-docx": "1.2.0",
+    "reportlab": "5.1.3",
+    "typing_extensions": "4.16.0"
+  },
+  "pip_check": "No broken requirements found.",
+  "requirements_sha256": "eb3b93c4d9be6dd13ef16763616ce98f6925dc932aa1ac9a4c03618d347c3825"
+}

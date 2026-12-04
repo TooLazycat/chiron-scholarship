@@ -53,6 +53,11 @@ class Chiron:
             "detail_failures": snapshot.get("detail_failures", 0),
         }
 
+    def _owner_decision_profile(self, token):
+        if not isinstance(token, str) or self.memory.local_access(token) != "owner":
+            raise ChironError("ACCESS_DENIED", "A local owner credential is required")
+        return self.memory.decision_profile_for(token, include_sensitive=True)
+
     def recommendations(
         self,
         token: str,
@@ -63,10 +68,13 @@ class Chiron:
         clock=None,
         mode="ranked",
         after_id="",
+        use_owner_context=False,
     ) -> dict:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("Limit must be 1–100")
         user = self.memory.read(token)
+        if use_owner_context:
+            user["profile"] = self._owner_decision_profile(token)
         category = cleaned(category, 100, required=False)
         keyword = cleaned(keyword, 200, required=False).casefold()
         matches = preference_matcher(user["profile"], user["experiences"])
@@ -307,8 +315,12 @@ class Chiron:
             return self.memory.save_draft(token, key, result) | {"saved": True}
         return result | {"saved": False}
 
-    def verify_eligibility(self, token, key, *, clock=None):
-        profile = self.memory.profile(token, include_financial=True)["profile"]
+    def verify_eligibility(self, token, key, *, clock=None, use_owner_context=False):
+        profile = (
+            self._owner_decision_profile(token)
+            if use_owner_context
+            else self.memory.profile(token, include_financial=True)["profile"]
+        )
         opportunity = self.public.get(key)
         return {
             "id": key,

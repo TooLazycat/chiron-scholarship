@@ -1,0 +1,512 @@
+{
+  "invariant_gold_slices": {
+    "enrollment": 9,
+    "education_level": 1,
+    "unparsed": 30,
+    "aid_bracket": 9,
+    "gpa": 9,
+    "credits": 7,
+    "year_in": 2
+  },
+  "original_main": {
+    "accuracy": {
+      "numerator": 39,
+      "denominator": 70,
+      "rate": 0.5571
+    },
+    "unparsed_gold_leaves": 30,
+    "all_leaf_recall_strict_path": {
+      "numerator": 0,
+      "denominator": 67,
+      "rate": 0.0
+    },
+    "supported_leaf_recall_strict_path": {
+      "numerator": 0,
+      "denominator": 37,
+      "rate": 0.0
+    },
+    "supported_leaf_recall_ignoring_operator_path": {
+      "numerator": 0,
+      "denominator": 37,
+      "rate": 0.0
+    },
+    "eligible_missed": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_eligible_all_noneligible": {
+      "numerator": 0,
+      "denominator": 70,
+      "rate": 0.0
+    },
+    "ineligible_recall": {
+      "numerator": 0,
+      "denominator": 31,
+      "rate": 0.0
+    },
+    "decision_coverage": {
+      "numerator": 0,
+      "denominator": 70,
+      "rate": 0.0
+    },
+    "accuracy_within_definitive_decisions": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "gold_leaf_kinds": {
+      "enrollment": 9,
+      "education_level": 1,
+      "unparsed": 30,
+      "aid_bracket": 9,
+      "gpa": 9,
+      "credits": 7,
+      "year_in": 2
+    },
+    "exact_match_by_kind": {},
+    "source_checks": {
+      "applicable_returned": 12,
+      "source_url": 12,
+      "literal_quote": 3,
+      "gold_exact_quote_locator": 0
+    },
+    "notice_scope": {
+      "total": 10,
+      "complete_leaf_multiset_and_marker": 0,
+      "expired_at_cutoff": 10,
+      "included_attachments": 0
+    },
+    "confusion": {
+      "NEEDS_VERIFICATION -> NEEDS_VERIFICATION": 39,
+      "INELIGIBLE -> NEEDS_VERIFICATION": 31
+    },
+    "pairwise_against_frozen_reference": {
+      "improved": 0,
+      "regressed": 0,
+      "unchanged_decisions": 70,
+      "changes": []
+    },
+    "cases": {
+      "dev-chosun-national-work-2026-2-3rd": {
+        "gold_leaves": 6,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 5,
+        "deadline_in_archived_gold": "2026-11-04T06:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-ssu-hana-recommend-2026-2": {
+        "gold_leaves": 8,
+        "gold_unparsed": 4,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 4,
+        "deadline_in_archived_gold": "2026-09-23T06:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": false
+      },
+      "dev-seoultech-woogang-2026": {
+        "gold_leaves": 7,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 4,
+        "deadline_in_archived_gold": "2026-05-12",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-hallym-national-excellence-stem-2026": {
+        "gold_leaves": 7,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 2,
+        "deadline_in_archived_gold": "2026-11-23",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-yonsei-gyeongwon-7th-2026": {
+        "gold_leaves": 4,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 5,
+        "deadline_in_archived_gold": "2026-09-30",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-hanyang-kc-future-9th-2026": {
+        "gold_leaves": 6,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 3,
+        "deadline_in_archived_gold": "2025-12-29T03:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-msu-national-work-2026-2-3rd": {
+        "gold_leaves": 7,
+        "gold_unparsed": 5,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-10-02",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-inha-hana-2026-corrected": {
+        "gold_leaves": 8,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 4,
+        "deadline_in_archived_gold": "2026-09-23T08:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-inu-insong-2026": {
+        "gold_leaves": 8,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 3,
+        "deadline_in_archived_gold": "2026-10-02T02:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-cnu-geo-insong-2026": {
+        "gold_leaves": 6,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 3,
+        "deadline_in_archived_gold": "2026-10-27T02:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      }
+    }
+  },
+  "team": {
+    "accuracy": {
+      "numerator": 39,
+      "denominator": 70,
+      "rate": 0.5571
+    },
+    "unparsed_gold_leaves": 30,
+    "all_leaf_recall_strict_path": {
+      "numerator": 0,
+      "denominator": 67,
+      "rate": 0.0
+    },
+    "supported_leaf_recall_strict_path": {
+      "numerator": 0,
+      "denominator": 37,
+      "rate": 0.0
+    },
+    "supported_leaf_recall_ignoring_operator_path": {
+      "numerator": 0,
+      "denominator": 37,
+      "rate": 0.0
+    },
+    "eligible_missed": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_eligible_all_noneligible": {
+      "numerator": 0,
+      "denominator": 70,
+      "rate": 0.0
+    },
+    "ineligible_recall": {
+      "numerator": 0,
+      "denominator": 31,
+      "rate": 0.0
+    },
+    "decision_coverage": {
+      "numerator": 0,
+      "denominator": 70,
+      "rate": 0.0
+    },
+    "accuracy_within_definitive_decisions": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "gold_leaf_kinds": {
+      "enrollment": 9,
+      "education_level": 1,
+      "unparsed": 30,
+      "aid_bracket": 9,
+      "gpa": 9,
+      "credits": 7,
+      "year_in": 2
+    },
+    "exact_match_by_kind": {},
+    "source_checks": {
+      "applicable_returned": 18,
+      "source_url": 18,
+      "literal_quote": 3,
+      "gold_exact_quote_locator": 0
+    },
+    "notice_scope": {
+      "total": 10,
+      "complete_leaf_multiset_and_marker": 0,
+      "expired_at_cutoff": 10,
+      "included_attachments": 0
+    },
+    "confusion": {
+      "NEEDS_VERIFICATION -> NEEDS_VERIFICATION": 39,
+      "INELIGIBLE -> NEEDS_VERIFICATION": 31
+    },
+    "pairwise_against_frozen_reference": {
+      "improved": 0,
+      "regressed": 0,
+      "unchanged_decisions": 70,
+      "changes": []
+    },
+    "cases": {
+      "dev-chosun-national-work-2026-2-3rd": {
+        "gold_leaves": 6,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 5,
+        "deadline_in_archived_gold": "2026-11-04T06:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-ssu-hana-recommend-2026-2": {
+        "gold_leaves": 8,
+        "gold_unparsed": 4,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 4,
+        "deadline_in_archived_gold": "2026-09-23T06:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": false
+      },
+      "dev-seoultech-woogang-2026": {
+        "gold_leaves": 7,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 4,
+        "deadline_in_archived_gold": "2026-05-12",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-hallym-national-excellence-stem-2026": {
+        "gold_leaves": 7,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 2,
+        "deadline_in_archived_gold": "2026-11-23",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-yonsei-gyeongwon-7th-2026": {
+        "gold_leaves": 4,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 5,
+        "deadline_in_archived_gold": "2026-09-30",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-hanyang-kc-future-9th-2026": {
+        "gold_leaves": 6,
+        "gold_unparsed": 2,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 3,
+        "deadline_in_archived_gold": "2025-12-29T03:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-msu-national-work-2026-2-3rd": {
+        "gold_leaves": 7,
+        "gold_unparsed": 5,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 6,
+        "deadline_in_archived_gold": "2026-10-02",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-inha-hana-2026-corrected": {
+        "gold_leaves": 8,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 4,
+        "deadline_in_archived_gold": "2026-09-23T08:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-inu-insong-2026": {
+        "gold_leaves": 8,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 3,
+        "deadline_in_archived_gold": "2026-10-02T02:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      },
+      "dev-cnu-geo-insong-2026": {
+        "gold_leaves": 6,
+        "gold_unparsed": 3,
+        "matched_with_logical_path": 0,
+        "known_exact_any_path": 0,
+        "eligible_profile_count": 0,
+        "predicted_correct": 3,
+        "deadline_in_archived_gold": "2026-10-27T02:00:00+00:00",
+        "deadline_before_2026_12_04": true,
+        "input_attachment_count": 0,
+        "body_mentions_attachment_or_appendix": true
+      }
+    }
+  },
+  "yonsei_certificate": {
+    "historical": {
+      "notice_id": "dev-yonsei-gyeongwon-7th-2026",
+      "task_sha256": "c28ccea2db133b4e14d8d982f7c6c14b00d98b7c99b7b653016b818bf5c14562",
+      "next_action": "RECOVER_DOCUMENT_STRUCTURE",
+      "blockers": [
+        "DOCUMENT_STRUCTURE_INVALID",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ],
+      "completeness": {
+        "state": "EXCEPTION_UNRESOLVED",
+        "complete": false,
+        "reasons": [
+          "DOCUMENT_CERTIFICATE_INVALID",
+          "EXCEPTION_UNRESOLVED",
+          "LIST_STRUCTURE_UNRESOLVED",
+          "RULE_SCOPE_UNCONFIRMED",
+          "RULE_UNPARSED",
+          "SOURCE_INCOMPLETE"
+        ],
+        "evidence_fields": [
+          "eligibility",
+          "required_rule",
+          "requirements_coverage",
+          "requirements_review_exception"
+        ],
+        "reason_fields": {
+          "DOCUMENT_CERTIFICATE_INVALID": [
+            "requirements_coverage"
+          ],
+          "EXCEPTION_UNRESOLVED": [
+            "required_rule",
+            "requirements_review_exception"
+          ],
+          "LIST_STRUCTURE_UNRESOLVED": [
+            "requirements_coverage"
+          ],
+          "RULE_SCOPE_UNCONFIRMED": [
+            "requirements_coverage"
+          ],
+          "RULE_UNPARSED": [
+            "required_rule"
+          ],
+          "SOURCE_INCOMPLETE": [
+            "eligibility"
+          ]
+        }
+      }
+    },
+    "native": {
+      "notice_id": "2f8763fbb2ad4c10d649421d1df2feac",
+      "task_sha256": "b7460f3661c0535f0289f840da6d3c99ade454f49c9593dbd7333d36d10aa37a",
+      "next_action": "RECOVER_DOCUMENT_STRUCTURE",
+      "blockers": [
+        "DOCUMENT_STRUCTURE_INVALID",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ],
+      "completeness": {
+        "state": "EXCEPTION_UNRESOLVED",
+        "complete": false,
+        "reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "LIST_STRUCTURE_UNRESOLVED",
+          "RULE_SCOPE_UNCONFIRMED",
+          "RULE_UNPARSED",
+          "SOURCE_INCOMPLETE"
+        ],
+        "evidence_fields": [
+          "eligibility",
+          "required_rule",
+          "requirements_coverage",
+          "requirements_review_exception"
+        ],
+        "reason_fields": {
+          "EXCEPTION_UNRESOLVED": [
+            "required_rule",
+            "requirements_review_exception"
+          ],
+          "LIST_STRUCTURE_UNRESOLVED": [
+            "requirements_coverage"
+          ],
+          "RULE_SCOPE_UNCONFIRMED": [
+            "requirements_coverage"
+          ],
+          "RULE_UNPARSED": [
+            "required_rule"
+          ],
+          "SOURCE_INCOMPLETE": [
+            "eligibility",
+            "requirements_coverage"
+          ]
+        }
+      }
+    }
+  }
+}

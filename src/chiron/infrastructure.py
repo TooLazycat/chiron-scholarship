@@ -6,6 +6,7 @@ from contextvars import ContextVar
 from pathlib import Path
 
 from .core import ChironError
+from .credentials import _private_windows_acl
 
 KINDS = {"public": 1128812593, "private": 1128812594, "remote_grants": 0x43485247}
 _READ_DEADLINE = ContextVar("chiron_read_deadline", default=None)
@@ -101,17 +102,38 @@ class Database:
             raise ChironError(
                 "FROZEN", "Database creation and migrations are disabled during freeze"
             )
-        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            root.mkdir(mode=0o700, parents=True)
+        except FileExistsError:
+            if not root.is_dir():
+                raise
+        else:
+            if os.name == "nt":
+                # SQLite also creates journal files here. New application data
+                # folders must grant inheritance to the current account alone.
+                _private_windows_acl(root)
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
         if frozen:
             flags |= os.O_EXCL
         try:
-            descriptor = os.open(self.path, flags, 0o600)
+            descriptor = os.open(self.path, flags | os.O_EXCL, 0o600)
         except FileExistsError as error:
-            raise ChironError(
-                "FROZEN", "Concurrent private initialization requires a retry"
-            ) from error
-        os.close(descriptor)
+            if frozen:
+                raise ChironError(
+                    "FROZEN", "Concurrent private initialization requires a retry"
+                ) from error
+            descriptor = os.open(self.path, flags & ~os.O_CREAT)
+        try:
+            if (
+                os.name == "nt"
+                and kind in {"private", "remote_grants"}
+                and not os.fstat(descriptor).st_size
+            ):
+                # Secure the still-empty file on every initializing attempt. This also
+                # closes a previous failed attempt without changing an existing database ACL.
+                _private_windows_acl(self.path)
+        finally:
+            os.close(descriptor)
         with self.transaction(write=True) as connection:
             current = connection.execute("PRAGMA user_version").fetchone()[0]
             application = connection.execute("PRAGMA application_id").fetchone()[0]

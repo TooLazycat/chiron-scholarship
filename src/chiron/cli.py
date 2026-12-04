@@ -71,6 +71,9 @@ def parser() -> argparse.ArgumentParser:
     )
     commands = root.add_subparsers(dest="command", required=True)
 
+    from .copilot_cli import register as register_copilot
+
+    register_copilot(commands)
     diagnose = commands.add_parser("doctor")
     diagnose.add_argument(
         "--json", action="store_true", help="Write a machine-readable UTF-8 report"
@@ -137,6 +140,11 @@ def parser() -> argparse.ArgumentParser:
             item.add_argument("--category", default="")
             item.add_argument("--keyword", default="")
             item.add_argument("--after-id", default="")
+            item.add_argument(
+                "--use-owner-context",
+                action="store_true",
+                help="Use confirmed private eligibility details for this local ranking",
+            )
         elif command == "delete-account":
             item.add_argument("--confirm", required=True, action="store_true")
 
@@ -406,6 +414,10 @@ def _personal(chiron: Chiron, options) -> dict:
 
         return client_config(memory, options.client_id, options.token_file)
     token = _token()
+    if command == "copilot":
+        from .copilot_cli import execute as execute_copilot
+
+        return execute_copilot(chiron, token, options)
     if command == "profile":
         return memory.read(token)
     if command == "export":
@@ -447,6 +459,7 @@ def _personal(chiron: Chiron, options) -> dict:
             category=options.category,
             keyword=options.keyword,
             after_id=options.after_id,
+            use_owner_context=options.use_owner_context,
         )
     if command == "application":
         return chiron.application(token, options.opportunity_id)
