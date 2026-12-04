@@ -58,6 +58,17 @@ def _parts(raw):
     return tuple(parts)
 
 
+def source_region_label(text):
+    """Retain the notice's spelling and normalize spaces only after checking its scope."""
+    parts = _parts(text)
+    if len(parts) == 1:
+        if parts[0] in _KNOWN_ROOTS or parts[0].endswith(("시", "도", "군", "구")):
+            return " ".join(text.split())
+    elif parts in _PATHS or parts in _SUFFIXES:
+        return " ".join(text.split())
+    return None
+
+
 def _resolve(parts, as_of, since):
     if not parts:
         return None

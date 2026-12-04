@@ -8,6 +8,7 @@ from datetime import date
 from .condition_text import explicit_condition
 from .core import EvidenceStatus, digest
 from .eligibility import validate_rule
+from .region_scope import source_region_label
 
 _SECTION_MARKS = " \t※■◆◇□○●◎▷▶★♣☞-*•ㆍ"
 _COMMON = re.compile(r"^(?:\[(?:공통|전체|통합)\]|(?:공통|전체|통합)(?=$|\s|[:：]))\s*[:：]?\s*")
@@ -124,7 +125,9 @@ _REFERENCE_DATE = re.compile(
     r"(?:(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일|(\d{4})([-.])\s*(\d{1,2})\5\s*(\d{1,2})\.?)"
     r"\s*(?:현재|기준)\s*[,，]?\s*"
 )
-_REGION = r"(?P<region>[가-힣]{1,12}(?:특별시|광역시|특별자치도|특별자치시|도|시|군|구))"
+# A full province/city/district path can span three words. Validate the captured
+# label against the offline hierarchy before treating it as an eligibility rule.
+_REGION = r"(?P<region>[가-힣]{1,14}(?:\s+[가-힣]{1,14}){0,2})"
 
 
 def _dated_condition(text):
@@ -174,6 +177,12 @@ def _dated_condition(text):
             result["basis"] = "resident_registration"
     else:
         return None
+    if result["kind"] in {"region", "residency_months"}:
+        field = "region" if result["kind"] == "residency_months" else "value"
+        label = source_region_label(result[field])
+        if label is None:
+            return None
+        result[field] = label
     if as_of:
         result["as_of"] = as_of
     return result
