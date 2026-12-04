@@ -7,7 +7,7 @@ from pathlib import Path
 from chiron.credentials import _private_windows_acl
 
 
-@unittest.skipUnless(os.name == "nt", "Windows DACL and inheritance test")
+@unittest.skipUnless(os.name == "nt", "Windows DACL test")
 class WindowsOwnerOnly(unittest.TestCase):
     def test_replace_explicit_ace_and_inherit_single_owner(self):
         """0700 on Windows additionally grants Administrators; non-owner grants must be removed."""
