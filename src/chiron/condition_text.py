@@ -144,6 +144,16 @@ def _structured_condition(text):
 def explicit_condition(text, academic_condition):
     """Read either the one named term or no term. Never infer one from a deadline."""
     cleaned = text.strip()
+    # These are grammatical endings of a complete positive predicate. Do not
+    # strip modifiers, exceptions, an unbalanced parenthesis, or a second clause.
+    cleaned = re.sub(
+        r"(이상|이하|미만|초과|이내|\d+\s*구간)\s*인\s*(?:자|사람|학생)$", r"\1", cleaned
+    )
+    cleaned = re.sub(
+        r"^\(\s*(직전\s*학기|누적|20\d{2}\s*(?:학년도?|년|[-.])\s*[12]\s*학기)\s*(?:기준)?\s*\)\s*",
+        r"\1 ",
+        cleaned,
+    )
     leading = re.match(_TERM + r"\s*(?:기준\s*)?[,，:]?\s*", cleaned)
     trailing = re.search(r"\(\s*" + _TERM + r"\s*(?:기준)?\s*\)$", cleaned)
     if leading and trailing:
@@ -153,7 +163,21 @@ def explicit_condition(text, academic_condition):
     elif trailing:
         cleaned = cleaned[: trailing.start()].strip()
     rule = _structured_condition(cleaned)
-    if rule is None and (leading or trailing):
+    if rule is None and (
+        credits := re.fullmatch(
+            _PERIOD + r"\s*(?:기준\s*)?(?:(?:취득|이수)\s*학점\s*)?"
+            r"(\d{1,3})\s*학점\s*(이상|이하|미만|초과)"
+            r"(?:\s*(?:취득|이수)(?:한\s*(?:자|학생))?)?",
+            cleaned,
+        )
+    ):
+        rule = {
+            "kind": "credits",
+            "period": "previous_term" if credits[1].startswith("직전") else "cumulative",
+            "value": int(credits[2]),
+            "op": _OP[credits[3]],
+        }
+    if rule is None and (leading or trailing or cleaned != text):
         rule = academic_condition(cleaned)
     if rule and (term := leading or trailing):
         if rule["kind"] not in _TERM_KINDS:

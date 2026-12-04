@@ -431,21 +431,28 @@ class CareerMemory:
     def decision_profile(self, connection, token, *, include_sensitive=False):
         """Internal comparison only. Never put this dictionary in connector or export output."""
         owner = self._actor(connection, token)
-        profile = _fields(self._current_profile(connection, owner))
         if isinstance(token, LinkedCareerAccount):
+            profile = _fields(self._current_profile(connection, owner))
             profile.pop("financial_context", None)
             return profile
         _, permission = self._local_principal(connection, token)
         if permission == "owner":
-            row = self._eligibility_row(connection, owner)
-            if row:
-                values = json.loads(row["fields"])
-                if include_sensitive is not True:
-                    values = {
-                        key: value for key, value in values.items() if key not in SENSITIVE_FIELDS
-                    }
-                profile["eligibility_context"] = values
-                profile["eligibility_context_version"] = row["version"]
+            return self._owner_decision_profile(
+                connection, owner, include_sensitive=include_sensitive
+            )
+        return _fields(self._current_profile(connection, owner))
+
+    def _owner_decision_profile(self, connection, owner, *, include_sensitive):
+        profile = _fields(self._current_profile(connection, owner))
+        row = self._eligibility_row(connection, owner)
+        if row:
+            values = json.loads(row["fields"])
+            if include_sensitive is not True:
+                values = {
+                    key: value for key, value in values.items() if key not in SENSITIVE_FIELDS
+                }
+            profile["eligibility_context"] = values
+            profile["eligibility_context_version"] = row["version"]
         return profile
 
     def decision_profile_for(self, token, *, include_sensitive=False):

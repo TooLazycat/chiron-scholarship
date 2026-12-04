@@ -173,6 +173,11 @@ def parser() -> argparse.ArgumentParser:
     grant.add_argument("client_id")
     grant.add_argument("permission", choices=("read_only", "read_write"))
     grant.add_argument("--token-file", type=Path, required=True)
+    copilot_access = commands.add_parser(
+        "local-copilot-access", help="Set an existing local client’s application preparation scope"
+    )
+    copilot_access.add_argument("client_id")
+    copilot_access.add_argument("scope", choices=("off", "prepare", "writing"))
     revoke = commands.add_parser("local-client-revoke")
     revoke.add_argument("client_id")
     commands.add_parser(
@@ -424,6 +429,10 @@ def _personal(chiron: Chiron, options) -> dict:
         return memory.export(token)
     if command == "local-client-grant":
         return memory.grant_client(token, options.client_id, options.permission, options.token_file)
+    if command == "local-copilot-access":
+        from .copilot_access import set_client_access
+
+        return set_client_access(memory, token, options.client_id, options.scope)
     if command == "local-client-revoke":
         return memory.revoke_client(token, options.client_id)
     if command == "local-export":

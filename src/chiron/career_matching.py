@@ -138,7 +138,7 @@ def _hits(topics, text, skills):
     stems = {_stem(w) for w in words}
     # Korean action nouns often attach 하다 inflections in an evidence sentence.
     stems.update(
-        re.sub(r"(?:했(?:습니다|다|던|으며|고)|하(?:는|여|며|고|기|다)|한|해)$", "", w)
+        re.sub(r"(?:(?:했|하였)(?:습니다|다|던|으며|고)|하(?:는|여|며|고|기|다)|한|해)$", "", w)
         for w in words
     )
     return {

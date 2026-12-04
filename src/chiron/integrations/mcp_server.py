@@ -92,6 +92,8 @@ def create_mcp(
 
         implementation = PersonalHTTPServer
     elif personal_token is not None:
+        from ..copilot_access import client_scope
+        from . import copilot_mcp
 
         class PersonalStdioServer(PublicServer):
             async def list_tools(self):
@@ -99,6 +101,11 @@ def create_mcp(
                     permission = chiron.memory.local_access(personal_token)
                 except ChironError:
                     permission = None
+                scope = (
+                    client_scope(chiron.memory, personal_token)
+                    if permission == "read_write"
+                    else None
+                )
                 return [
                     entry
                     for entry in await super().list_tools()
@@ -106,6 +113,7 @@ def create_mcp(
                     or (
                         permission is not None
                         and (local_personal[entry.name] or permission != "read_only")
+                        and copilot_mcp.visible(entry.name, scope)
                     )
                 ]
 
@@ -115,6 +123,10 @@ def create_mcp(
                         permission = chiron.memory.local_access(personal_token)
                     except ChironError as error:
                         raise ToolError(error.code) from None
+                    if name in copilot_mcp.SCOPES and not copilot_mcp.visible(
+                        name, client_scope(chiron.memory, personal_token)
+                    ):
+                        raise ToolError("ACCESS_DENIED")
                     if permission == "read_only" and not local_personal[name]:
                         raise ToolError("ACCESS_DENIED")
                 if name not in local_arguments:
@@ -519,6 +531,8 @@ def create_mcp(
             return chiron.memory.put_work_state(
                 personal_token, task_id, state, expected_version=expected_version
             )
+
+        copilot_mcp.register(chiron, personal_token, tool, read_only, local_write)
 
     return server
 

@@ -1,5 +1,11 @@
 # CHIRON 성능평가
 
+## v0.4.0rc1 지원 준비
+
+동일한 합성 포트폴리오와 두 기업의 문항에서 일반 모델의 기존 파일과 CHIRON이 생성한 파일을 다시 열어 채점했다. 두 방식에서 서류 16개와 문항 4개가 필수 항목 검사를 통과했다. 별도 Work 세션은 한국어 요청과 실제 로컬 도구 목록을 보고 지원 준비 도구를 골랐다. 사람 참가자의 작성 시간과 교정량은 아직 측정하지 않았다. [공통 과업과 채점기](verification/copilot-040/workflow-study/README.md), [실제 도구 선택 기록](verification/copilot-040/workflow-study/natural-language-observation.json)
+
+지원 서류 8종에서 Work 편집자가 제안한 31건 중 21건의 표현을 반영했고, 의미 확인이 필요한 10건은 원문을 유지했다. 블라인드 Work 독자는 자연스러움에서 새 문서 7종을 선호했고 1종은 동점이었다. 직무 적합성과 역할의 명확성은 각각 8종 모두 동점이었다. PDF와 DOCX 인쇄본은 5개 지면 사례에서 비교했다. [원고와 판독 결과](verification/copilot-040/writing/README.md), [지면 검토와 글꼴 대조](verification/copilot-040/layout/README.md)
+
 ## v0.4.0 실제 장학 공고의 자격 판정
 
 실제 장학 개발 공고 10건과 합성 프로필 7개를 대조했다. 공개 v0.3.3과 기준 main, 팀 PR #21은 규칙만 사용했을 때 모두 39/70이 맞았다. 팀 변경은 보완을 요청할 수 있는 공고를 0/10에서 6/10으로 늘렸지만, 그것만으로 판정 정답 수가 늘지는 않았다. 고정한 정답 67개 말단을 연산자 경로까지 정확하게 대조했을 때 원 기준과 팀 규칙에서 일치한 말단은 모두 0개다. 정답이 적격인 사례는 0건으로 이 자료에서 적격 회수율은 정의되지 않는다. [같은 입력과 채점기](verification/copilot-040/real-eligibility/baseline.json), [조건별 누락과 판정 혼동](verification/copilot-040/real-eligibility/baseline-diagnostics.json), [문서 형식 대조](verification/copilot-040/real-eligibility/outline.md)

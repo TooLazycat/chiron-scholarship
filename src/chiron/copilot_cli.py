@@ -25,6 +25,29 @@ def register(commands):
         "--question", action="append", help="Limit cover-letter editing to this question ID"
     )
     p = actions.add_parser(
+        "writing-request", help="Prepare a scoped writing request for a local client"
+    )
+    p.add_argument("key")
+    p.add_argument("output", type=Path)
+    p.add_argument(
+        "--kind",
+        choices=["resume", "cover_letter", "experience", "portfolio"],
+        action="append",
+        required=True,
+    )
+    p.add_argument("--question", action="append")
+    p.add_argument(
+        "--skill", choices=["im-poet", "k-humanizer", "humanize-korean"], action="append"
+    )
+    p.add_argument("--confirm", action="store_true", required=True)
+    p = actions.add_parser(
+        "review-writing", help="Check a local editing proposal against its sources"
+    )
+    p.add_argument("key")
+    p.add_argument("proposal", type=Path)
+    p.add_argument("--apply-verified", action="store_true")
+    p.add_argument("--confirm", action="store_true")
+    p = actions.add_parser(
         "apply-polish", help="Generate a new packet from a reviewed local proposal"
     )
     p.add_argument("key")
@@ -77,6 +100,7 @@ def register(commands):
     p.add_argument("html", type=Path)
     for name in (
         "start",
+        "prepare",
         "prepare-packet",
         "update-notice",
         "analyze",
@@ -94,19 +118,33 @@ def register(commands):
         "review-form",
     ):
         p = actions.add_parser(name)
-        p.add_argument("key", help="Local application ID")
-        if name not in ("status", "start", "prepare-packet", "review-form", "suggest-form"):
+        if name == "prepare":
+            p.add_argument(
+                "key",
+                nargs="?",
+                help="Existing ID to resume (new IDs default to a stable notice fingerprint)",
+            )
+        else:
+            p.add_argument("key", help="Local application ID")
+        if name not in (
+            "status",
+            "start",
+            "prepare",
+            "prepare-packet",
+            "review-form",
+            "suggest-form",
+        ):
             p.add_argument("--expected-version", type=int)
-        if name in ("start", "update-notice", "prepare-packet"):
+        if name in ("start", "update-notice", "prepare", "prepare-packet"):
             p.add_argument("--notice", type=Path, help="UTF-8 notice text")
             p.add_argument("--source-url")
             p.add_argument("--form-text", type=Path, help="UTF-8 application instructions")
-        if name in ("start", "prepare-packet"):
+        if name in ("start", "prepare", "prepare-packet"):
             p.add_argument("--opportunity-id")
             p.add_argument("--synthetic", action="store_true", help="Synthetic employer rehearsal")
-        if name in ("generate", "prepare-packet"):
+        if name in ("generate", "prepare", "prepare-packet"):
             p.add_argument("--template", type=Path, help="Local JSON layout or DOCX style template")
-        if name in ("verify", "prepare-packet"):
+        if name in ("verify", "prepare", "prepare-packet"):
             p.add_argument(
                 "--eligibility-note", help="Keep a private review note about unresolved eligibility"
             )
@@ -170,6 +208,35 @@ def execute(chiron, token, options):
             "base_sha256": record["base_sha256"],
             "phrases": len(record["phrases"]),
         }
+    if action == "writing-request":
+        from .adaptive_writing import writing_request
+        from .core import json_text
+        from .local_memory import _write_new
+
+        request = writing_request(
+            app,
+            options.key,
+            kinds=options.kind,
+            available_skills=options.skill or [],
+            confirmed=options.confirm,
+            question_ids=options.question,
+        )
+        _write_new(options.output, json_text(request) + "\n")
+        return {
+            "handoff": str(options.output),
+            "mode": request["mode"],
+            "routes": request["routes"],
+        }
+    if action == "review-writing":
+        from .adaptive_writing import review_writing
+
+        return review_writing(
+            app,
+            options.key,
+            json.loads(_text(options.proposal)),
+            apply_verified=options.apply_verified,
+            confirmed=options.confirm,
+        )
     if action == "apply-polish":
         return app.apply_polish(
             options.key,
@@ -213,24 +280,29 @@ def execute(chiron, token, options):
         )
     key = options.key
     revision = {"expected_version": args.get("expected_version")}
-    if action in ("start", "update-notice", "prepare-packet"):
+    if action in ("start", "update-notice", "prepare", "prepare-packet"):
         kw = {"source_url": options.source_url, "form_text": _text(options.form_text)}
-        if action == "prepare-packet":
-            app.start(
+        if action in {"prepare", "prepare-packet"}:
+            from .application_workflow import prepare_application
+
+            result = prepare_application(
+                app,
                 key,
-                _text(options.notice),
+                notice_text=_text(options.notice),
                 **kw,
-                synthetic=options.synthetic,
                 opportunity_id=options.opportunity_id,
-            )
-            app.analyze(key)
-            app.select(key)
-            app.generate(key, template=options.template)
-            return app.verify(
-                key,
+                synthetic=options.synthetic,
+                template=options.template,
                 eligibility_note=options.eligibility_note,
                 blind_reviewed=options.blind_reviewed,
             )
+            if action == "prepare-packet":
+                # Keep the original owner CLI's detailed application return contract.
+                return app.status(result["id"]) | {
+                    "review_file": result["review_file"],
+                    "workflow_issues": result["issues"],
+                }
+            return result
         if action == "start":
             return app.start(
                 key,

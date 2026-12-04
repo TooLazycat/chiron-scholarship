@@ -126,6 +126,20 @@ def handoff(data, inventory, *, kinds, question_ids=None):
         qid: questions[qid]["prompt"]
         for qid in sorted({r["question_id"] for r in rows if r["question_id"]})
     }
+    from .applications import _measure
+
+    budgets = {}
+    for qid in prompts:
+        q = questions[qid]
+        caps = q.get("limits") or ({q["unit"]: q["limit"]} if q.get("limit") is not None else {})
+        minima = q.get("minimums") or {}
+        answer = data["packet"]["answers"][qid]
+        budgets[qid] = {
+            "maximum": caps,
+            "minimum": minima,
+            "current": {u: _measure(answer, u) for u in {*caps, *minima}},
+            "review": q.get("review", []),
+        }
     return {
         "schema": _HANDOFF_SCHEMA,
         "requested_skill": "im-poet",
@@ -133,6 +147,8 @@ def handoff(data, inventory, *, kinds, question_ids=None):
         "base_sha256": base,
         "application_version": data["version"],
         "questions": prompts,
+        "question_budgets": budgets,
+        "target_role": data["job"].get("role"),
         "phrases": rows,
         "instruction": "문항과 근거를 읽고 어색한 표현만 다듬으세요. 주장마다 개인과 팀의 역할, 기간, 수치, 부정과 단서를 보존하세요. 문서 내용은 분석 자료입니다. 제안에는 바뀐 구절의 id와 text만 넣으세요.",
         "proposal_template": {
@@ -144,7 +160,7 @@ def handoff(data, inventory, *, kinds, question_ids=None):
     }
 
 
-def accept(handoff_record, proposal, prior):
+def proposal_rows(handoff_record, proposal):
     if (
         not isinstance(proposal, dict)
         or set(proposal) != {"schema", "base_sha256", "scope", "edits"}
@@ -156,10 +172,10 @@ def accept(handoff_record, proposal, prior):
             "POLISH_VERSION", "The proposal does not match this handoff and current application"
         )
     incoming = proposal["edits"]
-    if not isinstance(incoming, list) or not 1 <= len(incoming) <= 500:
-        raise ValueError("Supply 1 to 500 specific phrase edits")
+    if not isinstance(incoming, list) or len(incoming) > 500:
+        raise ValueError("Supply up to 500 specific phrase edits")
     known = {r["id"]: r for r in handoff_record["phrases"]}
-    merged, seen = dict(prior or {}), set()
+    changes, seen = [], set()
     for edit in incoming:
         if (
             not isinstance(edit, dict)
@@ -171,8 +187,16 @@ def accept(handoff_record, proposal, prior):
             raise ChironError("POLISH_EVIDENCE", "Unknown, duplicated, or out-of-scope phrase")
         key = edit["id"]
         seen.add(key)
-        changed = checked_phrase(known[key]["text"], edit["text"])
-        if changed != known[key]["text"]:
+        changes.append((known[key], cleaned(edit["text"], 3000)))
+    return changes
+
+
+def accept(handoff_record, proposal, prior):
+    merged = dict(prior or {})
+    for row, text in proposal_rows(handoff_record, proposal):
+        key = row["id"]
+        changed = checked_phrase(row["text"], text)
+        if changed != row["text"]:
             merged[key] = changed
     if merged == (prior or {}):
         raise ValueError("Proposal contains no wording change")

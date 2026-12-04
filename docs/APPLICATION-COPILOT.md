@@ -1,6 +1,6 @@
 # 공통 포트폴리오에서 기업별 지원서 만들기
 
-`0.4.0.dev0`은 개인 컴퓨터에서 실행하는 개발판이다. 같은 포트폴리오에서 직무마다 다른 경험을 골라 이력서, 자기소개서, 경험 및 직무기술서, 직무별 포트폴리오를 만든다. 현재 일반 설치와 업데이트 대상은 [v0.3.3 Public Alpha](RELEASE-0.3.3.md)다.
+`0.4.0rc1`은 개인 컴퓨터에서 실행하는 개발판이다. 같은 포트폴리오에서 직무마다 다른 경험을 골라 이력서, 자기소개서, 경험 및 직무기술서, 직무별 포트폴리오를 만든다. 현재 일반 설치와 업데이트 대상은 [v0.3.3 Public Alpha](RELEASE-0.3.3.md)다.
 
 ## 빈 데이터 폴더에서 시작하기
 
@@ -64,7 +64,16 @@ chiron-core --data-dir "$data" copilot generate sample-job
 chiron-core --data-dir "$data" copilot verify sample-job
 ```
 
-자주 쓰는 준비 단계는 `copilot prepare-packet 새작업ID --notice notice.txt --form-text instructions.txt`로 함께 실행할 수 있다. 합성 공고에는 같은 명령에 `--synthetic`을 붙인다. 자료 확인과 문서 검증에서 보류한 점은 작업의 결과로 남는다.
+포트폴리오 등록과 사실 확인을 마쳤다면 아래 명령으로 지원을 준비한다. 같은 공고를 다시 지정하면 기존 지원 ID를 찾는다. 중단된 작업은 결과에 표시된 ID만으로 이어갈 수 있다.
+
+```sh
+chiron-core --data-dir "$data" copilot prepare --notice notice.txt --form-text instructions.txt
+chiron-core --data-dir "$data" copilot prepare 지원ID
+```
+
+공식 상세 URL로 시작할 때는 `--source-url`, 저장한 공고에는 `--opportunity-id`, 합성 공고에는 `--synthetic`을 쓴다. 결과의 `documents`에 생성한 파일 경로가 있고 `review_file`에 소유자용 HTML 검토 화면이 있다. 화면에서 자격 확인 질문, 작성한 서류, 공고에 적힌 입력 및 첨부 요건을 읽을 수 있다. 내용을 바꾸지 않고 재개하면 같은 파일을 돌려준다. 근거를 철회하거나 프로필을 고치면 영향받은 서류를 새 판본으로 만든다. 공고가 정정되어 보관한 추가 안내문과 맞는지 알 수 없을 때는 사용자가 원문을 대조하도록 멈춘다.
+
+`MATERIALS_SELECTED`에서 문서 생성 옵션이나 글꼴을 요구하면 해당 항목을 준비한 뒤 같은 ID로 재개한다. `DOCUMENTS_VERIFIED`는 서류 검증을 마친 상태다. 외부 양식의 입력, 첨부와 최종 제출은 검토 화면에서 실행되지 않는다. 기존 `copilot prepare-packet 지원ID`도 같은 흐름을 사용하며 로컬 소유자에게 종전처럼 상세 기록을 반환한다.
 
 공고 URL만 있다면 `copilot start 지원ID --source-url 공식공고URL`로 시작한다. 저장소에 같은 공고가 있으면 저장된 판본을 사용한다. 처음 보는 주소에서는 공개 HTTPS 본문을 읽는다. 한 페이지에 여러 공고가 있거나 로그인 뒤에 본문이 있는 경우에는 사용자가 보유한 공고 문서를 사용한다. 읽지 못한 첨부가 자격 판단에 필요하면 검토 사유가 남는다. 지원 서류는 먼저 작성할 수 있다.
 

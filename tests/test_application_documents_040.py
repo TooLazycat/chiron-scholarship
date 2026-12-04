@@ -149,7 +149,14 @@ class DocumentFilesTests(unittest.TestCase):
             )
             self.assertFalse(changed["verified"])
             document = Document(cv)
-            document.add_paragraph("제가 오류 300건을 수정했습니다.")
+            self.assertEqual(document.paragraphs[0].style.name, "Title")
+            self.assertIn(
+                exp["title"], [p.text for p in document.paragraphs if p.style.name == "Heading 1"]
+            )
+            rows = [row for table in document.tables for row in table.rows]
+            action = next(row for row in rows if row.cells[0].text == "수행 내용:")
+            self.assertEqual(action.cells[1].text, exp["action"])
+            action.cells[1].text = "제가 오류 300건을 수정했습니다."
             document.save(cv)
             changed = packets.verify_packet(packet["directory"], job, [exp], assignments, **opts)
             self.assertIn("rendered_text_mismatch", {i["code"] for i in changed["issues"]})

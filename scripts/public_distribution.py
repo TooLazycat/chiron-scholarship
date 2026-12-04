@@ -59,12 +59,14 @@ def public_files(files: dict[str, bytes], commit: str, targets=()) -> dict[str, 
     )
     # Earlier distributions have a self-contained, versioned README without bundled release notes.
     if b"CHIRON_RELEASE_VERSION" in readme:
-        version = tomllib.loads(before)["project"]["version"]
+        metadata = tomllib.loads(before)
+        version = metadata["project"]["version"]
+        published = metadata.get("tool", {}).get("chiron", {}).get("published-tag", f"v{version}")
         release_notes = f"docs/RELEASE-{version}.md"
         result[release_notes] = files[release_notes]
         readme = readme.replace(b"CHIRON_RELEASE_VERSION", version.encode("ascii"))
-        if ".dev" in version:
-            channel = "개발판"
+        if published != f"v{version}" or ".dev" in version:
+            channel = "개발판" if ".dev" in version else "출시 후보"
             publication = (
                 "이 파일은 개발 검증용입니다. 공개 설치본은 "
                 "[GitHub Releases](https://github.com/jhchoi0309/Project-CHIRON/releases)에서 "

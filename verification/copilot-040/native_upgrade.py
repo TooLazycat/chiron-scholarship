@@ -8,6 +8,7 @@ import subprocess
 import sys
 import sysconfig
 import tempfile
+import tomllib
 from contextlib import redirect_stdout
 from importlib.metadata import version
 from io import StringIO
@@ -119,7 +120,10 @@ def exercise(root, repository):
         .resolve()
         .is_relative_to(Path(sysconfig.get_path("purelib")).resolve())
         and chiron.__version__ == version("project-chiron")
-        and chiron.__version__ in {"0.4.0.dev0", "0.4.0"},
+        and chiron.__version__
+        == tomllib.loads(
+            (Path(__file__).resolve().parents[2] / "pyproject.toml").read_text(encoding="utf-8")
+        )["project"]["version"],
         "Use the installed v0.4.0 wheel",
     )
     data, backup = root / "synthetic-data", root / "pre-migration"

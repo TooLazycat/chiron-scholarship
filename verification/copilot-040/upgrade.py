@@ -9,6 +9,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import tomllib
 from contextlib import closing
 from pathlib import Path
 
@@ -16,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from verify_alpha_upgrade import digest, extract_archive, require, snapshot  # noqa: E402
 
+CANDIDATE_VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+    "version"
+]
 OLD_SHA = "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56"
 
 
@@ -132,7 +136,7 @@ def exercise(root, source, candidate, candidate_sha):
     }
     codex = (home / ".codex/config.toml").read_bytes()
     launch = install(new, "update", candidate, candidate_sha, prefix, data, home)
-    check("updated_version", launch["state"]["version"] == "0.4.0.dev0")
+    check("updated_version", launch["state"]["version"] == CANDIDATE_VERSION)
     check(
         "runtime_generation_advanced",
         launch["state"]["generation"] != old_install["state"]["generation"],
@@ -152,7 +156,8 @@ def exercise(root, source, candidate, candidate_sha):
     migration = cli("local-migrate", backup)
     current, updated = contents(data / "private.sqlite3")
     check(
-        "explicit_migration", previous == 3 and current == migration["private_schema_version"] == 6
+        "explicit_migration",
+        previous == 3 and current == migration["private_schema_version"] and current == 7,
     )
     check("previous_tables_and_rows", all(updated.get(k) == v for k, v in rows.items()))
     check(
@@ -163,6 +168,7 @@ def exercise(root, source, candidate, candidate_sha):
             "copilot_applications",
             "copilot_events",
             "eligibility_contexts",
+            "local_copilot_access",
         }
         <= updated.keys() - rows.keys(),
     )
@@ -247,7 +253,7 @@ def exercise(root, source, candidate, candidate_sha):
     )
     check(
         "fresh_public_install",
-        fresh["state"]["version"] == "0.4.0.dev0" and fresh["public_mcp_probe"]["ok"],
+        fresh["state"]["version"] == CANDIDATE_VERSION and fresh["public_mcp_probe"]["ok"],
     )
     check(
         "public_install_does_not_create_private_store",

@@ -146,7 +146,7 @@ def fetch(directory, expected_sha=None, *, tag=None):
     if tag is None:
         project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))
         version = project["project"]["version"]
-        tag = project["tool"]["chiron"]["published-tag"] if ".dev" in version else f"v{version}"
+        tag = project.get("tool", {}).get("chiron", {}).get("published-tag", f"v{version}")
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:rc[0-9]+)?", tag):
         raise ValueError("Expected an exact CHIRON release tag such as v0.3.1")
     filename = f"project-chiron-{tag}.zip"
@@ -190,7 +190,10 @@ def fetch(directory, expected_sha=None, *, tag=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--tag", help="Exact published version. Defaults to this checkout's tag.")
+    parser.add_argument(
+        "--tag",
+        help="Exact published version. Defaults to this checkout's published install target.",
+    )
     parser.add_argument("--sha256", help="Independently trusted digest for the complete ZIP")
     args = parser.parse_args()
     try:

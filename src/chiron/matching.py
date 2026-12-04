@@ -15,6 +15,7 @@ from .notice_semantics import (
     exclusion_rule,
     structured_evidence,
 )
+from .section_requirements import apply_section_verdict
 
 MATCH_FIELDS = ("eligibility", "required_conditions", "preferred_conditions", "organizer")
 
@@ -185,6 +186,7 @@ def _decision(opportunity, profile, coverage):
         )
     ):
         verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
+    apply_section_verdict(opportunity, profile, coverage, verdict)
     return verdict
 
 

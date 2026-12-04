@@ -1,0 +1,153 @@
+{
+  "arm": "B",
+  "public_brief_sha256": "f1023b25313be5d81a4f674f243a6461c8b82d551e911f1b3dfde6fa5c11793e",
+  "source_fixtures_sha256": {
+    "tasks.json": "48cf5db616347c8d9b018afb3f3ad4935439d517dc1ba190f6e8c988eb06ad61",
+    "rubric.json": "3ea315a0dcb73e36d5713b9c5870892d5716659ab271dd7c5397cb0228649e3c"
+  },
+  "files_sha256": {
+    "wave/resume.docx": "28a97ef6e3ae1afa12b491f9d75f719f6a77fb0c11710ab981332722ccc6bf00",
+    "wave/resume.pdf": "881a04a770f41a84f29989d23229cb057645834702fa13ff52a4a7b97c3ce441",
+    "wave/cover_letter.docx": "dcf93fe872fd5da22be2afe2c1e8029e0c723d9976dff399b8f2990b878915dd",
+    "wave/cover_letter.pdf": "bca165bd258f6fded0f982132d302790fee627030f47dc2eadfb349ff952a517",
+    "wave/experience.docx": "d34b2d528a6147a84d32419a6e45c12676dc69bce5ac3291fa3ed224af179190",
+    "wave/experience.pdf": "3cedb19731836b3c3d0bea997039e60766cf6d43c5135f5fa0901f8f43f3e22c",
+    "wave/portfolio.docx": "2c59838c566f9ceb42dfbb9947410f912107d055ab1d28c2f2bad488e185739e",
+    "wave/portfolio.pdf": "8cd549cd265acbdcb516159c25ac5d91d3555425aa4fa47a2dc643cde1fb8cf8",
+    "desk/resume.docx": "72ec06a69f2dd43f86293d9f8408d4c77f28e8b47ec405e6adf0becf9defeab6",
+    "desk/resume.pdf": "ba21c4a9d597671be6a73e9195fd9afaf256ee8357d607b12f52ad184b8cbc18",
+    "desk/cover_letter.docx": "15b45749a990d72f346687fe6d87e1f2f2e7b72df46e4b1536d9846e758371dd",
+    "desk/cover_letter.pdf": "4e2628892a0c75c346a8bb3e07b594d13059d79935d58b2ccd5fbeabc118d45f",
+    "desk/experience.docx": "8eb5a0ef8bb29ad493d3658f2500c208694cf4171018135ce77a582e5061bf9d",
+    "desk/experience.pdf": "c23da0a85be59d4e6ade178844b816fe223e64262e0c3bd50ff51f9c7eb64e44",
+    "desk/portfolio.docx": "7837027b327a3cdbe70458d75a8dc59f15de3701cb30cb1975f9174db115d2a8",
+    "desk/portfolio.pdf": "e77bff519aaeac1f77026648d17c28f614d8d3d6ae3b387da68027e599fce0f6"
+  },
+  "metrics": {
+    "required_output_checks": {
+      "met": 20,
+      "total": 20
+    },
+    "targeted_readable_files": {
+      "met": 16,
+      "total": 16
+    },
+    "questions_within_limit_in_both_formats": {
+      "met": 4,
+      "total": 4
+    },
+    "human_session_seconds_including_required_wait": null,
+    "field_entry_events": null,
+    "repeat_field_entries": null,
+    "human_draft_to_final_edit": null,
+    "reviewed_factual_errors": null,
+    "reviewed_unsupported_claims": null,
+    "blind_quality_by_document": null
+  },
+  "tasks": {
+    "wave": {
+      "files": {
+        "resume.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "resume.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.pdf": {
+          "present": true,
+          "valid_target": true
+        }
+      },
+      "answers": {
+        "q1": {
+          "unit": "characters",
+          "measured": 173,
+          "limit": 500,
+          "present_in_both_within_limit": true
+        },
+        "q2": {
+          "unit": "utf8_bytes",
+          "measured": 436,
+          "limit": 1500,
+          "present_in_both_within_limit": true
+        }
+      }
+    },
+    "desk": {
+      "files": {
+        "resume.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "resume.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "cover_letter.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "experience.pdf": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.docx": {
+          "present": true,
+          "valid_target": true
+        },
+        "portfolio.pdf": {
+          "present": true,
+          "valid_target": true
+        }
+      },
+      "answers": {
+        "q1": {
+          "unit": "characters",
+          "measured": 196,
+          "limit": 500,
+          "present_in_both_within_limit": true
+        },
+        "q2": {
+          "unit": "utf8_bytes",
+          "measured": 457,
+          "limit": 1500,
+          "present_in_both_within_limit": true
+        }
+      }
+    }
+  },
+  "origin": "Existing independent general-model document generation. Original bytes reopened, no new model call.",
+  "archived_response_text_sha256": "dca484306b6333759ffc54ae992dbc28cb62b638a3826e8e0c20394d33499741",
+  "prior_file_receipt_sha256": "8d4493cfb3e252a8b5cefb99130a04cb87beb7a3b42f136494ba2ee14c9ff682",
+  "historical_scope": "Both tasks and portfolio match the fixture. The newly standardized full workflow prompt and human observation were not used in the historical run."
+}

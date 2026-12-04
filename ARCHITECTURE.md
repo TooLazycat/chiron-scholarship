@@ -1,5 +1,7 @@
 # PROJECT CHIRON 아키텍처
 
+개인 stdio 클라이언트의 서류 준비 요청은 CLI와 같은 워크플로를 거친다. 현재 자격 정보는 로컬에서 비교하고, 포트폴리오 인용을 모델에 전달할 때는 별도의 윤문 권한을 검사한다. [클라이언트 권한](docs/LOCAL-MEMORY.md#지원-준비-권한), [워크플로 구현](src/chiron/application_workflow.py)
+
 ## v0.4.0 기업별 지원 준비
 
 기업별 지원 작업은 저장된 공고의 버전과 공식 URL, 필드별 인용을 묶어 M05와 M08에 넘긴다. 소유자가 선택한 자격 정보는 로컬 M09에서 판정에 필요한 범위만 읽는다. 문서의 원문, 인용 위치와 요건 트리 중 하나라도 검증할 수 없으면 M07이 보류 사유를 남긴다. 사용자의 메모는 다음에 확인할 내용을 보존하며 판정 상태를 바꾸지 않는다. [공고와 지원 작업 연결](src/chiron/job_application.py), [증명 경계](docs/modules/evidence-algorithm.md), [사용자 데이터](docs/LOCAL-MEMORY.md)

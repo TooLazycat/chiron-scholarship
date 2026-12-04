@@ -66,3 +66,7 @@ Gemini 웹과 모바일의 맞춤 Connected Apps는 미국 내 만 18세 이상,
 | 서류와 신청 준비 절차를 정리해줘 | `get_application_context`의 문항, 서류, 일정과 확인한 경험 |
 
 실제 앱을 검증할 때는 도구 이름, 인자, 응답의 원문 URL과 최종 응답이 맞는지 기록합니다. 같은 테스트를 SDK나 RPC에서 통과한 기록은 대화에서 모델이 도구를 고른 기록과 별도로 둡니다. [검증표](TESTING-MATRIX.md), [합성 시연](SCHOLARSHIP-MVP.md)
+
+## 현재 클라이언트에서 기업별 지원 서류 요청
+
+로컬 지원 준비 권한이 있는 클라이언트에서 “이 공고에 지원할 수 있게 내 포트폴리오로 서류를 준비해 줘”라고 요청하고 공고를 함께 제공한다. 개인 연결에 등록된 `prepare_application_packet`이 작업 ID, 자격 상태, 로컬 파일과 검토 화면을 돌려준다. 중단 후 작업 ID만 주면 이어갈 수 있다. 윤문 권한이 있는 세션에서는 사용자가 지정한 구절을 `request_application_writing`으로 가져오고 `review_application_writing`으로 제안을 검사한다. 소유자가 검증된 수정을 적용하면 새 판본이 생긴다. [개인 권한 설정](LOCAL-MEMORY.md#지원-준비-권한)

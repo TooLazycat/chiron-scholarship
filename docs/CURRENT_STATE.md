@@ -5,7 +5,7 @@
 
 | 항목 | 관측값 |
 |---|---|
-| 현재 소스 패키지 | `0.4.0.dev0` |
+| 현재 소스 패키지 | `0.4.0rc1` |
 | 공개 알파 설치 대상 | `v0.3.3` |
 | 게시를 확인한 릴리스 | [v0.3.3](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3) |
 | v0.3.1 기기 시험에 사용한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
@@ -20,6 +20,8 @@
 <!-- chiron:verified-state:end -->
 
 ## v0.4.0 개발판
+
+새 로컬 후보는 `0.4.0rc1`이다. 개발판 `0.4.0.dev0`의 아래 기록은 당시 제품으로 얻은 값이다. [후보 범위](RELEASE-0.4.0rc1.md)
 
 v0.4.0 개발 패키지는 제품 커밋 `7fe10d7`에서 빌드했다. Linux, Windows, macOS에서 기존 개인 DB의 스키마 3을 6으로 이전하고 권한과 합성 기록을 대조했다. [운영체제별 결과](../verification/copilot-040/native-7fe10d7.json) 공모전 빌더와 공개 설치본은 v0.3.3 계열이다. 공개 장학 개발 입력에서 공고 구조와 판정 결과를 따로 측정했고, 소유자가 승인한 자료만 사용하는 로컬 프로필 경계를 시험했다. [개발 PR](https://github.com/jhchoi0309/Project-CHIRON/pull/23), [목록 재현](../verification/copilot-040/real-eligibility/outline.md), [프로필 경계 시험](../tests/test_extended_eligibility_040.py)
 

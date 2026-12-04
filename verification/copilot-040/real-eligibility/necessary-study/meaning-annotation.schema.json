@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chiron:meaning-annotation:1",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "chiron.meaning-annotation/1"
+    },
+    "record_class": {
+      "enum": [
+        "synthetic_example",
+        "development",
+        "custodian_independent"
+      ]
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "original_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "url",
+          "original_text",
+          "text_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expression_form": {
+            "enum": [
+              "typed",
+              "free_text"
+            ]
+          },
+          "meaning_in_own_words": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applies_to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "required",
+              "alternative",
+              "excluded",
+              "exception",
+              "preferred",
+              "unknown"
+            ]
+          },
+          "interpretation": {
+            "enum": [
+              "supported",
+              "unresolved",
+              "conflicting"
+            ]
+          },
+          "facets": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "operator",
+                "lower",
+                "upper",
+                "inclusive",
+                "unit",
+                "scale",
+                "period",
+                "as_of",
+                "special_population",
+                "program",
+                "exception_scope"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "document_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "use": {
+                  "enum": [
+                    "predicate",
+                    "scope",
+                    "exception",
+                    "correction"
+                  ]
+                }
+              },
+              "required": [
+                "document_sha256",
+                "start",
+                "end",
+                "quote",
+                "use"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "could_one_failure_decide": {
+            "enum": [
+              "yes",
+              "no",
+              "unresolved"
+            ]
+          },
+          "reason_for_decisiveness": {
+            "type": "string",
+            "minLength": 1
+          },
+          "missing_source_or_fact": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "contrasting_interpretation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "expression_form",
+          "meaning_in_own_words",
+          "applies_to",
+          "role",
+          "interpretation",
+          "facets",
+          "evidence",
+          "could_one_failure_decide",
+          "reason_for_decisiveness",
+          "missing_source_or_fact",
+          "contrasting_interpretation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "protocol",
+    "record_class",
+    "case_id",
+    "input_manifest_sha256",
+    "sources",
+    "clauses"
+  ],
+  "additionalProperties": false
+}
