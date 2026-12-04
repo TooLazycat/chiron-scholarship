@@ -95,4 +95,4 @@ EXTRACTION_TASK:
 - 같은 개발 10건 입력으로 `evaluate.py predict --emit-tasks`를 실행해 `extraction_task`를 만들고, 이 프롬프트로 받은 응답을 `chiron.scholarship-recording/1` 형식(D, `proposal`)으로 저장한 뒤 `--method hybrid --recording`으로 재생합니다.
 - 기존 규칙 단독(B 방식)과 비교할 지표: `team_metrics.py`의 조건 누락률, 잘못된 지원 가능 판정률, 판정 정확도.
 - 독립 20건에는 프롬프트, 모델, 설정을 고정한 뒤에만 실행합니다. 독립 정답을 본 뒤 프롬프트를 고치면 새 표본이 필요합니다.
-- 이번 브랜치에서는 실제 모델 호출을 하지 않았습니다. 프롬프트 성능은 **미측정**입니다.
+- 실행 스크립트: `run_b_eval.py`(README의 B 절 참고). 이 브랜치에서는 실제 모델 호출을 하지 않았습니다. 프롬프트 성능은 **미측정**입니다.
