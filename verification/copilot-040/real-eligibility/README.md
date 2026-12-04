@@ -84,3 +84,5 @@ python verification/copilot-040/real-eligibility/replay_models.py --workdir /tmp
 python verification/copilot-040/real-eligibility/metrics_v2.py --workdir /tmp/chiron-team21-final --output /tmp/chiron-development-metrics-v2.json
 cmp /tmp/chiron-development-metrics-v2.json verification/copilot-040/real-eligibility/development-metrics-v2.json
 ```
+
+최초 실험을 동결한 뒤 D2에서 같은 작업 5개의 종류별 스키마만 교체했다. 새로 한 번 받은 모델 응답은 실제 엔진의 종류별 검사 5/5를 통과했다. 최초 D는 2/5였다. 원문으로 확인해 승격한 제안은 두 경우 모두 0/5였고, 개발 판정 70개와 팀 지표의 67/67 조건 누락은 그대로였다. [D2 사전등록과 별도 재생](wire-followup/README.md)

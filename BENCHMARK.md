@@ -1,6 +1,6 @@
 # CHIRON 성능평가
 
-## v0.4.0 문항별 경험 배정
+## v0.4.0 실제 장학 공고의 자격 판정
 
 실제 장학 개발 공고 10건과 합성 프로필 7개를 대조했다. 공개 v0.3.3과 기준 main, 팀 PR #21은 규칙만 사용했을 때 모두 39/70이 맞았다. 팀 변경은 보완을 요청할 수 있는 공고를 0/10에서 6/10으로 늘렸지만, 그것만으로 판정 정답 수가 늘지는 않았다. 고정한 정답 67개 말단을 연산자 경로까지 정확하게 대조했을 때 원 기준과 팀 규칙에서 일치한 말단은 모두 0개다. 정답이 적격인 사례는 0건으로 이 자료에서 적격 회수율은 정의되지 않는다. [같은 입력과 채점기](verification/copilot-040/real-eligibility/baseline.json), [조건별 누락과 판정 혼동](verification/copilot-040/real-eligibility/baseline-diagnostics.json), [문서 형식 대조](verification/copilot-040/real-eligibility/outline.md)
 
@@ -9,6 +9,10 @@
 같은 개발 자료를 일반 모델에 한 묶음으로 준 C 실행은 60/70을 맞혔다. 부적격 31건을 모두 찾아냈으나 미확인 39건 중 10건을 부적격으로 단정했다. 단정한 41건 중 31건이 맞았고, 연산자 경로를 포함해 정답과 일치한 말단은 3/67이었다. 캡처에 첨부 원본은 없었다. [첫 응답과 채점 범위](verification/copilot-040/real-eligibility/C-recording.json), [C 조건·판정 지표](verification/copilot-040/real-eligibility/C-scores.json)
 
 D에서는 별도 모델이 B의 원문 보완 과제 5개에 제안 5건과 주장 7개를 반환했다. 2건은 확인 필요로 남았고 3건은 값의 형식이나 학기 조건이 스키마와 맞지 않아 거부됐다. 정식 조건식으로 채택된 제안은 0/5였고 B에서 달라진 판정은 0/70이었다. 응답의 모델 세부 버전, 토큰과 금액은 제공되지 않았다. [모델 응답](verification/copilot-040/real-eligibility/D-recording.json), [제안별 입구 검증](verification/copilot-040/real-eligibility/D-validation.json), [최종 판정](verification/copilot-040/real-eligibility/D-scores.json)
+
+후속 실험에서는 공고, 발췌문과 프롬프트를 고정하고 모델에 제공하는 조건별 응답 스키마를 고쳤다. 새 응답 5건 모두 엔진의 필드 검사를 통과했다. 원문에서 필수 조건과 예외의 범위까지 입증된 제안은 없어, 확정한 판정은 여전히 0/70이었다. 연구 기록에는 첫 실험과 후속 실험의 원본 응답을 각각 보존했다. [후속 실험과 실제 응답](verification/copilot-040/real-eligibility/wire-followup/README.md), [추출 정확도와 지원 범위별 분모](verification/copilot-040/real-eligibility/development-metrics-v2.json)
+
+## v0.4.0 문항별 경험 배정
 
 macOS arm64, Python 3.12에서 동일한 합성 개발 문항 14개를 사용했다. 수행 근거를 대조하는 방식은 첫 실행에서 13/14였고, ‘맡은 역할’의 일반 어구를 기술명으로 읽은 오류를 고친 뒤 14/14였다. 마지막 실행에서 단어 BM25, 한글 문자 BM25, 고정 문맥, 경량 결합, Kiwi 형태소와 BM25는 각각 12/14, 다국어 MiniLM은 7/14였다. 보류 대상 5문항에서 근거 방식은 5개, 단어 BM25는 4개, 문자 BM25와 Kiwi는 3개, MiniLM은 0개를 올바르게 보류했다. [첫 개발 실행](benchmarks/career_matching/development-before-fix.json), [최종 개발 결과](benchmarks/career_matching/macos-arm64.json)
 

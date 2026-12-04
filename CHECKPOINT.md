@@ -2,7 +2,7 @@
 
 ## v0.4.0 Application Copilot 개발 체크포인트
 
-[PR #23](https://github.com/jhchoi0309/Project-CHIRON/pull/23)는 12월 4일 확인 시 일반 PR로 열려 있었다. 개발 분기에서 팀 PR #21의 원본과 공통 기준을 독립 체크아웃하여 회귀 시험을 재현했다. 팀원이 작성한 평문 목록 복원은 원 커밋을 인용하고 새로운 모호성 반례를 검증한 뒤 개발판에 반영했다. 실제 장학 개발 공고 10건 중 구조 경고가 사라진 문서는 7건이다. [시험 실행과 원 작성자](verification/copilot-040/real-eligibility/outline.md), [공개 제품](docs/RELEASE-0.3.3.md)
+개발 패키지의 제품 커밋은 `7fe10d7`이며 검증 기록을 포함한 통합 이력은 [PR #23](https://github.com/jhchoi0309/Project-CHIRON/pull/23)에서 확인할 수 있다. 개발 분기에서 팀 PR #21의 원본과 공통 기준을 독립 체크아웃하여 회귀 시험을 재현했다. 팀원이 작성한 평문 목록 복원은 원 커밋을 인용하고 새로운 모호성 반례를 검증한 뒤 개발판에 반영했다. 실제 장학 개발 공고 10건 중 구조 경고가 사라진 문서는 7건이다. [시험 실행과 원 작성자](verification/copilot-040/real-eligibility/outline.md), [공개 제품](docs/RELEASE-0.3.3.md)
 
 v0.4.0 개발은 `main d4572c2`와 v0.3.3 제품 태그 `e215066`에서 시작했고, 공모전 브랜치 통합 뒤 [PR #22](https://github.com/jhchoi0309/Project-CHIRON/pull/22)의 병합 커밋 `3f3f651` 위에 복원했다. 개발 브랜치는 `develop/application-copilot-040`, 소스 버전은 `0.4.0.dev0`이다. 포트폴리오의 사실 확인, 채용 공고 판독, 직무별 서류 출력과 검증, 로컬 양식 재개 및 제출 전 확인을 연결했다. 기존 공모전용 build.5와 build.6은 별도 브랜치에서 보존한다.
 

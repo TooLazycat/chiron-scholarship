@@ -43,3 +43,9 @@ python verification/copilot-040/comparison.py --response /path/to/blinded-respon
 ## 로컬 윤문과 사실 보존
 
 합성 지원서의 한 문항에서 도구와 표본 12건을 그대로 두고 한국어 동사 표현을 다듬었다. 편집에는 설치된 `im-poet` 0.8.2.3의 자기소개서 지침을 사용했고 보호 구절과 출력 문자의 검사도 실행했다. CHIRON은 해당 수정을 새 판본에 반영했다. 이전 8개 파일의 SHA-256은 같았고, 새 자기소개서 PDF와 DOCX를 각각 다시 열어 수정한 문장을 읽었다. 같은 문장의 수치를 18건으로 바꾼 제안은 거절했다. 모델이 자유롭게 쓴 모든 표현의 의미나 문장 품질을 채점한 시험은 아니다. [편집 원문, 제안, 검사 결과](polish-receipt.json), [구성 보존 및 철회 회귀 시험](../../tests/test_application_polish.py)
+
+## 제품 커밋 7fe10d7의 재검증
+
+최종 개발판은 macOS 전체 회귀 762개에서 759개가 통과했고 Linux와 Windows 전용 검사 3개가 생략됐다. 추가 의존성을 설치하지 않은 Core는 758개 중 708개가 통과했고 생략 사유 50건을 따로 기록했다. macOS에서 v0.3.3 공개 설치 ZIP으로 만든 개인 DB를 스키마 3에서 6으로 이전했다. GitHub의 Linux, Windows, macOS에서도 v0.3.3의 개인 테이블 10개, 합성 기록 5행과 클라이언트 권한을 이전하고 직무 두 개의 합성 양식을 검증했다. [로컬 회귀](product-7fe10d7.json), [배포 파일 13개](packages-7fe10d7.json), [macOS 설치와 업데이트](upgrade-7fe10d7.json), [운영체제별 CI](native-7fe10d7.json)
+
+실제 개발 공고에 새 스키마로 다시 요청한 모델 응답 5건은 모두 종류별 형식 검사를 통과했다. 원문만으로 조건의 의미와 범위를 입증해 반영한 제안은 0건이다. 최종 제품에서 보완 요청을 재생성하고 70개 판정과 공고별 근거의 일치를 대조했다. [모델 응답 및 재생 절차](real-eligibility/wire-followup/README.md), [동일 입력의 최종 재생](real-eligibility/wire-followup/final-region-replay.json)

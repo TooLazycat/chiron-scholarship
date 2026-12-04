@@ -1,0 +1,80 @@
+{
+  "schema": "chiron.candidate-distribution/1",
+  "git_commit": "7fe10d73b2dfba644bbbfce0615ed1a69fb028f8",
+  "wheel_tag": "py3-none-any",
+  "offline_wheelhouse": "macos-arm64-cp314",
+  "source_archive_git_comment": "7fe10d73b2dfba644bbbfce0615ed1a69fb028f8",
+  "public_distribution": "public-synthetic",
+  "rebuilt_wheel_and_install_zip_byte_identical": true,
+  "embedded_wheel_and_seven_client_packages_match": true,
+  "embedded_runtime_sbom_matches_versioned_inventory": true,
+  "embedded_cp314_components_and_wheel_sha256_match_regenerated_sbom": true,
+  "optional_sbom_scope": "macos-arm64-cp314",
+  "files": [
+    {
+      "file": "application-extras-sbom.cdx.json",
+      "bytes": 11685,
+      "sha256": "bd82883fafecd3e618a8322af39e6d8e883aaae6ddb171aa688d65a473883a83"
+    },
+    {
+      "file": "client-packages/chiron-antigravity-0.4.0.dev0.zip",
+      "bytes": 12837,
+      "sha256": "25e1f73938c33466a33c35767c662e7ed80bd1dc7f3c01ddd741f65888d93dd4"
+    },
+    {
+      "file": "client-packages/chiron-claude-code-0.4.0.dev0.zip",
+      "bytes": 13239,
+      "sha256": "f41f77961cd51c0f915efd0ef4d0be1eb95cc46ddd30adeb30cdb0f7746e5124"
+    },
+    {
+      "file": "client-packages/chiron-claude-desktop-0.4.0.dev0.mcpb",
+      "bytes": 7237,
+      "sha256": "ebf623113bb9cd1dcd3c6944d742548ebce8de1c12ad4164e489f911009c858f"
+    },
+    {
+      "file": "client-packages/chiron-codex-marketplace-0.4.0.dev0.zip",
+      "bytes": 14396,
+      "sha256": "4b6c550f4645419e2f0c5817aaffe32daf14307ee84a8250b87433952f8f8b12"
+    },
+    {
+      "file": "client-packages/chiron-gemini-0.4.0.dev0.zip",
+      "bytes": 12925,
+      "sha256": "a574876b9e2f4699893e8ca6a198374729b35abf17f495560672838b8145d6d6"
+    },
+    {
+      "file": "client-packages/chiron-installer-skill-0.4.0.dev0.zip",
+      "bytes": 4647,
+      "sha256": "99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9"
+    },
+    {
+      "file": "client-packages/chiron-openai-0.4.0.dev0.zip",
+      "bytes": 13712,
+      "sha256": "ac0c3db8a8397586110ea620a3216f7f8d92013dbce4b0acb81c52fd7e876808"
+    },
+    {
+      "file": "project-chiron-0.4.0.dev0-source.zip",
+      "bytes": 20088034,
+      "sha256": "ac9746aa8de63d601799600e419aa9c5971dd37c37c26bdff355cf20d2da95f3"
+    },
+    {
+      "file": "public/project-chiron-v0.4.0.dev0.zip",
+      "bytes": 9833614,
+      "sha256": "2412f37bcde46525872af56b8c42f5d247e2af444e1e15778aa50c010ecfdfb6"
+    },
+    {
+      "file": "public/project_chiron-0.4.0.dev0-py3-none-any.whl",
+      "bytes": 413912,
+      "sha256": "ccc0593cd6ef33cbe5c756bd79e9818d54f8c5b0b1f6dffe771478f867c30d21"
+    },
+    {
+      "file": "release-sbom.cdx.json",
+      "bytes": 27956,
+      "sha256": "2d91d78712e638c5769e335aac04f864ac0e23255f164add92a481c849dd6987"
+    },
+    {
+      "file": "runtime-macos-arm64-cp314.cdx.json",
+      "bytes": 23854,
+      "sha256": "e0b23a71570824f29c7738b44a24548e4d75831bb14e0f334c71194d47348832"
+    }
+  ]
+}
