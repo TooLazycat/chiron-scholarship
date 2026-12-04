@@ -38,7 +38,11 @@ $ErrorActionPreference = 'Stop'
 $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
 $root = $env:CHIRON_QA_PRIVATE_ROOT
 foreach ($path in @($root) + [IO.Directory]::GetFileSystemEntries($root,'*',[System.IO.SearchOption]::AllDirectories)) {
-    $acl = Get-Acl -LiteralPath $path
+    if ([IO.Directory]::Exists($path)) {
+        $acl = [IO.Directory]::GetAccessControl($path)
+    } else {
+        $acl = [IO.File]::GetAccessControl($path)
+    }
     $rules = @($acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
     if (!$rules.Count) { throw 'empty DACL' }
     foreach ($r in $rules) {
@@ -57,6 +61,5 @@ foreach ($path in @($root) + [IO.Directory]::GetFileSystemEntries($root,'*',[Sys
                 ],
                 env=os.environ | {"CHIRON_QA_PRIVATE_ROOT": str(directory)},
                 check=True,
-                capture_output=True,
                 timeout=30,
             )
