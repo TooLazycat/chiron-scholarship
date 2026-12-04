@@ -5,6 +5,8 @@ from calendar import monthrange
 from datetime import date
 from decimal import Decimal
 
+from .region_scope import compare_region
+
 SENSITIVE_FIELDS = frozenset({"citizenship", "disability_registered"})
 PERIODS = {"previous_term", "cumulative"}
 SCORES = {"percentile", "score_100"}
@@ -434,44 +436,6 @@ def compare_context(node, facts):
     return _matches_number(actual, node) if "op" in node else actual == node["value"]
 
 
-# Match only explicit administrative components. No town-to-province geocoding or
-# neighbourhood inference. A province alone cannot disprove residence in its child.
-_REGION_ALIASES = {
-    "서울특별시": "서울",
-    "인천광역시": "인천",
-    "부산광역시": "부산",
-    "대구광역시": "대구",
-    "광주광역시": "광주",
-    "대전광역시": "대전",
-    "울산광역시": "울산",
-    "세종특별자치시": "세종",
-    "경기도": "경기",
-    "강원특별자치도": "강원",
-    "충청북도": "충북",
-    "충청남도": "충남",
-    "전북특별자치도": "전북",
-    "전라남도": "전남",
-    "경상북도": "경북",
-    "경상남도": "경남",
-    "제주특별자치도": "제주",
-}
-
-
-def _location_match(path, required):
-    levels = [_REGION_ALIASES.get(level, level) for level in path]
-    target = [_REGION_ALIASES.get(level, level) for level in required.split()]
-    if not target or not levels:
-        return None
-    if target[0] != levels[0] and (
-        target[0] not in _REGION_ALIASES.values() or levels[0] not in _REGION_ALIASES.values()
-    ):
-        # Locality names such as 중구 recur across provinces.
-        return None
-    if any(a != b for a, b in zip(levels, target, strict=False)):
-        return False
-    return True if len(target) <= len(levels) else None
-
-
 def compare_residence(node, residences):
     basis = node.get("basis")
     if not basis:
@@ -487,8 +451,11 @@ def compare_residence(node, residences):
         not row.get("as_of") or (row.get("since") or row["as_of"]) > target or row["as_of"] < target
     ):
         return None
-    outcome = _location_match(
-        row["path"], node["value"] if node["kind"] == "region" else node.get("region", "")
+    outcome = compare_region(
+        " ".join(row["path"]),
+        node["value"] if node["kind"] == "region" else node.get("region", ""),
+        as_of=target,
+        since=row.get("since") if node["kind"] == "residency_months" else None,
     )
     if outcome is not True or node["kind"] == "region":
         return outcome

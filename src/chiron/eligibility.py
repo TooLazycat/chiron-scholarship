@@ -12,6 +12,7 @@ from .eligibility_context import (
     compare_residence,
     validate_context_rule,
 )
+from .region_scope import compare_region
 
 PERIODS = {"previous_term", "cumulative"}
 COUNTS = {"credits": 500, "aid_bracket": 10, "age": 120, "residency_months": 1440}
@@ -376,8 +377,9 @@ def _numeric_condition(node, financial) -> bool | None:
         if node.get("basis") and reported.get("basis") != node["basis"]:
             return None
         if target and since and node.get("region"):
-            if _key(reported["region"]) != _key(node["region"]):
-                return False
+            location = compare_region(reported["region"], node["region"], as_of=target, since=since)
+            if location is not True:
+                return location
             start, end = _date(since), _date(target)
             if end < start:
                 return False
@@ -403,9 +405,16 @@ def check_condition(node, profile) -> str:
         matched = compare_context(node, extra)
     elif kind in {"region", "residency_months"} and "residences" in extra:
         matched = compare_residence(node, extra["residences"])
-    elif kind == "region" and node.get("as_of"):
-        # A current legacy label has no observation date.
+    elif kind == "region":
+        # v0.3.3 records identify a place and optional basis, but no observation date.
+        residence = financial.get("residence", {})
         matched = None
+        if (
+            residence.get("region")
+            and not node.get("as_of")
+            and (not node.get("basis") or node["basis"] == residence.get("basis"))
+        ):
+            matched = compare_region(residence["region"], expected)
     elif kind in COUNTS or kind == "gpa":
         matched = _numeric_condition(node, financial)
     elif kind in BOOL_KINDS:
@@ -466,17 +475,7 @@ def check_condition(node, profile) -> str:
             "institution_name": "institution",
             "year_in": "year",
         }
-        value = (
-            financial.get("residence", {}).get("region")
-            if kind == "region"
-            else profile.get(lookup.get(kind, kind))
-        )
-        if (
-            kind == "region"
-            and node.get("basis")
-            and financial.get("residence", {}).get("basis") != node["basis"]
-        ):
-            value = None
+        value = profile.get(lookup.get(kind, kind))
         matched = (
             None
             if value is None
