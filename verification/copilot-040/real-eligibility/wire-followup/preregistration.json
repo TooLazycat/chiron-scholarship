@@ -1,0 +1,30 @@
+{
+  "schema": "chiron.wire-followup-preregistration/1",
+  "partition": "10 public development captures, seven synthetic profiles; no independent samples",
+  "registered_at_utc": "2026-12-04T13:38:58Z",
+  "arm": "D2",
+  "primary_engine_commit": "0c7218753f22d7727df6afa68f9df2fe63d5190b",
+  "engine_commit": "deb3ce477c73554c78adce59bf9d2e0c2e119f3d",
+  "team_scorer_and_data_commit": "5ca95c1548d5e4cb5c5f9648c507515739da7884",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "D1_request_sha256": "2cb19c121f1d9a02f6b83637fa21d2cc5b453f2ffd51b6b00b6e69fce3ac1d36",
+  "D2_request_sha256": "19e03905cccb849a32d85db62bff358b41b6f02b73d04ff5fec7177f099f9ce6",
+  "prompt_sha256": "fa082429e1427a6bb8c9892b8962857a5b585644dc08423c20f725d4fef1d496",
+  "request_bytes": 144610,
+  "issued_tasks": 5,
+  "claims_expected": 7,
+  "observed_changes_to_tasks": ["output_schema"],
+  "previous_vs_current_rules_before_model": {"unchanged_decisions":70,"pairs":70,"unchanged_evidence_maps":10,"notices":10},
+  "hosted_sample_budget":1,
+  "retry_budget":0,
+  "scope": "one independent fresh Work Mode model response, model-only source-bound extraction, all requests in one batch",
+  "endpoints": [
+    "draft 2020-12 contract validity among all five issued notices",
+    "first-pass per-kind runtime validity and independent corroboration among all five",
+    "pairwise improved, regressed and unchanged decisions of all seventy versus frozen B and D1",
+    "unchanged team decision accuracy and original path-aware omission denominator of sixty-seven"
+  ],
+  "malformed_or_missing_output": "count failed issue against all five; preserve raw output without correction or retry; report incomplete capture and unavailable downstream measures explicitly",
+  "decision_rule": "exploratory observation on known development data; no product retuning, adoption or release decision from this follow-up",
+  "uncontrolled_or_hidden": ["provider deployment snapshot","temperature","seed","reasoning effort","tokens","billing"]
+}
