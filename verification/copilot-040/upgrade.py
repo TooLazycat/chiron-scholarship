@@ -70,11 +70,11 @@ def exercise(root, source, candidate, candidate_sha):
         "Unexpected published source",
     )
 
-    def call(*command, status=0):
+    def call(*command, status=0, token_file=None):
         process = subprocess.run(
             [str(x) for x in command],
             cwd=project,
-            env=env,
+            env=env | ({"CHIRON_TOKEN_FILE": str(token_file)} if token_file else {}),
             capture_output=True,
             text=True,
             timeout=360,
@@ -118,8 +118,8 @@ def exercise(root, source, candidate, candidate_sha):
     check("baseline_public_mcp", old_install["public_mcp_probe"]["ok"])
     python = prefix / "venv/bin/python"
 
-    def cli(command, *args):
-        return call(python, "-I", "-m", "chiron", "--data-dir", data, command, *args)
+    def cli(command, *args, **kwargs):
+        return call(python, "-I", "-m", "chiron", "--data-dir", data, command, *args, **kwargs)
 
     cli("local-init")
     helper = ROOT / "scripts/verify_alpha_upgrade.py"
@@ -152,12 +152,18 @@ def exercise(root, source, candidate, candidate_sha):
     migration = cli("local-migrate", backup)
     current, updated = contents(data / "private.sqlite3")
     check(
-        "explicit_migration", current == migration["private_schema_version"] and current > previous
+        "explicit_migration", previous == 3 and current == migration["private_schema_version"] == 6
     )
     check("previous_tables_and_rows", all(updated.get(k) == v for k, v in rows.items()))
     check(
         "new_copilot_tables",
-        {"portfolio_sources", "portfolio_facts", "copilot_applications", "copilot_events"}
+        {
+            "portfolio_sources",
+            "portfolio_facts",
+            "copilot_applications",
+            "copilot_events",
+            "eligibility_contexts",
+        }
         <= updated.keys() - rows.keys(),
     )
     check(
@@ -176,6 +182,49 @@ def exercise(root, source, candidate, candidate_sha):
             (digest(data / k), (data / k).stat().st_mode & 0o777) == v
             for k, v in credentials.items()
         ),
+    )
+    owner_file = data / "local-owner.token"
+    brief = cli("copilot", "eligibility-profile", token_file=owner_file)
+    check(
+        "eligibility_context_initially_optional",
+        brief == {"version": 0, "provided_fields": [], "consented_fields": []},
+    )
+    declaration = root / "synthetic-declaration.json"
+    declaration.write_text('{"citizenship":["KR"]}', encoding="utf-8")
+    statement = (
+        "copilot",
+        "set-eligibility-profile",
+        declaration,
+        "--expected-version",
+        "0",
+        "--confirm",
+    )
+    denied = cli(*statement, token_file=owner_file, status=1)
+    check("sensitive_declaration_requires_consent", denied["error"] == "INPUT_OR_ENVIRONMENT")
+    created = cli(*statement, "--consent", "citizenship", token_file=owner_file)
+    check(
+        "confirmed_fields_summary_redacts_values",
+        created
+        == {"version": 1, "provided_fields": ["citizenship"], "consented_fields": ["citizenship"]},
+    )
+    check(
+        "reader_cannot_access_new_declaration",
+        cli("copilot", "eligibility-profile", token_file=data / "reader.token", status=1)["error"]
+        == "ACCESS_DENIED",
+    )
+    declaration.write_text("{}", encoding="utf-8")
+    removed = cli(
+        "copilot",
+        "set-eligibility-profile",
+        declaration,
+        "--expected-version",
+        "1",
+        "--confirm",
+        token_file=owner_file,
+    )
+    check(
+        "removing_declared_field_withdraws_consent",
+        removed == {"version": 2, "provided_fields": [], "consented_fields": []},
     )
     now = snapshot(data)
     check(

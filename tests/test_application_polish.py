@@ -45,7 +45,7 @@ class WordingTests(unittest.TestCase):
 
 @unittest.skipUnless(
     all(importlib.util.find_spec(module) for module in ("docx", "reportlab", "pypdf")),
-    "Application document extras are optional",
+    "optional application-documents renderers are not installed",
 )
 class PolishWorkflowTests(unittest.TestCase):
     def test_local_handoff_preserved_files_verified_replay_and_revocation(self):

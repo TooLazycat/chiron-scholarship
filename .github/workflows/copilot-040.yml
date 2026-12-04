@@ -86,6 +86,9 @@ jobs:
               print("Using OS-supplied", native.name)
       - name: Verify private packet permissions and wheel location
         run: python verification/copilot-040/native_packet.py
+      - name: Replace an explicit Windows grant and verify child inheritance
+        if: runner.os == 'Windows'
+        run: python -m unittest -v tests.test_windows_private_permissions
       - name: Verify single-page and multi-stage local forms in Chromium
         run: |
           python -m unittest -v tests.test_application_form tests.test_copilot_form_mapping tests.test_application_polish
