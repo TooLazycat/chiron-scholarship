@@ -1,0 +1,89 @@
+{
+  "version": "0.3.3",
+  "transport": "Streamable HTTP over ASGI",
+  "network_and_vendor_ingress": "NOT_TESTED",
+  "protocol": "2025-11-25",
+  "public_operations": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "extra_operations": [
+    "compare_funding",
+    "evaluate_eligibility",
+    "prepare_application",
+    "recommend_opportunities"
+  ],
+  "successful_tool_calls": 27,
+  "stable_ranking_repeats": 4,
+  "mcp_latency_ms": {
+    "compare_funding": {
+      "count": 1,
+      "median": 15.16,
+      "max": 15.16
+    },
+    "evaluate_eligibility": {
+      "count": 5,
+      "median": 8.24,
+      "max": 11.24
+    },
+    "get_coverage": {
+      "count": 1,
+      "median": 8.46,
+      "max": 8.46
+    },
+    "get_opportunity": {
+      "count": 3,
+      "median": 6.26,
+      "max": 6.37
+    },
+    "get_opportunity_evidence": {
+      "count": 3,
+      "median": 5.75,
+      "max": 7.1
+    },
+    "get_opportunity_history": {
+      "count": 1,
+      "median": 6.17,
+      "max": 6.17
+    },
+    "get_source_status": {
+      "count": 1,
+      "median": 6.25,
+      "max": 6.25
+    },
+    "list_sources": {
+      "count": 1,
+      "median": 4.39,
+      "max": 4.39
+    },
+    "prepare_application": {
+      "count": 2,
+      "median": 7.96,
+      "max": 8.69
+    },
+    "recommend_opportunities": {
+      "count": 5,
+      "median": 11.99,
+      "max": 12.4
+    },
+    "search_opportunities": {
+      "count": 4,
+      "median": 8.79,
+      "max": 11.72
+    }
+  },
+  "public_db_unchanged": true,
+  "private_db_present": false,
+  "personal_path_status": 404,
+  "untrusted_origin_status": 403,
+  "synthetic_notices": 5,
+  "official_snapshot_notices": 2,
+  "content_identical_to_structured": true,
+  "non_evidence_action_refused": true,
+  "sample_id": "0bcf4a8dd11b8845b48fb037f33b1f0a"
+}

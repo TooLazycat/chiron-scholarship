@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## v0.3.3 공모전 어댑터 이력 통합
+
+통합 커밋 `b78edc5`는 당시 `main d4572c2`와 공모전 검증 기록 `e6a48b2`를 부모로 갖는다. 초기 어댑터 `548d1d8`, build.5 `0b8b5e7`, build.6 코드 `ddf76e2`를 원래 커밋으로 찾을 수 있다. 공개 제품은 태그 `v0.3.3`의 `e215066`이다. [빌더 검토와 측정 범위](docs/BUILDER.md)
+
 ## v0.3.3 공개 알파 게시
 
 2026년 12월 2일 18시 44분 11초(KST)에 GitHub에 사전 릴리스가 게시됐다. 태그는 제품 `e215066`을 가리키고 [PR #19](https://github.com/jhchoi0309/Project-CHIRON/pull/19)의 병합 커밋은 `3392163`이다. GitHub 첨부 파일 10개의 크기와 SHA-256을 대조했고, 그중 설치 ZIP을 내려받아 macOS에서 새 설치와 업데이트를 확인했다. [게시 기록과 검사 범위](verification/v033/README.md)
