@@ -14,7 +14,8 @@ def ratio(n, d):
 
 
 def main(path):
-    s = json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as f:
+        s = json.load(f)
     e, safety = s["eligibility"], s["diagnostics_rc3"]["decisions"]
     rule = s["diagnostics_rc3"]["fields"].get("required_rule", {})
     rule_totals = s["fields"].get("required_rule", {})

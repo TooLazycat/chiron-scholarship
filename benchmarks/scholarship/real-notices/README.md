@@ -19,6 +19,8 @@
 | `development.rules-baseline.metrics.json` | 현재 규칙 엔진(이 브랜치의 기준 커밋)으로 돌린 개발용 지표 |
 | `src/build.py`, `src/profiles.py`, `src/cases_dev.py` | 정답 원본과 빌더. 인용 줄과 `text line N` 위치를 자동으로 붙이고, 판정을 계산합니다. |
 | `team_metrics.py` | `evaluate.py score` 결과에서 핵심 지표만 다시 묶습니다. |
+| `rule_metrics.py`, `test_rule_metrics.py` | 조건식을 조건 단위로 채점하는 보조 지표 4개(아래)와 그 검사 |
+| `development.rules-baseline.rule-metrics.json` | 규칙 엔진 단독의 보조 지표 4개 기준값(공고별 내역 포함) |
 | `extraction-prompt.ko.md` | B 프롬프트 |
 
 다시 만들기: `python benchmarks/scholarship/real-notices/src/build.py --partition development --out-dir <새 폴더> --engine-root .`
@@ -42,7 +44,20 @@
 | 잘못된 지원 가능 판정 | 0/70 |
 | 적격 누락률 | 분모 0 (정답 적격 없음) |
 
-엔진은 70쌍 모두 `NEEDS_VERIFICATION`으로 답했습니다. 그래서 잘못된 적격은 0건이지만, 부적격 31쌍도 모두 유보했습니다. 조건 누락률은 `unparsed` 문구까지 문자열이 같아야 일치로 세므로 실제보다 높게 나옵니다. `unparsed`를 분모에서 빼는 변형 지표를 둘지 합의가 필요합니다.
+엔진은 70쌍 모두 `NEEDS_VERIFICATION`으로 답했습니다. 그래서 잘못된 적격은 0건이지만, 부적격 31쌍도 모두 유보했습니다. 기존 조건 누락률은 `unparsed` 문구까지 문자열이 같아야 일치로 세므로 그대로 두고, 아래 보조 지표를 함께 봅니다.
+
+### 조건 단위 보조 지표 4개 (진형님 요청, 2026-12-04)
+
+`python benchmarks/scholarship/real-notices/rule_metrics.py --predictions <예측> --gold <정답> [--summary]`. `run_b_eval.py`도 규칙 단독과 하이브리드를 나란히 출력합니다. 정답에 조건식이 없는 공고는 빼고, 예측이 조건식을 내지 않은 공고는 전부 누락·뼈대 불일치로 셉니다.
+
+| 지표 | 정의 | 개발 10건 규칙 단독 |
+| --- | --- | --- |
+| 지원 조건 누락률 `supported_condition_omission_rate` | 정답 리프 중 `unparsed`가 아닌 것을 같은 논리 경로·같은 값으로 못 받은 비율 | 37/37 (100%) |
+| 미지원 조건 비율 `unsupported_condition_ratio` | 정답 리프 중 `unparsed` 비율(공고 문장이 지금 스키마로 표현 안 되는 정도) | 30/67 (44.8%) |
+| 조건별 값 일치율 `condition_value_match_rate` | 예측에 같은 종류(kind와 기간 등 값 외 속성 같음)가 있는 정답 조건 중 연산자·값까지 같은 비율. `condition_value_by_kind`로 종류별 | 0/0 (찾은 조건 없음) |
+| AND/OR/NOT 구조 일치율 `structure_match_rate` / `operator_match_rate` | 리프 내용을 지운 all/any/not 뼈대가 같은 공고 비율 / 같은 상위 경로의 같은 연산자 노드 비율 | 0/10 / 1/25 |
+
+읽는 법: 규칙 엔진은 실제 공고에서 평점·학점·지원구간 같은 지원 조건을 하나도 구조화하지 못하고(37/37 누락), 자격 문단을 통째로 `unparsed` 한 덩어리로 돌려줍니다(예측 리프 8개 모두 `unparsed`). 따라서 지금 판정 정확도 39/70은 '잘 읽어서'가 아니라 '전부 유보해서' 나온 값입니다. 정답 리프의 44.8%는 스키마 자체가 표현하지 못하므로, 엔진이 완벽해도 이 몫은 v0.4.0 스키마 확장 전까지 '확인 필요'로 남습니다.
 
 ## B(보완 추출 프롬프트): 실행 준비 완료, 실제 모델 결과는 미측정
 

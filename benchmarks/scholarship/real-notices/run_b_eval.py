@@ -95,6 +95,24 @@ def summary(score_path):
     return json.loads(out)
 
 
+def rule_metrics(predictions, gold):
+    out = subprocess.run(
+        [
+            sys.executable,
+            str(HERE / "rule_metrics.py"),
+            "--predictions",
+            str(predictions),
+            "--gold",
+            str(gold),
+            "--summary",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    return json.loads(out)
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -229,6 +247,17 @@ def main():
     ):
         fmt = lambda r: f"{r['numerator']}/{r['denominator']}"  # noqa: E731
         print(f"{metric:<24} {fmt(left[metric]):<16} {fmt(right[metric])}")
+    rule_left = rule_metrics(paths["rules"], a.gold)
+    rule_right = rule_metrics(paths["hybrid"], a.gold)
+    for metric in (
+        "supported_condition_omission_rate",
+        "unsupported_condition_ratio",
+        "condition_value_match_rate",
+        "structure_match_rate",
+        "operator_match_rate",
+    ):
+        fmt = lambda r: f"{r['numerator']}/{r['denominator']}"  # noqa: E731
+        print(f"{metric:<34} {fmt(rule_left[metric]):<16} {fmt(rule_right[metric])}")
     print(f"\n엔진의 제안 검토 결과: {reviews}")
     print(
         f"모델 호출 {totals['model_calls']}회, 입력 {totals['input_tokens']} / 출력 {totals['output_tokens']} 토큰, "
