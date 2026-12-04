@@ -6,7 +6,7 @@
 | --- | --- |
 | Product | Published CHIRON v0.3.3 wheel at tag commit `e215066`. |
 | build.5 | Be My Agent review passed for commit `0b8b5e7`. Seven public read-only lookup tools. |
-| build.6 | Development candidate. Adds synthetic-only engine demonstrations alongside the seven original tools. |
+| build.6 | Code commit `ddf76e2`. Linux container and MCP checks passed. Submitted to the Builder as `0.3.3-build.6` on a separate MCP resource. |
 | Operating endpoint | Pending account-level confirmation of compute rate and post-credit behavior. |
 | Final competition submission | Pending owner instruction. |
 
@@ -25,8 +25,10 @@ It covers all 11 advertised tools, four unchanged ranking replays, known and
 invented notice queries, the two dated official notices, rejection of invalid
 profile and restricted evidence requests, and database integrity. Its millisecond
 values measure only gateway and engine work. The Linux workflow exercises the
-container's localhost endpoint. Builder natural-language latency, usage, and an
-operating endpoint require vendor deployment and a separate measurement.
+container's localhost endpoint. [Linux container and MCP verification](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47333104762)
+
+Builder natural-language latency, usage, and an operating endpoint require
+vendor deployment and a separate measurement.
 
 ## Builder acceptance cases after activation
 
