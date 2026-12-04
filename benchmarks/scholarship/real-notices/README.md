@@ -52,7 +52,7 @@
 | --- | --- |
 | 인용 구간(segment) 0개, 자격 문단을 찾지 못함 | 6/10 |
 | `LIST_STRUCTURE_UNRESOLVED`(목록 구조 해석 실패) | 4/10 |
-| `UNPARSED_CLAUSE`(해석 못 한 조항) | 7/10 |
+| `UNPARSED_CLAUSE`(해석 못 한 조항) | 6/10 |
 
 - 원인: `src/chiron/hybrid_extraction.py`의 `_policy`는 목록 구조가 풀리지 않거나 범위 인증서가 닫히지 않으면 경로를 `DOCUMENT_STRUCTURE_REQUIRED`로 보내고 보완 요청을 끕니다. 또 `extraction_task`는 인용 구간이 하나도 없으면 요청하지 않습니다.
 - 뜻: B 프롬프트의 효과를 재려면 먼저 실제 게시판 본문(줄바꿈이 깨진 목록, 표, 머리말)을 구간으로 나누는 단계가 동작해야 합니다. 프롬프트를 다듬는 것보다 이 단계가 먼저입니다.
