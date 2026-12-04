@@ -42,6 +42,17 @@ jobs:
           key = result["structuredContent"]["items"][0]["id"]
           evidence = mcp("tools/call", {"name": "get_opportunity_evidence", "arguments": {"opportunity_id": key}})
           assert evidence["structuredContent"]["id"] == key
+          assert json.loads(evidence["content"][0]["text"]) == evidence["structuredContent"]
+          assert not any("quote" in v for v in evidence["structuredContent"]["evidence"].values())
+          public = mcp("tools/call", {"name": "search_opportunities", "arguments": {"keyword": "국가", "source_id": "snapshot:kosaf:20261204"}})["structuredContent"]["items"]
+          assert len(public) == 2
+          for item in public:
+              assert item["data_origin"] == "publisher_snapshot"
+              assert item["documents_deadline_at"] == "2027-01-14T18:00:00+09:00"
+              assert item["evidence"]["deadline_at"]["status"] == "VERIFIED"
+              assert item["evidence"]["eligibility"]["status"] == "PARTIAL"
+          withheld = mcp("tools/call", {"name": "get_opportunity_evidence", "arguments": {"opportunity_id": key, "action": "extraction_task"}})
+          assert withheld["isError"] and withheld["structuredContent"] == {"code": "PUBLIC_RESULT_UNAVAILABLE"}
           try:
               urlopen("http://127.0.0.1:8000/mcp/personal", timeout=10)
           except HTTPError as error:
