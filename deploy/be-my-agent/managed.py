@@ -3,11 +3,11 @@
 import json
 from pathlib import Path
 
-from chiron.integrations.remote_guard import reply
-from chiron.integrations.remote_mcp import create_app
-
 from contest_engines import ENGINE_TOOLS, engine_result
 from contest_output import result_envelope, safe_envelope
+
+from chiron.integrations.remote_guard import reply
+from chiron.integrations.remote_mcp import create_app
 
 
 async def serve_mcp(app, scope, receive, send, data_dir):
@@ -38,7 +38,8 @@ async def serve_mcp(app, scope, receive, send, data_dir):
                     extended, output = await engine_result(request, response, data_dir)
                     response = (
                         result_envelope(response, output)
-                        if extended else safe_envelope(request, response, ENGINE_TOOLS)
+                        if extended
+                        else safe_envelope(request, response, ENGINE_TOOLS)
                     )
                     body = json.dumps(response, ensure_ascii=False, separators=(",", ":")).encode()
             except (ValueError, TypeError, AttributeError, KeyError, RecursionError):
@@ -73,8 +74,10 @@ class ManagedIngress:
             await reply(send, 400, {"error": "INVALID_HOST"})
             return
         forwarded = [
-            (name, value) for name, value in headers
-            if name not in (b"host", b"authorization", b"cookie") and not name.startswith(b"x-forwarded-")
+            (name, value)
+            for name, value in headers
+            if name not in (b"host", b"authorization", b"cookie")
+            and not name.startswith(b"x-forwarded-")
         ]
         forwarded.append((b"host", b"127.0.0.1:8787"))
         local = {

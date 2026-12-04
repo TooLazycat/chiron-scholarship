@@ -1,5 +1,9 @@
 # 개발 기록
 
+## 2026년 12월 4일, 빌더 브랜치 대조
+
+문서 브랜치 `a4554b8`, 배포 태그 `e215066`, 배포 검증 `89c351d`는 이미 `main d4572c2`의 이력에 있었다. `bemyagent-v033`과 `bemyagent-v033-linux-check`는 같은 build.5 커밋을 가리켰다. 두 브랜치와 초기 배포 브랜치의 이력이 build.6에 포함돼, 통합 브랜치에서는 build.6의 검증 커밋까지 한 번에 병합했다. 빌더에 등록한 소스와 실제 운영 호출은 [공모전 어댑터 기록](deploy/be-my-agent/build6-operations.md)에서 구분한다.
+
 ## 2026년 12월 2일, v0.3.3 공개 알파 게시
 
 GitHub가 18시 44분(KST)에 공개 알파를 게시했다. 태그는 `e215066`이며, 이 제품을 `main`에 통합한 [PR #19](https://github.com/jhchoi0309/Project-CHIRON/pull/19)의 병합 커밋은 `3392163`이다. [릴리스와 제품 검증 기록](verification/v033/README.md)

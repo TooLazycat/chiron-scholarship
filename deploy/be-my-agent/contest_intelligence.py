@@ -4,13 +4,12 @@ import re
 from copy import deepcopy
 from pathlib import Path
 
+from contest_output import opportunity
+
 from chiron.core import ChironError
 from chiron.matching import eligibility, recommend
 from chiron.scholarship_demo import CLOCK, FINANCIAL, PROFILE, SOURCE
 from chiron.service import Chiron
-
-from contest_output import opportunity
-
 
 SYNTHETIC_SCENARIOS = {
     "third_year": {
@@ -73,8 +72,12 @@ CHECK_STATES = {"met", "unmet", "unknown"}
 CONDITION_KINDS = {"enrollment", "year_in", "gpa", "credits", "aid_bracket", "multichild"}
 RANK_COMPONENTS = ("matched_terms", "preferred_categories", "confirmed_experiences", "career_goals")
 AVAILABILITY = {
-    "upcoming", "not_open_yet", "deadline_time_unknown", "capacity_unconfirmed",
-    "rolling_unconfirmed", "unknown",
+    "upcoming",
+    "not_open_yet",
+    "deadline_time_unknown",
+    "capacity_unconfirmed",
+    "rolling_unconfirmed",
+    "unknown",
 }
 
 
@@ -139,8 +142,10 @@ def _status(value):
 def _check(item):
     predicate = _predicate(item)
     path = item.get("path")
-    if predicate is None or not isinstance(path, str) or not re.fullmatch(
-        r"required(?:\.conditions\[[0-9]\]){0,8}", path, re.ASCII
+    if (
+        predicate is None
+        or not isinstance(path, str)
+        or not re.fullmatch(r"required(?:\.conditions\[[0-9]\]){0,8}", path, re.ASCII)
     ):
         return None
     return {
@@ -207,7 +212,9 @@ def _recommend(chiron, profile_id, profile, limit):
     if type(limit) is not int or not 1 <= limit <= 5:
         return None
     found = chiron.public.search(source_id=SOURCE.id, limit=5, include_coverage=False)
-    pool = [item for item in found["items"] if _is_synthetic(item) and opportunity(item) is not None]
+    pool = [
+        item for item in found["items"] if _is_synthetic(item) and opportunity(item) is not None
+    ]
     results = recommend(pool, profile, [], clock=CLOCK, limit=limit)
     return {
         "scope": "synthetic_demo",
@@ -215,16 +222,22 @@ def _recommend(chiron, profile_id, profile, limit):
         "simulation_at": CLOCK.isoformat(),
         "opportunities_considered": len(pool),
         "eligible": [
-            row["opportunity"]["id"] for row in results if row["eligibility"]["decision"] == "ELIGIBLE"
+            row["opportunity"]["id"]
+            for row in results
+            if row["eligibility"]["decision"] == "ELIGIBLE"
         ],
         "needs_verification": [
-            row["opportunity"]["id"] for row in results if row["eligibility"]["status"] == "needs_review"
+            row["opportunity"]["id"]
+            for row in results
+            if row["eligibility"]["status"] == "needs_review"
         ],
         "items": [
             {
                 "notice": opportunity(row["opportunity"]),
                 "eligibility": _decision(row["eligibility"]),
-                "availability": row["availability"] if row["availability"] in AVAILABILITY else "unknown",
+                "availability": row["availability"]
+                if row["availability"] in AVAILABILITY
+                else "unknown",
                 "relevance_score": row["relevance_score"],
                 "relevance_components": {
                     name: row["relevance_components"][name] for name in RANK_COMPONENTS
@@ -236,12 +249,18 @@ def _recommend(chiron, profile_id, profile, limit):
 
 
 def run_intelligence(data_dir: Path, name: str, arguments: dict) -> dict | None:
-    if not isinstance(arguments, dict) or (profile := synthetic_profile(arguments.get("profile_id"))) is None:
+    if (
+        not isinstance(arguments, dict)
+        or (profile := synthetic_profile(arguments.get("profile_id"))) is None
+    ):
         return None
     profile_id = arguments["profile_id"]
     if name == "evaluate_eligibility" and set(arguments) == {"opportunity_id", "profile_id"}:
         return _evaluate(
-            Chiron(data_dir, public_read_only=True), arguments["opportunity_id"], profile_id, profile
+            Chiron(data_dir, public_read_only=True),
+            arguments["opportunity_id"],
+            profile_id,
+            profile,
         )
     if name == "recommend_opportunities" and arguments.keys() <= {"profile_id", "limit"}:
         return _recommend(

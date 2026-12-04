@@ -1,7 +1,7 @@
 name: Validate CHIRON Builder image
 on:
   push:
-    branches: [bemyagent-v033-build6]
+    branches: [bemyagent-v033-build6, integrate/contest-history-dec04]
 permissions:
   contents: read
 jobs:

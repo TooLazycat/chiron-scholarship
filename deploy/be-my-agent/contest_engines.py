@@ -1,11 +1,10 @@
 """Read-only demo engine tools layered on the pinned CHIRON MCP gateway."""
 
 from anyio import to_thread
-from chiron.core import ChironError
-
 from contest_intelligence import INTELLIGENCE_TOOLS, run_intelligence
 from contest_optimization import OPTIMIZATION_TOOLS, run_optimization
 
+from chiron.core import ChironError
 
 ENGINE_TOOLS = (*INTELLIGENCE_TOOLS, *OPTIMIZATION_TOOLS)
 ENGINE_HANDLERS = {
@@ -36,7 +35,11 @@ async def engine_result(request, response, data_dir):
         return True, None
     try:
         projected = await to_thread.run_sync(
-            handler, data_dir, name, arguments, abandon_on_cancel=True,
+            handler,
+            data_dir,
+            name,
+            arguments,
+            abandon_on_cancel=True,
         )
     except (ChironError, OSError, ValueError, TypeError, KeyError):
         return True, None

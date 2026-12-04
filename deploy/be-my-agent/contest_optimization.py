@@ -3,15 +3,14 @@
 from datetime import date, datetime
 from pathlib import Path
 
+from contest_intelligence import synthetic_profile
+
 from chiron.applications import draft, verify_draft, writing_context
 from chiron.core import KST, ChironError, Question
 from chiron.scheduler import schedule
 from chiron.scholarship import compare_support
 from chiron.scholarship_demo import CLOCK, SOURCE
 from chiron.service import Chiron
-
-from contest_intelligence import synthetic_profile
-
 
 _FIXTURES = {
     "0bcf4a8dd11b8845b48fb037f33b1f0a": ("work", "[합성] 교내 근로장학생"),
@@ -55,7 +54,10 @@ OPTIMIZATION_TOOLS = [
             "properties": {
                 "profile_id": {"type": "string", "enum": list(_PROFILES), "default": "third_year"},
                 "opportunity_ids": {
-                    "type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": True,
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 4,
+                    "uniqueItems": True,
                     "items": {"type": "string", "enum": list(_FIXTURES)},
                 },
             },
@@ -72,7 +74,9 @@ OPTIMIZATION_TOOLS = [
             "properties": {
                 "opportunity_id": {"type": "string", "enum": [_LIVING_ID]},
                 "availability_id": {
-                    "type": "string", "enum": list(_SLOTS), "default": "enough_time",
+                    "type": "string",
+                    "enum": list(_SLOTS),
+                    "default": "enough_time",
                 },
             },
         },
@@ -87,7 +91,9 @@ def _opportunity(chiron, key):
     url = f"{SOURCE.listing_url}/{slug}"
     stored = chiron.public.get(key)
     if (
-        stored["id"] != key or stored["title"] != title or stored["official_url"] != url
+        stored["id"] != key
+        or stored["title"] != title
+        or stored["official_url"] != url
         or set(stored["source_ids"]) != {SOURCE.id}
         or stored["freshness"]["data_origin"] != "synthetic_example"
     ):
@@ -137,23 +143,36 @@ def _member(member, assessment, notice):
         "fixed_payment_date": member["fixed_payment_day"],
         "hourly_wage": _number_range(finance["hourly_wage"]),
         "work_earnings_estimate": (
-            {name: estimate[name] for name in (
-                "assumed_hours", "gross_ceiling_krw_if_all_hours_worked", "guaranteed", "period",
-            )} if estimate else None
+            {
+                name: estimate[name]
+                for name in (
+                    "assumed_hours",
+                    "gross_ceiling_krw_if_all_hours_worked",
+                    "guaranteed",
+                    "period",
+                )
+            }
+            if estimate
+            else None
         ),
     }
 
 
 def _funding(chiron, keys, profile_id):
     if (
-        not isinstance(keys, list) or not 2 <= len(keys) <= 4
+        not isinstance(keys, list)
+        or not 2 <= len(keys) <= 4
         or not all(isinstance(key, str) and key in _FIXTURES for key in keys)
-        or len(set(keys)) != len(keys) or profile_id not in _PROFILES
+        or len(set(keys)) != len(keys)
+        or profile_id not in _PROFILES
     ):
         return None
     notices = {key: _opportunity(chiron, key) for key in keys}
     report = compare_support(
-        notices.values(), synthetic_profile(profile_id), clock=CLOCK, compare_ids=keys,
+        notices.values(),
+        synthetic_profile(profile_id),
+        clock=CLOCK,
+        compare_ids=keys,
     )
     assessments = {
         item["id"]: item
@@ -175,7 +194,9 @@ def _funding(chiron, keys, profile_id):
                 "joint_applications": row["simultaneous_applications"],
                 "joint_awards_if_selected": row["simultaneous_awards_if_selected"],
                 "attendance": row["attendance"]["status"],
-                "joint_one_off_amount_krw_if_awarded": row["stated_one_off_total_krw_if_all_awarded"],
+                "joint_one_off_amount_krw_if_awarded": row[
+                    "stated_one_off_total_krw_if_all_awarded"
+                ],
             }
             for row in portfolio["combinations"]
         ],
@@ -194,9 +215,13 @@ def _prepare(chiron, key, availability):
     question = Question(**questions[0])
     context = writing_context(notice, question, _EXPERIENCES)
     demonstration = draft(notice, question, _EXPERIENCES)
-    verified = verify_draft(demonstration, {experience["id"]: experience for experience in _EXPERIENCES})
+    verified = verify_draft(
+        demonstration, {experience["id"]: experience for experience in _EXPERIENCES}
+    )
     timing = schedule(
-        notice, None, clock=CLOCK,
+        notice,
+        None,
+        clock=CLOCK,
         preparation={"tasks": list(_TASKS), "availability": [_SLOTS[availability]]},
     )
     preparation = timing["preparation"]
@@ -221,8 +246,12 @@ def _prepare(chiron, key, availability):
         "deadline_kst": _observed_date(timing["official_deadline"]),
         "schedule_status": preparation["status"],
         "schedule": [
-            {"task": row["name"], "estimated_minutes": row["minutes"],
-             "start_kst": _kst(row["start"]), "end_kst": _kst(row["end"])}
+            {
+                "task": row["name"],
+                "estimated_minutes": row["minutes"],
+                "start_kst": _kst(row["start"]),
+                "end_kst": _kst(row["end"]),
+            }
             for row in preparation["proposals"]
         ],
         "unscheduled_tasks": [row["name"] for row in preparation["unscheduled"]],
@@ -237,11 +266,18 @@ def run_optimization(data_dir: Path, name: str, arguments: dict) -> dict | None:
     try:
         if name == "compare_funding" and not arguments.keys() - {"opportunity_ids", "profile_id"}:
             return _funding(
-                chiron, arguments.get("opportunity_ids"), arguments.get("profile_id", "third_year"),
+                chiron,
+                arguments.get("opportunity_ids"),
+                arguments.get("profile_id", "third_year"),
             )
-        if name == "prepare_application" and not arguments.keys() - {"opportunity_id", "availability_id"}:
+        if name == "prepare_application" and not arguments.keys() - {
+            "opportunity_id",
+            "availability_id",
+        }:
             return _prepare(
-                chiron, arguments.get("opportunity_id"), arguments.get("availability_id", "enough_time"),
+                chiron,
+                arguments.get("opportunity_id"),
+                arguments.get("availability_id", "enough_time"),
             )
     except (ChironError, KeyError, TypeError, ValueError):
         return None

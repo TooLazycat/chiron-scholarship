@@ -73,7 +73,11 @@ def seed_official(chiron):
                     "datetime",
                 ),
                 "eligibility": Evidence(
-                    facts["eligibility"], url, "신청 대상과 가능 대학", METHOD, EvidenceStatus.PARTIAL
+                    facts["eligibility"],
+                    url,
+                    "신청 대상과 가능 대학",
+                    METHOD,
+                    EvidenceStatus.PARTIAL,
                 ),
             },
         )

@@ -45,6 +45,10 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 
 같은 운영체제 계정에서 허용한 앱들은 한 CHIRON Core와 한 데이터 폴더를 사용합니다. 공개 공고와 개인 기록은 별개의 SQLite 파일에 보관합니다. 프로필, 작업 상태와 인수인계는 JSON, Markdown과 JSONL로 내보낼 수 있습니다. 앱마다 개인 자료 읽기 또는 쓰기를 따로 허용합니다. 모델에 돌려준 정보에는 그 AI 서비스의 데이터 처리 정책이 적용됩니다. [저장소와 백업](docs/LOCAL-MEMORY.md), [보안](SECURITY.md)
 
+## 공모전용 Docker 이미지
+
+저장소 루트의 Dockerfile은 Be My Agent 심사용 v0.3.3 어댑터를 빌드합니다. 로컬 Core는 위의 공개 알파 설치 절차를 사용하세요. build.5와 build.6의 검수 및 실제 실행 범위는 [빌더 기록](docs/BUILDER.md)에서 확인할 수 있습니다.
+
 ## 개발과 검증
 
 MacBook Air M1에서 설치와 로컬 MCP 호출을 확인했습니다. 같은 입력과 저장된 모델 응답으로 비교한 개발 평가에서 적격 사례 12건 중 찾아낸 건수가 5건에서 10건으로 늘었습니다. 다른 개발 표본에서는 10건 중 6건을 찾았습니다. Windows와 Ubuntu 실기, 실제 AI 앱에서의 자연어 도구 선택, 팀원이 보관하는 장학금 20건의 독립 평가는 남아 있습니다. [현재 검증 상태](docs/CURRENT_STATE.md), [장비별 실행 방법](docs/DEVICE-VERIFICATION.md), [알려진 문제](KNOWN_ISSUES.md)

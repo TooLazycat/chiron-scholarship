@@ -7,3 +7,5 @@
 | `rc2-collection.yml` | `verify/v0.2.2rc2-collection`에 승인된 요청 파일을 추가할 때 Ubuntu 러너 1대에서 직접 수집을 시험합니다. [rc2 실행 범위](../../docs/RELEASE-0.2.2rc2.md) |
 
 `main`의 일반 커밋과 PR 병합에는 위 세 워크플로의 자동 실행 조건이 없습니다. 추가 CI는 장비별 결과와 무료 사용량을 확인한 뒤 별도로 승인받습니다.
+
+`bemyagent-image-check.yml`은 build.6 브랜치와 2026년 12월 4일 통합 브랜치에 푸시된 커밋으로 Linux 이미지를 시험한다. 공개 저장소의 표준 Ubuntu 러너에서 컨테이너의 루프백 주소로 도구를 호출한다.
