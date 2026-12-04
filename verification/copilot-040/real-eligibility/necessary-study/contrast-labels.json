@@ -1,0 +1,55 @@
+{
+  "scope": "Developer-authored synthetic contrasts, profiles do not assert waiver eligibility or possession of the required activity certificate.",
+  "decisions": {
+    "probe-required": {
+      "eleven": "INELIGIBLE",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-required-word-order": {
+      "eleven": "INELIGIBLE",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-preference": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-alternative": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-waiver": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-threshold-in-attachment": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-other-period": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-different-unit": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-proof-of-negative": {
+      "eleven": "INELIGIBLE",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    },
+    "probe-separate-tracks": {
+      "eleven": "NEEDS_VERIFICATION",
+      "twelve": "NEEDS_VERIFICATION",
+      "unknown": "NEEDS_VERIFICATION"
+    }
+  }
+}
