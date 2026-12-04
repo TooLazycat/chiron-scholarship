@@ -91,6 +91,7 @@ def select_font(blocks, font_path=None):
         for c in content
         if not c.isspace()
     }
+    font_path = font_path or os.environ.get("CHIRON_APPLICATION_FONT")
     candidates = (
         [Path(font_path)]
         if font_path

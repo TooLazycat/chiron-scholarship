@@ -24,10 +24,16 @@ permissions:
 
 jobs:
   local-forms:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 18
+    name: Synthetic applications on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2025, macos-15]
+    timeout-minutes: 25
     env:
       CHIRON_FORM_BROWSER: chromium
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -35,20 +41,57 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: "3.12"
-      - name: Install optional browser, Korean font and document writers
+      - name: Build and install the candidate wheel with browser and document extras
+        shell: python
         run: |
-          python -m pip install '.[application-browser,application-documents]'
+          import hashlib, os, pathlib, subprocess, sys
+          directory = pathlib.Path(os.environ["RUNNER_TEMP"]) / "chiron-wheel"
+          subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "-w", str(directory), "."], check=True)
+          (wheel,) = directory.glob("project_chiron-*.whl")
+          print(wheel.name, hashlib.sha256(wheel.read_bytes()).hexdigest(), flush=True)
+          spec = "project-chiron[application-browser,application-documents] @ " + wheel.as_uri()
+          subprocess.run([sys.executable, "-m", "pip", "install", spec], check=True)
+      - name: Install Linux browser dependencies and Korean font
+        if: runner.os == 'Linux'
+        run: |
           python -m playwright install --with-deps chromium
           sudo apt-get install --yes fonts-nanum
+      - name: Install the platform browser
+        if: runner.os != 'Linux'
+        run: python -m playwright install chromium
+      - name: Supply a pinned open Korean font when the OS image lacks one
+        if: runner.os != 'Linux'
+        shell: python
+        run: |
+          import hashlib, os, pathlib, urllib.request
+          if os.name == "nt":
+              native = pathlib.Path(os.environ["WINDIR"]) / "Fonts/malgun.ttf"
+          else:
+              native = pathlib.Path("/System/Library/Fonts/Supplemental/AppleGothic.ttf")
+          if not native.is_file():
+              base = "https://raw.githubusercontent.com/google/fonts/16680f8688ffcd467d2eb2146a9ce0343404581d/ofl/nanumgothic/"
+              with urllib.request.urlopen(base + "NanumGothic-Regular.ttf", timeout=30) as response:
+                  data = response.read(2054745)
+              assert hashlib.sha256(data).hexdigest() == "76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31"
+              font = pathlib.Path(os.environ["RUNNER_TEMP"]) / "NanumGothic-Regular.ttf"
+              font.write_bytes(data)
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                  print(f"CHIRON_APPLICATION_FONT={font}", file=env)
+              print("Using digest-verified OFL 1.1 NanumGothic")
+          else:
+              print("Using OS-supplied", native.name)
+      - name: Verify private packet permissions and wheel location
+        run: python verification/copilot-040/native_packet.py
       - name: Verify single-page and multi-stage local forms in Chromium
         run: |
           python -m unittest -v tests.test_application_form
           python verification/copilot-040/browser_gate.py
       - name: Run both synthetic job applications
-        run: python verification/copilot-040/evaluate.py --require-pass --output "$RUNNER_TEMP/copilot-evaluation.json"
-      - name: Show synthetic task results
-        if: always()
+        shell: python
         run: |
-          if test -f "$RUNNER_TEMP/copilot-evaluation.json"; then
-            cat "$RUNNER_TEMP/copilot-evaluation.json"
-          fi
+          import os, pathlib, subprocess, sys
+          receipt = pathlib.Path(os.environ["RUNNER_TEMP"]) / "copilot-evaluation.json"
+          check = subprocess.run([sys.executable, "verification/copilot-040/evaluate.py", "--require-pass", "--output", str(receipt)])
+          if receipt.exists():
+              print(receipt.read_text(encoding="utf-8"))
+          sys.exit(check.returncode)
