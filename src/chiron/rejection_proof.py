@@ -124,24 +124,19 @@ def _fact_reference(node, profile, wanted, snapshot):
     if len({row.get("id") for row in records}) != len(records):
         return None
     records = [r for r in records if _current_record(r, day, snapshot)]
-    period_fact = {}
+    periods = [r for r in records if r["kind"] == "academic_term"]
+    terms = {r["details"].get("term") for r in periods}
+    if len(terms) != 1:
+        return None
+    term = terms.pop()
+    if not isinstance(term, str) or term[:4] != day[:4]:
+        return None
     distinct = {"enrolled", "leave", "graduated"}
     if kind == "enrollment":
-        periods = [r for r in records if r["kind"] == "academic_term"]
-        terms = {r["details"].get("term") for r in periods}
-        if node["value"] not in distinct or len(terms) != 1:
+        if node["value"] not in distinct:
             return None
-        term = terms.pop()
-        if not isinstance(term, str) or term[:4] != day[:4]:
-            return None
-        period_fact["period_reference"] = {
-            "id_sha256": digest(periods[0]["id"]),
-            "version": periods[0]["version"],
-        }
-    else:
-        term = node.get("term")
-        if not term or term[:4] > day[:4] or rule_gaps(node):
-            return None
+    elif node.get("term") != term or rule_gaps(node):
+        return None
     for row in records:
         if row["kind"] != kind or row["details"].get("term") != term:
             continue
@@ -163,7 +158,10 @@ def _fact_reference(node, profile, wanted, snapshot):
                 "updated_at": iso(row["updated_at"], None),
                 "term": term,
                 **({"period": node["period"]} if "period" in node else {}),
-                **period_fact,
+                "period_reference": {
+                    "id_sha256": digest(periods[0]["id"]),
+                    "version": periods[0]["version"],
+                },
             }
     return None
 

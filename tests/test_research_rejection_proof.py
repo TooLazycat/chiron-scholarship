@@ -5,6 +5,7 @@ from chiron.collectors.extraction import extract_detail
 from chiron.core import digest, json_text
 from chiron.matching import eligibility
 from chiron.readiness import assess_readiness
+from chiron.rejection_proof import _fact_reference
 
 from .support import BASE_TIME, LATER, WorkspaceTest, notice, scan, source
 from .test_scoped_section_requirements import BASE, LOW
@@ -48,11 +49,11 @@ def profile(value="graduated"):
 
 
 class RejectionProofTest(WorkspaceTest):
-    def capture(self, *lines, title="장학금 선발 공고"):
+    def capture(self, *lines, title="장학금 선발 공고", observed=BASE_TIME):
         body = "\n".join([title, *lines])
         record = notice(digest(body)[:10], title=title)
         record = extract_detail(record, body, source=source(), content_type="text/plain").record
-        self.store.apply([scan(record)])
+        self.store.apply([scan(record, observed=observed)])
         return self.store.get(record.key)
 
     def research(self, opp, p):
@@ -264,3 +265,37 @@ class RejectionProofTest(WorkspaceTest):
                 records[0]["details"]["term"] = "2029-2" if case == "future" else "2026-1"
             with self.subTest(case=case):
                 self.assertEqual(self.research(opp, person)["decision"], "NEEDS_VERIFICATION")
+
+    def test_same_year_future_semester_measurements_cannot_reject(self):
+        observed = "2026-05-15T06:00:00+00:00"
+        clock = datetime.fromisoformat(observed)
+        opp = self.capture(
+            ALL, "① 2026년 2학기 학자금 지원구간 3구간 이하", DOC, END, observed=observed
+        )
+        person = profile()
+        person["qualification_as_of"] = observed[:10]
+        for row in person["qualification_records"]:
+            row.update(
+                valid_from="2026-03-01",
+                valid_until="2026-06-30",
+                updated_at="2026-05-14T06:00:00+00:00",
+            )
+        measure, calendar = person["qualification_records"]
+        calendar["details"]["term"] = "2026-1"
+        measure.update(kind="aid_bracket", details={"term": "2026-2", "value": 5})
+        result = assess_readiness(opp, person, clock=clock, rejection_policy="publisher_proof")
+        self.assertEqual(result["decision"], "NEEDS_VERIFICATION")
+        self.assertNotIn("rejection_proof", result)
+        measure.update(
+            kind="gpa",
+            details={"term": "2026-2", "period": "cumulative", "value": "2.1", "scale": "4.5"},
+        )
+        criterion = {
+            "kind": "gpa",
+            "term": "2026-2",
+            "period": "cumulative",
+            "scale": "4.5",
+            "op": "gte",
+            "value": "3.0",
+        }
+        self.assertIsNone(_fact_reference(criterion, person, "unmet", clock))
