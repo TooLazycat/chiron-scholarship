@@ -68,6 +68,32 @@ class TuningGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.load("tuning")
 
+    def test_tuning_intake_requires_20_and_disjoint_families(self):
+        for item in (self.manifest, self.inputs, self.profiles):
+            item["partition"] = "tuning"
+        families = {f"unit-{i}": f"family-{i}" for i in range(20)}
+        seed = self.inputs["notices"][0]
+        self.inputs["notices"] = [
+            seed | {"id": k, "source_family_id": v} for k, v in families.items()
+        ]
+        for case in self.inputs["notices"]:
+            case["url"] += "/" + case["id"]
+            case["body"] += "\n" + case["id"]
+            case["body_sha256"] = tuning.sha(case["body"].encode())
+            case["source"] = dict(case["source"], scan=None)
+        self.profiles["profiles"] = {k: self.profiles["profiles"][seed["id"]] for k in families}
+        self.manifest["families"] = families
+        self.manifest["custodian_family_check"] = {
+            "custodian": "합성 계약 시험",
+            "disjoint_from": sorted(tuning.EXPECTED_SPLITS),
+            "overlap_count": 0,
+            "receipt_sha256": "a" * 64,
+        }
+        self.assertEqual(len(self.load("tuning")[0]), 20)
+        self.manifest["custodian_family_check"]["overlap_count"] = 1
+        with self.assertRaises(ValueError):
+            self.load("tuning")
+
     def test_input_guard_prevents_labels_and_stale_attachments(self):
         self.inputs["notices"][0]["decisions"] = {}
         with self.assertRaises(ValueError):

@@ -20,7 +20,7 @@ from research_metrics import aggregate, bound_rule, decision_counts, unique_keys
 
 from chiron.collectors.attachments import parse_attachment  # noqa: E402
 from chiron.collectors.extraction import extract_attachment, extract_detail  # noqa: E402
-from chiron.core import ChironError, Health, Record, Scan, Source  # noqa: E402
+from chiron.core import ChironError, Health, Record, Scan, Source, canonical_url  # noqa: E402
 from chiron.readiness import assess_readiness  # noqa: E402
 from chiron.service import Chiron  # noqa: E402
 
@@ -84,7 +84,17 @@ def register(manifest, inputs_path, profiles_path, mode):
             or not re.fullmatch("[a-f0-9]{64}", declaration["receipt_sha256"])
         ):
             raise ValueError("튜닝 20건의 보관자 출처 계열 확인이 필요합니다.")
+    versions = set()
+    content_families = {}
     for case in cases:
+        version = (canonical_url(case["url"]), case["body_sha256"])
+        if (
+            version in versions
+            or content_families.setdefault(case["body_sha256"], case["source_family_id"])
+            != case["source_family_id"]
+        ):
+            raise ValueError("중복 공고 판본 또는 같은 본문에 배정된 출처 계열 불일치")
+        versions.add(version)
         if set(case) != {
             "id",
             "source_family_id",
@@ -268,6 +278,11 @@ def exception_bindings(rows, tree, group):
 def score_case(gold, output):
     desired = gold["expression"]
     predicted = output.get("expression")
+    if any(
+        tree is not None and (not isinstance(tree, dict) or bound_rule(tree) is None)
+        for tree in (desired, predicted)
+    ):
+        raise ValueError("평가에 등록한 논리식의 형식이 잘못되었습니다.")
     group = gold["applicant_group"]
     observed_group = output.get("applicant_group")
     stats = decision_counts(gold["decisions"], output.get("decisions", {}))

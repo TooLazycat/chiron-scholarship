@@ -95,7 +95,7 @@ def predict(snapshot, mode):
     # 실험 포크는 프로세스 시작 시 환경 변수를 읽고, 새 연구 후보는 호출 인자를 읽는다.
     options = {"rejection_policy": mode} if mode in CLOSURE_ARMS else {}
     checksum = json_digest(snapshot)
-    decisions, proofs = {}, {}
+    decisions, proofs, methods = {}, {}, {}
     for case, row in snapshot.items():
         opportunity = row["opportunity"]
         clock = datetime.fromisoformat(row["clock"])
@@ -105,12 +105,20 @@ def predict(snapshot, mode):
             decisions[case][name] = answer["decision"]
             if answer["decision"] == "INELIGIBLE" and mode in CLOSURE_ARMS:
                 proof = answer.get("rejection_proof") or {}
-                if proof.get("policy") != mode:
-                    raise ValueError("연구 정책의 부적격 판정에 해당 정책의 증명이 없습니다.")
+                policy = proof.get("policy")
+                allowed = CLOSURE_ARMS if mode == "scoped_necessity" else {mode}
+                if policy not in allowed or proof.get("opportunity_id") != opportunity["id"]:
+                    raise ValueError("연구 정책의 부적격 판정에 해당 공고의 증명이 없습니다.")
                 proofs.setdefault(case, {})[name] = json_digest(proof)
+                methods.setdefault(case, {})[name] = policy
     if json_digest(snapshot) != checksum:
         raise ValueError("판정 중에 저장형 입력이 바뀌었습니다.")
-    return {"snapshot_sha256": checksum, "decisions": decisions, "proof_sha256": proofs}
+    return {
+        "snapshot_sha256": checksum,
+        "decisions": decisions,
+        "proof_sha256": proofs,
+        "proof_policy": methods,
+    }
 
 
 def worker(engine, mode, payload):
@@ -141,6 +149,7 @@ def evaluated_arms(engine, fork, snapshot):
             raise ValueError("엔진이 등록 사례에 응답하지 않았습니다.")
         if mode not in CLOSURE_ARMS:
             result["proof_sha256"] = None
+            result["proof_policy"] = None
         arms[mode] = {
             "commit": git(product, "rev-parse", "HEAD").decode().strip(),
             "decisions_sha256": json_digest(result["decisions"]),
