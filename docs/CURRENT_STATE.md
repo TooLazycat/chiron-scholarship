@@ -21,6 +21,10 @@ Be My Agent용 v0.4.0 이식 후보가 공개 wheel에서 합성 QA와 고객지
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
 
+## 공개 후 개발 중인 로컬 자격 기록
+
+교육과 수혜 이력을 필요한 시점에 입력하고, 공고의 남은 자격과 서류를 상태별로 확인하는 기능을 개발 소스에 연결했다. 공식 릴리스와 공모전 빌더의 배포 범위는 각 버전의 기록을 따른다. [사용 절차](QUALIFICATION-READINESS.md), [개발 평가 재현](../verification/persistent-eligibility/README.md)
+
 ## v0.4.0 Public Alpha
 
 공개 태그 `v0.4.0`은 검증한 제품 `2d0d301`을 가리킨다. 실제 사이트 자동 입력, 실제 지원자의 시간 절감, 독립 평가의 적격 재현율은 미검증이다. GitHub 첨부 16개를 다시 내려받아 보존한 제품 13개의 SHA-256을 대조하고, macOS에서 신규 설치와 이전 버전 업데이트를 확인했다. [재다운로드 기록](../verification/copilot-040/public-release/github-download.json), [GitHub 사전 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)

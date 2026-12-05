@@ -4,6 +4,10 @@
 
 자동 윤문 검증은 원문과 의미가 같음을 확인할 수 있는 제한된 표현을 다룬다. 작업자의 기술 경험과 팀의 성과 경계를 다시 쓴 문장은 사람이 확인해야 한다. DOCX는 편집기에서 지정한 한글 글꼴을 찾을 수 있어야 하고, 회사가 제공한 양식에 이미지를 배치하는 작업은 검증 범위에 들지 않았다. 실제 공고 중 예외나 정정 내용이 남아 있으면 판정을 유보한다. [윤문 판정](docs/ADAPTIVE-WRITING.md), [지원 서류 렌더링 검증](verification/copilot-040/layout/README.md), [공고별 범위](verification/copilot-040/real-eligibility/necessary-study/README.md)
 
+## 개발판의 조건부 지원 안내
+
+공식 원문이 추천의 적용 단계와 대상을 밝히지 않거나 필수 첨부가 빠져 있으면 추천을 받았다는 확인만으로 자격을 확정할 수 없다. 자유 형식 추천서의 발급기관 진위, 현재 신청 가능 여부가 불명확한 공고, 실제 지원자 집단의 적격 재현율은 검증 범위 밖이다. 공고의 접수 마감과 추천서 발급 기한은 별도로 확인한다. [사용 안내](docs/QUALIFICATION-READINESS.md), [실제 개발 공고](verification/persistent-eligibility/README.md)
+
 ## v0.4.0 Public Alpha에서 확인할 사항
 
 공개 개발 공고 중 조선대 국가근로, MSU 국가근로와 인하대 정정 공고에는 목록 순서나 범위를 확인할 수 없는 부분이 남았다. 연세대 경원장학금은 평가기에서 공고 ID를 바로잡아도 현재 캡처의 증명 노드가 0개다. 구형 HWP 바이너리와 스캔 자료에는 별도의 읽기 및 재검토가 필요하다. 새 자격 프로필을 채워도 공식 원문에서 빠진 근거까지 복원되지는 않는다. [공고별 미해결 항목과 형식별 시험](verification/copilot-040/real-eligibility/outline.md)

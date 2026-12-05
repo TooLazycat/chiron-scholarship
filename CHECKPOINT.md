@@ -1,5 +1,11 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## 공고별 조건부 지원 준비와 자격 기록
+
+2026년 12월 5일, 원격 main `292fb18`을 기준으로 개발한 제품은 `01f8587`이다. 기본 구현 `f431edb`에서 소유자가 연결한 근거를 위임받은 쓰기 키로 철회할 수 있던 경우를 재현했다. 후속 커밋에서 소유자 권한을 검사하고 민감정보 동의 철회 시 근거 위치가 남지 않도록 고쳤다. 공개 설치판은 v0.4.0이다. [사용 안내](docs/QUALIFICATION-READINESS.md), [코드와 검증 자료](verification/persistent-eligibility/README.md)
+
+macOS에서 실제 개발 공고 판정은 44/70으로 유지됐다. 준비 상태가 정답과 일치한 합성 사례는 22/22였고 새 문구와 기한을 사용한 별도 합성 사례는 8/8이었다. 합성 DB 이전과 백업 복원, 이름을 지정한 stdio 클라이언트 두 번 연결, 공고 정정과 증빙 철회를 시험했다. 개발 wheel을 오프라인으로 새 환경에 설치하고 자격 기록을 저장한 뒤 다시 읽었다. 역사적 모델 응답은 새 요청 지문이 달라 재생하지 않았다. [합성 평가와 이관](benchmarks/qualification_readiness/README.md), [품질 게이트와 실행 환경](CONTRIBUTING.md)
+
 ## 2026년 12월 5일, v0.4.0 Public Alpha 공개
 
 검증 커밋 `77006cb`와 병합 기준 `9c7f4a7`에서 확인한 자료로 제품 `2d0d301`을 태그했다. GitHub 사전 릴리스에서 첨부 16개를 다시 받아 게시 전 파일과 바이트 단위로 비교했다. macOS에서 신규 설치와 v0.3.3 업데이트를 실행했다. RC1의 합성 포트폴리오와 PDF 및 DOCX 8개, 기존 클라이언트의 권한과 철회 상태도 유지됐다. [공개 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0), [다운로드와 설치 증빙](verification/copilot-040/public-release/README.md)

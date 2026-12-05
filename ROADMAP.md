@@ -4,6 +4,10 @@ v0.4.0 Public Alpha의 지원 범위는 공식 상세 공고와 확인한 포트
 
 v0.4.0rc1에서 포트폴리오 등록 후 공고별 지원 준비를 단일 요청으로 연결했다. 실제 지원자의 시간과 수정량, 운영 채용 사이트의 호환 범위, 독립 자격 판정은 별도로 측정한다. [출시 후보의 범위](docs/RELEASE-0.4.0rc1.md)
 
+## 공개 v0.4.0 이후의 자격 기록 개발
+
+로컬 자격 이력, 공고별 학과 추천과 제출 준비를 기존 자격 판정 및 Copilot과 연결한다. 실제 장학 공고에서 조건부 가능의 정확도를 측정하려면 해당 조건의 단계, 예외와 증빙을 팀원의 별도 계약으로 확정해야 한다. [개발판 사용 범위](docs/QUALIFICATION-READINESS.md), [기존 개발 공고와 평가 계약](verification/persistent-eligibility/README.md)
+
 ## v0.4.0 Application Copilot
 
 지원서를 준비할 때 공식 공고의 조건과 사용자가 증빙한 사실을 먼저 대조한다. 자격을 확정할 수 있어야 제출 준비 완료로 넘어간다. 장학금의 다음 검증은 원문 목록의 복원, 요건별 인용, 프로필의 누락, 최종 판정 순으로 오차를 나눠 측정한다. 현재 실제 장학 개발셋에는 정답이 적격인 쌍이 없다. 적격 회수율을 평가하려면 필요한 사실에 동의한 가상 프로필의 별도 정답이 필요하다. [실제 공고의 기준 실행](verification/copilot-040/real-eligibility/baseline.json), [공고별 구조 대조](verification/copilot-040/real-eligibility/outline.md)
