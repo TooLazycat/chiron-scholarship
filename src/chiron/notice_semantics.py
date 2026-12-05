@@ -3,10 +3,10 @@
 import json
 import re
 import unicodedata
-from datetime import date
+from datetime import date, datetime
 
 from .condition_text import explicit_condition
-from .core import EvidenceStatus, digest
+from .core import KST, EvidenceStatus, digest, iso
 from .eligibility import validate_rule
 from .region_scope import source_region_label
 
@@ -445,6 +445,30 @@ def structured_evidence(field: dict, *, verified: bool = False) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def review_application_dates(fields: dict) -> dict:
+    """접수 종료가 시작보다 앞서면 원래 인용을 보존하고 두 날짜의 사용을 유보한다."""
+    start = fields.get("starts_at", {})
+    end = fields.get("deadline_at", {})
+    if not all(f.get("status") == EvidenceStatus.VERIFIED for f in (start, end)):
+        return fields
+    bounds = []
+    both_timed = start.get("precision") == end.get("precision") == "datetime"
+    for field in (start, end):
+        precision = field.get("precision")
+        value = iso(field.get("value"), precision)
+        if not value or precision not in {"date", "datetime"}:
+            return fields
+        if precision == "date":
+            bounds.append(date.fromisoformat(value))
+        else:
+            stamp = datetime.fromisoformat(value)
+            bounds.append(stamp if both_timed else stamp.astimezone(KST).date())
+    if bounds[0] <= bounds[1]:
+        return fields
+    conflict = {"status": EvidenceStatus.CONFLICT, "review_reason": "application_end_before_start"}
+    return fields | {"starts_at": start | conflict, "deadline_at": end | conflict}
+
+
 def application_tracks(evidence: dict) -> list[dict]:
     tracks = {}
     for name, field in evidence.items():
@@ -463,4 +487,6 @@ def application_tracks(evidence: dict) -> list[dict]:
             continue
         verified_field = field | {"value": data["value"], "precision": data.get("precision")}
         tracks.setdefault(label, {"label": label, "fields": {}})["fields"][kind] = verified_field
+    for track in tracks.values():
+        track["fields"] = review_application_dates(track["fields"])
     return list(tracks.values())

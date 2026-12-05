@@ -1858,6 +1858,23 @@ def _review_cues(lines, url, sha):
     return result
 
 
+_ENROLLMENT_DOCUMENT = re.compile(r"(?:재학|성적)\s*증명서(?:\s*(?:원본|사본))?(?:\s*[1-9]\s*부)?")
+
+
+def _administrative_document(line, value, evidence, url, sha):
+    """재학을 필수로 밝힌 공고에서 조건 없는 학적 서류 한 줄을 확인한다."""
+    return (
+        _ENROLLMENT_DOCUMENT.fullmatch(value) is not None
+        and evidence is not None
+        and evidence.status == STATUS.VERIFIED
+        and evidence.url == url
+        and evidence.content_sha256 == sha
+        and evidence.locator == line.locator
+        and evidence.quote == line.text
+        and evidence.value == value
+    )
+
+
 def _attest_requirements(record, lines, url, sha):
     """Match the publisher's closed-list statement to the source clause(s), then to the tree."""
     if not record.official_url or canonical_url(record.official_url) != canonical_url(url):
@@ -1885,6 +1902,14 @@ def _attest_requirements(record, lines, url, sha):
             continue
         if role == "requirements_declaration" and requirements and declaration is None:
             declaration = (line, int(value))
+        elif (
+            role == "documents"
+            and declaration is not None
+            and condition_rule(requirements.get("eligibility", ""))
+            == {"kind": "enrollment", "value": "enrolled"}
+            and _administrative_document(line, value, fields.get("documents"), url, sha)
+        ):
+            continue
         elif role in {"eligibility", "required_conditions"} and value and declaration is None:
             if role in requirements:
                 return record

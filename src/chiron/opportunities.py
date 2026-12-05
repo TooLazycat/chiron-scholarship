@@ -29,7 +29,7 @@ from .hybrid_extraction import (
     review_for_storage,
 )
 from .infrastructure import Database
-from .notice_semantics import application_tracks, structured_evidence
+from .notice_semantics import application_tracks, review_application_dates, structured_evidence
 from .proposal_scope import REVISION_WITNESS, WITNESS, WITNESS_FOR_METHOD
 from .section_requirements import METHOD as SECTION_METHOD
 
@@ -716,6 +716,7 @@ class OpportunityStore:
         check_decision_sources(
             fields, main.title, official_url or (main.url if records[0][3] else None)
         )
+        fields = review_application_dates(fields)
         modes = sorted({item[1]["mode"] for item in records})
         # A stored field keeps its own evidence timestamp even after a later failed scan.
         latest_by_source = {
