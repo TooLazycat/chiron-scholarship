@@ -32,6 +32,8 @@ py -3 -m venv .venv
 
 GitHub에서 첨부 16개를 다시 받아 대조했다. 배포 전 보존한 제품 파일 13개의 해시와 설치 ZIP 내부 파일 195개의 무결성을 확인했다. macOS arm64에서 다운로드본으로 합성 포트폴리오의 PDF와 DOCX 8개를 새로 만들고 작업을 재개했다. v0.3.3 계정은 개인 DB 스키마 3에서 7로 이관하고 권한을 대조했다. RC1 계정에서 데이터베이스 17개 표와 기존 산출물 8개를 따로 대조했다. [첨부별 해시](../verification/copilot-040/public-release/github-download.json), [신규 설치 과업](../verification/copilot-040/public-release/fresh-installed-application.json), [v0.3.3 업데이트](../verification/copilot-040/public-release/upgrade-from-v033.json), [RC1 자료 보존](../verification/copilot-040/public-release/upgrade-from-rc1.json)
 
+공개 wheel을 Windows, Ubuntu, macOS의 GitHub 실행기에서 각각 설치했다. 세 환경 모두 v0.3.3의 기존 권한 검사 8개와 합성 지원 과업 두 건을 통과했다. 과업별로 지원자에게 제출을 남겼으며 자동 제출 이벤트는 0건이었다. [운영체제별 다운로드본 검증](../verification/copilot-040/public-release/ci-native.json)
+
 ## 검토할 항목
 
 공고를 읽지 못하거나 필수 조건의 원문 또는 첨부가 부족할 때는 해당 조건이 미확인으로 남는다. 채용 요건과 사용자의 사실, 개인과 팀의 기여를 직접 대조한다. 문학적으로 다듬은 문장은 의미 보존을 자동 확인하기 어려울 수 있다. 사용자는 검토 화면에서 문서와 윤문 제안을 확인한 뒤 반영 여부를 정한다.

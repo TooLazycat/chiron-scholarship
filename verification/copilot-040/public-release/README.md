@@ -25,4 +25,8 @@ macOS arm64, Python 3.14.7에서 합성 계정과 새 데이터 디렉터리로 
 | RC1 업데이트 | 기존 17개 테이블의 31개 행, 포트폴리오 원본 1개, 확인한 사실 5개, 서류 8개와 자격 파일 6개를 비교했다. [RC1 보존 결과](upgrade-from-rc1.json) |
 | 일반 경로 | 게시 상태를 반영한 main의 설치 도구가 태그를 생략해도 v0.4.0을 선택한다. 고정된 기존 키트의 다운로드 도구에는 `--tag v0.4.0`을 지정한다. 기존 설치의 `update`는 이전 원본을 재사용하므로 새 ZIP을 `--source`로 지정한다. [기본 선택과 이전 키트 실측](default-channel.json), [업데이트 명령](../../../docs/UPDATE-AND-UNINSTALL.md) |
 
+## 공개 wheel의 운영체제별 검사
+
+GitHub의 Windows 2025, Ubuntu 22.04, macOS 15 실행기에서 같은 공개 wheel의 SHA-256을 검증한 뒤 설치했다. 세 환경 각각 v0.3.3의 합성 데이터와 권한 8개를 대조하고, 합성 지원 과업 2건에서 서류 16개와 양식 입력값 10개를 검사했다. 최종 제출 이벤트는 모두 0건이었다. [세 환경의 수치와 실행 로그](ci-native.json), [GitHub Actions](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47476271740), [문서와 검증 기록을 통합한 PR](https://github.com/jhchoi0309/Project-CHIRON/pull/26)
+
 기존 GitHub 릴리스 세 개의 릴리스 ID와 첨부 30개 ID, 크기, 지문을 게시 전후로 대조했다. 공개 범위는 기업별 지원 서류 생성과 로컬 최종 검토까지다. 실제 채용 사이트 입력, 사용자가 절약한 시간, 독립 평가의 적격 재현율은 미측정이다. [지원 범위와 알려진 한계](../../../docs/RELEASE-0.4.0.md)

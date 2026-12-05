@@ -1,0 +1,86 @@
+{
+  "head_commit": "8899061507f08938f177a624758d0ab8f73dd63a",
+  "run_id": 47476271740,
+  "attempt": 1,
+  "wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+  "platforms": {
+    "windows-2025": {
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47476271740/job/145536369735",
+      "wheel_digest_matches": true,
+      "verified_installed_version": "0.4.0",
+      "migration_schema_versions": [
+        3,
+        7
+      ],
+      "preserved_private_tables": 10,
+      "preserved_private_rows": 5,
+      "preserved_public_opportunities": 1,
+      "preserved_credential_files": 3,
+      "legacy_grant_checks_passed": 8,
+      "backup_and_new_grant_revocation_passed": true,
+      "owner_only_documents": 8,
+      "form_step_unittest_suite_sizes": [
+        18,
+        14,
+        2
+      ],
+      "quality_checks_passed": 15,
+      "synthetic_applications": 2,
+      "generated_synthetic_documents": 16,
+      "verified_synthetic_form_fields": 10,
+      "synthetic_submit_events": 0
+    },
+    "macos-15": {
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47476271740/job/145536369944",
+      "wheel_digest_matches": true,
+      "verified_installed_version": "0.4.0",
+      "migration_schema_versions": [
+        3,
+        7
+      ],
+      "preserved_private_tables": 10,
+      "preserved_private_rows": 5,
+      "preserved_public_opportunities": 1,
+      "preserved_credential_files": 3,
+      "legacy_grant_checks_passed": 8,
+      "backup_and_new_grant_revocation_passed": true,
+      "owner_only_documents": 8,
+      "form_step_unittest_suite_sizes": [
+        18,
+        14,
+        2
+      ],
+      "quality_checks_passed": 15,
+      "synthetic_applications": 2,
+      "generated_synthetic_documents": 16,
+      "verified_synthetic_form_fields": 10,
+      "synthetic_submit_events": 0
+    },
+    "ubuntu-22.04": {
+      "job_url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47476271740/job/145536369970",
+      "wheel_digest_matches": true,
+      "verified_installed_version": "0.4.0",
+      "migration_schema_versions": [
+        3,
+        7
+      ],
+      "preserved_private_tables": 10,
+      "preserved_private_rows": 5,
+      "preserved_public_opportunities": 1,
+      "preserved_credential_files": 3,
+      "legacy_grant_checks_passed": 8,
+      "backup_and_new_grant_revocation_passed": true,
+      "owner_only_documents": 8,
+      "form_step_unittest_suite_sizes": [
+        18,
+        14,
+        2
+      ],
+      "quality_checks_passed": 15,
+      "synthetic_applications": 2,
+      "generated_synthetic_documents": 16,
+      "verified_synthetic_form_fields": 10,
+      "synthetic_submit_events": 0
+    }
+  }
+}

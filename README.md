@@ -57,10 +57,12 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 
 ## 개발과 검증
 
-MacBook Air M1에서 설치와 로컬 MCP 호출을 확인했습니다. 같은 입력과 저장된 모델 응답으로 비교한 개발 평가에서 적격 사례 12건 중 찾아낸 건수가 5건에서 10건으로 늘었습니다. 다른 개발 표본에서는 10건 중 6건을 찾았습니다. Windows와 Ubuntu 실기, 실제 AI 앱에서의 자연어 도구 선택, 팀원이 보관하는 장학금 20건의 독립 평가는 남아 있습니다. [현재 검증 상태](docs/CURRENT_STATE.md), [장비별 실행 방법](docs/DEVICE-VERIFICATION.md), [알려진 문제](KNOWN_ISSUES.md)
+v0.4.0은 macOS에서 GitHub 배포본으로 신규 설치와 업데이트를 확인했습니다. Work에서 공식 채용 공고 URL과 짧은 요청만으로 지원 서류 준비 도구를 선택했습니다. Windows, Ubuntu, macOS의 GitHub 실행기에서는 합성 채용 양식을 검증했습니다. 개인 Windows 및 Ubuntu 장비의 실제 AI 앱 조합, 실제 채용 사이트 입력과 사용자 시간 절감은 미검증입니다. [다운로드본 검증](verification/copilot-040/public-release/README.md), [Work의 자연어 요청](verification/copilot-040/final-client/README.md), [장비별 검증 범위](docs/DEVICE-VERIFICATION.md)
+
+v0.3.3 개발 평가에서는 같은 입력과 저장된 모델 응답을 사용했을 때 찾아낸 적격 사례가 5/12에서 10/12로 늘었고, 다른 개발 표본에서는 6/10이었습니다. v0.4.0 실제 장학 개발 공고의 정답에는 적격 사례가 없어 이 표본의 적격 재현율을 계산할 수 없습니다. 팀원이 보관하는 독립 평가 20건은 별도로 관리합니다. [평가 범위와 한계](BENCHMARK.md)
 
 ![공고 수집과 개인 메모리의 데이터 흐름](docs/architecture/system.svg)
 
-핵심 엔진은 수집, 원문 근거, 자격 평가, 개인 메모리와 지원 준비를 담당합니다. 로컬 stdio와 선택형 HTTP 어댑터가 같은 기능을 호출합니다. 설치, 복구와 제거는 운영 코드에서 분리했습니다. [구조와 모듈 그림](ARCHITECTURE.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md), [개발자 온보딩](ONBOARDING.md), [기여 안내](CONTRIBUTING.md), [로드맵](ROADMAP.md)
+핵심 엔진은 수집, 원문 근거, 자격 평가, 개인 메모리와 지원 준비를 담당합니다. 공개 공고 조회는 로컬 stdio와 선택형 HTTP에서 제공합니다. 지원 서류 준비와 윤문은 소유자가 승인한 로컬 stdio 클라이언트에서 실행합니다. 설치, 복구와 제거는 운영 코드에서 분리했습니다. [구조와 모듈 그림](ARCHITECTURE.md), [업데이트와 제거](docs/UPDATE-AND-UNINSTALL.md), [개발자 온보딩](ONBOARDING.md), [기여 안내](CONTRIBUTING.md), [로드맵](ROADMAP.md)
 
 외부 구성요소와 공고 자료에는 각 출처의 이용 조건이 적용됩니다. 저장소에는 프로젝트 전체에 대한 공개 소프트웨어 라이선스가 명시돼 있지 않습니다. [권리와 재배포 범위](THIRD_PARTY_LICENSES.md)
