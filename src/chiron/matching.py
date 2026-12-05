@@ -1,3 +1,4 @@
+import os
 from collections.abc import Iterable
 from datetime import UTC, date, datetime
 from heapq import nsmallest
@@ -90,7 +91,31 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
     result, checks = evaluate_rule(evaluated_rule, profile) if evaluated_rule else ("unknown", [])
     table_review = fields.get("attachment_table_review")
     detail_table_review = fields.get("detail_table_review")
-    if (
+    partial = None
+    if RELAX_INELIGIBLE != "off":
+        source = fields.get("required_rule", {})
+        if source.get("quote") and source.get("status") in {
+            EvidenceStatus.VERIFIED,
+            EvidenceStatus.PARTIAL,
+        }:
+            partial = structured_evidence(source)
+    partial_result = evaluate_rule(partial, profile)[0] if partial else "unknown"
+    relaxed_unmet = (
+        partial is not None
+        and partial_result == "unmet"
+        # 일부만 추출된 조건식은 최상위가 all(또는 단일 조건)일 때만 쓴다:
+        # 못 본 부분이 AND로 붙는 한 '불충족'은 뒤집히지 않는다.
+        and (source.get("status") == EvidenceStatus.VERIFIED or partial.get("operator", "all") == "all")
+        and not conflict
+        and not table_review
+        and not detail_table_review
+        and not fields.get("exception_conditions", {}).get("value")
+    )
+    if relaxed_unmet:
+        # 실험(TooLazycat fork): 원문 인용이 붙은 구조화 조건식이 그 자체로 '불충족'이면
+        # 같은 any 아래 미해석 대안은 evaluate_rule이 이미 unknown으로 처리하므로 확정한다.
+        verdict = "ineligible"
+    elif (
         conflict
         or table_review
         or detail_table_review
@@ -133,6 +158,31 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
     }
 
 
+# 실험 설정: off(기존), safe(구조·범위 불확실은 보류 유지), full(시뮬레이션 P2와 같음)
+RELAX_INELIGIBLE = os.environ.get("CHIRON_RELAX_INELIGIBLE", "off")
+_ALWAYS_HOLD = {
+    "EXCEPTION_UNRESOLVED",
+    "PROGRAM_SCOPE_UNCLEAR",
+    "CORRECTION_UNCONFIRMED",
+    "SOURCE_STALE",
+    "ATTACHMENT_UNVERIFIED",
+    "ATTACHMENT_SCOPE_UNRESOLVED",
+    "TABLE_SCOPE_UNRESOLVED",
+}
+_SAFE_HOLD = _ALWAYS_HOLD | {
+    "LIST_STRUCTURE_UNRESOLVED",
+    "RULE_SCOPE_UNCONFIRMED",
+    "SECTION_BOUNDARY_UNCONFIRMED",
+}
+
+
+def _downgrade_ineligible(coverage, reasons):
+    if RELAX_INELIGIBLE == "off":
+        return False
+    hold = _SAFE_HOLD if RELAX_INELIGIBLE == "safe" else _ALWAYS_HOLD
+    return bool(reasons & hold)
+
+
 def _decision(opportunity, profile, coverage):
     fields = opportunity["evidence"]
     complete = coverage["complete"]
@@ -161,7 +211,9 @@ def _decision(opportunity, profile, coverage):
     reasons = set(coverage["reasons"])
     if "EVIDENCE_CONFLICT" in reasons:
         verdict.update(status="needs_review", decision="CONFLICTING_EVIDENCE")
-    elif verdict["decision"] == "INELIGIBLE" and (
+    elif verdict["decision"] == "INELIGIBLE" and _downgrade_ineligible(coverage, reasons):
+        verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
+    elif RELAX_INELIGIBLE == "off" and verdict["decision"] == "INELIGIBLE" and (
         # An unresolved list item can itself qualify an apparently mandatory clause.
         # With a closed AND, missing numeric context in a separate, known predicate
         # cannot reverse a verified failure of another mandatory predicate.
