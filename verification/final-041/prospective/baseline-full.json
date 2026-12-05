@@ -1,0 +1,175 @@
+{
+  "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "input_mode": "full_article_text",
+  "baseline": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "sources_sha256": "321185bb296aeebe8ad37aeedd3f85690176088294ccdc60e89b24cc6311fe8a",
+  "protocol_sha256": "dac84c648b091a4f10647d9fe0b20929e3a2f38e74928bab1af8f1d589bb303c",
+  "scorer_sha256": "c41bc1dc76f8cbdcad1c7256870f0bd64f2c02f4f38e520e6951975c0b004095",
+  "summary": {
+    "exact_window": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "by_reference": {
+      "open": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "upcoming": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "expired": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "rolling": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "ambiguous": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      }
+    },
+    "corrected_notices": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "false_closure_among_all": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "false_closure_among_verified_nonclosed": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "false_closure_among_open": {
+      "n": 0,
+      "d": 1,
+      "rate": 0.0
+    },
+    "false_open_among_definitely_unavailable": {
+      "n": 0,
+      "d": 1,
+      "rate": 0.0
+    },
+    "unsupported_closed_among_uncertain": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "unsupported_open_among_uncertain": {
+      "n": 0,
+      "d": 0,
+      "rate": null
+    },
+    "abstention_among_all": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "abstention_among_determinate": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "intake_failure": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "prospective-kamco",
+      "reference": "open",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "82238053dba0af93f73db22f8d8280d3",
+      "input_sha256": "6a4df8a2aa9f2686151dd09caf8a587ca4c4208d43c1e8800c0422ec25aaddd0",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "upcoming",
+      "window": "published_window",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-27",
+          "locator": "//table[@id=\"apmViewTbl\"]//th[normalize-space()=\"등록일\"]/following-sibling::td[1]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": "2026-11-27",
+          "locator": "text line 6",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "6a4df8a2aa9f2686151dd09caf8a587ca4c4208d43c1e8800c0422ec25aaddd0"
+        },
+        "deadline_at": {
+          "value": "2026-12-11",
+          "locator": "text line 6",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "6a4df8a2aa9f2686151dd09caf8a587ca4c4208d43c1e8800c0422ec25aaddd0"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "prospective-busan",
+      "reference": "upcoming",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "e6506858d0a1ee1e2fba2082f8e59ec3",
+      "input_sha256": "942b7b4d57aed511a7ba05e92af730d6f9665700c5d21bec1a1dd52f0a028c5c",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "not_open_yet",
+      "window": "not_open_yet",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-30",
+          "locator": "//table[@id=\"apmViewTbl\"]//th[normalize-space()=\"등록일\"]/following-sibling::td[1]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": "2026-12-08",
+          "locator": "text line 6",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "942b7b4d57aed511a7ba05e92af730d6f9665700c5d21bec1a1dd52f0a028c5c"
+        },
+        "deadline_at": {
+          "value": "2026-12-10",
+          "locator": "text line 6",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "942b7b4d57aed511a7ba05e92af730d6f9665700c5d21bec1a1dd52f0a028c5c"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    }
+  ]
+}

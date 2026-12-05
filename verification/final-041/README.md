@@ -15,6 +15,14 @@
 | 직무교육, 장학 수령, 학과 추천을 재사용하고 철회와 정정을 반영하나? | [프로필 및 지원 준비 시험](profile/README.md) |
 | 어떤 파일을 설치하고 어떻게 복원하나? | [후보 안내](../../docs/RELEASE-0.4.1rc1.md), [설치 및 복원 기록](package/README.md) |
 
+## 이전 복구 이력과 동결 후 평가
+
+제품 `6955a42`를 고정한 뒤 사전등록한 나라일터 공고 2건이 이전 복구 커밋 `491e5d5`에 남아 있었다. 당시 기준과 후보에서 전체 본문과 발췌의 상태 일치는 각각 2/2였고, 접수 중 또는 예정인 공고의 오마감은 0/2였다. 두 공고의 게시 양식은 같다. 이 결과는 해당 제품에 귀속되며, 앞의 새 공고 9건과는 별도 표본이다. [동결 후 두 공고](prospective/README.md)
+
+두 계열의 공통 조상은 `cfaaf6d`다. 최종 패키지 원본 `8d0470f`와 이전 원본 `6955a42`의 트리를 비교하면 현재 상태를 설명하는 문서 한 파일만 다르다. 설치 ZIP은 해당 소스 커밋을 담기 때문에 지문이 다르다. 최종 설치 시험은 `8d0470f`의 ZIP에 귀속된다. 이전 패키지와 의미 검증 실험의 영수증도 남겨 두었다. [이전 ZIP 지문](package/build-result.json), [이전 설치 및 복원](package/lifecycle-result.json), [이전 조건 결합 실험](semantic/comparison.json)
+
+영남대 연장 실패도 두 번의 관측으로 보존했다. 이전 시험은 9월 23일 15시 전체 본문, 후속 시험은 9월 24일 정오 발췌를 사용했다. 두 날짜 모두 12월에 확보한 정정본으로 재생한 시각이다. [전체 본문 재현기](generalization/check_correction_full.py), [당시 후보 결과](generalization/correction-candidate.json), [후속 재현기](generalization/check_correction.py)
+
 ## 후보 설치와 회귀
 
 같은 원본에서 두 번 만든 ZIP과 wheel이 각각 일치했다. Mac arm64에서 공개 도구 7개 호출과 재연결, v0.4.0에서의 업데이트, 개인 DB 스키마 7에서 9로의 이전, 호환되지 않는 롤백 거부와 백업 복원을 확인했다. 전체 회귀 845건 중 842건이 통과했고 Linux 전용 1건 및 Windows 전용 2건은 생략했다. 이 후보로 Windows, Linux 및 실제 AI 앱 화면을 통한 조작은 확인하지 못했다. [제품 커밋의 통합 검사](product-gate.json), [설치 ZIP과 휠 지문](package/identity.json), [설치 및 복원 결과](package/lifecycle.json)

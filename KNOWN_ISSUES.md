@@ -1,5 +1,9 @@
 # 남은 검증과 한계
 
+## v0.4.1rc1에서 남은 공고 판독 문제
+
+정정 공고 1건에서 연장 기한을 확인하지 못했다. 전체 본문에 서로 다른 신청 절차가 있거나 접수 기간이 첨부에만 있으면 접수 중인 기회도 유보할 수 있다. 실제 모델이 제안한 조건은 고정 응답 재생에서 0/5건을 채택했다. [새 공고의 실패 사례](verification/final-041/generalization/README.md), [조건별 의미 검증](verification/final-041/baseline/README.md)
+
 ## v0.4.1 후보에서 남은 근거
 
 동결 공고 10건 중 2건은 학생이 서류를 낼 월일과 시각만 남고 접수 연도를 확인할 게시일이 빠졌다. 인천대와 충남대의 공식 게시판에서 따로 찾은 게시일은 동결 점수에서 제외했다. 실제 공고의 조건부 정밀도와 재현율은 정답 담당자와 규약을 확정한 뒤 측정한다. [두 게시판 대조](verification/readiness-041/official-boards.md), [평가 규약 초안](verification/readiness-041/development/contract.md)
