@@ -69,9 +69,10 @@ def register(chiron, token, tool, read_only, local_write):
         | None = None,
         consent_fields: Annotated[list[str], Field(max_length=2)] | None = None,
     ) -> dict[str, Any]:
-        """직무교육 이수, 장학금 수혜, 자격증 등 사용자가 확인한 사실을 로컬에 기록합니다.
+        """직무교육, 장학금, 자격증 등 사용자가 확인한 이력을 기록합니다. 직무교육 등록에는 과정명만 물으면 됩니다.
         첫 등록은 expected_version=0, 수정과 철회는 조회한 버전을 사용합니다. 사용자가 말한 값만 기록하세요.
-        training은 name에 과정명, details에 provider, completion_date(YYYY-MM-DD), hours, certificate를 넣습니다.
+        training은 name에 과정명을 사용합니다. 교육기관, 이수일, 시간, 수료증은 사용자가 제공한 경우에만
+        details의 provider, completion_date(YYYY-MM-DD), hours, certificate에 기록합니다.
         scholarship은 name에 장학금명, details에 term(YYYY-1 또는 YYYY-2), award_status, 확인된 category,
         amount, restrictions를 넣습니다. 신청, 선발, 실제 수령을 구분합니다. 빈 이력을 미수혜로 처리하지 마세요.
         민감한 선언은 해당 사실에 별도 동의를 받은 소유자만 처리합니다."""
@@ -143,14 +144,22 @@ def register(chiron, token, tool, read_only, local_write):
             Field(min_length=2, max_length=5),
         ]
         | None = None,
+        published_window_only: Annotated[bool, Field(strict=True)] = False,
     ) -> dict[str, Any]:
         """현재 자격과 준비할 조건을 기준으로 공고를 찾습니다. 장학금은 category=scholarship,
-        지금 지원 가능한 공고는 ELIGIBLE, 구체적인 남은 조건이 있는 공고는 CONDITIONAL을 사용하세요.
+        지금 접수 가능한 공고는 group=ELIGIBLE, published_window_only=true를 함께 사용하세요.
+        구체적인 남은 자격 조건이 있는 공고는 group=CONDITIONAL을 사용하세요.
         각 공고의 접수 가능 여부와 날짜를 따로 확인하고, 추천 순위나 조건부 가능을 수혜 확정으로 설명하지 마세요.
         사용자가 지원금 조합 비교를 요청한 경우에만 compare_funding_ids에 직접 비교할 공고 ID 2~5개를 지정하세요.
         portfolios에 동시 신청, 선정 시 중복 수혜, 시간 충돌과 기존 수혜 조건의 재확인 여부가 표시됩니다."""
         result = recommend_by_readiness(
-            chiron, token, category=category, query=query, group=group, limit=limit
+            chiron,
+            token,
+            category=category,
+            query=query,
+            group=group,
+            limit=limit,
+            published_window_only=published_window_only,
         )
         if compare_funding_ids is not None:
             comparison = chiron.scholarships(

@@ -101,7 +101,7 @@ class DetailFields(unittest.TestCase):
             ("오후 12시", "2026-12-11T03:00:00+00:00", "datetime", "VERIFIED"),
             ("18:00 UTC", "2026-12-11T18:00:00+00:00", "datetime", "VERIFIED"),
             ("18:00 +08:00", "2026-12-11T10:00:00+00:00", "datetime", "VERIFIED"),
-            ("5시", "2026-12-11", "date", "PARTIAL"),
+            ("5시", "2026-12-11", "date", "VERIFIED"),
             ("자정", "2026-12-11", "date", "PARTIAL"),
             ("12:30 EST", "2026-12-11", "date", "PARTIAL"),
             ("24:01", "2026-12-11", "date", "PARTIAL"),

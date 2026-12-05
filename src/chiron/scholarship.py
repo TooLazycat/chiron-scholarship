@@ -15,13 +15,29 @@ from .matching import deadline_state, eligibility
 
 def application_window(opportunity, clock):
     fields = opportunity["evidence"]
+    clock = clock or datetime.now(UTC)
     availability = deadline_state(opportunity, clock)
     if availability in {"closed", "expired", "not_open_yet"}:
         return availability
     if availability in {"capacity_unconfirmed", "rolling_unconfirmed", "deadline_time_unknown"}:
         return availability
     start = fields.get("starts_at", {})
-    if availability != "upcoming" or start.get("status") != EvidenceStatus.VERIFIED:
+    if (
+        availability != "upcoming"
+        or start.get("status") != EvidenceStatus.VERIFIED
+        or not start.get("value")
+    ):
+        return "not_confirmed"
+    # 시작일만 공개된 당일에는 현재 시각에 접수가 열렸다고 단정할 수 없다.
+    if (
+        start.get("precision") == "date"
+        and start.get("value") == clock.astimezone(KST).date().isoformat()
+    ):
+        return "not_confirmed"
+    if any(
+        fields.get(key, {}).get("status") == EvidenceStatus.CONFLICT
+        for key in ("opportunity_status", "deadline_mode")
+    ):
         return "not_confirmed"
     return "published_window"
 

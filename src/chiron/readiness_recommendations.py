@@ -6,7 +6,7 @@ from .matching import MATCH_FIELDS, preference_matcher, relevance_score
 from .qualification_access import principal
 from .qualification_service import assessment_clock, readiness_in_transaction
 from .readiness import LABELS
-from .scheduler import schedule
+from .scholarship import application_window
 
 
 def _order(row):
@@ -19,6 +19,7 @@ def _order(row):
         else None
     )
     return (
+        row["application_window"] != "published_window",
         row["availability"] not in {"upcoming", "deadline_time_unknown"},
         -row["relevance_score"],
         row["open_mandatory_actions"],
@@ -38,16 +39,20 @@ def recommend_by_readiness(
     include_sensitive=False,
     limit=20,
     group=None,
+    published_window_only=False,
 ):
     if type(limit) is not int or not 1 <= limit <= 100:
         raise ValueError("상태별 표시 개수는 1~100 사이로 지정하세요.")
     if group is not None and group not in LABELS:
         raise ValueError("지원 준비 상태를 확인하세요.")
+    if type(published_window_only) is not bool:
+        raise ValueError("공식 접수 기간 필터는 참 또는 거짓으로 지정하세요.")
     category = cleaned(category or "", 100, required=False)
     query = hangul_spacing_key(cleaned(query or "", 200, required=False))
     clock = assessment_clock(as_of)
     groups = {key: [] for key in LABELS if group is None or key == group}
     totals = dict.fromkeys(groups, 0)
+    window_counts = {}
     scanned = closed = 0
     memory = chiron.memory
     with memory.db.transaction() as conn:
@@ -70,9 +75,12 @@ def recommend_by_readiness(
                 if query and query not in hangul_spacing_key(item["title"]):
                     continue
                 scanned += 1
-                plan = schedule(item, None, clock=clock)
-                if plan["deadline_status"] in {"closed", "expired"}:
+                window = application_window(item, clock)
+                window_counts[window] = window_counts.get(window, 0) + 1
+                if window in {"closed", "expired"}:
                     closed += 1
+                    continue
+                if published_window_only and window != "published_window":
                     continue
                 result = readiness_in_transaction(
                     memory,
@@ -111,7 +119,8 @@ def recommend_by_readiness(
                     "data_origin": result["data_origin"],
                     "status": status,
                     "label": result["label"],
-                    "availability": plan["deadline_status"],
+                    "availability": result["availability"],
+                    "application_window": window,
                     "application_deadline": result["application_deadline"],
                     "open_mandatory_actions": len(tasks),
                     "actions": list(dict.fromkeys(r["action"] for r in tasks if r["action"])),
@@ -129,5 +138,7 @@ def recommend_by_readiness(
         "limit_per_group": limit,
         "scanned": scanned,
         "closed": closed,
+        "published_window_only": published_window_only,
+        "window_counts": window_counts,
         "stored_opportunities": stored,
     }
