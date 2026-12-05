@@ -2,11 +2,11 @@
 
 2026년 12월 2일 KST에 OpenAI, Anthropic, Google의 공식 설치 및 지원 문서를 대조했습니다. 우선 설치 관리자에서 CHIRON MCP 런타임을 설치하고 `chiron-core doctor --json --probe`로 응답을 확인하세요. 배포 ZIP의 `dist/plugins/` 아래에 같은 런처를 쓰는 클라이언트 패키지 6종과 설치 스킬 ZIP 1종이 있습니다. 일반 공개 플러그인에는 공고 검색과 근거 조회 권한을 부여합니다. 개인 기록을 공유하려면 [클라이언트 키를 각각 등록](LOCAL-MEMORY.md)합니다. [설치 관리자](INSTALLATION.md)
 
-0.4.0 후보의 개인 stdio 연결에서는 등록한 포트폴리오를 바탕으로 공식 공고 URL 한 건에서 시작할 수 있다. 설치한 문서별 편집 지침을 사용하려면 지원 준비 권한에 더해 윤문을 허용하고 공유 범위를 지정한다. [포트폴리오 등록부터 로컬 검토까지](OWNER-APPLICATION-PILOT.md)
+v0.4.0 공개판의 개인 stdio 연결에서는 등록한 포트폴리오를 바탕으로 공식 공고 URL 한 건에서 시작할 수 있다. 설치한 문서별 편집 지침을 사용하려면 지원 준비 권한에 더해 윤문을 허용하고 공유 범위를 지정한다. [포트폴리오 등록부터 로컬 검토까지](OWNER-APPLICATION-PILOT.md)
 
 ## 공개 알파에서 연결할 위치
 
-| 사용할 앱 | v0.3.3 연결 경로 |
+| 사용할 앱 | 로컬 연결 경로 |
 |---|---|
 | Codex, ChatGPT 데스크톱의 로컬 실행 환경 | Codex 사용자 MCP 등록 또는 저장소 마켓플레이스. ChatGPT는 플러그인을 설치한 뒤 로컬 대화에서 선택한다. |
 | Claude Desktop, Claude Code | Desktop에는 MCPB를 설치한다. Code에는 Claude 플러그인 또는 stdio MCP를 등록한다. |

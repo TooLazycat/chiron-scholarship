@@ -1,8 +1,10 @@
 # 운영체제와 AI 클라이언트 검증
 
-## 개발판의 서류 및 브라우저 검사
+## v0.4.0의 서류 및 브라우저 검사
 
-운영체제별로 빈 개인 DB와 v0.3.3 합성 계정에서 시작한다. PDF와 DOCX의 한국어 문장을 다시 읽고 네트워크를 끈 브라우저에서 같은 값을 확인한다. 브라우저가 기동하지 못하면 서류 생성 성공과 입력 시험 실패를 구분한다. 실사이트 쓰기, 사업자 샌드박스, 모의 양식의 결과는 각각 별도 범위다. [실행과 결과](../verification/copilot-040/README.md), [공식 ATS 자료](ATS-COMPATIBILITY.md)
+공개 후 macOS arm64 CPython 3.14.7에서 새 합성 계정과 v0.3.3 계정으로 검증했다. 생성한 PDF·DOCX 8개와 재개 결과를 확인했고, 기존 DB를 이관한 뒤 읽기·쓰기·철회 상태를 대조했다. [다운로드본 신규 설치](../verification/copilot-040/public-release/fresh-installed-application.json), [v0.3.3 업데이트](../verification/copilot-040/public-release/upgrade-from-v033.json)
+
+출시 전에는 운영체제별로 빈 개인 DB와 v0.3.3 합성 계정에서 시작한다. PDF와 DOCX의 한국어 문장을 다시 읽고 네트워크를 끈 브라우저에서 같은 값을 확인한다. 브라우저가 기동하지 못하면 서류 생성 성공과 입력 시험 실패를 구분한다. 실사이트 쓰기, 사업자 샌드박스, 모의 양식의 결과는 각각 별도 범위다. [실행과 결과](../verification/copilot-040/README.md), [공식 ATS 자료](ATS-COMPATIBILITY.md)
 
 ## v0.3.3 공개 알파
 

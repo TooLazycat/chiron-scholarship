@@ -1,0 +1,32 @@
+{
+  "version": "0.4.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "input": "synthetic_local_notice_and_portfolio",
+  "confirmed_facts": 13,
+  "application_state": "VERIFICATION_REQUIRED",
+  "eligibility": "NEEDS_VERIFICATION",
+  "verified_docx_and_pdf": 8,
+  "resume_matches": true,
+  "checked_owner_only_paths": 11,
+  "product_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "installer_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+  "wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+  "repeat_read_embedded_wheel": true,
+  "pip_check": true,
+  "observed_utc": "2026-12-05T03:53:55.611904+00:00",
+  "github_download": {
+    "release_id": 469998796,
+    "tag": "v0.4.0",
+    "assets_used": {
+      "project-chiron-v0.4.0.zip": {
+        "asset_id": 835144284,
+        "sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+      },
+      "project_chiron-0.4.0-py3-none-any.whl": {
+        "asset_id": 835144301,
+        "sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05"
+      }
+    }
+  }
+}

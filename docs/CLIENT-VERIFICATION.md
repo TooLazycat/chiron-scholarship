@@ -2,6 +2,10 @@
 
 MacBook Air M1, Ryzen 데스크톱의 Windows 11, MSI PS63 안의 Ubuntu에서 각각 세 CLI를 시험한다. MSI의 네이티브 Windows에서도 같은 절차로 별도 신규 설치 결과를 남길 수 있다. 두 Windows 기기는 호환성 표에서 Windows 한 칸에 기기별 시도로 표시된다. WSL, Windows Server, CI, Claude 또는 Gemini의 데스크톱 앱은 해당 실기 수에 포함되지 않는다.
 
+## v0.4.0 공식 공고로 지원 서류 준비
+
+승인한 Work 클라이언트가 짧은 공식 URL 요청에서 `prepare_application_packet`을 골랐다. macOS에서 직접 조회는 접근 정책 확인 단계에서 중단됐다. 같은 원문을 재생한 시험에서는 회사와 직무가 생성한 파일 8개에 모두 들어갔다. 실제 사이트의 입력과 첨부는 수행하지 않았다. [공고·환경별 결과](../verification/copilot-040/final-client/README.md)
+
 ## v0.3.1 실측
 
 2026년 12월 2일 MacBook Air M1에서 제품 `13a8d81`을 격리해 검증했다. Codex CLI 0.171.0이 공개 도구 7개를 모두 호출했고 내부 QA 공고 218개의 ID와 URL이 일치했다. Claude Code와 Gemini CLI는 이 기기의 실행 경로에서 찾지 못했다. Windows와 Ubuntu에서 받은 이번 버전의 실행 기록은 없다. 세 운영체제와 세 CLI 조합 중 **L3는 1/9, L4는 0/9**다. [Codex 원본](../verification/v031/codex.json) · [기기별 결과](../verification/v031/matrix.json)

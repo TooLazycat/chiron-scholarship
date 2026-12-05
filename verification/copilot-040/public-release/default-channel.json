@@ -1,0 +1,90 @@
+{
+  "observed_at": "2026-12-05T03:56:31.784658+00:00",
+  "platform": "Darwin arm64",
+  "python": "3.14.7",
+  "repository": "https://github.com/jhchoi0309/Project-CHIRON",
+  "selector": "main publication change, pyproject.toml [tool.chiron].published-tag",
+  "selector_pyproject_sha256": "e526b54957d5263a0fb5a3efb02521e7c556098a84a6f4b672cdb9e71f3e1627",
+  "fetch_command": "python scripts/fetch_release.py --output-dir <empty-dir>",
+  "download": {
+    "git_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+    "verified_files": 195,
+    "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+    "distribution": "public-synthetic",
+    "tag": "v0.4.0",
+    "prerelease": true,
+    "archive": "project-chiron-v0.4.0.zip",
+    "status": "verified",
+    "bytes": 9893400
+  },
+  "verified_again_with_approved_sha256": {
+    "tag": "v0.4.0",
+    "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+    "cache_reverified": true
+  },
+  "fresh_install": {
+    "source": "default (verified ZIP extracted into a fresh directory)",
+    "command": "python -B scripts/install.py install --prefix <fresh-runtime> --data-dir <fresh-data> --yes",
+    "doctor_ok": true,
+    "version": "0.4.0",
+    "profile": "mcp",
+    "offline": true,
+    "wheel": "project_chiron-0.4.0-py3-none-any.whl",
+    "wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+    "public_mcp_probe": true
+  },
+  "upgrade": {
+    "source": "archive path returned by the default fetch",
+    "command": "python -B scripts/install.py update --source <downloaded-zip> --sha256 <approved-zip-sha256> --prefix <existing-runtime> --data-dir <existing-data> --yes",
+    "from": {
+      "version": "0.3.3",
+      "profile": "mcp",
+      "offline": true,
+      "wheel": "project_chiron-0.3.3-py3-none-any.whl",
+      "wheel_sha256": "804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6",
+      "public_mcp_probe": true
+    },
+    "from_zip_sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+    "to": {
+      "version": "0.4.0",
+      "profile": "mcp",
+      "offline": true,
+      "wheel": "project_chiron-0.4.0-py3-none-any.whl",
+      "wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+      "public_mcp_probe": true
+    },
+    "prior_generation_recorded": true,
+    "data_directory_preserved": true,
+    "doctor_ok": true
+  },
+  "frozen_kits": {
+    "v0.3.3_explicit_tag_v0.4.0": {
+      "tag": "v0.4.0",
+      "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+      "cache_reverified": true
+    },
+    "v0.4.0_explicit_tag_v0.4.0": {
+      "tag": "v0.4.0",
+      "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+      "cache_reverified": true
+    },
+    "existing_install_update_without_source_dry_run": "previous v0.3.3 ZIP",
+    "existing_install_update_with_selected_zip_dry_run": "public v0.4.0 ZIP",
+    "implicit_fetch_reverified_cached_zip": {
+      "v0.3.3": {
+        "tag": "v0.3.3",
+        "git_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "zip_sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+        "verified_files": 169,
+        "status": "verified"
+      },
+      "v0.4.0": {
+        "tag": "v0.3.3",
+        "git_commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+        "zip_sha256": "db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+        "verified_files": 169,
+        "status": "verified"
+      }
+    }
+  }
+}

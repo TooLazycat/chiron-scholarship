@@ -1,18 +1,16 @@
 # PROJECT CHIRON
 
-**v0.3.3 Public Alpha | Local-first Career Intelligence**
+**v0.4.0 Public Alpha | Local-first Career Intelligence**
 
 PROJECT CHIRON(Autonomous Career Intelligence System)은 대학생과 취업 준비생이 공고의 공식 근거를 확인하고 지원을 준비하는 개인용 AI 도구입니다. 승인한 AI 클라이언트에서 같은 로컬 커리어 메모리를 이어 쓸 수 있습니다. 첫 사용 사례는 장학금, 생활비 지원, 교내 근로의 자격 확인입니다.
 
-공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.3.3.md)
-
-v0.3.3은 장학금 자격 판정에서 정정된 조건을 반영하고, 게시판 수집 규칙을 복구한 뒤 마감 근거가 사라졌는지 다시 확인합니다. 지원서를 준비할 때에는 문항의 주제와 경험을 대조하고, 지원금 조합은 지급일과 참석 일정까지 고려합니다. 과거 개발 커밋은 [Git 번들](checkpoints/v0.3.3/README.md)로 복원할 수 있습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
+공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.4.0.md)
 
 ## 기업별 지원 서류 준비하기
 
 저장한 공식 공고로 지원을 시작하면 자격 판정에 사용한 공고 판본과 아직 확인해야 할 조건을 볼 수 있습니다. 지원자가 적어 둔 메모는 후속 확인을 위해 보관합니다. 근거가 부족한 조건이 남으면 서류를 작성해도 제출 준비 상태는 보류됩니다. [공고 판독과 자격 상태](docs/modules/eligibility-algorithm.md)
 
-공개 전인 `0.4.0` 후보에서는 공통 이력서와 증빙을 등록한 뒤 확인한 사실을 직무와 문항에 맞춰 고르는 흐름을 시험할 수 있습니다. 실제 사이트의 임시 저장이나 최종 제출은 합성 양식 시험과 구분합니다. [출시 후보와 검증 범위](docs/RELEASE-0.4.0.md), [내 포트폴리오로 시작하기](docs/OWNER-APPLICATION-PILOT.md), [개발판 사용 가이드](docs/APPLICATION-COPILOT.md), [ATS별 시험 권한](docs/ATS-COMPATIBILITY.md)
+공통 이력서와 증빙을 한 번 등록하고 사용할 사실을 확인한 뒤, 승인한 로컬 AI에 기업의 공식 상세 공고 URL과 “지원 서류 준비해 줘”를 보내세요. 공식 본문을 읽을 수 없으면 직접 확인한 공고문을 지정할 수 있습니다. 이력서, 자기소개서, 경험 및 직무기술서, 포트폴리오가 PDF와 DOCX로 만들어집니다. 로컬 검토 화면에서 회사명, 직무, 근거와 파일을 확인한 뒤 실제 채용 사이트 입력과 제출은 직접 진행합니다. 실제 사용자의 시간 절감과 독립 평가의 적격 재현율은 미측정입니다. [내 포트폴리오로 시작하기](docs/OWNER-APPLICATION-PILOT.md), [지원 준비 가이드](docs/APPLICATION-COPILOT.md), [양식 시험 범위](docs/ATS-COMPATIBILITY.md)
 
 ## 내 AI에 설치
 
@@ -24,11 +22,11 @@ https://github.com/jhchoi0309/Project-CHIRON
 이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘. 정상 작동 여부까지 확인해 줘.
 ```
 
-이미 설치한 경우에는 같은 링크와 함께 “CHIRON을 v0.3.3로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하세요. 배포 버전은 GitHub의 `v0.3.3` 태그로 지정합니다. GitHub에서 Public Alpha는 Pre-release로 표시합니다. [업데이트와 복구](docs/UPDATE-AND-UNINSTALL.md)
+이미 설치한 경우에는 같은 링크와 함께 “CHIRON을 v0.4.0으로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하세요. 배포 버전은 GitHub의 `v0.4.0` 태그로 지정합니다. GitHub에서 Public Alpha는 Pre-release로 표시합니다. [업데이트와 복구](docs/UPDATE-AND-UNINSTALL.md)
 
 **English:** “Install the CHIRON skill and MCP from this repository. Configure it for my current AI client and verify that it works.” [English installation](docs/installation/EN.md)
 
-에이전트는 설치할 버전과 현재 앱을 확인하고 그 앱에 필요한 설정을 보여 줍니다. 설치가 끝나면 한글로 장학 공고를 검색하고 같은 공고의 상세와 근거를 확인합니다. 앱에서 재시작이나 로컬 도구 사용 승인을 요청할 수 있습니다. 에이전트는 공식 GitHub Releases에서 해당 버전의 설치 ZIP을 받아 검증합니다. 오프라인에서는 별도로 받은 공개용 ZIP과 SHA-256으로 시작할 수 있습니다. 전체 공고 표본을 포함한 개발 검증 키트는 따로 관리합니다. [공식 다운로드](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3), [공개 알파 안내](docs/RELEASE-0.3.3.md), [설치 절차](docs/AGENT-INSTALL.md)
+에이전트는 설치할 버전과 현재 앱을 확인하고 그 앱에 필요한 설정을 보여 줍니다. 설치가 끝나면 한글로 장학 공고를 검색하고 같은 공고의 상세와 근거를 확인합니다. 앱에서 재시작이나 로컬 도구 사용 승인을 요청할 수 있습니다. 에이전트는 공식 GitHub Releases에서 해당 버전의 설치 ZIP을 받아 검증합니다. 오프라인에서는 별도로 받은 공개용 ZIP과 SHA-256으로 시작할 수 있습니다. 전체 공고 표본을 포함한 개발 검증 키트는 따로 관리합니다. [공식 다운로드](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0), [공개 알파 안내](docs/RELEASE-0.4.0.md), [설치 절차](docs/AGENT-INSTALL.md)
 
 | 사용 환경 | 연결 경로 |
 | --- | --- |
@@ -54,6 +52,8 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 ## 공모전용 Docker 이미지
 
 저장소 루트의 Dockerfile은 Be My Agent 심사용 v0.3.3 어댑터를 빌드합니다. 로컬 Core는 위의 공개 알파 설치 절차를 사용하세요. build.5와 build.6의 검수 및 실제 실행 범위는 [빌더 기록](docs/BUILDER.md)에서 확인할 수 있습니다.
+
+이전 공개판 v0.3.3은 장학금 자격 판정에서 정정된 조건을 반영하고, 게시판 수집 규칙을 복구한 뒤 마감 근거가 사라졌는지 다시 확인합니다. 지원서를 준비할 때에는 문항의 주제와 경험을 대조하고, 지원금 조합은 지급일과 참석 일정까지 고려합니다. 과거 개발 커밋은 [Git 번들](checkpoints/v0.3.3/README.md)로 복원할 수 있습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
 
 ## 개발과 검증
 

@@ -1,6 +1,6 @@
 # 내 포트폴리오와 기업 공고로 지원 준비하기
 
-Python 3.12 이상과 한글 글꼴을 준비하고 후보 배포본의 `application-documents`와 `mcp` 옵션을 설치한다. 기존 사용자는 설치 때 선택한 데이터 폴더를 그대로 쓴다. macOS 기본값은 `~/Library/Application Support/CHIRON`, Windows는 `%LOCALAPPDATA%\CHIRON`이다. 실제 포트폴리오, 증빙과 평가 기록은 본인만 열 수 있는 폴더에 둔다. [후보 설치 안내](RELEASE-0.4.0.md), [OS별 경로와 권한](LOCAL-MEMORY.md)
+Python 3.12 이상과 한글 글꼴을 준비하고 v0.4.0 배포본의 `application-documents`와 `mcp` 옵션을 설치한다. 기존 사용자는 설치 때 선택한 데이터 폴더를 그대로 쓴다. macOS 기본값은 `~/Library/Application Support/CHIRON`, Windows는 `%LOCALAPPDATA%\CHIRON`이다. 실제 포트폴리오, 증빙과 평가 기록은 본인만 열 수 있는 폴더에 둔다. [공개판 설치 안내](RELEASE-0.4.0.md), [OS별 경로와 권한](LOCAL-MEMORY.md)
 
 1. 로컬 소유자로 `copilot import`를 실행한다. 자료마다 원문과 버전을 확인하고, 사용할 사실을 `copilot review`로 승인한다. 여러 문서의 날짜나 성과가 다르면 원본부터 대조한다. [등록 및 사실 확인 예시](APPLICATION-COPILOT.md#1-자료를-등록하고-원문을-확인한다)
 2. 사용할 AI 클라이언트에 개인 로컬 stdio 연결과 `prepare` 권한을 부여한다. 기업의 공식 상세 주소에 “지원 서류 준비해 줘”를 덧붙여 보낸다. CLI에서도 `chiron-core --data-dir "$data" copilot prepare --source-url "$job_url"`로 같은 작업을 시작할 수 있다. 포트폴리오 원본을 대화에 첨부할 필요는 없다. [연결 권한](LOCAL-MEMORY.md#지원-준비-권한)

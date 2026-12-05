@@ -1,8 +1,10 @@
 # 업데이트, 복구와 제거
 
-## 개발판 지원 자료의 백업
+## 로컬 지원 자료의 백업
 
-`0.4.0rc1`과 `0.4.0` 후보의 개인 DB에는 가져온 증빙 원본과 검토 이력이 들어 있다. 사용자가 저장한 DOCX, PDF와 양식 검토용 HTML은 DB 외부에 있으므로 보관할 파일을 함께 백업한다. 실제 소유자의 자료를 검증용 새 설치 폴더로 옮길 필요는 없다. [저장 위치와 복구](APPLICATION-COPILOT.md)
+`0.4.0rc1`과 `0.4.0`의 개인 DB에는 가져온 증빙 원본과 검토 이력이 들어 있다. 사용자가 저장한 DOCX, PDF와 양식 검토용 HTML은 DB 외부에 있으므로 보관할 파일을 함께 백업한다. 실제 소유자의 자료를 검증용 새 설치 폴더로 옮길 필요는 없다. [저장 위치와 복구](APPLICATION-COPILOT.md)
+
+macOS의 합성 계정에서 v0.3.3 → v0.4.0 업데이트 후 기존 개인 기록, 읽기 전용 키와 철회한 키의 접근 결과를 확인했습니다. 포트폴리오와 출력 파일이 있는 RC1 계정도 별도로 업데이트했습니다. [v0.3.3 이관 결과](../verification/copilot-040/public-release/upgrade-from-v033.json), [RC1 자료 보존](../verification/copilot-040/public-release/upgrade-from-rc1.json)
 
 v0.3.3 개발 커밋 `0310085`의 Mac 설치 시험에서는 v0.3.1의 공개 공고, 합성 개인 기록과 승인한 초안을 보존했습니다. [업데이트 검증 기록](../verification/033/recovery/checkpoint-0310085/package.json)
 
@@ -12,10 +14,13 @@ v0.3.3 개발 커밋 `0310085`의 Mac 설치 시험에서는 v0.3.1의 공개 �
 
 저장소 링크와 함께 “CHIRON을 최신 검증 버전으로 업데이트해 줘. 기존 개인 데이터를 보존하고 정상 작동 여부까지 확인해 줘.”라고 요청하세요. 현재 설치의 버전, 설치할 때의 prefix와 데이터 경로부터 확인합니다. 설치된 릴리스가 이미 최신이면 상태와 연결을 검사합니다. 현재 설치가 게시된 후보보다 앞선다면 유지하고 비교한 버전을 알려드립니다.
 
-에이전트는 공식 GitHub Releases에서 게시된 정식판을 먼저 조회합니다. 제공되는 것이 사전 릴리스뿐이면 해당 표시, 버전과 검증 상태를 알려 줍니다. 릴리스의 태그를 새 폴더에 받아 그 버전의 `scripts/fetch_release.py`로 ZIP과 파일 지문, ZIP이 가리키는 Git 커밋을 확인합니다. 검증한 ZIP으로 같은 prefix에서 update를 미리 보고 실행한 뒤 doctor, 실제 공고 조회와 데이터 보존을 확인합니다. 개인 데이터 이관이 필요하면 기존 백업 및 소유자 승인 절차를 따릅니다. 기본 설치는 저장소 main을 주기적으로 내려받거나 설치된 사용자를 다른 후보로 강제 전환하지 않습니다. [공식 릴리스 목록](https://github.com/jhchoi0309/Project-CHIRON/releases)
+공개 알파 채널은 GitHub의 게시된 v0.4.0 사전 릴리스를 사용합니다. 최신 `main`에서 `python scripts/fetch_release.py --output-dir ./chiron-download`를 실행합니다. v0.4.0 제품 태그 또는 이전 체크아웃에서 실행할 때에는 `--tag v0.4.0`을 명시합니다. 검증 결과의 `prerelease`, 태그 커밋, ZIP 경로와 SHA-256을 확인하세요. [공식 배포 파일](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)
 
-“CHIRON을 v0.3.3로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하면 에이전트가 Public Alpha 태그를 선택합니다. v0.3.3의 신뢰한 소스에서 `python scripts/fetch_release.py --tag v0.3.3 --output-dir ./chiron-download`를 실행하고 출력의 `prerelease`와 ZIP 지문을 확인하세요. 이전 설치와 같은 prefix, 데이터 폴더와 클라이언트 범위를 사용합니다. [v0.3.3 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3)
+같은 설치 prefix, 데이터 폴더와 클라이언트 범위를 사용합니다. `update`에는 새 ZIP 경로를 지정해야 합니다. 소스를 생략하면 기존 설치에 기록된 소스를 사용합니다. 다음 예에서 ZIP의 경로와 기존 설치 옵션을 자신의 환경에 맞추세요. 먼저 `--yes`를 `--dry-run`으로 바꿔 경로와 버전을 확인합니다.
 
+```sh
+python scripts/install.py update --source ./chiron-download/project-chiron-v0.4.0.zip --sha256 48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4 --yes
+```
 
 설치에 사용한 `scripts/install.py`와 같은 `--prefix`를 사용하세요. Windows에서는 아래 `python`을 `py -3`으로 바꿀 수 있습니다. 새 릴리스는 팀에서 승인한 배포 경로나 기존 권한이 있는 Git 저장소에서 받습니다.
 
