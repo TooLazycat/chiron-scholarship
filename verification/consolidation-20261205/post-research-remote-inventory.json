@@ -1,0 +1,222 @@
+{
+  "schema": "chiron.final-remote-inventory/1",
+  "checked_at": "2026-12-05T20:18:43+0900",
+  "main": "18072ed640b133fd6e9046e005c45764bd0d8559",
+  "tree": "2d3acafc5b68c9b2b732324250a2f08d348c6870",
+  "parents": [
+    "f9024f41f2d3757095b15e35915ecac9878c7112",
+    "ab2197ccaf51f7dea4bd27de775e87974cba8415"
+  ],
+  "branches": [
+    {
+      "name": "bemyagent-v033-build6",
+      "head": "e6a48b227df16b93f5892abd42eb8cc33a271068",
+      "initial": "e6a48b227df16b93f5892abd42eb8cc33a271068",
+      "ahead": 0,
+      "behind": 82,
+      "merge_base": "e6a48b227df16b93f5892abd42eb8cc33a271068"
+    },
+    {
+      "name": "bemyagent-v033-linux-check",
+      "head": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "initial": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "ahead": 0,
+      "behind": 84,
+      "merge_base": "0b8b5e71dec33d455c80518f79b5730a54c5eba0"
+    },
+    {
+      "name": "bemyagent-v033",
+      "head": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "initial": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "ahead": 0,
+      "behind": 84,
+      "merge_base": "0b8b5e71dec33d455c80518f79b5730a54c5eba0"
+    },
+    {
+      "name": "bemyagent-v040-candidate",
+      "head": "1b3b231a60cdc230d47aac155d296153e819891f",
+      "initial": "1b3b231a60cdc230d47aac155d296153e819891f",
+      "ahead": 0,
+      "behind": 41,
+      "merge_base": "1b3b231a60cdc230d47aac155d296153e819891f"
+    },
+    {
+      "name": "deploy/be-my-agent-v0.3.3",
+      "head": "548d1d8714ce82f8a4a33366ee9398d7dd312b8c",
+      "initial": "548d1d8714ce82f8a4a33366ee9398d7dd312b8c",
+      "ahead": 0,
+      "behind": 90,
+      "merge_base": "548d1d8714ce82f8a4a33366ee9398d7dd312b8c"
+    },
+    {
+      "name": "develop/application-copilot-040",
+      "head": "30b1371c52dca39a6773e8e7c7378961da0f3ae8",
+      "initial": "30b1371c52dca39a6773e8e7c7378961da0f3ae8",
+      "ahead": 0,
+      "behind": 59,
+      "merge_base": "30b1371c52dca39a6773e8e7c7378961da0f3ae8"
+    },
+    {
+      "name": "develop/be-my-agent-v040",
+      "head": "c6d3681439c8ddf7b1762bd37b584729e991f133",
+      "initial": "c6d3681439c8ddf7b1762bd37b584729e991f133",
+      "ahead": 0,
+      "behind": 42,
+      "merge_base": "c6d3681439c8ddf7b1762bd37b584729e991f133"
+    },
+    {
+      "name": "develop/persistent-eligibility-profile",
+      "head": "a2a56dbdf054241dadaabe4a5c6e76b6b5af1402",
+      "initial": "a2a56dbdf054241dadaabe4a5c6e76b6b5af1402",
+      "ahead": 0,
+      "behind": 36,
+      "merge_base": "a2a56dbdf054241dadaabe4a5c6e76b6b5af1402"
+    },
+    {
+      "name": "develop/qualification-readiness-validation",
+      "head": "0e896a53d349bd1dcbc68b49e93d2b1ff63fea1b",
+      "initial": "0e896a53d349bd1dcbc68b49e93d2b1ff63fea1b",
+      "ahead": 0,
+      "behind": 32,
+      "merge_base": "0e896a53d349bd1dcbc68b49e93d2b1ff63fea1b"
+    },
+    {
+      "name": "develop/040-workflow-intelligence",
+      "head": "32b8057415db9c0d3b3cf25b1d9f4aee2cd8340c",
+      "initial": "32b8057415db9c0d3b3cf25b1d9f4aee2cd8340c",
+      "ahead": 0,
+      "behind": 53,
+      "merge_base": "32b8057415db9c0d3b3cf25b1d9f4aee2cd8340c"
+    },
+    {
+      "name": "docs/branch-state-20261202",
+      "head": "a4554b8c34a7a0c65fb652597346c057a6b2a74b",
+      "initial": "a4554b8c34a7a0c65fb652597346c057a6b2a74b",
+      "ahead": 0,
+      "behind": 93,
+      "merge_base": "a4554b8c34a7a0c65fb652597346c057a6b2a74b"
+    },
+    {
+      "name": "integrate/contest-history-dec04",
+      "head": "61298fe6b84706f984e97aba77e719b9db7be6f7",
+      "initial": "61298fe6b84706f984e97aba77e719b9db7be6f7",
+      "ahead": 0,
+      "behind": 76,
+      "merge_base": "61298fe6b84706f984e97aba77e719b9db7be6f7"
+    },
+    {
+      "name": "main",
+      "head": "18072ed640b133fd6e9046e005c45764bd0d8559",
+      "initial": "f9024f41f2d3757095b15e35915ecac9878c7112",
+      "ahead": 0,
+      "behind": 0,
+      "merge_base": "18072ed640b133fd6e9046e005c45764bd0d8559"
+    },
+    {
+      "name": "recovery/transport-c53255f",
+      "head": "4759f447198ca73d580ddaf58bad8a2681d0cce2",
+      "initial": "4759f447198ca73d580ddaf58bad8a2681d0cce2",
+      "ahead": 8,
+      "behind": 31,
+      "merge_base": "87bf217823116611f82271c88b9ed81d85b5f05a"
+    },
+    {
+      "name": "recovery/v041rc1-verified-20261205",
+      "head": "cb2eaf99782adb8b9c81683fc79c110afe4bfa22",
+      "initial": "cb2eaf99782adb8b9c81683fc79c110afe4bfa22",
+      "ahead": 0,
+      "behind": 15,
+      "merge_base": "cb2eaf99782adb8b9c81683fc79c110afe4bfa22"
+    },
+    {
+      "name": "release/public-alpha-033",
+      "head": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "initial": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "ahead": 0,
+      "behind": 91,
+      "merge_base": "e2150661f7e24d6f969bff772c66c4f1bf302d91"
+    },
+    {
+      "name": "release/040-public-alpha-final",
+      "head": "77006cbc37b6302b40cf3111bc9eaef018da322e",
+      "initial": "77006cbc37b6302b40cf3111bc9eaef018da322e",
+      "ahead": 0,
+      "behind": 49,
+      "merge_base": "77006cbc37b6302b40cf3111bc9eaef018da322e"
+    },
+    {
+      "name": "release/040-publication",
+      "head": "8a7048860ac09ac3fe301361d5f5df304b6965c3",
+      "initial": "8a7048860ac09ac3fe301361d5f5df304b6965c3",
+      "ahead": 0,
+      "behind": 46,
+      "merge_base": "8a7048860ac09ac3fe301361d5f5df304b6965c3"
+    },
+    {
+      "name": "release/041-final-distribution",
+      "head": "ed22e423760264569dc7e69233be02c3f72f594b",
+      "initial": "ed22e423760264569dc7e69233be02c3f72f594b",
+      "ahead": 0,
+      "behind": 11,
+      "merge_base": "ed22e423760264569dc7e69233be02c3f72f594b"
+    },
+    {
+      "name": "research/eligibility-generalization-20261205",
+      "head": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+      "initial": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+      "ahead": 0,
+      "behind": 1,
+      "merge_base": "ab2197ccaf51f7dea4bd27de775e87974cba8415"
+    },
+    {
+      "name": "verification/public-alpha-033",
+      "head": "89c351d767d9d41744c0c4c091698cf8133410c0",
+      "initial": "89c351d767d9d41744c0c4c091698cf8133410c0",
+      "ahead": 0,
+      "behind": 88,
+      "merge_base": "89c351d767d9d41744c0c4c091698cf8133410c0"
+    },
+    {
+      "name": "verification/041-final-distribution",
+      "head": "21ef20acd542501b777ca6b12d531ffffb5cf105",
+      "initial": "21ef20acd542501b777ca6b12d531ffffb5cf105",
+      "ahead": 1,
+      "behind": 12,
+      "merge_base": "bc240a4edcd4fe151867c05748bfd7929af2c1da"
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 21,
+      "draft": true,
+      "head": "353b7c280f986546dd7efb3a7dd5e2b8e9aee0a6",
+      "head_ref": "feature/scholarship-real-gold-and-extraction-prompt",
+      "repository": "TooLazycat/chiron-scholarship"
+    }
+  ],
+  "tracked_prs": [
+    {
+      "number": 21,
+      "head": "353b7c280f986546dd7efb3a7dd5e2b8e9aee0a6",
+      "ref": "feature/scholarship-real-gold-and-extraction-prompt",
+      "merged": false,
+      "merge_commit": "b1143df6287f8c6fccca08619a520ecd3733b56c",
+      "draft": true,
+      "state": "open"
+    },
+    {
+      "number": 34,
+      "head": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+      "ref": "research/eligibility-generalization-20261205",
+      "merged": true,
+      "merge_commit": "18072ed640b133fd6e9046e005c45764bd0d8559",
+      "draft": false,
+      "state": "closed"
+    }
+  ],
+  "tag_count": 6,
+  "tag_refs_unchanged": true,
+  "release_count": 4,
+  "asset_count": 46,
+  "release_metadata_and_digests_unchanged": true
+}

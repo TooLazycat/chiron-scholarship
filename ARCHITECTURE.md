@@ -1,5 +1,13 @@
 # PROJECT CHIRON 아키텍처
 
+## 기본 판정과 연구용 거절 증명
+
+M08의 `eligibility`와 준비 상태의 `assess_readiness`는 `rejection_policy="off"`로 동작한다. 호출자가 `publisher_proof`를 선택하면 공고 전체 조건식이 성립할 수 없음을 검증한다. `scoped_necessity`는 이에 더해 모든 신청자에게 해당 조항이 개별적으로 필수이고 면제와 대체가 허용되지 않는다는 발행자 문구를 확인한다. 국소 증명은 미충족 조항의 공식 URL, 판본과 인용 위치를 현재 유효한 자격 기록에 연결한다. [판정 진입점](src/chiron/matching.py), [국소 증명 구현](src/chiron/scoped_necessity.py)
+
+수집기의 `capture_necessity` 기본값은 `False`다. 별도 연구 경로에서 구조화한 AND, OR, NOT과 예외의 적용 대상은 읽기 전용으로 검토한다. 확인할 수 있는 근거가 없으면 추가 확인을 반환하며, 연구 결과를 공고의 필수 조건식에 자동으로 반영하지 않는다. [구조 검증기](src/chiron/research_relations.py), [원문 범위와 반례](verification/scoped-eligibility/relations/README.md)
+
+## 접수 기간, 준비 상태와 개인 정보
+
 공고 조회 시 시작과 마감의 순서를 같은 모집 범위에서 확인한다. 두 날짜가 뒤집히면 원문 인용은 남겨 두고 추천과 준비 일정에서 확정 마감을 보류한다. 시간대가 다른 시각은 절대시각으로 대조한다. [시간 순서 반례](verification/final-041/temporal/README.md), [접수 판정](src/chiron/matching.py)
 
 준비 상태별 추천은 M08의 자격 판정과 M12의 공식 접수 기간을 따로 계산한다. 사용자가 지금 접수할 기회를 요청하면 기간을 확인한 뒤 그룹별 개수 제한과 순위를 적용한다. 개별 공고 조회도 같은 접수 기준을 사용한다. [추천 구현](src/chiron/readiness_recommendations.py), [공고별 출력 계약](docs/modules/opportunity-readiness.schema.json)
