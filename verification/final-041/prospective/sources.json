@@ -1,0 +1,125 @@
+{
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "cases": [
+    {
+      "id": "prospective-kamco",
+      "title": "2026년도 한국자산관리공사 정규직 및 전문계약직 채용공고",
+      "official_url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400761",
+      "publisher": "한국자산관리공사",
+      "published_at": "2026-11-27",
+      "publication_text": "2026-11-27",
+      "publication_locator": "//table[@id=\"apmViewTbl\"]//th[normalize-space()=\"등록일\"]/following-sibling::td[1]",
+      "title_locator": "//table[@id=\"apmViewTbl\"]//th[normalize-space()=\"공고명\"]/following-sibling::td[1]",
+      "article_locator": "//textarea[@id=\"content\"]",
+      "observed_at": "2026-12-05T15:46:26+09:00",
+      "html_capture_method": "Safari 페이지 소스 저장",
+      "raw_html_sha256": "2deb1bcf30f39f9587e5e7efdcd4160f72c93880cdb27ec1331e0e6f9861a6e9",
+      "raw_html_file": "prospective-kamco.html",
+      "raw_html_bytes": 138014,
+      "full_body_file": "prospective-kamco.txt",
+      "full_body_sha256": "c43f46d16c008dfcc4975c25d6cc02591427c26161a91558b59c80daca612f14",
+      "body": "○ 자격요건 : 모집분야별 지원자격 충족(채용 공고문 참조)\n○ 접수기간 : 2026년 11월 27일 ~ 2026년 12월 11일",
+      "body_sha256": "f732ee30096082566d58805eac25cbd1a65996421a1da11eed01c91e0a74b60a",
+      "excerpt_lines": [
+        4,
+        5
+      ],
+      "attachments": [
+        {
+          "name": "2026년도 한국자산관리공사 정규직 및 전문계약직 채용공고문.png",
+          "portal_method": "POST",
+          "url": "https://www.gojobs.go.kr/downFile.do",
+          "form": {
+            "filenm": "2026년도 한국자산관리공사 정규직 및 전문계약직 채용공고문.png",
+            "uuid": "0772938160800705",
+            "saveGbn": "employ/한국자산관리공사"
+          }
+        }
+      ],
+      "source_revision": {
+        "modified_at": null,
+        "prior_version_captured": false,
+        "republished": false,
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "원문은 접수 날짜만 제시했다. 한국 시각 12월 5일은 경계일에서 이틀 이상 떨어져 있다."
+      },
+      "traits": [],
+      "expected_window": "open",
+      "reference_dates": {
+        "등록일": "2026-11-27",
+        "접수시작일": "2026-11-27",
+        "접수마감일": "2026-12-11"
+      }
+    },
+    {
+      "id": "prospective-busan",
+      "title": "부산광역시 중구 한시임기제공무원(평생교육사) 채용시험 재공고",
+      "official_url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400861&searchJobsecode=020",
+      "publisher": "부산광역시 중구",
+      "published_at": "2026-11-30",
+      "publication_text": "2026-11-30",
+      "publication_locator": "//table[@id=\"apmViewTbl\"]//th[normalize-space()=\"등록일\"]/following-sibling::td[1]",
+      "title_locator": "//table[@id=\"apmViewTbl\"]//th[normalize-space()=\"공고명\"]/following-sibling::td[1]",
+      "article_locator": "//textarea[@id=\"content\"]",
+      "observed_at": "2026-12-05T15:46:49+09:00",
+      "html_capture_method": "Safari 페이지 소스 저장",
+      "raw_html_sha256": "0f7f649c675cb1ca4c8f6adb99dbcfc359ac356baeb361aada225563bab41429",
+      "raw_html_file": "prospective-busan.html",
+      "raw_html_bytes": 137147,
+      "full_body_file": "prospective-busan.txt",
+      "full_body_sha256": "f2f9d3ea66f4d477ece24e63e37e700b9e548910709fba293650b08cd19d21a5",
+      "body": "○ 자격요건 : 평생교육사 2급이상 자격을 소지하고, 1년이상 관련분야 실무 경력자\n○ 접수기간 : 2026년12월08일 ~ 2026년12월10일",
+      "body_sha256": "f64ce0ecadc1f1d1bdd3d9c05a5d30216269007e2c4c68ed3c0764d14bb6b347",
+      "excerpt_lines": [
+        4,
+        5
+      ],
+      "attachments": [
+        {
+          "name": "채용시험 공고문.hwpx",
+          "portal_method": "POST",
+          "url": "https://www.gojobs.go.kr/downFile.do",
+          "form": {
+            "filenm": "채용시험 공고문.hwpx",
+            "uuid": "2284927150897778",
+            "saveGbn": "employ/부산광역시 중구청"
+          }
+        },
+        {
+          "name": "응시자 제출서류.hwpx",
+          "portal_method": "POST",
+          "url": "https://www.gojobs.go.kr/downFile.do",
+          "form": {
+            "filenm": "응시자 제출서류.hwpx",
+            "uuid": "3314927150531542",
+            "saveGbn": "employ/부산광역시 중구청"
+          }
+        }
+      ],
+      "source_revision": {
+        "modified_at": null,
+        "prior_version_captured": false,
+        "republished": true,
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "원문은 접수 날짜만 제시했다. 한국 시각 12월 5일은 경계일에서 이틀 이상 떨어져 있다."
+      },
+      "traits": [
+        "reposted"
+      ],
+      "expected_window": "upcoming",
+      "reference_dates": {
+        "등록일": "2026-11-30",
+        "접수시작일": "2026-12-08",
+        "접수마감일": "2026-12-10"
+      }
+    }
+  ]
+}
