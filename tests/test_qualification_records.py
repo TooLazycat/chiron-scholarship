@@ -393,8 +393,8 @@ class QualificationSchemas(TestCase):
         from tests.test_qualification_readiness import ReadinessTest
 
         base = Path(__file__).resolve().parents[1] / "docs" / "modules"
-        write = json.loads((base / "qualification-record.schema.json").read_text())
-        view = json.loads((base / "opportunity-readiness.schema.json").read_text())
+        write = json.loads((base / "qualification-record.schema.json").read_bytes())
+        view = json.loads((base / "opportunity-readiness.schema.json").read_bytes())
         for schema in (write, view):
             Draft202012Validator.check_schema(schema)
         writer = Draft202012Validator(write)

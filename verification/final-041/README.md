@@ -39,6 +39,8 @@ Windows에서 보관본과 SHA-256이 같은 설치 ZIP을 재현했다. v0.4.0 
 
 후속 커밋 `e7b176a`의 전체 호환성 7단계는 macOS 15와 Ubuntu 24.04에서 통과했다. Windows core에서는 기존 실패와 오류 15건 중 14건이 해소됐다. 남은 1건은 편집한 인수인계 파일에서 CRLF 제목이 본문에 그대로 들어간 경우다. 후속 수정은 LF와 CRLF 양쪽에서 제목만 제거하고 사용자가 입력한 본문을 보존한다. [세 운영체제의 후속 결과](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47496133419)
 
+`ce2481f`에서는 Windows 기본 환경의 840건 중 779건이 통과했고 환경별 61건을 생략했다. 개발 의존성 환경에서는 한국어 JSON을 기본 코드페이지로 읽은 오류 2건과 테스트용 임시 환경에서 MCP를 불러오지 못한 플러그인 오류 6건이 드러났다. 같은 Windows에서 별도로 실행한 HTTP 소켓, Ruff, 패키지 빌드, 관리형 설치와 롤백은 모두 통과했다. [세 운영체제 검사](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47496687779), [플러그인 오류와 독립 설치 검사](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47497331021)
+
 ## 남은 제약
 
 영남대의 원래 마감과 연장 마감을 함께 적은 정정 공고에서 후보는 연장일을 채택하지 못했다. 연세대 희망근로지 공고는 여러 일정이 있는 전체 본문에서 유보했다. 연세대 대학원 공고는 보관된 PDF에서 시간대 표기를 읽었지만 상세 제목과 첨부의 연결을 검증하지 못했다. 이 9건으로 제품을 다시 튜닝하지 않았다. [정정 시점 보조 시험](generalization/candidate-correction.json), [첨부를 포함한 재생](generalization/attachment-probe/README.md)

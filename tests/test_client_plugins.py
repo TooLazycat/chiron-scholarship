@@ -216,8 +216,11 @@ class PluginProtocolTests(WorkspaceTest):
         site_dir.mkdir(parents=True, exist_ok=True)
         # Bind only the already available test project/SDK to a temporary runtime. No client is installed.
         module_root = Path(importlib.util.find_spec("chiron").origin).resolve().parents[1]
-        paths = dict.fromkeys([str(module_root), *site.getsitepackages()])
-        (site_dir / "test-environment.pth").write_text("\n".join(paths) + "\n", encoding="utf-8")
+        bindings = [str(module_root)]
+        # Windows용 MCP의 pywin32는 설치된 .pth를 읽어야 모듈과 DLL을 찾는다.
+        for dependency_dir in site.getsitepackages():
+            bindings.append(f"import site; site.addsitedir({dependency_dir!r})")
+        (site_dir / "test-environment.pth").write_text("\n".join(bindings) + "\n", encoding="utf-8")
         write_managed_state(prefix, self.location)
 
         async def check(target, base, manifest, variable):
