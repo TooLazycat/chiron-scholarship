@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-05T03:37:59.201394+00:00",
+  "transport": "live_public_https",
+  "source_url": "https://careers.linecorp.com/ko/jobs/3165/",
+  "portfolio": "synthetic",
+  "status": "source_unavailable",
+  "code": "ROBOTS_UNVERIFIED",
+  "cause": "DNS_ERROR",
+  "elapsed_seconds": 0.037
+}

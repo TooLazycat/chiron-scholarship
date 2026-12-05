@@ -1,0 +1,170 @@
+{
+  "observed_at": "2026-12-05T03:34:39.444725+00:00",
+  "official_detail": "https://careers.linecorp.com/ko/jobs/3165/",
+  "official_directory": "https://careers.linecorp.com/ko/jobs/",
+  "acquisition": {
+    "method": "System HTTPS client. Public GET only, standard TLS verification. No sign-in, portfolio, application page or submission. No response body distributed.",
+    "robots_policy": {
+      "url": "https://careers.linecorp.com/robots.txt",
+      "retrieved_at": "2026-12-05T03:23:59.766306+00:00",
+      "bytes": 59,
+      "sha256": "affb5a78908f5909b7245c19c587f0149ab8c8d3fb3fcc4242509100fe1c86cc",
+      "user_agent": "ProjectChiron",
+      "allowed_detail": true,
+      "allowed_directory": true
+    },
+    "detail": {
+      "http_status": 200,
+      "content_type": "text/html",
+      "retrieved_at": "2026-12-05T03:25:22.898149+00:00",
+      "bytes": 25745,
+      "sha256": "eb771f94579e8f87becd393ce20dc9ddcebeb7c3437360e546071a7f3fea9ada"
+    },
+    "directory_company_filter": {
+      "http_status": 200,
+      "retrieved_at": "2026-12-05T03:26:43.595196+00:00",
+      "bytes": 33044,
+      "sha256": "f6e1efafd1275d9d6e64670074a89e1ffa3939cbff6d15c1ff0925392c60b067"
+    }
+  },
+  "rc1_frozen_html_analysis": {
+    "product": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+    "text_sha256": "dfa995daf24eba10259f265e8f6b9c24bb1f37661c2e050d76be2a5ff9789ff2",
+    "company": null,
+    "role": null,
+    "counts": {
+      "duties": 7,
+      "required": 10,
+      "preferred": 33,
+      "process": 0,
+      "attachments": 0,
+      "questions": 0,
+      "unclassified": 33
+    }
+  },
+  "candidate_frozen_html_workflow": {
+    "status": "passed",
+    "same_as_frozen_input": true,
+    "decoded_html_sha256": "eb771f94579e8f87becd393ce20dc9ddcebeb7c3437360e546071a7f3fea9ada",
+    "text_sha256": "883fd9c1ff195d8e2bfa4cc66e990e924bef7174cb9750dbd028c5ffb1f15f39",
+    "resolved_url": "https://careers.linecorp.com/ko/jobs/3165/",
+    "review_flags": [
+      "notice_other_content_outside_detail"
+    ],
+    "expected_company_found": true,
+    "expected_role_found": true,
+    "job_field_counts": {
+      "duties": 7,
+      "required": 10,
+      "preferred": 7,
+      "process": 3,
+      "questions": 0,
+      "attachments": 0,
+      "unclassified": 28
+    },
+    "eligibility": "NEEDS_VERIFICATION",
+    "workflow_state": "VERIFICATION_REQUIRED",
+    "issues": [
+      "job_review_required",
+      "notice_other_content_outside_detail",
+      "eligibility_requires_review"
+    ],
+    "files": [
+      {
+        "kind": "resume",
+        "format": "docx",
+        "sha256": "1535765ab45a037a852d2c94ed5d1cffec6065e48398fcb673fee9c40b8e12b2",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "in_review": true
+      },
+      {
+        "kind": "resume",
+        "format": "pdf",
+        "sha256": "72142c79761da9d538ef7e7f8d5de62dde916c17d511f8619aa0a58c8c786727",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "in_review": true
+      },
+      {
+        "kind": "cover_letter",
+        "format": "docx",
+        "sha256": "0276419a3a4c955f45cbfe5e09c16f40ee8695c23c57c0e3810a710d14b30353",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "sourced_action_result_paragraphs": 2,
+        "in_review": true
+      },
+      {
+        "kind": "cover_letter",
+        "format": "pdf",
+        "sha256": "2f77a2cab0400acf45c7231289e6ea7e3d273cc3a3994f5445bd306e18e70c59",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "sourced_action_result_paragraphs": 2,
+        "in_review": true
+      },
+      {
+        "kind": "experience",
+        "format": "docx",
+        "sha256": "27e7ec4774c05fd8137d633e863ddee799a219b63d23c59da2803c1cf37b6fc0",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "in_review": true
+      },
+      {
+        "kind": "experience",
+        "format": "pdf",
+        "sha256": "93f0c3fc6b730374ebea2a277c48ff5bcc4e3178d0ec56557cb122da1a0acfc7",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "in_review": true
+      },
+      {
+        "kind": "portfolio",
+        "format": "docx",
+        "sha256": "cf5aec8929d8b9a444ae55d08a8b894a81a8c7df7b8e38800a50aac94c0168af",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "in_review": true
+      },
+      {
+        "kind": "portfolio",
+        "format": "pdf",
+        "sha256": "671421d6b7b95851b95e34579d573d439150d372e4a7eb09cca70a8c401a5bb3",
+        "hash_ok": true,
+        "identity_ok": true,
+        "confirmed_experience_read_back": true,
+        "in_review": true
+      }
+    ],
+    "local_review": true,
+    "resumed_identically": true,
+    "replayed_detail_calls": 1
+  },
+  "candidate_native_source_check": {
+    "observed_at": "2026-12-05T03:34:38.776006+00:00",
+    "transport": "live_public_https",
+    "source_url": "https://careers.linecorp.com/ko/jobs/3165/",
+    "portfolio": "synthetic",
+    "status": "source_unavailable",
+    "code": "ROBOTS_UNVERIFIED",
+    "cause": "DNS_ERROR",
+    "elapsed_seconds": 0.03
+  },
+  "implementation_sha256": {
+    "src/chiron/job_intake.py": "96ea7b00b87b21363afe7d5cefb703ffb42787928522da12fe362e434615483e",
+    "src/chiron/job_application.py": "ce3d7b52aa014a3981a6b7c5d3fdb33e9692c837fac853dd43badd2c88190d9b",
+    "src/chiron/application_documents.py": "2be267e954094f14e9975ab3f18ae52bb427ed349b5a1eef5597bdb5c4dbb186",
+    "src/chiron/application_polish.py": "f0d4e7b9f20450b63fa8ffb35fc7a9ed5bc69cf4e1c4921d34b7713c797bbccb",
+    "scripts/verify_official_job_intake.py": "bd51aa452e3345afb2d1807e7bc69bc742e507253bc72c346684a0caa1c54a28"
+  },
+  "candidate_product_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca"
+}

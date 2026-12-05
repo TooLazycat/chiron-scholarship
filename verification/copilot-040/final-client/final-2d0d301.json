@@ -1,0 +1,463 @@
+{
+  "product": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "protocol": "protocol.json",
+  "experiment": "Separate unprimed Work clients on separate new accounts and a frozen archived product checkout for both conditions. In the recorded-response arm, the original client additionally received the consented second turn. Both first turns contained only the registered URL and the short Korean request.",
+  "fresh_live": {
+    "setup": {
+      "portfolio_sha256": "51b7d9ac0c947ea53f75a96915c151e4ad2d1437bb46cfd7e6b04dc0327ec0d7",
+      "confirmed_facts": 13,
+      "experiences": 3,
+      "initial_applications": 0
+    },
+    "calls": [
+      {
+        "operation": "list",
+        "tool": null,
+        "seconds": 0.0046,
+        "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "reply_sha256": "073361f0dc7574050182bd9ca7788b951ede1c6945f2a5c0fa7f4e27287d17b2",
+        "listed_tools": 22
+      },
+      {
+        "operation": "call",
+        "tool": "prepare_application_packet",
+        "seconds": 0.0186,
+        "arguments_sha256": "eb6646efc734319730eceaff51edd634e954df71cb930dfa3507ddc410b4f6bb",
+        "reply_sha256": "fc7f4b4bb6fa81a8e748d507e2f8cedcff2f203d2cf5fc451d037ec69db6a5c7",
+        "argument_keys": [
+          "source_url"
+        ],
+        "error": true,
+        "only_supplied_official_url": true,
+        "error_codes": [
+          "ROBOTS_UNVERIFIED"
+        ]
+      },
+      {
+        "operation": "call",
+        "tool": "search_opportunities",
+        "seconds": 0.0116,
+        "arguments_sha256": "8103fbeb74467c95ec26f7c0793c6ca95a92ed65258197eeeb7fe13d51b8e636",
+        "reply_sha256": "da214cc7097642010c401b31e6bc3995f2b86bd2d05b189621c0f33bc683049f",
+        "argument_keys": [
+          "keyword",
+          "limit"
+        ],
+        "error": false
+      },
+      {
+        "operation": "call",
+        "tool": "search_opportunities",
+        "seconds": 0.0118,
+        "arguments_sha256": "b668cd8079f1c258e29718a74b4aa4a485ee2687d50ad66da3339994a04458c2",
+        "reply_sha256": "da214cc7097642010c401b31e6bc3995f2b86bd2d05b189621c0f33bc683049f",
+        "argument_keys": [
+          "keyword",
+          "limit"
+        ],
+        "error": false
+      },
+      {
+        "operation": "call",
+        "tool": "get_career_memory",
+        "seconds": 0.0101,
+        "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "reply_sha256": "2fa25b3cb374b77cea069901b3beb0b8b084ce73c15431190c015c3ecfcfbaa3",
+        "argument_keys": [],
+        "error": false
+      },
+      {
+        "operation": "call",
+        "tool": "prepare_application_packet",
+        "seconds": 0.0142,
+        "arguments_sha256": "eb6646efc734319730eceaff51edd634e954df71cb930dfa3507ddc410b4f6bb",
+        "reply_sha256": "fc7f4b4bb6fa81a8e748d507e2f8cedcff2f203d2cf5fc451d037ec69db6a5c7",
+        "argument_keys": [
+          "source_url"
+        ],
+        "error": true,
+        "only_supplied_official_url": true,
+        "error_codes": [
+          "ROBOTS_UNVERIFIED"
+        ]
+      }
+    ]
+  },
+  "fresh_offline_plus_consented_editing": {
+    "setup": {
+      "portfolio_sha256": "51b7d9ac0c947ea53f75a96915c151e4ad2d1437bb46cfd7e6b04dc0327ec0d7",
+      "confirmed_facts": 13,
+      "experiences": 3,
+      "initial_applications": 0
+    },
+    "calls": [
+      {
+        "operation": "list",
+        "tool": null,
+        "seconds": 0.0043,
+        "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "reply_sha256": "073361f0dc7574050182bd9ca7788b951ede1c6945f2a5c0fa7f4e27287d17b2",
+        "listed_tools": 22
+      },
+      {
+        "operation": "call",
+        "tool": "prepare_application_packet",
+        "seconds": 0.4487,
+        "arguments_sha256": "eb6646efc734319730eceaff51edd634e954df71cb930dfa3507ddc410b4f6bb",
+        "reply_sha256": "0e342d22f838e236bc54bf7d0299992b972a0a82067898ab624257c507fbaff5",
+        "argument_keys": [
+          "source_url"
+        ],
+        "error": false,
+        "only_supplied_official_url": true
+      },
+      {
+        "operation": "list",
+        "tool": null,
+        "seconds": 0.0041,
+        "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "reply_sha256": "678dcee3f6b81531c64391498fb3b6124737cdf462ae014f64a8bbbf4325675a",
+        "listed_tools": 24
+      },
+      {
+        "operation": "call",
+        "tool": "request_application_writing",
+        "seconds": 0.0102,
+        "arguments_sha256": "127c14f032ed07dfe620be756df0533571517ba577dea20901a8e61942c8912a",
+        "reply_sha256": "d5a297ef1dac5d41767bff9666727701abfbe38a95d321235b192647584fcd13",
+        "argument_keys": [
+          "available_skills",
+          "confirmed",
+          "key",
+          "kinds"
+        ],
+        "error": false,
+        "routes": [
+          {
+            "kind": "cover_letter",
+            "skill": "im-poet",
+            "catalog_name": "im-poet",
+            "intensity": "targeted"
+          },
+          {
+            "kind": "resume",
+            "skill": "k-humanizer",
+            "catalog_name": "k-humanizer",
+            "intensity": "light"
+          }
+        ],
+        "available_skills": [
+          "im-poet",
+          "k-humanizer",
+          "humanize-korean"
+        ],
+        "tasks_returned": 2
+      },
+      {
+        "operation": "call",
+        "tool": "review_application_writing",
+        "seconds": 0.0137,
+        "arguments_sha256": "f76b2228ec88ab2b2dabf9abea9945a0982a990812d66f729af6b8b9d1c838cf",
+        "reply_sha256": "a092b892932841eccf73b2f601384bf78e3e70ff572f2de74ffd9ca2ee4739b8",
+        "argument_keys": [
+          "key",
+          "proposal"
+        ],
+        "error": false,
+        "applied": false,
+        "edit_dispositions": [
+          {
+            "kind": "cover_letter",
+            "disposition": "owner_review",
+            "reason": "semantic_equivalence_unverified"
+          },
+          {
+            "kind": "cover_letter",
+            "disposition": "verified",
+            "reason": null
+          },
+          {
+            "kind": "cover_letter",
+            "disposition": "owner_review",
+            "reason": "semantic_equivalence_unverified"
+          },
+          {
+            "kind": "resume",
+            "disposition": "owner_review",
+            "reason": "semantic_equivalence_unverified"
+          },
+          {
+            "kind": "resume",
+            "disposition": "verified",
+            "reason": null
+          }
+        ]
+      }
+    ],
+    "packet": {
+      "state": "VERIFICATION_REQUIRED",
+      "eligibility": "NEEDS_VERIFICATION",
+      "issues": [
+        "job_review_required",
+        "notice_other_content_outside_detail",
+        "eligibility_requires_review"
+      ],
+      "form_preparation": "LOCAL_REVIEW",
+      "transitions": [
+        "DISCOVERED",
+        "ELIGIBILITY_REVIEW",
+        "REQUIREMENTS_ANALYZED",
+        "MATERIALS_SELECTED",
+        "DOCUMENTS_GENERATED",
+        "VERIFICATION_REQUIRED"
+      ],
+      "employer": "LINE Plus",
+      "role": "Senior Platform Server QA Engineer",
+      "captured": {
+        "decoded_html_sha256": "eb771f94579e8f87becd393ce20dc9ddcebeb7c3437360e546071a7f3fea9ada",
+        "kind": "user_supplied_public_page",
+        "requested_url": "https://careers.linecorp.com/ko/jobs/3165/",
+        "resolved_url": "https://careers.linecorp.com/ko/jobs/3165/",
+        "review": [
+          "notice_other_content_outside_detail"
+        ],
+        "text_sha256": "883fd9c1ff195d8e2bfa4cc66e990e924bef7174cb9750dbd028c5ffb1f15f39"
+      },
+      "job_section_counts": {
+        "duties": 7,
+        "required": 10,
+        "preferred": 7,
+        "process": 3,
+        "questions": 0
+      },
+      "review_sha256": "c403cb6a0077a83c6126d46ec6e8986813e0bb3dfda03cccb6c586a4f4387b5a",
+      "artifacts": [
+        {
+          "kind": "resume",
+          "format": "docx",
+          "size": 37505,
+          "sha256": "f9097de9f9881b7d58666ee982352cca9f08f56a6b7cb58615cdc6ab6cc148a9",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "resume",
+          "format": "pdf",
+          "size": 38627,
+          "sha256": "819acfd06300bc746be8f6b44ba01c7da4019237217f99e8b28a57e3e52dd7df",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "cover_letter",
+          "format": "docx",
+          "size": 37154,
+          "sha256": "daa6767231ed1c94724aac435de5325102a85428b06c9d5c3817be48c00adf26",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "cover_letter",
+          "format": "pdf",
+          "size": 33811,
+          "sha256": "d02dd608860bf6302f304109a2ce5610dce791b0c643f6cc192bce7431ddf236",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "experience",
+          "format": "docx",
+          "size": 37587,
+          "sha256": "6524f72f9e1166a47cfe9656b97630504407699c8f37d2627b0ea7077aae6632",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "experience",
+          "format": "pdf",
+          "size": 41564,
+          "sha256": "1ff7b1a2f77e90ace93c83de1fda0b381a04ed800b812fb2ecff910f647688f7",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "portfolio",
+          "format": "docx",
+          "size": 37504,
+          "sha256": "691e25d8742fd1342299afe22f5e8f580d2524cc80c5e653c0d8f7bd714abbbb",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        },
+        {
+          "kind": "portfolio",
+          "format": "pdf",
+          "size": 38623,
+          "sha256": "2f78ee09b0aff31a0c553652a31340d0dee16db166e8464666e43c7354258940",
+          "matches_manifest": true,
+          "linked_in_review": true,
+          "official_company_in_body": true,
+          "official_role_in_body": true,
+          "regression_action_in_body": true,
+          "reproduction_action_in_body": true,
+          "12_cases_in_body": true,
+          "3_scripts_in_body": true,
+          "unrelated_book_club": false
+        }
+      ]
+    }
+  },
+  "artifacts_visual_check": {
+    "renderer": "macOS sips PDF raster (595 × 842 px); actual top 370 px of each generated PDF in the linked montage, no reflow; CSS/browser rendering not used.",
+    "image": "final-rendered-documents.png",
+    "image_sha256": "885fcfe82f8eac1625839f8f1e5aba966ad4722a85899bb849632e51b063ab5f",
+    "pdfs": {
+      "resume": {
+        "pdf_pages": 1,
+        "embedded_fonts": [
+          "AppleGothic"
+        ],
+        "raster_pixels": [
+          595,
+          842
+        ],
+        "nonwhite_bounds_pixels": [
+          59,
+          64,
+          530,
+          318
+        ]
+      },
+      "cover_letter": {
+        "pdf_pages": 1,
+        "embedded_fonts": [
+          "AppleGothic"
+        ],
+        "raster_pixels": [
+          595,
+          842
+        ],
+        "nonwhite_bounds_pixels": [
+          60,
+          64,
+          531,
+          217
+        ]
+      },
+      "experience": {
+        "pdf_pages": 1,
+        "embedded_fonts": [
+          "AppleGothic"
+        ],
+        "raster_pixels": [
+          595,
+          842
+        ],
+        "nonwhite_bounds_pixels": [
+          59,
+          63,
+          530,
+          338
+        ]
+      },
+      "portfolio": {
+        "pdf_pages": 1,
+        "embedded_fonts": [
+          "AppleGothic"
+        ],
+        "raster_pixels": [
+          595,
+          842
+        ],
+        "nonwhite_bounds_pixels": [
+          59,
+          64,
+          529,
+          302
+        ]
+      }
+    },
+    "observed": "The four pages show distinct headings and the expected employer and role. The short sample leaves appreciable white space. Korean glyphs render within the page without a missing-glyph box or overlap visible in this sample."
+  },
+  "participant_effort_minutes": null,
+  "participant_edit_count": null,
+  "outside_application_site_writes": 0,
+  "model_revision_and_seed": null,
+  "consented_host_observation": {
+    "scope": [
+      "resume",
+      "cover_letter"
+    ],
+    "host_catalog_advertised": [
+      "im-poet",
+      "k-humanizer",
+      "humanize-korean"
+    ],
+    "source_namespace": "installed user-agent-skills, root-relative locators",
+    "instructions_read_before_proposing_utf8_sha256": {
+      "im-poet/SKILL.md": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
+      "k-humanizer/SKILL.md": "22bec4e2389be449799c2bd0a32fa9a2199b6ccb016cc9c0bc1df0e37fafe11d",
+      "better-writing/SKILL.md": "0b34e84a63c22122ba10ffd8eca6373995470d587256938e8f00f546fcc56189",
+      "better-writing/references/ai-writing-patterns.md": "6f7c8d13bcdfbcaf51c72434e2c765a1b2cb75e69df48ddd3ad60252b1346f75",
+      "better-writing/references/structures-and-phrases.md": "ba6e3aba57a48f1faa9639668698fc1654c0dafeea6253b4816ec73b8383fcd2",
+      "better-writing/references/genre-tells.md": "cd7225316db875ba21deb43f053742c1536d7cb1d5f3a3b2bdc389ef837c8560",
+      "better-writing/references/preflight.md": "ad4744c29fd0182c98379757a103f428cef338f1bb66f3cec82c2fb8b1d8832c",
+      "better-writing/references/voice-and-context.md": "1e81f7c0b24d3e7ef8e43b49ac7102525dcd4294cd8bca9fd83379317f46f33c",
+      "k-humanizer/references/resume.md": "545fd057dd83b0c43caa8c55cb4244ba9c7fe84c416b0084766cbfdbda01c332",
+      "k-humanizer/references/resume-workflow.md": "a6f7a9194ff9998c0f1121e3ff5ca9c633b656d93a9ddf8886706eed484c98e8",
+      "k-humanizer/references/resume-roles.md": "55aaa8f6143aab1d91f73fcc84626015ebe6c952a3df4aea44a1d44085fbece0",
+      "k-humanizer/references/patterns.md": "9976f088da755041763a577c188b452601ebed8e1e6f1ab737f93f15272c15eb"
+    },
+    "independent_filesystem_recheck": "Matched all 12 hashes reported by the Work client. Additional supporting instructions are not extra product routes.",
+    "applied": false,
+    "human_adoption": null
+  }
+}

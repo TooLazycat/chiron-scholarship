@@ -128,3 +128,15 @@ jobs:
           proof.write_bytes(result.stdout)
           print(result.stdout.decode("utf-8"), flush=True)
           sys.exit(result.returncode)
+      - name: Check pinned final candidate SBOMs against OSV
+        if: runner.os == 'Linux' && github.head_ref == 'release/040-public-alpha-final'
+        shell: python
+        run: |
+          import os, pathlib, subprocess, sys
+          kit = pathlib.Path("verification/copilot-040/final-release")
+          receipt = pathlib.Path(os.environ["RUNNER_TEMP"]) / "final-release-osv.json"
+          result = subprocess.run([sys.executable, str(kit / "advisories.py"), str(kit), str(receipt)])
+          if receipt.exists():
+              print(receipt.read_text(encoding="utf-8"), flush=True)
+          print("OSV verifier exit", result.returncode, flush=True)
+          sys.exit(result.returncode)
