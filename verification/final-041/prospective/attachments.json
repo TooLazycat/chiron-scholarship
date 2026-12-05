@@ -1,0 +1,89 @@
+{
+  "scope": "공식 재게시 첨부를 비공개 검증 자료로 보관했다. 원 기관 게시물의 POST 응답과 바이트가 같은지는 미확인이다.",
+  "files": [
+    {
+      "notice": "busan",
+      "published_file_name": "채용시험 공고문.hwpx",
+      "notice_url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400861&searchJobsecode=020",
+      "notice_html_sha256": "0f7f649c675cb1ca4c8f6adb99dbcfc359ac356baeb361aada225563bab41429",
+      "notice_download": {
+        "method": "POST",
+        "url": "https://www.gojobs.go.kr/downFile.do",
+        "form": {
+          "filenm": "채용시험 공고문.hwpx",
+          "uuid": "2284927150897778",
+          "saveGbn": "employ/부산광역시 중구청"
+        }
+      },
+      "captured_via": {
+        "attribution": "인사혁신처 나라일터 자료 제공으로 표기된 대한민국 정책브리핑 공식 재게시물",
+        "page": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401005",
+        "method": "GET",
+        "url": "https://www.korea.kr/common/download.do?fileId=145825749&tblKey=GBD"
+      },
+      "status": "official_mirror_captured",
+      "file": "busan-notice.hwpx",
+      "bytes": 71277,
+      "sha256": "c512a09f54caa66842a4d23448d937451cf41607541b7228aaa1ba929bbfc87e",
+      "saved_at": "2026-12-05T15:50:32+09:00",
+      "format_check": "HWPX 컨테이너, mimetype, 본문 항목, ZIP CRC 검증",
+      "byte_comparison_to_origin_post": null
+    },
+    {
+      "notice": "busan",
+      "published_file_name": "응시자 제출서류.hwpx",
+      "notice_url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400861&searchJobsecode=020",
+      "notice_html_sha256": "0f7f649c675cb1ca4c8f6adb99dbcfc359ac356baeb361aada225563bab41429",
+      "notice_download": {
+        "method": "POST",
+        "url": "https://www.gojobs.go.kr/downFile.do",
+        "form": {
+          "filenm": "응시자 제출서류.hwpx",
+          "uuid": "3314927150531542",
+          "saveGbn": "employ/부산광역시 중구청"
+        }
+      },
+      "captured_via": {
+        "attribution": "인사혁신처 나라일터 자료 제공으로 표기된 대한민국 정책브리핑 공식 재게시물",
+        "page": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401005",
+        "method": "GET",
+        "url": "https://www.korea.kr/common/download.do?fileId=145825750&tblKey=GBD"
+      },
+      "status": "official_mirror_captured",
+      "file": "busan-forms.hwpx",
+      "bytes": 66325,
+      "sha256": "7932f51c8dae4e683238b00b4f8ea88ba13194ecd9fe7e7d2d6e412e9cf8b75c",
+      "saved_at": "2026-12-05T15:50:44+09:00",
+      "format_check": "HWPX 컨테이너, mimetype, 본문 항목, ZIP CRC 검증",
+      "byte_comparison_to_origin_post": null
+    },
+    {
+      "notice": "kamco",
+      "published_file_name": "2026년도 한국자산관리공사 정규직 및 전문계약직 채용공고문.png",
+      "notice_url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400761",
+      "notice_html_sha256": "2deb1bcf30f39f9587e5e7efdcd4160f72c93880cdb27ec1331e0e6f9861a6e9",
+      "notice_download": {
+        "method": "POST",
+        "url": "https://www.gojobs.go.kr/downFile.do",
+        "form": {
+          "filenm": "2026년도 한국자산관리공사 정규직 및 전문계약직 채용공고문.png",
+          "uuid": "0772938160800705",
+          "saveGbn": "employ/한국자산관리공사"
+        }
+      },
+      "captured_via": {
+        "attribution": "인사혁신처 나라일터 자료 제공으로 표기된 대한민국 정책브리핑 공식 재게시물",
+        "page": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400903&pWise=main&pWiseMain=Q3",
+        "method": "GET",
+        "url": "https://www.korea.kr/common/download.do?fileId=145825275&tblKey=GBD"
+      },
+      "status": "official_mirror_captured",
+      "file": "kamco-notice.png",
+      "bytes": 3201658,
+      "sha256": "65a97d6e25fe02eaf49943d5c336e611c94ef5303b7e792302a65a1f354d9bc5",
+      "saved_at": "2026-12-05T15:50:58+09:00",
+      "format_check": "PNG 시그니처, IHDR 1232 × 9746 확인",
+      "byte_comparison_to_origin_post": null
+    }
+  ]
+}
