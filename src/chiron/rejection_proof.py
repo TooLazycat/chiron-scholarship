@@ -91,10 +91,27 @@ def _scope_bound(opportunity, coverage):
     return True
 
 
-def _fact_reference(node, profile, wanted, observed_at):
-    # A query clock cannot date an applicant's flat profile. Use a separate
-    # versioned observation whose declared validity spans this source snapshot.
-    day = datetime.fromisoformat(observed_at).astimezone(KST).date().isoformat()
+def _current_record(row, day, snapshot):
+    timestamp = iso(row.get("updated_at"), None)
+    return (
+        isinstance(row.get("id"), str)
+        and row["id"]
+        and type(row.get("version")) is int
+        and row["version"] > 0
+        and timestamp
+        and datetime.fromisoformat(timestamp) <= snapshot
+        and row.get("valid_from")
+        and row.get("valid_until")
+        and row["valid_from"] <= day <= row["valid_until"]
+        and (not row.get("evidence_fact") or row.get("evidence_current") is True)
+        and effective_status(row, day) == "confirmed"
+    )
+
+
+def _fact_reference(node, profile, wanted, snapshot):
+    # The query clock cannot date a flat profile. The qualification and its
+    # independently scoped academic period must be valid at the source snapshot.
+    day = snapshot.astimezone(KST).date().isoformat()
     kind = node["kind"]
     if profile.get("qualification_as_of") != day or kind not in {
         "enrollment",
@@ -103,32 +120,32 @@ def _fact_reference(node, profile, wanted, observed_at):
         "aid_bracket",
     }:
         return None
+    records = profile.get("qualification_records", [])
+    if len({row.get("id") for row in records}) != len(records):
+        return None
+    records = [r for r in records if _current_record(r, day, snapshot)]
+    period_fact = {}
     distinct = {"enrolled", "leave", "graduated"}
     if kind == "enrollment":
-        if node["value"] not in distinct:
+        periods = [r for r in records if r["kind"] == "academic_term"]
+        terms = {r["details"].get("term") for r in periods}
+        if node["value"] not in distinct or len(terms) != 1:
             return None
-    elif not node.get("term") or node["term"][:4] > day[:4] or rule_gaps(node):
-        return None
-    for row in profile.get("qualification_records", []):
-        timestamp = iso(row.get("updated_at"), None)
-        if not (
-            row.get("kind") == kind
-            and row.get("id")
-            and type(row.get("version")) is int
-            and row["version"] > 0
-            and timestamp
-            and datetime.fromisoformat(timestamp) <= datetime.fromisoformat(observed_at)
-            and row.get("valid_from")
-            and row.get("valid_until")
-            and row["valid_from"] <= day <= row["valid_until"]
-            and (not row.get("evidence_fact") or row.get("evidence_current") is True)
-            and effective_status(row, day) == "confirmed"
-        ):
+        term = terms.pop()
+        if not isinstance(term, str) or term[:4] != day[:4]:
+            return None
+        period_fact["period_reference"] = {
+            "id_sha256": digest(periods[0]["id"]),
+            "version": periods[0]["version"],
+        }
+    else:
+        term = node.get("term")
+        if not term or term[:4] > day[:4] or rule_gaps(node):
+            return None
+    for row in records:
+        if row["kind"] != kind or row["details"].get("term") != term:
             continue
-        details = row["details"]
-        if kind == "enrollment" and details.get("value") not in distinct:
-            continue
-        if kind != "enrollment" and details.get("term") != node["term"]:
+        if kind == "enrollment" and row["details"].get("value") not in distinct:
             continue
         if (
             qualification_condition(
@@ -143,8 +160,10 @@ def _fact_reference(node, profile, wanted, observed_at):
                 "id_sha256": digest(row["id"]),
                 "version": row["version"],
                 "as_of": day,
-                "updated_at": timestamp,
-                **{k: node[k] for k in ("term", "period") if k in node},
+                "updated_at": iso(row["updated_at"], None),
+                "term": term,
+                **({"period": node["period"]} if "period" in node else {}),
+                **period_fact,
             }
     return None
 
@@ -209,7 +228,7 @@ def rejection_proof(opportunity, profile, coverage, verdict, *, clock):
         if node["op"] == "predicate":
             if check_condition(expr, profile) != wanted:
                 return None
-            reference = _fact_reference(expr, profile, wanted, observed_at)
+            reference = _fact_reference(expr, profile, wanted, snapshot)
             if not reference:
                 return None
             return evidence | {"result": wanted, "fact_reference": reference}

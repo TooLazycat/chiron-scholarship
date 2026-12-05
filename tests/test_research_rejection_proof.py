@@ -31,7 +31,18 @@ def profile(value="graduated"):
                 "valid_from": "2026-09-01",
                 "valid_until": "2026-12-31",
                 "updated_at": "2026-11-27T10:00:00+00:00",
-            }
+            },
+            {
+                "id": "private-period",
+                "version": 1,
+                "kind": "academic_term",
+                "name": "학기",
+                "details": {"term": "2026-2"},
+                "status": "confirmed",
+                "valid_from": "2026-09-01",
+                "valid_until": "2026-12-31",
+                "updated_at": "2026-11-27T10:00:00+00:00",
+            },
         ],
     }
 
@@ -231,3 +242,25 @@ class RejectionProofTest(WorkspaceTest):
         self.store.apply([scan(detail.record)])
         result = self.research(self.store.get(record.key), profile("leave"))
         self.assertEqual(result["decision"], "NEEDS_VERIFICATION")
+
+    def test_withdrawn_revisions_and_mismatched_enrollment_terms_are_ambiguous(self):
+        opp = self.capture(ALL, "① 재학생", DOC, END)
+        for case in (
+            "duplicate",
+            "different_period",
+            "future",
+            "missing_period",
+            "different_current_periods",
+        ):
+            person = profile("leave")
+            records = person["qualification_records"]
+            if case == "duplicate":
+                records.append(records[0] | {"status": "withdrawn", "version": 4})
+            elif case == "missing_period":
+                records.pop()
+            elif case == "different_current_periods":
+                records.append(records[1] | {"id": "other-term", "details": {"term": "2026-1"}})
+            else:
+                records[0]["details"]["term"] = "2029-2" if case == "future" else "2026-1"
+            with self.subTest(case=case):
+                self.assertEqual(self.research(opp, person)["decision"], "NEEDS_VERIFICATION")
