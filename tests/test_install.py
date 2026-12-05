@@ -143,7 +143,6 @@ class SourceTests(unittest.TestCase):
             ["a."],
             ["node", "node/child"],
             ["x/space "],
-            ["a\\file"],
             ["dir/a", "DIR/else"],
             ["café.md", "cafe\u0301.md"],
         ]:
@@ -154,6 +153,14 @@ class SourceTests(unittest.TestCase):
                 data.seek(0)
                 with zipfile.ZipFile(data) as z, self.assertRaises(ValueError):
                     install_source.inspect_zip(z, 10_000)
+        # A Windows reader exposes a normalized filename and the original spelling.
+        with io.BytesIO() as data, zipfile.ZipFile(data, "w") as archive:
+            archive.writestr("a/file", b"x")
+            member = archive.infolist()[0]
+            self.assertIn("a/file", install_source.inspect_zip(archive, 10_000))
+            member.orig_filename = "a\\file"
+            with self.assertRaises(ValueError):
+                install_source.inspect_zip(archive, 10_000)
 
     def test_unlisted_or_corrupted_wheel(self):
         with zipfile.ZipFile(self.wheel, "a") as z:
@@ -204,11 +211,11 @@ class SourceTests(unittest.TestCase):
             "a==1 --hash=md5:" + "f" * 32,
             "a==1 --hash=sha256:" + "f" * 64 + "\na==2 --hash=sha256:" + "e" * 64,
         ]:
-            lock.write_text(line)
+            lock.write_bytes(line.encode())
             with self.assertRaises(ValueError):
                 install_source.checked_lock(self.root, sha(line.encode()))
         valid = "mcp==1.30.0 --hash=sha256:" + "d" * 64 + "\n"
-        lock.write_text(valid)
+        lock.write_bytes(valid.encode())
         self.assertIn("mcp", install_source.checked_lock(self.root, sha(valid.encode()))[1])
         with self.assertRaises(ValueError):
             install_source.checked_lock(self.root, "1" * 64)
@@ -367,6 +374,10 @@ class LifecycleTests(unittest.TestCase):
     def test_auto_selects_one_session_and_does_not_guess_from_installed_programs(self):
         home = self.root / "isolated home"
         home.mkdir()
+        environment = install_source.local_environment() | {
+            "HOME": str(home),
+            "USERPROFILE": str(home),
+        }
         command = [
             "install",
             *self.args,
@@ -382,7 +393,10 @@ class LifecycleTests(unittest.TestCase):
             ("GEMINI_CLI", "1", "gemini"),
             ("CODEX_THREAD_ID", "synthetic-session", "codex"),
         ]:
-            with self.subTest(client=client), patch.dict(os.environ, {marker: value}, clear=True):
+            with (
+                self.subTest(client=client),
+                patch.dict(os.environ, environment | {marker: value}, clear=True),
+            ):
                 plan = self.cmd(*command, "--dry-run")
                 self.assertEqual(plan["client_detection"], {client: True})
                 self.assertEqual([entry["client"] for entry in plan["clients"]], [client])

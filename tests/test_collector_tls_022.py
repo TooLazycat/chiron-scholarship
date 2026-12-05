@@ -1,5 +1,6 @@
 import os
 import ssl
+from pathlib import PurePosixPath
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock, patch
@@ -35,7 +36,8 @@ class CollectorTLS(TestCase):
                         "chiron.platform_runtime.ssl.get_default_verify_paths",
                         return_value=SimpleNamespace(cafile=None, capath=capath),
                     ),
-                    patch("chiron.platform_runtime.Path.is_file", return_value=exists),
+                    patch("chiron.platform_runtime.Path", PurePosixPath),
+                    patch.object(PurePosixPath, "is_file", return_value=exists, create=True),
                 ):
                     collector = PublicHTTPS(frozenset({"school.example"}))
                     self.assertIs(collector._context, context)

@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 import platform
-import resource
 import subprocess
 import sys
 import tarfile
@@ -165,7 +164,12 @@ def main():
         start = time.monotonic()
         version, cases = observe(folder / "repo", folder / "study", inputs)
         elapsed = time.monotonic() - start
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    peak_parent_rss_bytes = None
+    if sys.platform != "win32":
+        import resource
+
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        peak_parent_rss_bytes = rss if sys.platform == "darwin" else rss * 1024
     print(
         json.dumps(
             {
@@ -189,7 +193,7 @@ def main():
                     platform.python_version(),
                 ],
                 "elapsed_seconds": elapsed,
-                "peak_parent_rss_bytes": rss if sys.platform == "darwin" else rss * 1024,
+                "peak_parent_rss_bytes": peak_parent_rss_bytes,
                 "api_calls": 0,
                 "api_cost": 0,
                 "cases": cases,

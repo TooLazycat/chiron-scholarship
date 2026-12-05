@@ -67,7 +67,8 @@ def verify_hash(path, expected):
 
 def inspect_zip(archive, cap):
     infos = archive.infolist()
-    names = [m.filename for m in infos]
+    # Windows zipfile normalizes separators before exposing filename.
+    names = [m.orig_filename for m in infos]
     files = {}
     if len(infos) > 12000 or len(names) != len({path_key(n.rstrip("/")) for n in names}):
         raise ValueError("Duplicate or excessive archive entries")

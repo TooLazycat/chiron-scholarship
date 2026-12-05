@@ -6,6 +6,8 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const MANAGER = 'org.project-chiron.installer/1';
+// Windows 설치기는 8.3 별칭을 긴 경로로 풀어 영수증에 저장한다.
+const resolveOnDisk = process.platform === 'win32' ? fs.realpathSync.native : fs.realpathSync;
 
 function runtimePrefix(platform, home, environment) {
   const paths = platform === 'win32' ? path.win32 : path.posix;
@@ -75,7 +77,7 @@ function managedDataDirectory(prefix, configured) {
   let root;
   try {
     if (!fs.lstatSync(prefix).isDirectory()) throw new Error();
-    root = fs.realpathSync(prefix);
+    root = resolveOnDisk(prefix);
   } catch {
     throw new Error('Install the CHIRON MCP runtime first or check CHIRON_RUNTIME_PREFIX.');
   }
@@ -88,7 +90,7 @@ function managedDataDirectory(prefix, configured) {
   let data;
   try {
     if (!fs.lstatSync(state.data_dir).isDirectory()) throw new Error();
-    data = fs.realpathSync(state.data_dir);
+    data = resolveOnDisk(state.data_dir);
     if (contains(root, data) || contains(data, root) || !fs.lstatSync(path.join(data, 'public.sqlite3')).isFile()) {
       throw new Error();
     }
@@ -97,7 +99,7 @@ function managedDataDirectory(prefix, configured) {
   }
   if (configured) {
     try {
-      if (!absoluteLocation(configured) || path.relative(data, fs.realpathSync(configured)) !== '') {
+      if (!absoluteLocation(configured) || path.relative(data, resolveOnDisk(configured)) !== '') {
         throw new Error();
       }
     } catch {

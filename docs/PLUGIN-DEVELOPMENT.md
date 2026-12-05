@@ -26,7 +26,7 @@
 | Linux | `${XDG_DATA_HOME:-~/.local/share}/chiron-runtime/venv/bin/python` |
 | Windows | `%LOCALAPPDATA%\CHIRON-runtime\venv\Scripts\python.exe` |
 
-기본 위치 외에 런타임을 설치했으면 앱에 `CHIRON_RUNTIME_PREFIX`를 절대 경로로 전달합니다. 런처는 그 경로의 `owner.json`이 기록한 소유자와 접두 경로를 확인하고, `current.json`에 저장된 절대 `data_dir`에서 기존 `public.sqlite3`를 엽니다. 설치 시 `--data-dir`로 선택한 폴더도 GUI에 환경변수를 추가하지 않고 사용할 수 있습니다. Windows 네이티브 앱과 WSL은 각각의 OS 런타임과 데이터 위치를 사용합니다.
+기본 위치 외에 런타임을 설치했으면 앱에 `CHIRON_RUNTIME_PREFIX`를 절대 경로로 전달합니다. 런처는 그 경로의 `owner.json`이 기록한 소유자와 접두 경로를 확인하고, `current.json`에 저장된 절대 `data_dir`에서 기존 `public.sqlite3`를 엽니다. 설치 시 `--data-dir`로 선택한 폴더도 GUI에 환경변수를 추가하지 않고 사용할 수 있습니다. Windows 네이티브 앱과 WSL은 각각의 OS 런타임과 데이터 위치를 사용합니다. Windows 복구 브랜치의 런처는 8.3 짧은 이름과 원래 이름이 같은 폴더를 가리키면 설치 때 기록한 경로와 일치하는 것으로 처리합니다.
 
 앱에 `CHIRON_DATA_DIR`이 이미 지정돼 있으면 관리자가 기록한 경로와 일치해야 합니다. 불일치, 손상된 설치 기록, 공개 DB 누락은 시작 오류로 표시됩니다. 이때 앱의 환경변수와 설치 관리자의 `status` 출력을 확인하세요. 독립된 두 DB를 사용할 때는 설치 접두 경로를 각각 구성할 수 있습니다.
 

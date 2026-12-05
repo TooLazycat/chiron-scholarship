@@ -31,6 +31,10 @@
 
 복구 브랜치에서 패키지 원본 `8d0470f`로 Windows Server 2025와 Ubuntu 24.04의 설치 과정을 실행했다. Linux에서 후보 설치 후 도구 7개를 호출하고 다시 연결했으며, 이후 별도로 실행한 의존성 없는 전체 검사에서 시험 실패 0건과 예상하지 못한 생략 4건이 나와 게이트가 멈췄다. 문서 출력, MCP SDK 및 JSON Schema 검증기가 없는 경우에 해당하는 생략 사유였다. 검사기는 해당 의존성이 없는 환경을 구별하고 클라이언트 패키지 일곱 종류를 대조하도록 고쳤다. 제품과 패키지 판본은 처음 검증한 원본을 사용한다. [첫 운영체제별 실행](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47494506903), [복구 PR 및 후속 검사](https://github.com/jhchoi0309/Project-CHIRON/pull/32)
 
+원본의 Windows 전체 검사는 839건 중 실패 4건, 오류 11건으로 중단됐다. 선별 실행에서 같은 15건을 재현했다. 한글 경로를 담은 설치 계획, ZIP 파일명의 운영체제별 처리와 플러그인 런처의 Windows 짧은 경로 비교를 복구 후속 변경에서 고쳤다. 테스트는 인코딩, 줄끝, 격리 홈과 모의 운영체제를 명시하도록 수정했다. Windows에서 측정할 수 없는 관찰기 메모리는 미측정으로 기록한다. 이 변경들은 보관한 `8d0470f` 설치 ZIP에 포함되지 않는다. [Windows 실패 재현과 패키지 비교](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47495512745), [Windows 짧은 경로 대조](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47495629324)
+
+Ubuntu 후속 실행은 전체 core, 개발 의존성, HTTP 소켓과 Ruff를 통과했다. 그다음 빌드 도구의 wheel 안에 포함된 하위 패키지 메타데이터까지 집계해 중단됐다. 빌드 도구의 이름과 버전은 최상위 메타데이터에서 읽고, 게시처의 SHA-256으로 파일 전체를 대조한다. [Ubuntu 후속 실행](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47495512745)
+
 ## 남은 제약
 
 영남대의 원래 마감과 연장 마감을 함께 적은 정정 공고에서 후보는 연장일을 채택하지 못했다. 연세대 희망근로지 공고는 여러 일정이 있는 전체 본문에서 유보했다. 연세대 대학원 공고는 보관된 PDF에서 시간대 표기를 읽었지만 상세 제목과 첨부의 연결을 검증하지 못했다. 이 9건으로 제품을 다시 튜닝하지 않았다. [정정 시점 보조 시험](generalization/candidate-correction.json), [첨부를 포함한 재생](generalization/attachment-probe/README.md)

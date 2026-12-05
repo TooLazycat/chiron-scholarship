@@ -173,9 +173,9 @@ console.log(JSON.stringify(result));"""
                 ],
                 capture_output=True,
                 text=True,
-                check=True,
                 timeout=10,
             )
+            self.assertEqual(accepted.returncode, 0, accepted.stderr)
             self.assertEqual(Path(accepted.stdout.strip()), data.resolve())
             check("CHIRON_DATA_DIR differs", CHIRON_DATA_DIR=str(other))
             (prefix / "owner.json").write_text(

@@ -266,7 +266,7 @@ class NativeRun:
         )
         verified = {}
         for artifact in build_tools.glob("*.whl"):
-            name, version = prepare_wheelhouse.wheel_info(artifact)
+            name, version = prepare_wheelhouse.wheel_info(artifact, top_level_only=True)
             require(f"{name}=={version}" in pins, "Unexpected build tool")
             checksum = sha(artifact)
             require(

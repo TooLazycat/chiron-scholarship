@@ -124,9 +124,9 @@ class SharedMemoryTests(SharedMemoryFixture):
         report = export_local_files(self.chiron.memory, self.owner)
         bundle = Path(report["bundle"])
         self.assertTrue(verify_local_files(bundle)["ok"])
-        self.assertIn("재학증명서", (bundle / "state/HANDOFF.md").read_text())
+        self.assertIn("재학증명서", (bundle / "state/HANDOFF.md").read_text(encoding="utf-8"))
         path = bundle / "memory/PROFILE.json"
-        payload = json.loads(path.read_text())
+        payload = json.loads(path.read_bytes())
         self.assertNotIn("financial_context", payload["profile"])
         payload["profile"]["year"] = 4
         path.write_text(json.dumps(payload), encoding="utf-8")
