@@ -1,5 +1,7 @@
 # PROJECT CHIRON 아키텍처
 
+공고 조회 시 시작과 마감의 순서를 같은 모집 범위에서 확인한다. 두 날짜가 뒤집히면 원문 인용은 남겨 두고 추천과 준비 일정에서 확정 마감을 보류한다. 시간대가 다른 시각은 절대시각으로 대조한다. [시간 순서 반례](verification/final-041/temporal/README.md), [접수 판정](src/chiron/matching.py)
+
 준비 상태별 추천은 M08의 자격 판정과 M12의 공식 접수 기간을 따로 계산한다. 사용자가 지금 접수할 기회를 요청하면 기간을 확인한 뒤 그룹별 개수 제한과 순위를 적용한다. 개별 공고 조회도 같은 접수 기준을 사용한다. [추천 구현](src/chiron/readiness_recommendations.py), [공고별 출력 계약](docs/modules/opportunity-readiness.schema.json)
 
 공식 상세 URL에서 읽은 채용 조건은 로컬 검토 화면에 공고 출처와 함께 표시한다. 준비한 파일과 실제 첨부 요건을 각각 확인할 수 있다. 지원서 윤문에는 승인된 클라이언트의 설치 목록과 해당 문서에 허용한 구절을 사용한다. [로컬 검토 경로](src/chiron/application_workflow.py), [편집 권한](docs/ADAPTIVE-WRITING.md)

@@ -1,0 +1,99 @@
+{
+  "product": "87bf217823116611f82271c88b9ed81d85b5f05a",
+  "frozen_input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "as_of": "2026-12-04T00:00:00+09:00",
+  "rules": {
+    "case_records_sha256": "1b01ebd70419b3de7a7ad685264d14d420d17f25ee840dc158216ddf6ff7f193",
+    "product_source_sha256": "fbadf4e76b312af1bb2895ca605811cd8d8e18ec7b1a52710415b4cd05d0ef9d",
+    "predictor_settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef",
+    "accuracy": {
+      "numerator": 44,
+      "denominator": 70,
+      "rate": 0.6286
+    },
+    "abstained": {
+      "numerator": 65,
+      "denominator": 70,
+      "rate": 0.9286
+    },
+    "strict_typed_leaf_recall": {
+      "numerator": 27,
+      "denominator": 37,
+      "rate": 0.7297
+    },
+    "false_eligible_among_noneligible": {
+      "numerator": 0,
+      "denominator": 70,
+      "rate": 0.0
+    },
+    "false_ineligible_among_nonineligible": {
+      "numerator": 0,
+      "denominator": 39,
+      "rate": 0.0
+    },
+    "ineligible_recall": {
+      "numerator": 5,
+      "denominator": 31,
+      "rate": 0.1613
+    },
+    "eligible_recall": null,
+    "strict_leaf_recall_including_unparsed": {
+      "numerator": 31,
+      "denominator": 67,
+      "rate": 0.4627
+    },
+    "rule_returned": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    }
+  },
+  "availability": {
+    "expired": 8,
+    "unknown": 2
+  },
+  "deadline_day": {
+    "numerator": 8,
+    "denominator": 10,
+    "rate": 0.8
+  },
+  "deadline_instant": {
+    "numerator": 3,
+    "denominator": 6,
+    "rate": 0.5
+  },
+  "hybrid": {
+    "issued_notices": 5,
+    "segments": 7,
+    "request_sha256": "785bb1b71d671b464f0bd5b6851d56aa7f0a0c33d431a7d11858c286f3d66eab",
+    "registered_batch_matches": true,
+    "new_model_calls": 0,
+    "outcome": "scored_first_response",
+    "raw_response_sha256": "e8a65046ab8f07e67f8a3e52d74a32deed6d120cd0fbacef3acd73abeacde9b2",
+    "schema_valid": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1.0
+    },
+    "runtime_valid": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1.0
+    },
+    "corroborated": {
+      "numerator": 0,
+      "denominator": 5,
+      "rate": 0.0
+    },
+    "rules_vs_hybrid": {
+      "unchanged_decisions": 70,
+      "total_decisions": 70,
+      "unchanged_evidence_maps": 10,
+      "notices": 10
+    },
+    "reasons": {
+      "MEANING_NOT_INDEPENDENTLY_ESTABLISHED": 4,
+      "NO_INTERPRETATION": 3
+    }
+  }
+}
