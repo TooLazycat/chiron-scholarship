@@ -1,6 +1,6 @@
 # PROJECT CHIRON Public Alpha installation
 
-[v0.4.1rc1 검증용 후보와 설치 조건](../RELEASE-0.4.1rc1.md)
+[v0.4.1rc2 검증용 후보와 설치 조건](../RELEASE-0.4.1rc2.md)
 
 The v0.4.0 Public Alpha prepares four application documents as PDF and DOCX for local review. Install the optional document dependencies in a dedicated environment and connect a local AI client with the owner’s approval. Live recruitment-site form filling, applicant time savings and independent eligible-case recall remain unverified. [Installation and supported scope](../RELEASE-0.4.0.md), [local portfolio walkthrough (Korean)](../OWNER-APPLICATION-PILOT.md)
 
