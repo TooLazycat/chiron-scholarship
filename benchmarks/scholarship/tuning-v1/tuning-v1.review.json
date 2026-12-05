@@ -1,0 +1,257 @@
+[
+  {
+    "id": "tune-csu-campus-2027-1",
+    "field": "required_rule",
+    "reason": "예외 범위: 학점·F는 은혜/교역자자녀/사랑, 평점은 여기에 외국인까지 예외. 장학금 종류별 ANY로 나눔"
+  },
+  {
+    "id": "tune-csu-campus-2027-1",
+    "field": "required_rule",
+    "reason": "'신규자만 신청'(보훈·북한이탈·외국인)은 기존 수혜자 자동 지급 뜻으로 보고 자격식에서 뺌"
+  },
+  {
+    "id": "tune-csu-campus-2027-1",
+    "field": "required_rule",
+    "reason": "'재학 8학기 이내 장학금 수혜 대상자'와 신청 대상 8학기 이내는 같은 조건으로 한 번만 씀"
+  },
+  {
+    "id": "tune-dongguk-kosafsci-2026-2",
+    "field": "deadline",
+    "reason": "마감이 23일 23:59에서 24일 10:00으로 연장됨(취소선)"
+  },
+  {
+    "id": "tune-dongjin-chem-2026",
+    "field": "required_rule",
+    "reason": "평점 기간(누적/직전)이 없어 gpa 대신 [미지원]"
+  },
+  {
+    "id": "tune-dongjin-chem-2026",
+    "field": "required_rule",
+    "reason": "'경제적 도움이 필요한 자 우대'는 우대라 뺌"
+  },
+  {
+    "id": "tune-dongjin-chem-2026",
+    "field": "deadline",
+    "reason": "신청 기간 10.30과 선발 일정표 접수 11.6이 다름 → AMBIGUOUS"
+  },
+  {
+    "id": "tune-hallym-campus-2027-1",
+    "field": "required_rule",
+    "reason": "재학성적우수장학금(4학년 졸업예정·초과학기 제외)·조기졸업 탈락자 성적기반 제외는 이 신청 대상 장학금이 아니라 자격식에서 뺌"
+  },
+  {
+    "id": "tune-hallym-campus-2027-1",
+    "field": "required_rule",
+    "reason": "리더십 평점은 학기(2026-2)는 있으나 만점이 없어 [미지원]"
+  },
+  {
+    "id": "tune-hallym-work-2026-2",
+    "field": "required_rule",
+    "reason": "'근로 부서 추천자 우선 선발'은 우대라 뺌"
+  },
+  {
+    "id": "tune-hallym-work-2026-2",
+    "field": "required_rule",
+    "reason": "제외 목록이 '등'으로 열려 있음"
+  },
+  {
+    "id": "tune-hanshin-grad-2027-1",
+    "field": "required_rule",
+    "reason": "초과학기는 학기(2027-1)가 본문에 직접 붙어 있지 않아 regular_semester_exceeded 대신 unparsed"
+  },
+  {
+    "id": "tune-hanshin-grad-2027-1",
+    "field": "required_rule",
+    "reason": "'1인 1종 수혜'는 중복 제한이라 자격식에서 뺌"
+  },
+  {
+    "id": "tune-hanshin-grad-2027-1",
+    "field": "required_rule",
+    "reason": "6학점은 '직전학기'가 명시돼 credits, 평점은 만점이 없어 unparsed"
+  },
+  {
+    "id": "tune-hanshin-grad-2027-1",
+    "field": "required_rule",
+    "reason": "엔진 노드 상한(50) 때문에 대학원별 장학 대상을 한 unparsed로 묶음(본교출신만 학석사연계 제외 때문에 따로 둠)"
+  },
+  {
+    "id": "tune-inha-kwanjeong-2027",
+    "field": "required_rule",
+    "reason": "만 24세 기준일은 '2027년도 기준 / 2003.1.1. 이후 출생자'에서 2027-12-31로 옮김 → AMBIGUOUS"
+  },
+  {
+    "id": "tune-inha-kwanjeong-2027",
+    "field": "required_rule",
+    "reason": "'영주권자, 복수국적자는 원칙적으로 지원 불가'를 NOT으로 넣음(원칙적)"
+  },
+  {
+    "id": "tune-inha-kwanjeong-2027",
+    "field": "required_rule",
+    "reason": "'타 교외장학재단 추천 이력자는 선발에서 제외될 수 있음'은 재량이라 뺌"
+  },
+  {
+    "id": "tune-inje-lowincome-2026-2",
+    "field": "source",
+    "reason": "url은 인제군 게시판 첨부 공고문 PDF 다운로드 링크"
+  },
+  {
+    "id": "tune-inje-lowincome-2026-2",
+    "field": "required_rule",
+    "reason": "특별장학금은 중·고등학생도 대상이라 대학생 조건을 일반장학금 가지에만 둠"
+  },
+  {
+    "id": "tune-inje-lowincome-2026-2",
+    "field": "required_rule",
+    "reason": "생계·의료급여 가구 우선선발은 선발 순서라 뺌"
+  },
+  {
+    "id": "tune-karts-helper-2026-2",
+    "field": "required_rule",
+    "reason": "국가근로도우미 분야만 씀. 전문교육지원인력(속기사·수어통역사 자격증)은 다른 대상"
+  },
+  {
+    "id": "tune-karts-helper-2026-2",
+    "field": "required_rule",
+    "reason": "국가근로장학금 신청 여부는 명시 요건이 아니라 넣지 않음"
+  },
+  {
+    "id": "tune-kau-emons-2027",
+    "field": "required_rule",
+    "reason": "C6: 선발 뒤 의무(수여식/OT/재학 유지)는 자격식에서 제외"
+  },
+  {
+    "id": "tune-kau-emons-2027",
+    "field": "required_rule",
+    "reason": "대학원생 제외는 석사·박사 과정 및 수료자. NOT(graduate)로 씀"
+  },
+  {
+    "id": "tune-kookmin-ns-2026-2",
+    "field": "required_rule",
+    "reason": "지원구간 9구간은 학기가 없어 term 없음"
+  },
+  {
+    "id": "tune-kookmin-ns-2026-2",
+    "field": "required_rule",
+    "reason": "직전학기 국가근로 미선발자 분리 선발은 선발 방식이라 뺌"
+  },
+  {
+    "id": "tune-korea-kuhope-2026-2",
+    "field": "required_rule",
+    "reason": "지원구간 3구간 이하는 학기가 없어 AID(3) (term 없음). 2027-1부터 '가' 구간으로 바뀐다는 주석 있음"
+  },
+  {
+    "id": "tune-korea-kuhope-2026-2",
+    "field": "required_rule",
+    "reason": "'선발기준'으로 적혔지만 모두 문턱 조건이라 자격식에 넣음"
+  },
+  {
+    "id": "tune-kosaf-khnp-2026",
+    "field": "required_rule",
+    "reason": "인정 학과 목록은 첨부(붙임3)에만 있어 unparsed"
+  },
+  {
+    "id": "tune-kosaf-khnp-2026",
+    "field": "required_rule",
+    "reason": "삼성·한수원 타 장학금 동일 학기 중복 불가를 제외 조건으로 넣음 → AMBIGUOUS"
+  },
+  {
+    "id": "tune-mju-winter-2026",
+    "field": "required_rule",
+    "reason": "'근로예상시간 10시간 미만 표기 시 선발 불가'를 자격으로 넣음"
+  },
+  {
+    "id": "tune-mju-winter-2026",
+    "field": "required_rule",
+    "reason": "우대사항(근무시간·계절학기)은 뺌"
+  },
+  {
+    "id": "tune-paju-happy-2026-2",
+    "field": "required_rule",
+    "reason": "residency_months as_of는 공고일(2026. 6. 24.)"
+  },
+  {
+    "id": "tune-paju-happy-2026-2",
+    "field": "required_rule",
+    "reason": "분야별 선발 기준·신청제외 사유는 첨부(hwp)에만 있어 complete=False"
+  },
+  {
+    "id": "tune-pknu-special-2026-2",
+    "field": "required_rule",
+    "reason": "평점평균 만점이 없어 gpa 대신 [미지원] unparsed"
+  },
+  {
+    "id": "tune-pknu-special-2026-2",
+    "field": "required_rule",
+    "reason": "'신규자만 신청'(국가유공자·북한이탈주민)은 기존 수혜자는 신청 없이 계속 수혜라는 뜻이라 자격식에 넣지 않음"
+  },
+  {
+    "id": "tune-pknu-special-2026-2",
+    "field": "required_rule",
+    "reason": "북한이탈주민 법정교육 이수는 지급 조건(선발 뒤)으로 보고 뺌"
+  },
+  {
+    "id": "tune-seoulfuture-chungchun-2026",
+    "field": "required_rule",
+    "reason": "4년제와 전문대가 모두 대상이라 institution_type 대신 unparsed"
+  },
+  {
+    "id": "tune-seoulfuture-chungchun-2026",
+    "field": "required_rule",
+    "reason": "세부 요건은 별도 선발 공고문(첨부)에 있을 수 있음"
+  },
+  {
+    "id": "tune-swu-hyupsung-2027",
+    "field": "required_rule",
+    "reason": "C6: 선발 뒤 의무(수여식/OT/재학 유지)는 자격식에서 제외"
+  },
+  {
+    "id": "tune-swu-hyupsung-2027",
+    "field": "required_rule",
+    "reason": "'2027년 기준 2~3학년'은 year_in에 학기 키가 없어 unparsed"
+  },
+  {
+    "id": "tune-swu-hyupsung-2027",
+    "field": "required_rule",
+    "reason": "편입생 제출서류가 있으나 지원자격 표에 편입생 경로가 없음. 세부는 첨부 선발계획안"
+  },
+  {
+    "id": "tune-uljin-univ-2026",
+    "field": "source",
+    "reason": "url은 울진군 게시판 첨부 공고문 다운로드. 본문은 PDF 줄바꿈이 남아 있음"
+  },
+  {
+    "id": "tune-uljin-univ-2026",
+    "field": "deadline",
+    "reason": "2차 접수(2026. 9. 1. ~ 9. 18.)는 1차 미접수자·복학생 대상. 1차 마감을 씀"
+  },
+  {
+    "id": "tune-uljin-univ-2026",
+    "field": "required_rule",
+    "reason": "평점 학기(26년도 1학기)·만점(4.5)이 표에 적혀 gpa term 2026-1. 학점 12는 기간이 '한 학기'뿐이라 previous_term으로 씀"
+  },
+  {
+    "id": "tune-uljin-univ-2026",
+    "field": "required_rule",
+    "reason": "직장인은 직장인 장학금(학업우수 직장인)만 신청 가능. 별도 가지로 나누지 않음"
+  },
+  {
+    "id": "tune-yonsei-bkeng-2026-2",
+    "field": "required_rule",
+    "reason": "BK 장학생 분야만 자격식으로 씀. Non-BK 조교·BK 참여 대학원생은 요건이 다름(참여 대학원생은 학기·4대보험 요건만)"
+  },
+  {
+    "id": "tune-yonsei-bkeng-2026-2",
+    "field": "required_rule",
+    "reason": "GPA 만점·기간은 영문 문단(3.3/4.3 previous semester)에서 가져옴. 한글 문단은 '최근 학기', 만점 없음 → AMBIGUOUS"
+  },
+  {
+    "id": "tune-yonsei-bkeng-2026-2",
+    "field": "required_rule",
+    "reason": "도입부는 '타 장학금이 등록금보다 적으면 지원 가능'이라 하나 BK 장학생 항목은 '지원 불가능'으로 적음. BK 항목 기준으로 NOT"
+  },
+  {
+    "id": "tune-yonsei-bkeng-2026-2",
+    "field": "deadline",
+    "reason": "본문 두 곳의 요일이 다름(07. 26.(일) / 2026.07.26 (수)). 날짜는 같음"
+  }
+]
