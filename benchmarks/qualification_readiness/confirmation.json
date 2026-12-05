@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "as_of": "2030-06-01T09:00:00+09:00",
+  "scope": "첫 22건의 수정 확인 뒤 새로 구성한 합성 확인 사례. 팀원 보관 독립 평가와 무관하다.",
+  "cases": [
+    {"id":"training-new-title","clause":"지역기록 직무교육 이수자","records":[{"kind":"training","name":"지역기록 직무교육","details":{"provider":"가상연구원","completion_date":"2029-11-01"}}],"expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"training-near-title","clause":"지역기록 직무교육 이수자","records":[{"kind":"training","name":"지역조사 직무교육","details":{"provider":"가상연구원","completion_date":"2029-11-01"}}],"expected":"NEEDS_VERIFICATION","allow_questions":["training"]},
+    {"id":"award-wrong-term","clause":"2030-1학기 청람장학금 수혜자는 제외","records":[{"kind":"scholarship","name":"청람장학금","details":{"term":"2029-2","award_status":"received","category":"living"}}],"expected":"NEEDS_VERIFICATION","allow_questions":["scholarship"]},
+    {"id":"award-wrong-program","clause":"2030-1학기 청람장학금 수혜자는 제외","records":[{"kind":"scholarship","name":"청명장학금","details":{"term":"2030-1","award_status":"received","category":"living"}}],"expected":"NEEDS_VERIFICATION","allow_questions":["scholarship"]},
+    {"id":"reference-missing","clause":"지도교수 추천서 필수","expected_kind":"reference","expected":"CONDITIONAL","action":"reference","allow_questions":[]},
+    {"id":"deadline-past","clause":"학교장 추천 필수","deadline":"2030-05-29","expected":"NEEDS_VERIFICATION","allow_questions":["nomination"]},
+    {"id":"interview-followup","field":"selection","clause":"2차 면접에서 활동 이력을 확인합니다.","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"document-where-applicable","field":"documents","clause":"해당자에 한해 경력증명서 제출","expected":"ELIGIBLE","allow_questions":[]}
+  ]
+}

@@ -14,7 +14,19 @@ def _instant(text):
     return value.astimezone(UTC)
 
 
-def _preparation(deadline, status, request, clock):
+def _planning_boundary(deadline):
+    if not deadline:
+        return None
+    if deadline.get("precision") == "date":
+        return datetime.combine(date.fromisoformat(deadline["value"]), time.min, KST).astimezone(
+            UTC
+        )
+    if deadline.get("precision") == "datetime":
+        return _instant(deadline["value"])
+    return None
+
+
+def _preparation(deadline, status, request, clock, task_bounds=None):
     if not isinstance(request, dict) or request.keys() != {"tasks", "availability"}:
         raise ValueError("Provide ordered tasks and available time slots")
     tasks, slots = request["tasks"], request["availability"]
@@ -45,21 +57,21 @@ def _preparation(deadline, status, request, clock):
     if any(start < previous[1] for previous, (start, _) in pairwise(windows)):
         raise ValueError("Available time slots must not overlap")
     result = {"status": "deadline_unverified", "proposals": [], "unscheduled": tasks.copy()}
-    if not deadline or status in {"closed", "expired"}:
-        if status in {"closed", "expired"}:
-            result["status"] = "closed"
+    if status in {"closed", "expired"}:
+        result["status"] = "closed"
         return result
-    if deadline.get("precision") == "date":
-        # Korean notices use KST. The start of that day is a conservative preparation target.
-        boundary = datetime.combine(
-            date.fromisoformat(deadline["value"]), time.min, KST
-        ).astimezone(UTC)
-        result["boundary_basis"] = "prepare_before_deadline_day_kst"
-    elif deadline.get("precision") == "datetime":
-        boundary = _instant(deadline["value"])
-        result["boundary_basis"] = "verified_deadline"
+    boundary = _planning_boundary(deadline)
+    if boundary is None:
+        if not task_bounds or not all(task_bounds):
+            return result
+        boundary = max(task_bounds)
+        result["boundary_basis"] = "verified_task_deadlines"
     else:
-        return result
+        result["boundary_basis"] = (
+            "prepare_before_deadline_day_kst"
+            if deadline["precision"] == "date"
+            else "verified_deadline"
+        )
     result["planning_boundary"] = boundary.isoformat()
     now = clock or datetime.now(UTC)
     pending, proposals = len(tasks), []
@@ -67,6 +79,8 @@ def _preparation(deadline, status, request, clock):
         start, end = max(start, now), min(end, boundary)
         while pending and start < end:
             task = tasks[pending - 1]
+            if task_bounds and task_bounds[pending - 1] is not None:
+                end = min(end, task_bounds[pending - 1])
             planned_start = end - timedelta(minutes=task["minutes"])
             if planned_start < start:
                 break
@@ -80,8 +94,70 @@ def _preparation(deadline, status, request, clock):
     return result
 
 
+def _requirement_schedule(plan, readiness, request, clock):
+    pending = [
+        row
+        for row in readiness["requirements"]
+        if row["stage"] in {"eligibility", "application"}
+        and row["status"] != "met"
+        and row["action"]
+        and row["mandatory"] is not False
+    ]
+    plan["requirements"] = [
+        {key: row[key] for key in ("id", "description", "stage", "mandatory", "action", "deadline")}
+        for row in pending
+    ]
+    if request is None:
+        return
+    if not isinstance(request, dict) or request.keys() != {
+        "minutes_by_requirement",
+        "availability",
+    }:
+        raise ValueError("준비 항목별 예상 소요 시간과 가능한 시간대를 입력하세요.")
+    estimates = request["minutes_by_requirement"]
+    if not isinstance(estimates, dict) or not estimates or len(estimates) > 32:
+        raise ValueError("현재 공고의 준비 항목을 1~32개 선택하세요.")
+    by_id = {row["id"]: row for row in pending}
+    if estimates.keys() - by_id.keys():
+        raise ValueError("이미 완료됐거나 현재 공고에 없는 준비 항목입니다.")
+    tasks = [
+        {"name": by_id[key]["description"][:120], "minutes": minutes, "basis": "estimate"}
+        for key, minutes in estimates.items()
+    ]
+    # 공고 마감은 시간 배정에만 쓰고 추천서 발급 마감으로 표시하지 않는다.
+    boundary = plan["official_deadline"] if readiness["application_deadline"] else None
+    allocation = _preparation(
+        boundary,
+        plan["deadline_status"],
+        {"tasks": tasks, "availability": request["availability"]},
+        clock,
+        task_bounds=[
+            _planning_boundary(
+                {
+                    "value": by_id[key]["deadline"],
+                    "precision": "date" if len(by_id[key]["deadline"]) == 10 else "datetime",
+                }
+            )
+            if by_id[key]["deadline"]
+            else None
+            for key in estimates
+        ],
+    )
+    for key, row in zip(
+        estimates, allocation["proposals"] or allocation["unscheduled"], strict=True
+    ):
+        row["requirement_id"] = key
+    plan["preparation"] = allocation
+
+
 def schedule(
-    opportunity: dict, private_application: dict | None, *, clock=None, preparation=None
+    opportunity: dict,
+    private_application: dict | None,
+    *,
+    clock=None,
+    preparation=None,
+    readiness=None,
+    requirement_preparation=None,
 ) -> dict:
     deadline = opportunity["evidence"].get("deadline_at")
     result = {
@@ -92,6 +168,12 @@ def schedule(
         "deadline_evidence": deadline,
         "confirmed_events": private_application["events"] if private_application else [],
     }
+    if requirement_preparation is not None and (readiness is None or preparation is not None):
+        raise ValueError("현재 준비 요건을 조회한 뒤 한 가지 방식으로 일정을 요청하세요.")
+    if readiness is not None:
+        if readiness["opportunity_id"] != opportunity["id"]:
+            raise ValueError("일정과 자격 판정의 공고가 다릅니다.")
+        _requirement_schedule(result, readiness, requirement_preparation, clock)
     if preparation is not None:
         result["preparation"] = _preparation(
             result["official_deadline"], result["deadline_status"], preparation, clock

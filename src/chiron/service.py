@@ -206,10 +206,24 @@ class Chiron:
         group="all",
         after_id="",
         compare_ids=None,
+        use_qualification_records=False,
     ):
         if type(limit) is not int or not 1 <= limit <= 20 or type(urgent) is not bool:
             raise ValueError("Scholarship limit must be 1–20")
-        profile = self.memory.profile(token, include_financial=True)["profile"]
+        if use_qualification_records:
+            from .qualification_access import principal
+            from .qualification_service import assessment_clock
+
+            with self.memory.db.transaction() as connection:
+                owner = principal(connection, token)
+                profile = self.memory._owner_decision_profile(
+                    connection,
+                    owner,
+                    include_sensitive=False,
+                    as_of=assessment_clock(clock).date().isoformat(),
+                )
+        else:
+            profile = self.memory.profile(token, include_financial=True)["profile"]
         if group not in {"all", "eligible", "needs_verification", "loans", "excluded"} or (
             after_id and group == "all"
         ):

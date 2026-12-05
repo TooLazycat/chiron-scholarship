@@ -103,14 +103,14 @@
   <g id="personal" data-zone="service" class="private">
     <rect x="515" y="642" width="355" height="86" rx="8"/>
     <text x="531" y="670" class="n">M08, M10–M15  개인 지원 판단</text>
-    <text x="531" y="694" class="body">필수 자격, 한국어 검색과 추천</text>
-    <text x="531" y="718" class="body">문항 주제와 경험 근거, 일정 충돌</text>
+    <text x="531" y="694" class="body">필수 자격과 조건부 준비 상태</text>
+    <text x="531" y="718" class="body">추천 사유, 제출 서류와 준비 일정</text>
   </g>
   <g id="memory" data-zone="service" class="private">
     <rect x="957" y="642" width="293" height="86" rx="8"/>
     <text x="973" y="670" class="n">M09  사용자 커리어 메모리</text>
     <text x="973" y="694" class="body">private.sqlite3</text>
-    <text x="973" y="718" class="body">확인한 경험, 동의한 자격 항목</text>
+    <text x="973" y="718" class="body">자격 기록과 공고별 추천 확인</text>
   </g>
   <g id="skills" data-zone="evaluation" class="evaluation">
     <rect x="64" y="833" width="342" height="105" rx="8"/>
@@ -139,7 +139,7 @@
     <rect x="62" y="1058" width="353" height="94" rx="8"/>
     <text x="78" y="1086" class="n">포트폴리오와 공고</text>
     <text x="78" y="1112" class="body">원본 버전, 인용 위치, 사용자 확인</text>
-    <text x="78" y="1136" class="body">필수 조건 근거, 예외와 미확인 문항</text>
+    <text x="78" y="1136" class="body">학과 추천, 예외와 미확인 조건</text>
   </g>
   <g id="documents" data-zone="copilot" class="private">
     <rect x="471" y="1058" width="355" height="94" rx="8"/>
@@ -155,5 +155,5 @@
   </g>
   <text data-note="true" x="65" y="1178" class="body">포트폴리오에서 읽은 경험은 공고 수집 서버로 전송하지 않는다. 공고 또는 근거가 바뀌면 서류와 입력 항목을 다시 검토한다.</text>
   <text data-note="true" x="40" y="1238" class="zone">공개 제품과 평가 범위</text>
-  <text data-note="true" x="40" y="1269" class="body">현재 공개 제품은 v0.3.3이다. 합성 양식 시험, 실제 사업자의 입력 허용, 사용자 과업 시간은 각각 따로 확인한다.</text>
+  <text data-note="true" x="40" y="1269" class="body">공개 설치판은 v0.4.0이다. 개발판의 자격 이력과 공고별 준비 상태는 승인한 로컬 클라이언트에서 확인한다.</text>
 </svg>

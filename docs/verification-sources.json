@@ -22,5 +22,12 @@
     "M15": "src/chiron/scheduler.py:schedule",
     "M16": "src/chiron/skill_discovery.py:propose_candidates",
     "M17": "benchmarks/scholarship/evaluate.py:score"
+  },
+  "qualification_profile_development": {
+    "before": "verification/persistent-eligibility/before.json",
+    "after": "verification/persistent-eligibility/after.json",
+    "readiness": "verification/persistent-eligibility/readiness.json",
+    "synthetic": "benchmarks/qualification_readiness/candidate.json",
+    "migration": "benchmarks/qualification_readiness/migration.json"
   }
 }

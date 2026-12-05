@@ -17,6 +17,7 @@ _TERM_KINDS = {
     "entry_type",
     "regular_semester_exceeded",
     "work_study_status",
+    "prior_award",
 }
 _FIXED = {
     "대한민국 국적": ("citizenship", "KR"),
@@ -124,6 +125,27 @@ def _structured_condition(text):
             "kind": "registered_semesters" if match[1] == "등록" else "completed_semesters",
             **bound,
         }
+    if match := re.fullmatch(
+        r"(학과장|학과|학교장|소속 기관장)(?:의)?\s*추천(?:을\s*받은\s*(?:자|학생)|\s*필수)?", text
+    ):
+        return {"kind": "nomination", "value": match[1]}
+    # Unquoted course titles containing qualifications or alternatives need human review.
+    if (
+        match := re.fullmatch(
+            r"([가-힣A-Za-z0-9][가-힣A-Za-z0-9 -]{0,50}\s+(?:직무교육|직업교육|전문교육))\s*(?:이수자|수료자|이수\s*필수)",
+            text,
+        )
+    ) and not re.search(
+        r"또는|혹은|예외|다만|이상|이하|시간|미이수|면제|선택|우대|필수|(?:^| )및 ", match[1]
+    ):
+        return {"kind": "training", "value": match[1]}
+    # A compact program name is required. Category-wide bans use prior_award_type.
+    if (
+        match := re.fullmatch(r"([가-힣A-Za-z0-9]{2,28}장학금)\s*(?:수혜자|수령자)", text)
+    ) and not re.search(
+        r"^(?:다른|기타|다수|교내|교외|생활비|등록금|전체|모든|중복|타기관|타대학)", match[1]
+    ):
+        return {"kind": "prior_award", "value": match[1]}
     if match := re.fullmatch(r"(학과장|지도교수|학교장|기관장)\s*추천서\s*(?:필수|소지자)", text):
         return {"kind": "reference", "value": match[1]}
     if match := re.fullmatch(

@@ -1,5 +1,9 @@
 # 모듈별 계약과 검증
 
+## 개발판 로컬 자격 MCP
+
+소유자가 승인한 로컬 stdio는 자격 이력 등록 및 목록, 공고별 판정, 상태별 추천, 준비 상태 갱신을 제공한다. 조회와 변경 권한을 따로 검사하며 공개 및 원격 MCP에는 등록하지 않는다. 저장 요청에는 사용자 확인과 현재 기록 버전이 필요하고, 공고별 요청은 현재 원문 지문과 추적할 요건의 ID도 받는다. [도구 이름과 사용 예](../QUALIFICATION-READINESS.md#실제로-요청하는-순서), [MCP 계약](../../src/chiron/integrations/qualification_mcp.py)
+
 ## v0.4.0의 로컬 지원 준비 인터페이스
 
 공식 URL 한 개는 `prepare_application_packet`의 `source_url`로 전달한다. `request_application_writing`은 문서 유형과 공유 승인을 확인하고 설치 이름, 선택한 스킬과 개입 강도를 반환한다. 소유자는 검증 결과를 보고 파일에 적용할 수정만 고른다. [윤문 계약과 예시](../ADAPTIVE-WRITING.md)

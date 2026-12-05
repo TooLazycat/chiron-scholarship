@@ -59,6 +59,10 @@ def clarification_for_condition(check, profile):
     k = check["kind"]
     if k == "unparsed":
         return "RULE_UNPARSED", None
+    if k == "training":
+        return "USER_FACT_MISSING", f"‘{check['value']}’ 과정을 실제로 이수했나요?"
+    if k == "nomination":
+        return "USER_FACT_MISSING", f"이 공고에 필요한 {check['value']} 추천을 받았나요?"
     if k in QUESTIONS:
         question = QUESTIONS[k]
         if "period" in check:

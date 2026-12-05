@@ -4,6 +4,9 @@
 
 `proposal.schema.json`은 조건 종류별로 허용하는 키와 필수 문맥을 검증한다. `enrollment`는 학적 값만 받는다. 학기별 조건은 해당 학기를 표현할 수 있는 조건 종류에만 쓴다. 장학금 이름은 `prior_award`, 지급 목적은 `prior_award_type`의 `living` 또는 `tuition`으로 표현한다. 백분위와 100점 환산 성적은 기간을 명시한다. 단일 수치 비교는 값 하나를, `between`은 양 끝값 두 개를 받으며, 부정은 자식 하나를 받는다. [응답 스키마](proposal.schema.json), [종류별 호환성과 반례](../../tests/test_proposal_wire_schema.py)
 
+`training`은 공고에 명시된 이수 과정명을, `nomination`은 추천 주체를 `value`로 받습니다. 추천서 소지 조건은 기존 `reference`로 표현합니다. 모델 응답은 공고의 요건 해석만 제안할 수 있습니다. 실제 이수, 특정 공고의 추천 수령과 추천서 증빙은 소유자가 확인한 기록으로 대조합니다. 원문에 없는 이수나 추천 요건을 제안하면 구조가 유효해도 필수 조건식에 반영하지 않습니다. [원문과 제안 대조 시험](../../tests/test_qualification_readiness.py)
+
+
 실제 D 실행 당시 사용한 소스는 `0c72187`이다. 이후 스키마로 같은 응답을 재검사했을 때 한림대 1건의 지급 목적 값과 인천대·충남대 2건의 학적 조건에 붙은 학기가 전송 형식 검사에서 거부됐다. 스키마를 통과한 2건은 여전히 원문 근거가 부족했다. 요건 간 날짜 선후, 숫자 범위의 순서, 배점 척도와 값의 대조, 트리 전체의 깊이와 노드 수, 원문 출처는 제품 검증기가 다시 확인한다. 이 재생은 모델을 호출하지 않았으며 D의 원래 정확도 39/70을 그대로 보존한다. [사후 재생 결과](../../verification/copilot-040/real-eligibility/post-run-wire-replay.json), [원래 D 결과](../../verification/copilot-040/real-eligibility/D-scores.json)
 
 팀원이 만드는 프롬프트는 공식 공고에서 자격조건을 읽어 **검토할 조건 트리**를 돌려줍니다. 출발점은 공개 MCP 도구 `get_opportunity_evidence`입니다. 첫 호출에 공고 ID와 `action="extraction_task"`를 넘기세요. 설치한 AI가 이 흐름을 지원하면 대화 안에서 두 호출을 진행할 수 있습니다. 서버 자체가 모델을 호출하는 횟수는 0회입니다.

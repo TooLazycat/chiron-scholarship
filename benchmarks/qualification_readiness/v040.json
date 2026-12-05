@@ -1,0 +1,398 @@
+{
+  "mode": "released-wheel",
+  "cases_sha256": "7134c075c16a80c780e415a3704bcd8813207c990f3d8a938a1167840a03866e",
+  "summary": {
+    "readiness_exact": {
+      "n": 11,
+      "d": 22
+    },
+    "false_eligible_over_noneligible_gold": {
+      "n": 0,
+      "d": 15
+    },
+    "false_ineligible_over_nonineligible_gold": {
+      "n": 0,
+      "d": 20
+    },
+    "abstention": {
+      "n": 18,
+      "d": 22
+    },
+    "eligible_recall": {
+      "n": 4,
+      "d": 7
+    },
+    "conditional_precision": {
+      "n": 0,
+      "d": 0
+    },
+    "conditional_recall": {
+      "n": 0,
+      "d": 5
+    },
+    "localized_stage_and_kind": {
+      "n": 0,
+      "d": 0
+    },
+    "exact_extraction_per_case": {
+      "n": 0,
+      "d": 0
+    },
+    "clause_precision": {
+      "n": 0,
+      "d": 0
+    },
+    "clause_recall": {
+      "n": 0,
+      "d": 0
+    },
+    "action_coverage": {
+      "n": 0,
+      "d": 0
+    },
+    "state_transition_outcome": {
+      "n": 0,
+      "d": 0
+    },
+    "unnecessary_questions_over_questions": {
+      "n": 0,
+      "d": 0
+    }
+  },
+  "empty_account_onboarding": {
+    "successful_empty_accounts": 1,
+    "required_profile_inputs": 0
+  },
+  "cases": [
+    {
+      "id": "training-complete",
+      "expected": "ELIGIBLE",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "training-missing",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "training-absent",
+      "expected": "INELIGIBLE",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "training-expired",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "training-conflict",
+      "expected": "CONFLICTING_EVIDENCE",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "award-received",
+      "expected": "INELIGIBLE",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "award-selected",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "award-unspecified",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "nomination-pending",
+      "expected": "CONDITIONAL",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": true,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "nomination-verified",
+      "expected": "ELIGIBLE",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": true,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "nomination-profile-gap",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": true,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "nomination-other-notice",
+      "expected": "CONDITIONAL",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": true,
+      "transition": true,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "nomination-source-changed",
+      "expected": "CONDITIONAL",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": true,
+      "transition": true,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "nomination-withdrawn",
+      "expected": "CONDITIONAL",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": true,
+      "transition": true,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "unread-attachment",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "alternative",
+      "expected": "ELIGIBLE",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "selection-interview",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "preferred-training",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "post-award",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "application-letter",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": true,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "deadline",
+      "expected": "CONDITIONAL",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": true,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "exception-unverified",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": null,
+      "exact_clause_set": null,
+      "clause_true_positives": null,
+      "predicted_clause_count": null,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    }
+  ]
+}

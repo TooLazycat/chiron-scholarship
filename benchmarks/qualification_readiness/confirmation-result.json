@@ -1,0 +1,194 @@
+{
+  "mode": "candidate",
+  "cases_sha256": "f83f5b4ab234f19a476a0aed1caae66a136a96f5413ca5798fb7409b5af1ed4a",
+  "summary": {
+    "readiness_exact": {
+      "n": 8,
+      "d": 8
+    },
+    "false_eligible_over_noneligible_gold": {
+      "n": 0,
+      "d": 5
+    },
+    "false_ineligible_over_nonineligible_gold": {
+      "n": 0,
+      "d": 8
+    },
+    "abstention": {
+      "n": 4,
+      "d": 8
+    },
+    "eligible_recall": {
+      "n": 3,
+      "d": 3
+    },
+    "conditional_precision": {
+      "n": 1,
+      "d": 1
+    },
+    "conditional_recall": {
+      "n": 1,
+      "d": 1
+    },
+    "localized_stage_and_kind": {
+      "n": 8,
+      "d": 8
+    },
+    "exact_extraction_per_case": {
+      "n": 8,
+      "d": 8
+    },
+    "clause_precision": {
+      "n": 16,
+      "d": 16
+    },
+    "clause_recall": {
+      "n": 16,
+      "d": 16
+    },
+    "action_coverage": {
+      "n": 1,
+      "d": 1
+    },
+    "state_transition_outcome": {
+      "n": 0,
+      "d": 0
+    },
+    "unnecessary_questions_over_questions": {
+      "n": 0,
+      "d": 3
+    }
+  },
+  "empty_account_onboarding": {
+    "successful_empty_accounts": 1,
+    "required_profile_inputs": 0
+  },
+  "cases": [
+    {
+      "id": "training-new-title",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "training-near-title",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [
+        "training"
+      ],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "award-wrong-term",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [
+        "prior_awards"
+      ],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "award-wrong-program",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [
+        "prior_awards"
+      ],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "reference-missing",
+      "expected": "CONDITIONAL",
+      "observed": "CONDITIONAL",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": true,
+      "expected_action": true,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "deadline-past",
+      "expected": "NEEDS_VERIFICATION",
+      "observed": "NEEDS_VERIFICATION",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "interview-followup",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    },
+    {
+      "id": "document-where-applicable",
+      "expected": "ELIGIBLE",
+      "observed": "ELIGIBLE",
+      "localized_stage_and_kind": true,
+      "exact_clause_set": true,
+      "clause_true_positives": 2,
+      "predicted_clause_count": 2,
+      "gold_clause_count": 2,
+      "action_available": null,
+      "expected_action": false,
+      "transition": false,
+      "emitted_question_fields": [],
+      "unexpected_question_fields": []
+    }
+  ]
+}

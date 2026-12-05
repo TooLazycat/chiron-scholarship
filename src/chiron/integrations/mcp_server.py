@@ -93,7 +93,8 @@ def create_mcp(
         implementation = PersonalHTTPServer
     elif personal_token is not None:
         from ..copilot_access import client_scope
-        from . import copilot_mcp
+        from ..qualification_access import local_scope
+        from . import copilot_mcp, qualification_mcp
 
         class PersonalStdioServer(PublicServer):
             async def list_tools(self):
@@ -106,6 +107,9 @@ def create_mcp(
                     if permission == "read_write"
                     else None
                 )
+                qualification_scope = (
+                    local_scope(chiron.memory, personal_token) if permission else None
+                )
                 return [
                     entry
                     for entry in await super().list_tools()
@@ -114,6 +118,7 @@ def create_mcp(
                         permission is not None
                         and (local_personal[entry.name] or permission != "read_only")
                         and copilot_mcp.visible(entry.name, scope)
+                        and qualification_mcp.visible(entry.name, qualification_scope)
                     )
                 ]
 
@@ -125,6 +130,10 @@ def create_mcp(
                         raise ToolError(error.code) from None
                     if name in copilot_mcp.SCOPES and not copilot_mcp.visible(
                         name, client_scope(chiron.memory, personal_token)
+                    ):
+                        raise ToolError("ACCESS_DENIED")
+                    if name in qualification_mcp.TOOLS and not qualification_mcp.visible(
+                        name, local_scope(chiron.memory, personal_token)
                     ):
                         raise ToolError("ACCESS_DENIED")
                     if permission == "read_only" and not local_personal[name]:
@@ -533,6 +542,7 @@ def create_mcp(
             )
 
         copilot_mcp.register(chiron, personal_token, tool, read_only, local_write)
+        qualification_mcp.register(chiron, personal_token, tool, read_only, local_write)
 
     return server
 

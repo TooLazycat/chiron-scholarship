@@ -178,6 +178,11 @@ def parser() -> argparse.ArgumentParser:
     )
     copilot_access.add_argument("client_id")
     copilot_access.add_argument("scope", choices=("off", "prepare", "writing"))
+    qualification_access = commands.add_parser(
+        "local-qualification-access", help="등록한 로컬 클라이언트의 자격 기록 권한을 설정합니다."
+    )
+    qualification_access.add_argument("client_id")
+    qualification_access.add_argument("scope", choices=("off", "read", "write"))
     revoke = commands.add_parser("local-client-revoke")
     revoke.add_argument("client_id")
     commands.add_parser(
@@ -429,6 +434,10 @@ def _personal(chiron: Chiron, options) -> dict:
         return memory.export(token)
     if command == "local-client-grant":
         return memory.grant_client(token, options.client_id, options.permission, options.token_file)
+    if command == "local-qualification-access":
+        from .qualification_access import set_qualification_access
+
+        return set_qualification_access(memory, token, options.client_id, options.scope)
     if command == "local-copilot-access":
         from .copilot_access import set_client_access
 

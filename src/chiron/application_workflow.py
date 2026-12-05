@@ -29,6 +29,9 @@ _REMEDIES = {
     "APPLICATION_FONT_UNAVAILABLE": "문서의 모든 글자를 지원하는 한글 글꼴을 지정한 뒤 재개하세요.",
     "opportunity_changed": "공고의 정정 내용과 기존 지원 지침을 확인하고 같은 지원 ID에서 공고를 갱신하세요.",
     "artifact_location_changed": "로컬 서류 보관 경로를 확인하세요.",
+    "qualification_access_required": "이 지원서에서 사용한 자격 기록을 검토할 수 있는 로컬 계정으로 다시 여세요.",
+    "qualification_changed": "등록한 자격이나 공고별 준비 상태가 바뀌었습니다. 자격을 다시 확인하세요.",
+    "application_requirement_pending": "공고의 필수 제출 서류를 확인하고 해당 항목의 준비 상태를 갱신하세요.",
     "eligibility_requires_review": "공고의 필수 자격과 확인되지 않은 정보를 대조하세요.",
     "missing_relevant_experience": "직무에 관련된 경험 원문을 등록하고 사용할 사실을 확인하세요.",
     "missing_experience": "해당 문항에서 요구하는 경험과 근거를 확인하세요.",
@@ -106,14 +109,20 @@ def _advance(app, key, data, template, eligibility_note, blind_reviewed):
     state = data["recorded_state"]
     stale = data["stale_reasons"]
     revision = {"expected_version": data["version"]}
-    if state == "SUBMITTED_CONFIRMED" or "artifact_location_changed" in stale:
+    if state == "SUBMITTED_CONFIRMED" or {
+        "artifact_location_changed",
+        "qualification_access_required",
+    }.intersection(stale):
         return False
     if "opportunity_changed" in stale:
         if data["notice_text"] or data["form_text"]:
             # Old supplemental text may refer to a superseded version of the notice.
             return False
         app.update_notice(key, **revision)
-    elif state in {"DISCOVERED", "ELIGIBILITY_REVIEW"} or "profile_changed" in stale:
+    elif state in {"DISCOVERED", "ELIGIBILITY_REVIEW"} or {
+        "profile_changed",
+        "qualification_changed",
+    }.intersection(stale):
         app.analyze(key, **revision)
     elif state == "REQUIREMENTS_ANALYZED" or "portfolio_changed" in stale:
         app.select(key, **revision)
@@ -175,6 +184,16 @@ def _review(app, data, result):
     )
     notes = [_REMEDIES.get(code, code) for code in result["issues"]]
     notes.extend(question["question"] for question in result["questions"])
+    readiness = result.get("readiness")
+    if readiness:
+        notes.append("공고 기준 준비 상태 / " + readiness["label"])
+        notes.extend(
+            dict.fromkeys(
+                row["action"]
+                for row in readiness["requirements"]
+                if row["action"] and row["status"] != "met"
+            )
+        )
     source = data.get("source_url") or job.get("source_url")
     source_details = [
         label + value
@@ -233,7 +252,11 @@ def _review(app, data, result):
         stale_reasons = app._current(
             conn, owner, current, app.portfolio.inventory_for_owner(conn, owner)
         )
-        if current["version"] != data["version"] or stale_reasons != data["stale_reasons"]:
+        if (
+            current["version"] != data["version"]
+            or stale_reasons != data["stale_reasons"]
+            or app._readiness(conn, owner, current) != result.get("readiness")
+        ):
             raise ChironError(
                 "VERSION_CONFLICT", "The application changed before publishing its review"
             )
@@ -301,6 +324,7 @@ def prepare_application(
             "recorded_state": data["recorded_state"],
             "synthetic": data["synthetic"],
             "eligibility": eligibility.get("status"),
+            "readiness": data.get("readiness"),
             "questions": [
                 {k: row[k] for k in ("field", "question", "requires_consent") if k in row}
                 for row in questions

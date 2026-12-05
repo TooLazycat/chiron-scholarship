@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "as_of": "2030-06-01T09:00:00+09:00",
+  "scope": "독립 정답을 열람하지 않고 구성한 합성 개발 회귀. 문구, 판정, 기대 행동을 실행 전에 정했다.",
+  "cases": [
+    {"id":"training-complete","clause":"전력안전 직무교육 이수자","record":"training","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"training-missing","clause":"전력안전 직무교육 이수자","expected":"NEEDS_VERIFICATION","allow_questions":["training"]},
+    {"id":"training-absent","clause":"전력안전 직무교육 이수자","record":"no-training","expected":"INELIGIBLE","allow_questions":[]},
+    {"id":"training-expired","clause":"전력안전 직무교육 이수자","record":"expired-training","expected":"NEEDS_VERIFICATION","allow_questions":["training"]},
+    {"id":"training-conflict","clause":"전력안전 직무교육 이수자","record":"contradictory-training","expected":"CONFLICTING_EVIDENCE","allow_questions":["training"]},
+    {"id":"award-received","clause":"2030-1학기 해솔장학금 수혜자는 제외","record":"received","expected":"INELIGIBLE","allow_questions":[]},
+    {"id":"award-selected","clause":"2030-1학기 해솔장학금 수혜자는 제외","record":"selected","expected":"NEEDS_VERIFICATION","allow_questions":["scholarship"]},
+    {"id":"award-unspecified","clause":"2030-1학기 해솔장학금 수혜자는 제외","expected":"NEEDS_VERIFICATION","allow_questions":["scholarship"]},
+    {"id":"nomination-pending","clause":"학과 추천 필수","expected":"CONDITIONAL","action":"nomination","allow_questions":[]},
+    {"id":"nomination-verified","clause":"학과 추천 필수","tracking":"verified","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"nomination-profile-gap","clause":"학과 추천 필수","profile":"unknown","tracking":"verified","expected":"NEEDS_VERIFICATION","allow_questions":["enrollment"]},
+    {"id":"nomination-other-notice","clause":"학과 추천 필수","tracking":"other-notice","expected":"CONDITIONAL","action":"nomination","allow_questions":[]},
+    {"id":"nomination-source-changed","clause":"학과 추천 필수","tracking":"source-changed","expected":"CONDITIONAL","action":"nomination","allow_questions":[]},
+    {"id":"nomination-withdrawn","clause":"학과 추천 필수","tracking":"withdrawn","expected":"CONDITIONAL","action":"nomination","allow_questions":[]},
+    {"id":"unread-attachment","clause":"학과 추천 필수","complete":false,"expected":"NEEDS_VERIFICATION","allow_questions":[]},
+    {"id":"alternative","clause":"학과 추천 또는 재학생","logic":"any","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"selection-interview","field":"selection","clause":"면접 심사","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"preferred-training","field":"preferred_conditions","clause":"전력안전 직무교육 이수자 우대","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"post-award","field":"post_selection_obligations","clause":"선발 후 활동보고서를 제출해야 합니다.","expected":"ELIGIBLE","allow_questions":[]},
+    {"id":"application-letter","field":"documents","clause":"학과장 추천서 필수","expected":"ELIGIBLE","action":"document","allow_questions":[]},
+    {"id":"deadline","clause":"학과 추천 필수","deadline":"2030-06-05","expected":"CONDITIONAL","action":"nomination","allow_questions":[]},
+    {"id":"exception-unverified","clause":"학과 추천 필수","unresolved_exception":"별도 예외는 첨부 확인","expected":"NEEDS_VERIFICATION","allow_questions":[]}
+  ]
+}
