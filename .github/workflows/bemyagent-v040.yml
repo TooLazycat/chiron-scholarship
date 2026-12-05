@@ -22,7 +22,8 @@ jobs:
         run: docker build -f deploy/be-my-agent/Dockerfile.v040 -t chiron-builder-v040 .
       - name: Verify the eleven previous contracts and the Copilot boundary
         run: |
-          docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+          docker run --rm --network none --read-only --env CHIRON_FREEZE=0 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=128m \
             --volume "$PWD/deploy/be-my-agent/verify_v040_core.py:/opt/chiron/verify_v040_core.py:ro" \
             chiron-builder-v040 python verify_v040_core.py \
               --wheel project_chiron-0.4.0-py3-none-any.whl \
