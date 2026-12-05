@@ -196,13 +196,18 @@ ROLES = [
         "document_deadline",
         r"(?:(?:추가|증빙|보완|필수)\s*)?(?:서류|증빙자료)\s*제출\s*(?:마감(?:일시|일)?|기한|종료일)",
     ),
-    ("interview_at", r"면접(?:\s*(?:전형|심사))?\s*(?:일시|예정일|일자|일정|일)"),
+    (
+        "interview_at",
+        r"면접(?:\s*(?:전형|심사))?\s*(?:일시|예정일|일자|일정|기간|일)|면접\s*심사(?=\s*[:：])",
+    ),
     ("activity_starts_at", r"(?:활동|근무|실습)\s*(?:시작|개시)일(?:시)?"),
     ("activity_ends_at", r"(?:활동|근무|실습)\s*종료일(?:시)?"),
     ("starts_at", r"(?:접수|신청|지원)\s*(?:개시|시작|오픈)(?:일(?:시)?)?"),
     (
         "deadline_at",
-        r"(?:(?:(?:원서|온라인|서류|작품|지원서|접수|신청|응모|공모|지원|제출)\s*){0,3}(?:마감(?:일(?:시|자)?)?|기한)|(?:원서\s*)?(?:접수|신청|제출)\s*(?:종료일(?:시)?))",
+        r"(?:학생\s*신청\s*(?:기한|마감(?:일시|일)?)|"
+        r"(?:(?:원서|온라인|서류|작품|지원서|접수|신청|응모|공모|지원|제출)\s*){0,3}"
+        r"(?:마감(?:일(?:시|자)?)?|기한)|(?:원서\s*)?(?:접수|신청|제출)\s*(?:종료일(?:시)?))",
     ),
     (
         "result_at",
@@ -210,7 +215,7 @@ ROLES = [
     ),
     (
         "work_window",
-        r"(?:(?:프로그램|비교과(?:\s*프로그램)?|행사|교육|사업)\s*)?(?:운영|진행|근무|인턴|활동|실습|연수|교육|사업|행사|연구\s*참여)\s*(?:기간|일시|일정)",
+        r"(?:(?:프로그램|비교과(?:\s*프로그램)?|행사|교육|사업)\s*)?(?:운영|진행|근무|근로|인턴|활동|실습|연수|교육|사업|행사|연구\s*참여)\s*(?:기간|일시|일정)",
     ),
     (
         "published_at",
@@ -930,6 +935,10 @@ def _moment(day, rest, inferred):
                 return uncertain
             h = h % 12 + (12 if am.casefold() in {"pm", "오후"} else 0)
         elif not t["colon"] and 1 <= h <= 12:
+            # Both readings fall on the stated Korean civil day. An invalid clock,
+            # foreign zone or an inferred year still cannot verify that day in KST.
+            if m < 60 and re.fullmatch(r"\s*(?:(?:까지|마감)[.!]?)?\s*", rest[t.end() :]):
+                return partial
             return uncertain
     if h > 24 or m >= 60 or s >= 60 or (h == 24 and (m or s)):
         return uncertain
@@ -953,6 +962,41 @@ def _moment(day, rest, inferred):
     if h == 24:
         moment += timedelta(days=1)
     return _Moment(timestamp(moment.isoformat()), "datetime", inferred)
+
+
+_DOTTED_DATE = re.compile(
+    r"(?<![\d./])(?P<year>\d{4}|\d{2})\.\s*(?P<month>\d{1,2})\.\s*(?P<day>\d{1,2})(?![\d:시])"
+    r"(?:\.?\s*\((?P<weekday>[월화수목금토일])(?:요일)?\))?"
+)
+
+
+def _expand_short_year(text, title):
+    # A term title alone never dates a month/day. The written two digits and
+    # weekday must both agree. Do not reparse an unresolved year as a month.
+    parts = []
+    offset = 0
+    for match in _DOTTED_DATE.finditer(text):
+        if len(match["year"]) == 4:
+            continue
+        years = {
+            year
+            for year in re.findall(
+                r"(?<!\d)(?:19|20)\d{2}(?=\s*(?:년|학년도?|[-.]\s*[12]학기))", title
+            )
+            if year.endswith(match["year"])
+        }
+        if len(years) != 1 or not match["weekday"]:
+            return None
+        year = years.pop()
+        try:
+            day = date(int(year), int(match["month"]), int(match["day"]))
+        except ValueError:
+            return None
+        if "월화수목금토일"[day.weekday()] != match["weekday"]:
+            return None
+        parts.extend([text[offset : match.start()], year])
+        offset = match.end("year")
+    return "".join([*parts, text[offset:]]) if parts else text
 
 
 def _dates(text, reference):
@@ -1043,6 +1087,10 @@ class _Label:
 SCOPED = re.compile(
     r"(?:\d+\s*차|[1-9]\s*단계|일반\s*전형|특별\s*전형|전형별|[가나다]군|[가-힣A-Za-z]{1,12}\s*(?:전형|부문|트랙|캠퍼스)|(?:내국인|외국인|학부생|대학원생|개인|단체)\s*(?:전형|접수|신청)|[AB]\s*전형)"
 )
+ROUND_EXCLUSION = re.compile(
+    r"\d+\s*차\s*(?:합격|선발|선정|수혜|참여)자(?:는|도|만|들을?)?\s*"
+    r"(?:(?:지원|신청)(?:할\s*수\s*없|\s*불가)|(?:대상(?:에서)?\s*)?(?:제외|안\s*됩|아닙))"
+)
 APPLICATION = re.compile(r"모집|응모|공모|접수|신청|제출|마감|원서|전형")
 SUBMISSION_END = re.compile(
     r"까지\s*(?:(?:온라인|원서|방문|이메일)\s*)?(?:접수|제출|신청)"
@@ -1055,7 +1103,21 @@ SECONDARY_DEADLINE = re.compile(
 PRECEDES_END = re.compile(r"^\s*(?:[~～∼–—]|부터)|[~～∼–—]\s*(?:선착순|채용|소진|상시|충원)")
 
 
-def _labelled(lines):
+def _labelled(lines, title):
+    title_rounds = set(re.findall(r"\d+차", "".join(title.split())))
+    if title_rounds:
+        for line in lines:
+            if ROUND_EXCLUSION.search(line.text):
+                continue
+            has_round_heading = application_section(line.text) or re.search(
+                r"\d+\s*차\s*(?:접수|신청|모집|선발|전형)", line.text
+            )
+            if (
+                has_round_heading
+                and set(re.findall(r"\d+차", "".join(line.text.split()))) - title_rounds
+            ):
+                title_rounds.clear()
+                break
     # Distinct labelled fields can share a table row or one paragraph. Only split when
     # the next phrase actually starts a field. A slash inside a calendar date is retained.
     cells = []
@@ -1094,7 +1156,9 @@ def _labelled(lines):
         statement = current.text
         if (common := common_section(statement)) is not None:
             scope, statement = None, common
-        if section := application_section(statement):
+        historical_round = ROUND_EXCLUSION.search(statement)
+        section = None if historical_round else application_section(statement)
+        if section:
             scope, statement = section
             if not statement and not DATE_TOKEN.search(_calendar_text(current.text)):
                 continue
@@ -1109,8 +1173,21 @@ def _labelled(lines):
             r"(?:접수|신청|응시)", raw
         ):
             role = "support_window"
-        scoped = SCOPED.search(statement)
-        if scoped and (APPLICATION.search(statement) or len(statement) <= 35):
+        scoped = None if historical_round else SCOPED.search(statement)
+        # A round in the notice title describes the whole opportunity. Repeating
+        # it in introductory prose does not create a nested application track.
+        repeats_notice_round = (
+            scoped
+            and title_rounds == {"".join(scoped[0].split())}
+            and not role
+            and not section
+            and not DATE_TOKEN.search(_calendar_text(statement))
+        )
+        if (
+            scoped
+            and not repeats_notice_round
+            and (APPLICATION.search(statement) or len(statement) <= 35)
+        ):
             scope = scope or scoped[0]
         elif role and (common := common_section(raw)) is not None:
             scope, raw = None, common
@@ -1125,8 +1202,6 @@ def _labelled(lines):
             role = "deadline_at"
         if not role and re.fullmatch(r"(?:채용\s*시\s*마감|선착순\s*마감|상시\s*모집)[.!]?", raw):
             role = "window"
-        if scope and not role and DATE_TOKEN.search(_calendar_text(current.text)):
-            role, raw = "application_schedule", current.text
         if not role:
             continue
         if role in {"window", "deadline_at", "starts_at"} and not DATE_TOKEN.search(
@@ -1211,7 +1286,7 @@ def _publication_day(record):
 
 def _claims(record, lines, *, url, owned, content_hash, method, reference, labelled=None):
     if labelled is None:
-        labelled = _labelled(lines)
+        labelled = _labelled(lines, record.title)
     if reference is None:
         reference = _publication_day(record)
         for label in labelled:
@@ -1367,6 +1442,9 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                     "interview_statement" if role == "interview_at" else "activity_statement"
                 )
                 add(statement, line.text)
+            raw = _expand_short_year(raw, record.title)
+            if raw is None:
+                continue
             moments, is_range = _dates(raw, reference)
             if active_scope and role in {
                 "window",
@@ -1386,7 +1464,9 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 add_date("starts_at", moments[0])
                 add_date("deadline_at", moments[-1])
             elif role == "window" and len(moments) == 1:
-                statement = _calendar_text(line.text)
+                statement = _expand_short_year(_calendar_text(line.text), record.title)
+                if statement is None:
+                    continue
                 match = DATE_TOKEN.search(statement)
                 before, after = statement[: match.start()], statement[match.end() :]
                 clock = TIME_TOKEN.match(after)

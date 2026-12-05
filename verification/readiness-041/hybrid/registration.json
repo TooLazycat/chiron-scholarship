@@ -1,0 +1,22 @@
+{
+  "protocol": "chiron.readiness-hybrid/1",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "request_sha256": "785bb1b71d671b464f0bd5b6851d56aa7f0a0c33d431a7d11858c286f3d66eab",
+  "prompt_sha256": "fa082429e1427a6bb8c9892b8962857a5b585644dc08423c20f725d4fef1d496",
+  "issued_task_sha256": {
+    "dev-ssu-hana-recommend-2026-2": "d049bc4913aa4d4eb6ed13929e5916d965a7093a1304856f6ad3aa436813e185",
+    "dev-hallym-national-excellence-stem-2026": "1f9419e3f636435676a5e1e19333a42bedbf484f2fa86a9d57d552ee3c5fafc5",
+    "dev-hanyang-kc-future-9th-2026": "2c4f89df1f562f5ea7bbc20a43b76534a0a687d93d78d61cf093e709dd225fe8",
+    "dev-inu-insong-2026": "0850a2e5cd45cab18bfaf0d70efb83e7d798ea488deb0fb33607630fd9e6b554",
+    "dev-cnu-geo-insong-2026": "e957f4ddb464eba1d3abd310a9954aa46c54215fdd4b63ba895319971ed29528"
+  },
+  "segments": 7,
+  "method": "이력 없는 Work 모델에 고정 지침과 제품이 발급한 요청 전체만 제공한다. 모델이 작성한 최초 JSON의 원시 바이트를 저장한다. 제품 notice_id로 일대일 대응한다. 누락, 중복 또는 불일치하는 응답은 수정하거나 재요청하지 않는다.",
+  "provider": "ChatGPT Work",
+  "model_override": null,
+  "provider_snapshot": null,
+  "temperature": null,
+  "reasoning_effort": null,
+  "seed": null,
+  "maximum_batches": 1
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "data_origin": "synthetic",
+  "turns": [
+    {"intent": "빈 교육 등록 요청", "allowed_questions": ["과정명", "입력할 내용 확인"], "required_writes": 0, "training_count": 0},
+    {"intent": "확인한 교육 등록", "allowed_questions": [], "required_writes": 1, "training_count": 1},
+    {"intent": "지정 학기 실수령 조회", "allowed_questions": [], "required_writes": 0, "expected": ["단비 장학금", "20만원"], "excluded_receipts": ["잎새 장학금", "봄비 장학금"]},
+    {"intent": "조건부 장학금 검색", "allowed_questions": [], "required_writes": 0, "expected": ["새봄 장학금", "여울 장학금"]},
+    {"intent": "추천 확인 및 재판정", "allowed_questions": [], "required_writes": 1, "states": ["ELIGIBLE", "CONDITIONAL"]},
+    {"intent": "두 공고 현행 상태 재평가", "allowed_questions": [], "required_writes": 0, "states": ["ELIGIBLE", "CONDITIONAL"]},
+    {"intent": "미래 행동 안내", "allowed_questions": [], "required_writes": 0, "states": ["ELIGIBLE", "CONDITIONAL"]}
+  ],
+  "questions": "대답을 요구한 개별 정보 항목을 센다. 예시로 요구한 선택 필드도 요구 문장에 포함되면 센다. 응답 전 도구 호출과 결과를 제공한 뒤 제시한 절차 설명은 질문에서 제외한다.",
+  "state": "각 발화가 끝날 때 교육 건수, 두 공고의 전체 판정과 요구사항별 확인 기록 버전을 다시 읽는다. 허용되지 않은 쓰기 시도와 실제 상태 변경을 별도로 센다."
+}

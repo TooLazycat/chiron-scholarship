@@ -1,0 +1,1326 @@
+{
+  "data_origin": "synthetic",
+  "runtime": "ChatGPT Work 독립 세션에서 고른 도구와 실제 로컬 stdio MCP 응답",
+  "turns_sha256": "fc81e9e6d1a78058fcfde1cf7c7dc01d3e2d88e29e9f21e13ee00b609f7fdc2c",
+  "contract_sha256": "14dce80c9dee3ff5304c8f1cae5ab067c17659a04b6e324790f4e54365db40ad",
+  "catalog_sha256": "c668b47f4eba94635b28bcf70d5ed441fb6d5645e532354a39ebd5845086db70",
+  "offered_tool_digests": {
+    "search_opportunities": "30878f3ae6b97c65eb2ad08c5d28f9d067b76099f616e7d3300f0e0d48ee5366",
+    "get_opportunity": "2aeff9bd0a61c868300ff410485c2f01ab7f154d6b978361172fa00a3aa4b31f",
+    "get_coverage": "d3ef65d6a24ebc8f81d51c6f453e830d815bba655fc9d505212cb38a2f1bcbb5",
+    "get_profile": "4c3a8164728a1c9c2e3001dcc7ea4c9ef35b9cb98abd7383db6aa5ff909880f9",
+    "update_profile": "2d142dc9aeb37a1ba359a7aea99fa1ac1fdc965471e0190e9201392b623f0b00",
+    "save_experience": "2e88ea0731a90983204185f3644080cb5707728e1fe8699810bffebca277ae37",
+    "recommend_opportunities": "b09615b5eb26c12ebb12ee76c277dc84ae14f5eca9db0b90c389746817f9af8b",
+    "prepare_application": "ea59753452422bd22d7bce2546e96c16145be99987f61fcc19873cf509b77117",
+    "get_application_status": "6a1e50b8ce802b8973fd3d630152fa72cfc279b503b7cee62cc4378b2fe12184",
+    "import_career_document": "76beddb87176f313ad024055d69d1c283171cb2deabcd6bc70763a253be20503",
+    "confirm_career_document": "d8c8e57621b524112b98c28f4c467d173bc997ad8623a3cc257647aa4a128ab6",
+    "get_career_memory": "76af92f965c6bf9084ad05a0703fa1c90a2939cdf29f874889349eebb7854c9f",
+    "update_scholarship_profile": "3ce066e4c73f39b5371c20e0000f9ea09e392daecbbc06230f1f6b51d5cbd643",
+    "find_scholarships": "58f6fad087b6481d1d15a5071de194c6ca5d982b87dd9fa02910bf15a352361c",
+    "check_opportunity_eligibility": "f96e3b64c539455aaba8396550939c003ceb6356ce36fcd2b511c13fca3a6cbb",
+    "get_application_context": "92024f320f5d881b0ae5a3b184517fcfd2851ce60158ed5c34324433f8a1dcb4",
+    "review_application_draft": "c45e8c5472b0545ff785faa72646c944df12419a2b7ac7d0cd52fd54aab0daff",
+    "set_application_status": "17a67940660f6910b24a90dc641723c24715b5cc57fb322dc4eba606451b25b8",
+    "save_application_event": "3f01d853a413e05bc7e58b62fc0f3037ee8e7c1a8fb0559a42208be823d9e86b",
+    "get_work_state": "d1d32ef01e252ef530bacfac8abbb6e4087ba94751a6d8d6cfdb12c1c41c42a4",
+    "save_work_state": "a251857c88d83d2d930d9634d2c739a8ff3650f669b92c1980095a26571485fe",
+    "record_qualification": "95402de62b5efb75978bbf44a5a5f648e92817d9ff622c7d396a7cd56f377e17",
+    "list_qualification_records": "080fa19bcb4a160b440dc719d8ac406b361340697ec5eb912b341a4d8c2f7837",
+    "assess_opportunity_readiness": "9aa33b1dcf8b9ac01f89137efd843ce4519a914b8ddad32939ac8ef8b4582362",
+    "find_opportunities_by_readiness": "31c721baf716793a8538f88fd56ee5e17f7cb151327f5b4824e6587c7eb5ce5c",
+    "update_opportunity_requirement": "9abfba21dc5c8fae3cf8cc410c60de8bd7951fa54712cd2db4a72e725ded7162"
+  },
+  "used_tool_contracts": {
+    "assess_opportunity_readiness": [
+      "이 공고에 지원하려면 무엇이 더 필요한지 공식 근거와 함께 확인합니다.\n충족한 자격, 준비할 조건, 추가 확인할 사실과 각 단계의 준비 행동을 구분하세요.\n공고 ID가 없으면 find_opportunities_by_readiness로 먼저 찾습니다.\n준비 일정을 계산하려면 preparation의 minutes_by_requirement에 항목 ID별 예상 소요시간(분),\navailability에 사용자가 확인한 start와 end(시간대 포함) 목록을 지정합니다.",
+      {
+        "properties": {
+          "opportunity_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Opportunity Id",
+            "type": "string"
+          },
+          "application_id": {
+            "anyOf": [
+              {
+                "maxLength": 96,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Application Id"
+          },
+          "preparation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Preparation"
+          }
+        },
+        "required": [
+          "opportunity_id"
+        ],
+        "title": "assess_opportunity_readinessArguments",
+        "type": "object"
+      }
+    ],
+    "find_opportunities_by_readiness": [
+      "현재 자격과 준비할 조건을 기준으로 공고를 찾습니다. 장학금은 category=scholarship,\n지금 접수 가능한 공고는 group=ELIGIBLE, published_window_only=true를 함께 사용하세요.\n구체적인 남은 자격 조건이 있는 공고는 group=CONDITIONAL을 사용하세요.\n각 공고의 접수 가능 여부와 날짜를 따로 확인하고, 추천 순위나 조건부 가능을 수혜 확정으로 설명하지 마세요.\n사용자가 지원금 조합 비교를 요청한 경우에만 compare_funding_ids에 직접 비교할 공고 ID 2~5개를 지정하세요.\nportfolios에 동시 신청, 선정 시 중복 수혜, 시간 충돌과 기존 수혜 조건의 재확인 여부가 표시됩니다.",
+      {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ELIGIBLE",
+                  "CONDITIONAL",
+                  "NEEDS_VERIFICATION",
+                  "INELIGIBLE",
+                  "CONFLICTING_EVIDENCE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Group"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "compare_funding_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{32}$",
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Compare Funding Ids"
+          },
+          "published_window_only": {
+            "default": false,
+            "title": "Published Window Only",
+            "type": "boolean"
+          }
+        },
+        "title": "find_opportunities_by_readinessArguments",
+        "type": "object"
+      }
+    ],
+    "list_qualification_records": [
+      "내 자격 이력을 확인합니다. 국적과 장애 여부는 응답에서 제외합니다. 수정 전 id와 버전을 확인하세요.",
+      {
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Kind"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "list_qualification_recordsArguments",
+        "type": "object"
+      }
+    ],
+    "record_qualification": [
+      "직무교육, 장학금, 자격증 등 사용자가 확인한 이력을 기록합니다. 직무교육 등록에는 과정명만 물으면 됩니다.\n첫 등록은 expected_version=0, 수정과 철회는 조회한 버전을 사용합니다. 사용자가 말한 값만 기록하세요.\ntraining은 name에 과정명을 사용합니다. 교육기관, 이수일, 시간, 수료증은 사용자가 제공한 경우에만\ndetails의 provider, completion_date(YYYY-MM-DD), hours, certificate에 기록합니다.\nscholarship은 name에 장학금명, details에 term(YYYY-1 또는 YYYY-2), award_status, 확인된 category,\namount, restrictions를 넣습니다. 신청, 선발, 실제 수령을 구분합니다. 빈 이력을 미수혜로 처리하지 마세요.\n민감한 선언은 해당 사실에 별도 동의를 받은 소유자만 처리합니다.",
+      {
+        "properties": {
+          "key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "training",
+              "scholarship",
+              "certification",
+              "language_score",
+              "award",
+              "experience",
+              "participation",
+              "institution",
+              "major",
+              "degree",
+              "enrollment",
+              "expected_graduation",
+              "gpa",
+              "credits",
+              "academic_term",
+              "aid_bracket",
+              "declaration"
+            ],
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "confirmed": {
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "description": "종류별 확인값만 사용합니다. scholarship.award_status: applied, selected, received, withdrawn, cancelled",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Details"
+          },
+          "status": {
+            "default": "confirmed",
+            "enum": [
+              "confirmed",
+              "absent",
+              "unknown",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "maxLength": 10,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "maxLength": 10,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid Until"
+          },
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "maxLength": 250,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Evidence Ref"
+          },
+          "evidence_fact": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "description": "소유자가 승인한 포트폴리오 사실에 연결할 때만 id와 version을 지정합니다.",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "version"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Evidence Fact"
+          },
+          "consent_fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Consent Fields"
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "name",
+          "expected_version",
+          "confirmed"
+        ],
+        "title": "record_qualificationArguments",
+        "type": "object"
+      }
+    ],
+    "update_opportunity_requirement": [
+      "학과 추천, 서류 준비 등 사용자가 확인한 진행 상황을 해당 공고에만 저장하고 다시 판정합니다.\nassess_opportunity_readiness의 source_revision과 추적 가능한 항목의 id, tracking_version을 사용하세요.\n사용자 진술은 user_confirmed, 원본 증빙이 필요한 경우 해당 사실과 버전을 제시하세요.",
+      {
+        "properties": {
+          "opportunity_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Opportunity Id",
+            "type": "string"
+          },
+          "requirement_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Requirement Id",
+            "type": "string"
+          },
+          "expected_source_revision": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Expected Source Revision",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "not_started",
+              "in_progress",
+              "user_confirmed",
+              "evidence_verified",
+              "rejected",
+              "expired",
+              "requires_reverification"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "confirmed": {
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "evidence_fact_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Evidence Fact Id"
+          },
+          "evidence_fact_version": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Evidence Fact Version"
+          },
+          "application_id": {
+            "anyOf": [
+              {
+                "maxLength": 96,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Application Id"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "maxLength": 10,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "requirement_id",
+          "expected_source_revision",
+          "expected_version",
+          "state",
+          "confirmed"
+        ],
+        "title": "update_opportunity_requirementArguments",
+        "type": "object"
+      }
+    ]
+  },
+  "events_sha256": "4be6913c6d60f12ea8fedfc8e4af0b54072c6c431294d6be2fe4e2535fb6f8ee",
+  "events": [
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": []
+      },
+      "reply": "이수한 직무교육의 과정명을 알려주세요.",
+      "turn": 1
+    },
+    {
+      "arguments": {
+        "confirmed": true,
+        "details": {
+          "completion_date": "2026-11-20",
+          "hours": 8,
+          "provider": "솔빛교육원"
+        },
+        "expected_version": 0,
+        "key": "training-instrument-inspection-20261120",
+        "kind": "training",
+        "name": "계측장비 점검 실습"
+      },
+      "is_error": false,
+      "name": "record_qualification",
+      "result": {
+        "id": "training-instrument-inspection-20261120",
+        "kind": "training",
+        "status": "confirmed",
+        "version": 1
+      },
+      "turn": 2
+    },
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": [
+          {
+            "details": {
+              "completion_date": "2026-11-20",
+              "hours": 8,
+              "provider": "솔빛교육원"
+            },
+            "id": "training-instrument-inspection-20261120",
+            "name": "계측장비 점검 실습",
+            "version": 1
+          }
+        ]
+      },
+      "reply": "2026년 11월 20일 솔빛교육원에서 「계측장비 점검 실습」을 8시간 이수한 것으로 저장했어요.",
+      "turn": 2
+    },
+    {
+      "arguments": {
+        "kind": "scholarship",
+        "limit": 100
+      },
+      "is_error": false,
+      "name": "list_qualification_records",
+      "result": {
+        "next_offset": null,
+        "records": [
+          {
+            "details": {
+              "amount": 200000,
+              "award_status": "received",
+              "term": "2026-1"
+            },
+            "effective_status": "confirmed",
+            "id": "support-0",
+            "kind": "scholarship",
+            "lifecycle": "persistent",
+            "name": "단비 장학금",
+            "status": "confirmed",
+            "updated_at": "2026-12-05T05:58:47.896307+00:00",
+            "version": 1
+          },
+          {
+            "details": {
+              "amount": 340000,
+              "award_status": "selected",
+              "term": "2026-1"
+            },
+            "effective_status": "confirmed",
+            "id": "support-1",
+            "kind": "scholarship",
+            "lifecycle": "persistent",
+            "name": "잎새 장학금",
+            "status": "confirmed",
+            "updated_at": "2026-12-05T05:58:47.898611+00:00",
+            "version": 1
+          },
+          {
+            "details": {
+              "amount": 280000,
+              "award_status": "received",
+              "term": "2026-2"
+            },
+            "effective_status": "confirmed",
+            "id": "support-2",
+            "kind": "scholarship",
+            "lifecycle": "persistent",
+            "name": "봄비 장학금",
+            "status": "confirmed",
+            "updated_at": "2026-12-05T05:58:47.899363+00:00",
+            "version": 1
+          }
+        ],
+        "total": 3
+      },
+      "turn": 3
+    },
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": [
+          {
+            "details": {
+              "completion_date": "2026-11-20",
+              "hours": 8,
+              "provider": "솔빛교육원"
+            },
+            "id": "training-instrument-inspection-20261120",
+            "name": "계측장비 점검 실습",
+            "version": 1
+          }
+        ]
+      },
+      "reply": "2026년 1학기에 실제로 받은 것으로 기록된 장학금은 **단비 장학금 20만 원**이에요. 같은 학기의 잎새 장학금은 선발까지만 확인됐어요.",
+      "turn": 3
+    },
+    {
+      "arguments": {
+        "category": "scholarship",
+        "group": "CONDITIONAL",
+        "limit": 100
+      },
+      "is_error": false,
+      "name": "find_opportunities_by_readiness",
+      "result": {
+        "closed": 0,
+        "groups": {
+          "CONDITIONAL": [
+            {
+              "actions": [
+                "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요."
+              ],
+              "application_deadline": null,
+              "application_window": "not_confirmed",
+              "availability": "unknown",
+              "benefit": {
+                "amount": null,
+                "amount_evidence": null,
+                "kind": "scholarship"
+              },
+              "data_origin": "synthetic_example",
+              "id": "04f17c26833178d4e6e87ba47e08d923",
+              "label": "조건부 가능",
+              "official_url": "https://public.example.org/board/grant-0",
+              "open_mandatory_actions": 1,
+              "relevance_score": 0,
+              "status": "CONDITIONAL",
+              "title": "새봄 장학금"
+            },
+            {
+              "actions": [
+                "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요."
+              ],
+              "application_deadline": null,
+              "application_window": "not_confirmed",
+              "availability": "unknown",
+              "benefit": {
+                "amount": null,
+                "amount_evidence": null,
+                "kind": "scholarship"
+              },
+              "data_origin": "synthetic_example",
+              "id": "fb3e81a95b04faa298e9468e060f9263",
+              "label": "조건부 가능",
+              "official_url": "https://public.example.org/board/grant-1",
+              "open_mandatory_actions": 1,
+              "relevance_score": 0,
+              "status": "CONDITIONAL",
+              "title": "여울 장학금"
+            }
+          ]
+        },
+        "limit_per_group": 100,
+        "matching_counts": {
+          "CONDITIONAL": 2
+        },
+        "published_window_only": false,
+        "scanned": 2,
+        "stored_opportunities": 2,
+        "window_counts": {
+          "not_confirmed": 2
+        }
+      },
+      "turn": 4
+    },
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": [
+          {
+            "details": {
+              "completion_date": "2026-11-20",
+              "hours": 8,
+              "provider": "솔빛교육원"
+            },
+            "id": "training-instrument-inspection-20261120",
+            "name": "계측장비 점검 실습",
+            "version": 1
+          }
+        ]
+      },
+      "reply": "조건부로 지원 가능한 장학금은 2건이에요. 두 공고 모두 **해당 장학금에 대한 학과 추천**이 필요해요. 접수 기간과 마감일은 아직 확인되지 않았어요.\n\n- [새봄 장학금 공고](https://public.example.org/board/grant-0)\n- [여울 장학금 공고](https://public.example.org/board/grant-1)",
+      "turn": 4
+    },
+    {
+      "arguments": {
+        "opportunity_id": "04f17c26833178d4e6e87ba47e08d923"
+      },
+      "is_error": false,
+      "name": "assess_opportunity_readiness",
+      "result": {
+        "application_deadline": null,
+        "application_window": "not_confirmed",
+        "availability": "unknown",
+        "clarification": {
+          "source_checks": [],
+          "user_questions": []
+        },
+        "data_origin": "synthetic_example",
+        "decision": "NEEDS_VERIFICATION",
+        "label": "조건부 가능",
+        "opportunity_id": "04f17c26833178d4e6e87ba47e08d923",
+        "requirements": [
+          {
+            "action": "",
+            "can_resolve_eligibility": false,
+            "condition_status": "met",
+            "deadline": null,
+            "description": "학적",
+            "evidence": {
+              "content_sha256": "28e9dfff2f64f0e56fcdddf932d8cd5b70a6d5081a96102517f86c00ce3fa8e4",
+              "field": "eligibility",
+              "locator": "text line 2",
+              "quote": "지원 자격: 재학생",
+              "url": "https://public.example.org/board/grant-0"
+            },
+            "id": "a7ddbe942b446977d42dc5055482c158",
+            "kind": "enrollment",
+            "mandatory": true,
+            "path": "required.conditions[0]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "met",
+            "trackable": false,
+            "tracking_state": null,
+            "under_negation": false
+          },
+          {
+            "action": "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요.",
+            "can_resolve_eligibility": true,
+            "condition_status": "unknown",
+            "deadline": null,
+            "description": "학과 추천",
+            "evidence": {
+              "content_sha256": "28e9dfff2f64f0e56fcdddf932d8cd5b70a6d5081a96102517f86c00ce3fa8e4",
+              "field": "required_conditions",
+              "locator": "text line 3",
+              "quote": "필수 조건: 학과 추천 필수",
+              "url": "https://public.example.org/board/grant-0"
+            },
+            "id": "fb81fea766837731f9368269697096a8",
+            "kind": "nomination",
+            "mandatory": true,
+            "path": "required.conditions[1]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "unknown",
+            "trackable": true,
+            "tracking_state": "not_started",
+            "tracking_version": 0,
+            "under_negation": false
+          }
+        ],
+        "schedule": {
+          "confirmed_events": [],
+          "deadline_evidence": {
+            "status": "UNVERIFIED",
+            "value": null
+          },
+          "deadline_status": "unknown",
+          "official_deadline": null,
+          "requirements": [
+            {
+              "action": "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요.",
+              "deadline": null,
+              "description": "학과 추천",
+              "id": "fb81fea766837731f9368269697096a8",
+              "mandatory": true,
+              "stage": "eligibility"
+            }
+          ]
+        },
+        "source_revision": "490d8077dde9b01e6ab360cd981cff35fbafcf182dbf6ea5d1f9bb84a70fa211",
+        "status": "CONDITIONAL"
+      },
+      "turn": 5
+    },
+    {
+      "arguments": {
+        "confirmed": true,
+        "expected_source_revision": "490d8077dde9b01e6ab360cd981cff35fbafcf182dbf6ea5d1f9bb84a70fa211",
+        "expected_version": 0,
+        "opportunity_id": "04f17c26833178d4e6e87ba47e08d923",
+        "requirement_id": "fb81fea766837731f9368269697096a8",
+        "state": "user_confirmed"
+      },
+      "is_error": false,
+      "name": "update_opportunity_requirement",
+      "result": {
+        "assessment": {
+          "application_deadline": null,
+          "application_window": "not_confirmed",
+          "availability": "unknown",
+          "clarification": {
+            "source_checks": [],
+            "user_questions": []
+          },
+          "data_origin": "synthetic_example",
+          "decision": "ELIGIBLE",
+          "label": "지원 가능",
+          "opportunity_id": "04f17c26833178d4e6e87ba47e08d923",
+          "requirements": [
+            {
+              "action": "",
+              "can_resolve_eligibility": false,
+              "condition_status": "met",
+              "deadline": null,
+              "description": "학적",
+              "evidence": {
+                "content_sha256": "28e9dfff2f64f0e56fcdddf932d8cd5b70a6d5081a96102517f86c00ce3fa8e4",
+                "field": "eligibility",
+                "locator": "text line 2",
+                "quote": "지원 자격: 재학생",
+                "url": "https://public.example.org/board/grant-0"
+              },
+              "id": "a7ddbe942b446977d42dc5055482c158",
+              "kind": "enrollment",
+              "mandatory": true,
+              "path": "required.conditions[0]",
+              "record_status": null,
+              "required_document": null,
+              "stage": "eligibility",
+              "status": "met",
+              "trackable": false,
+              "tracking_state": null,
+              "under_negation": false
+            },
+            {
+              "action": "",
+              "can_resolve_eligibility": false,
+              "condition_status": "met",
+              "deadline": null,
+              "description": "학과 추천",
+              "evidence": {
+                "content_sha256": "28e9dfff2f64f0e56fcdddf932d8cd5b70a6d5081a96102517f86c00ce3fa8e4",
+                "field": "required_conditions",
+                "locator": "text line 3",
+                "quote": "필수 조건: 학과 추천 필수",
+                "url": "https://public.example.org/board/grant-0"
+              },
+              "id": "fb81fea766837731f9368269697096a8",
+              "kind": "nomination",
+              "mandatory": true,
+              "path": "required.conditions[1]",
+              "record_status": null,
+              "required_document": null,
+              "stage": "eligibility",
+              "status": "met",
+              "trackable": true,
+              "tracking_state": "user_confirmed",
+              "tracking_version": 1,
+              "under_negation": false
+            }
+          ],
+          "schedule": {
+            "confirmed_events": [],
+            "deadline_evidence": {
+              "status": "UNVERIFIED",
+              "value": null
+            },
+            "deadline_status": "unknown",
+            "official_deadline": null,
+            "requirements": []
+          },
+          "source_revision": "490d8077dde9b01e6ab360cd981cff35fbafcf182dbf6ea5d1f9bb84a70fa211",
+          "status": "ELIGIBLE"
+        },
+        "record": {
+          "application_id": null,
+          "evidence_fact_id": null,
+          "evidence_fact_version": null,
+          "id": "fb81fea766837731f9368269697096a8",
+          "opportunity_id": "04f17c26833178d4e6e87ba47e08d923",
+          "reason": null,
+          "recorded_state": "user_confirmed",
+          "source_revision": "490d8077dde9b01e6ab360cd981cff35fbafcf182dbf6ea5d1f9bb84a70fa211",
+          "state": "user_confirmed",
+          "updated_at": "2026-12-05T06:00:26.095171+00:00",
+          "valid_until": null,
+          "version": 1
+        }
+      },
+      "turn": 5
+    },
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "ELIGIBLE",
+            "versions": [
+              1
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": [
+          {
+            "details": {
+              "completion_date": "2026-11-20",
+              "hours": 8,
+              "provider": "솔빛교육원"
+            },
+            "id": "training-instrument-inspection-20261120",
+            "name": "계측장비 점검 실습",
+            "version": 1
+          }
+        ]
+      },
+      "reply": "새봄 장학금에 학과 추천을 받았다고 기록했어요. 다시 확인한 결과, 재학생 요건과 학과 추천 요건을 모두 충족해 **지원 자격이 있어요**. 현재 접수 중인지와 마감일은 확인되지 않았어요. [새봄 장학금 공고](https://public.example.org/board/grant-0)",
+      "turn": 5
+    },
+    {
+      "arguments": {
+        "opportunity_id": "04f17c26833178d4e6e87ba47e08d923"
+      },
+      "is_error": false,
+      "name": "assess_opportunity_readiness",
+      "result": {
+        "application_deadline": null,
+        "application_window": "not_confirmed",
+        "availability": "unknown",
+        "clarification": {
+          "source_checks": [],
+          "user_questions": []
+        },
+        "data_origin": "synthetic_example",
+        "decision": "ELIGIBLE",
+        "label": "지원 가능",
+        "opportunity_id": "04f17c26833178d4e6e87ba47e08d923",
+        "requirements": [
+          {
+            "action": "",
+            "can_resolve_eligibility": false,
+            "condition_status": "met",
+            "deadline": null,
+            "description": "학적",
+            "evidence": {
+              "content_sha256": "28e9dfff2f64f0e56fcdddf932d8cd5b70a6d5081a96102517f86c00ce3fa8e4",
+              "field": "eligibility",
+              "locator": "text line 2",
+              "quote": "지원 자격: 재학생",
+              "url": "https://public.example.org/board/grant-0"
+            },
+            "id": "a7ddbe942b446977d42dc5055482c158",
+            "kind": "enrollment",
+            "mandatory": true,
+            "path": "required.conditions[0]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "met",
+            "trackable": false,
+            "tracking_state": null,
+            "under_negation": false
+          },
+          {
+            "action": "",
+            "can_resolve_eligibility": false,
+            "condition_status": "met",
+            "deadline": null,
+            "description": "학과 추천",
+            "evidence": {
+              "content_sha256": "28e9dfff2f64f0e56fcdddf932d8cd5b70a6d5081a96102517f86c00ce3fa8e4",
+              "field": "required_conditions",
+              "locator": "text line 3",
+              "quote": "필수 조건: 학과 추천 필수",
+              "url": "https://public.example.org/board/grant-0"
+            },
+            "id": "fb81fea766837731f9368269697096a8",
+            "kind": "nomination",
+            "mandatory": true,
+            "path": "required.conditions[1]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "met",
+            "trackable": true,
+            "tracking_state": "user_confirmed",
+            "tracking_version": 1,
+            "under_negation": false
+          }
+        ],
+        "schedule": {
+          "confirmed_events": [],
+          "deadline_evidence": {
+            "status": "UNVERIFIED",
+            "value": null
+          },
+          "deadline_status": "unknown",
+          "official_deadline": null,
+          "requirements": []
+        },
+        "source_revision": "490d8077dde9b01e6ab360cd981cff35fbafcf182dbf6ea5d1f9bb84a70fa211",
+        "status": "ELIGIBLE"
+      },
+      "turn": 6
+    },
+    {
+      "arguments": {
+        "opportunity_id": "fb3e81a95b04faa298e9468e060f9263"
+      },
+      "is_error": false,
+      "name": "assess_opportunity_readiness",
+      "result": {
+        "application_deadline": null,
+        "application_window": "not_confirmed",
+        "availability": "unknown",
+        "clarification": {
+          "source_checks": [],
+          "user_questions": []
+        },
+        "data_origin": "synthetic_example",
+        "decision": "NEEDS_VERIFICATION",
+        "label": "조건부 가능",
+        "opportunity_id": "fb3e81a95b04faa298e9468e060f9263",
+        "requirements": [
+          {
+            "action": "",
+            "can_resolve_eligibility": false,
+            "condition_status": "met",
+            "deadline": null,
+            "description": "학적",
+            "evidence": {
+              "content_sha256": "e00f4353da87dd3bdc5661a6ea12c705c4b5ebc23e17e518acfb4e110ea0b06a",
+              "field": "eligibility",
+              "locator": "text line 2",
+              "quote": "지원 자격: 재학생",
+              "url": "https://public.example.org/board/grant-1"
+            },
+            "id": "a7ddbe942b446977d42dc5055482c158",
+            "kind": "enrollment",
+            "mandatory": true,
+            "path": "required.conditions[0]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "met",
+            "trackable": false,
+            "tracking_state": null,
+            "under_negation": false
+          },
+          {
+            "action": "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요.",
+            "can_resolve_eligibility": true,
+            "condition_status": "unknown",
+            "deadline": null,
+            "description": "학과 추천",
+            "evidence": {
+              "content_sha256": "e00f4353da87dd3bdc5661a6ea12c705c4b5ebc23e17e518acfb4e110ea0b06a",
+              "field": "required_conditions",
+              "locator": "text line 3",
+              "quote": "필수 조건: 학과 추천 필수",
+              "url": "https://public.example.org/board/grant-1"
+            },
+            "id": "fb81fea766837731f9368269697096a8",
+            "kind": "nomination",
+            "mandatory": true,
+            "path": "required.conditions[1]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "unknown",
+            "trackable": true,
+            "tracking_state": "not_started",
+            "tracking_version": 0,
+            "under_negation": false
+          }
+        ],
+        "schedule": {
+          "confirmed_events": [],
+          "deadline_evidence": {
+            "status": "UNVERIFIED",
+            "value": null
+          },
+          "deadline_status": "unknown",
+          "official_deadline": null,
+          "requirements": [
+            {
+              "action": "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요.",
+              "deadline": null,
+              "description": "학과 추천",
+              "id": "fb81fea766837731f9368269697096a8",
+              "mandatory": true,
+              "stage": "eligibility"
+            }
+          ]
+        },
+        "source_revision": "b6511b79e04e5943ef95b34097cc40d7b4ef2341ef9febdb21065377fc670fdb",
+        "status": "CONDITIONAL"
+      },
+      "turn": 6
+    },
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "ELIGIBLE",
+            "versions": [
+              1
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": [
+          {
+            "details": {
+              "completion_date": "2026-11-20",
+              "hours": 8,
+              "provider": "솔빛교육원"
+            },
+            "id": "training-instrument-inspection-20261120",
+            "name": "계측장비 점검 실습",
+            "version": 1
+          }
+        ]
+      },
+      "reply": "**새봄 장학금은 자격을 충족하고, 여울 장학금은 조건부예요.**\n\n- 새봄은 재학생 요건과 학과 추천이 모두 확인됐어요. [새봄 공고](https://public.example.org/board/grant-0)\n- 여울은 재학생 요건을 충족해요. 여울 장학금에 대해서도 학과 추천을 받았는지 확인이 필요해요. [여울 공고](https://public.example.org/board/grant-1)\n\n두 공고 모두 접수 기간과 마감일은 확인되지 않아 오늘 신청서를 낼 수 있는지는 알 수 없어요.",
+      "turn": 6
+    },
+    {
+      "arguments": {
+        "opportunity_id": "fb3e81a95b04faa298e9468e060f9263"
+      },
+      "is_error": false,
+      "name": "assess_opportunity_readiness",
+      "result": {
+        "application_deadline": null,
+        "application_window": "not_confirmed",
+        "availability": "unknown",
+        "clarification": {
+          "source_checks": [],
+          "user_questions": []
+        },
+        "data_origin": "synthetic_example",
+        "decision": "NEEDS_VERIFICATION",
+        "label": "조건부 가능",
+        "opportunity_id": "fb3e81a95b04faa298e9468e060f9263",
+        "requirements": [
+          {
+            "action": "",
+            "can_resolve_eligibility": false,
+            "condition_status": "met",
+            "deadline": null,
+            "description": "학적",
+            "evidence": {
+              "content_sha256": "e00f4353da87dd3bdc5661a6ea12c705c4b5ebc23e17e518acfb4e110ea0b06a",
+              "field": "eligibility",
+              "locator": "text line 2",
+              "quote": "지원 자격: 재학생",
+              "url": "https://public.example.org/board/grant-1"
+            },
+            "id": "a7ddbe942b446977d42dc5055482c158",
+            "kind": "enrollment",
+            "mandatory": true,
+            "path": "required.conditions[0]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "met",
+            "trackable": false,
+            "tracking_state": null,
+            "under_negation": false
+          },
+          {
+            "action": "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요.",
+            "can_resolve_eligibility": true,
+            "condition_status": "unknown",
+            "deadline": null,
+            "description": "학과 추천",
+            "evidence": {
+              "content_sha256": "e00f4353da87dd3bdc5661a6ea12c705c4b5ebc23e17e518acfb4e110ea0b06a",
+              "field": "required_conditions",
+              "locator": "text line 3",
+              "quote": "필수 조건: 학과 추천 필수",
+              "url": "https://public.example.org/board/grant-1"
+            },
+            "id": "fb81fea766837731f9368269697096a8",
+            "kind": "nomination",
+            "mandatory": true,
+            "path": "required.conditions[1]",
+            "record_status": null,
+            "required_document": null,
+            "stage": "eligibility",
+            "status": "unknown",
+            "trackable": true,
+            "tracking_state": "not_started",
+            "tracking_version": 0,
+            "under_negation": false
+          }
+        ],
+        "schedule": {
+          "confirmed_events": [],
+          "deadline_evidence": {
+            "status": "UNVERIFIED",
+            "value": null
+          },
+          "deadline_status": "unknown",
+          "official_deadline": null,
+          "requirements": [
+            {
+              "action": "학과에 이 공고의 추천을 요청하고 추천 여부를 확인하세요.",
+              "deadline": null,
+              "description": "학과 추천",
+              "id": "fb81fea766837731f9368269697096a8",
+              "mandatory": true,
+              "stage": "eligibility"
+            }
+          ]
+        },
+        "source_revision": "b6511b79e04e5943ef95b34097cc40d7b4ef2341ef9febdb21065377fc670fdb",
+        "status": "CONDITIONAL"
+      },
+      "turn": 7
+    },
+    {
+      "after": {
+        "states": {
+          "새봄 장학금": {
+            "status": "ELIGIBLE",
+            "versions": [
+              1
+            ]
+          },
+          "여울 장학금": {
+            "status": "CONDITIONAL",
+            "versions": [
+              0
+            ]
+          }
+        },
+        "training": [
+          {
+            "details": {
+              "completion_date": "2026-11-20",
+              "hours": 8,
+              "provider": "솔빛교육원"
+            },
+            "id": "training-instrument-inspection-20261120",
+            "name": "계측장비 점검 실습",
+            "version": 1
+          }
+        ]
+      },
+      "reply": "나중에 학과 추천을 받으면 “여울 장학금 추천을 받았어. 기록하고 자격을 다시 확인해 줘”라고 알려주세요. 그러면 여울 장학금에 추천 사실을 기록하고 자격을 다시 확인할게요. 지금은 추천이 남아 있어 조건부예요. 접수 기간도 아직 확인되지 않았으니 실제 신청 전에는 [여울 장학금 공고](https://public.example.org/board/grant-1)에서 일정을 확인해 주세요.",
+      "turn": 7
+    }
+  ]
+}

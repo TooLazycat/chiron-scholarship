@@ -20,7 +20,7 @@ _HEADING = re.compile(
     r"(?:을|를)?\s*(?:모두|전부)\s*(?:충족|만족)(?:해?야|하여야|해야|하는)?\s*(?:함|합니다|(?P<audience>(?:학부|대학원)\s*재학생)|학생)?\s*[)]?)?"
 )
 _END = re.compile(
-    r"(?:\(자체\)\s*)?(?:접수\s*방법|선발\s*기준|제출\s*서류|필요\s*서류|구비\s*서류|신청\s*(?:방법|내용|기간)|선발\s*인원|장학\s*금액)"
+    r"(?:\d{1,2}[.)]\s*)?(?:\(자체\)\s*)?(?:접수\s*방법|선발\s*기준|제출\s*서류|필요\s*서류|구비\s*서류|신청\s*(?:방법|내용|기간)|선발\s*인원|장학\s*금액)"
     r"(?:\s*[:：(※].*)?$"
 )
 _WIDENING = re.compile(
@@ -113,6 +113,33 @@ def _grade_with_equivalent(text):
     return conjunction([grade, condition_rule(m["student"])]) if m["student"] else grade
 
 
+# A provisional financial-aid assessment can substitute a separately named
+# term only if the issuer names both terms and explicitly permits the switch.
+_AID_TERM = r"(20\d{2})\s*(?:학년도|년|-)\s*([12])\s*학기"
+_AID_LABEL = r"학자금\s*지원\s*구간"
+_PENDING_AID = re.compile(
+    rf"{_AID_TERM}\s*{_AID_LABEL}\s*(?P<pending>산정\s*중)인\s*(?:자|학생)에\s*한하여"
+    rf"\s*[,，]?\s*{_AID_TERM}\s*{_AID_LABEL}(?:을|를)?\s*인정"
+)
+
+
+def _aid_alternative(primary, note):
+    if not (match := _PENDING_AID.fullmatch(note)):
+        return None
+    rule = condition_rule(primary)
+    if rule.get("kind") != "aid_bracket":
+        return None
+    current = f"{match[1]}-{match[2]}"
+    alternate = f"{match[4]}-{match[5]}"
+    if rule.get("term") != current or alternate >= current:
+        return None
+    pending = _unknown(note[: match.end("pending")])
+    return {
+        "operator": "any",
+        "conditions": [rule, conjunction([pending, {**rule, "term": alternate}])],
+    }
+
+
 def _clause(text):
     """Recognize whole predicates. A projected conjunct always retains its unparsed remainder."""
     t = text.strip()
@@ -123,6 +150,32 @@ def _clause(text):
         if len(cells) != 2 or cells[0] not in {"소득", "소득 요건", "학업성적"}:
             return _unknown(t)
         t = cells[1]
+    if "※" in t:
+        primary, _, note = t.partition("※")
+        if alternate := _aid_alternative(primary.strip(), note.strip()):
+            return alternate
+    # A stated application, selection or participation is a distinct status.
+    work_study = re.fullmatch(
+        rf"(?:한국장학재단에서\s*)?{_AID_TERM}\s*국가근로장학금(?:을|에)?\s*"
+        r"(신청한|선발된|참여 중인)\s*(재학생|휴학생)",
+        t,
+    )
+    if work_study:
+        status = {"신청한": "신청자", "선발된": "선발자", "참여 중인": "참여자"}[work_study[3]]
+        requirement = condition_rule(f"{work_study[1]}-{work_study[2]}학기 국가근로장학금 {status}")
+        return conjunction([requirement, condition_rule(work_study[4])])
+    # “X인 학생 중 … 소득이 N분위 이하인 학생” restricts a pool. The
+    # antecedent may name a different academic measure with an unknown scale.
+    income = re.fullmatch(
+        r"(?P<pool>[^※|:：;]{1,220}학생)\s+중\s+(?:한국장학재단\s*)?"
+        r"소득\s*조사\s*결과\s*소득이\s*(?P<bound>\d{1,2}\s*분위\s*(?:이상|이하|초과|미만))"
+        r"인\s*(?:학생|자)",
+        t,
+    )
+    if income and not (_WIDENING.search(t) or re.search(r"제외|우대|우선|선호|택일|선택", t)):
+        return conjunction(
+            [_unknown(income["pool"]), condition_rule("소득분위 " + income["bound"])]
+        )
     current_student = re.fullmatch(
         r"(?:(?P<country>대한민국 국적자)로\s+)?"
         r"(?P<registration>(?:20\d{2}(?:학년도|년도|년)(?:\s*[12]학기)?\s*)?"
@@ -170,6 +223,17 @@ def _clause(text):
         t,
     ):
         return condition_rule(f"{match[1]} {match[2]}")
+    # An explicit grade-point heading labels the primary score. A second
+    # quantity needs its own reference period; never borrow the first one's.
+    academic = re.fullmatch(
+        r"(?:평점|GPA)\s*기준\s*[:：]\s*(직전\s*학기|누적)\s*성적\s*"
+        r"(\d(?:\.\d{1,2})?\s*\(\s*백분위\s*\d{1,3}\s*점\s*\)\s*(?:이상|초과|이하|미만))"
+        r"(?:\s+및\s+((?:(?:직전\s*학기|누적)\s*)?(?:이수|취득)\s*학점\s*"
+        r"\d{1,3}\s*학점\s*(?:이상|초과|이하|미만)))?",
+        t,
+    )
+    if academic and (grade := _grade_with_equivalent(f"{academic[1]} 평점평균 {academic[2]}")):
+        return conjunction([grade, condition_rule(academic[3])]) if academic[3] else grade
     if grade := _grade_with_equivalent(t):
         return grade
     # Only split an independently parseable first predicate from a separately
@@ -237,20 +301,29 @@ def _join_wrapped(doc, members):
     for left, right in pairwise(members):
         if (
             left.id in omitted
-            or right.kind != "paragraph"
-            or right.marker
-            or right.table
             or left.table
-            or (
-                left.review
-                or right.review
-                or left.kind not in {"paragraph", "item"}
-                or not _WRAPPED_LABEL.fullmatch(_surface(left))
-            )
+            or right.table
+            or left.kind not in {"paragraph", "item"}
         ):
             continue
         joined = left.value.rstrip(":： ") + " " + right.value
-        if not _known(_clause(joined)):
+        alternate_note = (
+            right.kind == "footnote"
+            and not (left.review or right.review)
+            and right.value.startswith("※")
+            and (left_line := re.match(r"text line (\d+),", left.locator))
+            and right.locator.startswith(f"text line {int(left_line[1]) + 1},")
+            and (_aid_alternative(_surface(left), _surface(right)) is not None)
+        )
+        wrapped_value = (
+            right.kind == "paragraph"
+            and not left.review
+            and not right.review
+            and not right.marker
+            and _WRAPPED_LABEL.fullmatch(_surface(left))
+            and _known(_clause(joined))
+        )
+        if not alternate_note and not wrapped_value:
             continue
         both = replace(
             left,
@@ -413,14 +486,36 @@ def capture_section(record, doc):
             return record
     else:
         old_rule = None
-    if "requirements_coverage" in fields or (
-        old
-        and (
-            old.status == EvidenceStatus.CONFLICT
-            or old.method != "detail-labelled-text"
-            or old_rule is None
-            or _typed(old_rule)
-        )
+    coverage = fields.get("requirements_coverage")
+    if coverage:
+        # A failed outline can provide a bounded heading with zero executable
+        # nodes. Keep that certificate and all its issues; only add partial
+        # observations when no competing structure or program was detected.
+        marker = structured_evidence({"value": coverage.value})
+        if not (
+            isinstance(marker, dict)
+            and coverage.method == "document-requirement-coverage"
+            and coverage.status == EvidenceStatus.VERIFIED
+            and coverage.content_sha256 == doc.content_sha256
+            and coverage.url == doc.url
+            and marker.get("notice_id") == doc.notice_id
+            and marker.get("node_count") == 0
+            and marker.get("program") is None
+            and marker.get("close") == "bounded_section"
+            and marker.get("start") == section[0].locator
+            and isinstance(marker.get("issues"), list)
+            and all(isinstance(issue, str) for issue in marker["issues"])
+            and "LIST_STRUCTURE_UNRESOLVED" in marker["issues"]
+            and set(marker["issues"])
+            <= {"LIST_STRUCTURE_UNRESOLVED", "EXCEPTION_UNRESOLVED", "SOURCE_INCOMPLETE"}
+            and not any(k.startswith("requirement_node_") for k in fields)
+        ):
+            return record
+    if old and (
+        old.status == EvidenceStatus.CONFLICT
+        or old.method != "detail-labelled-text"
+        or old_rule is None
+        or _typed(old_rule)
     ):
         return record
     header, blocks, end, label = section
@@ -436,7 +531,11 @@ def capture_section(record, doc):
     explicit = bool(label["common"] or label["all"]) and not (
         label["own"] or label["audience"] or label["count"]
     )
-    necessary = _necessary_scope(doc, header, blocks, explicit)
+    necessary = (
+        coverage is None
+        and not re.match(r"^\d", end.value)
+        and _necessary_scope(doc, header, blocks, explicit)
+    )
     rows = [(header, condition_rule(label["audience"]), False)] if label["audience"] else []
     for block in blocks:
         t = _surface(block)

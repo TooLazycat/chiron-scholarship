@@ -61,6 +61,7 @@ def evaluate_opportunity_readiness(
     preparation=None,
 ):
     from .scheduler import schedule
+    from .scholarship import application_window
 
     clock = assessment_clock(as_of)
     with chiron.memory.db.transaction() as conn:
@@ -75,6 +76,7 @@ def evaluate_opportunity_readiness(
             as_of=clock,
             include_sensitive=include_sensitive,
         )
+    result["application_window"] = application_window(opportunity, clock)
     result["schedule"] = schedule(
         opportunity, None, clock=clock, readiness=result, requirement_preparation=preparation
     )

@@ -1,0 +1,116 @@
+{
+  "product": "fb3855776048164e13f306d82de928c21c8f43c7",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "as_of": "2026-12-04T00:00:00+09:00",
+  "status_counts": {
+    "NEEDS_VERIFICATION": 65,
+    "INELIGIBLE": 5
+  },
+  "distinct_guidance_rows_by_notice_and_stage": {
+    "eligibility": 64,
+    "application": 6,
+    "selection": 1
+  },
+  "legacy_decision_disagreements": [],
+  "readiness_gold_accuracy": null,
+  "notices": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 8
+      }
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "expired",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 4,
+        "application": 1
+      }
+    },
+    "dev-seoultech-woogang-2026": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 4,
+        "application": 1
+      }
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "expired",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 6
+      }
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "expired",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 8
+      }
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 6,
+        "application": 1
+      }
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 6
+      }
+    },
+    "dev-inha-hana-2026-corrected": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 7
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 7,
+        "application": 2
+      }
+    },
+    "dev-inu-insong-2026": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 5,
+        "INELIGIBLE": 2
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 9,
+        "application": 1,
+        "selection": 1
+      }
+    },
+    "dev-cnu-geo-insong-2026": {
+      "status_counts": {
+        "NEEDS_VERIFICATION": 4,
+        "INELIGIBLE": 3
+      },
+      "availability": "unknown",
+      "distinct_guidance_rows_by_stage": {
+        "eligibility": 6
+      }
+    }
+  }
+}

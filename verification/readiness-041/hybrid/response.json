@@ -1,0 +1,151 @@
+{
+  "dfe1891c6a2a26a690201eed71cdf781": {
+    "proposal": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "dfe1891c6a2a26a690201eed71cdf781",
+      "official_url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+      "task_sha256": "d049bc4913aa4d4eb6ed13929e5916d965a7093a1304856f6ad3aa436813e185",
+      "claims": [
+        {
+          "segment_id": "12e96316cc280fc47b0c1ff6",
+          "role": "required",
+          "program": null,
+          "quote": "4. 지원자격(아래 자격을 모두 충족해야 함) – 대한민국 국적자로 아래의 선발대상 학교, 학업성적, 소득 요건을 모두 충족하는 학생 | 구분",
+          "locator": "text line 6 [quote line 1]",
+          "rule": {"kind": "citizenship", "value": "KR"}
+        },
+        {
+          "segment_id": "7b2f53fda8e1031671c8e870",
+          "role": "required",
+          "program": null,
+          "quote": "자격요건 |",
+          "locator": "text line 6 [quote line 2]",
+          "rule": null
+        },
+        {
+          "segment_id": "bc18bcb744b5f3c8907dea63",
+          "role": "required",
+          "program": null,
+          "quote": "| 선발대상 학교 | 국내소재 대학의 정규등록 8학기 이내 재학생 (건축학부 건축학전공은 10학기 이내) ※ 2026-2학기 휴학생 신청 불가 | | 학업성적 | 직전학기 평점평균 3.0점 이상인 학생(4.5점 만점) 직전학기 기준 12학점 이상 이수한 학생 ※ 복학생은 휴학 직전학기 기준 ※ 본인이 장애인인 경우, 성적 요건 미적용 | | 소득 | 한국장학재단 학자금 지원구간 5구간 이내 |",
+          "locator": "text line 6 [quote line 3]",
+          "rule": null
+        }
+      ]
+    }
+  },
+  "be16eb6b91edf2e9b6c1fbdbe657df3d": {
+    "proposal": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "be16eb6b91edf2e9b6c1fbdbe657df3d",
+      "official_url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+      "task_sha256": "1f9419e3f636435676a5e1e19333a42bedbf484f2fa86a9d57d552ee3c5fafc5",
+      "claims": [
+        {
+          "segment_id": "6b1602f60c134ad23dae489d",
+          "role": "required",
+          "program": null,
+          "quote": "1. 지원자격 가. 체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체 3학년 재학생 나. 평점기준: 직전학기 성적 3.5(백분위 87점) 이상 및 이수학점 12학점 이상 * 성적산출이 불가능한 이번 학기 재입학생은 신청 불가 다. 국가우수장학금(이공계) 선발 이력이 없는 자",
+          "locator": "text line 2",
+          "rule": {
+            "operator": "all",
+            "conditions": [
+              {"kind": "unparsed", "value": "체육학과를 제외한 자연과학대학, 정보과학대학, 자연계열 스쿨 전체"},
+              {"kind": "year_in", "value": [3]},
+              {"kind": "enrollment", "value": "재학생"},
+              {"kind": "unparsed", "value": "직전학기 성적 3.5(백분위 87점) 이상"},
+              {"kind": "credits", "op": "gte", "value": 12, "period": "previous_term"},
+              {"kind": "unparsed", "value": "성적산출이 불가능한 이번 학기 재입학생은 신청 불가"},
+              {"kind": "unparsed", "value": "국가우수장학금(이공계) 선발 이력이 없는 자"}
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "d3d6b19adb7f74be3b2fc11d130ad1ba": {
+    "proposal": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "d3d6b19adb7f74be3b2fc11d130ad1ba",
+      "official_url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+      "task_sha256": "2c4f89df1f562f5ea7bbc20a43b76534a0a687d93d78d61cf093e709dd225fe8",
+      "claims": [
+        {
+          "segment_id": "1055f5793f1e783cb50412dc",
+          "role": "required",
+          "program": "1차",
+          "quote": "2. 선발 요건 - 장학금 지원이 필요한 우수 인재로서 이공계 대학의 반도체 및 첨단소재산업 관련학과 2~3학년 재학생(2026년도 기준) - 경제적 도움이 필요한자 우대 - 한국장학재단 소득분위 9분위 이하",
+          "locator": "text line 11",
+          "rule": null
+        }
+      ]
+    }
+  },
+  "f95f7beaa17217296fa55a0f298aa1c8": {
+    "proposal": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "f95f7beaa17217296fa55a0f298aa1c8",
+      "official_url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+      "task_sha256": "0850a2e5cd45cab18bfaf0d70efb83e7d798ea488deb0fb33607630fd9e6b554",
+      "claims": [
+        {
+          "segment_id": "4f0c511080a4677a20b6caa9",
+          "role": "required",
+          "program": null,
+          "quote": "다. 추천대상 ※아래 요건을 모두 충족하여야 함 2026학년도 정규학기 재학생 ※2026-2학기 재학생 및 졸업까지 2개 이상의 학기가 남은 학생, 2027학년도 1학기 재학 필수 직전학기 또는 총 평점평균 3.0 이상인 자 ※성적이 없는 경우 추천 불가 직전학기 이수학점 12학점 이상인 자 어려운 가정환경에서도 학구열이 높고 성적이 우수한 자 ※2026-2학기 한국장학재단 학자금 지원구간 8구간 이내인 자 2026-2학기 현재 타 장학금을 수혜받지 않은 자 ※교외장학금(타 재단, 기업, 지자체), 생활비성 교내장학금 51만원이상 수혜자 추천 불가 ※ 단, 국가장학금 및 교내 성적우수장학금, 근로성 장학금 예외",
+          "locator": "text line 5",
+          "rule": {
+            "operator": "all",
+            "conditions": [
+              {"kind": "enrollment", "value": "정규학기 재학생"},
+              {"kind": "unparsed", "value": "2026-2학기 재학생"},
+              {"kind": "unparsed", "value": "졸업까지 2개 이상의 학기가 남은 학생"},
+              {"kind": "unparsed", "value": "2027학년도 1학기 재학 필수"},
+              {"operator": "any", "conditions": [
+                {"kind": "gpa", "value": 3.0, "op": "gte", "period": "previous_term"},
+                {"kind": "gpa", "value": 3.0, "op": "gte", "period": "cumulative"}
+              ]},
+              {"kind": "unparsed", "value": "성적이 없는 경우 추천 불가"},
+              {"kind": "credits", "value": 12, "op": "gte", "period": "previous_term"},
+              {"kind": "unparsed", "value": "어려운 가정환경에서도 학구열이 높고 성적이 우수한 자"},
+              {"kind": "aid_bracket", "value": 8, "op": "lte", "term": "2026-2"},
+              {"kind": "unparsed", "value": "2026-2학기 현재 타 장학금을 수혜받지 않은 자 ※교외장학금(타 재단, 기업, 지자체), 생활비성 교내장학금 51만원이상 수혜자 추천 불가 ※ 단, 국가장학금 및 교내 성적우수장학금, 근로성 장학금 예외"}
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "49ed6314e63185a2088b99f084db647d": {
+    "proposal": {
+      "schema": "chiron.eligibility-proposal/1",
+      "notice_id": "49ed6314e63185a2088b99f084db647d",
+      "official_url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+      "task_sha256": "e957f4ddb464eba1d3abd310a9954aa46c54215fdd4b63ba895319971ed29528",
+      "claims": [
+        {
+          "segment_id": "a18ccec3acde780323bdffaf",
+          "role": "required",
+          "program": null,
+          "quote": "다. 공통 자격 요건 1) 정규학기 재학생으로서 학교에서 1개 이상의 학기를 이수하였으며, 졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가) ※ 2026-2학기 현재 재학생 2027-1학기에도 재학 권고/장학금 수혜기간(1년) 중 계속 학업 권고 2) (직전학기 기준) 백분위 점수 80점 이상 또는 전(全)학기 평균 80점 이상 3) (직전학기 기준) 12학점 이상 이수 4) (2026-2학기 기준) 학자금 지원구간 8구간 이내 5) 2026-2학기 타 생활비성 장학금 수혜받지 않은 학생 ※ 국가장학금 및 교내장학금, 근로, 봉사장학금 등 수혜자는 지원 가능(중복 수혜 가능) 6) 2026-2학기 타 생활비성 장학금 수혜받지 않은 학생 라. 필요서류 1) 학장 추천서(붙임2 참고) 2) 장학원서(붙임2 참고) 3) 성적증명서(제출 생략 가능) 4) 학습 계획서(붙임2 참고) 5) 학생 본인 명의 통장사본 6) 기타 수상기록 및 국가고시 합격증 사본 등 참고서류 7) 개인정보 수집 이용 동의서(붙임2 참고)",
+          "locator": "text line 5",
+          "rule": {
+            "operator": "all",
+            "conditions": [
+              {"kind": "enrollment", "value": "정규학기 재학생"},
+              {"kind": "academic_term", "value": "2026-2"},
+              {"kind": "completed_semesters", "value": 1, "op": "gte"},
+              {"kind": "unparsed", "value": "졸업까지 2개 이상의 학기가 남아있는 학생(현재 졸업학기생 지원불가)"},
+              {"operator": "any", "conditions": [
+                {"kind": "percentile", "value": 80, "op": "gte", "period": "previous_term"},
+                {"kind": "unparsed", "value": "전(全)학기 평균 80점 이상"}
+              ]},
+              {"kind": "credits", "value": 12, "op": "gte", "period": "previous_term"},
+              {"kind": "aid_bracket", "value": 8, "op": "lte", "term": "2026-2"},
+              {"kind": "unparsed", "value": "2026-2학기 타 생활비성 장학금 수혜받지 않은 학생 ※ 국가장학금 및 교내장학금, 근로, 봉사장학금 등 수혜자는 지원 가능(중복 수혜 가능)"}
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

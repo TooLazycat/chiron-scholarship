@@ -1,0 +1,139 @@
+{
+  "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "modules_sha256": {
+    "chiron.collectors.extraction": "e575c4d7ec6372ea62d96f8e16e4e907bd4458f2b90723b1996d19221c90a330",
+    "chiron.matching": "9bbd33e44be7747f2639ae780e70ea2dc82ab0d435039ed81766f5ca69f4e702"
+  },
+  "as_of": "2026-12-04T00:00:00+09:00",
+  "counts": {
+    "expired": 8,
+    "unknown": 2
+  },
+  "notices": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "official_url": "https://www3.chosun.ac.kr/bbs/scho/332/282329/artclView.do",
+      "body_sha256": "b5348e31b23465d8ad2a4c1966390040d3f9087ea1fd618e7246a5802262485d",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-11-04T06:00:00+00:00",
+          "precision": "datetime",
+          "locator": "text line 12",
+          "quote": "신청기간: 2026. 10. 30.(금) 10:00 ~ 11. 4.(수) 15:00"
+        }
+      }
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "official_url": "https://scatch.ssu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?f&category&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%98%EB%82%98%EA%B8%88%EC%9C%B5%EB%82%98%EB%88%94%EC%9E%AC%EB%8B%A8-%ED%95%98%EB%82%98%EC%9E%A5%ED%95%99%EC%83%9D-%EC%B6%94%EC%B2%9C&keyword",
+      "body_sha256": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-09-23T06:00:00+00:00",
+          "precision": "datetime",
+          "locator": "text line 4",
+          "quote": "신청기간: 2026.09.23.(수) 15:00 까지"
+        }
+      }
+    },
+    "dev-seoultech-woogang-2026": {
+      "official_url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=1&nowpage=144&bnum=5233&bidx=889704&cate=0&profboardidx=",
+      "body_sha256": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-05-12",
+          "precision": "date",
+          "locator": "text line 17",
+          "quote": "7. 학생신청기한: 2026. 5. 12.(화)까지"
+        }
+      }
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "official_url": "https://www.hallym.ac.kr/bbs/hallym/156/392548/artclView.do",
+      "body_sha256": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-11-23",
+          "precision": "date",
+          "locator": "text line 11",
+          "quote": "신청기간: 2026.11.17.(화) ~ 11.23.(월)"
+        }
+      }
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "official_url": "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRjk0Mzg5NyUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+      "body_sha256": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-09-30",
+          "precision": "date",
+          "locator": "text line 3",
+          "quote": "□ 1. 신청기간 ○ 2026. 08. 19 ~ 2026. 09.30"
+        }
+      }
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "official_url": "https://chemeng.hanyang.ac.kr/bbs/board.php?bo_table=sub5_1&wr_id=142",
+      "body_sha256": "d10f9d6de494e696b64c8857419e62cb55ef4835bab34fc31f357425726c8258",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2025-12-29",
+          "precision": "date",
+          "locator": "text line 4",
+          "quote": "신청기간 : ~ 2025.12.29(월) 12시까지"
+        }
+      }
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "official_url": "https://www.msu.ac.kr/base/board/read?boardManagementNo=1307&boardNo=5456&menuLevel=2&menuNo=454",
+      "body_sha256": "1971a0197aee09f9cc2b7b1fe733867c5277532ef015ba70e2c5fb9abdfbc80c",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-10-01T15:00:00+00:00",
+          "precision": "datetime",
+          "locator": "text line 10",
+          "quote": "접수기간 : 2026. 9. 29(화) ~ 2026. 10. 02(금) 오전 12:00(시간 엄수)"
+        }
+      }
+    },
+    "dev-inha-hana-2026-corrected": {
+      "official_url": "https://www.inha.ac.kr/bbs/kr/8/45514/artclView.do?layout=unknown",
+      "body_sha256": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+      "availability": "expired",
+      "deadline_evidence": {
+        "deadline_at": {
+          "status": "VERIFIED",
+          "value": "2026-09-23T08:00:00+00:00",
+          "precision": "datetime",
+          "locator": "text line 22",
+          "quote": "5. 접수 기한 : ~ 26. 9. 23. (수) 17:00"
+        }
+      }
+    },
+    "dev-inu-insong-2026": {
+      "official_url": "https://ciui.inu.ac.kr/bbs/trade/334/431119/artclView.do?layout=unknown",
+      "body_sha256": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+      "availability": "unknown",
+      "deadline_evidence": {}
+    },
+    "dev-cnu-geo-insong-2026": {
+      "official_url": "https://geo.cnu.ac.kr/notice/?mode=view&board_pid=1244",
+      "body_sha256": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+      "availability": "unknown",
+      "deadline_evidence": {}
+    }
+  }
+}

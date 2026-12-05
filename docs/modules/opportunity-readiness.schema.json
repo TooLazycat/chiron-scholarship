@@ -38,6 +38,10 @@
         "CONFLICTING_EVIDENCE"
       ]
     },
+    "application_window": {
+      "description": "조회 시각 기준으로 공고에서 확인한 접수 상태",
+      "enum": ["published_window", "not_confirmed", "not_open_yet", "closed", "expired", "deadline_time_unknown", "capacity_unconfirmed", "rolling_unconfirmed"]
+    },
     "opportunity_id": {
       "type": "string"
     },
