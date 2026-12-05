@@ -1,0 +1,22 @@
+{
+  "product": "8d0470f1cd02d398e7fee7b6984c560d42a32746",
+  "version": "0.4.1rc1",
+  "published_tag": "v0.4.0",
+  "public_installer": {
+    "project_chiron-0.4.1rc1-py3-none-any.whl": {
+      "sha256": "e3dd084be4c21595900a811f017613975b456928c338c1276f60d572c8eaa38e",
+      "bytes": 474741
+    },
+    "project-chiron-v0.4.1rc1.zip": {
+      "sha256": "78b92695afa7476e1684dc211cfb0e64aba9017d1ba678896f702551ae1c5fc9",
+      "bytes": 9962617
+    }
+  },
+  "client_packages": 7,
+  "source_archive_commit": "8d0470f1cd02d398e7fee7b6984c560d42a32746",
+  "offline_target": "macos-arm64-cp314",
+  "repeat_build_byte_identical": true,
+  "optional_dependency_metadata": "pinned_index_replay",
+  "sha256sums_sha256": "3c451343bf99a88f4e3d06ad641593a546c5d65701c7699824e4e4a77e066f28",
+  "payload_count": 13
+}

@@ -28,8 +28,8 @@ NATIVE = {
     "windows-2025": ("Windows", "x64"),
 }
 CORE_SKIPS = {
-    "optional Draft 2020-12 schema validator",
     "Install optional MCP requirements for stdio protocol tests",
+    "MCP SDK가 필요합니다.",
     "Optional MCP SDK is required",
     "Install the optional MCP SDK for subprocess protocol checks",
     "optional MCP SDK and Node.js required",
@@ -94,9 +94,18 @@ def suite(profile, output):
     cases = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
     result = unittest.TextTestRunner(verbosity=1).run(cases)
     allowed = CORE_SKIPS.copy() if profile == "core" else set()
+    if profile == "core" and importlib.util.find_spec("jsonschema") is None:
+        allowed.update(
+            {"optional Draft 2020-12 schema validator", "선택 개발 도구 jsonschema가 필요합니다."}
+        )
     # Rendering is exercised separately with the application-documents extra and Korean font.
     if any(importlib.util.find_spec(pkg) is None for pkg in ("docx", "reportlab", "pypdf")):
-        allowed.add("optional application-documents renderers are not installed")
+        allowed.update(
+            {
+                "optional application-documents renderers are not installed",
+                "Install project-chiron[application-documents] to export documents",
+            }
+        )
     if sys.platform != "darwin":
         allowed |= MAC_ONLY
     if os.name == "nt":
@@ -257,7 +266,7 @@ class NativeRun:
         )
         verified = {}
         for artifact in build_tools.glob("*.whl"):
-            name, version = prepare_wheelhouse.wheel_info(artifact)
+            name, version = prepare_wheelhouse.wheel_info(artifact, top_level_only=True)
             require(f"{name}=={version}" in pins, "Unexpected build tool")
             checksum = sha(artifact)
             require(
@@ -321,7 +330,19 @@ class NativeRun:
                 self.work / "plugins",
             )
         )
-        require(len(records) == 5, "Expected five distinct client packages")
+        targets = {
+            "openai",
+            "codex-marketplace",
+            "claude-code",
+            "claude-desktop",
+            "gemini",
+            "antigravity",
+            "installer-skill",
+        }
+        require(
+            len(records) == len(targets) and {row["target"] for row in records} == targets,
+            "클라이언트 패키지 7개가 대상별로 한 번씩 필요합니다.",
+        )
         with ZipFile(self.release) as release:
             for row in records:
                 name = row["file"]

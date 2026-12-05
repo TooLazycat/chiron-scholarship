@@ -27,12 +27,15 @@ def project_key(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
-def wheel_info(wheel):
+def wheel_info(wheel, *, top_level_only=False):
     # Read metadata only. pip separately checks native tags and the resolved graph.
     if wheel.is_symlink() or not wheel.is_file():
         raise ValueError("Expected a regular wheel file")
     with zipfile.ZipFile(wheel) as archive:
         metadata = [name for name in archive.namelist() if name.endswith(".dist-info/METADATA")]
+        if top_level_only:
+            # setuptools가 내부에 포함한 라이브러리의 METADATA는 빌드 도구 자신의 메타데이터와 구별한다.
+            metadata = [name for name in metadata if name.count("/") == 1]
         if len(metadata) != 1 or archive.getinfo(metadata[0]).file_size > 2_000_000:
             raise ValueError("Missing or oversized wheel metadata")
         msg = email.message_from_bytes(archive.read(metadata[0]))

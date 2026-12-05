@@ -1,0 +1,15 @@
+{
+  "baseline": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "candidate": "6955a424158a350fc4ee24ca0534d4a40b653bb3",
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "sources_sha256": "321185bb296aeebe8ad37aeedd3f85690176088294ccdc60e89b24cc6311fe8a",
+  "protocol_sha256": "dac84c648b091a4f10647d9fe0b20929e3a2f38e74928bab1af8f1d589bb303c",
+  "scorer_sha256": "c41bc1dc76f8cbdcad1c7256870f0bd64f2c02f4f38e520e6951975c0b004095",
+  "runner_sha256": "47436caa42948ae4d9a4d0e2ff15be9df9977fc4414c6de08f30d0fc1df5f56f",
+  "registered_at": "2026-12-05T06:50:20.225313+00:00",
+  "cases": [
+    "prospective-kamco",
+    "prospective-busan"
+  ],
+  "checked_previous_public_cases": 19
+}

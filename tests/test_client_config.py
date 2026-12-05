@@ -228,9 +228,9 @@ class ClientConfigTests(unittest.TestCase):
                 receipt = next(
                     file
                     for file in self.state.glob("*.json")
-                    if json.loads(file.read_text())["owned"]
+                    if json.loads(file.read_bytes())["owned"]
                 )
-                saved = json.loads(receipt.read_text())
+                saved = json.loads(receipt.read_bytes())
                 entry = saved["owned"]["entry"]
                 entry["args"] = entry["args"][1:]
                 # An early managed registration could point at a previously selected location.
@@ -240,7 +240,7 @@ class ClientConfigTests(unittest.TestCase):
                 content, owner = clients._edit(original, client, keys, None, entry)
                 saved["owned"] = owner
                 path.write_bytes(content)
-                receipt.write_text(json.dumps(saved))
+                receipt.write_text(json.dumps(saved), encoding="utf-8")
                 self.assertEqual(self.apply("probe", client, data_dir=None)["status"], "managed")
                 plan = self.apply("plan", client, data_dir=None)
                 self.assertTrue(plan["isolation_upgrade_available"])
@@ -490,7 +490,11 @@ class ClientConfigTests(unittest.TestCase):
         self.assertEqual(actual.read_text(), "{}")
 
     def test_cli_contract_returns_safe_errors(self):
-        with patch("sys.stdout", new_callable=io.StringIO) as out:
+        output = io.BytesIO()
+        with (
+            io.TextIOWrapper(output, encoding="cp1252", write_through=True) as out,
+            patch("sys.stdout", out),
+        ):
             code = clients.main(
                 [
                     "plan",
@@ -510,7 +514,9 @@ class ClientConfigTests(unittest.TestCase):
                 ]
             )
             self.assertEqual(code, 0)
-            self.assertEqual(json.loads(out.getvalue())["status"], "absent")
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["status"], "absent")
+            self.assertEqual(result["entry"]["args"][-3], str(self.opts["data_dir"]))
         errors = io.StringIO()
         with contextlib.redirect_stderr(errors):
             self.assertEqual(clients.main(["register", "codex", "--scope", "local"]), 1)

@@ -1,0 +1,247 @@
+{
+  "contract_sha256": "5d4175ceaacafd3c6265dd8cead6e99ecadb9cbe1901311998f20a61ca7b8f6f",
+  "observed_source_sha256": {
+    "course": "bdfa23f78e4181b1fa8103f2a65c10564206fe61caceef678bf3cdf6d1deb49a",
+    "award": "4226febae05d21d658ee9ee5042cf9c47dfcbccbd89ebd134c9c4c880ffd9888",
+    "first": "e0cf446e899f45e0f5e97279c8fd725406e9472e11101439126e219b07c87f00",
+    "second": "e52143490d91382f31a4d5c5687d63bd148d9d076892e58fc8fdc176995cf71b"
+  },
+  "extraction_py_sha256": "e575c4d7ec6372ea62d96f8e16e4e907bd4458f2b90723b1996d19221c90a330",
+  "notices": {
+    "course": "23b4d864b591965410c62fef350d6f8b",
+    "award": "cdad57f67b567d0b93c2559bb18c419e",
+    "first": "7840e41708078d144dd0826d65619ae5",
+    "second": "705ee2df4c606dfa16877b8dd32147ca"
+  },
+  "blocked": "공고에 대한 추천 기록을 연결할 수 없어 이후 상태 변경을 중단했습니다.",
+  "events": {
+    "교육 미등록": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "3cabf644896cfaa3173afe5e0d97e30c0ea63266da18b0038aa8ccc1679957d3",
+      "requirement_states": [
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [
+        "training"
+      ],
+      "matches_status": true
+    },
+    "교육 이수 확인": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "3cabf644896cfaa3173afe5e0d97e30c0ea63266da18b0038aa8ccc1679957d3",
+      "requirement_states": [
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": false
+    },
+    "선정 이력만 등록": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "2f9aec8597cd7ee0485caa9b660e23f39cbbcb882b9b43ec7da3fcecc2da4ddb",
+      "requirement_states": [],
+      "questions": [
+        "prior_awards"
+      ],
+      "questions_text": [
+        "2025-2에 ‘징검장학금’ 장학금을 받았나요?"
+      ],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "다른 학기 수령": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "2f9aec8597cd7ee0485caa9b660e23f39cbbcb882b9b43ec7da3fcecc2da4ddb",
+      "requirement_states": [],
+      "questions": [
+        "prior_awards"
+      ],
+      "questions_text": [
+        "2025-2에 ‘징검장학금’ 장학금을 받았나요?"
+      ],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "같은 학기 실제 입금": {
+      "status": "ELIGIBLE",
+      "source_revision": "2f9aec8597cd7ee0485caa9b660e23f39cbbcb882b9b43ec7da3fcecc2da4ddb",
+      "requirement_states": [],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "학과 추천 전": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "afca91dd6c64e82a3798521adca11d1c3515be5448da2f7ad44aee2ee911ddfa",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": null
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": false
+    },
+    "제출 서류 준비": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "afca91dd6c64e82a3798521adca11d1c3515be5448da2f7ad44aee2ee911ddfa",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": null
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "met",
+          "tracking_state": "user_confirmed"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": false
+    }
+  },
+  "not_observed": [
+    "해당 차수 추천 증빙",
+    "다른 차수 증빙 재사용 거부 후",
+    "추천 증빙 철회",
+    "추천 사실 재확인",
+    "정정 공고 적용",
+    "과거 판본 쓰기 거부 후"
+  ],
+  "checks": {
+    "빈 계정 자격 기록 없음": true,
+    "읽기 권한에서 자격 쓰기 도구 미노출": true,
+    "읽기 권한에서 자격 쓰기 거부": true,
+    "확인 전 교육 저장 거부": true,
+    "교육 과정명만 저장": true,
+    "미제출 서류와 교육 충족 분리": false,
+    "장학 수령과 선정 및 학기 판본 대조": true,
+    "서류 준비가 해당 공고 자격을 바꾸지 않음": false
+  },
+  "unchecked": [
+    "다른 차수 추천 증빙 거부",
+    "다른 소유자에게 자격 이력 미노출",
+    "Copilot에 추천 충족 반영",
+    "증빙 철회 후 Copilot 재검토",
+    "공고 정정 지문 변경",
+    "기존 판본의 추천 갱신 거부"
+  ],
+  "mcp_calls": [
+    {
+      "tool": "list_qualification_records",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": true,
+      "error_code": "ACCESS_DENIED"
+    },
+    {
+      "tool": "record_qualification",
+      "error": true,
+      "error_code": "CONFIRMATION_REQUIRED"
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "list_qualification_records",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "list_qualification_records",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "update_opportunity_requirement",
+      "error": false,
+      "error_code": null
+    }
+  ]
+}

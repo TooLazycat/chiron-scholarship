@@ -32,7 +32,7 @@ def capture_excerpts(record, lines, url, sha):
     }
     scope = None
     count = 0
-    for line in lines:
+    for index, line in enumerate(lines):
         if line.table or line.review:
             continue
         wording = line.text
@@ -40,7 +40,20 @@ def capture_excerpts(record, lines, url, sha):
             scope, wording = None, common
         if section := application_section(wording):
             scope, wording = section
-        if not (item := candidate(wording)):
+        item = candidate(wording)
+        # Preserve a connective as context only between two captured audience
+        # headings. Nearby text alone cannot certify the scope of a whole rule.
+        if wording in {"또는", "혹은", "및", "그리고"} and 0 < index < len(lines) - 1:
+            neighbours = (lines[index - 1], lines[index + 1])
+            if all(
+                not other.table
+                and not other.review
+                and (clause := candidate(other.text))
+                and clause[0] == "required"
+                for other in neighbours
+            ):
+                item = ("context", wording)
+        if not item:
             if HEADING.fullmatch(wording.strip(" \t※○●■□-*")):
                 fields["eligibility_excerpt_limit_" + digest(url)[:16]] = Evidence(
                     "unavailable_excerpt",

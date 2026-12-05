@@ -1,0 +1,557 @@
+{
+  "fixture_revision": "6955a424158a350fc4ee24ca0534d4a40b653bb3",
+  "fixture_path": "tests/test_hybrid_join_scope.py",
+  "fixture_sha256": "021886df772bbae033777932f932a6f1a22c1477788ed077240e9085b7f19e01",
+  "python": "Python 3.14.7",
+  "new_model_calls": 0,
+  "products": {
+    "87bf217823116611f82271c88b9ed81d85b5f05a": {
+      "또는": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "및": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "그 외의 지원 유형": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "첨부와 본문": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "citizenship",
+              "value": "KR"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "지원 자격: 재학생",
+            "locator": "HTML line 1"
+          },
+          {
+            "role": "required",
+            "quote": "필수 조건: 대한민국 국적자",
+            "locator": "page 1 line 1"
+          }
+        ]
+      },
+      "첨부 미수집": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "ATTACHMENT_UNVERIFIED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "지원 자격: 재학생",
+            "locator": "HTML line 1"
+          }
+        ]
+      },
+      "구조가 있는 선택": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "any",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        },
+        "complete": true,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "① 재학생",
+            "locator": "text line 3, block 2, chars 0:5"
+          },
+          {
+            "role": "required",
+            "quote": "② 휴학 중인 사람",
+            "locator": "text line 4, block 3, chars 0:10"
+          }
+        ]
+      },
+      "단일 대상": {
+        "result": "CORROBORATED",
+        "rule": {
+          "kind": "enrollment",
+          "value": "enrolled"
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "명시한 필수 조건": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "citizenship",
+              "value": "KR"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "지원 자격: 재학생",
+            "locator": "text line 2"
+          },
+          {
+            "role": "required",
+            "quote": "필수 조건: 대한민국 국적자",
+            "locator": "text line 3"
+          }
+        ]
+      },
+      "예외 미확인": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "context",
+            "quote": "단서: 지도자의 면담 결과에 따라 달라짐",
+            "locator": "text line 3"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "프로그램별 대상": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 5"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 3"
+          }
+        ]
+      },
+      "표현 지원 없음": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 지역 대표의 참여도 심사를 통과한 자",
+            "locator": "text line 2"
+          }
+        ]
+      }
+    },
+    "6955a424158a350fc4ee24ca0534d4a40b653bb3": {
+      "또는": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "JOINT_LOGIC_UNCONFIRMED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "context",
+            "quote": "또는",
+            "locator": "text line 3"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "및": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "JOINT_LOGIC_UNCONFIRMED"
+        ],
+        "segments": [
+          {
+            "role": "context",
+            "quote": "및",
+            "locator": "text line 3"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "그 외의 지원 유형": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "JOINT_LOGIC_UNCONFIRMED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "JOINT_LOGIC_UNCONFIRMED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 4"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "첨부와 본문": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "CROSS_DOCUMENT_SCOPE_UNCONFIRMED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "지원 자격: 재학생",
+            "locator": "HTML line 1"
+          },
+          {
+            "role": "required",
+            "quote": "필수 조건: 대한민국 국적자",
+            "locator": "page 1 line 1"
+          }
+        ]
+      },
+      "첨부 미수집": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "ATTACHMENT_REVIEW_REQUIRED",
+          "ATTACHMENT_UNVERIFIED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "지원 자격: 재학생",
+            "locator": "HTML line 1"
+          }
+        ]
+      },
+      "구조가 있는 선택": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "any",
+          "conditions": [
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            },
+            {
+              "kind": "enrollment",
+              "value": "leave"
+            }
+          ]
+        },
+        "complete": true,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "① 재학생",
+            "locator": "text line 3, block 2, chars 0:5"
+          },
+          {
+            "role": "required",
+            "quote": "② 휴학 중인 사람",
+            "locator": "text line 4, block 3, chars 0:10"
+          }
+        ]
+      },
+      "단일 대상": {
+        "result": "CORROBORATED",
+        "rule": {
+          "kind": "enrollment",
+          "value": "enrolled"
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "명시한 필수 조건": {
+        "result": "CORROBORATED",
+        "rule": {
+          "operator": "all",
+          "conditions": [
+            {
+              "kind": "citizenship",
+              "value": "KR"
+            },
+            {
+              "kind": "enrollment",
+              "value": "enrolled"
+            }
+          ]
+        },
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "지원 자격: 재학생",
+            "locator": "text line 2"
+          },
+          {
+            "role": "required",
+            "quote": "필수 조건: 대한민국 국적자",
+            "locator": "text line 3"
+          }
+        ]
+      },
+      "예외 미확인": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "context",
+            "quote": "단서: 지도자의 면담 결과에 따라 달라짐",
+            "locator": "text line 3"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 2"
+          }
+        ]
+      },
+      "프로그램별 대상": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [
+          "JOINT_LOGIC_UNCONFIRMED"
+        ],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 휴학생",
+            "locator": "text line 5"
+          },
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 재학생",
+            "locator": "text line 3"
+          }
+        ]
+      },
+      "표현 지원 없음": {
+        "result": "NEEDS_VERIFICATION",
+        "rule": null,
+        "complete": false,
+        "blockers": [],
+        "segments": [
+          {
+            "role": "required",
+            "quote": "신청할 수 있는 학생: 지역 대표의 참여도 심사를 통과한 자",
+            "locator": "text line 2"
+          }
+        ]
+      }
+    }
+  }
+}

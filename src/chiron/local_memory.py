@@ -226,9 +226,10 @@ def apply_work_state_files(memory, token, bundle: Path, *, confirmed=False):
     ):
         raise ChironError("EXPORT_SCHEMA", "Expected a versioned current task")
     handoff = _read_regular(bundle / "state/HANDOFF.md", 24_000).decode("utf-8")
-    heading = "# 인수인계\n\n"
-    if handoff.startswith(heading):
-        handoff = handoff[len(heading) :]
+    for heading in ("# 인수인계\n\n", "# 인수인계\r\n\r\n"):
+        if handoff.startswith(heading):
+            handoff = handoff[len(heading) :]
+            break
     fields = {key: state[key] for key in ("task", "status", "related_ids") if key in state}
     return memory.put_work_state(
         token,

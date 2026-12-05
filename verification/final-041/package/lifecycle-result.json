@@ -1,0 +1,46 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "candidate_commit": "6955a424158a350fc4ee24ca0534d4a40b653bb3",
+  "candidate_sha256": "f4d44b42d827a28f0c2ebc22a526b6705aae06e6f53ae484f21f42c7075c1006",
+  "baseline_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "baseline_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+  "old_schema": 7,
+  "new_schema": 9,
+  "unchanged_private_tables": [
+    17,
+    17
+  ],
+  "unchanged_private_rows": 18,
+  "unchanged_file_modes": [
+    5,
+    5
+  ],
+  "unchanged_tokens": 3,
+  "preserved_application_files": 8,
+  "existing_permissions": {
+    "profile": true,
+    "portfolio": true,
+    "work_state": true,
+    "read_only_write_denied": true,
+    "writer_write_allowed": true
+  },
+  "qualification_mcp_tools_before_grant": [],
+  "qualification_mcp_tools_with_grant": [
+    "assess_opportunity_readiness",
+    "find_opportunities_by_readiness",
+    "list_qualification_records",
+    "record_qualification",
+    "update_opportunity_requirement"
+  ],
+  "reader_qualification_tools": [],
+  "synthetic_public_data_preserved": true,
+  "public_notices": 1,
+  "public_observations": 1,
+  "public_observation_versions": 1,
+  "restored_old_generation_and_exact_original_database": true,
+  "refused_incompatible_rollback": true,
+  "copilot_files_read_after_rollback": true,
+  "fresh_install_public_stdio": true,
+  "offline": true
+}

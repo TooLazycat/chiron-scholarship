@@ -819,6 +819,20 @@ def review_proposal(opportunity, proposal):
     return _review_task(opportunity, extraction_task(opportunity, include_schema=False), proposal)
 
 
+def _unproven_join(segments):
+    premises = [s for s in segments if s["role"] in {"required", "excluded"}]
+    if len(premises) < 2:
+        return None
+    # A link binds the attachment version, not its relationship to this program.
+    if len({(s["url"], s["content_sha256"]) for s in premises}) > 1:
+        return "CROSS_DOCUMENT_SCOPE_UNCONFIRMED"
+    # Repeated audience headings can describe alternatives. The connective
+    # between separately captured excerpts is absent from these citations.
+    if any(s["basis"] == "candidate" or s.get("combined_scope_unknown") for s in premises):
+        return "JOINT_LOGIC_UNCONFIRMED"
+    return None
+
+
 def _review_task(opportunity, task, proposal):
     if (
         not isinstance(proposal, dict)
@@ -840,7 +854,11 @@ def _review_task(opportunity, task, proposal):
     scope_kind = "list_scope_proof"
     witness = REVISION_WITNESS if REVISION_WITNESS in opportunity["evidence"] else WITNESS
     structure = task.get("condition_structure", [])
-    unresolved = bool(task["blockers"])
+    join_blocker = None if structure else _unproven_join(segments.values())
+    blockers = set(task["blockers"])
+    if join_blocker:
+        blockers.add(join_blocker)
+    unresolved = bool(blockers)
     conflict = bool({"CONFLICTING_EVIDENCE", "EVIDENCE_CONFLICT"}.intersection(task["blockers"]))
     for claim in claims:
         if not isinstance(claim, dict) or set(claim) != {
@@ -904,6 +922,8 @@ def _review_task(opportunity, task, proposal):
             diagnostic = "MEANING_CONTRADICTS_SOURCE"
         elif verdict == "NEEDS_VERIFICATION":
             diagnostic = "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        elif join_blocker and segment["role"] in {"required", "excluded"}:
+            diagnostic = join_blocker
         elif segment.get("combined_scope_unknown"):
             diagnostic = "JOINT_LOGIC_UNCONFIRMED"
         reviews.append(
@@ -996,7 +1016,7 @@ def _review_task(opportunity, task, proposal):
         },
         "required_rule": result,
         "requirements_complete": certified,
-        "blockers": task["blockers"],
+        "blockers": sorted(blockers),
         "model_calls": 0,
     }
 

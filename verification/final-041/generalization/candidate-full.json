@@ -1,0 +1,436 @@
+{
+  "product": "e545442572fce8cf4b062d649ef28f3b4b72e9b5",
+  "input_mode": "full_article_text",
+  "baseline": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "sources_sha256": "612b8ec77888d4caea0579ff678f53f24394e663534c2985f24dd413cf4dde48",
+  "protocol_sha256": "50bed8a44bc9e052d2082f9dcca7486a9c4e29af28b216b511110437adf2f6c0",
+  "scorer_sha256": "c41bc1dc76f8cbdcad1c7256870f0bd64f2c02f4f38e520e6951975c0b004095",
+  "summary": {
+    "exact_window": {
+      "n": 6,
+      "d": 9,
+      "rate": 0.6666666666666666
+    },
+    "by_reference": {
+      "open": {
+        "n": 1,
+        "d": 3,
+        "rate": 0.3333333333333333
+      },
+      "upcoming": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "expired": {
+        "n": 1,
+        "d": 2,
+        "rate": 0.5
+      },
+      "rolling": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "ambiguous": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      }
+    },
+    "corrected_notices": {
+      "n": 0,
+      "d": 1,
+      "rate": 0.0
+    },
+    "false_closure_among_all": {
+      "n": 0,
+      "d": 9,
+      "rate": 0.0
+    },
+    "false_closure_among_verified_nonclosed": {
+      "n": 0,
+      "d": 5,
+      "rate": 0.0
+    },
+    "false_closure_among_open": {
+      "n": 0,
+      "d": 3,
+      "rate": 0.0
+    },
+    "false_open_among_definitely_unavailable": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "unsupported_closed_among_uncertain": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "unsupported_open_among_uncertain": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "abstention_among_all": {
+      "n": 4,
+      "d": 9,
+      "rate": 0.4444444444444444
+    },
+    "abstention_among_determinate": {
+      "n": 3,
+      "d": 7,
+      "rate": 0.42857142857142855
+    },
+    "intake_failure": {
+      "n": 0,
+      "d": 9,
+      "rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "guro-mental",
+      "reference": "upcoming",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "d8810c45387eb322a373dc6f90bb67bf",
+      "input_sha256": "62f05b62210e060d136c3853536d7fbd95323895b2a106de8c3e54fc90c37373",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "not_open_yet",
+      "window": "not_open_yet",
+      "fields": {
+        "published_at": {
+          "value": "2026-12-02",
+          "locator": "//main//strong[contains(.,\"2026-12-02\")]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": "2026-12-10",
+          "locator": "text line 7",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "62f05b62210e060d136c3853536d7fbd95323895b2a106de8c3e54fc90c37373"
+        },
+        "deadline_at": {
+          "value": "2026-12-14",
+          "locator": "text line 7",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "62f05b62210e060d136c3853536d7fbd95323895b2a106de8c3e54fc90c37373"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "yu-hope",
+      "reference": "expired",
+      "corrected": true,
+      "match": false,
+      "opportunity_id": "225e8a0cee5395a784444ef08eea5eed",
+      "input_sha256": "9728b33762508eed8a8ae191fbd3d25ffd26732acd3dee58560528c2d975f8a7",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [
+        "SUPERSEDED_VALUE_ONLY"
+      ],
+      "deadline_state": "unknown",
+      "window": "not_confirmed",
+      "fields": {
+        "published_at": {
+          "value": "2026-09-17",
+          "locator": "//li[@class=\"b-date-box\"]/span[2]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "deadline_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "gojobs-spatial",
+      "reference": "expired",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "359dd65928c7d692e0999006645df977",
+      "input_sha256": "d56b0451ba82a103792f426f441b8b7f877ca7874aae5a061d88f14c273c243e",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "expired",
+      "window": "expired",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-20",
+          "locator": "//table[@id=\"apmViewTbl\"]/tr[3]/td",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": "2026-11-20",
+          "locator": "text line 6",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "d56b0451ba82a103792f426f441b8b7f877ca7874aae5a061d88f14c273c243e"
+        },
+        "deadline_at": {
+          "value": "2026-11-29",
+          "locator": "text line 6",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "d56b0451ba82a103792f426f441b8b7f877ca7874aae5a061d88f14c273c243e"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "seowon-dream",
+      "reference": "rolling",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "72e0a1ac97d9e5629b34649a5baa41d0",
+      "input_sha256": "aebef9a87cb060aeefd2b56b680519db3612ff9cb307c48b5661ae8907915e33",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "rolling_unconfirmed",
+      "window": "rolling_unconfirmed",
+      "fields": {
+        "published_at": {
+          "value": "2026-08-11",
+          "locator": "//h2[@class=\"artclViewTitle\"]/..//dl[3]/dd",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "deadline_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "deadline_mode": {
+          "value": "rolling",
+          "locator": "text line 5",
+          "status": "VERIFIED",
+          "precision": null,
+          "content_sha256": "aebef9a87cb060aeefd2b56b680519db3612ff9cb307c48b5661ae8907915e33"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "snu-ece",
+      "reference": "open",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "2b72905ddd3e301288fdd478505120c3",
+      "input_sha256": "ed80d933277ceae55e68f9766de6b7df30dd576684a33e4e1cb490cd468f748b",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "upcoming",
+      "window": "published_window",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-19",
+          "locator": "//div[@class=\"writer\"]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": "2026-11-23",
+          "locator": "text line 14",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "ed80d933277ceae55e68f9766de6b7df30dd576684a33e4e1cb490cd468f748b"
+        },
+        "deadline_at": {
+          "value": "2026-12-11T09:00:00+00:00",
+          "locator": "text line 14",
+          "status": "VERIFIED",
+          "precision": "datetime",
+          "content_sha256": "ed80d933277ceae55e68f9766de6b7df30dd576684a33e4e1cb490cd468f748b"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "yonsei-work",
+      "reference": "open",
+      "corrected": false,
+      "match": false,
+      "opportunity_id": "7ed6a17bfb57fd0b5360e514f2007db3",
+      "input_sha256": "e909aaffb7f462bb3e3ac3f61f92b1880912fdcfd3e866e21fc5565ff0e87471",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [
+        "EVIDENCE_CONFLICT"
+      ],
+      "deadline_state": "unknown",
+      "window": "not_confirmed",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-26",
+          "locator": "//div[@class=\"board-write-wrap\"]/dl[2]/dd",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "deadline_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "yonsei-emons",
+      "reference": "upcoming",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "215f5a8d2f974a97c6f4f3eb5bbdcec6",
+      "input_sha256": "5b1dc6feb45dd0ed8077b984e882557d90c874a84ab77951aeffbaa44294c54e",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "not_open_yet",
+      "window": "not_open_yet",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-25",
+          "locator": "//div[@class=\"title\"]//li[span[text()=\"작성일\"]]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": "2026-12-14",
+          "locator": "text line 3",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "5b1dc6feb45dd0ed8077b984e882557d90c874a84ab77951aeffbaa44294c54e"
+        },
+        "deadline_at": {
+          "value": "2027-01-08",
+          "locator": "text line 3",
+          "status": "VERIFIED",
+          "precision": "date",
+          "content_sha256": "5b1dc6feb45dd0ed8077b984e882557d90c874a84ab77951aeffbaa44294c54e"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "kasto-intern",
+      "reference": "ambiguous",
+      "corrected": false,
+      "match": true,
+      "opportunity_id": "b76e2a7ca3faad5485a85c0807755b7b",
+      "input_sha256": "d1e36c67797fef7a44755ad9a9566d66bbac7d3a5ea829dc22d256339ccae110",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "unknown",
+      "window": "not_confirmed",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-26",
+          "locator": "//span[text()=\"등록일자\"]/following-sibling::span[1]",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "deadline_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "id": "yonsei-admission",
+      "reference": "open",
+      "corrected": false,
+      "match": false,
+      "opportunity_id": "a4cba0eb681df9082a61ce1e4ef574e7",
+      "input_sha256": "f664002ead2b11702e58d55e08613a830423e25fd8593e2b5272cd74155d3720",
+      "publication_metadata_used": true,
+      "identity_confirmed": true,
+      "detail_parsed": true,
+      "warnings": [],
+      "deadline_state": "unknown",
+      "window": "not_confirmed",
+      "fields": {
+        "published_at": {
+          "value": "2026-11-04",
+          "locator": "//div[@class=\"board-write-wrap\"]/dl[2]/dd",
+          "status": "VERIFIED",
+          "precision": "date"
+        },
+        "starts_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "deadline_at": {
+          "value": null,
+          "status": "UNVERIFIED"
+        },
+        "opportunity_status": {
+          "value": null,
+          "status": "UNVERIFIED"
+        }
+      }
+    }
+  ]
+}

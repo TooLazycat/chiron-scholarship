@@ -3,6 +3,7 @@ from itertools import pairwise
 
 from .core import KST, EvidenceStatus
 from .matching import deadline_state
+from .notice_semantics import review_application_dates
 
 
 def _instant(text):
@@ -159,7 +160,7 @@ def schedule(
     readiness=None,
     requirement_preparation=None,
 ) -> dict:
-    deadline = opportunity["evidence"].get("deadline_at")
+    deadline = review_application_dates(opportunity["evidence"]).get("deadline_at")
     result = {
         "deadline_status": deadline_state(opportunity, clock),
         "official_deadline": deadline

@@ -145,7 +145,7 @@ class WireRuleContract(unittest.TestCase):
             hashlib.sha256(raw).hexdigest(),
             "d15e192668285c497d8bd45fae0a230dabf140d61014e22c1cfad0a56ff7bd7b",
         )
-        historical = json.loads((directory / "D-validation.json").read_text())
+        historical = json.loads((directory / "D-validation.json").read_bytes())
         cases = json.loads(raw)
         accepted = {key for key, data in cases.items() if self.proposal.is_valid(data["proposal"])}
         self.assertEqual(len(cases), 5)
@@ -154,7 +154,7 @@ class WireRuleContract(unittest.TestCase):
             {k for k, status in historical.items() if status.get("status") == "NEEDS_VERIFICATION"},
         )
         self.assertEqual(len(accepted), 2)
-        score = json.loads((directory / "D-scores.json").read_text())["official"][
+        score = json.loads((directory / "D-scores.json").read_bytes())["official"][
             "decision_accuracy"
         ]
         self.assertEqual((score["numerator"], score["denominator"]), (39, 70))

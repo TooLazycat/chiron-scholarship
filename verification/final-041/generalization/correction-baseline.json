@@ -1,0 +1,47 @@
+{
+  "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "id": "yu-hope",
+  "source_observed_at": "2026-12-05T06:24:02+00:00",
+  "counterfactual_as_of": "2026-09-23T15:00:00+09:00",
+  "full_body_sha256": "3569e9e65ee4a014c02ff0f19e07ade99a67099b47dab64504e3e1a493050ab3",
+  "registered_in_primary_study": false,
+  "correction": {
+    "prior_deadline_date": "2026-09-18",
+    "corrected_deadline_date": "2026-09-30",
+    "basis": "변경 전과 변경 후를 한 공고에 명시. 별도 옛 HTML 판본은 확보하지 못했다."
+  },
+  "expected_window": "published_window",
+  "match": false,
+  "observed": {
+    "opportunity_id": "225e8a0cee5395a784444ef08eea5eed",
+    "input_sha256": "9728b33762508eed8a8ae191fbd3d25ffd26732acd3dee58560528c2d975f8a7",
+    "publication_metadata_used": true,
+    "identity_confirmed": true,
+    "detail_parsed": true,
+    "warnings": [
+      "SUPERSEDED_VALUE_ONLY"
+    ],
+    "deadline_state": "unknown",
+    "window": "not_confirmed",
+    "fields": {
+      "published_at": {
+        "value": "2026-09-17",
+        "locator": "//li[@class=\"b-date-box\"]/span[2]",
+        "status": "VERIFIED",
+        "precision": "date"
+      },
+      "starts_at": {
+        "value": null,
+        "status": "UNVERIFIED"
+      },
+      "deadline_at": {
+        "value": null,
+        "status": "UNVERIFIED"
+      },
+      "opportunity_status": {
+        "value": null,
+        "status": "UNVERIFIED"
+      }
+    }
+  }
+}

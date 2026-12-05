@@ -13,6 +13,7 @@ from .notice_semantics import (
     condition_rule,
     conjunction,
     exclusion_rule,
+    review_application_dates,
     structured_evidence,
 )
 from .section_requirements import apply_section_verdict
@@ -41,6 +42,7 @@ def _availability(fields: dict, clock: datetime) -> str:
     status = fields.get("opportunity_status", {})
     if status.get("status") == EvidenceStatus.VERIFIED and status.get("value") == "closed":
         return "closed"
+    fields = review_application_dates(fields)
     deadline = _date_state(fields.get("deadline_at", {}), clock)
     if deadline == "expired":
         return deadline

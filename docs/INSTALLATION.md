@@ -1,5 +1,7 @@
 # CHIRON 설치
 
+v0.4.1rc1은 로컬 검증용 후보입니다. 설치하려면 해당 후보 ZIP의 SHA-256을 확인한 뒤 파일을 직접 지정하세요. 일반 설치 대상은 공개 v0.4.0입니다. [후보 설치와 복원](RELEASE-0.4.1rc1.md)
+
 ## v0.4.0 Public Alpha 설치
 
 선택 기능 설치 전에는 출력용 문서 패키지와 브라우저 구성요소의 기록을 따로 확인할 수 있다. macOS arm64에서 검사한 wheel 9개와 별도 브라우저 해시, 공식 배포본 대조 및 해시 지정 오프라인 설치 결과를 보관했다. [선택 패키지 지문과 SBOM](../verification/copilot-040/dependencies/README.md)

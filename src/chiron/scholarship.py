@@ -11,6 +11,7 @@ from .financial_portfolios import (
     selected_ids,
 )
 from .matching import deadline_state, eligibility
+from .notice_semantics import review_application_dates
 
 
 def application_window(opportunity, clock):
@@ -212,7 +213,7 @@ def compare_support(
 
 
 def closing_between(opportunity, clock, closing_by):
-    field = opportunity["evidence"].get("deadline_at", {})
+    field = review_application_dates(opportunity["evidence"]).get("deadline_at", {})
     if field.get("status") != EvidenceStatus.VERIFIED or deadline_state(opportunity, clock) in {
         "expired",
         "closed",

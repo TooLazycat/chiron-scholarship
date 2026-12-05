@@ -648,7 +648,7 @@ def main(argv=None):
             file=sys.stderr,
         )
         return 1
-    print(json.dumps(result, ensure_ascii=False))
+    print(json.dumps(result))
     return 0
 
 

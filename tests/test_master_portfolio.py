@@ -38,7 +38,7 @@ class MasterPortfolioTests(TestCase):
 
     def load(self, name="자료.md", text=SOURCE, **options):
         path = self.root / name
-        path.write_text(text, encoding="utf-8")
+        path.write_bytes(text.encode("utf-8"))
         return self.portfolio.import_file(self.owner, path, kind="portfolio", **options)
 
     def confirm(self, source):

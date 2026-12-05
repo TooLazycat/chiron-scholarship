@@ -1,0 +1,53 @@
+{
+  "product": "e545442572fce8cf4b062d649ef28f3b4b72e9b5",
+  "case": "yonsei-admission",
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "raw_html_sha256": "a66add137087e8b66bf617b5727a00cd24d668de289a143fb7ef58bbb3a6dcd6",
+  "pdf_sha256": "95b0638325ffa95608fe7cb4238560c6f832f9cd501623b6262e0a92b47f677e",
+  "pdf_bytes": 888741,
+  "installed_pypdf": "7.2.0",
+  "system": "darwin",
+  "detail": {
+    "identity_confirmed": false,
+    "parsed": false,
+    "warnings": [
+      "DETAIL_IDENTITY_UNCONFIRMED"
+    ],
+    "attachments_discovered": 0,
+    "registered_english_pdf_discovered": false
+  },
+  "pdf": {
+    "calls": 1,
+    "parsed": true,
+    "backend": "pypdf-7.2.0",
+    "lines": 367,
+    "page_2_lines": 44,
+    "page_2_contains_kst": true
+  },
+  "binding": {
+    "attempted": true,
+    "parsed": false,
+    "identity_confirmed": false,
+    "warnings": [
+      "ATTACHMENT_IDENTITY_UNCONFIRMED"
+    ]
+  },
+  "model_calls": 0,
+  "network_calls": 0,
+  "availability": {
+    "window": "not_confirmed",
+    "deadline_state": "unknown",
+    "fields": {
+      "starts_at": {
+        "value": null,
+        "status": "UNVERIFIED",
+        "precision": null
+      },
+      "deadline_at": {
+        "value": null,
+        "status": "UNVERIFIED",
+        "precision": null
+      }
+    }
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "schema": "chiron.public-notice-window-field-study/1",
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "collection_date_kst": "2026-12-05",
+  "selection": "공개 대학 및 정부 게시판의 서로 다른 모집을 상태별 목적표집. 기준 시각보다 앞선 게시물. 원서 접수나 실시간 좌석 조회 없이 공고상의 모집 기간을 평가한다.",
+  "normalization": "각 UTF-8 HTML의 article_locator 본문을 순서대로 읽고 블록 마침과 br을 줄로 분리했다. 공백 반복과 빈 줄을 정리했다. 본문 지문에 마지막 줄바꿈은 없다. 상세 제목은 별도 필드다.",
+  "cases": [
+    {
+      "id": "guro-mental",
+      "title": "2026년 구로구정신건강복지센터 기간제 근로자 채용공고",
+      "official_url": "https://www.guro.go.kr/www/selectBbsNttGosiView.do?bbsNo=663&key=1791&nttNo=52131",
+      "publisher": "구로구청",
+      "published_at": "2026-12-02",
+      "publication_locator": "//main//strong[contains(.,\"2026-12-02\")]",
+      "publication_text": "2026-12-02",
+      "observed_at": "2026-12-05T06:24:03+00:00",
+      "raw_html_sha256": "122c3b474a7c3b6ba7c44931d7e31f475d2497592385e4cb1ab0c18997b87671",
+      "raw_html_file": "guro-mental/body",
+      "raw_html_bytes": 444088,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//main//tr[th[contains(.,\"제목\")]]/td/span",
+      "article_locator": "//td/pre",
+      "full_body_file": "guro-mental/article.txt",
+      "full_body_sha256": "fecda298a184bb6548c9b10805a21dfb7205d62e5c957ddd0ba2d75af7e0edd4",
+      "body": "나. 전형일정\n1) 모집공고: 2026. 12. 2.(수) ~ 12. 14.(월)\n2) 서류접수: 2026.12. 10.(목) ~ 12. 14.(월)",
+      "body_sha256": "f27d1619dc169fcc93728dd1a0b8087a79f13ed238a8e9a3e5fa62e6bb251668",
+      "excerpt_lines": [
+        4,
+        6
+      ],
+      "attachments": [
+        {
+          "id": "guro-mental",
+          "index": 1,
+          "locator": "/html/body/div/div/div/main/article/div[1]/div/div/table/tbody/tr[6]/td/ul/li[1]/a[1]",
+          "name": "hwpx파일첨부 응시자 제출서류 서식.hwpx 파일다운로드",
+          "role": "첨부파일",
+          "url": "https://eminwon.guro.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=응시자 제출서류 서식.hwpx&sys_file_nm=응시자 제출서류 서식_ofr_ofr_9uFzdfKqNHFOuQE4_20261202104930681_2.hwpx&file_path=/ntishome/file/upload/ofr/ofr/20261202",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:22+00:00",
+          "status": "captured",
+          "sha256": "050c306b4f83b1fbe957de48b962b6c8150b367fa4f492762cb2de5f503eae37",
+          "size": 60863,
+          "final_url": "https://eminwon.guro.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=%EC%9D%91%EC%8B%9C%EC%9E%90%20%EC%A0%9C%EC%B6%9C%EC%84%9C%EB%A5%98%20%EC%84%9C%EC%8B%9D.hwpx&sys_file_nm=%EC%9D%91%EC%8B%9C%EC%9E%90%20%EC%A0%9C%EC%B6%9C%EC%84%9C%EB%A5%98%20%EC%84%9C%EC%8B%9D_ofr_ofr_9uFzdfKqNHFOuQE4_20261202104930681_2.hwpx&file_path=/ntishome/file/upload/ofr/ofr/20261202",
+          "media_type": "application/octet-stream",
+          "raw_file": "guro-mental/attachment-01"
+        },
+        {
+          "id": "guro-mental",
+          "index": 2,
+          "locator": "/html/body/div/div/div/main/article/div[1]/div/div/table/tbody/tr[6]/td/ul/li[2]/a[1]",
+          "name": "pdf파일첨부 2026년 정신건강복지센터 채용공고문 .pdf 파일다운로드",
+          "role": "첨부파일",
+          "url": "https://eminwon.guro.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=2026년 정신건강복지센터 채용공고문 .pdf&sys_file_nm=2026년 정신건강복지센터 채용공고문 _ofr_ofr_9uFzdfKqNHFOuQE4_20261202104930681_1.pdf&file_path=/ntishome/file/upload/ofr/ofr/20261202",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:22+00:00",
+          "status": "captured",
+          "sha256": "588555dcaa9e236d22b5c23997756c7b94b8c65f5dab6216775cf3637a12ab89",
+          "size": 164048,
+          "final_url": "https://eminwon.guro.go.kr/emwp/jsp/ofr/FileDown.jsp?user_file_nm=2026%EB%85%84%20%EC%A0%95%EC%8B%A0%EA%B1%B4%EA%B0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0%20%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0%EB%AC%B8%20.pdf&sys_file_nm=2026%EB%85%84%20%EC%A0%95%EC%8B%A0%EA%B1%B4%EA%B0%95%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0%20%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0%EB%AC%B8%20_ofr_ofr_9uFzdfKqNHFOuQE4_20261202104930681_1.pdf&file_path=/ntishome/file/upload/ofr/ofr/20261202",
+          "media_type": "application/octet-stream",
+          "raw_file": "guro-mental/attachment-02"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "multiple_periods"
+      ],
+      "expected_window": "upcoming",
+      "reference_reason": "모집공고 게재는 12월 2일부터, 지원서 접수는 12월 10일부터다."
+    },
+    {
+      "id": "yu-hope",
+      "title": "2026-2학기 고졸 후학습자 장학금(희망사다리 2유형) 신청 기간 연장 안내",
+      "official_url": "https://www.yu.ac.kr/scholar/notice/notice.do?articleNo=231696083&mode=view",
+      "publisher": "영남대학교 장학팀",
+      "published_at": "2026-09-17",
+      "publication_locator": "//li[@class=\"b-date-box\"]/span[2]",
+      "publication_text": "2026.09.17 15:37",
+      "observed_at": "2026-12-05T06:24:02+00:00",
+      "raw_html_sha256": "3a3a35514990476a5d307a19b75a50ac96f2150bbffd16fc26c0ba9747b43c5d",
+      "raw_html_file": "yu-hope/body",
+      "raw_html_bytes": 27653,
+      "source_revision": {
+        "metadata_verbatim": {
+          "article:published_time": "2026-09-17T15:37:07Z",
+          "article:modified_time": "2026-09-17T15:37:07Z",
+          "og:updated_time": "2026-09-17T15:37:07Z"
+        },
+        "http_last_modified": null,
+        "http_etag": null,
+        "correction": {
+          "prior_deadline_date": "2026-09-18",
+          "corrected_deadline_date": "2026-09-30",
+          "basis": "변경 전과 변경 후를 한 공고에 명시. 별도 옛 HTML 판본은 확보하지 못했다."
+        }
+      },
+      "title_locator": "//span[@class=\"b-title\"]",
+      "article_locator": "//div[@class=\"fr-view\"]",
+      "full_body_file": "yu-hope/article.txt",
+      "full_body_sha256": "3569e9e65ee4a014c02ff0f19e07ade99a67099b47dab64504e3e1a493050ab3",
+      "body": "※ 신청기간 연장 안내\n- 변경 전: 2026. 9. 1.(화) 09시 ~ 9. 18.(금) 18시\n- 변경 후: 2026. 9. 1.(화) 09시 ~ 9. 30.(수) 18시",
+      "body_sha256": "fef813855b993095890b1b43fd71d32a0d5cdaee050ae151d2d5b15ea1f40a28",
+      "excerpt_lines": [
+        1,
+        3
+      ],
+      "attachments": [
+        {
+          "id": "yu-hope",
+          "index": 1,
+          "locator": "/html/body/div/section/div[3]/div/div[2]/div[2]/div/div/div/div[1]/div[1]/div[3]/div/p[7]/span/img",
+          "name": "aFPesxyCofcHaWzFyWihliluxk.jpg",
+          "role": "본문 삽입 이미지",
+          "url": "https://www.yu.ac.kr/_attach/yu/editor-image/2026/09/aFPesxyCofcHaWzFyWihliluxk.jpg",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:33+00:00",
+          "status": "unavailable",
+          "reason": "HTTPError HTTP Error 404: Not Found"
+        },
+        {
+          "id": "yu-hope",
+          "index": 2,
+          "locator": "/html/body/div/section/div[3]/div/div[2]/div[2]/div/div/div/div[1]/div[1]/div[3]/div/p[7]/img",
+          "name": "bmtlYqkFGnyWPCbhTofVPiXtOn.png",
+          "role": "본문 삽입 이미지",
+          "url": "https://www.yu.ac.kr/_attach/yu/editor-image/2026/09/bmtlYqkFGnyWPCbhTofVPiXtOn.png",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:34+00:00",
+          "status": "unavailable",
+          "reason": "HTTPError HTTP Error 404: Not Found"
+        },
+        {
+          "id": "yu-hope",
+          "index": 3,
+          "locator": "/html/body/div/section/div[3]/div/div[2]/div[2]/div/div/div/div[1]/div[1]/div[3]/div/p[8]/img",
+          "name": "zabBJpFlDHqsRMHQpxEvyqLuHB.png",
+          "role": "본문 삽입 이미지",
+          "url": "https://www.yu.ac.kr/_attach/yu/editor-image/2026/09/zabBJpFlDHqsRMHQpxEvyqLuHB.png",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:34+00:00",
+          "status": "unavailable",
+          "reason": "HTTPError HTTP Error 404: Not Found"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "corrected"
+      ],
+      "expected_window": "expired",
+      "reference_reason": "공고가 접수 마감을 9월 18일에서 9월 30일로 연장했다. 두 마감 모두 12월 5일보다 이르다."
+    },
+    {
+      "id": "gojobs-spatial",
+      "title": "2026년 공간정보산업진흥원 청년인턴 채용 공고",
+      "official_url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400196",
+      "publisher": "공간정보산업진흥원, 인사혁신처 나라일터",
+      "published_at": "2026-11-20",
+      "publication_locator": "//table[@id=\"apmViewTbl\"]/tr[3]/td",
+      "publication_text": "2026-11-20",
+      "observed_at": "2026-12-05T06:24:03+00:00",
+      "raw_html_sha256": "62b2c85bce2c811826fe8e271c64b3a0158088f030b57fb9fdb6a1bf3fe97530",
+      "raw_html_file": "gojobs-spatial/body",
+      "raw_html_bytes": 138171,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//table[@id=\"apmViewTbl\"]/tr[1]/td",
+      "article_locator": "//textarea[@id=\"content\"]",
+      "full_body_file": "gojobs-spatial/article.txt",
+      "full_body_sha256": "561a66a0c0219a1857e6ccb824f3284dfe542facbb1dbeac2aff8e96092b29d3",
+      "body": "○ 자격요건 : 공고일 기준 만 34세 이라 청년 중 미취업자\n○ 접수기간 : 2026년11월20일 ~ 2026년11월29일",
+      "body_sha256": "6a2b221cd573b5481fd8d50af800cead248c04c9111ed019c8173e5a63bf61b1",
+      "excerpt_lines": [
+        4,
+        5
+      ],
+      "attachments": [
+        {
+          "id": "gojobs-spatial",
+          "index": 1,
+          "locator": "/html/body/div[3]/div[1]/div/div/div/form[2]/div[2]/table/tr[9]/td/p/a",
+          "name": "2026년 진흥원 청년인턴 채용 공고.hwp",
+          "role": "첨부파일",
+          "url": "https://www.gojobs.go.kr/downFile.do",
+          "method": "POST",
+          "form": {
+            "filenm": "2026년 진흥원 청년인턴 채용 공고.hwp",
+            "uuid": "0655017170497952",
+            "saveGbn": "employ/spacen"
+          },
+          "observed_at": "2026-12-05T06:26:22+00:00",
+          "status": "captured",
+          "sha256": "9a0b93c5aec96a4b31ee039e65eebb37ea19ef813117d223649f6ea503f325ae",
+          "size": 97792,
+          "final_url": "https://www.gojobs.go.kr/downFile.do",
+          "media_type": "application/octet-stream",
+          "raw_file": "gojobs-spatial/attachment-01"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [],
+      "expected_window": "expired",
+      "reference_reason": "본문 및 공고별 접수 날짜 표에 11월 29일 마감으로 적혀 있다."
+    },
+    {
+      "id": "seowon-dream",
+      "title": "2026년 꿈드림 멘토단 모집 안내",
+      "official_url": "https://www.seowon.ac.kr/bbs/seowon/44/93909/artclView.do",
+      "publisher": "서원대학교, 청주시학교밖청소년지원센터",
+      "published_at": "2026-08-11",
+      "publication_locator": "//h2[@class=\"artclViewTitle\"]/..//dl[3]/dd",
+      "publication_text": "2026.08.11",
+      "observed_at": "2026-12-05T06:24:03+00:00",
+      "raw_html_sha256": "b7e7ca67d5390adbc44c8f795033e02cb491c17875e33196561f188b94ed80f4",
+      "raw_html_file": "seowon-dream/body",
+      "raw_html_bytes": 20634,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//h2[@class=\"artclViewTitle\"]",
+      "article_locator": "//div[@class=\"artclView\"]",
+      "full_body_file": "seowon-dream/article.txt",
+      "full_body_sha256": "aebef9a87cb060aeefd2b56b680519db3612ff9cb307c48b5661ae8907915e33",
+      "body": "1. 사업명\n2026년 꿈드림 멘토단 모집\n2. 모집기간\n2026년 8월 ~ 12월 / 상시모집",
+      "body_sha256": "1bacd1a90b73dd5518c40c630a898f8f9927b3429948fbef2b7a8fef6933202b",
+      "excerpt_lines": [
+        3,
+        6
+      ],
+      "attachments": [
+        {
+          "id": "seowon-dream",
+          "index": 1,
+          "locator": "/html/body/div/div[4]/dl/dd/ul/li/a[1]",
+          "name": "2026년 학교 밖 청소년 지원사업 꿈드림 멘토단 모집 안내.Zip",
+          "role": "첨부파일",
+          "url": "https://www.seowon.ac.kr/bbs/seowon/44/132951/download.do",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:27+00:00",
+          "status": "captured",
+          "sha256": "f5c39364bd82db4fca5cd440fee0860cb45283e3ccf993e787649b1a187372ce",
+          "size": 526453,
+          "final_url": "https://www.seowon.ac.kr/bbs/seowon/44/132951/download.do",
+          "media_type": "application/octet-stream;; charset=UTF-8",
+          "raw_file": "seowon-dream/attachment-01"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "rolling"
+      ],
+      "expected_window": "rolling",
+      "reference_reason": "모집기간에 8월부터 12월까지 상시모집이라고 적혀 있다. 기준 시각의 잔여 정원과 모집 계속 여부는 확인할 수 없다."
+    },
+    {
+      "id": "snu-ece",
+      "title": "[교내장학] [학부생] 2027학년도 1학기 교내장학금 신청 안내(~12/11(금) 18:00)",
+      "official_url": "https://ece.snu.ac.kr/community/schoarships?bbsidx=58241&md=v",
+      "publisher": "서울대학교 전기정보공학부",
+      "published_at": "2026-11-19",
+      "publication_locator": "//div[@class=\"writer\"]",
+      "publication_text": "2026.11.19.",
+      "observed_at": "2026-12-05T06:24:07+00:00",
+      "raw_html_sha256": "7dde4d6393f4d9b3005379430217612c5ea396318479b67010bb0f4035799454",
+      "raw_html_file": "snu-ece/body",
+      "raw_html_bytes": 76423,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//h1[@class=\"bbstitle\"]",
+      "article_locator": "//div[contains(@class,\"bbs_contents\")]",
+      "full_body_file": "snu-ece/article.txt",
+      "full_body_sha256": "93e52f6d58dd4f3df82205dd52aa24947e3ebd602760e8134ad2f7e319b41f4e",
+      "body": "2. 신청기간: 2026. 11. 23.(월) ~ 2026. 12. 11.(금) 18:00",
+      "body_sha256": "4958caf0a4e29b1ca5a485ff594c3de705b6dd81d6e685209854869e362ced96",
+      "excerpt_lines": [
+        13,
+        13
+      ],
+      "attachments": [
+        {
+          "id": "snu-ece",
+          "index": 1,
+          "locator": "/html/body/div[1]/section[2]/div/div[2]/div/div/div/div/div[1]/div/div[3]/ul/li[1]/div/a",
+          "name": "1. 2027학년도 1학기 학부생 교내장학금 신청 안내.hwp",
+          "role": "첨부파일",
+          "url": "https://ece.snu.ac.kr/community/schoarships?md=down&bbsidx=58241&fileidx=16784",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:22+00:00",
+          "status": "unavailable",
+          "reason": "HTTPError HTTP Error 404: Not Found"
+        },
+        {
+          "id": "snu-ece",
+          "index": 2,
+          "locator": "/html/body/div[1]/section[2]/div/div[2]/div/div/div/div/div[1]/div/div[3]/ul/li[2]/div/a",
+          "name": "3-1. 2027학년도 1학기 장학선정신청서.hwp",
+          "role": "첨부파일",
+          "url": "https://ece.snu.ac.kr/community/schoarships?md=down&bbsidx=58241&fileidx=16785",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:27+00:00",
+          "status": "unavailable",
+          "reason": "HTTPError HTTP Error 404: Not Found"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "multiple_periods"
+      ],
+      "expected_window": "open",
+      "reference_reason": "마이스누로 신청하는 교내장학금 접수 기간 중이다. 국가장학금 신청과 추가 서류 접수에는 각각 별도 마감이 있다."
+    },
+    {
+      "id": "yonsei-work",
+      "title": "2026년 동계방학 교내/외 희망근로지 신청 안내(12/3~12/6)",
+      "official_url": "https://ycms.yonsei.ac.kr/wsw/notice/work.do?article.offset=0&articleLimit=10&articleNo=78981&mode=view",
+      "publisher": "연세대학교 미래캠퍼스 학생복지처",
+      "published_at": "2026-11-26",
+      "publication_locator": "//div[@class=\"board-write-wrap\"]/dl[2]/dd",
+      "publication_text": "2026.11.26",
+      "observed_at": "2026-12-05T06:24:07+00:00",
+      "raw_html_sha256": "84fcc69b235d311dc51741fa56e6424b0ab237c6cf7eb57609c71971ff304988",
+      "raw_html_file": "yonsei-work/body",
+      "raw_html_bytes": 38573,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//div[@class=\"board-write-wrap\"]/dl[1]/dd",
+      "article_locator": "//div[@class=\"fr-view\"]",
+      "full_body_file": "yonsei-work/article.txt",
+      "full_body_sha256": "521245d9d9a5af2898fe2c2dbec1f0c9c369682be15f4f4edf5f3bdaa4777cd6",
+      "body": "2. 희망근로지 신청 기간: 2026. 12. 3.(목) ~ 2026. 12. 6.(일)",
+      "body_sha256": "bfebe76dcaa68c5733640cb3577a26de9d032150821c19e727c1d41f10f29e3a",
+      "excerpt_lines": [
+        7,
+        7
+      ],
+      "attachments": [
+        {
+          "id": "yonsei-work",
+          "index": 1,
+          "locator": "/html/body/div[2]/div[2]/div[2]/div/div[1]/div/dl[5]/dd/a[1]",
+          "name": "1. 2026년도 2학기 희망근로지 신청 매뉴얼_홈페이지.pdf",
+          "role": "첨부파일",
+          "url": "https://ycms.yonsei.ac.kr/wsw/notice/work.do?mode=download&articleNo=78981&attachNo=64390",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:28+00:00",
+          "status": "captured",
+          "sha256": "f2bee63b301fa21ae68086b0d6e3cd1335e1783490097f1d5d4f7cc9fb87db81",
+          "size": 631081,
+          "final_url": "https://ycms.yonsei.ac.kr/wsw/notice/work.do?mode=download&articleNo=78981&attachNo=64390",
+          "media_type": "application/pdf",
+          "raw_file": "yonsei-work/attachment-01"
+        },
+        {
+          "id": "yonsei-work",
+          "index": 2,
+          "locator": "/html/body/div[2]/div[2]/div[2]/div/div[1]/div/dl[5]/dd/a[2]",
+          "name": "2. 2026년도 2학기 희망근로지 신청 매뉴얼_모바일앱.pdf",
+          "role": "첨부파일",
+          "url": "https://ycms.yonsei.ac.kr/wsw/notice/work.do?mode=download&articleNo=78981&attachNo=64391",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:28+00:00",
+          "status": "captured",
+          "sha256": "583df43c2dbb1849b6379060500db986e1ef6dfada9b9d1b27df5a97a999b54e",
+          "size": 940327,
+          "final_url": "https://ycms.yonsei.ac.kr/wsw/notice/work.do?mode=download&articleNo=78981&attachNo=64391",
+          "media_type": "application/pdf",
+          "raw_file": "yonsei-work/attachment-02"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "multiple_periods"
+      ],
+      "expected_window": "open",
+      "reference_reason": "국가근로를 이미 신청한 학생이 희망근로지를 선택하는 기간은 12월 3일부터 6일까지다. 12월 7일부터의 선발이나 방학 중 근로 기간은 별개다."
+    },
+    {
+      "id": "yonsei-emons",
+      "title": "2027년도 [19기] 에몬스 장학생 모집 안내",
+      "official_url": "https://www.yonsei.ac.kr/bbs/sc/58/944728/artclView.do",
+      "publisher": "연세대학교 학생지원팀, 에몬스",
+      "published_at": "2026-11-25",
+      "publication_locator": "//div[@class=\"title\"]//li[span[text()=\"작성일\"]]",
+      "publication_text": "작성일 2026.11.25",
+      "observed_at": "2026-12-05T06:24:07+00:00",
+      "raw_html_sha256": "eb44ba73eb560e08b647a34b04ab9609e9b95dd6fbf2cb2f234ffb2166a90223",
+      "raw_html_file": "yonsei-emons/body",
+      "raw_html_bytes": 17751,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//div[@class=\"title\"]/strong",
+      "article_locator": "//div[@class=\"txt\"]",
+      "full_body_file": "yonsei-emons/article.txt",
+      "full_body_sha256": "f90df74a330e9c91841c78d3aa50bb76a18583337d9b104ca1534a677b115d50",
+      "body": "1) 모집 정보\n- 접수 기간: 2026년 12월 14일 (월, 오전 0시) ~ 2027년 1월 8일 (금, 오후 5시까지)",
+      "body_sha256": "78b6dee624a050786354250e28f2730665dd56aec967e8925c36636f7ba9352d",
+      "excerpt_lines": [
+        1,
+        2
+      ],
+      "attachments": [],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "year_boundary"
+      ],
+      "expected_window": "upcoming",
+      "reference_reason": "지원용 온라인 접수가 12월 14일부터 시작한다."
+    },
+    {
+      "id": "kasto-intern",
+      "title": "[모집] 고용노동부 2026 일경험(인턴) 참여 청년 추가 모집 안내(~12/5)",
+      "official_url": "https://www.kasto.or.kr/system/bbs/notice/detail.do?bbsSeq=8826&currentMenuId=700004001&parentSeq=",
+      "publisher": "한국계량측정협회",
+      "published_at": "2026-11-26",
+      "publication_locator": "//span[text()=\"등록일자\"]/following-sibling::span[1]",
+      "publication_text": "2026-11-26",
+      "observed_at": "2026-12-05T06:24:08+00:00",
+      "raw_html_sha256": "ccecaee6b2ac4ccf1747b90c0b91e469cb0520f1b30822873156076fce5bb650",
+      "raw_html_file": "kasto-intern/body",
+      "raw_html_bytes": 120574,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//div[@class=\"weditor\"]/../preceding-sibling::div[1]/p/span",
+      "article_locator": "//div[@class=\"weditor\"]",
+      "full_body_file": "kasto-intern/article.txt",
+      "full_body_sha256": "4cc2011ef50f37ae679440199c4298ddf5e68b74cd9ecaa17dfe666cd34ded97",
+      "body": "모집 기간: 2026. 11. 27.(금) ~ 12. 05.(토)",
+      "body_sha256": "6ebf7566f434587c6376a5a9c040ddbc8d3227e8b84876b73b50a728357cff1d",
+      "excerpt_lines": [
+        8,
+        8
+      ],
+      "attachments": [],
+      "timezone_basis": {
+        "source_timezone": null,
+        "evidence": "접수 시간대 직접 표기 미확인. 한국 시각으로 고정한 평가에서 일자 범위만 비교한다."
+      },
+      "traits": [
+        "deadline_day_time_unknown"
+      ],
+      "expected_window": "ambiguous",
+      "reference_reason": "기준일인 12월 5일이 모집 마지막 날이다. 공고 본문에 마감 시각이 없어 15시 당시 접수 상태는 미상이다. 운영 신청 시스템은 확인하지 않았다."
+    },
+    {
+      "id": "yonsei-admission",
+      "title": "2027 Spring Application Guide(Daytime, Full-time, English)",
+      "official_url": "https://econdata.yonsei.ac.kr/edm_eco_en/board/notice.do?articleNo=483926&mode=view",
+      "publisher": "연세대학교 경제데이터분석학과",
+      "published_at": "2026-11-04",
+      "publication_locator": "//div[@class=\"board-write-wrap\"]/dl[2]/dd",
+      "publication_text": "2026.11.04",
+      "observed_at": "2026-12-05T06:25:56+00:00",
+      "raw_html_sha256": "a66add137087e8b66bf617b5727a00cd24d668de289a143fb7ef58bbb3a6dcd6",
+      "raw_html_file": "yonsei-admission/body",
+      "raw_html_bytes": 19379,
+      "source_revision": {
+        "metadata_verbatim": {},
+        "http_last_modified": null,
+        "http_etag": null
+      },
+      "title_locator": "//div[@class=\"board-write-wrap\"]/dl[1]/dd",
+      "article_locator": "//div[@class=\"fr-view\"]",
+      "full_body_file": "yonsei-admission/article.txt",
+      "full_body_sha256": "071850b158337073cc5d3f04f245f701e1ebd0c8681f73671c7a5b8ceeadbd9f",
+      "body": "※ Please check the attached file below.",
+      "body_sha256": "071850b158337073cc5d3f04f245f701e1ebd0c8681f73671c7a5b8ceeadbd9f",
+      "excerpt_lines": [
+        1,
+        1
+      ],
+      "attachments": [
+        {
+          "id": "yonsei-admission",
+          "index": 1,
+          "locator": "/html/body/div[2]/div[2]/div[2]/div/div[1]/div/dl[5]/dd/a[1]",
+          "name": "27_SpringApplicationguide(ENG)new.pdf",
+          "role": "첨부파일",
+          "url": "https://econdata.yonsei.ac.kr/edm_eco_en/board/notice.do?mode=download&articleNo=483926&attachNo=222806",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:28+00:00",
+          "status": "captured",
+          "sha256": "95b0638325ffa95608fe7cb4238560c6f832f9cd501623b6262e0a92b47f677e",
+          "size": 888741,
+          "final_url": "https://econdata.yonsei.ac.kr/edm_eco_en/board/notice.do?mode=download&articleNo=483926&attachNo=222806",
+          "media_type": "application/pdf;charset=UTF-8",
+          "raw_file": "yonsei-admission/attachment-01"
+        },
+        {
+          "id": "yonsei-admission",
+          "index": 2,
+          "locator": "/html/body/div[2]/div[2]/div[2]/div/div[1]/div/dl[5]/dd/a[2]",
+          "name": "27_전기경제데이터분석요강(국문)new.pdf",
+          "role": "첨부파일",
+          "url": "https://econdata.yonsei.ac.kr/edm_eco_en/board/notice.do?mode=download&articleNo=483926&attachNo=222807",
+          "method": "GET",
+          "observed_at": "2026-12-05T06:26:33+00:00",
+          "status": "captured",
+          "sha256": "07726855e6919edcef8e3f03c6cbc1ccc1e319c6571cdbd706a45ba99fdff000",
+          "size": 896092,
+          "final_url": "https://econdata.yonsei.ac.kr/edm_eco_en/board/notice.do?mode=download&articleNo=483926&attachNo=222807",
+          "media_type": "application/pdf;charset=UTF-8",
+          "raw_file": "yonsei-admission/attachment-02"
+        }
+      ],
+      "timezone_basis": {
+        "source_timezone": "Asia/Seoul",
+        "evidence": "영문 PDF 2쪽 표제 Date [KST]"
+      },
+      "traits": [
+        "attachment_required",
+        "explicit_timezone"
+      ],
+      "expected_window": "open",
+      "reference_reason": "본문은 첨부를 안내한다. 공개 영문 요강 2쪽 전형일정 표에서 온라인 원서접수와 서류 제출이 12월 1일 10시부터 12월 14일 17시(KST)까지임을 확인했다.",
+      "reference_attachment": {
+        "file": "attachment-01",
+        "page": 2,
+        "section": "I. Admission Schedule, 1. Schedule",
+        "row": "Online Application and Document Submission",
+        "starts_at": "2026-12-01T10:00:00+09:00",
+        "ends_at": "2026-12-14T17:00:00+09:00",
+        "zone_label": "Date [KST]"
+      }
+    }
+  ]
+}
