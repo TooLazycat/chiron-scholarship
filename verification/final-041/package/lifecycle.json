@@ -1,0 +1,95 @@
+{
+  "environment": {
+    "macos": "27.2.1",
+    "arch": "arm64",
+    "python": "3.14.7"
+  },
+  "public_stdio_probes": {
+    "install": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1,
+      "same_notice_after_reconnect": true
+    },
+    "update": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1,
+      "same_notice_after_reconnect": true
+    },
+    "fresh": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1,
+      "same_notice_after_reconnect": true
+    }
+  },
+  "candidate_commit": "8d0470f1cd02d398e7fee7b6984c560d42a32746",
+  "candidate_sha256": "78b92695afa7476e1684dc211cfb0e64aba9017d1ba678896f702551ae1c5fc9",
+  "baseline_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "baseline_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+  "old_schema": 7,
+  "new_schema": 9,
+  "unchanged_private_tables": [
+    17,
+    17
+  ],
+  "unchanged_file_modes": [
+    5,
+    5
+  ],
+  "unchanged_tokens": 3,
+  "preserved_application_files": 8,
+  "existing_permissions": {
+    "profile": true,
+    "portfolio": true,
+    "work_state": true,
+    "read_only_write_denied": true,
+    "writer_write_allowed": true
+  },
+  "qualification_mcp_tools_before_grant": [],
+  "qualification_mcp_tools_with_grant": [
+    "assess_opportunity_readiness",
+    "find_opportunities_by_readiness",
+    "list_qualification_records",
+    "record_qualification",
+    "update_opportunity_requirement"
+  ],
+  "reader_qualification_tools": [],
+  "synthetic_public_data_preserved": true,
+  "restored_old_generation_and_exact_original_database": true,
+  "refused_incompatible_rollback": true,
+  "copilot_files_read_after_rollback": true,
+  "fresh_install_public_stdio": true,
+  "offline": true
+}

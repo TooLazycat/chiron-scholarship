@@ -38,5 +38,14 @@
     "model": "verification/readiness-041/hybrid/result.json",
     "local_stdio": "verification/readiness-041/natural/scores.json",
     "migration": "verification/readiness-041/compatibility/migration.json"
+  },
+  "final_readiness_candidate": {
+    "engine_commit": "e545442572fce8cf4b062d649ef28f3b4b72e9b5",
+    "package_commit": "8d0470f1cd02d398e7fee7b6984c560d42a32746",
+    "report": "verification/final-041/README.md",
+    "new_official_full_text": "verification/final-041/generalization/candidate-full.json",
+    "scoped_profile": "verification/final-041/profile/candidate.json",
+    "package_lifecycle": "verification/final-041/package/lifecycle.json",
+    "product_gate": "verification/final-041/product-gate.json"
   }
 }

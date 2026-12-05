@@ -1,0 +1,46 @@
+[
+  {
+    "id": "reversed_days",
+    "text": "접수 시작일: 2031.4.18\n접수 마감일: 2031.4.14",
+    "as_of": "2031-04-16T12:00:00+09:00",
+    "expected_availability": "unknown",
+    "expected_deadline": null,
+    "actual_availability": "unknown",
+    "application_window": "not_confirmed",
+    "schedule_official_deadline": null,
+    "passed": true
+  },
+  {
+    "id": "reversed_hours",
+    "text": "접수 시작일: 2031.4.18 14:00\n접수 마감일: 2031.4.18 11:00",
+    "as_of": "2031-04-18T12:00:00+09:00",
+    "expected_availability": "unknown",
+    "expected_deadline": null,
+    "actual_availability": "unknown",
+    "application_window": "not_confirmed",
+    "schedule_official_deadline": null,
+    "passed": true
+  },
+  {
+    "id": "corrected_window",
+    "text": "접수 기간: 2031.4.12 ~ 2031.4.24",
+    "as_of": "2031-04-16T12:00:00+09:00",
+    "expected_availability": "upcoming",
+    "expected_deadline": "2031-04-24",
+    "actual_availability": "upcoming",
+    "application_window": "published_window",
+    "schedule_official_deadline": "2031-04-24",
+    "passed": true
+  },
+  {
+    "id": "separate_cancellation",
+    "text": "접수 기간: 2031.4.18 ~ 2031.4.14\n모집 상태: 취소",
+    "as_of": "2031-04-16T12:00:00+09:00",
+    "expected_availability": "closed",
+    "expected_deadline": null,
+    "actual_availability": "closed",
+    "application_window": "closed",
+    "schedule_official_deadline": null,
+    "passed": true
+  }
+]

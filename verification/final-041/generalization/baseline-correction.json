@@ -1,0 +1,42 @@
+{
+  "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "id": "yu-hope",
+  "as_of": "2026-09-24T12:00:00+09:00",
+  "snapshot_observed_at": "2026-12-05T06:24:02+00:00",
+  "sources_sha256": "612b8ec77888d4caea0579ff678f53f24394e663534c2985f24dd413cf4dde48",
+  "source_html_sha256": "3a3a35514990476a5d307a19b75a50ac96f2150bbffd16fc26c0ba9747b43c5d",
+  "prior_deadline_date": "2026-09-18",
+  "corrected_deadline_date": "2026-09-30",
+  "reference": "open",
+  "match": false,
+  "opportunity_id": "225e8a0cee5395a784444ef08eea5eed",
+  "input_sha256": "1073ecb91b1b6bd31307c543e1452ff26f2d61be7307a14882011a1734c441ff",
+  "publication_metadata_used": true,
+  "identity_confirmed": true,
+  "detail_parsed": true,
+  "warnings": [
+    "SUPERSEDED_VALUE_ONLY"
+  ],
+  "deadline_state": "unknown",
+  "window": "not_confirmed",
+  "fields": {
+    "published_at": {
+      "value": "2026-09-17",
+      "locator": "//li[@class=\"b-date-box\"]/span[2]",
+      "status": "VERIFIED",
+      "precision": "date"
+    },
+    "starts_at": {
+      "value": null,
+      "status": "UNVERIFIED"
+    },
+    "deadline_at": {
+      "value": null,
+      "status": "UNVERIFIED"
+    },
+    "opportunity_status": {
+      "value": null,
+      "status": "UNVERIFIED"
+    }
+  }
+}

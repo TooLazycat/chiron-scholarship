@@ -1,5 +1,7 @@
 # 지원 자격을 읽고 판정하는 방법
 
+개별 조건을 검증해도 원문에서 여러 조건의 결합 관계를 확인할 수 없으면 전체 조건식은 유보한다. 문서, 대상 프로그램, 예외 및 대안의 적용 범위가 서로 연결돼야 한다. 기존 모델 응답을 재평가할 때에는 스키마와 요청 지문을 먼저 대조한다. [구절별 검토](../../verification/final-041/baseline/README.md), [조건 결합 반례](../../verification/final-041/semantic/README.md)
+
 번호가 붙은 필수 자격 표제에 대상 학적이 명시되면 그 줄의 근거를 보관한다. 기관 자체 자격 구간 뒤에 나오는 선발 순위는 별도 구간으로 읽는다. 기준학기와 평점 만점이 빠졌거나 예외가 뒤따르면 부분 근거를 유지한다. [사전 고정 반례](../../verification/copilot-040/real-eligibility/alpha-sections/contrast.json), [팀 개발 공고 비교](../../verification/copilot-040/final-eligibility/README.md)
 
 공식 본문의 자격 표제와 끝 경계, 각 조항의 위치와 본문 지문을 함께 확인한다. 독립적인 필수 조건 하나가 확인되고, 예외나 다른 전형이 결과를 바꿀 수 없을 때는 그 조건을 충족하지 못한 이유를 표시할 수 있다. 나머지 조건의 완전성이 확인되기 전에는 전체 적격을 확정하지 않는다. [근거와 반례 재현](../../verification/copilot-040/real-eligibility/necessary-study/README.md)

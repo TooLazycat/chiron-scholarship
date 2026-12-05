@@ -1,0 +1,90 @@
+{
+  "module_sha256": {
+    "chiron/hybrid_extraction.py": "04a5944ca2bd2d83a5f0243ad33df30b1968b3d89c4674c3b50d0628655341f0",
+    "chiron/collectors/eligibility_excerpts.py": "de286c63b60c4e7743af4eccd74ab3ebe1d97fe58d063acfc8c0758e12ee4576"
+  },
+  "new_model_calls": 0,
+  "cases": {
+    "문서에 따로 적은 두 대상": {
+      "source_sha256": "b3e474cb3d069a1d7ab6d8c55e8a945a83ee90a6707ca61b7aba51e574302e83",
+      "segments": 2,
+      "corroborated_segments": 2,
+      "status": "NEEDS_VERIFICATION",
+      "rule_operator": null,
+      "requirements_complete": false,
+      "blockers": [
+        "JOINT_LOGIC_UNCONFIRMED"
+      ]
+    },
+    "두 대상 사이의 또는": {
+      "source_sha256": "146f566c6aaba6fcbe3cd045f7faafc45da2ce1f9ac600ab3c59dbcb19cca975",
+      "segments": 3,
+      "corroborated_segments": 2,
+      "status": "NEEDS_VERIFICATION",
+      "rule_operator": null,
+      "requirements_complete": false,
+      "blockers": [
+        "JOINT_LOGIC_UNCONFIRMED"
+      ]
+    },
+    "본문과 첨부에 흩어진 요건": {
+      "source_sha256": "114c30cbfdb5e6b9a00bf00db8542bacb8be0a2b585d0502911135a79a94ae4d",
+      "segments": 2,
+      "corroborated_segments": 2,
+      "status": "NEEDS_VERIFICATION",
+      "rule_operator": null,
+      "requirements_complete": false,
+      "blockers": [
+        "CROSS_DOCUMENT_SCOPE_UNCONFIRMED"
+      ]
+    },
+    "본문에 있는 두 필수 표제": {
+      "source_sha256": "2f7cb4704e84b955b50a9fc8b8e6d55e242abf28b4ac3144b19ef2d165c83292",
+      "segments": 2,
+      "corroborated_segments": 2,
+      "status": "CORROBORATED",
+      "rule_operator": "all",
+      "requirements_complete": false,
+      "blockers": []
+    },
+    "번호 목록이 입증한 대안": {
+      "source_sha256": "7f4cf458c412deec9b3954665c029b7af8e1b5315d7a6dc9759fa548b8f8af44",
+      "segments": 2,
+      "corroborated_segments": 2,
+      "status": "CORROBORATED",
+      "rule_operator": "any",
+      "requirements_complete": true,
+      "blockers": []
+    },
+    "미수집 첨부": {
+      "source_sha256": "114c30cbfdb5e6b9a00bf00db8542bacb8be0a2b585d0502911135a79a94ae4d",
+      "segments": 1,
+      "corroborated_segments": 1,
+      "status": "NEEDS_VERIFICATION",
+      "rule_operator": null,
+      "requirements_complete": false,
+      "blockers": [
+        "ATTACHMENT_REVIEW_REQUIRED",
+        "ATTACHMENT_UNVERIFIED"
+      ]
+    },
+    "예외 범위 미확인": {
+      "source_sha256": "2e69ee4e4857599c609f9e8cbdf76dc872ffd9d856b112c6d1012fc65f6c1141",
+      "segments": 2,
+      "corroborated_segments": 1,
+      "status": "NEEDS_VERIFICATION",
+      "rule_operator": null,
+      "requirements_complete": false,
+      "blockers": []
+    },
+    "원문에 없는 국적": {
+      "source_sha256": "8fce3b4cbce9d94e4e006574d394b796aae5155693e8181b019135ad3cae27ce",
+      "segments": 1,
+      "corroborated_segments": 0,
+      "status": "CONFLICTING_EVIDENCE",
+      "rule_operator": null,
+      "requirements_complete": false,
+      "blockers": []
+    }
+  }
+}

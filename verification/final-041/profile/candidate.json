@@ -1,0 +1,425 @@
+{
+  "contract_sha256": "5d4175ceaacafd3c6265dd8cead6e99ecadb9cbe1901311998f20a61ca7b8f6f",
+  "observed_source_sha256": {
+    "course": "bdfa23f78e4181b1fa8103f2a65c10564206fe61caceef678bf3cdf6d1deb49a",
+    "award": "4226febae05d21d658ee9ee5042cf9c47dfcbccbd89ebd134c9c4c880ffd9888",
+    "first": "e0cf446e899f45e0f5e97279c8fd725406e9472e11101439126e219b07c87f00",
+    "second": "e52143490d91382f31a4d5c5687d63bd148d9d076892e58fc8fdc176995cf71b",
+    "first-amended": "7f7811b7f02f36f72f0f8e737081987576fa00804361f31627441bf104674307"
+  },
+  "extraction_py_sha256": "26b189cda42679f69d7cd25a5b10199cb72ce464e567e207446d50afa9b4acfe",
+  "notices": {
+    "course": "23b4d864b591965410c62fef350d6f8b",
+    "award": "cdad57f67b567d0b93c2559bb18c419e",
+    "first": "7840e41708078d144dd0826d65619ae5",
+    "second": "705ee2df4c606dfa16877b8dd32147ca"
+  },
+  "blocked": null,
+  "events": {
+    "교육 미등록": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "3a94e5c5de906287a869811829a93a96531869b6ea12da744b6e58c2c132da7c",
+      "requirement_states": [
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [
+        "training"
+      ],
+      "questions_text": [
+        "‘센서교정 직무교육’ 과정을 실제로 이수했나요?"
+      ],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "교육 이수 확인": {
+      "status": "ELIGIBLE",
+      "source_revision": "3a94e5c5de906287a869811829a93a96531869b6ea12da744b6e58c2c132da7c",
+      "requirement_states": [
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "선정 이력만 등록": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "2f9aec8597cd7ee0485caa9b660e23f39cbbcb882b9b43ec7da3fcecc2da4ddb",
+      "requirement_states": [],
+      "questions": [
+        "prior_awards"
+      ],
+      "questions_text": [
+        "2025-2에 ‘징검장학금’ 장학금을 받았나요?"
+      ],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "다른 학기 수령": {
+      "status": "NEEDS_VERIFICATION",
+      "source_revision": "2f9aec8597cd7ee0485caa9b660e23f39cbbcb882b9b43ec7da3fcecc2da4ddb",
+      "requirement_states": [],
+      "questions": [
+        "prior_awards"
+      ],
+      "questions_text": [
+        "2025-2에 ‘징검장학금’ 장학금을 받았나요?"
+      ],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "같은 학기 실제 입금": {
+      "status": "ELIGIBLE",
+      "source_revision": "2f9aec8597cd7ee0485caa9b660e23f39cbbcb882b9b43ec7da3fcecc2da4ddb",
+      "requirement_states": [],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "학과 추천 전": {
+      "status": "CONDITIONAL",
+      "source_revision": "a0b755850fc0d71b243e629c51456d19dc6d352a4eed539012928c6059ea26fd",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "제출 서류 준비": {
+      "status": "CONDITIONAL",
+      "source_revision": "a0b755850fc0d71b243e629c51456d19dc6d352a4eed539012928c6059ea26fd",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "met",
+          "tracking_state": "user_confirmed"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "해당 차수 추천 증빙": {
+      "status": "ELIGIBLE",
+      "source_revision": "a0b755850fc0d71b243e629c51456d19dc6d352a4eed539012928c6059ea26fd",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "met",
+          "tracking_state": "evidence_verified"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "met",
+          "tracking_state": "user_confirmed"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "다른 차수 증빙 재사용 거부 후": {
+      "status": "CONDITIONAL",
+      "source_revision": "2795ee7f5b81cb6111cd1184589164e3503eff5bc161d717de51d5ce2b5bc289",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "추천 증빙 철회": {
+      "status": "CONDITIONAL",
+      "source_revision": "a0b755850fc0d71b243e629c51456d19dc6d352a4eed539012928c6059ea26fd",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": "requires_reverification"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "met",
+          "tracking_state": "user_confirmed"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "추천 사실 재확인": {
+      "status": "ELIGIBLE",
+      "source_revision": "a0b755850fc0d71b243e629c51456d19dc6d352a4eed539012928c6059ea26fd",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "met",
+          "tracking_state": "user_confirmed"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "met",
+          "tracking_state": "user_confirmed"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "정정 공고 적용": {
+      "status": "CONDITIONAL",
+      "source_revision": "83fc857965b576678c83eab03c595c8aabf8f84f018bfbdd13be39aaabc5e750",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": "requires_reverification"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    },
+    "과거 판본 쓰기 거부 후": {
+      "status": "CONDITIONAL",
+      "source_revision": "83fc857965b576678c83eab03c595c8aabf8f84f018bfbdd13be39aaabc5e750",
+      "requirement_states": [
+        {
+          "kind": "nomination",
+          "stage": "eligibility",
+          "status": "unknown",
+          "tracking_state": "requires_reverification"
+        },
+        {
+          "kind": "document",
+          "stage": "application",
+          "status": "unknown",
+          "tracking_state": "not_started"
+        }
+      ],
+      "questions": [],
+      "questions_text": [],
+      "extra": [],
+      "missing": [],
+      "matches_status": true
+    }
+  },
+  "not_observed": [],
+  "checks": {
+    "빈 계정 자격 기록 없음": true,
+    "읽기 권한에서 자격 쓰기 도구 미노출": true,
+    "읽기 권한에서 자격 쓰기 거부": true,
+    "확인 전 교육 저장 거부": true,
+    "교육 과정명만 저장": true,
+    "미제출 서류와 교육 충족 분리": true,
+    "장학 수령과 선정 및 학기 판본 대조": true,
+    "서류 준비가 해당 공고 자격을 바꾸지 않음": true,
+    "Copilot에 추천 충족 반영": true,
+    "다른 차수 추천 증빙 거부": true,
+    "증빙 철회 후 Copilot 재검토": true,
+    "공고 정정 지문 변경": true,
+    "기존 판본의 추천 갱신 거부": true,
+    "다른 소유자에게 자격 이력 미노출": true
+  },
+  "unchecked": [],
+  "mcp_calls": [
+    {
+      "tool": "list_qualification_records",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": true,
+      "error_code": "ACCESS_DENIED"
+    },
+    {
+      "tool": "record_qualification",
+      "error": true,
+      "error_code": "CONFIRMATION_REQUIRED"
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "list_qualification_records",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "record_qualification",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "list_qualification_records",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "update_opportunity_requirement",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "update_opportunity_requirement",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "update_opportunity_requirement",
+      "error": true,
+      "error_code": "EVIDENCE_REQUIRED"
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "update_opportunity_requirement",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    },
+    {
+      "tool": "update_opportunity_requirement",
+      "error": true,
+      "error_code": "SOURCE_CHANGED"
+    },
+    {
+      "tool": "assess_opportunity_readiness",
+      "error": false,
+      "error_code": null
+    }
+  ]
+}
