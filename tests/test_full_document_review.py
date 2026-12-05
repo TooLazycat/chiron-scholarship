@@ -109,6 +109,43 @@ class FullDocumentReviewTests(unittest.TestCase):
             run(proposal(leaf), profile, body=body), ("NEEDS_VERIFICATION", "TERM_UNBOUND:year_in")
         )
 
+    def test_only_self_confirmation_items_left_gives_conditional(self):
+        item = {
+            "kind": "unparsed",
+            "value": "[본인확인] 봉사활동 30시간 이수",
+            "quote": "학부 재학생",
+        }
+        response = proposal(ENROLLED, item)
+        decision, runs = decide(
+            [response, response],
+            body=BODY,
+            title=TITLE,
+            profile=STUDENT_PROFILE,
+            allow_conditional=True,
+        )
+        self.assertEqual(decision, "CONDITIONAL")
+        self.assertIn("봉사활동 30시간 이수", runs[0][1])
+        decision, _ = decide([response, response], body=BODY, title=TITLE, profile=STUDENT_PROFILE)
+        self.assertEqual(decision, "NEEDS_VERIFICATION")
+
+    def test_excluded_self_item_is_assumed_absent(self):
+        item = {"kind": "unparsed", "value": "[본인확인] 징계 이력", "quote": "휴학생 제외"}
+        response = proposal(ENROLLED, {"operator": "not", "conditions": [item]})
+        self.assertEqual(run(response, STUDENT_PROFILE, allow_conditional=True)[0], "CONDITIONAL")
+
+    def test_qualitative_or_unknown_items_never_become_conditional(self):
+        item = {"kind": "unparsed", "value": "[정성] 리더십 우수자", "quote": "학부 재학생"}
+        self.assertEqual(
+            run(proposal(ENROLLED, item), STUDENT_PROFILE, allow_conditional=True)[0],
+            "NEEDS_VERIFICATION",
+        )
+
+    def test_unmet_profile_condition_is_not_rescued_by_confirmation(self):
+        item = {"kind": "unparsed", "value": "[본인확인] 봉사활동", "quote": "학부 재학생"}
+        self.assertEqual(
+            run(proposal(ENROLLED, item), LEAVE_PROFILE, allow_conditional=True)[0], "INELIGIBLE"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,6 +42,10 @@ def main(argv=None):
     cli.add_argument("--posted-on", type=Path)
     cli.add_argument("--gold", type=Path)
     cli.add_argument("--allow-eligible", action="store_true")
+    cli.add_argument("--allow-conditional", action="store_true")
+    cli.add_argument(
+        "--readiness-gold", type=Path, help="JSON {notice: {profile: label}} incl. CONDITIONAL"
+    )
     args = cli.parse_args(argv)
     manifest = tuning.trusted_json(args.manifest, args.manifest_sha256)
     cases, profiles = tuning.register(manifest, args.inputs, args.profiles, args.partition)
@@ -64,6 +68,7 @@ def main(argv=None):
                 posted_on=posted.get(case["id"], ""),
                 profile=row["fields"],
                 allow_eligible=args.allow_eligible,
+                allow_conditional=args.allow_conditional,
             )
             decisions[key] = label if label != "NEEDS_VERIFICATION" else first
             reasons[key] = [reason for _, reason in detail]
@@ -77,6 +82,7 @@ def main(argv=None):
         "manifest_sha256": args.manifest_sha256,
         "product": tuning.product_identity(),
         "allow_eligible": args.allow_eligible,
+        "allow_conditional": args.allow_conditional,
         "model_calls": 0,
         "response_sha256": used,
         "records": records,
@@ -105,6 +111,25 @@ def main(argv=None):
         output["scores"] = {
             "engine_only": summary(engine_pairs),
             "engine_then_review": summary(pairs),
+        }
+    if args.readiness_gold:
+        ready = load(args.readiness_gold)
+        rows = [(ready[k][p], records[k]["decisions"].get(p)) for k in records for p in ready[k]]
+        positive = {"ELIGIBLE", "CONDITIONAL"}
+        output["readiness_scores"] = {
+            "accuracy": [sum(g == d for g, d in rows), len(rows)],
+            "positive_recall": [
+                sum(d in positive and g in positive for g, d in rows),
+                sum(g in positive for g, _ in rows),
+            ],
+            "exact_positive_recall": [
+                sum(d == g for g, d in rows if g in positive),
+                sum(g in positive for g, _ in rows),
+            ],
+            "false_positive": sum(d in positive and g not in positive for g, d in rows),
+            "false_eligible": sum(d == "ELIGIBLE" and g != "ELIGIBLE" for g, d in rows),
+            "false_ineligible": sum(d == "INELIGIBLE" and g != "INELIGIBLE" for g, d in rows),
+            "confusion": {f"{g}->{d}": n for (g, d), n in sorted(Counter(rows).items())},
         }
     text = json.dumps(output, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     args.output.write_text(text, encoding="utf-8")

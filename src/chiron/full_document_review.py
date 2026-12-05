@@ -34,6 +34,11 @@ _MARKERS = re.compile(
     r"(?<![가-힣])단\s*[,，]|단서\s*조항|다만|예외|면제|미적용|적용\s*(?:하지|제외|안)|제외\s*가능"
     r"|도\s*(?:신청|지원)\s*가능|가능함|또는|혹은|이거나"
 )
+# A positive answer is only endangered by wording that narrows eligibility.
+# Alternatives such as "또는" widen it and are already modelled by ``any``.
+_RESTRICTING = re.compile(
+    r"(?<![가-힣])단\s*[,，]|단서|다만|제외|불가|한하여|한함|에\s*한해|만\s*(?:신청|지원)\s*가능"
+)
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
 _ITEM = re.compile(r"^\s*(?:#+\s*)?(?:[가-하]\s*[.)]|\d{1,2}\s*[.)]|[①-⑳]|[-•◦○●□■▶ㅇ]\s|\|)")
 _CONTINUATION_LINES = 4
@@ -161,7 +166,47 @@ def _met(node: dict, profile: dict, under_any: bool) -> list[tuple[dict, bool]]:
     return [x for c in node["conditions"] for x in _met(c, profile, nested)]
 
 
-def _decide_one(rule, body, title, posted_on, profile, allow_eligible):
+SELF_CONFIRM = "[본인확인]"
+
+
+def _self_confirm(leaf: dict) -> bool:
+    return leaf["kind"] == "unparsed" and str(leaf.get("value", "")).startswith(SELF_CONFIRM)
+
+
+def _favorable(node: dict, profile: dict, negated: bool = False) -> str:
+    """Kleene evaluation where every self-confirmation item resolves in the
+    applicant's favour. Under ``not`` that means the excluded fact is absent."""
+    if "kind" in node:
+        if _self_confirm(node):
+            return "unmet" if negated else "met"
+        return evaluate_rule(_strip(node), profile)[0]
+    if node["operator"] == "not":
+        inner = _favorable(node["conditions"][0], profile, not negated)
+        return {"met": "unmet", "unmet": "met"}.get(inner, "unknown")
+    values = [_favorable(c, profile, negated) for c in node["conditions"]]
+    win, lose = ("unmet", "met") if node["operator"] == "all" else ("met", "unmet")
+    if win in values:
+        return win
+    return lose if all(v == lose for v in values) else "unknown"
+
+
+def _conditional(rule, body, sources, profile):
+    """All profile-checkable conditions are met from verified quotes and only
+    self-confirmation items remain. Returns the items or a hold reason."""
+    if _favorable(rule, profile) != "met":
+        return None, "NOT_MET_EVEN_IF_CONFIRMED"
+    items = []
+    for leaf in _leaves(rule):
+        if reason := verify_leaf(leaf, sources):
+            return None, "CONDITIONAL_" + reason
+        if _self_confirm(leaf):
+            items.append(leaf["value"][len(SELF_CONFIRM) :].strip())
+        elif _RESTRICTING.search(_nearby(body, leaf["quote"])):
+            return None, "CONDITIONAL_RESTRICTING_MARKER"
+    return items, None
+
+
+def _decide_one(rule, body, title, posted_on, profile, allow_eligible, allow_conditional=False):
     try:
         validate_rule(_strip(rule))
     except Exception as error:  # noqa: BLE001
@@ -176,10 +221,15 @@ def _decide_one(rule, body, title, posted_on, profile, allow_eligible):
                 return "NEEDS_VERIFICATION", "MET_WITH_UNPARSED"
             if reason := verify_leaf(leaf, sources):
                 return "NEEDS_VERIFICATION", "MET_" + reason
-            if _MARKERS.search(_nearby(body, leaf["quote"])):
-                return "NEEDS_VERIFICATION", "MET_EXCEPTION_MARKER"
+            if _RESTRICTING.search(_nearby(body, leaf["quote"])):
+                return "NEEDS_VERIFICATION", "MET_RESTRICTING_MARKER"
         return "ELIGIBLE", "ALL_LEAVES_VERIFIED"
     if result != "unmet":
+        if allow_conditional:
+            items, reason = _conditional(rule, body, sources, profile)
+            if items:
+                return "CONDITIONAL", "CONFIRM:" + " | ".join(items)
+            return "NEEDS_VERIFICATION", reason or result.upper()
         return "NEEDS_VERIFICATION", result.upper()
     failing = _failing(rule, profile)
     if not failing:
@@ -204,7 +254,9 @@ def _decide_one(rule, body, title, posted_on, profile, allow_eligible):
     return "INELIGIBLE", "+".join(sorted({leaf["kind"] for leaf, _ in failing}))
 
 
-def decide_run(response, *, body, title, posted_on="", profile, allow_eligible=False):
+def decide_run(
+    response, *, body, title, posted_on="", profile, allow_eligible=False, allow_conditional=False
+):
     """Decide one stored model response for one profile."""
     if not isinstance(response, dict) or not isinstance(response.get("rule"), dict):
         return "NEEDS_VERIFICATION", "NO_RULE"
@@ -220,16 +272,21 @@ def decide_run(response, *, body, title, posted_on="", profile, allow_eligible=F
         )
     best = None
     for part in parts:
-        decision = _decide_one(part, body, title, posted_on, profile, allow_eligible)
+        whole_rule = len(parts) == 1
+        decision = _decide_one(
+            part, body, title, posted_on, profile, allow_eligible, allow_conditional and whole_rule
+        )
         if decision[0] == "INELIGIBLE":
             return decision
-        if decision[0] == "ELIGIBLE" and len(parts) == 1:
+        if decision[0] in ("ELIGIBLE", "CONDITIONAL") and whole_rule:
             return decision
         best = best or decision
     return best or ("NEEDS_VERIFICATION", "NONE")
 
 
-def decide(responses, *, body, title, posted_on="", profile, allow_eligible=False):
+def decide(
+    responses, *, body, title, posted_on="", profile, allow_eligible=False, allow_conditional=False
+):
     """Combine independent runs; a definite answer needs all runs to agree."""
     runs = [
         decide_run(
@@ -239,12 +296,16 @@ def decide(responses, *, body, title, posted_on="", profile, allow_eligible=Fals
             posted_on=posted_on,
             profile=profile,
             allow_eligible=allow_eligible,
+            allow_conditional=allow_conditional,
         )
         for r in responses
     ]
     labels = {label for label, _ in runs}
     if len(runs) >= 2 and len(labels) == 1 and labels <= {"INELIGIBLE", "ELIGIBLE"}:
         return runs[0][0], runs
+    # Positive answers need every run positive; any remaining item keeps it conditional.
+    if len(runs) >= 2 and labels <= {"ELIGIBLE", "CONDITIONAL"}:
+        return "CONDITIONAL", runs
     return "NEEDS_VERIFICATION", runs
 
 
