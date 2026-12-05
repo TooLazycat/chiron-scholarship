@@ -25,7 +25,11 @@
 
 ## 후보 설치와 회귀
 
-같은 원본에서 두 번 만든 ZIP과 wheel이 각각 일치했다. Mac arm64에서 공개 도구 7개 호출과 재연결, v0.4.0에서의 업데이트, 개인 DB 스키마 7에서 9로의 이전, 호환되지 않는 롤백 거부와 백업 복원을 확인했다. 전체 회귀 845건 중 842건이 통과했고 Linux 전용 1건 및 Windows 전용 2건은 생략했다. 이 후보로 Windows, Linux 및 실제 AI 앱 화면을 통한 조작은 확인하지 못했다. [제품 커밋의 통합 검사](product-gate.json), [설치 ZIP과 휠 지문](package/identity.json), [설치 및 복원 결과](package/lifecycle.json)
+같은 원본에서 두 번 만든 ZIP과 wheel이 각각 일치했다. Mac arm64에서 공개 도구 7개 호출과 재연결, v0.4.0에서의 업데이트, 개인 DB 스키마 7에서 9로의 이전, 호환되지 않는 롤백 거부와 백업 복원을 확인했다. 전체 회귀 845건 중 842건이 통과했고 Linux 전용 1건 및 Windows 전용 2건은 생략했다. 이 최초 영수증은 Mac에서 측정했다. 실제 AI 앱 화면을 통한 조작은 미검증이다. [제품 커밋의 통합 검사](product-gate.json), [설치 ZIP과 휠 지문](package/identity.json), [설치 및 복원 결과](package/lifecycle.json)
+
+### 복구 후 운영체제별 설치 검사
+
+복구 브랜치에서 패키지 원본 `8d0470f`로 Windows Server 2025와 Ubuntu 24.04의 설치 과정을 실행했다. Linux에서 후보 설치 후 도구 7개를 호출하고 다시 연결했으며, 이후 별도로 실행한 의존성 없는 전체 검사에서 시험 실패 0건과 예상하지 못한 생략 4건이 나와 게이트가 멈췄다. 문서 출력, MCP SDK 및 JSON Schema 검증기가 없는 경우에 해당하는 생략 사유였다. 검사기는 해당 의존성이 없는 환경을 구별하고 클라이언트 패키지 일곱 종류를 대조하도록 고쳤다. 제품과 패키지 판본은 처음 검증한 원본을 사용한다. [첫 운영체제별 실행](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47494506903), [복구 PR 및 후속 검사](https://github.com/jhchoi0309/Project-CHIRON/pull/32)
 
 ## 남은 제약
 
