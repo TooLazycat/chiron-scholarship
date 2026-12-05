@@ -154,7 +154,9 @@
                   "institution",
                   "institution_name",
                   "major",
-                  "skill"
+                  "nomination",
+                  "skill",
+                  "training"
                 ]
               },
               "value": {

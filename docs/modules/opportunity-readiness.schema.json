@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "공고별 자격과 준비 요건 출력 1판",
+  "description": "assess_opportunity_readiness의 로컬 응답입니다. 판정 근거가 미확인인 항목은 빈 evidence와 null인 기준일을 허용합니다.",
+  "type": "object",
+  "required": [
+    "status",
+    "decision",
+    "label",
+    "opportunity_id",
+    "source_revision",
+    "requirements"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ELIGIBLE",
+        "CONDITIONAL",
+        "NEEDS_VERIFICATION",
+        "INELIGIBLE",
+        "CONFLICTING_EVIDENCE"
+      ]
+    },
+    "label": {
+      "enum": [
+        "지원 가능",
+        "조건부 가능",
+        "추가 확인 필요",
+        "지원 불가",
+        "근거 충돌"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "ELIGIBLE",
+        "NEEDS_VERIFICATION",
+        "INELIGIBLE",
+        "CONFLICTING_EVIDENCE"
+      ]
+    },
+    "opportunity_id": {
+      "type": "string"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      }
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "description",
+        "mandatory",
+        "stage",
+        "status",
+        "action",
+        "trackable",
+        "evidence",
+        "can_resolve_eligibility",
+        "required_document",
+        "deadline"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "mandatory": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "eligibility",
+            "application",
+            "preference",
+            "selection",
+            "post_selection"
+          ]
+        },
+        "status": {
+          "enum": [
+            "met",
+            "unmet",
+            "unknown",
+            "conflicting"
+          ]
+        },
+        "action": {
+          "type": "string"
+        },
+        "trackable": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "object"
+        },
+        "can_resolve_eligibility": {
+          "type": "boolean"
+        },
+        "required_document": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tracking_state": {
+          "enum": [
+            "evidence_verified",
+            "expired",
+            "in_progress",
+            "not_started",
+            "rejected",
+            "requires_reverification",
+            "user_confirmed",
+            null
+          ]
+        },
+        "tracking_version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

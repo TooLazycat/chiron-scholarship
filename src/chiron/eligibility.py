@@ -12,6 +12,7 @@ from .eligibility_context import (
     compare_residence,
     validate_context_rule,
 )
+from .qualifications import qualification_condition
 from .region_scope import compare_region
 
 PERIODS = {"previous_term", "cumulative"}
@@ -19,6 +20,8 @@ COUNTS = {"credits": 500, "aid_bracket": 10, "age": 120, "residency_months": 144
 TEXT_KINDS = {
     "enrollment",
     "education_level",
+    "training",
+    "nomination",
     "major",
     "institution",
     "institution_name",
@@ -397,7 +400,7 @@ def _numeric_condition(node, financial) -> bool | None:
     return _comparison(actual, expected, op)
 
 
-def check_condition(node, profile) -> str:
+def _legacy_condition(node, profile) -> str:
     kind, expected = node["kind"], node["value"]
     financial = profile.get("financial_context", {})
     extra = profile.get("eligibility_context", {})
@@ -488,6 +491,32 @@ def check_condition(node, profile) -> str:
             )
         )
     return "unknown" if matched is None else "met" if matched else "unmet"
+
+
+def _record_verdict(node, profile):
+    if node["kind"] == "nomination" or (
+        node["kind"] == "reference" and "_scoped_requirement_results" in profile
+    ):
+        status = profile.get("_scoped_requirement_results", {}).get(
+            (node["kind"], node["value"]), "unknown"
+        )
+        return status, False
+    prior = "unknown" if node["kind"] == "training" else _legacy_condition(node, profile)
+    observed = (
+        qualification_condition(node, profile) if profile.get("qualification_records") else None
+    )
+    conflict = observed == "conflicting" or {prior, observed} == {"met", "unmet"}
+    if conflict:
+        return "unknown", True
+    return observed if observed is not None else prior, False
+
+
+def check_condition(node, profile) -> str:
+    return _record_verdict(node, profile)[0]
+
+
+def condition_conflicts(node, profile) -> bool:
+    return _record_verdict(node, profile)[1]
 
 
 def evaluate_rule(rule, profile) -> tuple[str, list[dict]]:

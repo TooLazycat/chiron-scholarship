@@ -14,6 +14,7 @@ from .credentials import new_token_file
 from .eligibility import private_financial_profile
 from .eligibility_context import SENSITIVE_FIELDS, private_eligibility_context
 from .infrastructure import KINDS, Database, installed_schema_version
+from .qualifications import qualification_fields, record_views, reference_day
 
 PROFILE_TEXT = {
     "institution",
@@ -428,6 +429,105 @@ class CareerMemory:
             )
             return self._eligibility_summary(self._eligibility_row(connection, owner))
 
+    def _qualification_records(self, connection, owner, *, as_of=None, include_sensitive=False):
+        from .master_portfolio import MasterPortfolio
+
+        rows = connection.execute(
+            "SELECT id,version,fields,updated_at FROM qualification_records q WHERE user_id=? "
+            "AND version=(SELECT MAX(version) FROM qualification_records "
+            "WHERE user_id=q.user_id AND id=q.id) ORDER BY id",
+            (owner,),
+        )
+        rows = rows.fetchall()
+        facts = {}
+        if any("evidence_fact" in json.loads(row["fields"]) for row in rows):
+            inventory = MasterPortfolio(self).inventory_for_owner(connection, owner)
+            facts = {f["id"]: f["version"] for f in inventory["facts"] if f.get("usable")}
+        records = record_views(rows, as_of=as_of, portfolio_facts=facts)
+        return [
+            r
+            for r in records
+            if include_sensitive is True
+            or not (r["kind"] == "declaration" and r["name"] in SENSITIVE_FIELDS)
+        ]
+
+    def qualification_records(self, token, *, as_of=None):
+        from .qualification_access import principal
+
+        with self.db.transaction() as connection:
+            owner = principal(connection, token)
+            _, permission = self._local_principal(connection, token)
+            return {
+                "records": self._qualification_records(
+                    connection, owner, as_of=as_of, include_sensitive=permission == "owner"
+                )
+            }
+
+    def put_qualification_record(
+        self, token, key, data, *, expected_version, confirmed=False, consent_fields=()
+    ):
+        from .qualification_access import principal
+
+        identifier(key)
+        if confirmed is not True or type(expected_version) is not int or expected_version < 0:
+            raise ChironError("CONFIRMATION_REQUIRED", "기록 내용과 현재 버전을 확인하세요.")
+        with self.db.transaction(write=True) as connection:
+            owner = principal(connection, token, write=True)
+            fields = qualification_fields(data, consent_fields)
+            sensitive = fields["kind"] == "declaration" and fields["name"] in SENSITIVE_FIELDS
+            if sensitive or "evidence_fact" in fields:
+                principal(connection, token, write=True, sensitive=True)
+            current = connection.execute(
+                "SELECT id,version,updated_at,fields FROM qualification_records WHERE user_id=? AND id=? "
+                "ORDER BY version DESC LIMIT 1",
+                (owner, key),
+            ).fetchone()
+            version = current["version"] if current else 0
+            if current:
+                previous = json.loads(current["fields"])
+                if previous["kind"] == "declaration" and previous["name"] in SENSITIVE_FIELDS:
+                    principal(connection, token, write=True, sensitive=True)
+                if (previous["kind"], previous["name"]) != (fields["kind"], fields["name"]):
+                    raise ValueError("기록의 종류와 이름이 바뀌면 새 식별자를 사용하세요.")
+            _version_check(expected_version, version)
+            serialized = json_text(fields)
+
+            def result():
+                rows = self._qualification_records(connection, owner, include_sensitive=sensitive)
+                return next(r for r in rows if r["id"] == key)
+
+            if current and serialized == current["fields"]:
+                return result()
+            updated = now()
+            if sensitive and fields["status"] in ("withdrawn", "unknown"):
+                # Withdrawal retains audit revisions but removes previously consented payloads.
+                connection.execute(
+                    "UPDATE qualification_records SET fields=? WHERE user_id=? AND id=?",
+                    (
+                        json_text(
+                            {
+                                "kind": fields["kind"],
+                                "name": fields["name"],
+                                "details": {},
+                                "status": "withdrawn",
+                                "lifecycle": "periodic",
+                            }
+                        ),
+                        owner,
+                        key,
+                    ),
+                )
+            connection.execute(
+                "INSERT INTO qualification_records VALUES(?,?,?,?,?)",
+                (owner, key, version + 1, updated, serialized),
+            )
+            saved = result()
+            if saved.get("evidence_current") is False:
+                raise ChironError(
+                    "REVIEW_REQUIRED", "현재 소유자가 확인한 포트폴리오 근거가 필요합니다."
+                )
+            return saved
+
     def decision_profile(self, connection, token, *, include_sensitive=False):
         """Internal comparison only. Never put this dictionary in connector or export output."""
         owner = self._actor(connection, token)
@@ -442,7 +542,9 @@ class CareerMemory:
             )
         return _fields(self._current_profile(connection, owner))
 
-    def _owner_decision_profile(self, connection, owner, *, include_sensitive):
+    def _owner_decision_profile(
+        self, connection, owner, *, include_sensitive, include_qualifications=True, as_of=None
+    ):
         profile = _fields(self._current_profile(connection, owner))
         row = self._eligibility_row(connection, owner)
         if row:
@@ -453,6 +555,14 @@ class CareerMemory:
                 }
             profile["eligibility_context"] = values
             profile["eligibility_context_version"] = row["version"]
+        if include_qualifications:
+            records = self._qualification_records(
+                connection, owner, as_of=as_of, include_sensitive=include_sensitive
+            )
+            if records:
+                profile["qualification_records"] = records
+                profile["qualification_versions"] = {r["id"]: r["version"] for r in records}
+                profile["qualification_as_of"] = reference_day(as_of)
         return profile
 
     def decision_profile_for(self, token, *, include_sensitive=False):
@@ -859,6 +969,11 @@ class CareerMemory:
                 (actor,),
             ):
                 result["applications"].append(self._application(connection, actor, row[0]))
+            from .requirement_tracking import history_for_owner
+
+            progress = history_for_owner(connection, actor)
+            if progress:
+                result["requirement_progress_versions"] = progress
             return result
 
     @staticmethod

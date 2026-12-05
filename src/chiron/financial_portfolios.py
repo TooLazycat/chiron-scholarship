@@ -322,6 +322,63 @@ def _living_award_maxima(members, rows, history):
     return timeline
 
 
+def qualification_award_review(profile, assessment):
+    """Summarize only stored records in the notice's explicit program/purpose and term."""
+    records = [r for r in profile.get("qualification_records", []) if r["kind"] == "scholarship"]
+    review = []
+    for check in assessment.get("checks", []):
+        kind, term = check["kind"], check.get("term")
+        if kind not in {"prior_award", "prior_award_type"} or not term:
+            continue
+        target = check["value"].strip().casefold()
+        matches = [
+            r
+            for r in records
+            if r["details"].get("term") == term
+            and r["status"] != "withdrawn"
+            and (
+                r["name"].strip().casefold() == target
+                if kind == "prior_award"
+                else r["details"].get("category") == target
+            )
+        ]
+        if not matches:
+            continue
+        confirmed = [r["details"] for r in matches if r["effective_status"] == "confirmed"]
+        receipts = [r for r in confirmed if r["award_status"] == "received"]
+        review.append(
+            {
+                "condition_path": check["path"],
+                "term": term,
+                "scope": kind,
+                "receipt_recorded": bool(receipts),
+                "selection_recorded": any(r["award_status"] == "selected" for r in confirmed),
+                "receipt_amount_recorded": any(r.get("amount") is not None for r in receipts),
+                "restrictions_to_review": any(r.get("restrictions") for r in receipts),
+                "record_conflict": any(r["effective_status"] == "conflicting" for r in matches),
+            }
+        )
+    return review
+
+
+def _award_history_for_comparison(profile):
+    # A previously empty inventory cannot override a later receipt or contradictory evidence.
+    # An open-ended personal list never establishes that the user has no awards.
+    history = profile.get("financial_context", {}).get("prior_awards")
+    if history == [] and any(
+        r["kind"] == "scholarship"
+        and r["status"] != "withdrawn"
+        and (
+            r["effective_status"] in {"conflicting", "unknown", "expired"}
+            or r["effective_status"] == "confirmed"
+            and r["details"]["award_status"] in {"received", "cancelled", "withdrawn"}
+        )
+        for r in profile.get("qualification_records", [])
+    ):
+        return None
+    return history
+
+
 def compare_portfolios(members, requested, profile):
     if members.keys() != requested:
         raise ValueError(
@@ -332,7 +389,7 @@ def compare_portfolios(members, requested, profile):
         raise ValueError(
             "Choose classified scholarships, grants, student work or internships for a portfolio"
         )
-    history = profile.get("financial_context", {}).get("prior_awards")
+    history = _award_history_for_comparison(profile)
     rows = []
     ordered = sorted(members.values(), key=lambda item: item["id"])
     for size in range(2, len(ordered) + 1):

@@ -20,6 +20,8 @@ from .job_application import analyze_job, analyze_opportunity, eligibility_for_j
 from .job_intake import resolve_notice_input
 from .local_memory import _read_regular, _write_new
 from .master_portfolio import MasterPortfolio
+from .qualification_access import principal
+from .qualification_service import readiness_in_transaction
 from .scheduler import schedule
 
 STATES = (
@@ -94,6 +96,27 @@ def _certificate_evidence(inventory):
     return [f for f in inventory["facts"] if f.get("usable") and f["field"] == "certifications"]
 
 
+def _packet_decision(data, readiness):
+    legacy = data.get("eligibility", {}).get("status")
+    if not readiness:
+        return legacy
+    if readiness["status"] != "ELIGIBLE":
+        return "INELIGIBLE" if readiness["status"] == "INELIGIBLE" else "NEEDS_VERIFICATION"
+    # An official notice assessment cannot clear additional local form or intake gaps.
+    job = data.get("job", {})
+    extra = job.get("input_requirements", {})
+    if (
+        legacy == "NEEDS_VERIFICATION"
+        and not job.get("review")
+        and not data.get("notice_capture", {}).get("review")
+        and not extra.get("required")
+        and not extra.get("excluded")
+        and data.get("eligibility", {}).get("opportunity_decision") == "NEEDS_VERIFICATION"
+    ):
+        return "ELIGIBLE"
+    return legacy
+
+
 class ApplicationCopilot:
     def __init__(self, chiron, token):
         self.chiron = chiron
@@ -112,11 +135,20 @@ class ApplicationCopilot:
         ).fetchone()
         if row is None:
             raise ChironError("NOT_FOUND", "Application workspace not found")
-        return json.loads(row["fields"]) | {
+        data = json.loads(row["fields"]) | {
             "id": row["id"],
             "version": row["version"],
             "state": row["state"],
         }
+
+        if "readiness_basis" in data:
+            try:
+                principal(conn, self.token)
+            except ChironError as exc:
+                if exc.code != "ACCESS_DENIED":
+                    raise
+                data["qualification_access_required"] = True
+        return data
 
     def _item(self, data):
         return (
@@ -220,15 +252,40 @@ class ApplicationCopilot:
 
     @staticmethod
     def _editable(data, expected):
+        if data.get("qualification_access_required"):
+            raise ChironError(
+                "ACCESS_DENIED", "이 지원서의 자격 검토를 이어가려면 자격 조회 권한이 필요합니다."
+            )
         _need(data["state"] != "SUBMITTED_CONFIRMED", "Submitted record is closed")
         if expected is not None and data["version"] != expected:
             raise ChironError("VERSION_CONFLICT", "The application has changed; read it again")
 
+    def _readiness(self, conn, owner, data):
+        if not data.get("opportunity_id") or "job" not in data:
+            return None
+        try:
+            principal(conn, self.token)
+        except ChironError as exc:
+            if exc.code != "ACCESS_DENIED":
+                raise
+            return None
+        item = self._item(data)
+        return readiness_in_transaction(self.memory, conn, owner, item, application_id=data["id"])
+
     def _current(self, conn, owner, data, inv):
-        issues = []
+        issues = (
+            ["qualification_access_required"] if data.get("qualification_access_required") else []
+        )
+        readiness = self._readiness(conn, owner, data)
+        if (
+            readiness is not None
+            and "readiness_basis" in data
+            and digest(json_text(readiness)) != data["readiness_basis"]
+        ):
+            issues.append("qualification_changed")
         if (
             data["state"] in {"DOCUMENTS_VERIFIED", "FORM_FILLED", "READY_FOR_USER_SUBMISSION"}
-            and data.get("eligibility", {}).get("status") != "ELIGIBLE"
+            and _packet_decision(data, readiness) != "ELIGIBLE"
         ):
             issues.append("eligibility_requires_review")
         if _snapshot(self._item(data)) != data["notice_revision"]:
@@ -313,6 +370,7 @@ class ApplicationCopilot:
             return data | {
                 "recorded_state": data["state"],
                 "history": history,
+                "readiness": self._readiness(conn, owner, data),
                 "stale_reasons": issues,
                 "state": "VERIFICATION_REQUIRED"
                 if issues and data["state"] != "SUBMITTED_CONFIRMED"
@@ -354,7 +412,9 @@ class ApplicationCopilot:
             capture_issues = data.get("notice_capture", {}).get("review", [])
             job["review"] = sorted(set(job["review"]).union(capture_issues))
             credentials = _certificate_evidence(self.portfolio.inventory_for_owner(conn, owner))
-            profile_data = self.memory._owner_decision_profile(conn, owner, include_sensitive=True)
+            profile_data = self.memory._owner_decision_profile(
+                conn, owner, include_sensitive=True, include_qualifications=False
+            )
             certificates = list(profile_data.get("certifications", []))
             for fact in credentials:
                 values = (
@@ -376,6 +436,9 @@ class ApplicationCopilot:
                 eligibility=verdict,
             )
             if item:
+                readiness = self._readiness(conn, owner, data)
+                if readiness is not None:
+                    data["readiness_basis"] = digest(json_text(readiness))
                 data["schedule"] = schedule(item, self.memory._application(conn, owner, item["id"]))
             return self._save(conn, owner, data, "REQUIREMENTS_ANALYZED")
 
@@ -548,7 +611,7 @@ class ApplicationCopilot:
             if not job["company"] or not job["role"]:
                 issues.append("missing_company_or_role")
             issues.extend(job["review"])
-            decision = data["eligibility"]["status"]
+            decision = _packet_decision(data, self._readiness(conn, owner, data))
             if decision == "NEEDS_VERIFICATION" and eligibility_note:
                 data["eligibility_review"] = {
                     "owner_note": cleaned(eligibility_note, 1500),
@@ -724,6 +787,15 @@ class ApplicationCopilot:
             issues = self._current(
                 conn, owner, data, self.portfolio.inventory_for_owner(conn, owner)
             )
+            readiness = self._readiness(conn, owner, data)
+            if readiness and any(
+                row["stage"] == "application"
+                and row["mandatory"] is True
+                and row["status"] != "met"
+                and row["trackable"]
+                for row in readiness["requirements"]
+            ):
+                issues.append("application_requirement_pending")
             if not data["synthetic"] and not data.get("live_form_review"):
                 issues.append("live_form_not_verified")
             data["issues"] = issues

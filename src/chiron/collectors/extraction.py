@@ -237,6 +237,7 @@ ROLES = [
     ("compensation", r"(?:급여|월급|활동비|상금)"),
     ("headcount", r"(?:모집|선발|채용)\s*(?:인원|인수)"),
     ("fee", r"(?:참가비|응시료)"),
+    ("post_selection_obligations", r"(?:선발|선정)\s*후\s*(?:필수\s*활동|의무(?:\s*사항)?)"),
     ("selection", r"(?:전형|선발)\s*(?:절차|방법)"),
     (
         "question",
@@ -1162,6 +1163,7 @@ def _labelled(lines):
             "excluded_conditions",
             "exception_conditions",
             "preferred_conditions",
+            "post_selection_obligations",
             "documents",
         }
         while (
@@ -1274,6 +1276,8 @@ def _claims(record, lines, *, url, owned, content_hash, method, reference, label
                 "repayment_conditions",
                 "compensation",
                 "documents",
+                "post_selection_obligations",
+                "selection",
                 "headcount",
                 "fee",
                 "application_url",
@@ -1559,6 +1563,7 @@ def _apply(record, claims):
             "excluded_conditions",
             "exception_conditions",
             "documents",
+            "post_selection_obligations",
             "application_schedule",
         }:
             values = list(dict.fromkeys(item.value for item in choices))
