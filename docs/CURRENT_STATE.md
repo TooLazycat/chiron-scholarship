@@ -1,5 +1,7 @@
 # CHIRON 현재 상태와 착수 조사
 
+v0.4.1 후보의 개발 소스는 자격 충족 여부와 공식 접수 기간을 각각 확인한다. 같은 실제 공고 10건에서 판정, 조건 추출과 마감 증거를 다시 비교했다. 공개 알파 설치 대상은 v0.4.0이다. [제품 비교와 한계](../verification/readiness-041/README.md)
+
 Be My Agent용 v0.4.0 이식 후보가 공개 wheel에서 합성 QA와 고객지원용 지원 서류를 준비한다. 빌더 보안 검수와 운영 상태의 증거는 별도 기록한다. [빌더 이식 검증](../deploy/be-my-agent/v040-integration.md)
 
 <!-- chiron:verified-state:start -->

@@ -29,5 +29,14 @@
     "readiness": "verification/persistent-eligibility/readiness.json",
     "synthetic": "benchmarks/qualification_readiness/candidate.json",
     "migration": "benchmarks/qualification_readiness/migration.json"
+  },
+  "qualification_readiness_validation": {
+    "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+    "report": "verification/readiness-041/README.md",
+    "baseline": "verification/readiness-041/development/before.json",
+    "candidate": "verification/readiness-041/development/after.json",
+    "model": "verification/readiness-041/hybrid/result.json",
+    "local_stdio": "verification/readiness-041/natural/scores.json",
+    "migration": "verification/readiness-041/compatibility/migration.json"
   }
 }

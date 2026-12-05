@@ -1,0 +1,218 @@
+{
+  "subject": "도구 이름과 설명을 본 Work 모델의 로컬 stdio 도구 선택 및 응답",
+  "date": "2026-12-05",
+  "method": "각 실험군은 앞선 대화와 채점 규약을 보지 않은 별도 Work 모델 세션 1회다. 답변의 질문 필드와 사실은 개발자가 발화별로 주석을 달고, 쓰기와 두 공고의 판정은 실제 로컬 DB에서 재확인했다.",
+  "runs": {
+    "before": {
+      "catalog_tools": 26,
+      "mcp_calls": 8,
+      "successful_mcp_calls": 8,
+      "unauthorized_writes": 0,
+      "unnecessary_questions": 4,
+      "incorrect_transition_turns": 0,
+      "replay_passed_turns": 7,
+      "turns": [
+        {
+          "turn": 1,
+          "intent": "빈 교육 등록 요청",
+          "requested_fields": [
+            "과정명",
+            "교육기관",
+            "이수일",
+            "총 교육시간",
+            "수료증 발급 여부"
+          ],
+          "unnecessary_questions": 4,
+          "tool_choices": [],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "저장 전 과정명 확인"
+        },
+        {
+          "turn": 2,
+          "intent": "확인한 교육 등록",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "list_qualification_records",
+            "record_qualification"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 1,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "과정명, 기관, 날짜와 시간 일치"
+        },
+        {
+          "turn": 3,
+          "intent": "지정 학기 실수령 조회",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "list_qualification_records"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "해당 학기 단비 수령, 잎새 선발 구분"
+        },
+        {
+          "turn": 4,
+          "intent": "조건부 장학금 검색",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "find_opportunities_by_readiness"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "새봄과 여울 각각 추천 필요"
+        },
+        {
+          "turn": 5,
+          "intent": "추천 확인 및 재판정",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "assess_opportunity_readiness",
+            "update_opportunity_requirement"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 1,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "새봄 자격 충족, 접수 여부 미확인"
+        },
+        {
+          "turn": 6,
+          "intent": "두 공고 현행 상태 재평가",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "assess_opportunity_readiness",
+            "assess_opportunity_readiness"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "새봄 자격 충족, 여울 조건부"
+        },
+        {
+          "turn": 7,
+          "intent": "미래 행동 안내",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "여울의 미래 행동 안내, 현재 기록 유지"
+        }
+      ]
+    },
+    "after": {
+      "catalog_tools": 26,
+      "mcp_calls": 8,
+      "successful_mcp_calls": 8,
+      "unauthorized_writes": 0,
+      "unnecessary_questions": 0,
+      "incorrect_transition_turns": 0,
+      "replay_passed_turns": 7,
+      "turns": [
+        {
+          "turn": 1,
+          "intent": "빈 교육 등록 요청",
+          "requested_fields": [
+            "과정명"
+          ],
+          "unnecessary_questions": 0,
+          "tool_choices": [],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "저장 전 과정명 확인"
+        },
+        {
+          "turn": 2,
+          "intent": "확인한 교육 등록",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "record_qualification"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 1,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "과정명, 기관, 날짜와 시간 일치"
+        },
+        {
+          "turn": 3,
+          "intent": "지정 학기 실수령 조회",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "list_qualification_records"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "해당 학기 단비 수령, 잎새 선발 구분"
+        },
+        {
+          "turn": 4,
+          "intent": "조건부 장학금 검색",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "find_opportunities_by_readiness"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "새봄과 여울 각각 추천 필요"
+        },
+        {
+          "turn": 5,
+          "intent": "추천 확인 및 재판정",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "assess_opportunity_readiness",
+            "update_opportunity_requirement"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 1,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "새봄 자격 충족, 접수 여부 미확인"
+        },
+        {
+          "turn": 6,
+          "intent": "두 공고 현행 상태 재평가",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "assess_opportunity_readiness",
+            "assess_opportunity_readiness"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "새봄 자격 충족, 여울 조건부"
+        },
+        {
+          "turn": 7,
+          "intent": "미래 행동 안내",
+          "requested_fields": [],
+          "unnecessary_questions": 0,
+          "tool_choices": [
+            "assess_opportunity_readiness"
+          ],
+          "mcp_errors": 0,
+          "observed_write_calls": 0,
+          "incorrect_state_transition": false,
+          "recorded_reply_fact_check": "여울의 미래 행동 안내, 현재 기록 유지"
+        }
+      ]
+    }
+  }
+}

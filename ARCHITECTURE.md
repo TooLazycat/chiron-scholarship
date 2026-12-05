@@ -1,5 +1,7 @@
 # PROJECT CHIRON 아키텍처
 
+준비 상태별 추천은 M08의 자격 판정과 M12의 공식 접수 기간을 따로 계산한다. 사용자가 지금 접수할 기회를 요청하면 기간을 확인한 뒤 그룹별 개수 제한과 순위를 적용한다. 개별 공고 조회도 같은 접수 기준을 사용한다. [추천 구현](src/chiron/readiness_recommendations.py), [공고별 출력 계약](docs/modules/opportunity-readiness.schema.json)
+
 공식 상세 URL에서 읽은 채용 조건은 로컬 검토 화면에 공고 출처와 함께 표시한다. 준비한 파일과 실제 첨부 요건을 각각 확인할 수 있다. 지원서 윤문에는 승인된 클라이언트의 설치 목록과 해당 문서에 허용한 구절을 사용한다. [로컬 검토 경로](src/chiron/application_workflow.py), [편집 권한](docs/ADAPTIVE-WRITING.md)
 
 개인 stdio 클라이언트의 서류 준비 요청은 CLI와 같은 워크플로를 거친다. 현재 자격 정보는 로컬에서 비교하고, 포트폴리오 인용을 모델에 전달할 때는 별도의 윤문 권한을 검사한다. [클라이언트 권한](docs/LOCAL-MEMORY.md#지원-준비-권한), [워크플로 구현](src/chiron/application_workflow.py)

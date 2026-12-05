@@ -1,5 +1,9 @@
 # 남은 검증과 한계
 
+## v0.4.1 후보에서 남은 근거
+
+동결 공고 10건 중 2건은 학생이 서류를 낼 월일과 시각만 남고 접수 연도를 확인할 게시일이 빠졌다. 인천대와 충남대의 공식 게시판에서 따로 찾은 게시일은 동결 점수에서 제외했다. 실제 공고의 조건부 정밀도와 재현율은 정답 담당자와 규약을 확정한 뒤 측정한다. [두 게시판 대조](verification/readiness-041/official-boards.md), [평가 규약 초안](verification/readiness-041/development/contract.md)
+
 공식 채용 상세가 로봇 정책 또는 접근 환경에서 열리지 않으면 사용자가 확인한 공고문을 입력할 수 있다. 첨부 누락, 경력 기간, 예외 또는 지원동기 근거가 비어 있으면 지원자가 보완해야 한다. 일반 LLM과의 사용자 시간 및 수정량 비교에는 실제 참여가 필요하다. [실제 자료 사용과 측정](docs/OWNER-APPLICATION-PILOT.md)
 
 자동 윤문 검증은 원문과 의미가 같음을 확인할 수 있는 제한된 표현을 다룬다. 작업자의 기술 경험과 팀의 성과 경계를 다시 쓴 문장은 사람이 확인해야 한다. DOCX는 편집기에서 지정한 한글 글꼴을 찾을 수 있어야 하고, 회사가 제공한 양식에 이미지를 배치하는 작업은 검증 범위에 들지 않았다. 실제 공고 중 예외나 정정 내용이 남아 있으면 판정을 유보한다. [윤문 판정](docs/ADAPTIVE-WRITING.md), [지원 서류 렌더링 검증](verification/copilot-040/layout/README.md), [공고별 범위](verification/copilot-040/real-eligibility/necessary-study/README.md)

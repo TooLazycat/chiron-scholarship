@@ -1,0 +1,265 @@
+{
+  "protocol": "chiron.readiness-hybrid/1",
+  "request_sha256": "785bb1b71d671b464f0bd5b6851d56aa7f0a0c33d431a7d11858c286f3d66eab",
+  "prompt_sha256": "fa082429e1427a6bb8c9892b8962857a5b585644dc08423c20f725d4fef1d496",
+  "raw_response_sha256": "e8a65046ab8f07e67f8a3e52d74a32deed6d120cd0fbacef3acd73abeacde9b2",
+  "engine_source_sha256": "fbadf4e76b312af1bb2895ca605811cd8d8e18ec7b1a52710415b4cd05d0ef9d",
+  "input_notices": 10,
+  "issued_notices": 5,
+  "issued_segments": 7,
+  "work_model_batches_recorded": 1,
+  "calls_during_replay": 0,
+  "tokens": null,
+  "cost_usd": null,
+  "outcome": "scored_first_response",
+  "schema_valid": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+  },
+  "runtime_valid": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+  },
+  "corroborated": {
+    "numerator": 0,
+    "denominator": 5,
+    "rate": 0.0
+  },
+  "reviews": {
+    "dev-ssu-hana-recommend-2026-2": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "12e96316cc280fc47b0c1ff6",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        },
+        {
+          "segment_id": "7b2f53fda8e1031671c8e870",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "NO_INTERPRETATION"
+        },
+        {
+          "segment_id": "bc18bcb744b5f3c8907dea63",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "NO_INTERPRETATION"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "TERM_UNSPECIFIED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "PARTIAL",
+        "source_completeness_after": "PARTIAL",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "6b1602f60c134ad23dae489d",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "EXCEPTION_UNRESOLVED",
+        "source_completeness_after": "EXCEPTION_UNRESOLVED",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "1055f5793f1e783cb50412dc",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "NO_INTERPRETATION"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "PROGRAM_SCOPE_UNCLEAR",
+          "PROGRAM_SPECIFIC",
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "TERM_UNSPECIFIED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "SCOPE_UNCLEAR",
+        "source_completeness_after": "SCOPE_UNCLEAR",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-inu-insong-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "4f0c511080a4677a20b6caa9",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "EXCEPTION_UNRESOLVED",
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "EXCEPTION_UNRESOLVED",
+        "source_completeness_after": "EXCEPTION_UNRESOLVED",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    },
+    "dev-cnu-geo-insong-2026": {
+      "received_exact_wrapper": true,
+      "schema_valid": true,
+      "invalid_json_paths": [],
+      "runtime_valid": true,
+      "status": "NEEDS_VERIFICATION",
+      "claims": [
+        {
+          "segment_id": "a18ccec3acde780323bdffaf",
+          "status": "NEEDS_VERIFICATION",
+          "reason": "MEANING_NOT_INDEPENDENTLY_ESTABLISHED"
+        }
+      ],
+      "decision_trace": {
+        "action": "READ_ONLY_REVIEW",
+        "requested": true,
+        "route": "SEMANTIC_REVIEW_REQUIRED",
+        "cited_node_count": 0,
+        "reasons": [
+          "REQUIRED_RULE_UNAVAILABLE",
+          "RULE_UNPARSED",
+          "UNPARSED_CLAUSE"
+        ],
+        "previous_rule_status": "PARTIAL",
+        "previous_rule_present": true,
+        "corroborated_rule": null,
+        "source_completeness_before": "PARTIAL",
+        "source_completeness_after": "PARTIAL",
+        "official_evidence_changed": false,
+        "review": "NEEDS_VERIFICATION"
+      }
+    }
+  },
+  "decision_score": {
+    "notice_count": 10,
+    "decision_accuracy": {
+      "numerator": 44,
+      "denominator": 70,
+      "ratio": 0.6286
+    },
+    "condition_omission_rate": {
+      "numerator": 36,
+      "denominator": 67,
+      "ratio": 0.5373
+    },
+    "rule_not_returned_rate": {
+      "numerator": 0,
+      "denominator": 10,
+      "ratio": 0.0
+    },
+    "false_eligible_rate": {
+      "numerator": 0,
+      "denominator": 70,
+      "ratio": 0.0
+    },
+    "false_eligible_strict": {
+      "numerator": 0,
+      "denominator": 31,
+      "ratio": 0.0
+    },
+    "eligible_missed_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "ratio": null
+    },
+    "scope": "captured_body_replay",
+    "partition": "development"
+  },
+  "rules_vs_hybrid": {
+    "unchanged_decisions": 70,
+    "total_decisions": 70,
+    "unchanged_evidence_maps": 10,
+    "notices": 10
+  },
+  "judgement_changes": {
+    "improved": 0,
+    "regressed": 0,
+    "unchanged_decisions": 70,
+    "changes": []
+  },
+  "strict_typed_leaf_recall": {
+    "numerator": 27,
+    "denominator": 37,
+    "rate": 0.7297
+  },
+  "eligible_missed": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+  }
+}

@@ -21,10 +21,12 @@ chiron-core --data-dir "$data" local-qualification-access codex write
 | “직무교육 이수 내역을 등록해 줘.” | `record_qualification` | 과정명을 확인합니다. 알고 있는 교육기관, 이수일, 시간과 수료증을 함께 기록할 수 있습니다. |
 | “지난 학기 받은 장학금을 기록해 줘.” | `record_qualification` | 장학금명, 정확한 학기와 실제 수령 여부를 확인합니다. 금액, 유형과 제한은 확인한 내용만 더합니다. |
 | “전에 입력한 장학 이력을 보여 줘.” | `list_qualification_records` | 같은 기록을 고칠 때는 조회한 ID와 버전을 사용합니다. |
-| “지금 지원할 수 있는 장학금을 찾아 줘.” | `find_opportunities_by_readiness` | `category=scholarship`, `group=ELIGIBLE`로 조회하고 공식 접수 상태와 마감을 함께 봅니다. |
+| “지금 지원할 수 있는 장학금을 찾아 줘.” | `find_opportunities_by_readiness` | `category=scholarship`, `group=ELIGIBLE`, `published_window_only=true`로 조회합니다. 공식 접수 기간 안에 있고 내 필수 자격을 확인한 공고만 나옵니다. |
 | “조건부로 지원 가능한 공고를 보여 줘.” | `find_opportunities_by_readiness` | `group=CONDITIONAL`을 사용합니다. 원문이나 개인정보가 부족한 기회는 그룹 필터를 빼면 함께 볼 수 있습니다. |
 | “이 장학금을 신청하려면 무엇을 더 준비해야 해?” | `assess_opportunity_readiness` | 공식 인용과 위치, 조건별 상태, 다음 행동을 확인합니다. 제출 서류와 선발 후 의무는 단계별로 표시됩니다. |
 | “학과 추천을 받았어. 자격을 다시 확인해 줘.” | `update_opportunity_requirement` | 어느 모집 차수인지 확인하고 최신 판본의 항목 ID를 지정합니다. 사용자가 상태를 확인하면 기록을 저장하고 그 공고를 다시 판정합니다. |
+
+검색 결과의 `application_window`는 조회 시각 기준의 접수 상태입니다. 시작일만 적힌 첫날, 종료일만 적힌 마지막 날, 선착순 잔여 인원을 모르는 경우에는 현재 접수 가능으로 표시하지 않습니다. 접수 기간 필터를 끄면 미확인 기회와 접수 예정 공고도 준비 상태별로 볼 수 있습니다. `window_counts`에는 분류와 검색어에 맞은 공고 전체의 접수 상태별 건수가 나옵니다. [접수 상태 회귀 시험](../tests/test_readiness_application_windows.py)
 
 두 장학금이나 근로 기회의 신청 및 수혜 조합을 함께 보려면 `find_opportunities_by_readiness`에 `compare_funding_ids`로 공고 ID 2~5개를 지정하세요. 받은 사실을 새로 기록하면 기존의 미수혜 신고와 조합 조건을 다시 대조합니다. 특정 사업의 금액과 수령 기록은 다른 사업의 지급 확정 근거로 사용할 수 없습니다.
 

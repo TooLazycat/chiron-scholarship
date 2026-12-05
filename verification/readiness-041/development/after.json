@@ -1,0 +1,64 @@
+{
+  "schema": "chiron.qualification-dev-replay/1",
+  "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "predictor_settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef",
+  "registration_sha256": "a1b132f9c18a49f852af5223e5842a55b4cb8024b4ccad625620351f3fb67e30",
+  "case_records_sha256": "1b01ebd70419b3de7a7ad685264d14d420d17f25ee840dc158216ddf6ff7f193",
+  "product_source_sha256": "fbadf4e76b312af1bb2895ca605811cd8d8e18ec7b1a52710415b4cd05d0ef9d",
+  "full_report_sha256": "578b6e1a93e05c056ab6a3d4f404672915f7152e55ddc1539f9e1f152f0a6c42",
+  "accuracy": {
+    "numerator": 44,
+    "denominator": 70,
+    "rate": 0.6286
+  },
+  "abstained": {
+    "numerator": 65,
+    "denominator": 70,
+    "rate": 0.9286
+  },
+  "false_eligible_among_noneligible": {
+    "numerator": 0,
+    "denominator": 70,
+    "rate": 0.0
+  },
+  "false_ineligible_among_nonineligible": {
+    "numerator": 0,
+    "denominator": 39,
+    "rate": 0.0
+  },
+  "eligible_recall": null,
+  "gold_eligible_count": 0,
+  "ineligible_recall": {
+    "numerator": 5,
+    "denominator": 31,
+    "rate": 0.1613
+  },
+  "rule_returned": {
+    "numerator": 10,
+    "denominator": 10,
+    "rate": 1.0
+  },
+  "strict_typed_leaf_recall": {
+    "numerator": 27,
+    "denominator": 37,
+    "rate": 0.7297
+  },
+  "strict_leaf_recall_including_unparsed": {
+    "numerator": 31,
+    "denominator": 67,
+    "rate": 0.4627
+  },
+  "synthetic_prior_contrasts": {
+    "numerator": 30,
+    "denominator": 30,
+    "rate": 1.0
+  },
+  "historical_model_replay": {
+    "outcome": "tasks_changed_no_replay",
+    "new_calls": 0,
+    "request_sha256": "785bb1b71d671b464f0bd5b6851d56aa7f0a0c33d431a7d11858c286f3d66eab",
+    "response_sha256": "5e6661736ab59a5cc204d2d481cd309d2dd8e4ff052d5e317b67dcf3c4392cf1",
+    "schema_valid": null,
+    "corroborated": null
+  }
+}

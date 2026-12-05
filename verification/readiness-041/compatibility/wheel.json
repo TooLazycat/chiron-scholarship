@@ -1,0 +1,13 @@
+{
+  "product": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "wheel": "project_chiron-0.4.0-py3-none-any.whl",
+  "sha256": "41170ff825e9da0e150e6debc0e93d99a73dbb048299a4a7e96a9cbd347eb794",
+  "source_date_epoch": "1796443200",
+  "python": "3.14.7",
+  "offline_build": true,
+  "fresh_environment_offline_install": true,
+  "isolated_site_packages_import": true,
+  "qualification_write_read": true,
+  "published_window_filter_read": true,
+  "published": false
+}
