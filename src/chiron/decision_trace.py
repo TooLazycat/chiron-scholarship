@@ -5,6 +5,7 @@ from .hybrid_extraction import supplement_policy
 
 SOURCE_ACTIONS = {
     "SOURCE_INCOMPLETE": "공식 공고의 자격 항목 전체와 적용되는 제외 조건을 확인하세요.",
+    "REJECTION_PROOF_INCOMPLETE": "공고 전체의 필수 조건과 예외 범위, 비교한 사실의 기준을 확인하세요.",
     "RULE_SCOPE_UNCONFIRMED": "추가 자격과 제외 조항이 구조화된 필수 조건에 모두 반영됐는지 확인하세요.",
     "DOCUMENT_CERTIFICATE_INVALID": "현재 공고의 원문과 자격 목록의 판본, 항목별 인용을 다시 대조하세요.",
     "LIST_STRUCTURE_UNRESOLVED": "자격 목록의 번호와 들여쓰기를 원문에서 대조하고 빠진 항목이 있는지 확인하세요.",
@@ -153,6 +154,9 @@ def explain_decision(opportunity, profile, verdict, coverage):
     fields = opportunity["evidence"]
     reasons = list(coverage["reasons"])
     reason_fields = dict(coverage.get("reason_fields", {}))
+    if verdict.get("rejection_review"):
+        reasons.append(verdict["rejection_review"])
+        reason_fields[verdict["rejection_review"]] = [verdict["rule_source_field"]]
     supporting = verdict["rule_source_field"]
     supporting = supporting if fields.get(supporting) else None
     references = []

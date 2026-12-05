@@ -16,6 +16,8 @@ from .notice_semantics import (
     review_application_dates,
     structured_evidence,
 )
+from .rejection_proof import POLICY as PROOF_POLICY
+from .rejection_proof import rejection_proof
 from .section_requirements import apply_section_verdict
 
 MATCH_FIELDS = ("eligibility", "required_conditions", "preferred_conditions", "organizer")
@@ -61,7 +63,7 @@ def deadline_state(opportunity: dict, clock: datetime | None = None) -> str:
     return _availability(opportunity["evidence"], clock or datetime.now(UTC))
 
 
-def _required(fields, profile, *, legacy=(), complete=False) -> dict:
+def _required(fields, profile, *, legacy=(), complete=False, rejection_policy="off") -> dict:
     relevant = (
         "eligibility",
         "required_conditions",
@@ -99,7 +101,7 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
     ):
         verdict = "needs_review"
     elif result == "unmet" and verified:
-        verdict = "ineligible"
+        verdict = "needs_review" if rejection_policy == PROOF_POLICY else "ineligible"
     elif (
         not complete
         or not verified
@@ -133,7 +135,9 @@ def _required(fields, profile, *, legacy=(), complete=False) -> dict:
     }
 
 
-def _decision(opportunity, profile, coverage):
+def _decision(opportunity, profile, coverage, *, rejection_policy="off", clock=None):
+    if rejection_policy not in {"off", PROOF_POLICY}:
+        raise ValueError("Unknown eligibility rejection policy")
     fields = opportunity["evidence"]
     complete = coverage["complete"]
     if opportunity.get("notice_analysis", {}).get("reviewed_at"):
@@ -148,7 +152,13 @@ def _decision(opportunity, profile, coverage):
         ):
             fields = fields | {"eligibility": reviewed}
             complete = False
-    verdict = _required(fields, profile, legacy=opportunity["requirements"], complete=complete)
+    verdict = _required(
+        fields,
+        profile,
+        legacy=opportunity["requirements"],
+        complete=complete,
+        rejection_policy=rejection_policy,
+    )
     scoped_exceptions = [
         track["label"]
         for track in opportunity.get("notice_analysis", {}).get("tracks", [])
@@ -189,12 +199,27 @@ def _decision(opportunity, profile, coverage):
     ):
         verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
     apply_section_verdict(opportunity, profile, coverage, verdict)
+    if rejection_policy == PROOF_POLICY and (
+        verdict["decision"] == "INELIGIBLE"
+        or (
+            verdict["confirmed_requirements"] == "unmet"
+            and verdict["decision"] == "NEEDS_VERIFICATION"
+        )
+    ):
+        proof = rejection_proof(opportunity, profile, coverage, verdict, clock=clock)
+        if proof is None:
+            verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
+            verdict["rejection_review"] = "REJECTION_PROOF_INCOMPLETE"
+        else:
+            verdict.update(status="ineligible", decision="INELIGIBLE", rejection_proof=proof)
     return verdict
 
 
-def eligibility(opportunity: dict, profile: dict) -> dict:
+def eligibility(opportunity: dict, profile: dict, *, rejection_policy="off", clock=None) -> dict:
     coverage = requirement_completeness(opportunity)
-    verdict = _decision(opportunity, profile, coverage)
+    verdict = _decision(
+        opportunity, profile, coverage, rejection_policy=rejection_policy, clock=clock
+    )
     explanation = explain_decision(opportunity, profile, verdict, coverage)
     analysis = opportunity.get("notice_analysis", {})
     review = analysis.get("supplement_review")
@@ -212,7 +237,13 @@ def eligibility(opportunity: dict, profile: dict) -> dict:
             "requirements_complete": review["requirements_complete_before"],
             "notice_analysis": {"tracks": analysis.get("tracks", [])},
         }
-        before = _decision(previous, profile, requirement_completeness(previous))
+        before = _decision(
+            previous,
+            profile,
+            requirement_completeness(previous),
+            rejection_policy=rejection_policy,
+            clock=clock,
+        )
         explanation["decision_trace"]["supplement_comparison"] = {
             "basis": "same_current_profile",
             "task_sha256": review["task_sha256"],

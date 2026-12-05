@@ -226,7 +226,7 @@ def _stage_requirements(opportunity, revision, tracking):
     return rows
 
 
-def assess_readiness(opportunity, profile, tracking=None, *, clock=None):
+def assess_readiness(opportunity, profile, tracking=None, *, clock=None, rejection_policy="off"):
     """현재 소유자와 공고에 한정된 진행 상태를 사용해 기존 M08 판정과 준비 상태를 돌려준다."""
     revision = source_revision(opportunity)
     tracking = tracking or {}
@@ -247,7 +247,7 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None):
         "_scoped_requirement_results": scoped,
         "qualification_as_of": clock.astimezone(KST).date().isoformat(),
     }
-    assessed = eligibility(opportunity, private)
+    assessed = eligibility(opportunity, private, rejection_policy=rejection_policy, clock=clock)
     base = assessed["decision"]
     status = base
     paths = {p: (node, mandatory) for p, node, mandatory in _leaves(assessed["rule"])}
@@ -366,7 +366,12 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None):
             if row["trackable"] and row["status"] == "unknown":
                 assumed[(row["kind"], paths[row["path"]][0]["value"])] = "met"
         if (
-            eligibility(opportunity, private | {"_scoped_requirement_results": assumed})["decision"]
+            eligibility(
+                opportunity,
+                private | {"_scoped_requirement_results": assumed},
+                rejection_policy=rejection_policy,
+                clock=clock,
+            )["decision"]
             == "ELIGIBLE"
         ):
             status = "CONDITIONAL"
@@ -457,6 +462,8 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None):
         "requirements": rows,
         "clarification": clarification,
     }
+    if "rejection_proof" in assessed:
+        result["rejection_proof"] = assessed["rejection_proof"]
     if (
         any(row["kind"] == "scholarship" for row in private.get("qualification_records", []))
         and funding_classification(opportunity)["status"] != "not_applicable"

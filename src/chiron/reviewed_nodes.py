@@ -78,8 +78,12 @@ def ordered(rule):
     return {"operator": rule["operator"], "conditions": sorted(children, key=json_text)}
 
 
+def list_item_text(quote):
+    return unicodedata.normalize("NFKC", _MARKER.sub("", quote, count=1)).strip().rstrip(".")
+
+
 def leaf_meaning(quote):
-    text = unicodedata.normalize("NFKC", _MARKER.sub("", quote, count=1)).strip().rstrip(".")
+    text = list_item_text(quote)
     status = _STATUS.fullmatch(text)
     if status:
         return {"kind": "enrollment", "value": _ENROLLMENT[status[1] or status[2]]}
