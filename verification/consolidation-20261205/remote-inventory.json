@@ -1,0 +1,724 @@
+{
+  "schema": "chiron.branch-inventory/2026-12-05",
+  "checked_at": "2026-12-05T20:15:52+0900",
+  "repository": "jhchoi0309/Project-CHIRON",
+  "baseline": "f9024f41f2d3757095b15e35915ecac9878c7112",
+  "comparison": "ahead와 behind는 기준 main에 대한 각 tip의 고유 커밋 수와 main에만 있는 수",
+  "branches": [
+    {
+      "name": "bemyagent-v033-build6",
+      "tip": "e6a48b227df16b93f5892abd42eb8cc33a271068",
+      "merge_base": "e6a48b227df16b93f5892abd42eb8cc33a271068",
+      "ahead": 0,
+      "behind": 72,
+      "disposition": "대회 보호"
+    },
+    {
+      "name": "bemyagent-v033-linux-check",
+      "tip": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "merge_base": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "ahead": 0,
+      "behind": 74,
+      "disposition": "대회 보호"
+    },
+    {
+      "name": "bemyagent-v033",
+      "tip": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "merge_base": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+      "ahead": 0,
+      "behind": 74,
+      "disposition": "대회 보호"
+    },
+    {
+      "name": "bemyagent-v040-candidate",
+      "tip": "1b3b231a60cdc230d47aac155d296153e819891f",
+      "merge_base": "1b3b231a60cdc230d47aac155d296153e819891f",
+      "ahead": 0,
+      "behind": 31,
+      "disposition": "대회 보호"
+    },
+    {
+      "name": "deploy/be-my-agent-v0.3.3",
+      "tip": "548d1d8714ce82f8a4a33366ee9398d7dd312b8c",
+      "merge_base": "548d1d8714ce82f8a4a33366ee9398d7dd312b8c",
+      "ahead": 0,
+      "behind": 80,
+      "disposition": "대회 보호"
+    },
+    {
+      "name": "develop/application-copilot-040",
+      "tip": "30b1371c52dca39a6773e8e7c7378961da0f3ae8",
+      "merge_base": "30b1371c52dca39a6773e8e7c7378961da0f3ae8",
+      "ahead": 0,
+      "behind": 49,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "develop/be-my-agent-v040",
+      "tip": "c6d3681439c8ddf7b1762bd37b584729e991f133",
+      "merge_base": "c6d3681439c8ddf7b1762bd37b584729e991f133",
+      "ahead": 0,
+      "behind": 32,
+      "disposition": "대회 보호"
+    },
+    {
+      "name": "develop/persistent-eligibility-profile",
+      "tip": "a2a56dbdf054241dadaabe4a5c6e76b6b5af1402",
+      "merge_base": "a2a56dbdf054241dadaabe4a5c6e76b6b5af1402",
+      "ahead": 0,
+      "behind": 26,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "develop/qualification-readiness-validation",
+      "tip": "0e896a53d349bd1dcbc68b49e93d2b1ff63fea1b",
+      "merge_base": "0e896a53d349bd1dcbc68b49e93d2b1ff63fea1b",
+      "ahead": 0,
+      "behind": 22,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "develop/040-workflow-intelligence",
+      "tip": "32b8057415db9c0d3b3cf25b1d9f4aee2cd8340c",
+      "merge_base": "32b8057415db9c0d3b3cf25b1d9f4aee2cd8340c",
+      "ahead": 0,
+      "behind": 43,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "docs/branch-state-20261202",
+      "tip": "a4554b8c34a7a0c65fb652597346c057a6b2a74b",
+      "merge_base": "a4554b8c34a7a0c65fb652597346c057a6b2a74b",
+      "ahead": 0,
+      "behind": 83,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "integrate/contest-history-dec04",
+      "tip": "61298fe6b84706f984e97aba77e719b9db7be6f7",
+      "merge_base": "61298fe6b84706f984e97aba77e719b9db7be6f7",
+      "ahead": 0,
+      "behind": 66,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "main",
+      "tip": "f9024f41f2d3757095b15e35915ecac9878c7112",
+      "merge_base": "f9024f41f2d3757095b15e35915ecac9878c7112",
+      "ahead": 0,
+      "behind": 0,
+      "disposition": "정본"
+    },
+    {
+      "name": "recovery/transport-c53255f",
+      "tip": "4759f447198ca73d580ddaf58bad8a2681d0cce2",
+      "merge_base": "87bf217823116611f82271c88b9ed81d85b5f05a",
+      "ahead": 8,
+      "behind": 21,
+      "disposition": "보관 전용",
+      "unique_commits": [
+        {
+          "sha": "4759f447198ca73d580ddaf58bad8a2681d0cce2",
+          "parents": [
+            "8ed34664b8e835f87093ac51c2aa6d7bbca922fe"
+          ],
+          "tree": "11b695fdc8d8adbee867a4c852e154f0a9bfdc95",
+          "title": "검증: Windows 플러그인 SDK 초기화를 포함한 전체 호환성"
+        },
+        {
+          "sha": "8ed34664b8e835f87093ac51c2aa6d7bbca922fe",
+          "parents": [
+            "513d6c06cbc979429e4a798b493dc339ae3b3f89"
+          ],
+          "tree": "e872e296e3b7edf0c4a9734af4f746bfa02abf84",
+          "title": "검증: Windows 개발 의존성으로 플러그인 진단 및 설치 단계 독립 실행"
+        },
+        {
+          "sha": "513d6c06cbc979429e4a798b493dc339ae3b3f89",
+          "parents": [
+            "f470b19bc521cd8b977d6ec6c728a45153d6beb8"
+          ],
+          "tree": "4720111500b702db2c5c19eee55c4734445fdda9",
+          "title": "검증: 줄바꿈 회귀를 포함해 세 운영체제 설치 호환성 확인"
+        },
+        {
+          "sha": "f470b19bc521cd8b977d6ec6c728a45153d6beb8",
+          "parents": [
+            "93b7786b2274901109bd14a95f858cc8942a5404"
+          ],
+          "tree": "df8a4f5feabeb0a1c004ec8c509a58af5b73cc63",
+          "title": "검증: Windows macOS Ubuntu 전체 설치 호환성"
+        },
+        {
+          "sha": "93b7786b2274901109bd14a95f858cc8942a5404",
+          "parents": [
+            "b71b89ec36a7ebd67917c9678384788a6d83152b"
+          ],
+          "tree": "781c961371338c32fbe93477c7b915215d7b071a",
+          "title": "검증: 고정한 원본 설치 ZIP으로 Windows 업데이트와 복귀"
+        },
+        {
+          "sha": "b71b89ec36a7ebd67917c9678384788a6d83152b",
+          "parents": [
+            "d733a09028efa5da1ddbe31efb6b7c7ce73dda5b"
+          ],
+          "tree": "634024e8665ee642dfa457314508e39bac93c271",
+          "title": "검증: Windows 경로 표기와 소유 영수증 대조"
+        },
+        {
+          "sha": "d733a09028efa5da1ddbe31efb6b7c7ce73dda5b",
+          "parents": [
+            "8da62c33e6144074725336bfb7bbd85b8b383740"
+          ],
+          "tree": "e2563b445ac58d72da897b4ff5326fcf675e44a8",
+          "title": "검증: 읽기 전용으로 Windows 실패와 Linux 전체 검사 재현"
+        },
+        {
+          "sha": "8da62c33e6144074725336bfb7bbd85b8b383740",
+          "parents": [
+            "87bf217823116611f82271c88b9ed81d85b5f05a"
+          ],
+          "tree": "7291b3351be753c8c07c7ab9877b7d756160591c",
+          "title": "검증한 v0.4.1rc1 번들을 일회 전송하고 운영체제별 설치를 확인"
+        }
+      ],
+      "unique_paths": [
+        {
+          "path": ".github/workflows/recover-c53255f.yml",
+          "action": "A",
+          "sha": "5ce9c692a7a5c0957019051dfde20346e7e9f88e"
+        }
+      ]
+    },
+    {
+      "name": "recovery/v041rc1-verified-20261205",
+      "tip": "cb2eaf99782adb8b9c81683fc79c110afe4bfa22",
+      "merge_base": "cb2eaf99782adb8b9c81683fc79c110afe4bfa22",
+      "ahead": 0,
+      "behind": 5,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "release/public-alpha-033",
+      "tip": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "merge_base": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "ahead": 0,
+      "behind": 81,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "release/040-public-alpha-final",
+      "tip": "77006cbc37b6302b40cf3111bc9eaef018da322e",
+      "merge_base": "77006cbc37b6302b40cf3111bc9eaef018da322e",
+      "ahead": 0,
+      "behind": 39,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "release/040-publication",
+      "tip": "8a7048860ac09ac3fe301361d5f5df304b6965c3",
+      "merge_base": "8a7048860ac09ac3fe301361d5f5df304b6965c3",
+      "ahead": 0,
+      "behind": 36,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "release/041-final-distribution",
+      "tip": "ed22e423760264569dc7e69233be02c3f72f594b",
+      "merge_base": "ed22e423760264569dc7e69233be02c3f72f594b",
+      "ahead": 0,
+      "behind": 1,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "research/eligibility-generalization-20261205",
+      "tip": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+      "merge_base": "f9024f41f2d3757095b15e35915ecac9878c7112",
+      "ahead": 9,
+      "behind": 0,
+      "disposition": "PR #34 통합 대상",
+      "unique_commits": [
+        {
+          "sha": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+          "parents": [
+            "c1635ee0f12cc0b4561c873a9328d3c7073b3d89"
+          ],
+          "tree": "2d3acafc5b68c9b2b732324250a2f08d348c6870",
+          "title": "동결한 다섯 정책의 실제 비교, 구조 유보와 튜닝 자료 인계 기록"
+        },
+        {
+          "sha": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+          "parents": [
+            "c24d7cb3a27a3916951d09659540c75998b64f80"
+          ],
+          "tree": "74ba172f7ed4adad87d47c17c6fff0bdf61614fc",
+          "title": "평가 입력의 중복 판본을 차단하고 거절 증명의 발급 정책 기록"
+        },
+        {
+          "sha": "c24d7cb3a27a3916951d09659540c75998b64f80",
+          "parents": [
+            "6959141fe4f1af5faa1999a8b7b3451f1f9e9abc"
+          ],
+          "tree": "99f491deb9c0df70f288f3a572d64dfed8681617",
+          "title": "범위가 확인된 필수 조건의 거절 증명과 논리 구조 평가 추가"
+        },
+        {
+          "sha": "6959141fe4f1af5faa1999a8b7b3451f1f9e9abc",
+          "parents": [
+            "a579a5c6f4ffb2a1c3833fcb838c3a237f282952"
+          ],
+          "tree": "04105694534cf975e55f97fe647dd646a05f8c97",
+          "title": "국소 필수 조건과 문장 표현 변화의 합성 기대값 17건 고정"
+        },
+        {
+          "sha": "a579a5c6f4ffb2a1c3833fcb838c3a237f282952",
+          "parents": [
+            "de629d8eca242a101dae1ea00f1ab0749035f618"
+          ],
+          "tree": "01a40910e931e114bb85d6ff4e48af9a3f559a06",
+          "title": "연구 후보의 개발 재현과 시뮬레이션, 독립 평가 대기 및 회귀 결과 기록"
+        },
+        {
+          "sha": "de629d8eca242a101dae1ea00f1ab0749035f618",
+          "parents": [
+            "ed086bab337fcefab9424af606aa654badb67904"
+          ],
+          "tree": "d5080513fb8b912dec2dbc5c21b77c5581e33e98",
+          "title": "같은 연도의 미도래 학기에 대한 비교를 보류하고 학기 근거 연결"
+        },
+        {
+          "sha": "ed086bab337fcefab9424af606aa654badb67904",
+          "parents": [
+            "14062c5798b8a8d32ec6d32430f24127ac074686"
+          ],
+          "tree": "5b5201f4666bebf54978009045c23e29cfbd0dff",
+          "title": "철회된 학적 판본과 상충하는 학기에서 거절 증명 보류"
+        },
+        {
+          "sha": "14062c5798b8a8d32ec6d32430f24127ac074686",
+          "parents": [
+            "793a3b696fdbcb701ee809ff0504b7d1c6adb9b2"
+          ],
+          "tree": "de97012d80ed9570557855397f2ec78df4d1b131",
+          "title": "장학 자격의 출처 검토와 근거가 확인된 부적격 연구 정책 추가"
+        },
+        {
+          "sha": "793a3b696fdbcb701ee809ff0504b7d1c6adb9b2",
+          "parents": [
+            "f9024f41f2d3757095b15e35915ecac9878c7112"
+          ],
+          "tree": "fbd89a3526db2ed681231ec44f3ca6516b0a6aac",
+          "title": "준비 상태 평가 규약 초안 2와 검토 지문 기록"
+        }
+      ]
+    },
+    {
+      "name": "verification/public-alpha-033",
+      "tip": "89c351d767d9d41744c0c4c091698cf8133410c0",
+      "merge_base": "89c351d767d9d41744c0c4c091698cf8133410c0",
+      "ahead": 0,
+      "behind": 78,
+      "disposition": "포함됨·정리 검토만"
+    },
+    {
+      "name": "verification/041-final-distribution",
+      "tip": "21ef20acd542501b777ca6b12d531ffffb5cf105",
+      "merge_base": "bc240a4edcd4fe151867c05748bfd7929af2c1da",
+      "ahead": 1,
+      "behind": 2,
+      "disposition": "보관 전용",
+      "unique_commits": [
+        {
+          "sha": "21ef20acd542501b777ca6b12d531ffffb5cf105",
+          "parents": [
+            "bc240a4edcd4fe151867c05748bfd7929af2c1da"
+          ],
+          "tree": "68e04430ec80011b51370d6cb118d23b808f1796",
+          "title": "고정한 rc2 설치 ZIP을 같은 실행의 세 운영체제에서 검증"
+        }
+      ],
+      "unique_paths": [
+        {
+          "path": ".github/workflows/distribution-041rc2.yml",
+          "action": "A",
+          "sha": "86689f1f2b0c1980cd3a03693feda2bc22ea73a3"
+        }
+      ]
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 34,
+      "branch": "research/eligibility-generalization-20261205",
+      "sha": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+      "repo": "jhchoi0309/Project-CHIRON",
+      "pr_base_sha": "f9024f41f2d3757095b15e35915ecac9878c7112",
+      "draft": true
+    },
+    {
+      "number": 21,
+      "branch": "feature/scholarship-real-gold-and-extraction-prompt",
+      "sha": "353b7c280f986546dd7efb3a7dd5e2b8e9aee0a6",
+      "repo": "TooLazycat/chiron-scholarship",
+      "pr_base_sha": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0",
+      "draft": true,
+      "comparison_to_baseline": {
+        "ahead": 15,
+        "behind": 48,
+        "merge_base": "e32d92f4bf6a988e427ba6bc6aed797773aa9eb0"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "v0.1.0",
+      "ref_object": "27aa957c3fc72259424b7bd8857b1ee42805f950",
+      "ref_type": "commit",
+      "commit": "27aa957c3fc72259424b7bd8857b1ee42805f950"
+    },
+    {
+      "name": "v0.2.0rc1",
+      "ref_object": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38",
+      "ref_type": "commit",
+      "commit": "81c70a1cfc8ae2b2a8ad9fa2d9a92e8ac6934d38"
+    },
+    {
+      "name": "v0.3.0rc2",
+      "ref_object": "5e78749be41bb4c4f84fba8973b96dd980692f05",
+      "ref_type": "tag",
+      "commit": "3a542a6292ec788a05c3b5a1be05a11e50616dc4"
+    },
+    {
+      "name": "v0.3.1",
+      "ref_object": "f322c98a8d9e8d8fa8a03f118a74e6827d6c0553",
+      "ref_type": "tag",
+      "commit": "13a8d814a75d58b34c5c038f580eb86c543a6747"
+    },
+    {
+      "name": "v0.3.3",
+      "ref_object": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+      "ref_type": "commit",
+      "commit": "e2150661f7e24d6f969bff772c66c4f1bf302d91"
+    },
+    {
+      "name": "v0.4.0",
+      "ref_object": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+      "ref_type": "commit",
+      "commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca"
+    }
+  ],
+  "releases": [
+    {
+      "tag": "v0.4.0",
+      "id": 469998796,
+      "draft": false,
+      "prerelease": true,
+      "published_at": "2026-12-05T03:52:42Z",
+      "assets": [
+        {
+          "id": 835144191,
+          "name": "application-extras-sbom.cdx.json",
+          "sha": "sha256:7d0056c5427e7a717dbe0e510b1ca646043a6d1a4f0bd289024e9bfc77563b9a",
+          "bytes": 11670
+        },
+        {
+          "id": 835144192,
+          "name": "checksums.json",
+          "sha": "sha256:856608361dcbf3dacb67b6eee508d955067cd412d9d19622181aa96df70a6593",
+          "bytes": 2110
+        },
+        {
+          "id": 835144194,
+          "name": "chiron-antigravity-0.4.0.zip",
+          "sha": "sha256:ac174123df181275563ec7dcfe374d3178f3b1ce24a20def1d4ed63908408a70",
+          "bytes": 15273
+        },
+        {
+          "id": 835144222,
+          "name": "chiron-claude-code-0.4.0.zip",
+          "sha": "sha256:4ed537f5ad7be48f717edf46047b2b613ee8a9b43201f39120bafceca9a40196",
+          "bytes": 15705
+        },
+        {
+          "id": 835144230,
+          "name": "chiron-claude-desktop-0.4.0.mcpb",
+          "sha": "sha256:a40dc6dcfa08de7a0983f3c0e75389b3cddbaf4cca076a8b2f60a86781a2d81a",
+          "bytes": 7231
+        },
+        {
+          "id": 835144227,
+          "name": "chiron-codex-marketplace-0.4.0.zip",
+          "sha": "sha256:4c1f280a3be1d6745bb7299455cb6e9e1a9fbcbd9d65b8fb6f80dfa99da11f55",
+          "bytes": 16856
+        },
+        {
+          "id": 835144224,
+          "name": "chiron-gemini-0.4.0.zip",
+          "sha": "sha256:fb1b509caf9fa06cb1fcefa8017ffe933cf39c279d9971f5a26688fd0a748538",
+          "bytes": 15361
+        },
+        {
+          "id": 835144247,
+          "name": "chiron-installer-skill-0.4.0.zip",
+          "sha": "sha256:99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9",
+          "bytes": 4647
+        },
+        {
+          "id": 835144279,
+          "name": "chiron-openai-0.4.0.zip",
+          "sha": "sha256:f095214d7d636fcdbc29dc327ba54d5f8dc2fe32df10f550dca3aead5f1f4666",
+          "bytes": 16142
+        },
+        {
+          "id": 835144280,
+          "name": "project-chiron-0.4.0-source.zip",
+          "sha": "sha256:3f4528d930e6400a215afdf8cb67e64daa7065e878311ab7ea7bbd1d39258439",
+          "bytes": 20553815
+        },
+        {
+          "id": 835144284,
+          "name": "project-chiron-v0.4.0.zip",
+          "sha": "sha256:48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+          "bytes": 9893400
+        },
+        {
+          "id": 835144301,
+          "name": "project_chiron-0.4.0-py3-none-any.whl",
+          "sha": "sha256:6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+          "bytes": 440510
+        },
+        {
+          "id": 835144297,
+          "name": "release-sbom.cdx.json",
+          "sha": "sha256:406724a4733db8ee0aa4eed77fffbc80a127b7a5b4696defbd6369892fc6bde3",
+          "bytes": 27951
+        },
+        {
+          "id": 835144319,
+          "name": "runtime-macos-arm64-cp314.cdx.json",
+          "sha": "sha256:360267d1610b59e3a7db73d37f4839693414c48a5c0c699abfa25e1e0ffeabea",
+          "bytes": 23849
+        },
+        {
+          "id": 835144196,
+          "name": "SHA256SUMS",
+          "sha": "sha256:58ecb8858cd1fe3a2904796a885754c0ea2567bc881064da256c46a0eea8e447",
+          "bytes": 1377
+        },
+        {
+          "id": 835144190,
+          "name": "SHA256SUMS.github",
+          "sha": "sha256:a57bd298430edb13bcba93d050be8f00086ad39bc7a9f142d75aee6188835f94",
+          "bytes": 1251
+        }
+      ]
+    },
+    {
+      "tag": "v0.3.3",
+      "id": 466087671,
+      "draft": false,
+      "prerelease": true,
+      "published_at": "2026-12-02T09:44:11Z",
+      "assets": [
+        {
+          "id": 821687733,
+          "name": "checksums.json",
+          "sha": "sha256:a66459d5a74ff0b761200a7d79f85490d93f1cdc06f9dc6ae4851de19a34731d",
+          "bytes": 1501
+        },
+        {
+          "id": 821687940,
+          "name": "chiron-antigravity-0.3.3.zip",
+          "sha": "sha256:0cab4265163c190b205035f3314faa828ec22ea0fe343456430ef72160479178",
+          "bytes": 12831
+        },
+        {
+          "id": 821688070,
+          "name": "chiron-claude-code-0.3.3.zip",
+          "sha": "sha256:527aa65fecb1cd3b265240bb23d71c734b3b852362b5c161d937cd012dabccdc",
+          "bytes": 13233
+        },
+        {
+          "id": 821688231,
+          "name": "chiron-claude-desktop-0.3.3.mcpb",
+          "sha": "sha256:c6e5e825a1b3984cc78d0515e06cabfacbf011147e3fa510f7eebb7c5799addb",
+          "bytes": 7231
+        },
+        {
+          "id": 821688295,
+          "name": "chiron-codex-marketplace-0.3.3.zip",
+          "sha": "sha256:d7203a1a0c56e3d53a03baed83734426cd07eca0d4e632faa898b798ddbfd55f",
+          "bytes": 14384
+        },
+        {
+          "id": 821688469,
+          "name": "chiron-gemini-0.3.3.zip",
+          "sha": "sha256:5819ba3627328d872648261c0e0aa7ea5fe0ce96fd799cd47cd29ce3b53f75eb",
+          "bytes": 12919
+        },
+        {
+          "id": 821727793,
+          "name": "chiron-installer-skill-0.3.3.zip",
+          "sha": "sha256:99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9",
+          "bytes": 4647
+        },
+        {
+          "id": 821727702,
+          "name": "chiron-openai-0.3.3.zip",
+          "sha": "sha256:b66dc821e5ecdec117e916cb428387844090d3035b782609d10cd54ae3fbadca",
+          "bytes": 13700
+        },
+        {
+          "id": 821682895,
+          "name": "project-chiron-v0.3.3.zip",
+          "sha": "sha256:db2ded42d7afb04feb966f1137c92017aace879afa901107065371361b8f3b56",
+          "bytes": 9679349
+        },
+        {
+          "id": 821682708,
+          "name": "project_chiron-0.3.3-py3-none-any.whl",
+          "sha": "sha256:804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6",
+          "bytes": 335668
+        }
+      ]
+    },
+    {
+      "tag": "v0.3.1",
+      "id": 465084826,
+      "draft": false,
+      "prerelease": true,
+      "published_at": "2026-12-01T16:51:12Z",
+      "assets": [
+        {
+          "id": 818324614,
+          "name": "checksums.json",
+          "sha": "sha256:68fd081fb2b32d452f8d292bbab33349d388452b20691b4ac54a203c257e68b8",
+          "bytes": 1501
+        },
+        {
+          "id": 818324617,
+          "name": "chiron-antigravity-0.3.1.zip",
+          "sha": "sha256:5ef3e26655602aee45520b1817499c36664acb2f94933650820519a865e72945",
+          "bytes": 12638
+        },
+        {
+          "id": 818324593,
+          "name": "chiron-claude-code-0.3.1.zip",
+          "sha": "sha256:a99fc3240a58201207f0aac3fa5581d11fa28fc001ded0d034391093a9485adb",
+          "bytes": 13040
+        },
+        {
+          "id": 818324616,
+          "name": "chiron-claude-desktop-0.3.1.mcpb",
+          "sha": "sha256:781d16b07ea43f6ad054c268fe15f202c79bbbf38978350f1fb8384e40295148",
+          "bytes": 7231
+        },
+        {
+          "id": 818324618,
+          "name": "chiron-codex-marketplace-0.3.1.zip",
+          "sha": "sha256:6a249be0252a9ade0e5ea7bb001a5832c9667ad2ad8a3a2a5b9179c3f18b197b",
+          "bytes": 14191
+        },
+        {
+          "id": 818324649,
+          "name": "chiron-gemini-0.3.1.zip",
+          "sha": "sha256:aa8c169cd6cd0a83c187697011d45d44dbdd6543abb4c6cfd1a1a7798e74dbe9",
+          "bytes": 12726
+        },
+        {
+          "id": 818324694,
+          "name": "chiron-installer-skill-0.3.1.zip",
+          "sha": "sha256:04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88",
+          "bytes": 4454
+        },
+        {
+          "id": 818324661,
+          "name": "chiron-openai-0.3.1.zip",
+          "sha": "sha256:0dc8aee4bf1a0c87201bac6b45fc338af655ab718f48e134ec3b3a111750d9c2",
+          "bytes": 13507
+        },
+        {
+          "id": 818324663,
+          "name": "project-chiron-v0.3.1.zip",
+          "sha": "sha256:6b8b802837090bbd81e4117a5efafdcaf5f8169fdfdcda3bc8c481deda090735",
+          "bytes": 9577386
+        },
+        {
+          "id": 818324667,
+          "name": "project_chiron-0.3.1-py3-none-any.whl",
+          "sha": "sha256:c56701084db6061956feccd9abf610acc0d129665abe9dffdff81a31a666a934",
+          "bytes": 285995
+        }
+      ]
+    },
+    {
+      "tag": "v0.3.0rc2",
+      "id": 464739264,
+      "draft": false,
+      "prerelease": true,
+      "published_at": "2026-12-01T12:27:51Z",
+      "assets": [
+        {
+          "id": 817327576,
+          "name": "checksums.json",
+          "sha": "sha256:7682c2f437918ea74928d8d514480d84bf0c03d3dbdddf2f1e06d32690ff1790",
+          "bytes": 1531
+        },
+        {
+          "id": 817327517,
+          "name": "chiron-antigravity-0.3.0rc2.zip",
+          "sha": "sha256:8e19dbbd2e648656ebd70df79a8f71c41dd177ed86bdc9e05b4bd763fcdcf35c",
+          "bytes": 12643
+        },
+        {
+          "id": 817327516,
+          "name": "chiron-claude-code-0.3.0rc2.zip",
+          "sha": "sha256:12e6d3135d7e136bb84540cd40a718de9dc5a687d7d680025916b87c067bc36f",
+          "bytes": 13045
+        },
+        {
+          "id": 817327513,
+          "name": "chiron-claude-desktop-0.3.0rc2.mcpb",
+          "sha": "sha256:cc0d997d4f9b2f564dbd06d289c50612d8636d8be04d648fe91839a6924d32ee",
+          "bytes": 7236
+        },
+        {
+          "id": 817327521,
+          "name": "chiron-codex-marketplace-0.3.0rc2.zip",
+          "sha": "sha256:4fb7bd6d6a98bb0b9d06f0a2d52f4a1cce5e0f3e435d18207f79c3fafc084eec",
+          "bytes": 14201
+        },
+        {
+          "id": 817327523,
+          "name": "chiron-gemini-0.3.0rc2.zip",
+          "sha": "sha256:4e0f537471554a6c5fc198caaedf8ffdc35931996dd63cb20e7934ab258f5a44",
+          "bytes": 12731
+        },
+        {
+          "id": 817327570,
+          "name": "chiron-installer-skill-0.3.0rc2.zip",
+          "sha": "sha256:04d35ef3c9453eaf2df241a7f2ad8e72b1eaa0e6b1f6a864b9bc62913277aa88",
+          "bytes": 4454
+        },
+        {
+          "id": 817327587,
+          "name": "chiron-openai-0.3.0rc2.zip",
+          "sha": "sha256:ed0f0a724d9bcd37f8878c490f4c738109e542fa37ede7e85a974cc30cf48128",
+          "bytes": 13517
+        },
+        {
+          "id": 817327568,
+          "name": "project-chiron-v0.3.0rc2.zip",
+          "sha": "sha256:0aba498c0a311696dad3e571bc906f58a1f76bdceb20084ac716883fe6b37d53",
+          "bytes": 9447723
+        },
+        {
+          "id": 817327573,
+          "name": "project_chiron-0.3.0rc2-py3-none-any.whl",
+          "sha": "sha256:a9bc3002d37f6a452bdfa0eaa2a1d9fd94c16ed95566f8cc03ad9c804ce853a4",
+          "bytes": 221158
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "chiron.history-archive/1",
+  "date_kst": "2026-12-05",
+  "filename": "CHIRON-recovery-distribution-archive.bundle",
+  "sha256": "103632396ffbd6278452bf8d49e4c05d49074e9b12d2cf6f8a292ccd9168646c",
+  "size": 15061172,
+  "independent_bundle": true,
+  "ref_count": 2,
+  "commits": 180,
+  "objects": 4423,
+  "git_fsck_full_strict": {
+    "passed": true,
+    "output": ""
+  },
+  "refs": {
+    "refs/heads/recovery/transport-c53255f": {
+      "commit": "4759f447198ca73d580ddaf58bad8a2681d0cce2",
+      "tree": "11b695fdc8d8adbee867a4c852e154f0a9bfdc95"
+    },
+    "refs/heads/verification/041-final-distribution": {
+      "commit": "21ef20acd542501b777ca6b12d531ffffb5cf105",
+      "tree": "68e04430ec80011b51370d6cb118d23b808f1796"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "chiron.consolidation-premerge/1",
+  "observed_at": "2026-12-05T20:17:48+09:00",
+  "gate": {
+    "base": "f9024f41f2d3757095b15e35915ecac9878c7112",
+    "head": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+    "tree": "2d3acafc5b68c9b2b732324250a2f08d348c6870",
+    "suite": {
+      "ok": true,
+      "ran": 891,
+      "passed": 888,
+      "skipped": [
+        {
+          "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+          "reason": "Linux extended attribute test"
+        },
+        {
+          "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+          "reason": "Windows DACL test"
+        },
+        {
+          "test": "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner",
+          "reason": "Windows DACL test"
+        }
+      ],
+      "unexpected_skips": [],
+      "failures": [],
+      "expected_failures": [],
+      "unexpected_successes": []
+    },
+    "documents": 245,
+    "local_links": 2639,
+    "scanned_new_blobs": 82,
+    "ruff": "ruff 0.16.10"
+  },
+  "default_behavior": {
+    "equal": true,
+    "baseline": {
+      "panels": {
+        "development": {
+          "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+          "notices": 10,
+          "pairs": 70,
+          "snapshot_sha256": "c5cb0aaa93d9a2588b5127e940924bac4bf8c8d815dacf667ed51db6f17e0277",
+          "matching_responses_sha256": "e700d10c988cb18467ca4de6dc6d7f9523020a0b79f84ec12cba0a1ed4ee55b9",
+          "readiness_responses_sha256": "c356ac713a3dd4bd5375d411ecb8146964bae8be6d4615a24870cb8f0ee4c874"
+        },
+        "synthetic": {
+          "input_sha256": "a7e66b156973b9715c74414fe414214b329486f7d50a86e50f60720429959e25",
+          "notices": 10,
+          "pairs": 30,
+          "snapshot_sha256": "d715c4004f79c1edf90617ca9b9fe7bd370ad79b40c7706a07cc0837759c81fc",
+          "matching_responses_sha256": "4fe32d45bee07b6f2b4a5601d53c763e5b13bd00b20a4c0eb7dcc179ea26c575",
+          "readiness_responses_sha256": "4cc56a16a6038ab4b8bea74ef95df892f6db9a9709a50450390a173fd55de9e7"
+        }
+      },
+      "defaults": {
+        "eligibility.rejection_policy": null,
+        "assess_readiness.rejection_policy": null,
+        "extract_detail.capture_necessity": null
+      },
+      "commit": "f9024f41f2d3757095b15e35915ecac9878c7112"
+    },
+    "candidate": {
+      "panels": {
+        "development": {
+          "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+          "notices": 10,
+          "pairs": 70,
+          "snapshot_sha256": "c5cb0aaa93d9a2588b5127e940924bac4bf8c8d815dacf667ed51db6f17e0277",
+          "matching_responses_sha256": "e700d10c988cb18467ca4de6dc6d7f9523020a0b79f84ec12cba0a1ed4ee55b9",
+          "readiness_responses_sha256": "c356ac713a3dd4bd5375d411ecb8146964bae8be6d4615a24870cb8f0ee4c874"
+        },
+        "synthetic": {
+          "input_sha256": "a7e66b156973b9715c74414fe414214b329486f7d50a86e50f60720429959e25",
+          "notices": 10,
+          "pairs": 30,
+          "snapshot_sha256": "d715c4004f79c1edf90617ca9b9fe7bd370ad79b40c7706a07cc0837759c81fc",
+          "matching_responses_sha256": "4fe32d45bee07b6f2b4a5601d53c763e5b13bd00b20a4c0eb7dcc179ea26c575",
+          "readiness_responses_sha256": "4cc56a16a6038ab4b8bea74ef95df892f6db9a9709a50450390a173fd55de9e7"
+        }
+      },
+      "defaults": {
+        "eligibility.rejection_policy": "off",
+        "assess_readiness.rejection_policy": "off",
+        "extract_detail.capture_necessity": false
+      },
+      "commit": "ab2197ccaf51f7dea4bd27de775e87974cba8415"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "tests.test_research_rejection_proof",
+      "tests.test_jobs_v02.MigrationTests",
+      "tests.test_qualification_records.QualificationMigration",
+      "tests.test_qualification_mcp.QualificationWorkflow.test_scope_rotation_and_revocation",
+      "tests.test_qualification_mcp.QualificationWorkflow.test_stdio_reopens_the_granted_local_profile",
+      "tests.test_remote_mcp.RemoteProtocolTests.test_two_sdk_clients_and_stdio_tool_parity",
+      "tests.test_remote_auth.RequestAuthorizationTests.test_stateless_private_http_sdk_two_accounts_challenges_and_discovery",
+      "tests.test_scoped_necessity",
+      "tests.test_research_relations",
+      "tests.test_research_tuning"
+    ],
+    "tests": 39,
+    "passed": 39,
+    "skipped": 0,
+    "failures": 0,
+    "runtime": {
+      "system": "Darwin",
+      "macos": "27.2.1",
+      "machine": "arm64",
+      "python": "3.14.7",
+      "mcp": "1.30.0"
+    }
+  },
+  "github": {
+    "base": "f9024f41f2d3757095b15e35915ecac9878c7112",
+    "head": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+    "draft": true,
+    "merged": false,
+    "run": {
+      "id": 47512505477,
+      "head": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47512505477"
+    },
+    "jobs": [
+      {
+        "name": "Synthetic applications on ubuntu-22.04",
+        "conclusion": "success",
+        "steps": [
+          "Install the wheel with browser and document extras",
+          "Migrate pinned v0.3.3 synthetic data and verify scoped grants",
+          "Verify private packet permissions and wheel location",
+          "Preserve native client configuration permissions",
+          "Run both synthetic job applications"
+        ]
+      },
+      {
+        "name": "Synthetic applications on macos-15",
+        "conclusion": "success",
+        "steps": [
+          "Install the wheel with browser and document extras",
+          "Migrate pinned v0.3.3 synthetic data and verify scoped grants",
+          "Verify private packet permissions and wheel location",
+          "Preserve native client configuration permissions",
+          "Run both synthetic job applications"
+        ]
+      },
+      {
+        "name": "Synthetic applications on windows-2025",
+        "conclusion": "success",
+        "steps": [
+          "Install the wheel with browser and document extras",
+          "Migrate pinned v0.3.3 synthetic data and verify scoped grants",
+          "Verify private packet permissions and wheel location",
+          "Preserve native client configuration permissions",
+          "Run both synthetic job applications"
+        ]
+      }
+    ]
+  },
+  "models_called": 0,
+  "verifier_sha256": "6eb37e34f04d6ff1b101466a1ee6f31289e14ec0bed8b843c3974ec27f102711",
+  "original_verifier_sha256": "2099d0df6fabfdafd917def85917c5d2b2a1da599db90c182303543b94a12f99"
+}

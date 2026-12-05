@@ -1,5 +1,11 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## 2026년 12월 5일, 연구 이력 통합과 22시 인수인계
+
+PR #34를 통합한 `main` 커밋은 `18072ed640b133fd6e9046e005c45764bd0d8559`이다. 실험 구현 `c24d7cb`, 동결 제품과 채점기 `c1635ee`, 검증 체크포인트 `ab2197c`를 원래 순서로 재현할 수 있다. 실험 정책의 기본 비활성화, DB 이전과 롤백, 권한, MCP를 포함한 집중 검사 39개가 모두 통과했다. 연구 체크포인트의 macOS 전체 회귀는 891개 중 888개 통과, 운영체제 전용 3개 생략이었다. [검증 내역](verification/scoped-eligibility/environment/README.md), [세 운영체제의 설치 및 합성 지원 시험](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47512505477)
+
+공개 설치판은 v0.4.0이고 미게시 배포 후보의 제품 커밋은 `f0e4316`이다. 후속 개발은 `main`에서 시작한다. 연구 결과와 분할별 인계 상태, 보관용 브랜치와 남은 PR은 팀 인수인계에 기록했다. [인수인계](docs/handoffs/2026-12-05-2200-KST.md), [rc2 설치 검증](verification/distribution-041rc2/README.md)
+
 ## v0.4.1rc1 복구 브랜치
 
 최종 검증 `f5f2bb2`와 이전 검증 `491e5d5`를 각각 원래 Git 번들에서 복원하고 두 커밋을 부모로 연결했다. 설치 기준은 `8d0470f`의 ZIP이다. 이전 계열이 남긴 동결 후 두 공고, 다른 시각의 정정 실패, 설치와 회귀 영수증을 [검증 기록](verification/final-041/README.md)에 함께 보관한다.
