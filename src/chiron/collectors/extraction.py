@@ -1996,8 +1996,18 @@ def extract_detail(
     content_type: str = "text/html",
     reference_date: date | None = None,
     body_selector: str | None = None,
+    capture_necessity: bool = False,
 ) -> DetailResult:
     """Verify listing/detail identity before populating fields. Dates without a clock stay dates."""
+    # A retry must obtain a new scope witness, including when identity or
+    # decoding fails before the document can be parsed.
+    if any(k.startswith("scoped_necessity_") for k in record.evidence):
+        record = replace(
+            record,
+            evidence={
+                k: v for k, v in record.evidence.items() if not k.startswith("scoped_necessity_")
+            },
+        )
     url = page_url or record.url
     if canonical_url(url) not in {
         canonical_url(record.url),
@@ -2162,6 +2172,10 @@ def extract_detail(
             updated = capture_list_witness(updated, view)
             updated = capture_revision_witness(updated, view)
             updated = capture_section(updated, view)
+            if capture_necessity and mime == "text/plain":
+                from ..scoped_necessity import capture_common_scope
+
+                updated = capture_common_scope(updated, view, lines, issuer=source.name)
     if unresolved_table:
         updated = replace(updated, requirements_complete=False)
         warnings = (*warnings, "DETAIL_TABLE_SCOPE_UNCONFIRMED")

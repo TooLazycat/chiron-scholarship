@@ -18,6 +18,8 @@ from .notice_semantics import (
 )
 from .rejection_proof import POLICY as PROOF_POLICY
 from .rejection_proof import rejection_proof
+from .scoped_necessity import POLICY as SCOPED_POLICY
+from .scoped_necessity import scoped_proof
 from .section_requirements import apply_section_verdict
 
 MATCH_FIELDS = ("eligibility", "required_conditions", "preferred_conditions", "organizer")
@@ -101,7 +103,9 @@ def _required(fields, profile, *, legacy=(), complete=False, rejection_policy="o
     ):
         verdict = "needs_review"
     elif result == "unmet" and verified:
-        verdict = "needs_review" if rejection_policy == PROOF_POLICY else "ineligible"
+        verdict = (
+            "needs_review" if rejection_policy in {PROOF_POLICY, SCOPED_POLICY} else "ineligible"
+        )
     elif (
         not complete
         or not verified
@@ -136,7 +140,7 @@ def _required(fields, profile, *, legacy=(), complete=False, rejection_policy="o
 
 
 def _decision(opportunity, profile, coverage, *, rejection_policy="off", clock=None):
-    if rejection_policy not in {"off", PROOF_POLICY}:
+    if rejection_policy not in {"off", PROOF_POLICY, SCOPED_POLICY}:
         raise ValueError("Unknown eligibility rejection policy")
     fields = opportunity["evidence"]
     complete = coverage["complete"]
@@ -199,19 +203,25 @@ def _decision(opportunity, profile, coverage, *, rejection_policy="off", clock=N
     ):
         verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
     apply_section_verdict(opportunity, profile, coverage, verdict)
-    if rejection_policy == PROOF_POLICY and (
-        verdict["decision"] == "INELIGIBLE"
-        or (
-            verdict["confirmed_requirements"] == "unmet"
-            and verdict["decision"] == "NEEDS_VERIFICATION"
+    if rejection_policy != "off" and verdict["decision"] in {"INELIGIBLE", "NEEDS_VERIFICATION"}:
+        negative = (
+            verdict["decision"] == "INELIGIBLE" or verdict["confirmed_requirements"] == "unmet"
         )
-    ):
-        proof = rejection_proof(opportunity, profile, coverage, verdict, clock=clock)
-        if proof is None:
+        proof = (
+            rejection_proof(opportunity, profile, coverage, verdict, clock=clock)
+            if negative
+            else None
+        )
+        if proof is None and rejection_policy == SCOPED_POLICY:
+            proof = scoped_proof(opportunity, profile, coverage, clock=clock)
+            if proof:
+                field = proof["witness"]["field"]
+                verdict.update(rule_source_field=field, evidence=fields[field])
+        if proof:
+            verdict.update(status="ineligible", decision="INELIGIBLE", rejection_proof=proof)
+        elif negative:
             verdict.update(status="needs_review", decision="NEEDS_VERIFICATION")
             verdict["rejection_review"] = "REJECTION_PROOF_INCOMPLETE"
-        else:
-            verdict.update(status="ineligible", decision="INELIGIBLE", rejection_proof=proof)
     return verdict
 
 

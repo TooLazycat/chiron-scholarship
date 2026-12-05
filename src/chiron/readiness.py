@@ -11,6 +11,7 @@ from .financial_portfolios import qualification_award_review
 from .matching import deadline_state, eligibility
 from .notice_semantics import condition_rule
 from .qualifications import qualification_match
+from .scoped_necessity import PREFIX as NECESSITY_PREFIX
 
 LABELS = {
     "ELIGIBLE": "지원 가능",
@@ -63,6 +64,7 @@ def source_revision(opportunity):
             if k in field
         }
         for key, field in opportunity["evidence"].items()
+        if not key.startswith(NECESSITY_PREFIX)
     }
     return digest(
         json_text(

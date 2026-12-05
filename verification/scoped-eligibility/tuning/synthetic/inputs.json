@@ -1,0 +1,112 @@
+{
+  "partition": "synthetic",
+  "notices": [
+    {
+      "id": "and-exemption",
+      "source_family_id": "synthetic-and-exemption",
+      "applicant_group": "일반전형",
+      "url": "https://example.edu/synthetic/and-exemption",
+      "title": "장학생 선발 공고",
+      "body": "장학생 선발 공고\n[일반전형] 지원 자격: 다음 두 가지 조건을 모두 충족\n① 재학생\n② 대한민국 국적자\n※ [일반전형] 제2항 「대한민국 국적자」는 「등록 장애인」인 경우 면제한다.\n제출 서류",
+      "body_sha256": "9691edd9241cd3c0ea2df5ae805315c937544623faa7e63efd5ce18bf2761a61",
+      "content_type": "text/plain",
+      "observed_at": "2026-12-04T11:20:00+09:00",
+      "as_of": "2026-12-05T12:00:00+09:00",
+      "attachments": [],
+      "source": {
+        "id": "synthetic-campus",
+        "name": "가상대학교",
+        "official": true,
+        "scan": {
+          "status": "WORKING",
+          "checked_at": "2026-12-04T11:20:00+09:00",
+          "body_sha256": "9691edd9241cd3c0ea2df5ae805315c937544623faa7e63efd5ce18bf2761a61",
+          "url": "https://example.edu/synthetic/and-exemption",
+          "listing_parsed": true
+        }
+      }
+    },
+    {
+      "id": "alternatives",
+      "source_family_id": "synthetic-alternatives",
+      "applicant_group": "일반전형",
+      "url": "https://example.edu/synthetic/alternatives",
+      "title": "장학생 선발 공고",
+      "body": "장학생 선발 공고\n[일반전형] 지원 자격: 다음 두 가지 조건 중 하나를 충족\n① 재학생\n② 대한민국 국적자\n제출 서류",
+      "body_sha256": "6a4fc9b83616b18f9ea0522c4a53413e235c96d5c66173d13c671c99ea6ae470",
+      "content_type": "text/plain",
+      "observed_at": "2026-12-04T11:20:00+09:00",
+      "as_of": "2026-12-05T12:00:00+09:00",
+      "attachments": [],
+      "source": {
+        "id": "synthetic-campus",
+        "name": "가상대학교",
+        "official": true,
+        "scan": {
+          "status": "WORKING",
+          "checked_at": "2026-12-04T11:20:00+09:00",
+          "body_sha256": "6a4fc9b83616b18f9ea0522c4a53413e235c96d5c66173d13c671c99ea6ae470",
+          "url": "https://example.edu/synthetic/alternatives",
+          "listing_parsed": true
+        }
+      }
+    },
+    {
+      "id": "prohibitions",
+      "source_family_id": "synthetic-prohibitions",
+      "applicant_group": "일반전형",
+      "url": "https://example.edu/synthetic/prohibitions",
+      "title": "장학생 선발 공고",
+      "body": "장학생 선발 공고\n[일반전형] 지원 자격: 다음 두 가지 조건 중 어느 하나에도 해당하지 않는 사람\n① 휴학생\n② 등록 장애인\n제출 서류",
+      "body_sha256": "e7c521bb478b2700bdde16245f8b31256ce87d17f79490e71515d438ba886d68",
+      "content_type": "text/plain",
+      "observed_at": "2026-12-04T11:20:00+09:00",
+      "as_of": "2026-12-05T12:00:00+09:00",
+      "attachments": [],
+      "source": {
+        "id": "synthetic-campus",
+        "name": "가상대학교",
+        "official": true,
+        "scan": {
+          "status": "WORKING",
+          "checked_at": "2026-12-04T11:20:00+09:00",
+          "body_sha256": "e7c521bb478b2700bdde16245f8b31256ce87d17f79490e71515d438ba886d68",
+          "url": "https://example.edu/synthetic/prohibitions",
+          "listing_parsed": true
+        }
+      }
+    },
+    {
+      "id": "unbound-note",
+      "source_family_id": "synthetic-unbound-note",
+      "applicant_group": "일반전형",
+      "url": "https://example.edu/synthetic/unbound-note",
+      "title": "장학생 선발 공고",
+      "body": "장학생 선발 공고\n[일반전형] 지원 자격: 다음 두 가지 조건을 모두 충족\n① 재학생\n② 대한민국 국적자\n※ 예외는 별첨을 참고한다.\n제출 서류",
+      "body_sha256": "e4d9b1b5b897e1a891bb661f62dd2ae4249b20811491c743e5b515211eb53938",
+      "content_type": "text/plain",
+      "observed_at": "2026-12-04T11:20:00+09:00",
+      "as_of": "2026-12-05T12:00:00+09:00",
+      "attachments": [
+        {
+          "url": "https://example.edu/synthetic/unbound-note/missing.pdf",
+          "observed_at": "2026-12-04T11:20:00+09:00",
+          "status": "missing",
+          "reason": "synthetic_unavailable"
+        }
+      ],
+      "source": {
+        "id": "synthetic-campus",
+        "name": "가상대학교",
+        "official": true,
+        "scan": {
+          "status": "WORKING",
+          "checked_at": "2026-12-04T11:20:00+09:00",
+          "body_sha256": "e4d9b1b5b897e1a891bb661f62dd2ae4249b20811491c743e5b515211eb53938",
+          "url": "https://example.edu/synthetic/unbound-note",
+          "listing_parsed": true
+        }
+      }
+    }
+  ]
+}

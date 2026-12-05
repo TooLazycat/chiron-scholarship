@@ -1,0 +1,157 @@
+{
+  "partition": "synthetic",
+  "profiles": {
+    "and-exemption": {
+      "student": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "enrolled",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": false
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "leave": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "leave",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": true
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "unknown": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {}
+      }
+    },
+    "alternatives": {
+      "student": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "enrolled",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": false
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "leave": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "leave",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": true
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "unknown": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {}
+      }
+    },
+    "prohibitions": {
+      "student": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "enrolled",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": false
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "leave": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "leave",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": true
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "unknown": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {}
+      }
+    },
+    "unbound-note": {
+      "student": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "enrolled",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": false
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "leave": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {
+          "enrollment": "leave",
+          "eligibility_context": {
+            "citizenship": [
+              "KR"
+            ],
+            "disability_registered": true
+          },
+          "consent_fields": [
+            "citizenship",
+            "disability_registered"
+          ]
+        }
+      },
+      "unknown": {
+        "observed_at": "2026-12-04T09:15:00+09:00",
+        "fields": {}
+      }
+    }
+  }
+}

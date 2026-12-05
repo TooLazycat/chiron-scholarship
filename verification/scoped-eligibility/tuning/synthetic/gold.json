@@ -1,0 +1,102 @@
+{
+  "partition": "synthetic",
+  "inputs_sha256": "86e28076120cb0314520b892e31eb6da9a294f66e60bf148e01bf5acbc355462",
+  "records": {
+    "and-exemption": {
+      "applicant_group": "일반전형",
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "citizenship",
+                "value": "KR"
+              },
+              {
+                "kind": "disability_registered",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "target_path": "required.conditions[1]",
+          "exception_path": "required.conditions[1].conditions[1]",
+          "scope": "일반전형"
+        }
+      ],
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "alternatives": {
+      "applicant_group": "일반전형",
+      "expression": {
+        "operator": "any",
+        "conditions": [
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "citizenship",
+            "value": "KR"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "ELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "prohibitions": {
+      "applicant_group": "일반전형",
+      "expression": {
+        "operator": "not",
+        "conditions": [
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "enrollment",
+                "value": "leave"
+              },
+              {
+                "kind": "disability_registered",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "student": "ELIGIBLE",
+        "leave": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "unbound-note": {
+      "applicant_group": "일반전형",
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "student": "NEEDS_VERIFICATION",
+        "leave": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    }
+  }
+}
