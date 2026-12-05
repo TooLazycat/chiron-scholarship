@@ -91,6 +91,30 @@ class AdaptiveWriting(unittest.TestCase):
         self.assertNotIn("private-internal-id", str(payload))
         self.assertNotIn("private-position", str(payload))
 
+    def test_host_catalog_names_preserve_scope_and_document_intensity(self):
+        catalog = ["im-poet:im-poet", "K-Humanizer", "humanize-korean"]
+        kinds = ["resume", "experience", "cover_letter", "portfolio"]
+        by_kind = {r["kind"]: r for r in writing_plan(kinds, catalog)["routes"]}
+        for kind in ("cover_letter", "portfolio"):
+            self.assertEqual(by_kind[kind]["catalog_name"], "im-poet:im-poet")
+            self.assertEqual(by_kind[kind]["skill"], "im-poet")
+            self.assertEqual(by_kind[kind]["intensity"], "targeted")
+        self.assertIn("지원동기", by_kind["cover_letter"]["instruction"])
+        for kind in ("resume", "experience"):
+            self.assertEqual(by_kind[kind]["catalog_name"], "K-Humanizer")
+            self.assertEqual(by_kind[kind]["intensity"], "light")
+        impostors = [
+            "unrelated:im-poet",
+            "im-poetry",
+            "/tmp/im-poet",
+            "https://example.org/im-poet",
+        ]
+        result = writing_plan(kinds, impostors)
+        self.assertEqual(result["mode"], "manual_handoff")
+        self.assertTrue(all(r["catalog_name"] is None for r in result["routes"]))
+        direct = writing_plan(["cover_letter"], [*catalog, "im-poet"])["routes"][0]
+        self.assertEqual(direct["catalog_name"], "im-poet")
+
     def test_request_describes_edits_that_can_be_sent_for_review(self):
         payload = writing_request(self.app, "x", kinds=["cover_letter"], confirmed=True)
         schema = payload["edit_item_schema"]

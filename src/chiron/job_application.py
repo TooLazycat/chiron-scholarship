@@ -29,7 +29,7 @@ _LABELS = {
     "excluded": ("지원 제외 대상", "지원 제외", "결격 사유"),
     "preferred": ("우대 조건", "우대 자격", "우대 사항", "우대 요건"),
     "competencies": ("요구 역량", "직무 역량", "핵심 역량", "필요 역량"),
-    "process": ("채용 절차", "전형 절차", "전형 과정", "전형 단계"),
+    "process": ("채용 절차", "전형 절차", "전형 과정", "전형 단계", "전형 안내"),
     "deadline": ("지원 마감", "접수 마감", "접수 마감일", "지원 마감일", "마감 일시", "마감"),
     "required_fields": ("필수 입력 항목", "필수 입력", "필수 항목"),
     "attachments": ("필수 제출 서류", "제출 서류", "첨부 파일", "필수 첨부"),
@@ -97,7 +97,7 @@ def _parse_lines(text, source):
         ):
             # An unknown heading ends the previous section. It cannot inherit the
             # force of a mandatory requirement, nor hide a change in its scope.
-            if re.match(r"^[^:：]{1,55}[:：]", body):
+            if re.match(r"^#{1,6}\s", body) or re.match(r"^[^:：]{1,55}[:：]", body):
                 section = None
             value = body
         else:

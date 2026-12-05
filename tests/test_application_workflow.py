@@ -44,7 +44,11 @@ class WorkflowTests(unittest.TestCase):
     def test_missing_renderer_checkpoints_and_does_not_share_source_or_submit(self):
         self.register_portfolio()
         file = self.root / "notice.txt"
-        file.write_text(NOTICE.replace("합성계측사", "<script>demo</script>"), encoding="utf8")
+        file.write_text(
+            NOTICE.replace("합성계측사", "<script>demo</script>")
+            + "\n전형 절차: 활동 증빙을 첨부하세요.",
+            encoding="utf8",
+        )
         opts = parser().parse_args(["copilot", "prepare", "--notice", str(file), "--synthetic"])
         failure = ChironError("DOCUMENT_RENDERERS_REQUIRED", "unavailable")
         with patch.object(ApplicationCopilot, "generate", side_effect=failure):
@@ -64,6 +68,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;demo&lt;/script&gt;", html)
         self.assertNotIn("<script>", html)
         self.assertNotIn("<form", html)
+        self.assertIn("공고에서 읽은 필수 조건</h3><ul><li>재학생</li>", html)
+        self.assertIn("확인된 우대 조건이 없습니다", html)
+        self.assertIn("실제 제출할 종류와 형식", html)
+        self.assertIn("전형 안내 원문에서 읽은 항목</h3><ul><li>활동 증빙을 첨부하세요.</li>", html)
         if os.name != "nt":
             self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
         with self.assertRaisesRegex(ChironError, "different inputs"):

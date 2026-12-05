@@ -15,12 +15,12 @@ PREFIX = "section_clause_"
 SCOPE = "section_qualification_scope"
 _SCOPE_VERSION = 2
 _HEADING = re.compile(
-    r"(?P<common>공통\s*)?(?:(?:지원|신청|선발|추천)\s*(?:자격|요건|대상)|자격\s*요건)"
-    r"(?:\s*요건)?\s*[:：]?\s*(?P<all>[※(]?\s*(?:다음|아래)(?:의)?\s*(?:자격|조건|요건)"
-    r"(?:을|를)?\s*(?:모두|전부)\s*(?:충족|만족)(?:해?야|하여야|해야|하는)?\s*(?:함|합니다|학생)?\s*[)]?)?"
+    r"(?P<own>\(자체\)\s*)?(?P<common>공통\s*)?(?:(?:지원|신청|선발|추천)\s*(?:자격|요건|대상)|자격\s*요건)"
+    r"(?:\s*요건)?\s*[:：]?\s*(?P<all>[※(]?\s*(?:다음|아래)(?:의)?\s*(?P<count>(?:두|세|네|[2-4])\s*가지\s*)?(?:자격|조건|요건)"
+    r"(?:을|를)?\s*(?:모두|전부)\s*(?:충족|만족)(?:해?야|하여야|해야|하는)?\s*(?:함|합니다|(?P<audience>(?:학부|대학원)\s*재학생)|학생)?\s*[)]?)?"
 )
 _END = re.compile(
-    r"(?:제출\s*서류|필요\s*서류|구비\s*서류|신청\s*(?:방법|내용|기간)|선발\s*인원|장학\s*금액)"
+    r"(?:\(자체\)\s*)?(?:접수\s*방법|선발\s*기준|제출\s*서류|필요\s*서류|구비\s*서류|신청\s*(?:방법|내용|기간)|선발\s*인원|장학\s*금액)"
     r"(?:\s*[:：(※].*)?$"
 )
 _WIDENING = re.compile(
@@ -88,6 +88,31 @@ def _known(rule):
     )
 
 
+_CREDIT_EXCLUSION = re.compile(
+    r"(직전\s*학기|누적)\s*(\d{1,3})\s*학점\s*(미만|이하|초과|이상)\s*"
+    r"이수자는\s*(?:지원|신청)(?:할\s*수\s*없음|\s*불가)"
+)
+# A publisher may print a second score in parentheses without giving the
+# conversion scale. Recover only the explicitly labelled primary measure.
+_GRADE_WITH_EQUIVALENT = re.compile(
+    r"(직전\s*학기|누적)\s*(?:성적\s*기준\s*)?"
+    r"(?:(?:평점\s*평균(?:이)?\s*(?P<gpa>\d(?:\.\d{1,2})?)\s*"
+    r"\(\s*백분위\s*\d{1,3}\s*점\s*\))|(?:백분위(?:\s*환산점)?\s*"
+    r"(?P<percentile>\d{1,3}(?:\.\d+)?)\s*점\s*\(\s*평점\s*평균\s*\d(?:\.\d{1,2})?\s*\)))"
+    r"\s*(?P<op>이상|초과|미만|이하)(?:인\s*(?P<student>재학생))?"
+)
+
+
+def _grade_with_equivalent(text):
+    if not (m := _GRADE_WITH_EQUIVALENT.fullmatch(text)):
+        return None
+    measure = f"평점평균 {m['gpa']}" if m["gpa"] else f"백분위 {m['percentile']}점"
+    grade = condition_rule(f"{m[1]} {measure} {m['op']}")
+    if not _known(grade):
+        return None
+    return conjunction([grade, condition_rule(m["student"])]) if m["student"] else grade
+
+
 def _clause(text):
     """Recognize whole predicates. A projected conjunct always retains its unparsed remainder."""
     t = text.strip()
@@ -137,6 +162,23 @@ def _clause(text):
     # Never turn the failure of one alternative or a preference into a rejection.
     if re.search(r"우대|권고|우선|장려|미적용|예외", t):
         return _unknown(t)
+    if match := _CREDIT_EXCLUSION.fullmatch(t):
+        opposite = {"미만": "이상", "이하": "초과", "초과": "이하", "이상": "미만"}
+        return condition_rule(f"{match[1]} {match[2]}학점 {opposite[match[3]]}")
+    if match := re.fullmatch(
+        r"(직전\s*학기|누적)에\s*(?:이수|취득)한\s*학점이\s*(\d{1,3}\s*학점\s*(?:미만|이하|이상|초과))인\s*(?:자|학생)",
+        t,
+    ):
+        return condition_rule(f"{match[1]} {match[2]}")
+    if grade := _grade_with_equivalent(t):
+        return grade
+    # Only split an independently parseable first predicate from a separately
+    # labelled grade. No units, periods, operators or exceptions cross the join.
+    if pair := re.fullmatch(r"([^,，]+?)(?:이며\s*[,，]?|[,，])\s*(.+)", t):
+        first = condition_rule(pair[1])
+        second = _grade_with_equivalent(pair[2])
+        if first.get("kind") in {"credits", "aid_bracket"} and second:
+            return conjunction([first, second])
     result = condition_rule(t)
     if _known(result):
         return result
@@ -171,13 +213,13 @@ def _rows(doc):
     # A separate quantifier or dangling connector can group several lines.
     if any(
         re.search(
-            r"택\s*[일1]|(?:다음|아래|이들).*(?:하나|어느|선택)|(?:이거나|또는|혹은|그리고|및)\s*[:：]?$|^(?:또는|혹은)",
+            r"택\s*[일1]|(?:다음|아래|이들).*(?:하나|어느|선택)|중\s*(?:어느|하나|택)|(?:이거나|또는|혹은|그리고|및)\s*[:：]?$|^(?:또는|혹은)",
             _surface(b),
         )
         for b in members
     ):
         return None
-    return head, members, doc.blocks[end], bool(label["all"] or label["common"])
+    return head, members, doc.blocks[end], label
 
 
 # Only a complete, known subject label may acquire the following bare value.
@@ -269,7 +311,16 @@ _AWARD_PROHIBITION = re.compile(
 
 
 def _independent_member(t):
-    if _known(_clause(t)) or _academic_alternatives(t) or _AWARD_PROHIBITION.fullmatch(t):
+    if (
+        _known(_clause(t))
+        or _academic_alternatives(t)
+        or _AWARD_PROHIBITION.fullmatch(t)
+        or re.fullmatch(
+            r"(?:(?:지역\s*)?(?:단체장|학교장|기관장)의\s*)?"
+            r"(?:활동\s*확인서|추천서|신청서)\s*(?:소지|제출)\s*필수",
+            t,
+        )
+    ):
         return True
     parts = re.split(
         rf"으로서\s+|하였으며,?\s+|\s+및\s+|,\s+|/|\s+(?={_STUDY_TERM})|\((?=현재\s*졸업학기생)", t
@@ -325,7 +376,9 @@ def _necessary_scope(doc, head, blocks, explicit):
         if block in blocks and not award_exception and not _independent_member(t):
             return False
         if _WIDENING.search(t) and not (
-            award_exception or block in blocks and _academic_alternatives(t)
+            award_exception
+            or block in blocks
+            and (_academic_alternatives(t) or _CREDIT_EXCLUSION.fullmatch(t))
         ):
             return False
         previous = t
@@ -370,15 +423,21 @@ def capture_section(record, doc):
         )
     ):
         return record
-    header, blocks, end, explicit = section
+    header, blocks, end, label = section
     doc, blocks = _join_wrapped(doc, blocks)
     if any(
         len(b.text) > 500 or len(b.locator) > 160 or CONTACT.search(b.text)
         for b in (header, *blocks, end)
     ):
         return record
+    # Attributed school rules describe one stage. An audience plus enumerated
+    # requirements can also have footnotes or an unverified item count. Keep
+    # these newly recognized forms partial, including every recorded predicate.
+    explicit = bool(label["common"] or label["all"]) and not (
+        label["own"] or label["audience"] or label["count"]
+    )
     necessary = _necessary_scope(doc, header, blocks, explicit)
-    rows = []
+    rows = [(header, condition_rule(label["audience"]), False)] if label["audience"] else []
     for block in blocks:
         t = _surface(block)
         if re.fullmatch(r"\|\s*구분\s*\|\s*자격요건\s*\|", t) or re.fullmatch(
@@ -415,12 +474,19 @@ def capture_section(record, doc):
         if rule not in nodes:
             nodes.append(rule)
     combined = conjunction(nodes)
+    if label["audience"] and combined.get("operator") == "all":
+        # An item can repeat the status already stated in the heading.
+        combined = conjunction(list({json_text(r): r for r in combined["conditions"]}.values()))
     try:
         validate_rule(combined)
     except ValueError:
         return record
     if len(json_text(combined)) > 1000:
         return record
+    if label["own"] and old:
+        # The previous excerpt can include a differently attributed requirement.
+        # Preserve it for review without mixing issuers into one executable rule.
+        fields["qualification_context_excerpt"] = old
     fields["required_rule"] = _evidence(
         json_text(combined), doc, header, METHOD, EvidenceStatus.PARTIAL
     )

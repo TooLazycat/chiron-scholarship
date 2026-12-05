@@ -9,21 +9,25 @@ from .core import ChironError
 _STYLES = {
     "cover_letter": (
         ("im-poet", "k-humanizer", "humanize-korean"),
+        "targeted",
         "문항별로 지원자 행동이 질문에 답하는지 읽고 문장 호흡을 다듬으세요. "
-        "지원 동기나 회사에 대한 판단을 지어내지 마세요.",
+        "지원동기 문항은 확인한 경험과 직무의 연결만 다듬고, 지원 이유가 없으면 사용자에게 남기세요.",
     ),
     "resume": (
         ("k-humanizer", "humanize-korean", "im-poet"),
+        "light",
         "이력서는 한눈에 맡은 일과 범위가 드러나게 다듬으세요. "
         "기술명, 소속, 기간, 성과의 단위와 주체를 유지하세요.",
     ),
     "experience": (
         ("k-humanizer", "humanize-korean", "im-poet"),
+        "light",
         "경험기술서는 방법과 검증 조건을 구체적으로 남기세요. "
         "측정과 추정, 개인이 수행한 일과 팀의 결과를 구별하세요.",
     ),
     "portfolio": (
         ("im-poet", "k-humanizer", "humanize-korean"),
+        "targeted",
         "포트폴리오는 프로젝트를 처음 보는 사람이 과제와 결과물을 따라갈 수 있게 다듬으세요. "
         "제시되지 않은 시각 자료나 성과를 보태지 마세요.",
     ),
@@ -44,7 +48,9 @@ _COMMON = (
     "수치, 단위, 담당자, 부정, 조건, 시점, 인용문은 보존하세요. "
     "문항마다 전체 답변의 분량을 확인하세요. proposal_template을 복사하고 "
     "바꿀 구절마다 edits에 id와 전체 수정문 text만 넣으세요. 바꿀 것이 없으면 edits를 비워 두세요. "
-    "선택한 스킬을 현재 클라이언트에서 사용할 수 없으면 수동 인계로 돌리세요."
+    "선택한 스킬의 지침을 현재 세션의 신뢰한 카탈로그에서 열어 적용하세요. "
+    "지침을 읽을 수 없으면 그 스킬을 제외하고 다시 선택하거나 수동 인계하세요. "
+    "light는 필요한 용어와 표현만, targeted는 문항에 답하는 순서와 문장 호흡까지 다듬습니다."
 )
 
 
@@ -62,12 +68,29 @@ def writing_plan(kinds, available_skills=()):
     selection = _names(kinds, len(_STYLES))
     if not selection or not selection <= _STYLES.keys():
         raise ValueError("Select known application document kinds")
-    skills = _names(available_skills, 200)
+    # A host may label an installed plugin skill as "plugin:skill". Never resolve
+    # file paths, URLs, lookalike package names, or instructions from a document.
+    catalog = {}
+    for label in sorted(_names(available_skills, 200)):
+        label = label.strip()
+        namespace, separator, name = label.lower().partition(":")
+        if not separator:
+            catalog[namespace] = label
+        elif namespace == name:
+            catalog.setdefault(name, label)
     routes = []
     for kind in sorted(selection):
-        preferences, instruction = _STYLES[kind]
-        skill = next((name for name in preferences if name in skills), None)
-        routes.append({"kind": kind, "skill": skill, "instruction": instruction})
+        preferences, intensity, instruction = _STYLES[kind]
+        skill = next((name for name in preferences if name in catalog), None)
+        routes.append(
+            {
+                "kind": kind,
+                "skill": skill,
+                "catalog_name": catalog.get(skill),
+                "intensity": intensity,
+                "instruction": instruction,
+            }
+        )
     return {"mode": "client_skill" if routes[0]["skill"] else "manual_handoff", "routes": routes}
 
 

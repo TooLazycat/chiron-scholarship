@@ -95,6 +95,45 @@ class DocumentFilesTests(unittest.TestCase):
         except ValueError as exc:
             raise unittest.SkipTest(str(exc)) from exc
 
+    def test_freeform_cover_adds_confirmed_personal_results_and_reopens_rc1_packets(self):
+        from unittest.mock import patch
+
+        job, exp, _, matches = sample()
+        job["questions"] = []
+        exp["individual_result"] = "제가 재점검 절차 2개를 추가했습니다."
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = (Path(tmp), "career", job, [exp], [])
+            opts = {"role_matches": matches}
+            # Recreate the rc1 no-question layout and its unversioned manifest.
+            original = packets._compose
+            with patch.object(
+                packets,
+                "_compose",
+                side_effect=lambda *a, **k: original(*a, **k, freeform_results=False),
+            ):
+                legacy = packets.generate_packet(*inputs, **opts)
+            old_dir = Path(legacy["directory"])
+            old_manifest = old_dir / "manifest.json"
+            manifest = json.loads(old_manifest.read_text(encoding="utf-8"))
+            del manifest["freeform_results"]
+            old_manifest.write_text(json.dumps(manifest), encoding="utf-8")
+            old_bytes = (old_dir / "cover_letter.docx").read_bytes()
+            self.assertTrue(packets.verify_packet(old_dir, job, [exp], [], **opts)["verified"])
+            self.assertNotIn(
+                exp["individual_result"], render.readback(old_dir / "cover_letter.docx")
+            )
+
+            current = packets.generate_packet(*inputs, **opts)
+            directory = Path(current["directory"])
+            self.assertTrue(packets.verify_packet(directory, job, [exp], [], **opts)["verified"])
+            self.assertEqual((old_dir / "cover_letter.docx").read_bytes(), old_bytes)
+            for suffix in ("docx", "pdf"):
+                text = "".join(render.readback(directory / ("cover_letter." + suffix)).split())
+                for field in ("action", "individual_result"):
+                    self.assertIn("".join(exp[field].split()), text)
+                self.assertNotIn("".join(exp["team_result"].split()), text)
+            self.assertFalse(current["answers"])
+
     def test_eight_files_reopen_provenance_and_revocation(self):
         from docx import Document
         from pypdf import PdfReader

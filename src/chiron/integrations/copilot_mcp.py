@@ -52,12 +52,22 @@ def register(chiron, token, tool, read_only, local_write):
             list[Literal["resume", "cover_letter", "experience", "portfolio"]],
             Field(min_length=1, max_length=4),
         ],
-        available_skills: Annotated[list[str], Field(max_length=8)],
+        available_skills: Annotated[
+            list[str],
+            Field(
+                max_length=8,
+                description=(
+                    "첫 요청 전 현재 호스트의 설치 카탈로그에서 im-poet, k-humanizer, "
+                    "humanize-korean을 확인하고, 사용할 수 있는 이름만 전달하세요."
+                ),
+            ),
+        ],
         confirmed: Annotated[bool, Field(strict=True)],
         question_ids: Annotated[list[str], Field(max_length=100)] | None = None,
     ) -> dict[str, Any]:
         """사용자가 현재 AI 세션에 해당 문서 구절을 공유하도록 승인했을 때만 요청합니다.
-        설치된 윤문 스킬 이름을 전달합니다. 빈 목록이면 수동으로 인계합니다.
+        카탈로그에서 현재 사용할 수 있는 스킬을 먼저 확인합니다. 빈 목록이면 수동 인계합니다.
+        선택된 catalog_name의 지침을 직접 열고 intensity에 맞춰 적용합니다.
         응답의 proposal_template을 복사하고 edits에 바꿀 구절의 id와 전체 수정문 text를 넣습니다."""
         return writing_request(
             LocalApplicationSession(chiron, token, writing=True),
