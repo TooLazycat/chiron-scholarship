@@ -1,5 +1,7 @@
 # CHIRON 현재 상태와 착수 조사
 
+Be My Agent용 v0.4.0 이식 후보가 공개 wheel에서 합성 QA와 고객지원용 지원 서류를 준비한다. 빌더 보안 검수와 운영 상태의 증거는 별도 기록한다. [빌더 이식 검증](../deploy/be-my-agent/v040-integration.md)
+
 <!-- chiron:verified-state:start -->
 ## 검증 기록에서 읽은 현재 상태
 
