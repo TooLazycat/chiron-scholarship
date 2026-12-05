@@ -1,6 +1,6 @@
 # CHIRON 현재 상태와 착수 조사
 
-현재 소스는 v0.4.1rc2다. PR #32에서 통합한 운영체제별 설치와 복원 수정을 반영했다. 일반 설치 대상은 공개판 v0.4.0이다. [후보 설치와 복원](RELEASE-0.4.1rc2.md)
+v0.4.1rc2 제품 커밋은 `f0e4316`이다. 두 번 빌드한 배포 파일 15개가 각각 일치했다. 로컬 Mac과 GitHub의 macOS 15, Windows Server 2025, Ubuntu 24.04에서 같은 설치 ZIP으로 새 설치, v0.4.0에서의 업데이트, 개인 DB 이전과 백업 복원을 확인했다. rc2는 미게시 후보이며 일반 설치에는 공개판 v0.4.0을 사용한다. [배포 파일과 설치 시험](../verification/distribution-041rc2/README.md), [후보 설치와 복원](RELEASE-0.4.1rc2.md)
 
 rc1 개발 평가에서 새 공식 공고 9건 중 전체 본문의 접수 상태가 일치한 공고는 6건이었다. 앞서 제품 `6955a42`를 고정한 뒤 평가한 공고 2건은 두 건 모두 일치했다. 개인별 조건부 자격의 독립 성능은 미측정이다. [9건의 접수 상태](../verification/final-041/generalization/README.md), [동결 후 2건](../verification/final-041/prospective/README.md)
 

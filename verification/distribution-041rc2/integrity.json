@@ -1,0 +1,116 @@
+{
+  "결과": "통과",
+  "제품 Git 커밋": "f0e4316eaa57af48cae036535847cb187d0e6f5b",
+  "제품·검증 커밋의 로컬 게이트": {
+    "f0e4316eaa57af48cae036535847cb187d0e6f5b": {
+      "전체": 846,
+      "성공": 843,
+      "운영체제별 제외": 3
+    },
+    "bc240a4edcd4fe151867c05748bfd7929af2c1da": {
+      "전체": 846,
+      "성공": 843,
+      "운영체제별 제외": 3
+    }
+  },
+  "두 빌드와 대조한 전체 파일": {
+    "release-sbom.cdx.json": "dd1018775c000645966f2e495f74376f228cca53e1e6728a36429237b27431e4",
+    "project-chiron-0.4.1rc2-source.zip": "eaeee8179c087a492c645e9a3157026eda3a3fbde37f0e97d9ba8377909ec94b",
+    "runtime-macos-arm64-cp314.cdx.json": "b69e36c598dbc26daf48b8bd52b45cb4174bd4fbf8016228e29d95cf637674ea",
+    "identity.json": "c87bfeb75b95ba2febb2ce4f7db230dcbd5e9381617a5c4ef251f6a70f362918",
+    "application-extras-sbom.cdx.json": "2a14c976b563314c920d3c99d3dcbc3a4e775fd1ba0f99d64f41dd2467dfe847",
+    "SHA256SUMS": "e4dcb54c97fb84cd188ec36969a0b8b2c6d58169141aa324c9fbd0804c6d170e",
+    "public/project-chiron-v0.4.1rc2.zip": "f7840acb64c7bc6b9e3899d1b38ce24d8b367652fa0b60eff2361c88ae02ce49",
+    "public/project_chiron-0.4.1rc2-py3-none-any.whl": "36ba8b3b33f8b184a42b5e44f9f4a2cc5afeaeecf4c9afb1b956f1a7bf2a6b2b",
+    "client-packages/chiron-antigravity-0.4.1rc2.zip": "e97044e67d69b05ad3af165c3ead3ff7c6ce2c72cc2f1698ddb4416d5c9d390e",
+    "client-packages/chiron-gemini-0.4.1rc2.zip": "fb7bc0354fb3901290701faa4f2451f1f27f086fccff6b47362e60708fc654da",
+    "client-packages/chiron-claude-desktop-0.4.1rc2.mcpb": "2f6fc68e66d9a69a7b48589360246fe5dc0a30df459e80f5084e6367c5433237",
+    "client-packages/chiron-openai-0.4.1rc2.zip": "146886f1a10e07dd420f161848fc2dd41fb1867a5632d5292962dbac7e6aff16",
+    "client-packages/chiron-claude-code-0.4.1rc2.zip": "a4c568a802a89426588a0942a722ea3bc1b28d921b875480381cbadc4c6f1924",
+    "client-packages/chiron-installer-skill-0.4.1rc2.zip": "86910754e972731700d1d43a031460099abef80a328b8d642d0a6593fd17b243",
+    "client-packages/chiron-codex-marketplace-0.4.1rc2.zip": "c2622a1fce279736394aea6c07e350efb5beedc0d4bf2fb750762a2920707640"
+  },
+  "설치 ZIP": {
+    "git_commit": "f0e4316eaa57af48cae036535847cb187d0e6f5b",
+    "verified_files": 204,
+    "zip_sha256": "f7840acb64c7bc6b9e3899d1b38ce24d8b367652fa0b60eff2361c88ae02ce49",
+    "distribution": "public-synthetic"
+  },
+  "v0.4.0 실물 ZIP": {
+    "git_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+    "verified_files": 195,
+    "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+    "distribution": "public-synthetic"
+  },
+  "제품 wheel RECORD": {
+    "version": "0.4.1rc2",
+    "sha256": "36ba8b3b33f8b184a42b5e44f9f4a2cc5afeaeecf4c9afb1b956f1a7bf2a6b2b",
+    "wheel": "project_chiron-0.4.1rc2-py3-none-any.whl"
+  },
+  "클라이언트 패키지 수": 7,
+  "CycloneDX 1.6 실물 의존성 수": {
+    "release-sbom.cdx.json": 30,
+    "runtime-macos-arm64-cp314.cdx.json": 30,
+    "application-extras-sbom.cdx.json": 9
+  },
+  "네이티브 실기": {
+    "windows": {
+      "운영체제": "Windows",
+      "커널": "2025Server",
+      "CPU": "AMD64",
+      "Python": "3.14.10",
+      "wheel 수": 31,
+      "lock SHA-256": "233ee7ca73f5e7e87698ccd8348e5a181d45312aa39185d1bbfdb42dfb280e21",
+      "MCP 단계 수": 4,
+      "권한 종류": "DACL",
+      "DB 스키마": [
+        7,
+        9
+      ]
+    },
+    "linux": {
+      "운영체제": "Linux",
+      "커널": "7.0.0-1020-azure",
+      "CPU": "x86_64",
+      "Python": "3.14.10",
+      "wheel 수": 30,
+      "lock SHA-256": "326d58642090f095991ff9c82eac00c353dbfe4d5dab3834ed37a36fc542ba63",
+      "MCP 단계 수": 4,
+      "권한 종류": "POSIX",
+      "DB 스키마": [
+        7,
+        9
+      ]
+    },
+    "macos": {
+      "운영체제": "Darwin",
+      "커널": "24.6.0",
+      "CPU": "arm64",
+      "Python": "3.14.10",
+      "wheel 수": 30,
+      "lock SHA-256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+      "MCP 단계 수": 4,
+      "권한 종류": "POSIX",
+      "DB 스키마": [
+        7,
+        9
+      ]
+    }
+  },
+  "대조한 영수증 SHA-256": {
+    "build.json": "bc3adf294511cd2c1428d72836160d3f26045e02765e75ef504bb4ed554a9750",
+    "retained.json": "d90fc5a6956e5ac47669899cf7b8d706f7c8203f2531c5961495f9e55125e127",
+    "canonical-remote.json": "bf6687696ccee323d283f7b1e67762ea3076db42b4e307870eea4fc2c280321a",
+    "product-gate.json": "04200d7c21bfcd8934d7a6e9f9614343626536dfc77b3c6936b01b8b70ee1adc",
+    "validation-gate.json": "9d4635d2bc508215d058675d4353e3936419b38d8528dfbffd3ad67b92715712",
+    "f0e4316eaa57af48cae036535847cb187d0e6f5b-git.json": "4dce2733a776e51f69c7e0069d699fc9a76fe94ed312bc23238101e670890a80",
+    "bc240a4edcd4fe151867c05748bfd7929af2c1da-git.json": "c65e86cbf794c4062e3b0ec556006384666a91526b9d987bd3686f806be01af3",
+    "windows-native.json": "58b71f55f9e2f7bcde61cb7b0cbe5b7f61ab0b7ad2460e968eda4eb7f9337d80",
+    "windows-wheelhouse.json": "63060b859d7533ece9e8b40c1ab2c0a5d97991823f560f018bd7c95cb761ad2c",
+    "linux-native.json": "30a110f1ed8e889f8620018b068b79601e321dfc60536454c466f249b4dff717",
+    "linux-wheelhouse.json": "3c77dff576f13a29214bef98659cc0d3a312ee30b2900be999039e28d3836d7c",
+    "macos-native.json": "dcaf4c37f724e30cfe7f57ac5700e87f8e3dd4fbdf94ee8ac19b448b11172dc1",
+    "macos-wheelhouse.json": "11ae534cbc5f53b7f1577ca475d1b1e78543a27eaeafd27ebbf0446a418af01e"
+  },
+  "범위": "소스 ZIP은 전체 압축 바이트, 커밋 표식과 공개 제품 파일을 대조했다. 보존 자료 중 봉인 경로는 Git 객체 지문만 비교했다. PR 21과 이슈 31 및 Builder 브랜치는 보존 영수증의 조회 시점 메타데이터를 사용했다. Windows·Linux 외부 wheel은 러너가 실물에서 계산한 파일별 지문과 제공한 lock 행을 재대조했다. macOS 내장 및 선택 의존성은 로컬 실물 바이트를 독립 검산했다. 전체 릴리스 SBOM의 macOS 3.12·3.15 전용 wheel은 원본 목록과 고정 지문이 제공되며 이번 실물 바이트 검산 범위는 3.14다."
+}
