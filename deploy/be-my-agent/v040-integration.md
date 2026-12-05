@@ -1,6 +1,6 @@
 # CHIRON v0.4.0 Be My Agent 이식 후보
 
-제품 커밋은 `2d0d301`, 공개 설치 검증의 main은 `303d5ad`다. 후보 `0.4.0-build.1`은 공개 wheel `project_chiron-0.4.0-py3-none-any.whl`의 SHA-256 `6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05`를 검증하고 설치한다. 빌더 Git 소스 폼에는 본 저장소의 검증 커밋, `deploy/be-my-agent/Dockerfile.v040`, 포트 8000과 Streamable HTTP `/mcp`를 지정한다. 준비 상태는 `/readyz`다. build.5와 build.6의 고정 커밋, 루트 Dockerfile, 검수 이력은 각 배포판을 복원하는 데 사용한다. [공개 제품](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0) · [기존 후보](build6-operations.md)
+제품 커밋은 `2d0d301`, 공개 설치 검증의 main은 `303d5ad`다. 후보 `0.4.0-build.2`는 공개 wheel `project_chiron-0.4.0-py3-none-any.whl`의 SHA-256 `6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05`를 검증하고 설치한다. 빌더 소스 전용 브랜치 `bemyagent-v040-candidate`는 같은 `Dockerfile.v040`을 루트 `Dockerfile`로 제공한다. Git 소스 폼의 포트는 8000, Streamable HTTP 경로는 `/mcp`다. 준비 상태는 `/readyz`다. build.5와 build.6의 고정 커밋, 루트 Dockerfile, 검수 이력은 각 배포판을 복원하는 데 사용한다. [공개 제품](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0) · [기존 후보](build6-operations.md)
 
 ## 도구와 자료
 
@@ -21,7 +21,13 @@ im-poet `0.8.2.3` 고정 Git 커밋과 원문 SHA-256을 대조해 지원 문서
 
 Mac에서 실제 공개 wheel을 별도 환경에 설치해 MCP 호출 61건과 거절 8건을 확인했다. 서로 다른 두 호출이 같은 합성 포트폴리오로 파일 총 16개를 생성했고, 네 문항의 경험과 분량을 대조했다. 윤문 수정 1건은 통과했고 4건은 보류 또는 거절했다. 공개 DB는 그대로였고 승인되지 않은 출처는 403, 개인 MCP 경로는 404였다. 로컬 기록의 시간은 해당 실기에서의 MCP 응답이며 모델 추론과 네트워크는 포함하지 않는다. [로컬 결과](v040-local.json)
 
-빌더 모니터링은 기존 모델 사용량 3,816토큰, 64원 및 잔여 크레딧 599,936원을 표시했다. 모델 목록에는 운영자 제공 `claude-opus-5-5`만 표시됐다. 파라미터 제어의 `reasoning effort`는 미지정이 기본이며 켜면 입력란에 `medium`이 표시된다. 그 외 값이 받아들여지는지, 모델 전환 및 선택 효과는 실제 호출을 통해 확인해야 한다. 공식 대회 안내는 지정 한도의 무상 토큰을 명시한다. MCP의 컴퓨팅 단가, 크레딧 소진 시 중지 또는 초과 청구 여부는 미확인이다. 보안 검수는 서버의 릴리즈 생성, 운영 활성화는 별도 배포 버튼에서 진행한다. [대회 운영 안내](https://arena.aifactory.space/bemyagent) · [MCP 릴리즈 안내](https://docs.be-myagent.ai/provider-guide/flow/editor/mcp)
+빌더 모니터링은 검수 신청 전과 직후에 기존 모델 사용량 3,816토큰, 64원 및 잔여 크레딧 599,936원을 표시했다. MCP 운영 사용료 표시는 0원이었다. 모델 목록에는 운영자 제공 `claude-opus-5-5`만 표시됐다. 파라미터 제어의 `reasoning effort`는 미지정이 기본이며 켜면 입력란에 `medium`이 표시된다. 그 외 값이 받아들여지는지, 모델 전환 및 선택 효과는 실제 호출을 통해 확인해야 한다. 공식 대회 안내는 지정 한도의 무상 토큰을 명시한다. MCP의 컴퓨팅 단가, 크레딧 소진 시 중지 또는 초과 청구 여부는 미확인이다. 보안 검수는 서버의 릴리즈 생성, 운영 활성화는 별도 배포 버튼에서 진행한다. [대회 운영 안내](https://arena.aifactory.space/bemyagent) · [MCP 릴리즈 안내](https://docs.be-myagent.ai/provider-guide/flow/editor/mcp)
+
+### 빌더 이식 상태
+
+워크스페이스의 기존 리소스와 에이전트를 보존하고 별도 `chiron-contest-mcp-v040` 리소스와 `project-chiron-040-contest` 에이전트 초안을 만들었다. 초안은 개인 파일 첨부를 껐고 채팅, 에이전트, 출력 및 im-poet 기반 스킬 카드와 하네스를 저장했다. 검수용 컴퓨팅은 1 vCPU, 2 GB, 인스턴스 1개다. 빌더는 배포된 MCP만 에이전트에 연결할 수 있다. 모델이 실제 스킬을 읽었는지와 자연어 과업 성능은 운영 연결이 확인된 뒤 검증한다.
+
+첫 빌더 검수 `0.4.0-build.1`은 이미지 빌드의 `BackoffLimitExceeded`로 반려됐다. 빌더가 제공한 메시지로는 실패한 빌드 단계를 식별할 수 없었다. Linux CI에서 당시 이미지 빌드와 MCP 도구 호출은 통과했다. 첫 CI 시도에서 동결 설정이 시험 자료 초기화를 막았고, 격리 시험 컨테이너의 초기화만 허용한 뒤 다시 검사했다. 후속 빌드에서는 재다운로드해 확인한 같은 wheel을 소스에 포함해 빌드 시 GitHub 릴리스 다운로드 의존성을 줄였다. [Linux 빌드 및 프로토콜 검사](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47479813817)
 
 ### 빌더 비교 시나리오
 

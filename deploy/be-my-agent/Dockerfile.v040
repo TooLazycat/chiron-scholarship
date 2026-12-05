@@ -1,6 +1,6 @@
 FROM python:3.14.10-slim-trixie
 WORKDIR /opt/chiron
-LABEL org.opencontainers.image.version="0.4.0-build.1" \
+LABEL org.opencontainers.image.version="0.4.0-build.2" \
       org.opencontainers.image.revision="2d0d301e5824c28f29a71bdca9a28aa5c5d37fca" \
       org.opencontainers.image.source="https://github.com/jhchoi0309/Project-CHIRON"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
@@ -12,8 +12,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 COPY configs/distribution-constraints.txt ./constraints.txt
 COPY deploy/be-my-agent/requirements-v040.txt ./
-RUN python -c 'import pathlib, urllib.request; name = "project_chiron-0.4.0-py3-none-any.whl"; url = "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/" + name; response = urllib.request.urlopen(url, timeout=60); pathlib.Path(name).write_bytes(response.read(440511)); response.close()' \
-    && echo "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05  project_chiron-0.4.0-py3-none-any.whl" | sha256sum -c - \
+COPY deploy/be-my-agent/project_chiron-0.4.0-py3-none-any.whl ./
+RUN echo "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05  project_chiron-0.4.0-py3-none-any.whl" | sha256sum -c - \
     && python -m pip install --no-cache-dir --only-binary=:all: --constraint constraints.txt --constraint requirements-v040.txt './project_chiron-0.4.0-py3-none-any.whl[mcp,application-documents]' \
     && python -m pip check
 COPY deploy/be-my-agent/seed.py deploy/be-my-agent/official_seed.py deploy/be-my-agent/v040_seed.py deploy/be-my-agent/v040-notices.json ./
