@@ -1109,12 +1109,15 @@ def _labelled(lines, title):
         for line in lines:
             if ROUND_EXCLUSION.search(line.text):
                 continue
-            if application_section(line.text) or re.search(
+            has_round_heading = application_section(line.text) or re.search(
                 r"\d+\s*차\s*(?:접수|신청|모집|선발|전형)", line.text
+            )
+            if (
+                has_round_heading
+                and set(re.findall(r"\d+차", "".join(line.text.split()))) - title_rounds
             ):
-                if set(re.findall(r"\d+차", "".join(line.text.split()))) - title_rounds:
-                    title_rounds.clear()
-                    break
+                title_rounds.clear()
+                break
     # Distinct labelled fields can share a table row or one paragraph. Only split when
     # the next phrase actually starts a field. A slash inside a calendar date is retained.
     cells = []
