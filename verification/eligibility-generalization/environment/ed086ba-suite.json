@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "ran": 866,
+  "passed": 863,
+  "skipped": [
+    {
+      "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+      "reason": "Linux extended attribute test"
+    },
+    {
+      "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+      "reason": "Windows DACL test"
+    },
+    {
+      "test": "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner",
+      "reason": "Windows DACL test"
+    }
+  ],
+  "unexpected_skips": [],
+  "failures": [],
+  "expected_failures": [],
+  "unexpected_successes": []
+}

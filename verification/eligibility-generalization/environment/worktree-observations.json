@@ -1,0 +1,27 @@
+{
+  "schema": "chiron.mutable-worktree-observations/1",
+  "runs": [
+    {
+      "run": "preliminary-target",
+      "head_observed_at_end": "793a3b696fdbcb701ee809ff0504b7d1c6adb9b2",
+      "source_sha256_at_start": "a6e6e35033e15d8ccbfc8f96fd365507f0aeb629fcc00a12ec7b1f9d2bc3e3be",
+      "source_sha256_at_end": "1d7df08d607c910c978d5d510c04114d42ddfb16b020c190936b06ba933143c2",
+      "ran": 51,
+      "passed": 50,
+      "skipped": 1,
+      "failures": [],
+      "usable_as_fixed_commit_evidence": false
+    },
+    {
+      "run": "preliminary-suite",
+      "head_observed_at_end": "14062c5798b8a8d32ec6d32430f24127ac074686",
+      "source_sha256_at_start": "e18b46e0791c56d6a56a3d069505da5f89653e30e3c0cc895c786782b5b64be2",
+      "source_sha256_at_end": "02d65bad29a2f106c1e3ea152eee4cd9b1b8cfd5184254104664782329e1a6bc",
+      "ran": 870,
+      "passed": 867,
+      "skipped": 3,
+      "failures": [],
+      "usable_as_fixed_commit_evidence": false
+    }
+  ]
+}

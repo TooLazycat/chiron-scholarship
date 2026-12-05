@@ -1,0 +1,138 @@
+{
+  "schema": "chiron.eligibility-research-development-metrics/1",
+  "partition": "development",
+  "notices": 10,
+  "product": "f9024f41f2d3757095b15e35915ecac9878c7112",
+  "engine_source_sha256": "14cc84ac20cad107fff10bfa583858ac3946c416fd2e7b6cce86820bf28de9bf",
+  "task_identity": "native_record_key",
+  "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "development_gold_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+  "records_sha256_sorted_compact": "3cad172f737b05ed88deb5ad81a4a2a286d4ecb7bcc9120bda36e103f1901be0",
+  "metrics": {
+    "bound_rule_accuracy": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "eligibility_abstention": {
+      "micro": {
+        "numerator": 65,
+        "denominator": 70,
+        "rate": 0.9286
+      },
+      "macro_rate": 0.9286,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "eligibility_accuracy": {
+      "micro": {
+        "numerator": 44,
+        "denominator": 70,
+        "rate": 0.6286
+      },
+      "macro_rate": 0.6286,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "eligibility_missing": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 70,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "eligible_recall": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "macro_rate": null,
+      "macro_defined_notices": 0,
+      "registered_notices": 10
+    },
+    "false_eligible": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 70,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "false_ineligible": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 39,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "ineligible_recall": {
+      "micro": {
+        "numerator": 5,
+        "denominator": 31,
+        "rate": 0.1613
+      },
+      "macro_rate": 0.125,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "legacy_field_reference_match": {
+      "micro": {
+        "numerator": 3,
+        "denominator": 41,
+        "rate": 0.0732
+      },
+      "macro_rate": 0.075,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "logical_shape_accuracy": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    },
+    "typed_condition_precision": {
+      "micro": {
+        "numerator": 27,
+        "denominator": 32,
+        "rate": 0.8438
+      },
+      "macro_rate": 0.7648,
+      "macro_defined_notices": 9,
+      "registered_notices": 10
+    },
+    "typed_condition_recall": {
+      "micro": {
+        "numerator": 27,
+        "denominator": 37,
+        "rate": 0.7297
+      },
+      "macro_rate": 0.705,
+      "macro_defined_notices": 10,
+      "registered_notices": 10
+    }
+  },
+  "unmeasured": {
+    "conditional_precision_and_recall": "no_registered_readiness_labels",
+    "evidence_completeness": "no_registered_requirement_evidence_slots"
+  }
+}

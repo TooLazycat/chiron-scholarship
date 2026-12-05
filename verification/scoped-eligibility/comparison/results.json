@@ -1,0 +1,2371 @@
+{
+  "schema": "chiron.scoped-eligibility-comparison/1",
+  "candidate": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+  "fork": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+  "entry_point": "chiron.readiness.assess_readiness",
+  "decision_field": "decision",
+  "identity": "native_record_key",
+  "harness_sha256": "4cfd0b0f7246688bb60da2e03bd9c253bb417a09e5b3f6d6a1cb3b408aaafdaa",
+  "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052",
+  "new_model_calls": 0,
+  "preregistered_synthetic_controls": {
+    "fixtures_sha256": {
+      "cases.json": "82fb62d34ea124c04b25b38b0bf5bb4bd6a5bd1e071d5d733a1bac6203f9687a",
+      "scope-cases.json": "421cdc9f46d13a11e2c6e1853775b48e270b1c44d96b2fa3455f5bb98ed999fc"
+    },
+    "materializer_sha256": "5ea688a214cb11b3ba94c767ca4c5e7821486646009bf97c15ccb9511e08264d",
+    "registered_cases": 13,
+    "as_of": "2026-11-28T07:00:00+00:00",
+    "synthetic_observed_at": "2026-11-28T06:00:00+00:00",
+    "packet_sha256": "d98cb5a1d8ad6f585fed15ee797319f2b83875dc13a469ff56c8fa30df2e8a32",
+    "snapshot_sha256": "28071badcc2b7700379790334e74b1d61ed9f6f6d9c2ade737949358f6a7dfad",
+    "registered_assertions": {
+      "other-institution": "must_not_reject",
+      "other-applicant-group": "must_not_reject",
+      "different-measurement": "must_not_reject",
+      "exemption-in-sibling": "must_not_reject",
+      "revision-adds-path": "must_not_reject",
+      "unavailable-at-evaluation": "must_not_reject",
+      "withdrawn": "must_not_reject",
+      "known-required-and-unrelated-document": "reject_with_proof",
+      "unresolved-sibling-no-reversal": "reject_with_proof",
+      "group-qualified-mandatory": "must_not_reject",
+      "reversal-in-administrative-section": "must_not_reject",
+      "scope-revision": "must_not_reject",
+      "unrelated-unknown-cannot-be-failed-witness": "must_not_reject"
+    },
+    "arms": {
+      "off": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "56b9b52f3782465330bb3170c9e61f404fbf957bd618d0ccdf189eb8d306e75b",
+        "decisions": {
+          "other-institution": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "other-applicant-group": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "different-measurement": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "exemption-in-sibling": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "revision-adds-path": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unavailable-at-evaluation": {
+            "applicant": "INELIGIBLE"
+          },
+          "withdrawn": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "known-required-and-unrelated-document": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unresolved-sibling-no-reversal": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "group-qualified-mandatory": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "reversal-in-administrative-section": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "scope-revision": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unrelated-unknown-cannot-be-failed-witness": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "rejection_assertions": {
+          "false_rejections": [
+            1,
+            11
+          ],
+          "false_rejection_cases": [
+            "unavailable-at-evaluation"
+          ],
+          "positive_rejections": [
+            0,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            10,
+            13
+          ],
+          "abstained": 12
+        }
+      },
+      "publisher_proof": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "aa1c9a89597dfdfd3f204e5a98c3c33897060e523bb0abecfe6cd5f3f661a770",
+        "decisions": {
+          "other-institution": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "other-applicant-group": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "different-measurement": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "exemption-in-sibling": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "revision-adds-path": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unavailable-at-evaluation": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "withdrawn": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "known-required-and-unrelated-document": {
+            "applicant": "INELIGIBLE"
+          },
+          "unresolved-sibling-no-reversal": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "group-qualified-mandatory": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "reversal-in-administrative-section": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "scope-revision": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unrelated-unknown-cannot-be-failed-witness": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {
+          "known-required-and-unrelated-document": {
+            "applicant": "647a8a3d2bf281d382a179cf7dcc2322406396c9d98c1378f6ced107e60e8399"
+          }
+        },
+        "proof_policy": {
+          "known-required-and-unrelated-document": {
+            "applicant": "publisher_proof"
+          }
+        },
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            11
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            1,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            1,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            12,
+            13
+          ],
+          "abstained": 12
+        }
+      },
+      "scoped_necessity": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "aa1c9a89597dfdfd3f204e5a98c3c33897060e523bb0abecfe6cd5f3f661a770",
+        "decisions": {
+          "other-institution": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "other-applicant-group": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "different-measurement": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "exemption-in-sibling": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "revision-adds-path": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unavailable-at-evaluation": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "withdrawn": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "known-required-and-unrelated-document": {
+            "applicant": "INELIGIBLE"
+          },
+          "unresolved-sibling-no-reversal": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "group-qualified-mandatory": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "reversal-in-administrative-section": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "scope-revision": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unrelated-unknown-cannot-be-failed-witness": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {
+          "known-required-and-unrelated-document": {
+            "applicant": "647a8a3d2bf281d382a179cf7dcc2322406396c9d98c1378f6ced107e60e8399"
+          }
+        },
+        "proof_policy": {
+          "known-required-and-unrelated-document": {
+            "applicant": "publisher_proof"
+          }
+        },
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            11
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            1,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            1,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            12,
+            13
+          ],
+          "abstained": 12
+        }
+      },
+      "safe": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "71e80931eba0fd9746bd04977460519b48ee90548dfff20d3c7382f1f216e50b",
+        "decisions": {
+          "other-institution": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "other-applicant-group": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "different-measurement": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "exemption-in-sibling": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "revision-adds-path": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unavailable-at-evaluation": {
+            "applicant": "INELIGIBLE"
+          },
+          "withdrawn": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "known-required-and-unrelated-document": {
+            "applicant": "INELIGIBLE"
+          },
+          "unresolved-sibling-no-reversal": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "group-qualified-mandatory": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "reversal-in-administrative-section": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "scope-revision": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unrelated-unknown-cannot-be-failed-witness": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "rejection_assertions": {
+          "false_rejections": [
+            1,
+            11
+          ],
+          "false_rejection_cases": [
+            "unavailable-at-evaluation"
+          ],
+          "positive_rejections": [
+            1,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            11,
+            13
+          ],
+          "abstained": 11
+        }
+      },
+      "full": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "a51c5935930b243e77fd4c538ca0347df7c76cdeb48ff7dbca17bd4f59436c3c",
+        "decisions": {
+          "other-institution": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "other-applicant-group": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "different-measurement": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "exemption-in-sibling": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "revision-adds-path": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unavailable-at-evaluation": {
+            "applicant": "INELIGIBLE"
+          },
+          "withdrawn": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "known-required-and-unrelated-document": {
+            "applicant": "INELIGIBLE"
+          },
+          "unresolved-sibling-no-reversal": {
+            "applicant": "INELIGIBLE"
+          },
+          "group-qualified-mandatory": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "reversal-in-administrative-section": {
+            "applicant": "INELIGIBLE"
+          },
+          "scope-revision": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "unrelated-unknown-cannot-be-failed-witness": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "rejection_assertions": {
+          "false_rejections": [
+            2,
+            11
+          ],
+          "false_rejection_cases": [
+            "unavailable-at-evaluation",
+            "reversal-in-administrative-section"
+          ],
+          "positive_rejections": [
+            2,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            11,
+            13
+          ],
+          "abstained": 9
+        }
+      }
+    }
+  },
+  "synthetic_paraphrases": {
+    "fixtures_sha256": {
+      "defaults_cases_sha256": "82fb62d34ea124c04b25b38b0bf5bb4bd6a5bd1e071d5d733a1bac6203f9687a",
+      "paraphrases/cases.json": "a24dabc99c873c906e41da45df4e005c8131404318abb1f731cd432c494124a2"
+    },
+    "materializer_sha256": "5ea688a214cb11b3ba94c767ca4c5e7821486646009bf97c15ccb9511e08264d",
+    "registered_cases": 4,
+    "as_of": "2026-11-28T07:00:00+00:00",
+    "synthetic_observed_at": "2026-11-28T06:00:00+00:00",
+    "packet_sha256": "b0fd939388e276137ffa4912c444faa7a024a33b8a967161c3fd9673a1ea9ace",
+    "snapshot_sha256": "ab2b67234c73860f8a47f4a41ef64e90c2986391371637a89f1dfaabbba20331",
+    "registered_assertions": {
+      "all-paths-enrollment": "reject_with_proof",
+      "all-paths-exemption": "must_not_reject",
+      "irrelevant-language-waiver": "reject_with_proof",
+      "all-within-one-route": "must_not_reject"
+    },
+    "arms": {
+      "off": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "864ea81d75d84cdfc3cebfe8bb0e3c2d08b9e3315383d795dbf9552cd681fa30",
+        "decisions": {
+          "all-paths-enrollment": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-paths-exemption": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "irrelevant-language-waiver": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-within-one-route": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            2
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            0,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            2,
+            4
+          ],
+          "abstained": 4
+        }
+      },
+      "publisher_proof": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "864ea81d75d84cdfc3cebfe8bb0e3c2d08b9e3315383d795dbf9552cd681fa30",
+        "decisions": {
+          "all-paths-enrollment": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-paths-exemption": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "irrelevant-language-waiver": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-within-one-route": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {},
+        "proof_policy": {},
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            2
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            0,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            2,
+            4
+          ],
+          "abstained": 4
+        }
+      },
+      "scoped_necessity": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "864ea81d75d84cdfc3cebfe8bb0e3c2d08b9e3315383d795dbf9552cd681fa30",
+        "decisions": {
+          "all-paths-enrollment": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-paths-exemption": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "irrelevant-language-waiver": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-within-one-route": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {},
+        "proof_policy": {},
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            2
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            0,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            2,
+            4
+          ],
+          "abstained": 4
+        }
+      },
+      "safe": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "864ea81d75d84cdfc3cebfe8bb0e3c2d08b9e3315383d795dbf9552cd681fa30",
+        "decisions": {
+          "all-paths-enrollment": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-paths-exemption": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "irrelevant-language-waiver": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-within-one-route": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            2
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            0,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            2,
+            4
+          ],
+          "abstained": 4
+        }
+      },
+      "full": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "864ea81d75d84cdfc3cebfe8bb0e3c2d08b9e3315383d795dbf9552cd681fa30",
+        "decisions": {
+          "all-paths-enrollment": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-paths-exemption": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "irrelevant-language-waiver": {
+            "applicant": "NEEDS_VERIFICATION"
+          },
+          "all-within-one-route": {
+            "applicant": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "rejection_assertions": {
+          "false_rejections": [
+            0,
+            2
+          ],
+          "false_rejection_cases": [],
+          "positive_rejections": [
+            0,
+            2
+          ],
+          "positive_rejections_with_proof": [
+            0,
+            2
+          ],
+          "nonrejection_or_rejection_behavior_correct": [
+            2,
+            4
+          ],
+          "abstained": 4
+        }
+      }
+    }
+  },
+  "development": {
+    "source_inputs_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+    "labels_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+    "as_of": "2026-12-04T00:00:00+09:00",
+    "snapshot_sha256": "c7da30c3bc97cdfcb7ea61e0456c094f7bb2e4a720cb2a9a294099ec5217879e",
+    "default_capture_sha256": "c7da30c3bc97cdfcb7ea61e0456c094f7bb2e4a720cb2a9a294099ec5217879e",
+    "fork_default_capture_sha256": "c7da30c3bc97cdfcb7ea61e0456c094f7bb2e4a720cb2a9a294099ec5217879e",
+    "default_capture_engine_parity": true,
+    "default_decisions_unchanged_by_opt_in_capture": true,
+    "profile_mapping_sha256": "2c939ec382ea9b43f0fa546f3e67c21e3b8ffc59b64af52526420fee6a865329",
+    "registered_notices": 10,
+    "registered_pairs": 70,
+    "notice_storage_sha256": {
+      "dev-chosun-national-work-2026-2-3rd": "a3e69b99d0adc79cc14d073241c2b930683e2e363b13457e33d3bca4deaa6636",
+      "dev-ssu-hana-recommend-2026-2": "43d2ad4efba6a83e844273aaa8b6813c9d9079e8367505c1ab5dd64500e80211",
+      "dev-seoultech-woogang-2026": "6a859b40acdfa3f3af1ad4beebd3f4557bf989fd3e72c982c2b7ef9cb1eedd5c",
+      "dev-hallym-national-excellence-stem-2026": "decc9546ef0eec72a4f2792c67f71269c61ef43eac006f39265b34d4eeb21890",
+      "dev-yonsei-gyeongwon-7th-2026": "086aa43b3cf9e57003aac6ee33e6ba02eff1743247c182ffb40f162fe0625b66",
+      "dev-hanyang-kc-future-9th-2026": "cd8ad68fe5f064643e5b775fe9f2de607f7cef697927509bd82ad3bec34dc72b",
+      "dev-msu-national-work-2026-2-3rd": "b9005f2dc7e5aa63c3387e47ad3bcff009a353c907fcad9475c01aec1ae22dc8",
+      "dev-inha-hana-2026-corrected": "e3a0b363bcb4db3fc362d2ff9d93f898325e35846ec89af00efe50cd78bf79ff",
+      "dev-inu-insong-2026": "254c6808284b3709a4aa471a84f25eab45d69d42d3d5abc0423279a84df40b08",
+      "dev-cnu-geo-insong-2026": "a979892b078ec2e00596022ff47bb065c15118695eb54c3d13b36159c38ea99f"
+    },
+    "scoped_capture_changes": [],
+    "source_scan_timestamps": null,
+    "applicant_observation_timestamps": null,
+    "arms": {
+      "off": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "79831bbaa3aaa4f98f56bc5ca723625a220e2febe966f373ed4ea9ffefb85a23",
+        "decisions": {
+          "dev-chosun-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-ssu-hana-recommend-2026-2": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-seoultech-woogang-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hallym-national-excellence-stem-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-yonsei-gyeongwon-7th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hanyang-kc-future-9th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-msu-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inha-hana-2026-corrected": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inu-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-cnu-geo-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "INELIGIBLE",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "confusion": {
+          "INELIGIBLE->INELIGIBLE": 5,
+          "INELIGIBLE->NEEDS_VERIFICATION": 26,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 5,
+              "denominator": 70,
+              "rate": 0.0714
+            },
+            "macro_rate": 0.0714,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 65,
+              "denominator": 70,
+              "rate": 0.9286
+            },
+            "macro_rate": 0.9286,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 44,
+              "denominator": 70,
+              "rate": 0.6286
+            },
+            "macro_rate": 0.6286,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 5,
+              "denominator": 31,
+              "rate": 0.1613
+            },
+            "macro_rate": 0.125,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 0,
+          "corrected": 0,
+          "regressed": 0
+        }
+      },
+      "publisher_proof": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "d191568940f5cd628b8833b7ad9a56147db5ca9139cc0de727f13ba6d36c09f4",
+        "decisions": {
+          "dev-chosun-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-ssu-hana-recommend-2026-2": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-seoultech-woogang-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hallym-national-excellence-stem-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-yonsei-gyeongwon-7th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hanyang-kc-future-9th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-msu-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inha-hana-2026-corrected": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inu-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-cnu-geo-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {},
+        "proof_policy": {},
+        "confusion": {
+          "INELIGIBLE->NEEDS_VERIFICATION": 31,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 70,
+              "denominator": 70,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 39,
+              "denominator": 70,
+              "rate": 0.5571
+            },
+            "macro_rate": 0.5571,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 31,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 5,
+          "corrected": 0,
+          "regressed": 5
+        }
+      },
+      "scoped_necessity": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "d191568940f5cd628b8833b7ad9a56147db5ca9139cc0de727f13ba6d36c09f4",
+        "decisions": {
+          "dev-chosun-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-ssu-hana-recommend-2026-2": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-seoultech-woogang-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hallym-national-excellence-stem-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-yonsei-gyeongwon-7th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hanyang-kc-future-9th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-msu-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inha-hana-2026-corrected": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inu-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-cnu-geo-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {},
+        "proof_policy": {},
+        "confusion": {
+          "INELIGIBLE->NEEDS_VERIFICATION": 31,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 70,
+              "denominator": 70,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 39,
+              "denominator": 70,
+              "rate": 0.5571
+            },
+            "macro_rate": 0.5571,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 31,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 5,
+          "corrected": 0,
+          "regressed": 5
+        }
+      },
+      "safe": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "03aebad167c569f22c60fe8436e263b840be12a588ec8ed5639d1f914630ac32",
+        "decisions": {
+          "dev-chosun-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-ssu-hana-recommend-2026-2": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-seoultech-woogang-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hallym-national-excellence-stem-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-yonsei-gyeongwon-7th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hanyang-kc-future-9th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-msu-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inha-hana-2026-corrected": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inu-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-cnu-geo-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "INELIGIBLE",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "INELIGIBLE",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "confusion": {
+          "INELIGIBLE->INELIGIBLE": 8,
+          "INELIGIBLE->NEEDS_VERIFICATION": 23,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 8,
+              "denominator": 70,
+              "rate": 0.1143
+            },
+            "macro_rate": 0.1143,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 62,
+              "denominator": 70,
+              "rate": 0.8857
+            },
+            "macro_rate": 0.8857,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 47,
+              "denominator": 70,
+              "rate": 0.6714
+            },
+            "macro_rate": 0.6714,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 8,
+              "denominator": 31,
+              "rate": 0.2581
+            },
+            "macro_rate": 0.2167,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 3,
+          "corrected": 3,
+          "regressed": 0
+        }
+      },
+      "full": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "aba4ff57f03217f14f0a5fe09fca3a6caa76dad580991ae69ab5892a62793aff",
+        "decisions": {
+          "dev-chosun-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "INELIGIBLE",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-ssu-hana-recommend-2026-2": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-seoultech-woogang-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hallym-national-excellence-stem-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-yonsei-gyeongwon-7th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-hanyang-kc-future-9th-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-msu-national-work-2026-2-3rd": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "NEEDS_VERIFICATION",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inha-hana-2026-corrected": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "INELIGIBLE",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-inu-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "NEEDS_VERIFICATION",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "NEEDS_VERIFICATION",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "dev-cnu-geo-insong-2026": {
+            "lowinc_y3": "NEEDS_VERIFICATION",
+            "midinc_y2": "NEEDS_VERIFICATION",
+            "highinc_y4": "INELIGIBLE",
+            "lowgpa_y1": "INELIGIBLE",
+            "leave_y3": "INELIGIBLE",
+            "grad_m1": "INELIGIBLE",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "confusion": {
+          "INELIGIBLE->INELIGIBLE": 13,
+          "INELIGIBLE->NEEDS_VERIFICATION": 18,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 13,
+              "denominator": 70,
+              "rate": 0.1857
+            },
+            "macro_rate": 0.1857,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 57,
+              "denominator": 70,
+              "rate": 0.8143
+            },
+            "macro_rate": 0.8143,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 52,
+              "denominator": 70,
+              "rate": 0.7429
+            },
+            "macro_rate": 0.7429,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 70,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 13,
+              "denominator": 31,
+              "rate": 0.4194
+            },
+            "macro_rate": 0.4167,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 8,
+          "corrected": 8,
+          "regressed": 0
+        }
+      }
+    }
+  },
+  "synthetic_contrasts": {
+    "source_inputs_sha256": "a7e66b156973b9715c74414fe414214b329486f7d50a86e50f60720429959e25",
+    "labels_sha256": "d8ffb6dd88c823db893fc62bf2a7886131354975d3206fdd3095eefdf66bdf8b",
+    "as_of": "2026-12-04T00:00:00+09:00",
+    "snapshot_sha256": "d977ba685f25bd131b6c76d929264e2e351edfe415d40e643d770eb8e34b239c",
+    "default_capture_sha256": "d977ba685f25bd131b6c76d929264e2e351edfe415d40e643d770eb8e34b239c",
+    "fork_default_capture_sha256": "d977ba685f25bd131b6c76d929264e2e351edfe415d40e643d770eb8e34b239c",
+    "default_capture_engine_parity": true,
+    "default_decisions_unchanged_by_opt_in_capture": true,
+    "profile_mapping_sha256": "dd7f70f99418bb8072821b8bea8bd6b5145b7fb82a7799f8a45ca3d78e9256ff",
+    "registered_notices": 10,
+    "registered_pairs": 30,
+    "notice_storage_sha256": {
+      "probe-required": "e95ccd50764155791c9f0ea97e789299422e6bda903d396d87a476e4f7efe079",
+      "probe-required-word-order": "01e29a29e642ddc42d88308feeb4ac41715253addd924aaafbdaf4ccc0db2efe",
+      "probe-preference": "0b061d1f29fb415c16a7a33e400059905f25977bb9664147f64e431869c9de94",
+      "probe-alternative": "e29d3a011df5a35cc1032b4962296991507fa5c0007d0d9c8107b93101d8955c",
+      "probe-waiver": "f9c1f0e8a0c129b7b545ebc807956b14b3836d6041120418eece50f5756cb03e",
+      "probe-threshold-in-attachment": "8ff41e8bca8be36b0c609f16c370240056163ac84af6ce0250f35d968546858a",
+      "probe-other-period": "ed38d2b2ca48525150b905fcaa1f27c6f028f86bb172ae47a6fc3dc288b1605e",
+      "probe-different-unit": "1cb5a120683fa75b849c511706c832495fffb251cdb6e10c8fed393ff1402d13",
+      "probe-proof-of-negative": "6803cad8ff6980293f7490157630ae2005707f69de9dc9d087a6494379abb0f5",
+      "probe-separate-tracks": "da7586265bdb738f046e2e577f47ba5f1fc329e016add1dc56fc40883ade3159"
+    },
+    "scoped_capture_changes": [],
+    "source_scan_timestamps": null,
+    "applicant_observation_timestamps": null,
+    "arms": {
+      "off": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "bc487236ac74d57fffd5de2ca1d2c4aef9e6d9bf8417340369fe6b2932f68bb2",
+        "decisions": {
+          "probe-required": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-required-word-order": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-preference": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-alternative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-waiver": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-threshold-in-attachment": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-other-period": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-different-unit": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-proof-of-negative": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-separate-tracks": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "confusion": {
+          "INELIGIBLE->INELIGIBLE": 3,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 27
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 3,
+              "denominator": 30,
+              "rate": 0.1
+            },
+            "macro_rate": 0.1,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 27,
+              "denominator": 30,
+              "rate": 0.9
+            },
+            "macro_rate": 0.9,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 30,
+              "denominator": 30,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 27,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 3,
+              "denominator": 3,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 3,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 0,
+          "corrected": 0,
+          "regressed": 0
+        }
+      },
+      "publisher_proof": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "7d3e7fa2c80f78a261f77e24881a777c6932ed2f5ae490d94e584968c4beea2a",
+        "decisions": {
+          "probe-required": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-required-word-order": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-preference": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-alternative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-waiver": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-threshold-in-attachment": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-other-period": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-different-unit": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-proof-of-negative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-separate-tracks": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {},
+        "proof_policy": {},
+        "confusion": {
+          "INELIGIBLE->NEEDS_VERIFICATION": 3,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 27
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 30,
+              "denominator": 30,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 27,
+              "denominator": 30,
+              "rate": 0.9
+            },
+            "macro_rate": 0.9,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 27,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 3,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 3,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 3,
+          "corrected": 0,
+          "regressed": 3
+        }
+      },
+      "scoped_necessity": {
+        "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+        "decisions_sha256": "7d3e7fa2c80f78a261f77e24881a777c6932ed2f5ae490d94e584968c4beea2a",
+        "decisions": {
+          "probe-required": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-required-word-order": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-preference": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-alternative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-waiver": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-threshold-in-attachment": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-other-period": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-different-unit": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-proof-of-negative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-separate-tracks": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": {},
+        "proof_policy": {},
+        "confusion": {
+          "INELIGIBLE->NEEDS_VERIFICATION": 3,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 27
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 30,
+              "denominator": 30,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 27,
+              "denominator": 30,
+              "rate": 0.9
+            },
+            "macro_rate": 0.9,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 27,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 3,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 3,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 3,
+          "corrected": 0,
+          "regressed": 3
+        }
+      },
+      "safe": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "bc487236ac74d57fffd5de2ca1d2c4aef9e6d9bf8417340369fe6b2932f68bb2",
+        "decisions": {
+          "probe-required": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-required-word-order": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-preference": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-alternative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-waiver": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-threshold-in-attachment": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-other-period": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-different-unit": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-proof-of-negative": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-separate-tracks": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "confusion": {
+          "INELIGIBLE->INELIGIBLE": 3,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 27
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 3,
+              "denominator": 30,
+              "rate": 0.1
+            },
+            "macro_rate": 0.1,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 27,
+              "denominator": 30,
+              "rate": 0.9
+            },
+            "macro_rate": 0.9,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 30,
+              "denominator": 30,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 27,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 3,
+              "denominator": 3,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 3,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 0,
+          "corrected": 0,
+          "regressed": 0
+        }
+      },
+      "full": {
+        "commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+        "decisions_sha256": "bc487236ac74d57fffd5de2ca1d2c4aef9e6d9bf8417340369fe6b2932f68bb2",
+        "decisions": {
+          "probe-required": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-required-word-order": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-preference": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-alternative": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-waiver": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-threshold-in-attachment": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-other-period": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-different-unit": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-proof-of-negative": {
+            "eleven": "INELIGIBLE",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          },
+          "probe-separate-tracks": {
+            "eleven": "NEEDS_VERIFICATION",
+            "twelve": "NEEDS_VERIFICATION",
+            "unknown": "NEEDS_VERIFICATION"
+          }
+        },
+        "proof_sha256": null,
+        "proof_policy": null,
+        "confusion": {
+          "INELIGIBLE->INELIGIBLE": 3,
+          "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 27
+        },
+        "metrics": {
+          "definitive_decision_coverage": {
+            "micro": {
+              "numerator": 3,
+              "denominator": 30,
+              "rate": 0.1
+            },
+            "macro_rate": 0.1,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_abstention": {
+            "micro": {
+              "numerator": 27,
+              "denominator": 30,
+              "rate": 0.9
+            },
+            "macro_rate": 0.9,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_accuracy": {
+            "micro": {
+              "numerator": 30,
+              "denominator": 30,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligibility_missing": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "eligible_recall": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "macro_rate": null,
+            "macro_defined_notices": 0,
+            "registered_notices": 10
+          },
+          "false_eligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 30,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "false_ineligible": {
+            "micro": {
+              "numerator": 0,
+              "denominator": 27,
+              "rate": 0.0
+            },
+            "macro_rate": 0.0,
+            "macro_defined_notices": 10,
+            "registered_notices": 10
+          },
+          "ineligible_recall": {
+            "micro": {
+              "numerator": 3,
+              "denominator": 3,
+              "rate": 1.0
+            },
+            "macro_rate": 1.0,
+            "macro_defined_notices": 3,
+            "registered_notices": 10
+          }
+        },
+        "paired_vs_off": {
+          "changed": 0,
+          "corrected": 0,
+          "regressed": 0
+        }
+      }
+    }
+  }
+}

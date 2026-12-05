@@ -1,0 +1,179 @@
+{
+  "schema": "chiron.paired-development-replay/1",
+  "policy_evaluation_as_of": "2026-12-04T00:00:00+09:00",
+  "clock_dependency": "none_in_M08_decision_path",
+  "fixtures_sha256": {
+    "development.real.inputs.json": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+    "development.real.gold.json": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+    "blind-worker-2026-12-05/runA.recording.json": "5d32f20a2a5ee50ab047bcb3ee67752f6c12c48e052822e30c5feb2e2dd3a198",
+    "blind-worker-2026-12-05/runB.recording.json": "d8ceba51642dff9ecb419e203b9809e8829e6ed7dd9f746549a179a274bfba4b",
+    "candidate_verifier.py": "969a1c63e1ddbe2e0e4d1ad7818f53b30b15c7422f68f7638f49c0d0d43a30a7"
+  },
+  "profile_mapping_sha256": "2c939ec382ea9b43f0fa546f3e67c21e3b8ffc59b64af52526420fee6a865329",
+  "predictor_sha256": "1783818b4fc73b2e4c0dcf9677cbb1ea543bd7b8fccaa95398f548adb049deac",
+  "scorer_sha256": "8a7f96a7159dfc7358ca67c7ff8b4c4bba6ced8f2dc25c3662fe0300b8e5b5f9",
+  "main_commit": "f9024f41f2d3757095b15e35915ecac9878c7112",
+  "experiment_commit": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+  "engine_runs": {
+    "f9024f4/off/historical_identity": {
+      "correct": 39,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 70,
+      "confusion": {
+        "INELIGIBLE->NEEDS_VERIFICATION": 31,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "bd4bbbaf4dffdae7845e6035aaf14ad798ba5d5727e247219617e96c81a68b49",
+      "settings_sha256": "451b3236ef9be20c76de7b998cdc556ad1928ebbcd3cbbb9dc67e8a376342135"
+    },
+    "f9024f4/off/native_identity": {
+      "correct": 44,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 65,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 5,
+        "INELIGIBLE->NEEDS_VERIFICATION": 26,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "1b01ebd70419b3de7a7ad685264d14d420d17f25ee840dc158216ddf6ff7f193",
+      "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef"
+    },
+    "dff9ae9/off/historical_identity": {
+      "correct": 39,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 70,
+      "confusion": {
+        "INELIGIBLE->NEEDS_VERIFICATION": 31,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "bd4bbbaf4dffdae7845e6035aaf14ad798ba5d5727e247219617e96c81a68b49",
+      "settings_sha256": "451b3236ef9be20c76de7b998cdc556ad1928ebbcd3cbbb9dc67e8a376342135"
+    },
+    "dff9ae9/off/native_identity": {
+      "correct": 44,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 65,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 5,
+        "INELIGIBLE->NEEDS_VERIFICATION": 26,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "1b01ebd70419b3de7a7ad685264d14d420d17f25ee840dc158216ddf6ff7f193",
+      "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef"
+    },
+    "dff9ae9/safe/historical_identity": {
+      "correct": 45,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 64,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 6,
+        "INELIGIBLE->NEEDS_VERIFICATION": 25,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "d46bbb44a2af0d913174533b44ef586b61e6dac94b0a51c3a32bbdf01e774012",
+      "settings_sha256": "451b3236ef9be20c76de7b998cdc556ad1928ebbcd3cbbb9dc67e8a376342135"
+    },
+    "dff9ae9/safe/native_identity": {
+      "correct": 47,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 62,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 8,
+        "INELIGIBLE->NEEDS_VERIFICATION": 23,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "163b5700e6d8f0d995b6109f27dcfb913be8cf49b0eff0b965bf92ea20d2b50c",
+      "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef"
+    },
+    "dff9ae9/full/historical_identity": {
+      "correct": 51,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 58,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 12,
+        "INELIGIBLE->NEEDS_VERIFICATION": 19,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "299cef93a2560f35c266a033bf6a0ed80eebdcfe821b718aa3e03978e938b99e",
+      "settings_sha256": "451b3236ef9be20c76de7b998cdc556ad1928ebbcd3cbbb9dc67e8a376342135"
+    },
+    "dff9ae9/full/native_identity": {
+      "correct": 52,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 57,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 13,
+        "INELIGIBLE->NEEDS_VERIFICATION": 18,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "case_records_sha256": "08a707ffc4f44b8943a7e0a8bad2e10e1072e21f8bf17bf3659bd431385c70a3",
+      "settings_sha256": "42ccebd280d9c66defdd21c632dd3cf32a1ed4b05e24fcf84be4dd8b6e13daef"
+    }
+  },
+  "new_model_calls": 0,
+  "identity_differences": {
+    "dev-inu-insong-2026": [
+      "lowgpa_y1",
+      "grad_m1"
+    ],
+    "dev-cnu-geo-insong-2026": [
+      "highinc_y4",
+      "lowgpa_y1",
+      "grad_m1"
+    ]
+  },
+  "simulations": {
+    "P2": {
+      "accuracy": "64/70",
+      "false_ineligible": 0,
+      "false_eligible": 0,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 25,
+        "INELIGIBLE->NEEDS_VERIFICATION": 6,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "false_ineligible_by_development_notice": {}
+    },
+    "P3": {
+      "accuracy": "63/70",
+      "false_ineligible": 2,
+      "false_eligible": 0,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 26,
+        "INELIGIBLE->NEEDS_VERIFICATION": 5,
+        "NEEDS_VERIFICATION->INELIGIBLE": 2,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 37
+      },
+      "false_ineligible_by_development_notice": {
+        "dev-ssu-hana-recommend-2026-2": 2
+      }
+    },
+    "development_gold_rule_oracle": {
+      "correct": 70,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 39,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 31,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      }
+    }
+  }
+}

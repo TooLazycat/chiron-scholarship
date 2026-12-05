@@ -90,6 +90,11 @@ def _operator(text):
     return op, count
 
 
+def stated_group(text):
+    """원문 표제에 명시된 논리 연산자와 항목 수를 반환한다."""
+    return _operator(_SUBJECT.sub("", text, count=1))
+
+
 @dataclass(frozen=True)
 class _Node:
     rule: dict

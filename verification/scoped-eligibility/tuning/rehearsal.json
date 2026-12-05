@@ -1,0 +1,289 @@
+{
+  "schema": "chiron.synthetic-tuning-rehearsal/1",
+  "partition": "synthetic",
+  "product": {
+    "commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+    "source_tree": "1d7ef5c558c51de39b4e36e4f6f5419a8562c38f",
+    "source_dirty": false,
+    "driver_sha256": "d9ec8326b8eefd7091cdd52b59e4214b408e6d22bd28c6a85f9361646071780a",
+    "protocol_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+    "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052"
+  },
+  "registered_notices": 4,
+  "profile_pairs": 12,
+  "intake": {
+    "manifest_sha256": "8313f4f3663d22a76dafb21254b3bcee4a6403126fa798959f8a547bb6af1c40",
+    "inputs_sha256": "86e28076120cb0314520b892e31eb6da9a294f66e60bf148e01bf5acbc355462",
+    "profiles_sha256": "de56d3cf11a9b79dac47978a19d17e18a51533e03248ac288c4f2ac009110407",
+    "gold_sha256": "645db7b5925ab544840b4d7a84bfc04a05e98a69bab7649dae1e290ddd5e6b8b"
+  },
+  "runs": {
+    "off": {
+      "model_calls": 0,
+      "capture_necessity": false,
+      "predictions_sha256": "7c00ca9c537f43dcd9c8d69676abd091a97b65e232f35a262c81af40452fa90f",
+      "score_sha256": "0e10d30691bd4f5ebeb4e5446f1fff6f28a9eaa03cfc3e2435e1309558cd63b8",
+      "metrics_sha256_sorted_compact": "930c8cb5d74cbb968c55d7d65d54992a8020fe83b38c4057b6688d8272bca916",
+      "missing_notices": 0,
+      "failures": {}
+    },
+    "publisher_proof": {
+      "model_calls": 0,
+      "capture_necessity": false,
+      "predictions_sha256": "251643f80065e055eb69ae946761dee5fcf90b4861130dac688b36c030da0077",
+      "score_sha256": "e225378c399f7bceb6512020ec6d47a93dd42ca5cecc5a93dfbf8b5b58e24f46",
+      "metrics_sha256_sorted_compact": "930c8cb5d74cbb968c55d7d65d54992a8020fe83b38c4057b6688d8272bca916",
+      "missing_notices": 0,
+      "failures": {}
+    },
+    "scoped_necessity": {
+      "model_calls": 0,
+      "capture_necessity": true,
+      "predictions_sha256": "59c31e70532391983405c8b48957ad3fcea775085a6dfc887c7b7e3f7ea89a30",
+      "score_sha256": "974ed88d9d9282beb35b05b1f863b61f84a91cb3efa4061d98d8f5c001267b8b",
+      "metrics_sha256_sorted_compact": "930c8cb5d74cbb968c55d7d65d54992a8020fe83b38c4057b6688d8272bca916",
+      "missing_notices": 0,
+      "failures": {}
+    }
+  },
+  "metrics_shared_by_all_three_policies": {
+    "condition_precision": {
+      "micro": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 3,
+      "registered_notices": 4
+    },
+    "condition_recall": {
+      "micro": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 3,
+      "registered_notices": 4
+    },
+    "eligibility_abstention": {
+      "micro": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 4,
+      "registered_notices": 4
+    },
+    "eligibility_accuracy": {
+      "micro": {
+        "numerator": 6,
+        "denominator": 12,
+        "rate": 0.5
+      },
+      "macro_rate": 0.5,
+      "macro_defined_notices": 4,
+      "registered_notices": 4
+    },
+    "eligibility_missing": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 12,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 4,
+      "registered_notices": 4
+    },
+    "eligible_recall": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 3,
+      "registered_notices": 4
+    },
+    "exact_tree": {
+      "micro": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 3,
+      "registered_notices": 4
+    },
+    "exact_tree_with_all": {
+      "micro": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 1,
+      "registered_notices": 4
+    },
+    "exact_tree_with_any": {
+      "micro": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 3,
+      "registered_notices": 4
+    },
+    "exact_tree_with_not": {
+      "micro": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 1,
+      "registered_notices": 4
+    },
+    "exception_precision": {
+      "micro": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 1,
+      "registered_notices": 4
+    },
+    "exception_recall": {
+      "micro": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 1,
+      "registered_notices": 4
+    },
+    "false_eligible": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 4,
+      "registered_notices": 4
+    },
+    "false_ineligible": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 4,
+      "registered_notices": 4
+    },
+    "ineligible_recall": {
+      "micro": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "macro_rate": 0.0,
+      "macro_defined_notices": 2,
+      "registered_notices": 4
+    },
+    "unresolved_tree_correct": {
+      "micro": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "macro_rate": 1.0,
+      "macro_defined_notices": 1,
+      "registered_notices": 4
+    }
+  },
+  "notice_statuses_and_proof_counts": {
+    "off": {
+      "and-exemption": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "alternatives": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "prohibitions": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "unbound-note": {
+        "relation_status": "NEEDS_VERIFICATION",
+        "warnings": [
+          "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+          "MISSING_ATTACHMENT"
+        ],
+        "proof_count": 0
+      }
+    },
+    "publisher_proof": {
+      "and-exemption": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "alternatives": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "prohibitions": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "unbound-note": {
+        "relation_status": "NEEDS_VERIFICATION",
+        "warnings": [
+          "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+          "MISSING_ATTACHMENT"
+        ],
+        "proof_count": 0
+      }
+    },
+    "scoped_necessity": {
+      "and-exemption": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "alternatives": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "prohibitions": {
+        "relation_status": "CORROBORATED",
+        "warnings": [],
+        "proof_count": 0
+      },
+      "unbound-note": {
+        "relation_status": "NEEDS_VERIFICATION",
+        "warnings": [
+          "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+          "MISSING_ATTACHMENT"
+        ],
+        "proof_count": 0
+      }
+    }
+  },
+  "actual_tuning_score": null
+}

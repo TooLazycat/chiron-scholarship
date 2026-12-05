@@ -1,0 +1,105 @@
+{
+  "schema": "chiron.paired-proof-policy-development/1",
+  "commit": "14062c5798b8a8d32ec6d32430f24127ac074686",
+  "src_tree": "72650136ed55d1a4483d665534dc3964f6a0e1d9",
+  "cutoff": "2026-12-04T00:00:00+09:00",
+  "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "development_gold_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+  "profiles_sha256": "2c939ec382ea9b43f0fa546f3e67c21e3b8ffc59b64af52526420fee6a865329",
+  "identity": "native_record_key",
+  "capture": {
+    "notice_keys": [
+      "body",
+      "content_type",
+      "id",
+      "official_url",
+      "title"
+    ],
+    "profile_keys": [
+      "education_level",
+      "enrollment",
+      "financial_context",
+      "major",
+      "year"
+    ],
+    "source_scan_timestamps": null,
+    "applicant_observation_timestamps": null,
+    "opportunity_storage_sha256": {
+      "dev-chosun-national-work-2026-2-3rd": "a3e69b99d0adc79cc14d073241c2b930683e2e363b13457e33d3bca4deaa6636",
+      "dev-ssu-hana-recommend-2026-2": "43d2ad4efba6a83e844273aaa8b6813c9d9079e8367505c1ab5dd64500e80211",
+      "dev-seoultech-woogang-2026": "6a859b40acdfa3f3af1ad4beebd3f4557bf989fd3e72c982c2b7ef9cb1eedd5c",
+      "dev-hallym-national-excellence-stem-2026": "decc9546ef0eec72a4f2792c67f71269c61ef43eac006f39265b34d4eeb21890",
+      "dev-yonsei-gyeongwon-7th-2026": "086aa43b3cf9e57003aac6ee33e6ba02eff1743247c182ffb40f162fe0625b66",
+      "dev-hanyang-kc-future-9th-2026": "cd8ad68fe5f064643e5b775fe9f2de607f7cef697927509bd82ad3bec34dc72b",
+      "dev-msu-national-work-2026-2-3rd": "b9005f2dc7e5aa63c3387e47ad3bcff009a353c907fcad9475c01aec1ae22dc8",
+      "dev-inha-hana-2026-corrected": "e3a0b363bcb4db3fc362d2ff9d93f898325e35846ec89af00efe50cd78bf79ff",
+      "dev-inu-insong-2026": "254c6808284b3709a4aa471a84f25eab45d69d42d3d5abc0423279a84df40b08",
+      "dev-cnu-geo-insong-2026": "a979892b078ec2e00596022ff47bb065c15118695eb54c3d13b36159c38ea99f"
+    },
+    "shared_extraction_between_policies": true,
+    "attachment_bytes": 0
+  },
+  "entry_point": "chiron.readiness.assess_readiness",
+  "new_model_calls": 0,
+  "policies": {
+    "off": {
+      "correct": 44,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 65,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 5,
+        "INELIGIBLE->NEEDS_VERIFICATION": 26,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "decisions_sha256": "79831bbaa3aaa4f98f56bc5ca723625a220e2febe966f373ed4ea9ffefb85a23",
+      "proof_sha256": {}
+    },
+    "publisher_proof": {
+      "correct": 39,
+      "total": 70,
+      "false_eligible": 0,
+      "false_ineligible": 0,
+      "abstained": 70,
+      "confusion": {
+        "INELIGIBLE->NEEDS_VERIFICATION": 31,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 39
+      },
+      "decisions_sha256": "d191568940f5cd628b8833b7ad9a56147db5ca9139cc0de727f13ba6d36c09f4",
+      "proof_sha256": {}
+    }
+  },
+  "changed_development_pairs": [
+    {
+      "case": "dev-inu-insong-2026",
+      "profile": "lowgpa_y1",
+      "off": "INELIGIBLE",
+      "publisher_proof": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "dev-inu-insong-2026",
+      "profile": "grad_m1",
+      "off": "INELIGIBLE",
+      "publisher_proof": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "dev-cnu-geo-insong-2026",
+      "profile": "highinc_y4",
+      "off": "INELIGIBLE",
+      "publisher_proof": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "dev-cnu-geo-insong-2026",
+      "profile": "lowgpa_y1",
+      "off": "INELIGIBLE",
+      "publisher_proof": "NEEDS_VERIFICATION"
+    },
+    {
+      "case": "dev-cnu-geo-insong-2026",
+      "profile": "grad_m1",
+      "off": "INELIGIBLE",
+      "publisher_proof": "NEEDS_VERIFICATION"
+    }
+  ]
+}

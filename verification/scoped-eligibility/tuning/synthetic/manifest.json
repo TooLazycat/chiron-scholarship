@@ -1,0 +1,19 @@
+{
+  "schema": "chiron.research-tuning-manifest/1",
+  "partition": "synthetic",
+  "inputs_sha256": "86e28076120cb0314520b892e31eb6da9a294f66e60bf148e01bf5acbc355462",
+  "profiles_sha256": "de56d3cf11a9b79dac47978a19d17e18a51533e03248ac288c4f2ac009110407",
+  "gold_sha256": "645db7b5925ab544840b4d7a84bfc04a05e98a69bab7649dae1e290ddd5e6b8b",
+  "families": {
+    "and-exemption": "synthetic-and-exemption",
+    "alternatives": "synthetic-alternatives",
+    "prohibitions": "synthetic-prohibitions",
+    "unbound-note": "synthetic-unbound-note"
+  },
+  "policies": [
+    "off",
+    "publisher_proof",
+    "scoped_necessity"
+  ],
+  "extraction": "chiron.scoped-relations/1"
+}

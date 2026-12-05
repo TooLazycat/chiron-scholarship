@@ -383,16 +383,23 @@ _AWARD_PROHIBITION = re.compile(
 )
 
 
+def explicit_document_requirement(text):
+    return (
+        re.fullmatch(
+            r"(?:(?:지역\s*)?(?:단체장|학교장|기관장)의\s*)?"
+            r"(?:활동\s*확인서|추천서|신청서)\s*(?:소지|제출)\s*필수",
+            text,
+        )
+        is not None
+    )
+
+
 def _independent_member(t):
     if (
         _known(_clause(t))
         or _academic_alternatives(t)
         or _AWARD_PROHIBITION.fullmatch(t)
-        or re.fullmatch(
-            r"(?:(?:지역\s*)?(?:단체장|학교장|기관장)의\s*)?"
-            r"(?:활동\s*확인서|추천서|신청서)\s*(?:소지|제출)\s*필수",
-            t,
-        )
+        or explicit_document_requirement(t)
     ):
         return True
     parts = re.split(

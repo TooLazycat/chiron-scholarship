@@ -1,0 +1,37 @@
+{
+  "wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+  "old_schema": 7,
+  "new_schema": 9,
+  "ordinary_open_requires_migration": true,
+  "ordinary_open_kept_original_bytes": true,
+  "backup_verified": true,
+  "unchanged_original_private_tables": [
+    17,
+    17
+  ],
+  "nonempty_original_tables": 9,
+  "unchanged_file_modes": [
+    5,
+    5
+  ],
+  "private_database_mode": "0o600",
+  "current_client_and_data_checks": {
+    "profile": true,
+    "portfolio": true,
+    "work_state": true,
+    "read_only_write_denied": true,
+    "writer_write_allowed": true,
+    "reader_no_implicit_new_scope": true,
+    "reader_new_records_private": true,
+    "writer_no_implicit_new_scope": true,
+    "writer_new_records_private": true
+  },
+  "restored_original_rows": true,
+  "released_wheel_reopened_restored_database": {
+    "profile": true,
+    "portfolio": true,
+    "work_state": true,
+    "read_only_write_denied": true,
+    "writer_write_allowed": true
+  }
+}
