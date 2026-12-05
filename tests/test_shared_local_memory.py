@@ -156,6 +156,24 @@ class SharedMemoryTests(SharedMemoryFixture):
             with self.assertRaisesRegex(ChironError, "differs from the saved snapshot"):
                 verify_backup(target)
 
+    def test_handoff_import_removes_only_the_exported_heading_for_lf_and_crlf(self):
+        memory = self.chiron.memory
+        memory.put_work_state(
+            self.owner, "current", {"task": "서류 확인", "status": "planned"}, expected_version=0
+        )
+        body = "# 인수인계\n\n첫째  항목\r\n둘째 항목"
+        for header, expected in (
+            ("# 인수인계\n\n", body),
+            ("# 인수인계\r\n\r\n", body),
+            ("# 인수인계\r\n", "# 인수인계\r\n" + body),
+        ):
+            with self.subTest(header=header):
+                bundle = Path(export_local_files(memory, self.owner)["bundle"])
+                (bundle / "state/HANDOFF.md").write_bytes((header + body).encode("utf-8"))
+                updated = apply_work_state_files(memory, self.owner, bundle, confirmed=True)
+                self.assertEqual(updated["handoff"], expected)
+                self.assertEqual(memory.work_state(self.owner)["handoff"], expected)
+
     def test_original_private_schema_migrates_in_place(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

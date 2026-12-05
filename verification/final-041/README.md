@@ -35,6 +35,10 @@
 
 Ubuntu 후속 실행은 전체 core, 개발 의존성, HTTP 소켓과 Ruff를 통과했다. 그다음 빌드 도구의 wheel 안에 포함된 하위 패키지 메타데이터까지 집계해 중단됐다. 빌드 도구의 이름과 버전은 최상위 메타데이터에서 읽고, 게시처의 SHA-256으로 파일 전체를 대조한다. [Ubuntu 후속 실행](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47495512745)
 
+Windows에서 보관본과 SHA-256이 같은 설치 ZIP을 재현했다. v0.4.0 설치, 후보 업데이트, v0.4.0 복귀의 세 단계마다 공개 도구 7개를 호출하고 두 세션 사이 재접속을 확인했다. 이 시험은 Windows용 의존성 묶음을 먼저 준비한 뒤 오프라인으로 진행했다. [원본 ZIP으로 실행한 Windows 설치와 롤백](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47496071243)
+
+후속 커밋 `e7b176a`의 전체 호환성 7단계는 macOS 15와 Ubuntu 24.04에서 통과했다. Windows core에서는 기존 실패와 오류 15건 중 14건이 해소됐다. 남은 1건은 편집한 인수인계 파일에서 CRLF 제목이 본문에 그대로 들어간 경우다. 후속 수정은 LF와 CRLF 양쪽에서 제목만 제거하고 사용자가 입력한 본문을 보존한다. [세 운영체제의 후속 결과](https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47496133419)
+
 ## 남은 제약
 
 영남대의 원래 마감과 연장 마감을 함께 적은 정정 공고에서 후보는 연장일을 채택하지 못했다. 연세대 희망근로지 공고는 여러 일정이 있는 전체 본문에서 유보했다. 연세대 대학원 공고는 보관된 PDF에서 시간대 표기를 읽었지만 상세 제목과 첨부의 연결을 검증하지 못했다. 이 9건으로 제품을 다시 튜닝하지 않았다. [정정 시점 보조 시험](generalization/candidate-correction.json), [첨부를 포함한 재생](generalization/attachment-probe/README.md)
