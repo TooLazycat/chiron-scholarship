@@ -1,6 +1,6 @@
 # PROJECT CHIRON Public Alpha installation
 
-The source branch develops Application Copilot as `0.4.0rc1`. To try it, use a separate virtual environment and a fresh, local data directory. The public update target is v0.3.3. [Development guide (Korean)](../APPLICATION-COPILOT.md)
+The local Application Copilot candidate has package version `0.4.0` and awaits publication. To try it, use a separate virtual environment and a fresh, local data directory. The public update target is v0.3.3. [Candidate installation](../RELEASE-0.4.0.md), [local portfolio walkthrough (Korean)](../OWNER-APPLICATION-PILOT.md)
 
 Use the v0.3.3 Public Alpha installation ZIP for a new installation or an update. GitHub lists the alpha as a pre-release. [Changes and verification limits](../RELEASE-0.3.3.md)
 

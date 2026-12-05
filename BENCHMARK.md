@@ -1,5 +1,13 @@
 # CHIRON 성능평가
 
+## v0.4.0 공개 전 후보
+
+제품 `2d0d301`에서 RC1 `94a33c3`과 같은 개발 공고 10건, 합성 프로필 7개를 다시 판정했다. 판정 70개는 모두 그대로였고 팀 정답과 44개가 일치했다. 부적격 정답 31개 중 5개를 찾았다. 정형 조건의 값과 논리 경로를 함께 맞힌 경우는 16/37에서 22/37로 늘었다. 정답에 적격이 없어 적격 재현율은 미측정이다. 이전 실제 모델 응답은 요청 지문이 같은 5개 과제에서만 재생했다. 형식 5/5, 의미 채택 0/5였다. [공고별 비교와 합성 신규 계약](verification/copilot-040/final-eligibility/README.md)
+
+공식 LINE 공고 본문을 고정하고 각 모델에 URL과 짧은 지원 준비 요청만 주었다. 회사와 직무를 문서 본문에서 함께 확인한 수가 RC1의 0/8에서 후보의 8/8로 늘었다. 출력에서 직무와 관련된 확인 경험도 대조했다. Ubuntu 22.04에서는 제품이 공식 URL을 직접 읽어 같은 HTML 지문과 서류 8개를 확인했다. 수집부터 내용 검증과 재개까지 걸린 자동 실행 시간은 3.294초였다. Mac Work의 네트워크 직접 연결은 DNS에서 멈췄다. 실제 참가자의 작성 시간은 미측정이다. [자연어 실험](verification/copilot-040/final-client/README.md), [공식 공고와 파일 대조](verification/copilot-040/final-client/official-intake.md), [실제 참가자 비교 절차](docs/OWNER-APPLICATION-PILOT.md)
+
+한글 PDF와 DOCX 인쇄본은 20쪽을 검토했다. 공식 공고 재생으로 만든 초안 4종 모두 회사와 직무, 확인된 경험이 들어갔고 문서 4개의 복사본에서 편집 후 재열기를 확인했다. 문장 분량은 등록한 근거에 좌우된다. 희망 직무와 지원동기는 지원자가 직접 확인할 항목이다. [지면별 미리보기와 글꼴 확인](verification/copilot-040/final-layout/README.md)
+
 ## v0.4.0rc1 지원 준비
 
 동일한 합성 포트폴리오와 두 기업의 문항에서 일반 모델의 기존 파일과 CHIRON이 생성한 파일을 다시 열어 채점했다. 두 방식에서 서류 16개와 문항 4개가 필수 항목 검사를 통과했다. 별도 Work 세션은 한국어 요청과 실제 로컬 도구 목록을 보고 지원 준비 도구를 골랐다. 사람 참가자의 작성 시간과 교정량은 아직 측정하지 않았다. [공통 과업과 채점기](verification/copilot-040/workflow-study/README.md), [실제 도구 선택 기록](verification/copilot-040/workflow-study/natural-language-observation.json)

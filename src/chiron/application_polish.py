@@ -99,6 +99,7 @@ def handoff(data, inventory, *, kinds, question_ids=None):
         inventory["facts"],
         polish=data.get("polish"),
         polish_rows=all_rows,
+        freeform_results=data["packet"].get("freeform_results", False),
     )
     rows = [
         r

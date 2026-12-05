@@ -1,0 +1,81 @@
+{
+  "run": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47474237452",
+  "head": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "tree": "6884c81b82141ac1c122c7a056bfbffd5aecfa03",
+  "tested_checkout": "031771316ec9c6fe4191d8c2aeab14c1e759d893",
+  "jobs": [
+    {
+      "name": "Synthetic applications on ubuntu-22.04",
+      "url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47474237452/job/145529786895",
+      "conclusion": "success",
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd": "success",
+        "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405": "success",
+        "Build and install the candidate wheel with browser and document extras": "success",
+        "Migrate pinned v0.3.3 synthetic data and verify scoped grants": "success",
+        "Install Linux browser dependencies and Korean font": "success",
+        "Install the platform browser": "skipped",
+        "Supply a pinned open Korean font when the OS image lacks one": "skipped",
+        "Verify private packet permissions and wheel location": "success",
+        "Preserve native client configuration permissions": "success",
+        "Replace an explicit Windows grant and verify child inheritance": "skipped",
+        "Verify single-page and multi-stage local forms in Chromium": "success",
+        "Run both synthetic job applications": "success",
+        "Read one official job in the final candidate and verify its local review packet": "success",
+        "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405": "success",
+        "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd": "success",
+        "Complete job": "success"
+      }
+    },
+    {
+      "name": "Synthetic applications on macos-15",
+      "url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47474237452/job/145529787030",
+      "conclusion": "success",
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd": "success",
+        "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405": "success",
+        "Build and install the candidate wheel with browser and document extras": "success",
+        "Migrate pinned v0.3.3 synthetic data and verify scoped grants": "success",
+        "Install Linux browser dependencies and Korean font": "skipped",
+        "Install the platform browser": "success",
+        "Supply a pinned open Korean font when the OS image lacks one": "success",
+        "Verify private packet permissions and wheel location": "success",
+        "Preserve native client configuration permissions": "success",
+        "Replace an explicit Windows grant and verify child inheritance": "skipped",
+        "Verify single-page and multi-stage local forms in Chromium": "success",
+        "Run both synthetic job applications": "success",
+        "Read one official job in the final candidate and verify its local review packet": "skipped",
+        "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405": "success",
+        "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd": "success",
+        "Complete job": "success"
+      }
+    },
+    {
+      "name": "Synthetic applications on windows-2025",
+      "url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/47474237452/job/145529787078",
+      "conclusion": "success",
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd": "success",
+        "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405": "success",
+        "Build and install the candidate wheel with browser and document extras": "success",
+        "Migrate pinned v0.3.3 synthetic data and verify scoped grants": "success",
+        "Install Linux browser dependencies and Korean font": "skipped",
+        "Install the platform browser": "success",
+        "Supply a pinned open Korean font when the OS image lacks one": "success",
+        "Verify private packet permissions and wheel location": "success",
+        "Preserve native client configuration permissions": "success",
+        "Replace an explicit Windows grant and verify child inheritance": "success",
+        "Verify single-page and multi-stage local forms in Chromium": "success",
+        "Run both synthetic job applications": "success",
+        "Read one official job in the final candidate and verify its local review packet": "skipped",
+        "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405": "success",
+        "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd": "success",
+        "Complete job": "success"
+      }
+    }
+  ],
+  "ubuntu_job_log_sha256": "4b257c03562f721ea0c69186304de47e63c870fc3fe3fb4d57bb29213edf5a63"
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "chiron.writing-routing-comparison/1",
+  "baseline_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "baseline_module_sha256": "2476452c78558284ff6a84c14a1ae1c43c02960027a3da34feabeaccee88ce89",
+  "candidate_module_sha256": "321062478aea82551d5cc834d52b547520b2d3a4323fba3392bac6a094f473de",
+  "cases": [
+    {
+      "case": "rc1 first reported catalog",
+      "client_catalog": [
+        "k-humanizer"
+      ],
+      "baseline": {
+        "cover_letter": "k-humanizer",
+        "experience": "k-humanizer",
+        "portfolio": "k-humanizer",
+        "resume": "k-humanizer"
+      },
+      "candidate": {
+        "cover_letter": "k-humanizer",
+        "experience": "k-humanizer",
+        "portfolio": "k-humanizer",
+        "resume": "k-humanizer"
+      }
+    },
+    {
+      "case": "rc1 later reported catalog",
+      "client_catalog": [
+        "k-humanizer",
+        "im-novelist",
+        "humanize-korean",
+        "better-writing"
+      ],
+      "baseline": {
+        "cover_letter": "k-humanizer",
+        "experience": "k-humanizer",
+        "portfolio": "k-humanizer",
+        "resume": "k-humanizer"
+      },
+      "candidate": {
+        "cover_letter": "k-humanizer",
+        "experience": "k-humanizer",
+        "portfolio": "k-humanizer",
+        "resume": "k-humanizer"
+      }
+    },
+    {
+      "case": "canonical alternatives",
+      "client_catalog": [
+        "humanize-korean",
+        "k-humanizer",
+        "im-poet"
+      ],
+      "baseline": {
+        "cover_letter": "im-poet",
+        "experience": "k-humanizer",
+        "portfolio": "im-poet",
+        "resume": "k-humanizer"
+      },
+      "candidate": {
+        "cover_letter": "im-poet",
+        "experience": "k-humanizer",
+        "portfolio": "im-poet",
+        "resume": "k-humanizer"
+      }
+    },
+    {
+      "case": "same talents under namespaced and display labels",
+      "client_catalog": [
+        "im-poet:im-poet",
+        "K-Humanizer",
+        "humanize-korean"
+      ],
+      "baseline": {
+        "cover_letter": "humanize-korean",
+        "experience": "humanize-korean",
+        "portfolio": "humanize-korean",
+        "resume": "humanize-korean"
+      },
+      "candidate": {
+        "cover_letter": "im-poet",
+        "experience": "k-humanizer",
+        "portfolio": "im-poet",
+        "resume": "k-humanizer"
+      }
+    },
+    {
+      "case": "no installed editor",
+      "client_catalog": [],
+      "baseline": {
+        "cover_letter": null,
+        "experience": null,
+        "portfolio": null,
+        "resume": null
+      },
+      "candidate": {
+        "cover_letter": null,
+        "experience": null,
+        "portfolio": null,
+        "resume": null
+      }
+    },
+    {
+      "case": "foreign or similar names or a path",
+      "client_catalog": [
+        "other:im-poet",
+        "im-poetry",
+        "/tmp/im-poet"
+      ],
+      "baseline": {
+        "cover_letter": null,
+        "experience": null,
+        "portfolio": null,
+        "resume": null
+      },
+      "candidate": {
+        "cover_letter": null,
+        "experience": null,
+        "portfolio": null,
+        "resume": null
+      }
+    }
+  ]
+}

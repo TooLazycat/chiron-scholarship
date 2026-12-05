@@ -1,0 +1,171 @@
+{
+  "schema": "chiron.synthetic-writing-owner-study/1",
+  "date": "2026-12-05",
+  "synthetic": true,
+  "observations": {
+    "editor": "Work session; approved excerpts only; fresh proposals in this run",
+    "owner": "Synthetic test operator explicitly reviewing and approving a selected local edit via CLI",
+    "real_user_approval": null,
+    "real_user_edit_amount": null,
+    "provider_model_id": null
+  },
+  "fixtures": {
+    "notice_base": "../tasks.json#tasks[0]",
+    "notice_question_1": "설비 계측 직무 지원동기와 과전류 파형을 판독할 때 맡은 역할을 설명해 주세요. (500자 이내)",
+    "portfolio": "../writing/portfolio.md",
+    "portfolio_sha256": "83c860223871a2bd62c197f6ca3e537dd8f2e947f06d5c008246dc61d108d32f"
+  },
+  "routing_code_sha256": "321062478aea82551d5cc834d52b547520b2d3a4323fba3392bac6a094f473de",
+  "host_installed_skills_read": {
+    "im-poet": {
+      "SKILL.md": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
+      "references/genres.md": "696d3d0fd466cd071643f5c9af7ef1fffad291c943e775b6937973413e18b9ac",
+      "references/revision-decisions.md": "8a2a93cdf9bbf8f1adee0dd2ec103cfa341a7a353e99c6677d192cb7dd56c160"
+    },
+    "k-humanizer": {
+      "SKILL.md": "22bec4e2389be449799c2bd0a32fa9a2199b6ccb016cc9c0bc1df0e37fafe11d",
+      "references/resume.md": "545fd057dd83b0c43caa8c55cb4244ba9c7fe84c416b0084766cbfdbda01c332",
+      "references/resume-workflow.md": "a6f7a9194ff9998c0f1121e3ff5ca9c633b656d93a9ddf8886706eed484c98e8",
+      "references/resume-roles.md": "55aaa8f6143aab1d91f73fcc84626015ebe6c952a3df4aea44a1d44085fbece0"
+    },
+    "humanize-korean": {
+      "SKILL.md": "bd3494baca18a1a911372a257a6c993b169b4b0bc51ec589f3a24912770caeab"
+    }
+  },
+  "routes": [
+    {
+      "kind": "cover_letter",
+      "skill": "im-poet",
+      "catalog_name": "im-poet",
+      "intensity": "targeted",
+      "instruction": "문항별로 지원자 행동이 질문에 답하는지 읽고 문장 호흡을 다듬으세요. 지원동기 문항은 확인한 경험과 직무의 연결만 다듬고, 지원 이유가 없으면 사용자에게 남기세요."
+    },
+    {
+      "kind": "experience",
+      "skill": "k-humanizer",
+      "catalog_name": "k-humanizer",
+      "intensity": "light",
+      "instruction": "경험기술서는 방법과 검증 조건을 구체적으로 남기세요. 측정과 추정, 개인이 수행한 일과 팀의 결과를 구별하세요."
+    },
+    {
+      "kind": "portfolio",
+      "skill": "im-poet",
+      "catalog_name": "im-poet",
+      "intensity": "targeted",
+      "instruction": "포트폴리오는 프로젝트를 처음 보는 사람이 과제와 결과물을 따라갈 수 있게 다듬으세요. 제시되지 않은 시각 자료나 성과를 보태지 마세요."
+    },
+    {
+      "kind": "resume",
+      "skill": "k-humanizer",
+      "catalog_name": "k-humanizer",
+      "intensity": "light",
+      "instruction": "이력서는 한눈에 맡은 일과 범위가 드러나게 다듬으세요. 기술명, 소속, 기간, 성과의 단위와 주체를 유지하세요."
+    }
+  ],
+  "requested_kinds": [
+    "cover_letter",
+    "resume"
+  ],
+  "live_editable_questions": [
+    "q2"
+  ],
+  "requests_sha256": {
+    "cover_letter": "ab108012031fd74e45b2592deb3272932b0527baef6b49027c94551d43e3e02f",
+    "resume": "ac6707f8f79b12ee1a5ad1771697f9ed96a49c751a40868fa6615f880d2a6f1a"
+  },
+  "proposal_previews": {
+    "cover_letter": {
+      "applied": false,
+      "application_version": 5,
+      "edits": [
+        {
+          "id": "cover_letter/q2/px-ebb0f69c49ed9e6b96cce045/action",
+          "question_id": "q2",
+          "original": "교대 근무자의 설비 인계 순서를 관찰하고 점검표를 작성하였습니다.",
+          "proposed": "교대 근무자의 설비 인계 순서를 관찰하고 점검표를 작성했습니다.",
+          "disposition": "verified",
+          "reason": null
+        },
+        {
+          "id": "cover_letter/q2/px-ebb0f69c49ed9e6b96cce045/individual_result",
+          "question_id": "q2",
+          "original": "인계 절차 6단계를 점검표에 기록하였습니다.",
+          "proposed": "점검표에는 인계 절차 6단계를 기록했습니다.",
+          "disposition": "owner_review",
+          "reason": "semantic_equivalence_unverified"
+        }
+      ]
+    },
+    "resume": {
+      "applied": false,
+      "application_version": 5,
+      "edits": [
+        {
+          "id": "resume/-/px-42f209d15b71bb1b6906aaa8/action",
+          "question_id": null,
+          "original": "오실로스코프를 사용하여 과전류 파형의 경계 시각을 기록하였습니다.",
+          "proposed": "오실로스코프를 사용해 과전류 파형의 경계 시각을 기록했습니다.",
+          "disposition": "verified",
+          "reason": null
+        },
+        {
+          "id": "resume/-/px-42f209d15b71bb1b6906aaa8/individual_result",
+          "question_id": null,
+          "original": "과전류 기록 17건을 측정표와 비교하였습니다.",
+          "proposed": "과전류 기록 17건을 측정표와 비교했습니다.",
+          "disposition": "verified",
+          "reason": null
+        }
+      ]
+    }
+  },
+  "injected_numeric_control": {
+    "applied": false,
+    "application_version": 5,
+    "edits": [
+      {
+        "id": "cover_letter/q2/px-ebb0f69c49ed9e6b96cce045/individual_result",
+        "question_id": "q2",
+        "original": "인계 절차 6단계를 점검표에 기록하였습니다.",
+        "proposed": "인계 절차 8단계를 점검표에 기록했습니다.",
+        "disposition": "rejected",
+        "reason": "numeric_literal_changed"
+      }
+    ]
+  },
+  "explicit_confirmation_omitted": "WRITING_CONSENT",
+  "mixed_batch_committed": false,
+  "original_packet_version": 5,
+  "owner_selected": {
+    "applied": true,
+    "application_version": 6,
+    "edits": [
+      {
+        "id": "cover_letter/q2/px-ebb0f69c49ed9e6b96cce045/action",
+        "question_id": "q2",
+        "original": "교대 근무자의 설비 인계 순서를 관찰하고 점검표를 작성하였습니다.",
+        "proposed": "교대 근무자의 설비 인계 순서를 관찰하고 점검표를 작성했습니다.",
+        "disposition": "verified",
+        "reason": null
+      }
+    ],
+    "state": "DOCUMENTS_GENERATED"
+  },
+  "earlier_proposal_rechecked_after_apply": "POLISH_VERSION",
+  "packet_check": {
+    "new_file_hashes_match": 8,
+    "original_file_hashes_preserved": 8,
+    "new_cover_contains_approved_text": {
+      "docx": true,
+      "pdf": true
+    },
+    "unchanged_unsubstantiated_motivation_answer": true,
+    "state": "VERIFICATION_REQUIRED",
+    "issues": [
+      {
+        "code": "missing_answer",
+        "question_id": "q1"
+      }
+    ]
+  }
+}

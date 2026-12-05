@@ -1,0 +1,12 @@
+{
+  "product_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "saved_assets_reopened_and_sha256_matched": 13,
+  "sha256sums_sha256": "58ecb8858cd1fe3a2904796a885754c0ea2567bc881064da256c46a0eea8e447",
+  "osv_url": "https://api.osv.dev/v1/querybatch",
+  "initial_dns_probe": "getaddrinfo gaierror 8",
+  "first_python_request": "Local default trust store was empty: CERTIFICATE_VERIFY_FAILED",
+  "second_python_request_trust": "Pinned certifi root bundle with normal hostname and CA verification",
+  "second_request_started_utc": "2026-12-05T03:37:15.461968+00:00",
+  "process_exit_code": 0,
+  "error": null
+}

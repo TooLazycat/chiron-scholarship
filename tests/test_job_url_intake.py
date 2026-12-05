@@ -126,3 +126,54 @@ class JobURLIntakeTests(WorkspaceTest):
         with self.assertRaises(ChironError) as caught:
             _page_text(Page(self.url, other), self.url)
         self.assertEqual(caught.exception.code, "NOTICE_IDENTITY_MISMATCH")
+
+    def test_html_headings_end_required_or_preferred_lists_even_without_colons(self):
+        from chiron.job_application import analyze_job
+
+        html = (
+            "<article><h2>자격요건</h2><p>재학생</p><h3>캠퍼스 소식</h3><p>동아리</p>"
+            "<h2>우대사항</h2><ul><li>기록 정리</li></ul><h2>전형안내</h2>"
+            "<p>서류 심사</p><h2>관련 공고</h2><p>다른 직무</p></article>"
+        )
+        text, _ = _page_text(Page(self.url, html), self.url)
+        job = analyze_job(text)
+        self.assertEqual(job["required"], ["재학생"])
+        self.assertEqual(job["preferred"], ["기록 정리"])
+        self.assertEqual(job["process"], ["서류 심사"])
+        self.assertTrue(any(row["value"] == "동아리" for row in job["unclassified"]))
+
+    def test_registered_detail_layout_requires_corroborated_identity_and_a_single_body(self):
+        from chiron.job_application import analyze_job
+
+        url = "https://careers.linecorp.com/ko/jobs/999999/"
+        html = """<html><head><meta property="og:title" content="시험 설계">
+            <meta property="og:description" content="서울 / 한국 | LINE Plus | 개발"></head>
+            <main><section class="job_detail_header"><h3>시험 설계</h3>
+            <div class="text_filter"><span>서울</span><span>LINE Plus</span></div></section>
+            <section id="jobs-contents"><h3>자격요건</h3><p>기록 분석</p></section>
+            <section><h3>다른 직무</h3><p>필수 자격: 관련 없는 조건</p></section></main></html>"""
+        text, _ = _page_text(Page(url, html), url)
+        job = analyze_job(text)
+        self.assertEqual((job["company"], job["role"]), ("LINE Plus", "시험 설계"))
+        self.assertEqual(job["required"], ["기록 분석"])
+        self.assertNotIn("다른 직무", text)
+        for wrong in (
+            html.replace(" | LINE Plus |", " | 소식 |"),
+            html.replace("<span>LINE Plus", "<span hidden>LINE Plus"),
+            html.replace("LINE Plus", "없는 법인"),
+            html.replace("서울 / 한국 | LINE Plus", "LINE Plus | 서울 / 한국"),
+        ):
+            with self.subTest(html=wrong):
+                self.assertIsNone(analyze_job(_page_text(Page(url, wrong), url)[0])["company"])
+        new_title = html.replace('content="시험 설계"', 'content="다른 페이지"')
+        self.assertIsNone(analyze_job(_page_text(Page(url, new_title), url)[0])["role"])
+        spoof, _ = _page_text(Page(self.url, html), self.url)
+        self.assertIsNone(analyze_job(spoof)["company"])
+        for target in (
+            html.replace("<h3>자격요건</h3><p>기록 분석</p>", ""),
+            html.replace('id="jobs-contents"', 'id="changed"'),
+            html.replace("</main>", '<section id="jobs-contents">다른 공고</section></main>'),
+        ):
+            with self.assertRaises(ChironError) as err:
+                _page_text(Page(url, target), url)
+            self.assertEqual(err.exception.code, "NOTICE_SCOPE_UNRESOLVED")

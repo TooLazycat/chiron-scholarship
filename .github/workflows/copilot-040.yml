@@ -12,6 +12,7 @@ name: Application Copilot offline browser evaluation
       - "tests/test_adaptive_writing.py"
       - "tests/test_copilot_client_scope.py"
       - "tests/fixtures/application_forms/**"
+      - "scripts/verify_official_job_intake.py"
       - "verification/copilot-040/**"
       - "pyproject.toml"
       - ".github/workflows/copilot-040.yml"
@@ -25,6 +26,7 @@ name: Application Copilot offline browser evaluation
       - "tests/test_adaptive_writing.py"
       - "tests/test_copilot_client_scope.py"
       - "tests/fixtures/application_forms/**"
+      - "scripts/verify_official_job_intake.py"
       - "verification/copilot-040/**"
       - "pyproject.toml"
       - ".github/workflows/copilot-040.yml"
@@ -104,7 +106,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           python -m unittest -v tests.test_application_form tests.test_copilot_form_mapping tests.test_application_polish
-          python -m unittest -v tests.test_application_workflow tests.test_adaptive_writing tests.test_copilot_client_scope
+          python -m unittest -v tests.test_application_workflow tests.test_adaptive_writing tests.test_copilot_client_scope tests.test_personal_pilot
           python verification/copilot-040/browser_gate.py
       - name: Run both synthetic job applications
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
@@ -116,3 +118,25 @@ jobs:
           if receipt.exists():
               print(receipt.read_text(encoding="utf-8"))
           sys.exit(check.returncode)
+      - name: Read one official job in the final candidate and verify its local review packet
+        if: runner.os == 'Linux' && github.head_ref == 'release/040-public-alpha-final'
+        shell: python
+        run: |
+          import pathlib, os, subprocess, sys
+          proof = pathlib.Path(os.environ["RUNNER_TEMP"]) / "official-job-intake.json"
+          result = subprocess.run([sys.executable, "scripts/verify_official_job_intake.py"], stdout=subprocess.PIPE)
+          proof.write_bytes(result.stdout)
+          print(result.stdout.decode("utf-8"), flush=True)
+          sys.exit(result.returncode)
+      - name: Check pinned final candidate SBOMs against OSV
+        if: runner.os == 'Linux' && github.head_ref == 'release/040-public-alpha-final'
+        shell: python
+        run: |
+          import os, pathlib, subprocess, sys
+          kit = pathlib.Path("verification/copilot-040/final-release")
+          receipt = pathlib.Path(os.environ["RUNNER_TEMP"]) / "final-release-osv.json"
+          result = subprocess.run([sys.executable, str(kit / "advisories.py"), str(kit), str(receipt)])
+          if receipt.exists():
+              print(receipt.read_text(encoding="utf-8"), flush=True)
+          print("OSV verifier exit", result.returncode, flush=True)
+          sys.exit(result.returncode)

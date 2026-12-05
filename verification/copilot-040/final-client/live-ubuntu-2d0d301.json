@@ -1,0 +1,111 @@
+{
+  "observed_at": "2026-12-05T03:37:54.667475+00:00",
+  "transport": "live_public_https",
+  "source_url": "https://careers.linecorp.com/ko/jobs/3165/",
+  "portfolio": "synthetic",
+  "status": "passed",
+  "same_as_frozen_input": true,
+  "decoded_html_sha256": "eb771f94579e8f87becd393ce20dc9ddcebeb7c3437360e546071a7f3fea9ada",
+  "text_sha256": "883fd9c1ff195d8e2bfa4cc66e990e924bef7174cb9750dbd028c5ffb1f15f39",
+  "resolved_url": "https://careers.linecorp.com/ko/jobs/3165/",
+  "review_flags": [
+    "notice_other_content_outside_detail"
+  ],
+  "expected_company_found": true,
+  "expected_role_found": true,
+  "job_field_counts": {
+    "duties": 7,
+    "required": 10,
+    "preferred": 7,
+    "process": 3,
+    "questions": 0,
+    "attachments": 0,
+    "unclassified": 28
+  },
+  "eligibility": "NEEDS_VERIFICATION",
+  "workflow_state": "VERIFICATION_REQUIRED",
+  "issues": [
+    "job_review_required",
+    "notice_other_content_outside_detail",
+    "eligibility_requires_review"
+  ],
+  "files": [
+    {
+      "kind": "resume",
+      "format": "docx",
+      "sha256": "a31ed007dd3b5bd7f32bfb473bc20a88bcc0cc3b80412f58bd9aaa6192caa6e5",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "in_review": true
+    },
+    {
+      "kind": "resume",
+      "format": "pdf",
+      "sha256": "8bcab4f833a45193801ea48bda4a2b08f91c6cb2222fcbf51d8cf2d8e5d19cac",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "in_review": true
+    },
+    {
+      "kind": "cover_letter",
+      "format": "docx",
+      "sha256": "fb72605851acd0efe73d51858f171ec1f284ad3f058b97b82849c6f7e236b3da",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "sourced_action_result_paragraphs": 2,
+      "in_review": true
+    },
+    {
+      "kind": "cover_letter",
+      "format": "pdf",
+      "sha256": "957c2962ef32c0cb770592258e40aa8000d7724eea68aea1bf75003c3d78cd71",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "sourced_action_result_paragraphs": 2,
+      "in_review": true
+    },
+    {
+      "kind": "experience",
+      "format": "docx",
+      "sha256": "6815796c4ebf02cb5dac9026e5465bc0dd3b260a8f126b6c97359dace3a59122",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "in_review": true
+    },
+    {
+      "kind": "experience",
+      "format": "pdf",
+      "sha256": "b48756b84b52cb2b1852dcd3a5d6cee74ec53260a940de39f831f5afd30eb9f5",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "in_review": true
+    },
+    {
+      "kind": "portfolio",
+      "format": "docx",
+      "sha256": "e4ea48d7c50fca44c0e4988d1829952af053791e7ed9f4cc01d22de0939ca0cc",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "in_review": true
+    },
+    {
+      "kind": "portfolio",
+      "format": "pdf",
+      "sha256": "8991c2ec346bf6c52f48b007869ac55dd83cb9526730ce0a135ce38858451c3d",
+      "hash_ok": true,
+      "identity_ok": true,
+      "confirmed_experience_read_back": true,
+      "in_review": true
+    }
+  ],
+  "local_review": true,
+  "resumed_identically": true,
+  "elapsed_seconds": 3.294
+}

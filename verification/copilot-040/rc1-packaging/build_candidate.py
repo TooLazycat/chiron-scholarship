@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+import venv
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -34,7 +35,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def freeze(work, commit):
+def freeze(work, commit, version=VERSION):
     require(re.fullmatch("[a-f0-9]{40}", commit), "Provide the full commit")
     tree = work / "source"
     tree.mkdir()
@@ -47,7 +48,7 @@ def freeze(work, commit):
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tree, text=True).strip()
     require(actual == commit, "Incorrect Git snapshot")
     require(
-        tomllib.loads((tree / "pyproject.toml").read_text())["project"]["version"] == VERSION,
+        tomllib.loads((tree / "pyproject.toml").read_text())["project"]["version"] == version,
         "Incorrect version",
     )
     return tree
@@ -94,20 +95,20 @@ def compare_release_sbom(full, target):
         require(got == expected, "Core SBOM wheel reference mismatch")
 
 
-def build(work, commit, baseline, dev_zip, extra, release_root):
-    tree = freeze(work, commit)
+def build(work, commit, baseline, dev_zip, extra, release_root, *, version=VERSION, from_rc1=False):
+    tree = freeze(work, commit, version)
 
     def run(*cmd):
         return subprocess.check_output(list(map(str, cmd)), cwd=tree)
 
     kit = work / "kit"
     kit.mkdir()
-    source = kit / f"project-chiron-{VERSION}-source.zip"
+    source = kit / f"project-chiron-{version}-source.zip"
     run(
         "git",
         "archive",
         "--format=zip",
-        f"--prefix=project-chiron-{VERSION}/",
+        f"--prefix=project-chiron-{version}/",
         f"--output={source}",
         commit,
     )
@@ -183,9 +184,33 @@ def build(work, commit, baseline, dev_zip, extra, release_root):
     optional = kit / "application-extras-sbom.cdx.json"
     shutil.copyfile(optional_dir / "optional.cdx.json", optional)
     require(
-        json.loads(optional.read_bytes())["metadata"]["component"]["version"] == VERSION,
+        json.loads(optional.read_bytes())["metadata"]["component"]["version"] == version,
         "Stale optional SBOM",
     )
+    if from_rc1:
+        fresh = work / "standalone"
+        venv.EnvBuilder(with_pip=True).create(fresh)
+        python = fresh / "bin/python"
+        run(
+            python,
+            "-Im",
+            "pip",
+            "--isolated",
+            "install",
+            "--no-index",
+            "--find-links",
+            house,
+            "--find-links",
+            extra,
+            str(wheel) + "[mcp,application-documents]",
+        )
+        run(python, "-Im", "pip", "check")
+        packet = json.loads(run(python, "-EB", study + "native_packet.py"))
+        require(
+            packet["version"] == version and packet["protected_documents"] == 8,
+            "Standalone wheel did not produce eight private outputs",
+        )
+        emit(kit / "fresh-application.json", packet)
     v033_report = kit / "upgrade-from-v033.json"
     run(
         sys.executable,
@@ -199,10 +224,11 @@ def build(work, commit, baseline, dev_zip, extra, release_root):
         "--output",
         v033_report,
     )
-    dev_report = kit / "upgrade-from-dev.json"
+    dev_report = kit / ("upgrade-from-rc1.json" if from_rc1 else "upgrade-from-dev.json")
     run(
         sys.executable,
         study + "rc1-packaging/upgrade_dev.py",
+        *(["--from-rc1"] if from_rc1 else []),
         "--source",
         dev_zip,
         "--candidate",
@@ -227,7 +253,7 @@ def build(work, commit, baseline, dev_zip, extra, release_root):
     ]
     identity = dict(
         schema="chiron.rc-distribution/1",
-        version=VERSION,
+        version=version,
         git_commit=commit,
         release_status="unpublished_candidate",
         offline_wheelhouse=LABEL,
@@ -239,6 +265,10 @@ def build(work, commit, baseline, dev_zip, extra, release_root):
         optional_packages_shipped_in_installer=False,
         files=assets,
     )
+    if from_rc1:
+        (kit / "SHA256SUMS").write_text(
+            "".join(f"{row['sha256']}  {row['file']}\n" for row in assets), encoding="ascii"
+        )
     emit(kit / "checksums.json", assets)
     emit(kit / "identity.json", identity)
     emit(kit / "distribution.json", receipt)

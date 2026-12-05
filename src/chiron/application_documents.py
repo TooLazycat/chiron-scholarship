@@ -187,6 +187,7 @@ def _compose(
     *,
     polish=None,
     polish_rows=None,
+    freeform_results=True,
 ):
     sources = {fact["id"]: fact for fact in evidence_facts or [] if fact.get("usable")}
     claims = []
@@ -323,10 +324,20 @@ def _compose(
     if not job.get("questions") and selected:
         docs["cover_letter"].append(("heading", "직무 관련 경험"))
         for exp in selected.values():
-            docs["cover_letter"].append(
-                ("body", edit("cover_letter", None, exp, "action", exp["action"]))
+            fields = ["action"]
+            if (
+                freeform_results
+                and exp.get("individual_result")
+                and exp["individual_result"] != exp["action"]
+            ):
+                fields.append("individual_result")
+            paragraph = " ".join(
+                edit("cover_letter", None, exp, field, exp[field]) for field in fields
             )
-            evidence("cover_letter", len(docs["cover_letter"]), "action", exp)
+            docs["cover_letter"].append(("body", paragraph))
+            owner_text.append(paragraph)
+            for field in fields:
+                evidence("cover_letter", len(docs["cover_letter"]), field, exp)
     _blind_review(job.get("blind_rules", []), "\n".join(owner_text), blind_reviewed, issues)
     for item in personal:
         if any(item["value"].casefold() in text.casefold() for text in owner_text):
@@ -549,6 +560,7 @@ def generate_packet(
         _attachment_review(job, files, issues)
         manifest = {
             "schema": "chiron.application-documents/1",
+            "freeform_results": True,
             "job_hash": digest(json_text(job)),
             "files": files,
             "fact_versions": versions,
@@ -563,7 +575,9 @@ def generate_packet(
         _empty_file(path)
         path.write_text(json_text(manifest), encoding="utf8")
         directory = _publish(staging, parent)
-    return _result(directory, files, answers, versions, profile_versions, issues)
+    return _result(directory, files, answers, versions, profile_versions, issues) | {
+        "freeform_results": True
+    }
 
 
 def verify_packet(
@@ -582,6 +596,17 @@ def verify_packet(
     """Re-derive expected content from current facts; inspect bytes even after manual edits."""
     render.require_renderers()
     directory = _checked_path(directory)
+    path = directory / "manifest.json"
+    try:
+        manifest = json.loads(_read_regular(path, 2_000_000))
+        if (
+            not isinstance(manifest, dict)
+            or manifest.get("schema") != "chiron.application-documents/1"
+            or ("freeform_results" in manifest and manifest["freeform_results"] is not True)
+        ):
+            raise ValueError("Invalid manifest schema")
+    except (ChironError, OSError, UnicodeError, ValueError):
+        manifest = None
     docs, answers, versions, profile_versions, claims, issues = _compose(
         job,
         facts,
@@ -591,18 +616,11 @@ def verify_packet(
         blind_reviewed,
         evidence_facts,
         polish=polish,
+        freeform_results=bool(manifest and manifest.get("freeform_results")),
     )
     files = _inventory(directory, docs, issues)
     _attachment_review(job, files, issues)
-    path = directory / "manifest.json"
-    try:
-        manifest = json.loads(_read_regular(path, 2_000_000))
-        if (
-            not isinstance(manifest, dict)
-            or manifest.get("schema") != "chiron.application-documents/1"
-        ):
-            raise ValueError("Invalid manifest schema")
-    except (ChironError, OSError, UnicodeError, ValueError):
+    if manifest is None:
         _issue(issues, "missing_or_invalid_manifest")
     else:
         checks = {

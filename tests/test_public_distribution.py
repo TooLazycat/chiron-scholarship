@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PublicDistributionTests(unittest.TestCase):
     def test_project_wheel_and_zip_exclude_qa_inputs(self):
-        version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+        metadata = tomllib.loads((ROOT / "pyproject.toml").read_text())
+        version = metadata["project"]["version"]
+        published = metadata["tool"]["chiron"]["published-tag"]
         note = f"docs/RELEASE-{version}.md"
         names = set(INSTALL_FILES) | {note}
         for package in source_members().values():
@@ -54,7 +56,7 @@ class PublicDistributionTests(unittest.TestCase):
         self.assertTrue(set(data_files["share/project-chiron/configs"]).issubset(public))
         self.assertIn(b"a" * 40, public["README.md"])
         self.assertNotIn(b"CHIRON_SOURCE_REVISION", public["README.md"])
-        if ".dev" in version or "rc" in version:
+        if published != f"v{version}" or ".dev" in version:
             self.assertNotIn(f"/releases/tag/v{version}".encode(), public["README.md"])
             self.assertIn("개발 검증용".encode(), public["README.md"])
         else:
@@ -64,17 +66,24 @@ class PublicDistributionTests(unittest.TestCase):
         self.assertEqual(public[note], files[note])
         self.assertNotIn(b"CHIRON_RELEASE_VERSION", public["README.md"])
 
-        # Exercise the release path on development branches and the inverse on release branches.
-        other = "0.3.3" if ".dev" in version or "rc" in version else "0.4.0.dev0"
-        other_note = f"docs/RELEASE-{other}.md"
-        files[other_note] = b"Packaged release notes"
-        files["pyproject.toml"] = files["pyproject.toml"].replace(
-            f'version = "{version}"'.encode(), f'version = "{other}"'.encode(), 1
-        )
-        alternate = public_files(files, "b" * 40)["README.md"]
-        self.assertEqual(f"/releases/tag/v{other}".encode() in alternate, ".dev" not in other)
-        self.assertNotIn(b"CHIRON_PACKAGE_", alternate)
-        self.assertIn(other_note.encode(), alternate)
+        # A final version number can precede publication. Check all channels against
+        # an explicitly pinned public release, independent of the checkout version.
+        for other, expected_public in (("0.3.3", True), ("0.4.0", False), ("0.4.0.dev0", False)):
+            with self.subTest(other=other):
+                other_note = f"docs/RELEASE-{other}.md"
+                inputs = dict(files)
+                inputs[other_note] = b"Packaged release notes"
+                inputs["pyproject.toml"] = (
+                    files["pyproject.toml"]
+                    .replace(f'version = "{version}"'.encode(), f'version = "{other}"'.encode(), 1)
+                    .replace(
+                        f'published-tag = "{published}"'.encode(), b'published-tag = "v0.3.3"', 1
+                    )
+                )
+                alternate = public_files(inputs, "b" * 40)["README.md"]
+                self.assertEqual(f"/releases/tag/v{other}".encode() in alternate, expected_public)
+                self.assertNotIn(b"CHIRON_PACKAGE_", alternate)
+                self.assertIn(other_note.encode(), alternate)
 
     def test_seed_identifies_synthetic_origin_and_preserves_existing_qa_database(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -1,5 +1,11 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## v0.4.0 공개 전 후보
+
+RC1이 포함된 `main f1da208`에서 시작했다. 비교 입력은 `c6ba2ce`, 로컬 지원 준비 제품은 `2d0d301`이다. 공식 상세 URL로 시작해 자료와 근거를 확인한 뒤 지원자가 로컬에서 서류를 검토한다. 현재 공개 설치 대상은 v0.3.3이다. [설치와 검토 범위](docs/RELEASE-0.4.0.md), [공식 채용 공고 검증](verification/copilot-040/final-client/README.md), [실제 장학 공고](verification/copilot-040/final-eligibility/README.md)
+
+Mac 전체 회귀는 791개 중 788개 통과, Windows와 Linux 전용 3개 생략이었다. 기본 Core만 설치한 환경은 785개 중 731개 통과, 선택 의존성과 OS 전용 54개 생략이었다. Ubuntu, Windows, macOS에서 합성 지원 양식과 권한 회귀를 통과했다. 설치 ZIP과 wheel은 두 번 빌드해 바이트가 일치했고 키트 13개를 보존 후 다시 읽었다. [통합 PR #25](https://github.com/jhchoi0309/Project-CHIRON/pull/25), [제품 게이트](verification/copilot-040/final-release/local-gate-2d0d301.json), [운영체제별 시험](verification/copilot-040/final-release/native-2d0d301.json), [설치와 업데이트](verification/copilot-040/final-release/README.md)
+
 ## v0.4.0rc1 로컬 출시 후보
 
 `main e32d92f`와 개발 제품 `7fe10d7`을 기준으로 준비와 재개를 단일 요청으로 연결했다. 공개 설치 대상은 v0.3.3이며 후보의 사용 범위와 제한은 별도로 기록한다. [후보 안내](docs/RELEASE-0.4.0rc1.md), [워크플로 비교](verification/copilot-040/workflow-study/README.md), [실제 공고의 최초 실패 지점](verification/copilot-040/real-eligibility/necessary-study/README.md)

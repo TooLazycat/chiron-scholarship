@@ -12,7 +12,7 @@ CHIRON_PACKAGE_PUBLICATION
 
 English: Allow your local agent to open this folder and ask “Install the CHIRON skill and MCP for my current AI client and verify a scholarship search.” The included example is fictional. It cannot establish an actual award, verified eligibility or an open application period.
 
-패키지의 `docs/RELEASE-CHIRON_RELEASE_VERSION.md`에서 이번 버전의 변경과 검증 범위를 확인할 수 있습니다.
+패키지의 `docs/RELEASE-CHIRON_RELEASE_VERSION.md`에서 이번 버전의 설치 옵션과 검증 범위를 확인할 수 있습니다. Application Copilot으로 실제 지원 서류를 준비하려면 문서 출력 기능을 설치하고 소유자가 확인한 포트폴리오를 등록하세요. [내 포트폴리오로 지원 준비하기](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/OWNER-APPLICATION-PILOT.md)
 
 [한국어 설치 안내](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/AGENT-INSTALL.md)와 [English installation guide](https://github.com/jhchoi0309/Project-CHIRON/blob/CHIRON_SOURCE_REVISION/docs/installation/EN.md)에서 패키지에 맞는 절차를 확인하세요. 에이전트가 현재 앱을 식별하지 못하면 `codex`, `claude`, `gemini`, `antigravity` 중 사용할 앱 하나를 명시하세요.
 

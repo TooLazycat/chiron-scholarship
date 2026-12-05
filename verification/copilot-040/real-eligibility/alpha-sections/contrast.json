@@ -1,0 +1,14 @@
+{
+  "profile": {"financial_context": {"credits": {"previous_term": 10}}},
+  "cases": [
+    {"id":"inclusive-audience","body":"1. 신청자격: 아래 두 가지 조건을 모두 충족하는 학부 재학생\n가. 직전학기 취득학점 14학점 이상\n나. 신청서 제출 필수\n2. 접수 방법\n온라인","expect":["education_level","enrollment","credits"]},
+    {"id":"disjunctive-audience","body":"1. 신청자격: 아래 조건 중 하나를 충족하는 학부 재학생\n가. 직전학기 취득학점 14학점 이상\n나. 추천서 제출 필수\n2. 접수 방법\n온라인","abstain":true},
+    {"id":"school-stage","body":"1. (자체) 신청자격\n- 직전학기 취득학점 14학점 이상, 직전학기 백분위 환산점 85점(평점평균 3.0)이상\n- 2025-1학기 학자금지원구간 4구간 이내\n2. (자체) 선발기준\n- 1순위: 직전학기 17학점 이상","expect":["credits","aid_bracket"],"abstain":true},
+    {"id":"other-term","body":"1. (자체) 지원자격\n- 누적 취득학점 14학점 이상\n2. 선발기준\n- 직전학기 취득학점 17학점 이상","expect":["credits"],"abstain":true},
+    {"id":"preference","body":"1. 공통 지원 자격\n직전학기 취득학점 14학점 이상이면 우대\n2. 접수 방법\n온라인","abstain":true},
+    {"id":"waiver","body":"1. 공통 지원 자격\n직전학기 취득학점 14학점 이상\n※ 단, 확인서를 제출한 신청자는 학점 기준 면제\n2. 접수 방법\n온라인","abstain":true},
+    {"id":"attached","body":"1. 공통 지원 자격\n직전학기 취득학점 14학점 이상\n※ 대체 자격은 별첨 참고\n2. 접수 방법\n온라인","abstain":true},
+    {"id":"cross-comma-or","body":"1. (자체) 지원자격\n- 직전학기 취득학점 14학점 이상, 직전학기 백분위 85점 이상 중 하나\n2. 선발기준\n- 추천 순","abstain":true},
+    {"id":"ranking-only","body":"1. 선발기준\n- 직전학기 취득학점 14학점 이상\n2. 접수 방법\n온라인","abstain":true}
+  ]
+}

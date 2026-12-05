@@ -175,6 +175,12 @@ def _review(app, data, result):
     )
     notes = [_REMEDIES.get(code, code) for code in result["issues"]]
     notes.extend(question["question"] for question in result["questions"])
+    source = data.get("source_url") or job.get("source_url")
+    source_details = [
+        label + value
+        for label, value in (("공고 원문 ", source), ("마감 ", job.get("deadline")))
+        if value
+    ]
     steps = [f"{step['version']}. {_STATE_NAMES[step['state']]}" for step in result["steps"]]
     page = (
         '<!doctype html><html lang="ko"><meta charset="utf-8">'
@@ -184,11 +190,25 @@ def _review(app, data, result):
         f"<p>{'합성 공고' if data['synthetic'] else '지원 준비'} | {escape(data['id'])} | 판본 {data['version']}</p>"
         f"<p>지원 상태: {_STATE_NAMES[result['state']]} / 자격: {_DECISIONS.get(result['eligibility'], '검토 전')}</p>"
         "<p>이 화면은 생성 시점의 로컬 검토본입니다. 제출 전 같은 지원 ID로 다시 열어 현재 근거와 서류를 확인하세요.</p>"
-        "<h2>지원자가 확인할 사항</h2>"
+        "<h2>지원 대상 공고</h2>"
+        + _list(source_details)
+        + "<h3>공고에서 읽은 필수 조건</h3>"
+        + (
+            _list(job["required"])
+            if job.get("required")
+            else "<p>원문에서 필수 조건을 확인하세요.</p>"
+        )
+        + "<h3>공고에서 읽은 우대 조건</h3>"
+        + (
+            _list(job["preferred"])
+            if job.get("preferred")
+            else "<p>확인된 우대 조건이 없습니다.</p>"
+        )
+        + "<h2>지원자가 확인할 사항</h2>"
         + _list(notes)
-        + "<h2>작성한 지원 서류</h2>"
+        + "<h2>작성한 지원 서류</h2><p>아래는 준비한 파일입니다. 실제 제출할 종류와 형식은 공고의 제출 안내를 확인하세요.</p>"
         + ("<ul>" + docs + "</ul>" if docs else "<p>현재 확인할 파일이 없습니다.</p>")
-        + "<h2>지원 양식 준비</h2><p>아래 항목과 첨부 조건을 공식 지원 페이지에서 대조하세요. "
+        + "<h2>지원 양식 준비</h2><p>공고 본문과 공식 지원 페이지에서 별도로 요구하는 문항, 필수 증빙과 파일 형식을 확인하세요. "
         "개인정보 제공 동의, 서명과 최종 제출은 지원자가 직접 진행합니다.</p>"
         + _list(
             [
@@ -196,6 +216,11 @@ def _review(app, data, result):
                 *(q["prompt"] for q in job.get("questions", [])),
                 *(rule["text"] for rule in job.get("attachment_rules", [])),
             ]
+        )
+        + (
+            "<h3>전형 안내 원문에서 읽은 항목</h3>" + _list(job["process"])
+            if job.get("process")
+            else ""
         )
         + "<h2>작업 기록</h2>"
         + _list(steps)

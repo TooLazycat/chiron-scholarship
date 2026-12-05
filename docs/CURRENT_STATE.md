@@ -5,7 +5,7 @@
 
 | 항목 | 관측값 |
 |---|---|
-| 현재 소스 패키지 | `0.4.0rc1` |
+| 현재 소스 패키지 | `0.4.0` |
 | 공개 알파 설치 대상 | `v0.3.3` |
 | 게시를 확인한 릴리스 | [v0.3.3](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3) |
 | v0.3.1 기기 시험에 사용한 제품 | `0.3.1`, `13a8d814a75d58b34c5c038f580eb86c543a6747` |
@@ -19,9 +19,13 @@
 [Mac 실측](../verification/v031/mac-device.json), [Codex](../verification/v031/codex.json), [인하대 재생](../verification/v030rc4/inha-development-replay.json), [배포 파일 지문](../verification/v031/distribution.json)
 <!-- chiron:verified-state:end -->
 
-## v0.4.0 개발판
+## v0.4.0 공개 전 후보
 
-현재 로컬 후보는 `94a33c3`에서 만든 `0.4.0rc1`이다. 실제 개발 공고 70개 판정 중 44개가 팀 정답과 일치했고, 합성 기업 두 곳의 제출 서류와 문항은 20개 필수 항목을 충족했다. [후보 범위](RELEASE-0.4.0rc1.md), [공고별 판정](../verification/copilot-040/real-eligibility/necessary-study/README.md), [두 기업의 지원 과업](../verification/copilot-040/workflow-study/README.md)
+동결 제품 `2d0d301`에서 공식 상세 공고를 읽고 사용자 확인 경험으로 로컬 서류를 작성하는 흐름을 검증했다. 개발 장학 공고에서 판정 일치는 44/70, 논리 경로를 포함한 정형 조건 회수는 22/37이었다. 소유자가 승인한 사실과 문서만 윤문에 사용한다. [설치와 공개 범위](RELEASE-0.4.0.md), [실제 사용자 검증](OWNER-APPLICATION-PILOT.md)
+
+### 이전 출시 후보 0.4.0rc1
+
+이전 로컬 후보는 `94a33c3`에서 만든 `0.4.0rc1`이다. 실제 개발 공고 70개 판정 중 44개가 팀 정답과 일치했고, 합성 기업 두 곳의 제출 서류와 문항은 20개 필수 항목을 충족했다. [후보 범위](RELEASE-0.4.0rc1.md), [공고별 판정](../verification/copilot-040/real-eligibility/necessary-study/README.md), [두 기업의 지원 과업](../verification/copilot-040/workflow-study/README.md)
 
 ### 이전 개발판 0.4.0.dev0
 

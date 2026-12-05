@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import time
 import unicodedata
 from collections import Counter
@@ -82,9 +83,11 @@ def identity():
     }
 
 
-def observe(arm, path, job_order):
+def observe(arm, path, job_order, *, task=None, fields=FIELD_IDS):
     """An observer records only field IDs. First prompt starts the clock."""
-    with path.open("x", encoding="utf-8") as output:
+    with open(
+        path, "x", encoding="utf-8", opener=lambda name, flags: os.open(name, flags, 0o600)
+    ) as output:
         started = time.monotonic()
         events = []
 
@@ -94,7 +97,7 @@ def observe(arm, path, job_order):
             output.write(json.dumps(row) + "\n")
             output.flush()
 
-        record("start", arm=arm, job_order=job_order, **identity())
+        record("start", arm=arm, job_order=job_order, **(task if task is not None else identity()))
         print(
             "entry FIELD (IDs via fields), pause, resume, finish. Keep required tool waiting time running."
         )
@@ -102,12 +105,12 @@ def observe(arm, path, job_order):
             command = input("> ").strip()
             paused = events[-1]["event"] == "pause"
             if command == "fields":
-                print(" ".join(sorted(FIELD_IDS)))
+                print(" ".join(sorted(fields)))
             elif command == "pause" and not paused:
                 record("pause")
             elif command == "resume" and paused:
                 record("resume")
-            elif command.startswith("entry ") and not paused and command[6:] in FIELD_IDS:
+            elif command.startswith("entry ") and not paused and command[6:] in fields:
                 record("entry", field=command[6:])
             elif command == "finish" and not paused:
                 record("finish")
@@ -116,14 +119,15 @@ def observe(arm, path, job_order):
                 print("Use an available command. Field values and personal text are never logged.")
 
 
-def observed(events, arm):
+def observed(events, arm, *, task=None, jobs=JOBS, fields=FIELD_IDS):
     if len(events) < 2 or events[0]["event"] != "start" or events[-1]["event"] != "finish":
         raise ValueError("Incomplete observation: start and finish are required")
     first = events[0]
-    if first.get("arm") != arm or any(first.get(k) != v for k, v in identity().items()):
+    expected = task if task is not None else identity()
+    if first.get("arm") != arm or any(first.get(k) != v for k, v in expected.items()):
         raise ValueError("Observation arm or task fingerprint changed")
-    if sorted(first["job_order"].split(",")) != sorted(JOBS):
-        raise ValueError("Both jobs must be observed")
+    if sorted(first["job_order"].split(",")) != sorted(jobs):
+        raise ValueError("Observation does not match the scheduled jobs")
     counts = Counter()
     active, paused = 0.0, False
     previous = first["elapsed"]
@@ -137,7 +141,7 @@ def observed(events, arm):
             paused = True
         elif event == "resume" and paused:
             paused = False
-        elif event == "entry" and not paused and row.get("field") in FIELD_IDS:
+        elif event == "entry" and not paused and row.get("field") in fields:
             counts[row["field"]] += 1
         elif event != "finish" or paused or index != len(events) - 1:
             raise ValueError(f"Invalid observation transition at {index}")
