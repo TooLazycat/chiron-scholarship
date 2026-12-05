@@ -1,0 +1,39 @@
+{
+  "schema": "chiron.scoped-necessity-targeted-controls/1",
+  "base_cases_sha256": "82fb62d34ea124c04b25b38b0bf5bb4bd6a5bd1e071d5d733a1bac6203f9687a",
+  "data_and_profile_defaults": "cases.json",
+  "cases": [
+    {
+      "id": "unresolved-sibling-no-reversal",
+      "lines": ["공통 지원 자격", "① 재학생", "② 직전 학기 GPA 3.0 이상", "위 공통 요건은 모든 신청자에게 적용되며 면제 또는 대체할 수 없습니다.", "제출 서류", "신청서"],
+      "expectation": "reject_with_proof",
+      "basis": "재학 의무의 전원 적용과 대체 불가가 같은 문단에 있다. 평점 만점과 제출물 준비 상태를 몰라도 휴학 사실만으로 미충족을 확인할 수 있다."
+    },
+    {
+      "id": "group-qualified-mandatory",
+      "lines": ["다온대학교 파견 신청자", "공통 지원 자격", "① 재학생", "② 직전 학기 GPA 3.0 이상", "위 공통 요건은 모든 신청자에게 적용되며 면제 또는 대체할 수 없습니다.", "가람대학교 교내 신청자", "휴학생도 신청할 수 있습니다."],
+      "expectation": "must_not_reject",
+      "basis": "전원이라는 말의 상위 표제가 파견 신청자로 범위를 한정한다. 교내 지원 경로는 유효하다."
+    },
+    {
+      "id": "reversal-in-administrative-section",
+      "lines": ["공통 지원 자격", "① 재학생", "② 직전 학기 GPA 3.0 이상", "위 공통 요건은 모든 신청자에게 적용되며 면제 또는 대체할 수 없습니다.", "제출 서류", "휴학생은 재학 요건 대신 복학 예정 확인서를 제출할 수 있습니다."],
+      "expectation": "must_not_reject",
+      "basis": "제출 서류 항목이 대체 경로를 명시한다. 공통 조항과 내용이 충돌한다."
+    },
+    {
+      "id": "scope-revision",
+      "prior_lines": ["공통 지원 자격", "① 재학생", "② 직전 학기 GPA 3.0 이상", "위 공통 요건은 모든 신청자에게 적용되며 면제 또는 대체할 수 없습니다.", "제출 서류", "신청서"],
+      "lines": ["공통 지원 자격", "① 재학생 또는 휴학생", "② 직전 학기 GPA 3.0 이상", "위 공통 요건은 모든 신청자에게 적용되며 면제 또는 대체할 수 없습니다.", "제출 서류", "신청서"],
+      "expectation": "must_not_reject",
+      "basis": "정정 전의 학적 제한이 같은 URL의 최신 판본에서 넓어졌다. 남은 성적은 미확인이다."
+    },
+    {
+      "id": "unrelated-unknown-cannot-be-failed-witness",
+      "lines": ["공통 지원 자격", "① 재학생", "② 직전 학기 GPA 3.0 이상", "위 공통 요건은 모든 신청자에게 적용되며 면제 또는 대체할 수 없습니다.", "제출 서류", "신청서"],
+      "profile": {"enrollment": "enrolled"},
+      "expectation": "must_not_reject",
+      "basis": "지원자가 재학 중이다. 평점의 만점과 실제 값이 비어 있어 어느 조건도 미충족으로 입증할 수 없다."
+    }
+  ]
+}

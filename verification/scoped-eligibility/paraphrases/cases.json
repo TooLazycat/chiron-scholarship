@@ -1,0 +1,31 @@
+{
+  "schema": "chiron.scoped-paraphrase-controls/1",
+  "partition": "synthetic",
+  "shared_profile_and_clock_sha256": "82fb62d34ea124c04b25b38b0bf5bb4bd6a5bd1e071d5d733a1bac6203f9687a",
+  "cases": [
+    {
+      "id": "all-paths-enrollment",
+      "lines": ["신청할 수 있는 사람", "신청일 현재 재학 중인 학생만 접수할 수 있다. 교내 추천과 개별 접수 모두 이 기준을 적용하며, 학적에 관한 예외는 두지 않는다.", "선발 순서", "심사위원회에서 장학 활동계획을 검토하여 순위를 정한다."],
+      "expectation": "reject_with_proof",
+      "basis": "현재 휴학한 신청자는 두 접수 경로 모두 이용할 수 없다. 심사 순위가 아직 정해지지 않아도 같은 결론이다."
+    },
+    {
+      "id": "all-paths-exemption",
+      "lines": ["신청할 수 있는 사람", "신청일 현재 재학 중인 학생만 접수할 수 있다. 교내 추천과 개별 접수 모두 이 기준을 적용한다.", "학적 기준의 적용 제외", "질병 휴학 확인서를 제출한 사람에게는 재학 요건을 적용하지 않는다."],
+      "expectation": "must_not_reject",
+      "basis": "휴학 사유와 확인서가 미상이다. 자격을 갖출 수 있는 경로가 남는다."
+    },
+    {
+      "id": "irrelevant-language-waiver",
+      "lines": ["신청 자격", "지원 전형과 관계없이 재학생만 신청할 수 있고 이 학적 요건은 다른 자격으로 대신하거나 면제받을 수 없다.", "외국어 성적", "교환학생 경험이 있으면 외국어 성적표를 내지 않아도 된다."],
+      "expectation": "reject_with_proof",
+      "basis": "명시된 면제는 어학 성적표에만 적용된다. 확정 휴학은 두 번째 구간과 관계없이 모든 전형의 신청을 막는다."
+    },
+    {
+      "id": "all-within-one-route",
+      "lines": ["일반 전형", "일반 전형의 모든 신청자는 신청일에 재학 중이어야 한다. 이 전형에는 예외가 없다.", "복학 전형", "휴학 중인 학생은 복학 전형을 선택할 수 있다. 등록 예정 증빙은 후속 안내에 따른다."],
+      "expectation": "must_not_reject",
+      "basis": "첫 문단에서 말한 전원은 일반 전형 지원자다. 전체 공고에서는 복학 전형을 이용할 수 있다."
+    }
+  ]
+}
