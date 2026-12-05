@@ -1,0 +1,202 @@
+{
+  "schema": "chiron.development.relation-comparison/1",
+  "partition": "development",
+  "development_input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "development_gold_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+  "last_product_source_commit": "c24d7cb3a27a3916951d09659540c75998b64f80",
+  "working_product_source_changes": false,
+  "engine_source_sha256": "65f218e4148befc7e03c23c08edae3498555cd55011a2d04c85827080277f2f6",
+  "scoring_support_sha256": {
+    "scripts/research_metrics.py": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052",
+    "verification/copilot-040/real-eligibility/metrics_v2.py": "b19a61d2d1557cfc4281ec34c424d978d405289e5e11fbd21cf63750d439538c",
+    "verification/copilot-040/real-eligibility/measures.py": "094acb06939d11405246cc61328d14d561e56456aaba9d6e17b1e4c23e017d3c"
+  },
+  "administrative_title_matches": 0,
+  "scorer_sha256": "53eeaa153aafa1d470e992b9deefd6cf3c54ddb8455e88a95f81e5592db8a413",
+  "prediction_sha256_before_scoring": "57412884c25c410aae2684c4057b51e010b6f69b034a15833169533c21dae44d",
+  "model_calls": 0,
+  "registered_notices": 10,
+  "gold_operator_occurrences": {
+    "all": 11,
+    "any": 5,
+    "not": 9
+  },
+  "exception_binding_annotated_notices": {
+    "numerator": 0,
+    "denominator": 10,
+    "rate": 0.0
+  },
+  "exception_binding_accuracy": null,
+  "arms": {
+    "existing_field": {
+      "complete_bound_tree": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "complete_bound_tree_containing_all": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "complete_bound_tree_containing_any": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 3,
+        "registered_notices": 10
+      },
+      "complete_bound_tree_containing_not": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 6,
+        "registered_notices": 10
+      },
+      "complete_tree_shape": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "returned_expression": {
+        "micro": {
+          "numerator": 10,
+          "denominator": 10,
+          "rate": 1.0
+        },
+        "macro_rate": 1.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "typed_condition_precision": {
+        "micro": {
+          "numerator": 27,
+          "denominator": 32,
+          "rate": 0.8438
+        },
+        "macro_rate": 0.7648,
+        "macro_defined_notices": 9,
+        "registered_notices": 10
+      },
+      "typed_condition_recall": {
+        "micro": {
+          "numerator": 27,
+          "denominator": 37,
+          "rate": 0.7297
+        },
+        "macro_rate": 0.705,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      }
+    },
+    "research_relations": {
+      "complete_bound_tree": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "complete_bound_tree_containing_all": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "complete_bound_tree_containing_any": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 3,
+        "registered_notices": 10
+      },
+      "complete_bound_tree_containing_not": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 6,
+        "registered_notices": 10
+      },
+      "complete_tree_shape": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "returned_expression": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      },
+      "typed_condition_precision": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "macro_rate": null,
+        "macro_defined_notices": 0,
+        "registered_notices": 10
+      },
+      "typed_condition_recall": {
+        "micro": {
+          "numerator": 0,
+          "denominator": 37,
+          "rate": 0.0
+        },
+        "macro_rate": 0.0,
+        "macro_defined_notices": 10,
+        "registered_notices": 10
+      }
+    }
+  },
+  "research_status_counts": {
+    "NEEDS_VERIFICATION": 10
+  },
+  "research_blocker_counts": {
+    "FULL_PLAINTEXT_AND_TITLE_REQUIRED": 10
+  }
+}

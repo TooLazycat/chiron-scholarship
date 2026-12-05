@@ -1,0 +1,16 @@
+{
+  "schema": "chiron.scoped.development-checkout/1",
+  "evaluated_commit": "c1635ee0f12cc0b4561c873a9328d3c7073b3d89",
+  "git_tree": "74ba172f7ed4adad87d47c17c6fff0bdf61614fc",
+  "product_source_tree": "fbb46e7d458645099d5f003efad9e3c6da0bf46e",
+  "last_product_source_commit": "c24d7cb3a27a3916951d09659540c75998b64f80",
+  "original_execution_commit": "c24d7cb3a27a3916951d09659540c75998b64f80",
+  "working_tree_clean_after_execution": true,
+  "scorer_sha256": "53eeaa153aafa1d470e992b9deefd6cf3c54ddb8455e88a95f81e5592db8a413",
+  "development_input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "development_gold_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+  "prediction_sha256_before_scoring": "57412884c25c410aae2684c4057b51e010b6f69b034a15833169533c21dae44d",
+  "previous_result_sha256": "a82b59290b7401faaff3d087bb48b6c0bdac4adb080feb16dc109dc54643f0ed",
+  "verified_result_sha256": "a82b59290b7401faaff3d087bb48b6c0bdac4adb080feb16dc109dc54643f0ed",
+  "byte_identical": true
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "chiron.research.relation-scope-regression/1",
+  "input_kind": "synthetic",
+  "prior_implementation_sha256": "a07d1fb48419a8c335d63cd7e7c5ea820fabb63d1499d8397111be31671b22d8",
+  "candidate_implementation_sha256": "24bbdb00af863790c8418777083a598832c41539b29720c1373d1324cc96d656",
+  "cases": {
+    "html_correction_outside_article": {
+      "source_sha256": "fb28e620abdb52c4bfbb003368b6a190c2b61091f8b28fcd0c71988f752b31a2",
+      "before": "CORROBORATED",
+      "after": "NEEDS_VERIFICATION",
+      "blockers_after": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ]
+    },
+    "detail_title_extra_qualification": {
+      "source_sha256": "68e27ed7c8e6cbf0935d387825981b32c4cdaca40d95971b9bb9ec1d0addab1f",
+      "before": "CORROBORATED",
+      "after": "NEEDS_VERIFICATION",
+      "blockers_after": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ]
+    },
+    "entire_title_extra_qualification": {
+      "source_sha256": "68e27ed7c8e6cbf0935d387825981b32c4cdaca40d95971b9bb9ec1d0addab1f",
+      "before": "CORROBORATED",
+      "after": "NEEDS_VERIFICATION",
+      "blockers_after": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ]
+    },
+    "trailing_exception": {
+      "source_sha256": "41fee48e5b21c74712b1b2634bc9734695098d85c06e54db02687db70c15d4fb",
+      "before": "NEEDS_VERIFICATION",
+      "after": "NEEDS_VERIFICATION",
+      "blockers_after": [
+        "SECTION_BOUNDARY_UNCONFIRMED"
+      ]
+    },
+    "leading_exception": {
+      "source_sha256": "8914a3d3c99ab4d8bdbc457df7621fc5759fee232d4240f7fabcc79f327e03f6",
+      "before": "NEEDS_VERIFICATION",
+      "after": "NEEDS_VERIFICATION",
+      "blockers_after": [
+        "INVALID_EVIDENCE"
+      ]
+    },
+    "ordinary_complete_document": {
+      "source_sha256": "ef7f689f0dc6c70608f002feb3f310819ad705cae4519d3136b6d0000339e420",
+      "before": "CORROBORATED",
+      "after": "CORROBORATED",
+      "blockers_after": []
+    }
+  }
+}
