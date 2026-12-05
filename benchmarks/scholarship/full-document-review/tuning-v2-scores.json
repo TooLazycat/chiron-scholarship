@@ -1,0 +1,1780 @@
+{
+ "allow_eligible": false,
+ "manifest_sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+ "model_calls": 0,
+ "product": {
+  "commit": "00b2822cbf606b69bf26512d8897e0136d76e9c3",
+  "driver_sha256": "d9ec8326b8eefd7091cdd52b59e4214b408e6d22bd28c6a85f9361646071780a",
+  "protocol_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+  "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052",
+  "source_dirty": true,
+  "source_tree": "1d7ef5c558c51de39b4e36e4f6f5419a8562c38f"
+ },
+ "records": {
+  "tune-csu-campus-2027-1": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hongik_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inha_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_c": [
+     "NUMBER_NOT_IN_QUOTE",
+     "NUMBER_NOT_IN_QUOTE"
+    ],
+    "korea_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "swu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "swu_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-dongjin-chem-2026": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "INELIGIBLE",
+    "hallym_b": "INELIGIBLE",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_a": [
+     "education_level",
+     "education_level"
+    ],
+    "hallym_b": [
+     "education_level",
+     "education_level"
+    ],
+    "hallym_c": [
+     "education_level+enrollment",
+     "education_level+enrollment"
+    ],
+    "hongik_a": [
+     "education_level",
+     "education_level"
+    ],
+    "inha_a": [
+     "education_level",
+     "education_level"
+    ],
+    "inu_a": [
+     "education_level",
+     "education_level"
+    ],
+    "inu_b": [
+     "education_level",
+     "education_level"
+    ],
+    "inu_c": [
+     "education_level",
+     "education_level"
+    ],
+    "korea_a": [
+     "education_level",
+     "education_level"
+    ],
+    "swu_a": [
+     "education_level",
+     "education_level"
+    ],
+    "swu_b": [
+     "citizenship+education_level",
+     "citizenship+education_level"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-ganghwa-tuition-2026-2": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "credits+education_level+multichild",
+     "credits+education_level+multichild"
+    ],
+    "hallym_a": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hongik_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inha_a": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "inu_a": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "inu_b": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "inu_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "korea_a": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "swu_a": [
+     "multichild+region+residency_months",
+     "UNKNOWN"
+    ],
+    "swu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-hallym-campus-2027-1": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hongik_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inha_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_c": [
+     "institution_name",
+     "institution_name"
+    ],
+    "korea_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-hallym-rotary-2026": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": "ENGINE",
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": "ENGINE",
+    "hongik_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inha_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_c": [
+     "institution_name",
+     "institution_name"
+    ],
+    "korea_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-hallym-work-2026-2": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "education_level+institution_name",
+     "education_level+institution_name"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "enrollment",
+     "enrollment"
+    ],
+    "hongik_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inha_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_c": [
+     "institution_name",
+     "institution_name"
+    ],
+    "korea_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-hanshin-grad-2027-1": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "INELIGIBLE",
+    "hallym_b": "INELIGIBLE",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "citizenship+enrollment+institution_name",
+     "institution_name"
+    ],
+    "hallym_a": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "hallym_b": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "hallym_c": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+enrollment+institution_name"
+    ],
+    "hongik_a": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "inha_a": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "inu_a": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "inu_b": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "inu_c": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "korea_a": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "swu_a": [
+     "citizenship+education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "swu_b": [
+     "education_level+enrollment+institution_name",
+     "education_level+institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-hwaseong-kkumdream-2026": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hongik_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inha_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "korea_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-inha-ilju-2026": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hongik_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inha_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "korea_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "swu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "swu_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-inje-lowincome-2026-2": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "education_level",
+     "education_level"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hongik_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inha_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "korea_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-konkuk-daelimsuam-2026": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "INELIGIBLE",
+    "hallym_b": "INELIGIBLE",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "credits+institution_name",
+     "credits+institution_name"
+    ],
+    "hallym_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hallym_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hallym_c": [
+     "enrollment+institution_name",
+     "enrollment+institution_name"
+    ],
+    "hongik_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inha_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_c": [
+     "institution_name",
+     "institution_name"
+    ],
+    "korea_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-korea-kubs-ta-2026-1": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "INELIGIBLE",
+    "hallym_b": "INELIGIBLE",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "institution_name+major",
+     "institution_name+major"
+    ],
+    "hallym_a": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "hallym_b": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "hallym_c": [
+     "education_level+enrollment+institution_name+major",
+     "education_level+enrollment+institution_name+major"
+    ],
+    "hongik_a": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "inha_a": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "inu_a": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "inu_b": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "inu_c": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "korea_a": [
+     "education_level+major",
+     "education_level+major"
+    ],
+    "swu_a": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "swu_b": [
+     "education_level+institution_name+major",
+     "education_level+institution_name+major"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-paju-happy-2026-2": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hongik_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inha_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_c": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "korea_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-pknu-special-2026-2": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "INELIGIBLE",
+    "hallym_b": "INELIGIBLE",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "hallym_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hallym_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hallym_c": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hongik_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inha_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "inu_c": [
+     "institution_name",
+     "institution_name"
+    ],
+    "korea_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "swu_b": [
+     "institution_name",
+     "institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-ponychung-housing-2026": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "EXCEPTION_MARKER:education_level",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "hallym_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "gpa",
+     "gpa"
+    ],
+    "hongik_a": [
+     "gpa",
+     "gpa"
+    ],
+    "inha_a": [
+     "gpa",
+     "gpa"
+    ],
+    "inu_a": [
+     "gpa",
+     "gpa"
+    ],
+    "inu_b": [
+     "gpa",
+     "gpa"
+    ],
+    "inu_c": [
+     "gpa",
+     "gpa"
+    ],
+    "korea_a": [
+     "gpa",
+     "gpa"
+    ],
+    "swu_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-seoulfuture-chungchun-2026": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "education_level",
+     "education_level"
+    ],
+    "hallym_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_b": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hongik_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inha_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "inu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "korea_a": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ],
+    "swu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "swu_b": [
+     "citizenship",
+     "citizenship"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-snu-sungryun-2026-2": {
+   "decisions": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hallym_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "hongik_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inha_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_b": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "inu_c": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "korea_a": [
+     "TERM_UNBOUND:year_in",
+     "TERM_UNBOUND:year_in"
+    ],
+    "swu_a": [
+     "INSTITUTION_NEAR_MATCH",
+     "INSTITUTION_NEAR_MATCH"
+    ],
+    "swu_b": [
+     "INSTITUTION_NEAR_MATCH",
+     "INSTITUTION_NEAR_MATCH"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-tu-gradschol-2025-2": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "INELIGIBLE",
+    "hallym_b": "INELIGIBLE",
+    "hallym_c": "INELIGIBLE",
+    "hongik_a": "INELIGIBLE",
+    "inha_a": "INELIGIBLE",
+    "inu_a": "INELIGIBLE",
+    "inu_b": "INELIGIBLE",
+    "inu_c": "INELIGIBLE",
+    "korea_a": "INELIGIBLE",
+    "swu_a": "INELIGIBLE",
+    "swu_b": "INELIGIBLE",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "citizenship+institution_name",
+     "citizenship+institution_name"
+    ],
+    "hallym_a": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "hallym_b": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "hallym_c": [
+     "citizenship+education_level+enrollment+institution_name",
+     "citizenship+education_level+enrollment+institution_name"
+    ],
+    "hongik_a": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "inha_a": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "inu_a": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "inu_b": [
+     "citizenship+education_level+gpa+institution_name",
+     "citizenship+education_level+gpa+institution_name"
+    ],
+    "inu_c": [
+     "citizenship+education_level+gpa+institution_name",
+     "citizenship+education_level+gpa+institution_name"
+    ],
+    "korea_a": [
+     "citizenship+education_level+gpa+institution_name",
+     "citizenship+education_level+gpa+institution_name"
+    ],
+    "swu_a": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "swu_b": [
+     "citizenship+education_level+institution_name",
+     "citizenship+education_level+institution_name"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-uljin-univ-2026": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "education_level",
+     "education_level"
+    ],
+    "hallym_a": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "hallym_b": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "hallym_c": [
+     "enrollment",
+     "EXCEPTION_MARKER:enrollment"
+    ],
+    "hongik_a": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "inha_a": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "inu_a": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "inu_b": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "inu_c": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "korea_a": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "swu_a": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "swu_b": [
+     "MET_ELIGIBLE_WITHHELD",
+     "UNKNOWN"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  },
+  "tune-yonsei-bkeng-2026-2": {
+   "decisions": {
+    "grad_a": "INELIGIBLE",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "engine": {
+    "grad_a": "NEEDS_VERIFICATION",
+    "hallym_a": "NEEDS_VERIFICATION",
+    "hallym_b": "NEEDS_VERIFICATION",
+    "hallym_c": "NEEDS_VERIFICATION",
+    "hongik_a": "NEEDS_VERIFICATION",
+    "inha_a": "NEEDS_VERIFICATION",
+    "inu_a": "NEEDS_VERIFICATION",
+    "inu_b": "NEEDS_VERIFICATION",
+    "inu_c": "NEEDS_VERIFICATION",
+    "korea_a": "NEEDS_VERIFICATION",
+    "swu_a": "NEEDS_VERIFICATION",
+    "swu_b": "NEEDS_VERIFICATION",
+    "unknown": "NEEDS_VERIFICATION"
+   },
+   "reasons": {
+    "grad_a": [
+     "institution_name",
+     "institution_name"
+    ],
+    "hallym_a": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "hallym_b": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "hallym_c": [
+     "EXCEPTION_MARKER:enrollment",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "hongik_a": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "inha_a": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "inu_a": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "inu_b": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "inu_c": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "korea_a": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "swu_a": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "swu_b": [
+     "education_level+institution_name",
+     "EXCEPTION_MARKER:education_level"
+    ],
+    "unknown": [
+     "UNKNOWN",
+     "UNKNOWN"
+    ]
+   }
+  }
+ },
+ "response_sha256": {
+  "tune-csu-campus-2027-1": "b863f5ea841f9cb86ff2be8dcf4e9fdae865e10aeb1d3f868eb7b39405445ec8",
+  "tune-dongjin-chem-2026": "18dc77291ec8d75c33cfefba4b0b2e8c8f75cfc4a7b9b89267b78318059d86a5",
+  "tune-ganghwa-tuition-2026-2": "e8724e3fbab39255de5d2925c47c6b5edff9c471ab7bb31bc7299894a6c61129",
+  "tune-hallym-campus-2027-1": "a400f6d1f50aee966790e7447ba08156904a34630ccc44f003bc7b55c8ee3bbb",
+  "tune-hallym-rotary-2026": "14d97410ea2e05118d88f07cdfa2c0c30f91d6417abd6380f67d9c49d130230e",
+  "tune-hallym-work-2026-2": "befb927da5d2d59a7b5e1c91d233e5b4f3955c0efe9dbeb875f901f55d0e4141",
+  "tune-hanshin-grad-2027-1": "a3bfd6cb732b6de3f2f2f8b30b209b19e033a6cb4e24be8cef8d8fd6f3e5928d",
+  "tune-hwaseong-kkumdream-2026": "6678da46b76f1b418a1946bde52f42fe9b8af05ab9d0b8f64d43b0af2efba28f",
+  "tune-inha-ilju-2026": "4d2000da57b0cb1d721b52f300b12d691b4e0341647e044fce410e28d14b1662",
+  "tune-inje-lowincome-2026-2": "6d62d5606e8f0ad0cc904065718d0187f799b2ea838a5414553f68782cd07708",
+  "tune-konkuk-daelimsuam-2026": "7001c486178480d1a395665a96e44020ff774de7c6ae92068dddb132a7000169",
+  "tune-korea-kubs-ta-2026-1": "4dab9a57f265d5531726ca636e993f4aa4bf25bf02cd0da4d42b9c52e29ec7af",
+  "tune-paju-happy-2026-2": "0a9d8b4633860dbe4d3ad7c540ff130d2cd85784c90a2e554aec022bf538b5cf",
+  "tune-pknu-special-2026-2": "78cd375b98ac7d95173af90aafc0bbe82de798ee07ead8401331b8a4a69a67ab",
+  "tune-ponychung-housing-2026": "b70476bd37782d91954e4f0c126ae9c68adf018321e213b4e3ea50dd437f369f",
+  "tune-seoulfuture-chungchun-2026": "bf65200b7f958571604a910b0e7b5f1fe99d6e28066a68de6793baa46f928a43",
+  "tune-snu-sungryun-2026-2": "04fbfc3dcd95260e3b342e63d935fe7acda8d18454ce03d0f2483c9ebaf51fb9",
+  "tune-tu-gradschol-2025-2": "9bec1f36f2e5fda552a2b9d80fbff94061a5a0e4b32b0c11a8f634d1e6170c80",
+  "tune-uljin-univ-2026": "0e4f1c972e4698bbcc4e5e1cced9fea540db37a1969ed5e19f7ffadcf2b3be9b",
+  "tune-yonsei-bkeng-2026-2": "d723f01a530470c561a3732d373ad212fd0b3268b7de130b29e5025f4e04aa18"
+ },
+ "schema": "chiron.full-document-review-replay/1",
+ "scores": {
+  "engine_only": {
+   "accuracy": [
+    104,
+    260
+   ],
+   "confusion": {
+    "INELIGIBLE->INELIGIBLE": 2,
+    "INELIGIBLE->NEEDS_VERIFICATION": 156,
+    "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 102
+   },
+   "false_eligible": 0,
+   "false_ineligible": 0
+  },
+  "engine_then_review": {
+   "accuracy": [
+    214,
+    260
+   ],
+   "confusion": {
+    "INELIGIBLE->INELIGIBLE": 112,
+    "INELIGIBLE->NEEDS_VERIFICATION": 46,
+    "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 102
+   },
+   "false_eligible": 0,
+   "false_ineligible": 0
+  }
+ }
+}
