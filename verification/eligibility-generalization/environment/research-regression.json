@@ -1,0 +1,78 @@
+{
+  "schema": "chiron.research-environment-regression/1",
+  "tested_commit": "de629d8eca242a101dae1ea00f1ab0749035f618",
+  "git_tree": "d5080513fb8b912dec2dbc5c21b77c5581e33e98",
+  "git_subtrees": {
+    "src": "9b7c16c047841f6124fe4f6009262b54e831b4ca",
+    "scripts": "9d82ab773cf0bde644ff3c3d515f43bdd34226ad",
+    "tests": "2da2eb59d845e36fe64534a83219def6e870522c"
+  },
+  "source_fingerprint": {
+    "algorithm": "sha256 of sorted src/, scripts/, tests/ Git-tracked and nonignored extra paths as path UTF-8, NUL byte, raw SHA-256(content)",
+    "sha256": "eaa99d6f18be152254e7750a31db2347e2c7283170f09560eae93ea3527b8da2",
+    "equal_before_and_after": true
+  },
+  "runtime": {
+    "os": "macOS",
+    "version": "27.2.1",
+    "arch": "arm64",
+    "python": "3.14.7",
+    "dependencies": {
+      "mcp": "1.30.0",
+      "ruff": "0.16.10",
+      "pypdf": "7.2.0",
+      "jsonschema": "4.26.0",
+      "tzdata": null
+    }
+  },
+  "command": [
+    "python",
+    "scripts/ci_compatibility.py",
+    "--suite",
+    "dev",
+    "--output",
+    "<receipt.json>"
+  ],
+  "module_groups": {
+    "selected": [
+      "tests.test_jobs_v02.MigrationTests",
+      "tests.test_qualification_records.QualificationMigration",
+      "tests.test_install.LifecycleTests",
+      "tests.test_windows_private_permissions",
+      "tests.test_remote_mcp",
+      "tests.test_remote_auth",
+      "tests.test_qualification_mcp",
+      "tests.test_mcp",
+      "tests.test_shared_local_memory"
+    ],
+    "test_files_identical_to_base": "f9024f41f2d3757095b15e35915ecac9878c7112",
+    "in_complete_test_suite": 51,
+    "skipped": [
+      "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner"
+    ],
+    "passed": 50
+  },
+  "suite": {
+    "ok": true,
+    "ran": 867,
+    "passed": 864,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      },
+      {
+        "test": "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  }
+}

@@ -1,5 +1,11 @@
 # 지원 자격을 읽고 판정하는 방법
 
+## 부적격 판정 증명을 확인하는 연구 경로
+
+연구 브랜치에서 `eligibility`와 `assess_readiness`의 `rejection_policy="publisher_proof"`를 명시하면 부적격 결론을 낼 때 공고의 공식 판본, 모집 대상, 논리식과 원문 위치, 현재 유효한 사용자 사실의 근거를 함께 검사한다. 필수 목록이 일부만 추출됐거나, 예외란이 비어 있거나, 과거에 기록한 사실의 유효 시점을 확인할 수 없으면 새로운 부적격 증명을 발급할 수 없다. 전체 OR를 반증하려면 각 대안이 모두 실패해야 한다. 기본 호출은 `off`다. [연구 비교와 재현 결과](../../verification/eligibility-generalization/README.md)
+
+모델 보조 추출은 절의 제목과 본문, 표의 지원 유형과 조건 셀을 묶어 각각의 인용이 뒷받침하는 뜻을 검토한다. 공통 조건이 어느 지원 유형에 적용되는지, 각주가 누구를 면제하는지, 다른 첨부의 조항이 필수인지 확인할 수 없으면 그 범위는 미확인으로 둔다. 연구 응답은 공고 전체의 자격식을 갱신하지 않는다. [구절 검토와 반례](../../verification/eligibility-generalization/extraction/README.md)
+
 개별 조건을 검증해도 원문에서 여러 조건의 결합 관계를 확인할 수 없으면 전체 조건식은 유보한다. 문서, 대상 프로그램, 예외 및 대안의 적용 범위가 서로 연결돼야 한다. 기존 모델 응답을 재평가할 때에는 스키마와 요청 지문을 먼저 대조한다. [구절별 검토](../../verification/final-041/baseline/README.md), [조건 결합 반례](../../verification/final-041/semantic/README.md)
 
 번호가 붙은 필수 자격 표제에 대상 학적이 명시되면 그 줄의 근거를 보관한다. 기관 자체 자격 구간 뒤에 나오는 선발 순위는 별도 구간으로 읽는다. 기준학기와 평점 만점이 빠졌거나 예외가 뒤따르면 부분 근거를 유지한다. [사전 고정 반례](../../verification/copilot-040/real-eligibility/alpha-sections/contrast.json), [팀 개발 공고 비교](../../verification/copilot-040/final-eligibility/README.md)

@@ -1,0 +1,48 @@
+{
+  "schema": "chiron.research-partition-inventory/1",
+  "pr21_head": "353b7c280f986546dd7efb3a7dd5e2b8e9aee0a6",
+  "experimental_head": "dff9ae9f810b4a3cba9e3aeb4459e268e3fcc3df",
+  "sets": {
+    "development": {
+      "notice_count": 10,
+      "profile_count": 7,
+      "input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+      "gold_sha256": "0a957f257b4cdaca11cf1915cb82acf368018c4688a51bb125d102cab883a83e",
+      "verification": "public_development_bytes_rehashed",
+      "conservative_program_round_groups": {
+        "dev-chosun-national-work-2026-2-3rd": "national-work-2026-fall-round3",
+        "dev-ssu-hana-recommend-2026-2": "hana-scholarship-2026",
+        "dev-seoultech-woogang-2026": "woogang-scholarship-2026",
+        "dev-hallym-national-excellence-stem-2026": "national-excellence-stem-2026",
+        "dev-yonsei-gyeongwon-7th-2026": "gyeongwon-scholarship-round7",
+        "dev-hanyang-kc-future-9th-2026": "kc-future-scholarship-round9",
+        "dev-msu-national-work-2026-2-3rd": "national-work-2026-fall-round3",
+        "dev-inha-hana-2026-corrected": "hana-scholarship-2026",
+        "dev-inu-insong-2026": "insong-scholarship-2026",
+        "dev-cnu-geo-insong-2026": "insong-scholarship-2026"
+      }
+    },
+    "tuning": {
+      "notice_count": 20,
+      "input_sha256": null,
+      "gold_sha256": null,
+      "verification": "reported_not_handed_over"
+    },
+    "historical_independent": {
+      "notice_count": 20,
+      "profile_case_count": 140,
+      "input_sha256": "08c988cb86bfa80e16d3eb035c5ec275b60e5cad1db28bfa74d6740be55eab1a",
+      "gold_sha256": "257ab9fc7bf8d861074cd42de5108c377dea9d8159b1ff53032c3abf64733fdb",
+      "verification": "public_custodian_hash_declaration_only"
+    },
+    "new_independent": {
+      "notice_count": 100,
+      "institution_count": 85,
+      "input_sha256": null,
+      "gold_sha256": null,
+      "verification": "reported_custodian_side"
+    }
+  },
+  "source_family_split_verification": "pending_custodian_manifest_and_disjointness_attestation",
+  "independent_predictions_registered": false
+}

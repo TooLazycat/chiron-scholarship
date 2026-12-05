@@ -1,0 +1,155 @@
+{
+  "schema": "chiron.scoped-excerpt-probe/1",
+  "development_input_sha256": "b32ce722acdc370ba00c85d37d854b9792e5b37540eb1ad10a02bcfda8105019",
+  "document_count": 10,
+  "documents_with_segments": 7,
+  "segments_by_role": {
+    "section_member": 33
+  },
+  "model_calls": 0,
+  "candidate_responses": 0,
+  "notices": [
+    {
+      "id": "dev-chosun-national-work-2026-2-3rd",
+      "source_sha256": "b5348e31b23465d8ad2a4c1966390040d3f9087ea1fd618e7246a5802262485d",
+      "task_sha256": "10363d68418ba458061293dfaf522628ad46871663128e5f811065f1ad84c812",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 1,
+      "attached_files_in_input": 0,
+      "roles": {},
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_SEQUENCE_UNCONFIRMED"
+      ]
+    },
+    {
+      "id": "dev-ssu-hana-recommend-2026-2",
+      "source_sha256": "cbe006a4c1d28e43c6f24661881ca52699c6692dc2c81c787f2204d296bf0607",
+      "task_sha256": "899e4c5453443d7087194b9f3b38f9e7e2c867ce449da032f82e6271c3e1198b",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 3,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 5
+      },
+      "blockers": []
+    },
+    {
+      "id": "dev-seoultech-woogang-2026",
+      "source_sha256": "77443ab531e791bb8c40eb3c6b4d5a3ca75ee9a3cfff7fa51a5a2d380011f7f5",
+      "task_sha256": "c42d0018be56fe19a98e2d7cbfe2fd49c8a7dd089d95dc4d4c3b23206cd6b70f",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 0,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 3
+      },
+      "blockers": []
+    },
+    {
+      "id": "dev-hallym-national-excellence-stem-2026",
+      "source_sha256": "0a3f456996de0acf76941d5615ba53ca5c738fbe3fa539b5cdcd73ae9f93c1d5",
+      "task_sha256": "7425c277161a8379adcc9256e5356d4e55289296839e01cda7f2a3cfa75139b1",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 1,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 4
+      },
+      "blockers": []
+    },
+    {
+      "id": "dev-yonsei-gyeongwon-7th-2026",
+      "source_sha256": "953499ddd25b47eb49b47a4374b7c512ca730ed6275dec013581404da90fe161",
+      "task_sha256": "33ca53eed8d139e432b6021e6179ad85f521ef861e247136b82bcff6d0d9b009",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 0,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 5
+      },
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "dev-hanyang-kc-future-9th-2026",
+      "source_sha256": "d10f9d6de494e696b64c8857419e62cb55ef4835bab34fc31f357425726c8258",
+      "task_sha256": "26392a02c93b6bda8f47ab71b27453a8145cc349570adeb29be4a38e2048daf5",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 1,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 5
+      },
+      "blockers": []
+    },
+    {
+      "id": "dev-msu-national-work-2026-2-3rd",
+      "source_sha256": "1971a0197aee09f9cc2b7b1fe733867c5277532ef015ba70e2c5fb9abdfbc80c",
+      "task_sha256": "da5a3290976576c6c472950b035aa297cf76464d671284f78efc7ff514993a90",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 0,
+      "attached_files_in_input": 0,
+      "roles": {},
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_SEQUENCE_UNCONFIRMED"
+      ]
+    },
+    {
+      "id": "dev-inha-hana-2026-corrected",
+      "source_sha256": "894a1adb7169871dcaf585a362439c7216b0bda85cbab0e8769277ead387b308",
+      "task_sha256": "96196dbb38729b457c62536ab2d4d20aa988977e151a46ffb7ac869fe06a9269",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 0,
+      "ordinary_task_segments": 1,
+      "attached_files_in_input": 0,
+      "roles": {},
+      "blockers": [
+        "EMPTY_LIST_ITEM",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "REVISION_SCOPE_UNCONFIRMED"
+      ]
+    },
+    {
+      "id": "dev-inu-insong-2026",
+      "source_sha256": "7ea18f0d910fb1e339d0083e52e4c0f5c004b02dd4f96ca9eea97083585a3f1e",
+      "task_sha256": "612720946b64c000f0b7117f5a2246a0ebf956877a27f30cca5f76bfbd1ea52c",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 4,
+      "ordinary_task_segments": 1,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 5
+      },
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "dev-cnu-geo-insong-2026",
+      "source_sha256": "aa3faae68e461fb700722052651db1c0ee2f810b75ed07f5ac12f255bcb5ee22",
+      "task_sha256": "e711e1b5d40cc58d02918453a7a80af8bb6c779406630a135e5782643bfad9ce",
+      "input_media_type": "text/plain",
+      "unassigned_section_notes": 2,
+      "ordinary_task_segments": 1,
+      "attached_files_in_input": 0,
+      "roles": {
+        "section_member": 6
+      },
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED"
+      ]
+    }
+  ]
+}

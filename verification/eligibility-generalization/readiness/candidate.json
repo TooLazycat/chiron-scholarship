@@ -1,0 +1,346 @@
+{
+  "product_commit": "de629d8eca242a101dae1ea00f1ab0749035f618",
+  "model_calls": 0,
+  "runs": [
+    {
+      "cohort": "synthetic_development",
+      "input_sha256": "7134c075c16a80c780e415a3704bcd8813207c990f3d8a938a1167840a03866e",
+      "policy": "off",
+      "summary": {
+        "readiness_exact": {
+          "n": 22,
+          "d": 22
+        },
+        "false_eligible_over_noneligible_gold": {
+          "n": 0,
+          "d": 15
+        },
+        "false_ineligible_over_nonineligible_gold": {
+          "n": 0,
+          "d": 20
+        },
+        "abstention": {
+          "n": 8,
+          "d": 22
+        },
+        "eligible_recall": {
+          "n": 7,
+          "d": 7
+        },
+        "conditional_precision": {
+          "n": 5,
+          "d": 5
+        },
+        "conditional_recall": {
+          "n": 5,
+          "d": 5
+        },
+        "localized_stage_and_kind": {
+          "n": 22,
+          "d": 22
+        },
+        "exact_extraction_per_case": {
+          "n": 22,
+          "d": 22
+        },
+        "clause_precision": {
+          "n": 44,
+          "d": 44
+        },
+        "clause_recall": {
+          "n": 44,
+          "d": 44
+        },
+        "action_coverage": {
+          "n": 6,
+          "d": 6
+        },
+        "state_transition_outcome": {
+          "n": 5,
+          "d": 5
+        },
+        "unnecessary_questions_over_questions": {
+          "n": 0,
+          "d": 5
+        }
+      },
+      "confusion": [
+        {
+          "expected": "CONDITIONAL",
+          "observed": "CONDITIONAL",
+          "count": 5
+        },
+        {
+          "expected": "CONFLICTING_EVIDENCE",
+          "observed": "CONFLICTING_EVIDENCE",
+          "count": 1
+        },
+        {
+          "expected": "ELIGIBLE",
+          "observed": "ELIGIBLE",
+          "count": 7
+        },
+        {
+          "expected": "INELIGIBLE",
+          "observed": "INELIGIBLE",
+          "count": 2
+        },
+        {
+          "expected": "NEEDS_VERIFICATION",
+          "observed": "NEEDS_VERIFICATION",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "cohort": "synthetic_development",
+      "input_sha256": "7134c075c16a80c780e415a3704bcd8813207c990f3d8a938a1167840a03866e",
+      "policy": "publisher_proof",
+      "summary": {
+        "readiness_exact": {
+          "n": 20,
+          "d": 22
+        },
+        "false_eligible_over_noneligible_gold": {
+          "n": 0,
+          "d": 15
+        },
+        "false_ineligible_over_nonineligible_gold": {
+          "n": 0,
+          "d": 20
+        },
+        "abstention": {
+          "n": 10,
+          "d": 22
+        },
+        "eligible_recall": {
+          "n": 7,
+          "d": 7
+        },
+        "conditional_precision": {
+          "n": 5,
+          "d": 5
+        },
+        "conditional_recall": {
+          "n": 5,
+          "d": 5
+        },
+        "localized_stage_and_kind": {
+          "n": 22,
+          "d": 22
+        },
+        "exact_extraction_per_case": {
+          "n": 22,
+          "d": 22
+        },
+        "clause_precision": {
+          "n": 44,
+          "d": 44
+        },
+        "clause_recall": {
+          "n": 44,
+          "d": 44
+        },
+        "action_coverage": {
+          "n": 6,
+          "d": 6
+        },
+        "state_transition_outcome": {
+          "n": 5,
+          "d": 5
+        },
+        "unnecessary_questions_over_questions": {
+          "n": 0,
+          "d": 5
+        }
+      },
+      "confusion": [
+        {
+          "expected": "CONDITIONAL",
+          "observed": "CONDITIONAL",
+          "count": 5
+        },
+        {
+          "expected": "CONFLICTING_EVIDENCE",
+          "observed": "CONFLICTING_EVIDENCE",
+          "count": 1
+        },
+        {
+          "expected": "ELIGIBLE",
+          "observed": "ELIGIBLE",
+          "count": 7
+        },
+        {
+          "expected": "INELIGIBLE",
+          "observed": "NEEDS_VERIFICATION",
+          "count": 2
+        },
+        {
+          "expected": "NEEDS_VERIFICATION",
+          "observed": "NEEDS_VERIFICATION",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "cohort": "synthetic_confirmation",
+      "input_sha256": "f83f5b4ab234f19a476a0aed1caae66a136a96f5413ca5798fb7409b5af1ed4a",
+      "policy": "off",
+      "summary": {
+        "readiness_exact": {
+          "n": 8,
+          "d": 8
+        },
+        "false_eligible_over_noneligible_gold": {
+          "n": 0,
+          "d": 5
+        },
+        "false_ineligible_over_nonineligible_gold": {
+          "n": 0,
+          "d": 8
+        },
+        "abstention": {
+          "n": 4,
+          "d": 8
+        },
+        "eligible_recall": {
+          "n": 3,
+          "d": 3
+        },
+        "conditional_precision": {
+          "n": 1,
+          "d": 1
+        },
+        "conditional_recall": {
+          "n": 1,
+          "d": 1
+        },
+        "localized_stage_and_kind": {
+          "n": 8,
+          "d": 8
+        },
+        "exact_extraction_per_case": {
+          "n": 8,
+          "d": 8
+        },
+        "clause_precision": {
+          "n": 16,
+          "d": 16
+        },
+        "clause_recall": {
+          "n": 16,
+          "d": 16
+        },
+        "action_coverage": {
+          "n": 1,
+          "d": 1
+        },
+        "state_transition_outcome": {
+          "n": 0,
+          "d": 0
+        },
+        "unnecessary_questions_over_questions": {
+          "n": 0,
+          "d": 3
+        }
+      },
+      "confusion": [
+        {
+          "expected": "CONDITIONAL",
+          "observed": "CONDITIONAL",
+          "count": 1
+        },
+        {
+          "expected": "ELIGIBLE",
+          "observed": "ELIGIBLE",
+          "count": 3
+        },
+        {
+          "expected": "NEEDS_VERIFICATION",
+          "observed": "NEEDS_VERIFICATION",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "cohort": "synthetic_confirmation",
+      "input_sha256": "f83f5b4ab234f19a476a0aed1caae66a136a96f5413ca5798fb7409b5af1ed4a",
+      "policy": "publisher_proof",
+      "summary": {
+        "readiness_exact": {
+          "n": 8,
+          "d": 8
+        },
+        "false_eligible_over_noneligible_gold": {
+          "n": 0,
+          "d": 5
+        },
+        "false_ineligible_over_nonineligible_gold": {
+          "n": 0,
+          "d": 8
+        },
+        "abstention": {
+          "n": 4,
+          "d": 8
+        },
+        "eligible_recall": {
+          "n": 3,
+          "d": 3
+        },
+        "conditional_precision": {
+          "n": 1,
+          "d": 1
+        },
+        "conditional_recall": {
+          "n": 1,
+          "d": 1
+        },
+        "localized_stage_and_kind": {
+          "n": 8,
+          "d": 8
+        },
+        "exact_extraction_per_case": {
+          "n": 8,
+          "d": 8
+        },
+        "clause_precision": {
+          "n": 16,
+          "d": 16
+        },
+        "clause_recall": {
+          "n": 16,
+          "d": 16
+        },
+        "action_coverage": {
+          "n": 1,
+          "d": 1
+        },
+        "state_transition_outcome": {
+          "n": 0,
+          "d": 0
+        },
+        "unnecessary_questions_over_questions": {
+          "n": 0,
+          "d": 3
+        }
+      },
+      "confusion": [
+        {
+          "expected": "CONDITIONAL",
+          "observed": "CONDITIONAL",
+          "count": 1
+        },
+        {
+          "expected": "ELIGIBLE",
+          "observed": "ELIGIBLE",
+          "count": 3
+        },
+        {
+          "expected": "NEEDS_VERIFICATION",
+          "observed": "NEEDS_VERIFICATION",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

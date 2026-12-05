@@ -1,0 +1,31 @@
+{
+  "schema": "chiron.eligibility-research-handoff/1",
+  "status": "awaiting_agreement_and_label_free_handoff",
+  "candidate": {
+    "commit": "de629d8eca242a101dae1ea00f1ab0749035f618",
+    "git_tree": "d5080513fb8b912dec2dbc5c21b77c5581e33e98",
+    "source_tree": "9b7c16c047841f6124fe4f6009262b54e831b4ca",
+    "proposed_arms": [
+      "off",
+      "publisher_proof"
+    ],
+    "fresh_model_calls": 0
+  },
+  "contract_version": "chiron.readiness-contract/2-draft.1",
+  "contract_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+  "development_metrics_scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052",
+  "development_split_inventory_sha256": "af2e613f1037fae41070ae15466540e31537475adefd3d28af870282efc8d7d8",
+  "development_pair_receipt_sha256": "7804570336400edc703d4d42e754cea5dba571ba2eec78ccc8dc1fcf8f93a9b3",
+  "review_request": "https://github.com/jhchoi0309/Project-CHIRON/issues/31#issuecomment-7436434720",
+  "custodian_agreement": null,
+  "independent_label_free_inputs_sha256": null,
+  "independent_case_roster_sha256": null,
+  "independent_source_family_split_sha256": null,
+  "independent_profile_mapping_sha256": null,
+  "independent_cutoff": null,
+  "independent_scoring_program_sha256": null,
+  "independent_predictions_sha256": null,
+  "independent_pre_registration_complete": false,
+  "independent_scoring_runs_for_candidate": 0,
+  "release_status": "research_only"
+}
