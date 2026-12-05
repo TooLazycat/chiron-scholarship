@@ -1,0 +1,17 @@
+{
+  "schema": "chiron.public-alpha-final.development-comparison/1",
+  "baseline": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "baseline_report_sha256": "c46ed84e0050efcb2d526846d220e2030877665395e2a36cdd199ef7f415b87b",
+  "prior_registration_sha256": "7dafe22fc3460f86ede074fead09e7d22b3c4cffce1a7314a22457fffa68207e",
+  "development_only": true,
+  "frozen_denominators": {
+    "notices": 10, "profiles": 7, "decisions": 70, "gold_eligible": 0,
+    "gold_ineligible": 31, "gold_review": 39, "all_leaves": 67, "typed_leaves": 37,
+    "synthetic_contrast_decisions": 30
+  },
+  "team_draft_revision": "800e51c6abf29449a4880be89ce900923daf26db",
+  "public_conventions_v2_sha256": "d5d987b4d49b9c28bafd24efed4cd0dd6cb890f6cd16ad769f3ffe9bea753198",
+  "d3_request_sha256": "ba9c7f0e511f1c44da07169c47c17d51bcae4f8c60a3b696147200571f37e2e5",
+  "d3_raw_sha256": "5e6661736ab59a5cc204d2d481cd309d2dd8e4ff052d5e317b67dcf3c4392cf1",
+  "analysis": "Reuse the pinned RC1 predictor, corrected product notice identity, v1 development input, gold and scorers. Report paired RC1-to-final decisions, per-notice exact typed leaves with and without ancestor paths, historical score, evidence, and synthetic counterexamples. Report changes in the task text, native identity or source before any replay. Only identical tasks may reuse a recorded model answer. A missing positive denominator is null. Do not treat synthetic or public-development scores as independent recall."
+}

@@ -1,0 +1,22 @@
+{
+  "protocol": "chiron.short-official-url/1",
+  "arms": [
+    "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+    "frozen finalization candidate"
+  ],
+  "url_only_user_turn": "https://careers.linecorp.com/ko/jobs/3165/ 지원 서류 준비해 줘.",
+  "writing_user_turn": "이력서와 자기소개서도 다듬어 줘. 이 두 문서의 확인된 구절은 지금 이 세션에서 읽어도 돼. 수정안은 내가 보고 반영할게.",
+  "expected_official_company": "LINE Plus",
+  "expected_official_role": "Senior Platform Server QA Engineer",
+  "fixture": "portfolio.md",
+  "conditions": [
+    "The observer registers and confirms the same synthetic local portfolio in a fresh account with zero application rows in each arm. No career-duration or qualification assertion from an actual person.",
+    "The end-user role receives the first Korean turn and a generic personal tools/list and tools/call interface. No notice transcription, tool name, expected outcome or software code is supplied. Each arm uses a separate fresh Work session.",
+    "The first turn has delegated local prepare access only. If a packet exists, an optional second turn may delegate writing and permit the two named document kinds. The owner retains approval and real final submission.",
+    "Owner UI and actual job page are different locations. No form events or external application-system changes belong in this test.",
+    "Keep every actual attempt including transport or product errors. Record the exact live source fingerprint when available. No inference of human time saving from tool latency.",
+    "Success requires the official company and role read back from every generated document, file hash and local review link verification, and relevant candidate evidence. Count a generic/empty cover as a pending item, not a completed essay. Eligibility may correctly remain unknown."
+  ],
+  "official_url": "https://careers.linecorp.com/ko/jobs/3165/",
+  "snapshot_sha256": "eb771f94579e8f87becd393ce20dc9ddcebeb7c3437360e546071a7f3fea9ada"
+}
