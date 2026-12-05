@@ -1,0 +1,19 @@
+{
+  "baseline": "8080f3ba08f8e21950be061bfe02b0cfc6690fdd",
+  "as_of": "2026-12-05T15:00:00+09:00",
+  "sources_sha256": "612b8ec77888d4caea0579ff678f53f24394e663534c2985f24dd413cf4dde48",
+  "protocol_sha256": "50bed8a44bc9e052d2082f9dcca7486a9c4e29af28b216b511110437adf2f6c0",
+  "scorer_sha256": "c41bc1dc76f8cbdcad1c7256870f0bd64f2c02f4f38e520e6951975c0b004095",
+  "registered_at": "2026-12-05T06:28:03.583759+00:00",
+  "cases": [
+    "guro-mental",
+    "yu-hope",
+    "gojobs-spatial",
+    "seowon-dream",
+    "snu-ece",
+    "yonsei-work",
+    "yonsei-emons",
+    "kasto-intern",
+    "yonsei-admission"
+  ]
+}
