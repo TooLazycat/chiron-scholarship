@@ -1,0 +1,230 @@
+{
+  "schema": "chiron.contest-copilot-adapter-smoke/1",
+  "host": "Darwin arm64",
+  "python": "3.14.7",
+  "frozen": true,
+  "core": {
+    "version": "0.4.0",
+    "wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05"
+  },
+  "im_poet": {
+    "tag": "v0.8.2.3",
+    "commit": "8a4059164c9750c55cdde4848d67f71640e7bec7",
+    "skill_source_sha256": "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6",
+    "license_sha256": "dc6648f0e30aa6faf32fa98f4768b0d470a623437105a3538956f42652120fcc",
+    "guidance_sha256": "1c609173f90b58e25c66d0e82c7a2cadcf1e58317abade95f552f705df6aaf21",
+    "mode": "adapted_guidance",
+    "model_usage": "unmeasured",
+    "proposal_input": "manual_test_edits"
+  },
+  "candidate_platform_file_download": "unmeasured",
+  "scenarios": {
+    "quality_engineer": {
+      "portfolio_sha256": "6a26f2688ccb86f2305c92a53133d3933f62fa8f2d635ab7616284a6d0e792d8",
+      "notice_sha256": "7572cadad53faade236bcdee6bd67fbf6742b116f2ab03f3b5e1edc19a466ca8",
+      "draft_sha256": "3094c802765572f814c31cd71b2b14364c953ed4aac7532f444123659b803011",
+      "state": "DOCUMENTS_VERIFIED",
+      "issues": [],
+      "draft_kinds": [
+        "resume",
+        "cover_letter",
+        "experience",
+        "portfolio"
+      ],
+      "generated_variants": 8,
+      "experience_by_question": {
+        "q1": "결제 API 릴리스 점검",
+        "q2": "장애 재현 자동화"
+      },
+      "question_lengths": {
+        "q1": {
+          "maximum": {
+            "characters": 500
+          },
+          "minimum": {},
+          "current": {
+            "characters": 103
+          },
+          "review": []
+        },
+        "q2": {
+          "maximum": {
+            "utf8_bytes": 1500
+          },
+          "minimum": {},
+          "current": {
+            "utf8_bytes": 160
+          },
+          "review": []
+        }
+      },
+      "local_prepare_ms": {
+        "samples": [
+          366.8,
+          212.69,
+          214.38
+        ],
+        "median": 214.38
+      },
+      "writing_dispositions": [
+        "verified",
+        "rejected",
+        "owner_review"
+      ],
+      "applied_edits": 0,
+      "verified_files": [
+        {
+          "kind": "resume",
+          "format": "docx",
+          "sha256": "54cd583c554f397bcb8fcde965630c450f40dd593c7cdc6bf74f9f1bffe10c5d",
+          "size_bytes": 37525
+        },
+        {
+          "kind": "resume",
+          "format": "pdf",
+          "sha256": "eb9b314c8bec28721aec2d7a6b81d6751618d67ac6197be0a79a5b06c9b6bf73",
+          "size_bytes": 40659
+        },
+        {
+          "kind": "cover_letter",
+          "format": "docx",
+          "sha256": "81a74e9a4a493ba2be0bff444771735b39faa3e979558b986e2ec4cce08b4087",
+          "size_bytes": 37229
+        },
+        {
+          "kind": "cover_letter",
+          "format": "pdf",
+          "sha256": "e33e8e82cce7f441e851a9cdbae6311beb46cc502a058d45731368b3ad2766f3",
+          "size_bytes": 37806
+        },
+        {
+          "kind": "experience",
+          "format": "docx",
+          "sha256": "433cbe09f533f12b56ffebb12567f86dbb3dc04f51257c3210f2e424e57c0f51",
+          "size_bytes": 37604
+        },
+        {
+          "kind": "experience",
+          "format": "pdf",
+          "sha256": "e08eb2e379c8874822021cf707c6f6b2d1f3e115cc17256c26d544e7afb85cfd",
+          "size_bytes": 43314
+        },
+        {
+          "kind": "portfolio",
+          "format": "docx",
+          "sha256": "6144cec67f76f3e59650070ed6c3c61ece33517a41cf162a81f223419b136d76",
+          "size_bytes": 37467
+        },
+        {
+          "kind": "portfolio",
+          "format": "pdf",
+          "sha256": "43400ec28a545d5ba8703aec042aa2a2aee38296f730d4baaf54fbb8c2ba2aee",
+          "size_bytes": 38324
+        }
+      ]
+    },
+    "customer_support": {
+      "portfolio_sha256": "6a26f2688ccb86f2305c92a53133d3933f62fa8f2d635ab7616284a6d0e792d8",
+      "notice_sha256": "1060bbe82372a28eb75190ddcc17269d7c26b8ec267b6d4f6ef4391954d87f7a",
+      "draft_sha256": "1d2c580891377460c02cd412e8fe14ce14cad229682d14f6e6d11f976b8f3998",
+      "state": "DOCUMENTS_VERIFIED",
+      "issues": [],
+      "draft_kinds": [
+        "resume",
+        "cover_letter",
+        "experience",
+        "portfolio"
+      ],
+      "generated_variants": 8,
+      "experience_by_question": {
+        "q1": "지원 창구 분류",
+        "q2": "이용 안내문 접근성 점검"
+      },
+      "question_lengths": {
+        "q1": {
+          "maximum": {
+            "characters": 500
+          },
+          "minimum": {},
+          "current": {
+            "characters": 60
+          },
+          "review": []
+        },
+        "q2": {
+          "maximum": {
+            "utf8_bytes": 1500
+          },
+          "minimum": {},
+          "current": {
+            "utf8_bytes": 196
+          },
+          "review": []
+        }
+      },
+      "local_prepare_ms": {
+        "samples": [
+          228.76,
+          227.63,
+          242.61
+        ],
+        "median": 228.76
+      },
+      "writing_dispositions": [
+        "verified",
+        "rejected"
+      ],
+      "applied_edits": 0,
+      "verified_files": [
+        {
+          "kind": "resume",
+          "format": "docx",
+          "sha256": "ea67815a0ff56fd9208b4b57c1ebe8ccd5e0db6bb6ce96cd9e11fd6ee0c79720",
+          "size_bytes": 37668
+        },
+        {
+          "kind": "resume",
+          "format": "pdf",
+          "sha256": "b4ab5cdd15a9540e2c712cdf99650cc5f89707c00e88ff169a1dfbd46734ae22",
+          "size_bytes": 45848
+        },
+        {
+          "kind": "cover_letter",
+          "format": "docx",
+          "sha256": "689190949e5cec24c066412c564d50a996a788896b5a28217492208563169a40",
+          "size_bytes": 37263
+        },
+        {
+          "kind": "cover_letter",
+          "format": "pdf",
+          "sha256": "e0363984c193f3d1f65920ebddc15a51d3b580a91a797691798b88ba09f4fc77",
+          "size_bytes": 41697
+        },
+        {
+          "kind": "experience",
+          "format": "docx",
+          "sha256": "9e0045934ca3e2e02cb816b9cfdce9b2c3d2bd8ed88e2964133489497204fa86",
+          "size_bytes": 37778
+        },
+        {
+          "kind": "experience",
+          "format": "pdf",
+          "sha256": "ff37354514f9a002be07fe5828a40e205302880b4b1e045f99a4e3174e0b9107",
+          "size_bytes": 49913
+        },
+        {
+          "kind": "portfolio",
+          "format": "docx",
+          "sha256": "5fe0f655435e6e0d1f7770a829aa4adf522cbb9d1c5bcd00587864e6f46a6dc0",
+          "size_bytes": 37594
+        },
+        {
+          "kind": "portfolio",
+          "format": "pdf",
+          "sha256": "a83aeebc2cac7a2205b7a3c9f5f447abe9922aad3e2edbf6ffa5ea3f4f0bebab",
+          "size_bytes": 43425
+        }
+      ]
+    }
+  }
+}

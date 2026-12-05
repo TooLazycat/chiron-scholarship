@@ -1,5 +1,9 @@
 # 변경 이력
 
+## Be My Agent v0.4.0 이식 후보
+
+공개 wheel로 기존 MCP 도구 11개를 실행하고, 같은 합성 포트폴리오로 두 직무의 지원 서류를 준비하고 윤문 제안을 확인하는 기능을 추가했다. 추가 확인한 장학 및 채용 공고의 출처와 범위를 기록했다. [이식 후보와 검증](deploy/be-my-agent/v040-integration.md)
+
 ## v0.4.0 Public Alpha
 
 제품 커밋 `2d0d301`을 GitHub 사전 릴리스로 게시했다. 공개 범위는 공고의 공식 근거 확인부터 개인 컴퓨터에서 지원 서류를 만들고 검토하는 단계까지다. [배포 파일과 SHA256SUMS](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)

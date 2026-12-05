@@ -10,7 +10,7 @@ from chiron.integrations.remote_guard import reply
 from chiron.integrations.remote_mcp import create_app
 
 
-async def serve_mcp(app, scope, receive, send, data_dir):
+async def serve_mcp(app, scope, receive, send, data_dir, project=None):
     request_bytes = bytearray()
     start = None
 
@@ -35,12 +35,15 @@ async def serve_mcp(app, scope, receive, send, data_dir):
                 response = json.loads(body)
                 if response.get("jsonrpc") == "2.0":
                     request = json.loads(request_bytes)
-                    extended, output = await engine_result(request, response, data_dir)
-                    response = (
-                        result_envelope(response, output)
-                        if extended
-                        else safe_envelope(request, response, ENGINE_TOOLS)
-                    )
+                    if project is not None:
+                        response = await project(request, response, data_dir)
+                    else:
+                        extended, output = await engine_result(request, response, data_dir)
+                        response = (
+                            result_envelope(response, output)
+                            if extended
+                            else safe_envelope(request, response, ENGINE_TOOLS)
+                        )
                     body = json.dumps(response, ensure_ascii=False, separators=(",", ":")).encode()
             except (ValueError, TypeError, AttributeError, KeyError, RecursionError):
                 await reply(send, 502, {"error": "PUBLIC_RESULT_UNAVAILABLE"})
@@ -54,9 +57,10 @@ async def serve_mcp(app, scope, receive, send, data_dir):
 
 
 class ManagedIngress:
-    def __init__(self, public_app, data_dir):
+    def __init__(self, public_app, data_dir, project=None):
         self.public_app = public_app
         self.data_dir = data_dir
+        self.project = project
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -88,7 +92,7 @@ class ManagedIngress:
             "headers": forwarded,
         }
         if path == "/mcp" and scope["method"] == "POST":
-            await serve_mcp(self.public_app, local, receive, send, self.data_dir)
+            await serve_mcp(self.public_app, local, receive, send, self.data_dir, self.project)
         else:
             await self.public_app(local, receive, send)
 

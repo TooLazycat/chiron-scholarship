@@ -1,0 +1,6 @@
+# Document dependencies from the published application-extras SBOM.
+charset-normalizer==3.5.3
+lxml==6.2.1
+pillow==13.0.0
+python-docx==1.2.0
+reportlab==5.1.3

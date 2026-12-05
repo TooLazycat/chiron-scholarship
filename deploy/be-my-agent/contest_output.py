@@ -67,8 +67,8 @@ def bounded_number(value):
     return value if type(value) is int and 0 <= value <= 1_000_000 else None
 
 
-def source_record(item):
-    if not isinstance(item, dict) or (name := SOURCE_NAMES.get(item.get("id"))) is None:
+def source_record(item, source_names=SOURCE_NAMES):
+    if not isinstance(item, dict) or (name := source_names.get(item.get("id"))) is None:
         return None
     status = item.get("status")
     return {
@@ -81,13 +81,15 @@ def source_record(item):
     }
 
 
-def coverage(data):
+def coverage(data, source_names=SOURCE_NAMES):
     return {
         "mode": "saved_snapshot",
         "checked_live_for_this_request": False,
         "stored_unique_opportunities": bounded_number(data.get("stored_unique_opportunities")),
         "sources": [
-            out for item in data.get("sources", []) if (out := source_record(item)) is not None
+            out
+            for item in data.get("sources", [])
+            if (out := source_record(item, source_names)) is not None
         ],
     }
 
@@ -115,10 +117,10 @@ def field_summary(row, value, url):
     }
 
 
-def opportunity(data):
+def opportunity(data, catalog=CATALOG):
     evidence = data.get("evidence", {})
     url = data.get("official_url") or evidence.get("title", {}).get("url")
-    if (known := CATALOG.get(url)) is None or not shape(data.get("id"), r"[0-9a-f]{32}"):
+    if (known := catalog.get(url)) is None or not shape(data.get("id"), r"[0-9a-f]{32}"):
         return None
     fields = {
         key: field_summary(row, shape(row.get("value"), DATE), url)
@@ -147,15 +149,17 @@ def opportunity(data):
     }
 
 
-def safe_result(tool, data):
+def safe_result(tool, data, *, catalog=CATALOG, source_names=SOURCE_NAMES):
     if tool == "search_opportunities":
         return {
-            "items": [out for item in data["items"] if (out := opportunity(item)) is not None],
+            "items": [
+                out for item in data["items"] if (out := opportunity(item, catalog)) is not None
+            ],
             "next_offset": bounded_number(data.get("next_offset")),
-            "coverage": coverage(data["coverage"]),
+            "coverage": coverage(data["coverage"], source_names),
         }
     if tool in ("get_opportunity", "get_opportunity_evidence"):
-        return opportunity(data)
+        return opportunity(data, catalog)
     if tool == "get_opportunity_history":
         return {
             "id": shape(data.get("id"), r"[0-9a-f]{32}"),
@@ -166,26 +170,29 @@ def safe_result(tool, data):
                     "observed_at": shape(item.get("observed_at"), DATE),
                 }
                 for item in data["versions"]
-                if item.get("source_id") in SOURCE_NAMES
+                if item.get("source_id") in source_names
             ],
         }
     if tool == "list_sources":
         return {
             "sources": [
-                out for item in data["sources"] if (out := source_record(item)) is not None
+                out
+                for item in data["sources"]
+                if (out := source_record(item, source_names)) is not None
             ],
             "next_offset": bounded_number(data.get("next_offset")),
         }
     if tool == "get_coverage":
-        return coverage(data)
+        return coverage(data, source_names)
     if tool == "get_source_status":
-        source = source_record(data["source"])
+        source = source_record(data["source"], source_names)
         if source is None:
             return None
         return {
             "source": source,
             "recent_scans": [
-                source_record({**item, "id": source["id"]}) for item in data["recent_scans"]
+                source_record({**item, "id": source["id"]}, source_names)
+                for item in data["recent_scans"]
             ],
         }
     return None
@@ -238,7 +245,7 @@ def result_envelope(response, projected):
     }
 
 
-def safe_envelope(request, response, extra_tools=()):
+def safe_envelope(request, response, extra_tools=(), project=safe_result):
     if request.get("method") == "tools/list" and "result" in response:
         return {
             **response,
@@ -260,7 +267,7 @@ def safe_envelope(request, response, extra_tools=()):
         "opportunity_id"
     }
     projected = (
-        safe_result(name, data)
+        project(name, data)
         if allowed and isinstance(data, dict) and not result.get("isError")
         else None
     )
