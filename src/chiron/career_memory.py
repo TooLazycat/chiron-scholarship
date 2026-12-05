@@ -485,7 +485,9 @@ class CareerMemory:
             version = current["version"] if current else 0
             if current:
                 previous = json.loads(current["fields"])
-                if previous["kind"] == "declaration" and previous["name"] in SENSITIVE_FIELDS:
+                if "evidence_fact" in previous or (
+                    previous["kind"] == "declaration" and previous["name"] in SENSITIVE_FIELDS
+                ):
                     principal(connection, token, write=True, sensitive=True)
                 if (previous["kind"], previous["name"]) != (fields["kind"], fields["name"]):
                     raise ValueError("기록의 종류와 이름이 바뀌면 새 식별자를 사용하세요.")

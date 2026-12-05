@@ -202,6 +202,8 @@ def qualification_fields(data, consent_fields=()):
             raise ValueError("포트폴리오에서 확인한 근거의 식별자와 검토 버전이 필요합니다.")
         fields["evidence_fact"] = {"id": identifier(proof["id"]), "version": proof["version"]}
     if "evidence_ref" in data:
+        if status in ("withdrawn", "unknown"):
+            raise ValueError("기록을 철회할 때에는 근거 위치도 비워 주세요.")
         fields["evidence_ref"] = cleaned(data["evidence_ref"], 250)
     if (
         kind == "experience"

@@ -182,6 +182,15 @@ class QualificationRecords(TestCase):
         self.assertNotIn("CA", str(self.memory.export(self.owner)))
         with self.assertRaises(ChironError):
             self.memory.qualification_records(LinkedCareerAccount(self.account["account_id"]))
+        with self.assertRaises(ValueError):
+            self.put(
+                "secret",
+                "declaration",
+                "citizenship",
+                version=1,
+                status="withdrawn",
+                evidence_ref="기존 민감 자료",
+            )
         self.put("secret", "declaration", "citizenship", version=1, status="withdrawn")
         with self.memory.db.transaction() as conn:
             self.assertFalse(
@@ -205,6 +214,17 @@ class QualificationRecords(TestCase):
             "job", "experience", "장비 점검", {"role": "계측값 검산"}, evidence_fact=link
         )
         self.assertTrue(row["evidence_current"])
+        client_file = self.root / "assistant-client"
+        self.memory.grant_client(self.owner, "assistant", "read_write", client_file)
+        set_qualification_access(self.memory, self.owner, "assistant", "write")
+        with self.assertRaises(ChironError):
+            self.memory.put_qualification_record(
+                client_file.read_text().strip(),
+                "job",
+                {"kind": "experience", "name": "장비 점검", "status": "withdrawn"},
+                expected_version=1,
+                confirmed=True,
+            )
         portfolio.review_fact(
             self.owner, fact["id"], status="revoked", expected_version=confirmed["version"]
         )
