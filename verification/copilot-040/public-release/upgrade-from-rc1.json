@@ -1,0 +1,40 @@
+{
+  "schema": "chiron.rc1-to-final-upgrade/1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "baseline_commit": "94a33c3032cc7bf48951e8247f6e13b74c0f9f59",
+  "baseline_sha256": "922ed9cba600329840df42189d77b74ad4cc2eea5bc88b5d78d267197a0b69df",
+  "candidate_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "candidate_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+  "old_schema": 7,
+  "new_schema": 7,
+  "table_count": 17,
+  "rows_checked": 31,
+  "portfolio_sources": 1,
+  "portfolio_facts": 5,
+  "documents": 8,
+  "workflow_state": "DOCUMENTS_VERIFIED",
+  "credential_files": 6,
+  "repository_access_checks": "prepare and writing retained independently, including denied scope elevation; prepare and writing denied for preexisting writer, reader and revoked tokens",
+  "checks": {
+    "schema_7_to_7": true,
+    "all_previous_table_definitions_and_row_digests": true,
+    "backup_matches_old_tables": true,
+    "grants_table_retains_expected_clients": true,
+    "existing_documents_facts_workflow_and_client_modes": true,
+    "credential_bytes_owners_modes": true,
+    "client_config_bytes": true,
+    "public_records_preserved": true
+  },
+  "github_download": {
+    "release_id": 469998796,
+    "tag": "v0.4.0",
+    "assets_used": {
+      "project-chiron-v0.4.0.zip": {
+        "asset_id": 835144284,
+        "sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+      }
+    }
+  },
+  "observed_utc": "2026-12-05T03:54:12.586803+00:00"
+}

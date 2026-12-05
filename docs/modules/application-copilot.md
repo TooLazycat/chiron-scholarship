@@ -28,4 +28,4 @@ v0.4.0 개발의 기준은 v0.3.3 Public Alpha다. 공고를 찾는 일은 공�
 
 M04·M05·M07은 평문 목록 복원, 자격과 우대 구분, 제품 공고 키에 결합한 증명을 순서대로 다룬다. M08의 미확인 조건과 M09의 동의 범위는 M13·M14에서 생성한 서류의 검토 상태와 별도로 남는다. M15 단계에서 서류와 양식이 일치하더라도 보류 중인 자격을 메모로 해제할 수 없다. M16은 선택 의존성의 wheel과 브라우저 구성요소를 별도 추적한다. M17은 실제 장학 개발 공고, 합성 지원 업무, 팀원이 관리하는 독립 평가를 별도로 집계한다. [개발 공고 원인 분석](../../verification/copilot-040/real-eligibility/outline.md), [로컬 자격 정보](../../src/chiron/eligibility_context.py), [선택 기능 SBOM](../../verification/copilot-040/dependencies/README.md)
 
-지원자가 따라가는 순서와 개발판의 한계는 [사용 가이드](../APPLICATION-COPILOT.md)에서 확인할 수 있다.
+지원자가 따라가는 순서와 공개판의 한계는 [사용 가이드](../APPLICATION-COPILOT.md)에서 확인할 수 있다.

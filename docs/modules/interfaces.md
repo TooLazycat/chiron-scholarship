@@ -1,6 +1,6 @@
 # 모듈별 계약과 검증
 
-## 개발판의 지원 준비 인터페이스
+## v0.4.0의 로컬 지원 준비 인터페이스
 
 공식 URL 한 개는 `prepare_application_packet`의 `source_url`로 전달한다. `request_application_writing`은 문서 유형과 공유 승인을 확인하고 설치 이름, 선택한 스킬과 개입 강도를 반환한다. 소유자는 검증 결과를 보고 파일에 적용할 수정만 고른다. [윤문 계약과 예시](../ADAPTIVE-WRITING.md)
 

@@ -1,6 +1,6 @@
 # 환경과 의존성
 
-0.4.0 후보의 공고 읽기와 윤문 선택은 기본 Core에서 수행한다. 외부 윤문 지침은 개인 클라이언트에 설치하고 문서 출력용 추가 의존성은 별도로 설치한다. [후보의 지원 환경](docs/RELEASE-0.4.0.md)
+0.4.0 공개판의 공고 읽기와 윤문 선택은 기본 Core에서 수행한다. 외부 윤문 지침은 개인 클라이언트에 설치하고 문서 출력용 추가 의존성은 별도로 설치한다. [공개판의 지원 환경](docs/RELEASE-0.4.0.md)
 
 v0.4.0rc1의 기본 Core에는 새 외부 모델이나 브라우저가 필요하지 않다. 개인 stdio 연결에는 MCP 선택 기능이, PDF와 DOCX 생성에는 문서 선택 기능과 한글 글꼴이 필요하다. 후보의 지면을 검증할 때는 LibreOffice와 Poppler로 DOCX를 인쇄하고 PDF를 읽었다. [지면 시험 환경](verification/copilot-040/layout/README.md), [로컬 윤문 스킬](docs/ADAPTIVE-WRITING.md)
 

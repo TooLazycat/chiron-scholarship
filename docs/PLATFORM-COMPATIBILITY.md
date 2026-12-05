@@ -1,8 +1,12 @@
 # 플랫폼별 연결 범위
 
+## v0.4.0 공개 알파
+
+설치 ZIP은 macOS arm64 CPython 3.14용 공개 MCP 오프라인 의존성을 포함한다. 지원 서류 생성에는 Python 3.12 이상, 출력용 의존성과 한글 글꼴이 필요하다. 운영체제별 제품 시험과 실제 클라이언트 호출은 각 실행 기록에서 확인한다. [설치 옵션](RELEASE-0.4.0.md), [제품별 네이티브 시험](../verification/copilot-040/final-release/native-2d0d301.json)
+
 ## v0.3.3 공개 알파와 이전 검증
 
-공개 알파 설치에는 `v0.3.3`을 명시한다. Apple Silicon과 CPython 3.14에서 개발 빌드의 오프라인 설치를 확인했다. v0.3.3의 Windows와 Ubuntu 네이티브 설치는 별도 실기가 필요하다. [대상 환경과 검증 범위](RELEASE-0.3.3.md) 이전 결과는 제품 커밋별로 보관한다. rc6의 기준은 `5f52167`이다. macOS arm64용 잠금 파일과 의존성은 Windows x64와 Ubuntu x64에 각각 맞는 파일로 교체한다. 장비 결과는 네이티브 설치, MCP 통신, 실제 클라이언트 호출, 모델의 자연어 선택 단계별로 기록한다. [장비별 명령](DEVICE-VERIFICATION.md), [제품별 관측표](TESTING-MATRIX.md)
+이전 공개판을 재현할 때에는 `v0.3.3`을 명시한다. Apple Silicon과 CPython 3.14에서 개발 빌드의 오프라인 설치를 확인했다. v0.3.3의 Windows와 Ubuntu 네이티브 설치는 별도 실기가 필요하다. [대상 환경과 검증 범위](RELEASE-0.3.3.md) 이전 결과는 제품 커밋별로 보관한다. rc6의 기준은 `5f52167`이다. macOS arm64용 잠금 파일과 의존성은 Windows x64와 Ubuntu x64에 각각 맞는 파일로 교체한다. 장비 결과는 네이티브 설치, MCP 통신, 실제 클라이언트 호출, 모델의 자연어 선택 단계별로 기록한다. [장비별 명령](DEVICE-VERIFICATION.md), [제품별 관측표](TESTING-MATRIX.md)
 
 ## v0.3.0 로컬 연결
 

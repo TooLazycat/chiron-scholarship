@@ -132,7 +132,7 @@
   </g>
   <text data-note="true" x="65" y="968" class="body">공고 조건 추출에는 개인 기록을 보내지 않는다. 개인 도구가 AI에 반환한 내용에는 해당 AI 서비스의 데이터 정책이 적용된다.</text>
   <rect x="38" y="1004" width="1244" height="194" rx="14" fill="#faf6ed" stroke="#deceac"/>
-  <text x="60" y="1038" class="zone" data-zone-name="copilot">v0.4.0 개발판의 로컬 지원 절차</text>
+  <text x="60" y="1038" class="zone" data-zone-name="copilot">v0.4.0 로컬 지원 절차</text>
   <path class="wire" data-from="master" data-to="documents" data-label="현행 판본에서 확인한 사실" d="M415 1105 H471"/>
   <path class="wire" data-from="documents" data-to="handback" data-label="검증된 파일과 항목" d="M826 1105 H882"/>
   <g id="master" data-zone="copilot" class="private">

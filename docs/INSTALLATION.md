@@ -1,20 +1,20 @@
 # CHIRON 설치
 
-## v0.4.0 기능을 개발판에서 시험할 때
+## v0.4.0 Public Alpha 설치
 
 선택 기능 설치 전에는 출력용 문서 패키지와 브라우저 구성요소의 기록을 따로 확인할 수 있다. macOS arm64에서 검사한 wheel 9개와 별도 브라우저 해시, 공식 배포본 대조 및 해시 지정 오프라인 설치 결과를 보관했다. [선택 패키지 지문과 SBOM](../verification/copilot-040/dependencies/README.md)
 
-`0.4.0` 공개 전 후보는 전용 가상환경에서 선택해 설치한다. [후보 설치 파일과 선택 기능](RELEASE-0.4.0.md) 공개 알파 사용자는 아래의 v0.3.3 ZIP을 사용한다. 합성 과업은 개발판 전용 가상환경과 빈 데이터 폴더에서 실행할 수 있다. [개발 환경과 명령](APPLICATION-COPILOT.md)
+서류 작성에는 전용 가상환경에 `application-documents`를 설치합니다. 개인 AI에서 사용할 때는 `mcp` 옵션도 필요합니다. Python 3.12 이상과 한글 글꼴을 준비하세요. [설치 명령과 선택 기능](RELEASE-0.4.0.md), [포트폴리오 등록 절차](OWNER-APPLICATION-PILOT.md)
 
-v0.3.3 Public Alpha의 설치 파일은 `project-chiron-v0.3.3.zip`입니다. 설치 전에 GitHub에 게시된 태그와 ZIP 안의 제품 커밋, 전체 ZIP의 SHA-256을 대조합니다.
+일반 설치와 업데이트에 쓰는 파일은 `project-chiron-v0.4.0.zip`입니다. 제품 커밋은 `2d0d301`, 설치 ZIP의 SHA-256은 `48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4`입니다.
 
 ## 설치 후 실제 공고 받기
 
-설치 예제는 합성 공고 한 건입니다. v0.3.3에서 공식 게시판의 공고를 받으려면 설치 폴더에서 `sh install.sh refresh-public`을 실행하세요. Windows 명령과 실패 시 재시도 기준은 [실시간 수집](LIVE-COLLECTION.md)에 있습니다.
+설치 예제는 합성 공고 한 건입니다. v0.4.0에서 공식 게시판의 공고를 받으려면 설치 폴더에서 `sh install.sh refresh-public`을 실행하세요. Windows 명령과 실패 시 재시도 기준은 [실시간 수집](LIVE-COLLECTION.md)에 있습니다.
 
-[v0.3.3 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.3.3)의 태그와 파일 지문을 확인한 뒤 공개용 ZIP을 사용하세요. 같은 이름의 내부 QA ZIP은 팀의 실장비 검증에 사용합니다.
+[v0.4.0 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)의 태그와 파일 지문을 확인한 뒤 공개용 ZIP을 사용하세요. 같은 이름의 내부 QA ZIP은 팀의 실장비 검증에 사용합니다.
 
-v0.3.3은 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
+v0.4.0은 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
 
 Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 설치한 배포본의 표본으로 시작합니다. 공개 배포본은 장학금 합성 예시 1건을, 전체 검증 키트는 과거 공고 218건을 사용합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
 
@@ -27,7 +27,7 @@ https://github.com/jhchoi0309/Project-CHIRON
 이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘.
 ```
 
-에이전트는 원하는 버전이 게시됐는지 확인합니다. GitHub Release를 사용할 수 있으면 신뢰한 후보 checkout에서 `python scripts/fetch_release.py --tag v0.3.3 --output-dir ./chiron-download`를 실행합니다. 원격에 해당 태그와 파일이 없으면 팀에서 받은 같은 버전의 공개용 ZIP과 별도 SHA-256이 필요합니다. 검증된 ZIP을 풀어 설치 명령을 실행하세요. checkout 및 내부 QA ZIP에서 전체 표본을 설치하려면 팀의 승인이 필요합니다. 비공개 사본은 기존 Git 또는 GitHub CLI의 접근 권한을 이용하세요. [에이전트용 지침](AGENT-INSTALL.md), [English installation](installation/EN.md)
+게시 후 최신 `main`의 설치 도구에서는 `python scripts/fetch_release.py --output-dir ./chiron-download`로 v0.4.0을 받습니다. 제품 태그나 이전 체크아웃에서는 버전을 명시해 `python scripts/fetch_release.py --tag v0.4.0 --output-dir ./chiron-download`를 실행하세요. 검증한 ZIP을 풀어 새 설치를 진행합니다. 기존 설치를 업데이트할 때에는 받은 ZIP을 `update --source`에 지정합니다. [업데이트와 데이터 보존](UPDATE-AND-UNINSTALL.md), [에이전트용 지침](AGENT-INSTALL.md), [English installation](installation/EN.md)
 
 **설치 관리자 경로.** 현재 앱 하나에 공개 MCP와 설치 스킬을 연결합니다. 먼저 아래 미리보기로 대상 앱과 범위를 확인합니다. 일반적인 개인 설치는 사용자 범위를 선택합니다. 프로젝트에만 연결할 때는 `--scope project --project-dir "프로젝트 경로"`를 사용하세요.
 

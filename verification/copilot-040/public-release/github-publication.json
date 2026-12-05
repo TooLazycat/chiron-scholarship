@@ -1,0 +1,143 @@
+{
+  "tag": "v0.4.0",
+  "git_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "target_commitish": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "verification_commit": "77006cbc37b6302b40cf3111bc9eaef018da322e",
+  "publication_base": "9c7f4a731e4127c761c9026e26f376aef8ef4a51",
+  "release_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0",
+  "release_id": 469998796,
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-05T03:52:42Z",
+  "assets_count": 16,
+  "assets": [
+    {
+      "id": 835144196,
+      "name": "SHA256SUMS",
+      "state": "uploaded",
+      "size": 1377,
+      "digest": "sha256:58ecb8858cd1fe3a2904796a885754c0ea2567bc881064da256c46a0eea8e447",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/SHA256SUMS"
+    },
+    {
+      "id": 835144190,
+      "name": "SHA256SUMS.github",
+      "state": "uploaded",
+      "size": 1251,
+      "digest": "sha256:a57bd298430edb13bcba93d050be8f00086ad39bc7a9f142d75aee6188835f94",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/SHA256SUMS.github"
+    },
+    {
+      "id": 835144191,
+      "name": "application-extras-sbom.cdx.json",
+      "state": "uploaded",
+      "size": 11670,
+      "digest": "sha256:7d0056c5427e7a717dbe0e510b1ca646043a6d1a4f0bd289024e9bfc77563b9a",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/application-extras-sbom.cdx.json"
+    },
+    {
+      "id": 835144192,
+      "name": "checksums.json",
+      "state": "uploaded",
+      "size": 2110,
+      "digest": "sha256:856608361dcbf3dacb67b6eee508d955067cd412d9d19622181aa96df70a6593",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/checksums.json"
+    },
+    {
+      "id": 835144194,
+      "name": "chiron-antigravity-0.4.0.zip",
+      "state": "uploaded",
+      "size": 15273,
+      "digest": "sha256:ac174123df181275563ec7dcfe374d3178f3b1ce24a20def1d4ed63908408a70",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-antigravity-0.4.0.zip"
+    },
+    {
+      "id": 835144222,
+      "name": "chiron-claude-code-0.4.0.zip",
+      "state": "uploaded",
+      "size": 15705,
+      "digest": "sha256:4ed537f5ad7be48f717edf46047b2b613ee8a9b43201f39120bafceca9a40196",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-claude-code-0.4.0.zip"
+    },
+    {
+      "id": 835144230,
+      "name": "chiron-claude-desktop-0.4.0.mcpb",
+      "state": "uploaded",
+      "size": 7231,
+      "digest": "sha256:a40dc6dcfa08de7a0983f3c0e75389b3cddbaf4cca076a8b2f60a86781a2d81a",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-claude-desktop-0.4.0.mcpb"
+    },
+    {
+      "id": 835144227,
+      "name": "chiron-codex-marketplace-0.4.0.zip",
+      "state": "uploaded",
+      "size": 16856,
+      "digest": "sha256:4c1f280a3be1d6745bb7299455cb6e9e1a9fbcbd9d65b8fb6f80dfa99da11f55",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-codex-marketplace-0.4.0.zip"
+    },
+    {
+      "id": 835144224,
+      "name": "chiron-gemini-0.4.0.zip",
+      "state": "uploaded",
+      "size": 15361,
+      "digest": "sha256:fb1b509caf9fa06cb1fcefa8017ffe933cf39c279d9971f5a26688fd0a748538",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-gemini-0.4.0.zip"
+    },
+    {
+      "id": 835144247,
+      "name": "chiron-installer-skill-0.4.0.zip",
+      "state": "uploaded",
+      "size": 4647,
+      "digest": "sha256:99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-installer-skill-0.4.0.zip"
+    },
+    {
+      "id": 835144279,
+      "name": "chiron-openai-0.4.0.zip",
+      "state": "uploaded",
+      "size": 16142,
+      "digest": "sha256:f095214d7d636fcdbc29dc327ba54d5f8dc2fe32df10f550dca3aead5f1f4666",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/chiron-openai-0.4.0.zip"
+    },
+    {
+      "id": 835144280,
+      "name": "project-chiron-0.4.0-source.zip",
+      "state": "uploaded",
+      "size": 20553815,
+      "digest": "sha256:3f4528d930e6400a215afdf8cb67e64daa7065e878311ab7ea7bbd1d39258439",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/project-chiron-0.4.0-source.zip"
+    },
+    {
+      "id": 835144284,
+      "name": "project-chiron-v0.4.0.zip",
+      "state": "uploaded",
+      "size": 9893400,
+      "digest": "sha256:48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/project-chiron-v0.4.0.zip"
+    },
+    {
+      "id": 835144301,
+      "name": "project_chiron-0.4.0-py3-none-any.whl",
+      "state": "uploaded",
+      "size": 440510,
+      "digest": "sha256:6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/project_chiron-0.4.0-py3-none-any.whl"
+    },
+    {
+      "id": 835144297,
+      "name": "release-sbom.cdx.json",
+      "state": "uploaded",
+      "size": 27951,
+      "digest": "sha256:406724a4733db8ee0aa4eed77fffbc80a127b7a5b4696defbd6369892fc6bde3",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/release-sbom.cdx.json"
+    },
+    {
+      "id": 835144319,
+      "name": "runtime-macos-arm64-cp314.cdx.json",
+      "state": "uploaded",
+      "size": 23849,
+      "digest": "sha256:360267d1610b59e3a7db73d37f4839693414c48a5c0c699abfa25e1e0ffeabea",
+      "browser_download_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/runtime-macos-arm64-cp314.cdx.json"
+    }
+  ]
+}

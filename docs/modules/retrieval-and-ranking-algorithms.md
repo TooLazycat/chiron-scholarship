@@ -2,7 +2,7 @@
 
 ## 지원서 문항별 경험 검색
 
-개발판은 확인한 역할과 개인 행동을 문항별로 대조한다. 여러 문항에 쓸 경험을 배정할 때 근거가 없는 문항을 비워 둘 수 있다. 문항을 고치는 데 쓴 개발 사례와 별도로 만든 전이 사례의 오판을 각각 집계했다. [비교 방법과 반례](../../benchmarks/career_matching/README.md), [새 전이 사례의 결과](../../benchmarks/career_matching/transfer-macos-arm64.json)
+v0.4.0은 확인한 역할과 개인 행동을 문항별로 대조한다. 여러 문항에 쓸 경험을 배정할 때 근거가 없는 문항을 비워 둘 수 있다. 문항을 고치는 데 쓴 개발 사례와 별도로 만든 전이 사례의 오판을 각각 집계했다. [비교 방법과 반례](../../benchmarks/career_matching/README.md), [새 전이 사례의 결과](../../benchmarks/career_matching/transfer-macos-arm64.json)
 
 ## 어떤 기회를 찾는가
 

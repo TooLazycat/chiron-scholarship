@@ -1,8 +1,12 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## 2026년 12월 5일, v0.4.0 Public Alpha 공개
+
+검증 커밋 `77006cb`와 병합 기준 `9c7f4a7`에서 확인한 자료로 제품 `2d0d301`을 태그했다. GitHub 사전 릴리스에서 첨부 16개를 다시 받아 게시 전 파일과 바이트 단위로 비교했다. macOS에서 신규 설치와 v0.3.3 업데이트를 실행했다. RC1의 합성 포트폴리오와 PDF 및 DOCX 8개, 기존 클라이언트의 권한과 철회 상태도 유지됐다. [공개 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0), [다운로드와 설치 증빙](verification/copilot-040/public-release/README.md)
+
 ## v0.4.0 공개 전 후보
 
-RC1이 포함된 `main f1da208`에서 시작했다. 비교 입력은 `c6ba2ce`, 로컬 지원 준비 제품은 `2d0d301`이다. 공식 상세 URL로 시작해 자료와 근거를 확인한 뒤 지원자가 로컬에서 서류를 검토한다. 현재 공개 설치 대상은 v0.3.3이다. [설치와 검토 범위](docs/RELEASE-0.4.0.md), [공식 채용 공고 검증](verification/copilot-040/final-client/README.md), [실제 장학 공고](verification/copilot-040/final-eligibility/README.md)
+RC1이 포함된 `main f1da208`에서 시작했다. 비교 입력은 `c6ba2ce`, 로컬 지원 준비 제품은 `2d0d301`이다. 공식 상세 URL로 시작해 자료와 근거를 확인한 뒤 지원자가 로컬에서 서류를 검토한다. 이 후보를 검증할 당시 공개 설치 대상은 v0.3.3이었다. [설치와 검토 범위](docs/RELEASE-0.4.0.md), [공식 채용 공고 검증](verification/copilot-040/final-client/README.md), [실제 장학 공고](verification/copilot-040/final-eligibility/README.md)
 
 Mac 전체 회귀는 791개 중 788개 통과, Windows와 Linux 전용 3개 생략이었다. 기본 Core만 설치한 환경은 785개 중 731개 통과, 선택 의존성과 OS 전용 54개 생략이었다. Ubuntu, Windows, macOS에서 합성 지원 양식과 권한 회귀를 통과했다. 설치 ZIP과 wheel은 두 번 빌드해 바이트가 일치했고 키트 13개를 보존 후 다시 읽었다. [통합 PR #25](https://github.com/jhchoi0309/Project-CHIRON/pull/25), [제품 게이트](verification/copilot-040/final-release/local-gate-2d0d301.json), [운영체제별 시험](verification/copilot-040/final-release/native-2d0d301.json), [설치와 업데이트](verification/copilot-040/final-release/README.md)
 

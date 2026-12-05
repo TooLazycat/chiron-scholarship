@@ -1,0 +1,97 @@
+{
+  "tag": "v0.4.0",
+  "release_id": 469998796,
+  "source": "github-release-download",
+  "product_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+  "release_assets_checked": 16,
+  "frozen_product_files_matched": 13,
+  "source_git_archive_commit_verified": true,
+  "installer": {
+    "git_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+    "verified_files": 195,
+    "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+    "distribution": "public-synthetic"
+  },
+  "files": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 1377,
+      "sha256": "58ecb8858cd1fe3a2904796a885754c0ea2567bc881064da256c46a0eea8e447"
+    },
+    {
+      "name": "SHA256SUMS.github",
+      "bytes": 1251,
+      "sha256": "a57bd298430edb13bcba93d050be8f00086ad39bc7a9f142d75aee6188835f94"
+    },
+    {
+      "name": "application-extras-sbom.cdx.json",
+      "bytes": 11670,
+      "sha256": "7d0056c5427e7a717dbe0e510b1ca646043a6d1a4f0bd289024e9bfc77563b9a"
+    },
+    {
+      "name": "checksums.json",
+      "bytes": 2110,
+      "sha256": "856608361dcbf3dacb67b6eee508d955067cd412d9d19622181aa96df70a6593"
+    },
+    {
+      "name": "chiron-antigravity-0.4.0.zip",
+      "bytes": 15273,
+      "sha256": "ac174123df181275563ec7dcfe374d3178f3b1ce24a20def1d4ed63908408a70"
+    },
+    {
+      "name": "chiron-claude-code-0.4.0.zip",
+      "bytes": 15705,
+      "sha256": "4ed537f5ad7be48f717edf46047b2b613ee8a9b43201f39120bafceca9a40196"
+    },
+    {
+      "name": "chiron-claude-desktop-0.4.0.mcpb",
+      "bytes": 7231,
+      "sha256": "a40dc6dcfa08de7a0983f3c0e75389b3cddbaf4cca076a8b2f60a86781a2d81a"
+    },
+    {
+      "name": "chiron-codex-marketplace-0.4.0.zip",
+      "bytes": 16856,
+      "sha256": "4c1f280a3be1d6745bb7299455cb6e9e1a9fbcbd9d65b8fb6f80dfa99da11f55"
+    },
+    {
+      "name": "chiron-gemini-0.4.0.zip",
+      "bytes": 15361,
+      "sha256": "fb1b509caf9fa06cb1fcefa8017ffe933cf39c279d9971f5a26688fd0a748538"
+    },
+    {
+      "name": "chiron-installer-skill-0.4.0.zip",
+      "bytes": 4647,
+      "sha256": "99a5c3df088756ca52640b67b76998b38f036a6722a8bbf636bf22dd33f115f9"
+    },
+    {
+      "name": "chiron-openai-0.4.0.zip",
+      "bytes": 16142,
+      "sha256": "f095214d7d636fcdbc29dc327ba54d5f8dc2fe32df10f550dca3aead5f1f4666"
+    },
+    {
+      "name": "project-chiron-0.4.0-source.zip",
+      "bytes": 20553815,
+      "sha256": "3f4528d930e6400a215afdf8cb67e64daa7065e878311ab7ea7bbd1d39258439"
+    },
+    {
+      "name": "project-chiron-v0.4.0.zip",
+      "bytes": 9893400,
+      "sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+    },
+    {
+      "name": "project_chiron-0.4.0-py3-none-any.whl",
+      "bytes": 440510,
+      "sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05"
+    },
+    {
+      "name": "release-sbom.cdx.json",
+      "bytes": 27951,
+      "sha256": "406724a4733db8ee0aa4eed77fffbc80a127b7a5b4696defbd6369892fc6bde3"
+    },
+    {
+      "name": "runtime-macos-arm64-cp314.cdx.json",
+      "bytes": 23849,
+      "sha256": "360267d1610b59e3a7db73d37f4839693414c48a5c0c699abfa25e1e0ffeabea"
+    }
+  ]
+}
