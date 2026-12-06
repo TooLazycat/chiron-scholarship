@@ -1,0 +1,122 @@
+{
+  "schema": "chiron.tuning-intake/1",
+  "repository": "TooLazycat/chiron-scholarship",
+  "v1_commit": "302f66e3c6a7805fd6bc32a62bf758bc28c0f5bb",
+  "v2_commit": "7f10ee62a5ddc52635d38d54d3d82a2caea0257d",
+  "v2_reference_commit": "49c253e80e0e2723895df3b234322490e2a58fd5",
+  "v2_inputs_equal_to_reference": true,
+  "files": {
+    "benchmarks/scholarship/tuning-v1/README.md": {
+      "sha256": "4e7e5b6d3ecca56d5f60d1ba24df766404c94b66c289e167426a9677b7b54d01",
+      "git_blob": "cab78358db3d89ac8cd9c6e2b443d4781c7bfca3",
+      "bytes": 4691
+    },
+    "benchmarks/scholarship/tuning-v1/tuning-v1.inputs.json": {
+      "sha256": "5da92cd69c46c6a244401d6354246e52fe18ff8281d63bc545e96930c1067949",
+      "git_blob": "795abda40357040c49825f185ada6b6a72095c72",
+      "bytes": 99367
+    },
+    "benchmarks/scholarship/tuning-v2/README.md": {
+      "sha256": "5d32cdb5ee7b34df031a1c2fcb2f99ee5ce816102edd27addf6c783cea803db5",
+      "git_blob": "2cb1a2b86640a84bb36d2ffe7ca76e9a31e8b6c2",
+      "bytes": 3263
+    },
+    "benchmarks/scholarship/tuning-v2/FAMILY-RECEIPT.md": {
+      "sha256": "a516f58ba7d901ac3fc941705216002e6f8cbaa2114d558bbf482d3a8dfc9d8f",
+      "git_blob": "1c89ce9c3459173357282203b382e4a458993d30",
+      "bytes": 1907
+    },
+    "benchmarks/scholarship/tuning-v2/packet/manifest.json": {
+      "sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+      "git_blob": "83dde0e5a869031d3f4b0d925c38a6af5ef9dc5d",
+      "bytes": 2556
+    },
+    "benchmarks/scholarship/tuning-v2/packet/inputs.json": {
+      "sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+      "git_blob": "3b8fe80a7354c61d91acec313b314ad3ddf699e7",
+      "bytes": 91891
+    },
+    "benchmarks/scholarship/tuning-v2/packet/profiles.json": {
+      "sha256": "8877738ebd8ba0b5b8b5b6880daf0a57a7b54e11edebf6747570105f8a742730",
+      "git_blob": "544f7df666840b9d3ed94204ec37d2419c5ba017",
+      "bytes": 498315
+    },
+    "benchmarks/scholarship/tuning-v2/packet/gold.json": {
+      "sha256": "a700c68cfdb14847ed412a16db44c32d699cc07576150e533019ab2f70bfc67e",
+      "git_blob": "dd18fe66737b2df363826f31a2811f7c17f354ff",
+      "bytes": 77761
+    }
+  },
+  "source_audit": {
+    "v1_notices": 20,
+    "v2_notices": 20,
+    "v1_v2_identical_id_url_and_body": 11,
+    "v2_profiles_equal_to_v1_panels": 20,
+    "v2_profiles_per_notice": 13,
+    "distinct_source_ids": 19,
+    "distinct_families_declared": 20,
+    "distinct_body_hashes": 20,
+    "body_types": {
+      "text/plain": 20
+    },
+    "notices_with_scan_receipts": 0,
+    "notices_with_missing_attachment": 14,
+    "attachment_entries_by_reason": {
+      "attachment_listing_not_recorded": 6,
+      "attachment_not_captured": 20
+    },
+    "observed_at_for_date_only": [
+      "2026-12-05T00:00:00+09:00"
+    ],
+    "as_of": [
+      "2026-12-05T23:59:00+09:00"
+    ],
+    "custodian_family_overlap_v1": 9,
+    "custodian_family_overlap_v2": 0,
+    "independent_case_access": false,
+    "live_collection": false
+  },
+  "shared_relation_blockers": {
+    "FULL_PLAINTEXT_AND_TITLE_REQUIRED": 19,
+    "INVALID_EVIDENCE": 1
+  },
+  "shared_warning_counts": {
+    "CROSS_DOCUMENT_SCOPE_UNRESOLVED": 14,
+    "DETAIL_IDENTITY_UNCONFIRMED": 1,
+    "EVIDENCE_CONFLICT": 4,
+    "MISSING_ATTACHMENT": 14
+  },
+  "exploratory_bootstrap": {
+    "unit": "notice",
+    "draw_size": 20,
+    "repetitions": 10000,
+    "python_random_seed": 20261206,
+    "order": "notice_id_ascending",
+    "percentile_indices_zero_based": [
+      249,
+      9749
+    ],
+    "metrics": {
+      "off": {
+        "hits": 104,
+        "total": 260,
+        "percentile_hits_95": [
+          64,
+          147
+        ]
+      },
+      "scoped_necessity": {
+        "hits": 102,
+        "total": 260,
+        "percentile_hits_95": [
+          61,
+          145
+        ]
+      }
+    }
+  },
+  "score_digests": {
+    "off": "b992b946ffc8c606037069139c4183915b3efa93aff527e17dd5faf359d552b9",
+    "scoped_necessity": "4fe3f233151bfe2781ef1982366ee1e728faa198559168fcdcf9dba6ca11db8e"
+  }
+}
