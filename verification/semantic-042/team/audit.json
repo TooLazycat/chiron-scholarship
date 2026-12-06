@@ -1,0 +1,366 @@
+{
+  "schema": "chiron.team-tuning-replay/1",
+  "repository": "TooLazycat/chiron-scholarship",
+  "ref": "7f10ee62a5ddc52635d38d54d3d82a2caea0257d",
+  "replay_src_tree": "b50385ced4f3a831b5c728021fe4dff1f9c17649",
+  "replay_scripts_tree": "d6998ba25a8c7e2a381a063c31a94125695a5093",
+  "recorded_product": {
+    "commit": "00b2822cbf606b69bf26512d8897e0136d76e9c3",
+    "driver_sha256": "d9ec8326b8eefd7091cdd52b59e4214b408e6d22bd28c6a85f9361646071780a",
+    "protocol_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+    "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052",
+    "source_dirty": true,
+    "source_tree": "1d7ef5c558c51de39b4e36e4f6f5419a8562c38f"
+  },
+  "replay_model_calls": 0,
+  "partition": "tuning",
+  "manifest_sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+  "recorded_and_replayed_records_equal": true,
+  "matching_response_pair_sha256": 20,
+  "prescoring_prediction_sha256": {
+    "posted": "f25e8dba4881f9899dc42d1cd2f57e5626d068066353c0103ec2aef761534a0b",
+    "plain": "e987ba649a691721cb3d017686174a390bf16d29ed5e2e53fcafea4eab4b4113"
+  },
+  "scores": {
+    "off": {
+      "accuracy": [
+        104,
+        260
+      ],
+      "macro_accuracy": 0.4,
+      "false_ineligible": 0,
+      "false_eligible": 0,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 2,
+        "INELIGIBLE->NEEDS_VERIFICATION": 156,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 102
+      }
+    },
+    "posted": {
+      "accuracy": [
+        214,
+        260
+      ],
+      "macro_accuracy": 0.8230769,
+      "false_ineligible": 0,
+      "false_eligible": 0,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 112,
+        "INELIGIBLE->NEEDS_VERIFICATION": 46,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 102
+      }
+    },
+    "no_posted": {
+      "accuracy": [
+        129,
+        260
+      ],
+      "macro_accuracy": 0.4961538,
+      "false_ineligible": 0,
+      "false_eligible": 0,
+      "confusion": {
+        "INELIGIBLE->INELIGIBLE": 27,
+        "INELIGIBLE->NEEDS_VERIFICATION": 131,
+        "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 102
+      }
+    }
+  },
+  "changes_without_posted_on": {
+    "INELIGIBLE->NEEDS_VERIFICATION": 85
+  },
+  "license_metadata": "NOASSERTION",
+  "files": {
+    "benchmarks/scholarship/full-document-review/tuning-v2-scores.json": {
+      "git_blob": "9d8101ff4212dc89a75105ac2fa641b3a18a2793",
+      "sha256": "5c0ca3450cfcf22966c4252458d214c03051ea15911c904b50105df724ea81bd",
+      "size": 42986
+    },
+    "benchmarks/scholarship/full-document-review/prompt-v3.ko.md": {
+      "git_blob": "e4f4366f6b771d94891cac3028970f7a2b9f6209",
+      "sha256": "579f654d630c52bcb0cccf96e98ca9ab2270e0d031d7b0b9f7860453a3c12025",
+      "size": 10195
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-csu-campus-2027-1.A.json": {
+      "git_blob": "78a0b1e624008e066c4de351172c059b2573924b",
+      "sha256": "e8f4e85b139c96bb3a16d6997d447968bc61b04028a577a2bb9250beec3b1c7e",
+      "size": 5358
+    },
+    "benchmarks/scholarship/full-document-review/source_registry.py": {
+      "git_blob": "9849af0c95634d723cd2aed7441681255f0fda49",
+      "sha256": "6c0d2d64abc80aa30f0ee7ffd876366c9b17dd1ee51abd2ca9d633435eef270d",
+      "size": 3305
+    },
+    "benchmarks/scholarship/full-document-review/posted-on-tuning-v2.json": {
+      "git_blob": "add10d7a89457112fea7f1b00887a71ee2148df7",
+      "sha256": "c224b1bcfd6d77fc7dfb33da35da01368e732f109f6e7cd9a1b0aefd13077057",
+      "size": 1411
+    },
+    "benchmarks/scholarship/full-document-review/README.md": {
+      "git_blob": "ee5940caf038f74f49b9b38e8bc40a8e8cf83a00",
+      "sha256": "e329c1e6bf95f025e46372c0dd5b07c1c5e62c2a4efad54ee344ea72ff430ff7",
+      "size": 7338
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-csu-campus-2027-1.B.json": {
+      "git_blob": "9c96f43c90788656529adaa811b39b1a71a48d24",
+      "sha256": "a1be76b72b9b2005f8c41b7948ecc07060f47cf0c97534aaaf6b9776cd37c203",
+      "size": 5029
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hallym-campus-2027-1.A.json": {
+      "git_blob": "47b13d1c15739820a9f8163a832fbce676d6986c",
+      "sha256": "4529aa9be571dc2530dcbbf21993d6abc941b51865862a2a9d267bd3b9b5862c",
+      "size": 2115
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-ganghwa-tuition-2026-2.A.json": {
+      "git_blob": "f811444f06373d81f393ee579362652a952a4220",
+      "sha256": "3d1d95a96a0049ecda7c71871c8801e17b8485b27b4df143e648c728204458c6",
+      "size": 4339
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-dongjin-chem-2026.B.json": {
+      "git_blob": "097c82f2bda2014bcbaa0b194d24212530e1d7d6",
+      "sha256": "1ae8f98e893ec0fa07659042fc68856b069e7bfaccd0542cc0ac364e39263613",
+      "size": 2230
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-dongjin-chem-2026.A.json": {
+      "git_blob": "bfbe12646782177be305a158819bd877da357c48",
+      "sha256": "752e31fe55c5468fc401497f8b3064dc6ffc49022582d5046920586e15093aa9",
+      "size": 2796
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-ganghwa-tuition-2026-2.B.json": {
+      "git_blob": "c56fda79de9c93542bcc60d253bf36320d456cfb",
+      "sha256": "7d5571dd1ba233931a369d0102eda9d30f6f4473afc2cb0effa6d1c97f47fd5d",
+      "size": 3748
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hanshin-grad-2027-1.A.json": {
+      "git_blob": "6c1318f6f8a5aa260c5c3a77dbc027839a8209cd",
+      "sha256": "adfc6f4d2056d342bc94772cbed500d317b1af00ef9e95b8ac22a6d0bb5ecf71",
+      "size": 6216
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hallym-work-2026-2.A.json": {
+      "git_blob": "94fe5b51f23ed5602b6a070ddb6ff76059279db9",
+      "sha256": "4da82bdc625fce7dfb6ced3288e4af740964b5af94b23c1da1a5b663144c75a3",
+      "size": 1582
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hallym-rotary-2026.B.json": {
+      "git_blob": "a1eebdf74155cbc79b4be466b2a59188603e316a",
+      "sha256": "0998565ea173153feea1f61714656be3f12bfe7ac8a98195339c9d0806b39aba",
+      "size": 987
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hallym-work-2026-2.B.json": {
+      "git_blob": "74c087749e6d4c6bbdbbafaf5309c9cecad3958e",
+      "sha256": "1b1eccc08bf6182e45b57e1b9a40cdec2ebf68b891292fff4bdb6030b1c7e254",
+      "size": 1639
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hallym-rotary-2026.A.json": {
+      "git_blob": "49c970cbf3f5f5a230c50dbbc8e484e1c2fa2c3c",
+      "sha256": "3ab47f177c0fa84f6e910c745af3bbfd202673479589ac132d46b7825afc1521",
+      "size": 977
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hallym-campus-2027-1.B.json": {
+      "git_blob": "9b67a32c62ca0d01b4a978a9708cc075ec79c558",
+      "sha256": "8ad64a9c9c52668d99dd36d48ca7aa83d4c8ad4146e7b5c067e8a0f6f884ecdf",
+      "size": 1987
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-inha-ilju-2026.B.json": {
+      "git_blob": "c998b804ef3b230bac84b10704b2f751007f2005",
+      "sha256": "b1a66223f57fa7a8b30457d13c8b7987411be7f7620d28b76a18e0ab228ece17",
+      "size": 933
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hanshin-grad-2027-1.B.json": {
+      "git_blob": "7992d1572298c5e3fcf07cdd9568a34dfc098c46",
+      "sha256": "a72551a64393e6846a94122b301d14e08a517c440b008c3692722821ccdb9f68",
+      "size": 4308
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-inha-ilju-2026.A.json": {
+      "git_blob": "41f8f2ad1c9f5c639ffa9bdacf07d3af8e8bcb9c",
+      "sha256": "2f03f263214d18fbbd4abcadd1edc4d00a3be4b5cc1835fabfd187ab2f7ce4b4",
+      "size": 1094
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hwaseong-kkumdream-2026.A.json": {
+      "git_blob": "93545871a8dc17f0b8e8f5ad73fadd70a73cba8d",
+      "sha256": "b55583254d4be9e59142c945d7cd93900ca629c6135888a64da305e914c4d2c5",
+      "size": 1432
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-inje-lowincome-2026-2.A.json": {
+      "git_blob": "e0378236a3378f92a807cd1a71dac9e9fd00400d",
+      "sha256": "1bc661e8ca34f24eb261b338cbbc9e6bd7b64943c80f2ec54f41dc31f1498119",
+      "size": 4862
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-hwaseong-kkumdream-2026.B.json": {
+      "git_blob": "8e2b2bffd08f5a33c86a33fbd0200a4c38130bfa",
+      "sha256": "8bdb336e99af3dc3bac1f92f61218fbb91a310069b43fedbacec9b9e9e641ff9",
+      "size": 1156
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-korea-kubs-ta-2026-1.A.json": {
+      "git_blob": "82d6d8c024f0dd864548ab6d1cf70577a89eeac9",
+      "sha256": "d3b15de159e63d8f53e9956f54986674ec9c1919c9cb2c9acbdf32e6664e85fb",
+      "size": 3161
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-paju-happy-2026-2.A.json": {
+      "git_blob": "bcc03f082dca4667b28c82a2508ea27d8688ff0e",
+      "sha256": "22b4bcad28c5554bc4e9998a137ecde1d24ee5b5d08151fdd12d35d7ebdbdacd",
+      "size": 1874
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-konkuk-daelimsuam-2026.A.json": {
+      "git_blob": "c46a33e92dff1cbeb345aa27fc009b104222dfce",
+      "sha256": "9fea20a5cfebe463f69b6c9dc53deb703a905272a7d0a46cec668d8597b40349",
+      "size": 1080
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-inje-lowincome-2026-2.B.json": {
+      "git_blob": "6d39c48c46fc15c004244ee5e2641a823efe5b22",
+      "sha256": "a9ecebfae994c24e92bebb474faf3294ce827733644e9f678a33c98623aebbd0",
+      "size": 4542
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-konkuk-daelimsuam-2026.B.json": {
+      "git_blob": "31c04bf06f7f5030fdda256f58c1a73ac56f3dfa",
+      "sha256": "322c4fd175c02b0a355842471d5a688117d6d96bf457c982fcc67b12580897b2",
+      "size": 1048
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-korea-kubs-ta-2026-1.B.json": {
+      "git_blob": "e1eac65f2ffd065734a9ed5b635673d300e50d98",
+      "sha256": "4ad1f9dda4e3a44b1e9d0bf2506ced09797abc52f602d6eebf0668bf643963eb",
+      "size": 3246
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-paju-happy-2026-2.B.json": {
+      "git_blob": "9de7e8880f8ba3af0f4eface2336f9634e4f1069",
+      "sha256": "f6d4b3639da203e008fc2d5fbfe37ac53a7ef1bee30931b303ccec6be0bfe2ef",
+      "size": 1843
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-ponychung-housing-2026.A.json": {
+      "git_blob": "a70046fe747a8ab960c812ed79cc2f13e581a48c",
+      "sha256": "86696bb1a5da60d4d4f589202baedd86ca7eb6078be0b72352260d8e1e891dfc",
+      "size": 1833
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-seoulfuture-chungchun-2026.A.json": {
+      "git_blob": "0b201695fce867c666dc371bfa28fee3fab6e285",
+      "sha256": "b6cdf852772c65fda95dc24c84f7759c79e81040d8de94f658af2ef1138f676c",
+      "size": 1561
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-ponychung-housing-2026.B.json": {
+      "git_blob": "d45ca8dfb06c8ef8f71385427d4bd34af832a07b",
+      "sha256": "2b3bc9643923dec7f23f8544bdffd59571273dee52030b71965ee9a94f110ace",
+      "size": 1688
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-pknu-special-2026-2.B.json": {
+      "git_blob": "a3233c734fdd08520c596a071a8c29cad5638271",
+      "sha256": "08aeb7ad6f41f2b9b9736ac3e481994a12567c930a1ed937334d571d3d36ec53",
+      "size": 5655
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-pknu-special-2026-2.A.json": {
+      "git_blob": "dae2fa220f2687d386814e74f32b0f5d448c1126",
+      "sha256": "9b562cf44e925f5d7fc4ae487e75dfbdb07865ef0e922a39f7ea2358f971c8e9",
+      "size": 6307
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-snu-sungryun-2026-2.A.json": {
+      "git_blob": "d4178f97fb80090c6b90c3359d175258fcbca8fb",
+      "sha256": "03abdda47934e12e5ccf6be863cbaf2d06ef6be303f68b5c1588154463d0c4aa",
+      "size": 2205
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-uljin-univ-2026.A.json": {
+      "git_blob": "630d882184b95b656edda65c88e9111bb846fa11",
+      "sha256": "e81ae4f82c28262b9308ec4e7ff59c3286c57a853133608bbaafd8ac7685b591",
+      "size": 7895
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-tu-gradschol-2025-2.B.json": {
+      "git_blob": "c2201906d000f586d05856284e0ba9c1185ac013",
+      "sha256": "f2bb687af2822ae2db42d91f35ac41eac9250a6ed888b5ca5f1a4e5d9202d016",
+      "size": 3979
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-snu-sungryun-2026-2.B.json": {
+      "git_blob": "d8c4d9e0e52b55146d2f5a6a978a23e8dd4d5153",
+      "sha256": "4b5ba4aaefadeea94025cda0ccacbb024f5336f0604216a266eb1866d5a91586",
+      "size": 2352
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-tu-gradschol-2025-2.A.json": {
+      "git_blob": "54f66ad0051f885e77b71ba8a33840c0c7925e26",
+      "sha256": "5dc2233c5e52d7785776ad8f509e5e2e806eddd4c15aa9171d42cfd314b5e071",
+      "size": 4451
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-seoulfuture-chungchun-2026.B.json": {
+      "git_blob": "b94fc1329ebdf2b0db0d11324e34479fd0895d2a",
+      "sha256": "d83120b13b6822d22356937eac6c5bda31e3b1fe0309a5d259b5cb9bfbbe4b46",
+      "size": 1707
+    },
+    "scripts/research_full_review.py": {
+      "git_blob": "6b303c02145977e680712db1c59601fb85b148c2",
+      "sha256": "5224d145c345968bad670d51c7529bc34139ab3273fe2bde194156d978ecd653",
+      "size": 6003
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-uljin-univ-2026.B.json": {
+      "git_blob": "5d064337d08a29cad802b572217bc8001531254a",
+      "sha256": "54d70bd6543f0ebd189eba1433454d313aceaf470a9f9aa4012441021edb6090",
+      "size": 6435
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-yonsei-bkeng-2026-2.B.json": {
+      "git_blob": "1dc0faf437aa8a00d8d28e608a73f52ae853c6aa",
+      "sha256": "3711c4459a7ae9dc146aa484180ae98125a1e8428d5fe09829ac8c6f26e3b06f",
+      "size": 3724
+    },
+    "benchmarks/scholarship/full-document-review/responses-tuning-v2/tune-yonsei-bkeng-2026-2.A.json": {
+      "git_blob": "94c5c7f0bb07e7595c505ed9dc1f0a5796d49d87",
+      "sha256": "63607a654e5973255ed1c85ba3e8d40f687d8ea329becd057940a33a642b074b",
+      "size": 4778
+    },
+    "README.md": {
+      "git_blob": "ef1f177916a67ecbc2bd8c519768c8f5b5e1ccc7",
+      "sha256": "08858271c429bc2da2599b83d26009a62d4fe8c44d23008dba87a92877a690fc",
+      "size": 10564
+    },
+    "src/chiron/full_document_review.py": {
+      "git_blob": "a52e2d03c14e55a8ac718a65d20919cd89695cb2",
+      "sha256": "90374803b35927b9a052bbe0b2a905d80b45e3e74366b2b16d3c70a69cc76f26",
+      "size": 13137
+    },
+    "scripts/research_tuning.py": {
+      "git_blob": "6bb46c09faaa3c2d43d07f9a53e2dacf83a541e9",
+      "sha256": "d9ec8326b8eefd7091cdd52b59e4214b408e6d22bd28c6a85f9361646071780a",
+      "size": 17989
+    },
+    "THIRD_PARTY_LICENSES.md": {
+      "git_blob": "ccf71e9426e6369e0b70132d67c38336fa97c22f",
+      "sha256": "71fffb0850566a4f480dc23f4a73c6c07033dfa6bc83b00144c7195bf024cba8",
+      "size": 9167
+    },
+    "scripts/research_metrics.py": {
+      "git_blob": "079c222f760e512f6a025b4d100a32442b12d685",
+      "sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052",
+      "size": 9178
+    },
+    "benchmarks/scholarship/tuning-v2/packet/gold.json": {
+      "git_blob": "dd18fe66737b2df363826f31a2811f7c17f354ff",
+      "sha256": "a700c68cfdb14847ed412a16db44c32d699cc07576150e533019ab2f70bfc67e",
+      "size": 77761
+    },
+    "benchmarks/scholarship/tuning-v2/packet/inputs.json": {
+      "git_blob": "3b8fe80a7354c61d91acec313b314ad3ddf699e7",
+      "sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+      "size": 91891
+    },
+    "benchmarks/scholarship/tuning-v2/packet/manifest.json": {
+      "git_blob": "83dde0e5a869031d3f4b0d925c38a6af5ef9dc5d",
+      "sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+      "size": 2556
+    },
+    "benchmarks/scholarship/tuning-v2/packet/profiles.json": {
+      "git_blob": "544f7df666840b9d3ed94204ec37d2419c5ba017",
+      "sha256": "8877738ebd8ba0b5b8b5b6880daf0a57a7b54e11edebf6747570105f8a742730",
+      "size": 498315
+    },
+    "src/chiron/collectors/extraction.py": {
+      "git_blob": "4e59fc01e6673b1d70930a9badce45ae3f5494e0",
+      "sha256": "d969df1dee37809c44aa9ef293dde09e248de25715eb21fdb82b2457efae61af",
+      "size": 92375
+    },
+    "benchmarks/scholarship/tuning-v2/README.md": {
+      "git_blob": "2cb1a2b86640a84bb36d2ffe7ca76e9a31e8b6c2",
+      "sha256": "5d32cdb5ee7b34df031a1c2fcb2f99ee5ce816102edd27addf6c783cea803db5",
+      "size": 3263
+    }
+  },
+  "notices_changed_without_posted_on": 9,
+  "synthetic_counterexample": {
+    "input": "nationwide_enrollment_with_irrelevant_campus_posting",
+    "proposals": "two_copies_of_wrong_institution_leaf",
+    "with_posted_on": "INELIGIBLE",
+    "without_posted_on": "NEEDS_VERIFICATION"
+  }
+}

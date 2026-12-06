@@ -1,0 +1,28 @@
+{
+  "original_manifest_sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+  "inputs_sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+  "profiles_sha256": "8877738ebd8ba0b5b8b5b6880daf0a57a7b54e11edebf6747570105f8a742730",
+  "gold_sha256": "a700c68cfdb14847ed412a16db44c32d699cc07576150e533019ab2f70bfc67e",
+  "family_receipt_sha256": "a516f58ba7d901ac3fc941705216002e6f8cbaa2114d558bbf482d3a8dfc9d8f",
+  "extraction": "chiron.scoped-relations/1",
+  "document_review": "chiron.document-review/1",
+  "schema": "chiron.tuning-semantic-baseline/1",
+  "manifest_sha256": "3105023e7416002f5b8cc1170181f5e4f9d9cc8e1d31f007ffd2725534f56e97",
+  "product": {
+    "commit": "db984f95c2f33920bd65be0cc243c65f5abba917",
+    "source_tree": "29bf4c2a73b90a4592cc77a93d5bc826282ec3fd",
+    "source_dirty": false,
+    "driver_sha256": "5becae346ae227bd16a59ba9681f16fb7e94979bd02b98b860787575b54f4d08",
+    "protocol_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+    "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052"
+  },
+  "git_tree": "4f0dff9b27361c5d2fe579f04484b4f1f9089c44",
+  "python": "3.14.7",
+  "policy": "off",
+  "alignment": "contiguous",
+  "section_reference_sha256": "b37e69d736d03b97385a499a323ac88c61ff4be44ce2f1eac866e672640e4b2f",
+  "section_protocol_sha256": "0d9ce6bcf8e3b02a22ef2c7411be9974164ba0bb2e35c6638b5e8bd919c58def",
+  "section_runner_sha256": "4cf457e081d9c95f51681652b63446fa1a1215f38954a75436377e45a33d51f8",
+  "model_calls": 0,
+  "registered_at_kst": "2026-12-06T15:16:09+09:00"
+}
