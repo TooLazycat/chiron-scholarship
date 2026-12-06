@@ -1,0 +1,23 @@
+{
+  "schema": "chiron.tuning-frozen-predictions/1",
+  "preregistration_sha256": "259d273c747c3f55633caf5e00b88e918997365d7cf8864afb13b81732782d8b",
+  "runs": {
+    "off": {
+      "predictions_sha256": "aee4bb5a84b5240738a0bd3cd74efeaa6a67df347576ce337364da43d0783a19",
+      "elapsed_seconds": 1.68,
+      "model_calls": 0,
+      "notices": 20,
+      "pairs": 260,
+      "failures": 0
+    },
+    "scoped_necessity": {
+      "predictions_sha256": "d773a47e199428d3aa04c4e3ae42fffb15f75bf4b0270aa46080e98a340b36db",
+      "elapsed_seconds": 1.044,
+      "model_calls": 0,
+      "notices": 20,
+      "pairs": 260,
+      "failures": 0
+    }
+  },
+  "frozen_at_kst": "2026-12-06T14:26:34+09:00"
+}

@@ -4,6 +4,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 from chiron.career_memory import CareerMemory, LinkedCareerAccount
 from chiron.core import ChironError, digest
@@ -291,10 +292,10 @@ class ScopedFundingHistory(TestCase):
             )
             keys = seed(chiron.public)
 
-            def compare(use_records):
+            def compare(use_records, instant=CLOCK):
                 return chiron.scholarships(
                     owner,
-                    clock=CLOCK,
+                    clock=instant,
                     compare_ids=[keys["A"], keys["B"]],
                     use_qualification_records=use_records,
                 )["portfolios"]
@@ -304,16 +305,20 @@ class ScopedFundingHistory(TestCase):
                 "name": "비공개 장학금",
                 "details": {"term": "2026-1", "award_status": "selected", "amount": 85000},
             }
-            chiron.memory.put_qualification_record(
-                owner, "private-award", record, confirmed=True, expected_version=0
-            )
+            with patch("chiron.career_memory.now", return_value="2026-12-01T08:00:00+00:00"):
+                chiron.memory.put_qualification_record(
+                    owner, "private-award", record, confirmed=True, expected_version=0
+                )
             self.assertEqual(
                 compare(True)["combinations"][0]["simultaneous_awards_if_selected"], "compatible"
             )
             record["details"]["award_status"] = "received"
-            chiron.memory.put_qualification_record(
-                owner, "private-award", record, confirmed=True, expected_version=1
-            )
+            with patch("chiron.career_memory.now", return_value=CLOCK.isoformat()):
+                chiron.memory.put_qualification_record(
+                    owner, "private-award", record, confirmed=True, expected_version=1
+                )
+            before = compare(True, CLOCK.replace(hour=8, minute=59))
+            self.assertFalse(before["existing_award_terms_need_review"])
             scoped = compare(True)
             self.assertTrue(scoped["existing_award_terms_need_review"])
             self.assertEqual(scoped["combinations"][0]["simultaneous_applications"], "compatible")

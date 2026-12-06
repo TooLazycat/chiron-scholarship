@@ -1,3 +1,4 @@
+import base64
 import copy
 import json
 import tempfile
@@ -111,3 +112,35 @@ class TuningGateTests(unittest.TestCase):
                 self.assertEqual(record["relation_status"], "CORROBORATED")
                 self.assertEqual(record["decisions"]["unknown"], "NEEDS_VERIFICATION")
                 self.assertEqual(record["proof_policies"], {})
+
+    def test_document_review_binds_parsed_attachment_to_parent(self):
+        case = self.inputs["notices"][0]
+        case["source"].pop("scan")
+        url = case["url"] + "/guide.txt"
+        case["content_type"] = "text/html"
+        case["body"] = (
+            f'<article><h1>{case["title"]}</h1><p>지원 자격</p><p>재학생</p><a href="{url}">공식 안내.txt</a></article>'
+        )
+        case["body_sha256"] = tuning.sha(case["body"].encode())
+        revisions = []
+        for text in ("일반 안내", "수정 안내"):
+            data = text.encode()
+            case["attachments"] = [
+                {
+                    "url": url,
+                    "status": "captured",
+                    "observed_at": case["observed_at"],
+                    "filename": "guide.txt",
+                    "sha256": tuning.sha(data),
+                    "bytes_b64": base64.b64encode(data).decode(),
+                }
+            ]
+            cases, panels = self.load()
+            review = tuning.execute(
+                cases[0], panels[case["id"]], "synthetic", "off", document_review=True
+            )["document_review"]
+            self.assertNotIn("MISSING_ATTACHMENT", review["blockers"])
+            self.assertNotIn("ATTACHMENT_UNVERIFIED", review["blockers"])
+            self.assertIn("CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED", review["blockers"])
+            revisions.append(review["task_sha256"])
+        self.assertNotEqual(*revisions)

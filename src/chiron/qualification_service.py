@@ -4,6 +4,7 @@ from datetime import date, datetime, time
 
 from .core import KST, ChironError
 from .qualification_access import principal
+from .qualifications import known_at
 from .readiness import assess_readiness, source_revision
 from .requirement_tracking import TrackingStore
 
@@ -35,7 +36,7 @@ def readiness_in_transaction(
     day = clock.date().isoformat()
     if profile is None:
         profile = memory._owner_decision_profile(
-            conn, owner, include_sensitive=include_sensitive, as_of=day
+            conn, owner, include_sensitive=include_sensitive, as_of=clock
         )
     revision = source_revision(opportunity)
     tracker = TrackingStore(memory)
@@ -46,7 +47,9 @@ def readiness_in_transaction(
     for requirement in result["requirements"]:
         if requirement["trackable"]:
             current = progress.get(requirement["id"], {})
-            requirement["tracking_version"] = current.get("version", 0)
+            requirement["tracking_version"] = (
+                current["version"] if known_at(current.get("updated_at"), clock) else 0
+            )
     return result
 
 

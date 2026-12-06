@@ -1,0 +1,332 @@
+{
+  "schema": "chiron.tuning-section-predictions/1",
+  "inputs_sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+  "mode": "baseline",
+  "alignment": "direct",
+  "commit": "00b2822cbf606b69bf26512d8897e0136d76e9c3",
+  "tree": "0a1d00340c044a898eeaa12ea3ac99cf67f90694",
+  "model_calls": 0,
+  "notices": [
+    {
+      "id": "tune-csu-campus-2027-1",
+      "body_sha256": "83872386da29ec1d175fb5c3e035f02854d01a3eb608bd6dd77aeff28a4a110f",
+      "selected": [
+        9
+      ],
+      "cited": [
+        9
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-dongjin-chem-2026",
+      "body_sha256": "36e9bf8fbc14439941c7f861aec880bbc52900e1bc97d317b537ded3a1526f4a",
+      "selected": [],
+      "cited": [],
+      "invalid": 3,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-ganghwa-tuition-2026-2",
+      "body_sha256": "630242c826ffad472835641d121287836758db7929156f2adef1ddc678680476",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MULTIPLE_LOCATORS_REQUIRED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-hallym-campus-2027-1",
+      "body_sha256": "20438f01ab7a4ed289c45c33b399c213d82cd1361d4a822e9caa891c63a13f3f",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-hallym-rotary-2026",
+      "body_sha256": "7ab9eeffe85f8d2c9812fe72e670d2a33a516a6671a86c2aeac905f3aa3bc9cc",
+      "selected": [],
+      "cited": [],
+      "invalid": 1,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": []
+    },
+    {
+      "id": "tune-hallym-work-2026-2",
+      "body_sha256": "a3ae6033495d52c4482311f18eac7362b70efb86d3097f62a73f21ff6f7d2508",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-hanshin-grad-2027-1",
+      "body_sha256": "e982758d6c5fe52154f9a93b2fdb5ca7653e7a3f0d805a167be2bd410e4d8c1e",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-hwaseong-kkumdream-2026",
+      "body_sha256": "ecaa8873a81e97d316f042359d9639b49ba14a0026d39258eff1d238867ae503",
+      "selected": [
+        4,
+        5
+      ],
+      "cited": [
+        4,
+        5
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 2,
+      "attachment_warning": false,
+      "blockers": []
+    },
+    {
+      "id": "tune-inha-ilju-2026",
+      "body_sha256": "381e7465836e3f0e38f5017fc36a3151aa656a608e1f26f467e8316307e4251f",
+      "selected": [],
+      "cited": [],
+      "invalid": 1,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-inje-lowincome-2026-2",
+      "body_sha256": "823b5f1a53e4badec00c08f94eb8bf680c65e0828869a60adec081fadff3d688",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MULTIPLE_LOCATORS_REQUIRED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-konkuk-daelimsuam-2026",
+      "body_sha256": "98d948bb027c01b8725af84e8818ad22a47fe0df7360aff5d6feb1e2a9f2c0fb",
+      "selected": [],
+      "cited": [],
+      "invalid": 1,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 2,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-korea-kubs-ta-2026-1",
+      "body_sha256": "d124daefb5dd8063187debffd8793456616daa8ecf7a777320df229c6214d63e",
+      "selected": [],
+      "cited": [],
+      "invalid": 1,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 3,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-paju-happy-2026-2",
+      "body_sha256": "7b4fcbab7efd511b652c9ad838e43228beda6d6d3ec9f8c52e6db22da606bd10",
+      "selected": [],
+      "cited": [],
+      "invalid": 1,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-pknu-special-2026-2",
+      "body_sha256": "7c605c0e3265bdd9799187063305c39abdcd2caf3ed034e1f6ecb7899cd334ee",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": false,
+      "blockers": [
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-ponychung-housing-2026",
+      "body_sha256": "1dcc519240c4f9f2625a59d9774edb560df166dc7083a85892209159115a2e58",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 3,
+      "attachment_warning": false,
+      "blockers": [
+        "DOCUMENT_STRUCTURE_INVALID",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-seoulfuture-chungchun-2026",
+      "body_sha256": "8cf982c1f29142194cf0b6bcd62ba862dc4fdcee95ba47b98f50a41ce088b443",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-snu-sungryun-2026-2",
+      "body_sha256": "c6f36a6fa996afde39763422a8a60f36b1e516bd37c8578d79b85049994a2b7c",
+      "selected": [],
+      "cited": [],
+      "invalid": 2,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 3,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-tu-gradschol-2025-2",
+      "body_sha256": "781a697b2fea8da5cbad3a596fe02a9e6b2891aa88253aa98e859940f4640572",
+      "selected": [
+        3
+      ],
+      "cited": [
+        3
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 5,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-uljin-univ-2026",
+      "body_sha256": "c02552fe53bf5c4d8990158db699dc35864c0b6673934292929421ed8e4f547b",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "NOTICE_IDENTITY_UNCONFIRMED",
+        "REQUIRED_EXCERPT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "tune-yonsei-bkeng-2026-2",
+      "body_sha256": "cf516b61af0cc576d2dd5fb90b903eaf9e1f45e6be8ef3a74e48c38fc49260e3",
+      "selected": [],
+      "cited": [],
+      "invalid": 2,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": true,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    }
+  ],
+  "runner_sha256": "4cf457e081d9c95f51681652b63446fa1a1215f38954a75436377e45a33d51f8",
+  "protocol_sha256": "0d9ce6bcf8e3b02a22ef2c7411be9974164ba0bb2e35c6638b5e8bd919c58def"
+}

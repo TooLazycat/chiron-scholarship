@@ -10,7 +10,7 @@ from .financial_opportunities import funding_classification
 from .financial_portfolios import qualification_award_review
 from .matching import deadline_state, eligibility
 from .notice_semantics import condition_rule
-from .qualifications import qualification_match
+from .qualifications import known_at, qualification_match, qualification_snapshot
 from .scoped_necessity import PREFIX as NECESSITY_PREFIX
 
 LABELS = {
@@ -231,7 +231,12 @@ def _stage_requirements(opportunity, revision, tracking):
 def assess_readiness(opportunity, profile, tracking=None, *, clock=None, rejection_policy="off"):
     """현재 소유자와 공고에 한정된 진행 상태를 사용해 기존 M08 판정과 준비 상태를 돌려준다."""
     revision = source_revision(opportunity)
-    tracking = tracking or {}
+    clock = clock or datetime.now(UTC)
+    tracking = {
+        key: row
+        for key, row in (tracking or {}).items()
+        if "updated_at" not in row or known_at(row["updated_at"], clock)
+    }
     sources = _sources(opportunity)
     scoped = {}
     scoped_states = {}
@@ -244,10 +249,8 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None, rejecti
         scoped_states[key] = state
         scoped[key] = _action_state(state, needs_document=node["kind"] == "reference")
 
-    clock = clock or datetime.now(UTC)
-    private = profile | {
+    private = qualification_snapshot(profile, clock) | {
         "_scoped_requirement_results": scoped,
-        "qualification_as_of": clock.astimezone(KST).date().isoformat(),
     }
     assessed = eligibility(opportunity, private, rejection_policy=rejection_policy, clock=clock)
     base = assessed["decision"]
@@ -312,7 +315,7 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None, rejecti
                     record_kind,
                     node["test"] if kind == "language_score" else value,
                     term=node.get("term"),
-                    as_of=node.get("as_of") or private["qualification_as_of"],
+                    as_of=node.get("as_of") or clock.astimezone(KST).date().isoformat(),
                 )["status"]
                 if fact_status == "expired" and current == "unknown":
                     action = (

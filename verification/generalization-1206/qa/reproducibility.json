@@ -1,0 +1,22 @@
+{
+  "product": "cd41fb656b36c6058b94fc99c13a959a6ca04ac9",
+  "identical_files": 15,
+  "sha256sums_sha256": "5d78902ff6bb2361c77bc85d2a9b279bf78c04c290e95a8db12a0bdb86a0d0cf",
+  "files": {
+    "SHA256SUMS": "5d78902ff6bb2361c77bc85d2a9b279bf78c04c290e95a8db12a0bdb86a0d0cf",
+    "application-extras-sbom.cdx.json": "437c380d0f7413336d7064d6edbfe91303c68640435c9d7bcd67884ab81dde99",
+    "client-packages/chiron-antigravity-0.4.2.dev0.zip": "fd89978d79e37a88b550b8857eb0cb6d22633dbf5ab1e78f76d2395db25b4231",
+    "client-packages/chiron-claude-code-0.4.2.dev0.zip": "4bfa9496369930f355b2e2cd32633cd4b275ed9dcae17eeeef2b0d65788f537e",
+    "client-packages/chiron-claude-desktop-0.4.2.dev0.mcpb": "a889797c1a8ce48e7fc5bbdf521af4609a35924a9a1d937a59ebd268dcbbc82e",
+    "client-packages/chiron-codex-marketplace-0.4.2.dev0.zip": "7d13bb96a0c99ae6fcd6315589584ed06a8fed83f3a6c958b80efb994b75b108",
+    "client-packages/chiron-gemini-0.4.2.dev0.zip": "13c9c5d3047b9379352e8bbf8ad2c254c2c6b16a8f56c7870ae175072fb284c7",
+    "client-packages/chiron-installer-skill-0.4.2.dev0.zip": "86910754e972731700d1d43a031460099abef80a328b8d642d0a6593fd17b243",
+    "client-packages/chiron-openai-0.4.2.dev0.zip": "2e0be176cce29b811dc12f2046a2e59f6a4e0ad3cf3633f66759e6e485e23bb9",
+    "identity.json": "276b88819408786504de67fed885712afef3912888e13b0006361388b6c82a08",
+    "project-chiron-0.4.2.dev0-source.zip": "893e02bb9f63a149debcb52b1c77277af45089274cf07e703b50014ab599e204",
+    "public/project-chiron-v0.4.2.dev0.zip": "656e7b797c8e6dc78737a82b8a41a419aa43d1e5e9ce49085188e953650996c5",
+    "public/project_chiron-0.4.2.dev0-py3-none-any.whl": "9ec2bf1948eee51c92185c307fd10608a2b456eb14626ea04e646acfa0b1422c",
+    "release-sbom.cdx.json": "08f101df19123f3afbd159e0b09bdbb705024288780b44bd12d51f2126a4c095",
+    "runtime-macos-arm64-cp314.cdx.json": "a00fbb531a7f8679966b8347c6c5277aee9cc04602da47ce7602397bb751b9d7"
+  }
+}

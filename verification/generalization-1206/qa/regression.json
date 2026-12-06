@@ -1,0 +1,20 @@
+{
+  "product": "cd41fb656b36c6058b94fc99c13a959a6ca04ac9",
+  "tree": "9ae7a7d608fe888be632e214b5a37a577692dae8",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "python": "3.14.7",
+  "test_ids": [
+    "tests.test_jobs_v02.MigrationTests.test_failed_upgrade_rolls_back_ddl_version_and_preserves_data",
+    "tests.test_jobs_v02.MigrationTests.test_freeze_precludes_creation_migration_and_indirect_writes",
+    "tests.test_jobs_v02.MigrationTests.test_upgrade_v1_preserves_data_and_reopening_is_idempotent",
+    "tests.test_qualification_records.QualificationMigration.test_published_schema_backup_and_grants_with_no_implicit_permissions",
+    "tests.test_qualification_mcp.QualificationWorkflow.test_scope_rotation_and_revocation",
+    "tests.test_qualification_mcp.QualificationWorkflow.test_stdio_reopens_the_granted_local_profile",
+    "tests.test_remote_mcp.RemoteProtocolTests.test_two_sdk_clients_and_stdio_tool_parity",
+    "tests.test_remote_auth.RequestAuthorizationTests.test_stateless_private_http_sdk_two_accounts_challenges_and_discovery"
+  ],
+  "passed": 8,
+  "skipped": 0,
+  "status": "passed"
+}

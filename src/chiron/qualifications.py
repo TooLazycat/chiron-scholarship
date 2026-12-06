@@ -4,7 +4,7 @@ import json
 import unicodedata
 from datetime import datetime
 
-from .core import KST, cleaned, identifier
+from .core import KST, cleaned, identifier, iso
 from .eligibility_context import ENUMS, SENSITIVE_FIELDS, TERM_FIELDS, private_eligibility_context
 
 # Courses and credentials use the reviewed course or credential title as their name.
@@ -248,13 +248,43 @@ def _start(row):
     )
 
 
+def known_at(updated_at, clock):
+    stamp = iso(updated_at, None)
+    return bool(stamp and clock.utcoffset() is not None and datetime.fromisoformat(stamp) <= clock)
+
+
+def qualification_snapshot(profile, clock):
+    """Only compare records already observed and in effect at the decision instant."""
+    if not profile.get("qualification_records"):
+        return profile
+    instant = clock or datetime.now(KST)
+    day = reference_day(instant) if instant.utcoffset() is not None else None
+    records = [
+        row
+        for row in profile["qualification_records"]
+        if known_at(row.get("updated_at"), instant) and (_start(row) or "") <= day
+    ]
+    current = profile | {"qualification_records": records}
+    if day and clock is not None:
+        # A query timestamp cannot supply a missing source date for rejection proofs.
+        current["_qualification_evaluation_day"] = day
+    if "qualification_versions" in profile:
+        current["qualification_versions"] = {r["id"]: r["version"] for r in records}
+    return current
+
+
 def reference_day(as_of):
+    if isinstance(as_of, datetime):
+        if as_of.utcoffset() is None:
+            raise ValueError("판정 시각에는 시간대가 필요합니다.")
+        return as_of.astimezone(KST).date().isoformat()
     return _date(as_of) if as_of is not None else datetime.now(KST).date().isoformat()
 
 
 def effective_status(row, day):
     if (
         row.get("evidence_current") is False
+        or ("evidence_fact" in row and row.get("evidence_current") is not True)
         or row["status"] in ("unknown", "withdrawn")
         or (_start(row) or "") > day
     ):
@@ -380,7 +410,11 @@ def qualification_condition(node, profile):
     }.get(leaf, "declaration" if leaf in _DECLARATIONS else leaf)
     if kind not in KINDS or kind in ("award", "experience", "participation"):
         return None
-    day = reference_day(node.get("as_of") or profile.get("qualification_as_of"))
+    day = reference_day(
+        node.get("as_of")
+        or profile.get("_qualification_evaluation_day")
+        or profile.get("qualification_as_of")
+    )
     term = node.get("term")
     rows = [r for r in records if r["kind"] == kind and r["status"] != "withdrawn"]
     if (

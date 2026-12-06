@@ -58,7 +58,7 @@ def recommend_by_readiness(
     with memory.db.transaction() as conn:
         owner = principal(conn, token, sensitive=include_sensitive)
         profile = memory._owner_decision_profile(
-            conn, owner, include_sensitive=include_sensitive, as_of=clock.date().isoformat()
+            conn, owner, include_sensitive=include_sensitive, as_of=clock
         )
         matches = preference_matcher(profile, memory._experiences(conn, owner))
         with chiron.public.recommendation_pool() as (items, stored):

@@ -53,10 +53,10 @@ class Chiron:
             "detail_failures": snapshot.get("detail_failures", 0),
         }
 
-    def _owner_decision_profile(self, token):
+    def _owner_decision_profile(self, token, *, clock=None):
         if not isinstance(token, str) or self.memory.local_access(token) != "owner":
             raise ChironError("ACCESS_DENIED", "A local owner credential is required")
-        return self.memory.decision_profile_for(token, include_sensitive=True)
+        return self.memory.decision_profile_for(token, include_sensitive=True, as_of=clock)
 
     def recommendations(
         self,
@@ -74,7 +74,7 @@ class Chiron:
             raise ValueError("Limit must be 1–100")
         user = self.memory.read(token)
         if use_owner_context:
-            user["profile"] = self._owner_decision_profile(token)
+            user["profile"] = self._owner_decision_profile(token, clock=clock)
         category = cleaned(category, 100, required=False)
         keyword = cleaned(keyword, 200, required=False).casefold()
         matches = preference_matcher(user["profile"], user["experiences"])
@@ -220,7 +220,7 @@ class Chiron:
                     connection,
                     owner,
                     include_sensitive=False,
-                    as_of=assessment_clock(clock).date().isoformat(),
+                    as_of=assessment_clock(clock),
                 )
         else:
             profile = self.memory.profile(token, include_financial=True)["profile"]
@@ -331,7 +331,7 @@ class Chiron:
 
     def verify_eligibility(self, token, key, *, clock=None, use_owner_context=False):
         profile = (
-            self._owner_decision_profile(token)
+            self._owner_decision_profile(token, clock=clock)
             if use_owner_context
             else self.memory.profile(token, include_financial=True)["profile"]
         )
@@ -342,7 +342,7 @@ class Chiron:
             "official_url": opportunity["official_url"],
             "canonical_url": opportunity["canonical_url"],
             "last_observed_at": opportunity["last_observed_at"],
-            "eligibility": eligibility(opportunity, profile),
+            "eligibility": eligibility(opportunity, profile, clock=clock),
             "availability": deadline_state(opportunity, clock),
             "notice_analysis": opportunity.get("notice_analysis"),
             "financial": financial_view(opportunity)

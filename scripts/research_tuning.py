@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -22,6 +23,7 @@ from chiron.collectors.attachments import parse_attachment  # noqa: E402
 from chiron.collectors.extraction import extract_attachment, extract_detail  # noqa: E402
 from chiron.core import ChironError, Health, Record, Scan, Source, canonical_url  # noqa: E402
 from chiron.readiness import assess_readiness  # noqa: E402
+from chiron.research_extraction import DOCUMENT_TASK, document_review_task  # noqa: E402
 from chiron.service import Chiron  # noqa: E402
 
 INVENTORY = ROOT / "verification/eligibility-generalization/metrics/partitions.json"
@@ -152,7 +154,25 @@ def register(manifest, inputs_path, profiles_path, mode):
     return cases, profiles["profiles"]
 
 
-def execute(case, panel, mode, policy):
+def _document_summary(detail, attachments):
+    missing = sum(item["status"] == "missing" for item in attachments)
+    if not detail.document or not detail.parsed or not detail.identity_confirmed:
+        return {"review_available": False, "blockers": ["INVALID_EVIDENCE"]}
+    try:
+        task = document_review_task(
+            detail, missing_attachments=missing, attachment_manifest=attachments
+        )
+    except ChironError as error:
+        return {"review_available": False, "blockers": [error.code]}
+    return {
+        "review_available": task["review_available"],
+        "task_sha256": task["task_sha256"],
+        "blockers": task["blockers"],
+        "segment_count": len(task["segments"]),
+    }
+
+
+def execute(case, panel, mode, policy, *, document_review=False):
     from chiron.research_relations import research_relation_review
 
     url = case["url"]
@@ -203,6 +223,11 @@ def execute(case, panel, mode, policy):
         # 관계 검증기는 본문 범위만 확인한다. 첨부까지 합친 전역 식으로 승격하지 않는다.
         research = dict(research, status="NEEDS_VERIFICATION", expression=None, exceptions=[])
         warnings.append("CROSS_DOCUMENT_SCOPE_UNRESOLVED")
+    review = (
+        _document_summary(replace(detail, record=record), case["attachments"])
+        if document_review
+        else None
+    )
     opportunity = dict(record.storage(), id=record.key)
     receipt = data.get("scan")
     if receipt:
@@ -234,6 +259,7 @@ def execute(case, panel, mode, policy):
         if "rejection_proof" in answer
     }
     return {
+        **({"document_review": review} if document_review else {}),
         "relation_status": research["status"],
         "applicant_group": research.get("applicant_group"),
         "expression": research["expression"],
@@ -354,6 +380,10 @@ def run(args):
         or manifest["extraction"] != "chiron.scoped-relations/1"
     ):
         raise ValueError("등록 정책 또는 추출기 불일치")
+    if "document_review" in manifest:
+        if manifest["document_review"] != DOCUMENT_TASK:
+            raise ValueError("등록한 문서 검토 규약이 다릅니다.")
+        binding["document_review"] = DOCUMENT_TASK
     binding["policy"] = args.policy
     binding["capture_necessity"] = args.policy == "scoped_necessity"
     binding["extraction"] = manifest["extraction"]
@@ -367,7 +397,11 @@ def run(args):
         for case in cases:
             try:
                 records[case["id"]] = execute(
-                    case, profiles[case["id"]], args.partition, args.policy
+                    case,
+                    profiles[case["id"]],
+                    args.partition,
+                    args.policy,
+                    document_review="document_review" in binding,
                 )
             except ChironError as error:
                 failures[case["id"]] = error.code

@@ -1,5 +1,9 @@
 # 개발 브랜치와 복구 이력 인벤토리
 
+## 12월 6일 자격 검토 작업
+
+작업 시작 시 원격 브랜치 23개와 `main`의 `00b2822`를 확인했다. `fix/document-review-and-qualification-time`은 이 작업의 검증과 PR 전용이다. 통합 이후 작업은 최신 `main`에서 시작한다. 팀원 PR #21과 아래 보관 및 Builder 브랜치는 그대로 둔다. [작업 기록](handoffs/2026-12-06-eligibility.md)
+
 `main`이 유일한 개발 기준이다. 연구와 인수인계는 각각 [PR #34](https://github.com/jhchoi0309/Project-CHIRON/pull/34)와 [PR #35](https://github.com/jhchoi0309/Project-CHIRON/pull/35)에서 검증했다. 작업은 최신 `origin/main`에서 시작한다.
 
 ## 원격 브랜치
