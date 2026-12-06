@@ -16,6 +16,7 @@ from .notice_semantics import (
     review_application_dates,
     structured_evidence,
 )
+from .qualifications import qualification_snapshot
 from .rejection_proof import POLICY as PROOF_POLICY
 from .rejection_proof import rejection_proof
 from .scoped_necessity import POLICY as SCOPED_POLICY
@@ -226,6 +227,7 @@ def _decision(opportunity, profile, coverage, *, rejection_policy="off", clock=N
 
 
 def eligibility(opportunity: dict, profile: dict, *, rejection_policy="off", clock=None) -> dict:
+    profile = qualification_snapshot(profile, clock)
     coverage = requirement_completeness(opportunity)
     verdict = _decision(
         opportunity, profile, coverage, rejection_policy=rejection_policy, clock=clock
@@ -406,8 +408,9 @@ def recommend(
     mode: str = "ranked",
     query: str = "",
 ) -> list[dict]:
-    matches = matches or preference_matcher(profile, experiences)
     clock = clock or datetime.now(UTC)
+    profile = qualification_snapshot(profile, clock)
+    matches = matches or preference_matcher(profile, experiences)
 
     if mode not in {"ranked", "eligibility", "semantic"}:
         raise ValueError("Unknown recommendation mode")
@@ -435,7 +438,7 @@ def recommend(
             availability = deadline_state(opportunity, clock)
             if availability in {"expired", "closed"}:
                 continue
-            verdict = eligibility(opportunity, profile)
+            verdict = eligibility(opportunity, profile, clock=clock)
             if verdict["status"] == "ineligible":
                 continue
             fields = opportunity["evidence"]

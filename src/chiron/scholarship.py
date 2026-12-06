@@ -12,6 +12,7 @@ from .financial_portfolios import (
 )
 from .matching import deadline_state, eligibility
 from .notice_semantics import review_application_dates
+from .qualifications import qualification_snapshot
 
 
 def application_window(opportunity, clock):
@@ -81,7 +82,7 @@ def assess_support(opportunity, profile, clock):
     classification = financial["classification"]["status"]
     if classification == "not_applicable":
         return {"decision": "NOT_APPLICABLE"}
-    decision = eligibility(opportunity, profile)
+    decision = eligibility(opportunity, profile, clock=clock)
     window = application_window(opportunity, clock)
     if window in {"closed", "expired"}:
         reason, group = "closed_or_expired", "excluded"
@@ -142,6 +143,7 @@ def compare_support(
     compare_ids=None,
 ):
     clock = clock or datetime.now(UTC)
+    profile = qualification_snapshot(profile, clock)
     requested = selected_ids(compare_ids) if compare_ids is not None else set()
     members = {}
     goal = profile.get("financial_context", {}).get("support_goal", "any")
@@ -164,7 +166,7 @@ def compare_support(
                 members[opportunity["id"]] = portfolio_member(
                     opportunity,
                     {
-                        "decision": eligibility(opportunity, profile)["decision"],
+                        "decision": eligibility(opportunity, profile, clock=clock)["decision"],
                         "window": application_window(opportunity, clock),
                         "financial": {"kind": "internship", "amount": None},
                     },

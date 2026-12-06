@@ -5,6 +5,7 @@ import secrets
 import uuid
 from contextlib import nullcontext
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from .applications import competency_index, experience_links, reviewed_draft, verify_draft
@@ -14,7 +15,7 @@ from .credentials import new_token_file
 from .eligibility import private_financial_profile
 from .eligibility_context import SENSITIVE_FIELDS, private_eligibility_context
 from .infrastructure import KINDS, Database, installed_schema_version
-from .qualifications import qualification_fields, record_views, reference_day
+from .qualifications import known_at, qualification_fields, record_views, reference_day
 
 PROFILE_TEXT = {
     "institution",
@@ -439,6 +440,14 @@ class CareerMemory:
             (owner,),
         )
         rows = rows.fetchall()
+        if isinstance(as_of, datetime):
+            # Inventory queries retain their date-only validity semantics. Decisions
+            # additionally need the last version that existed at the requested time.
+            rows = [
+                selected
+                for row in rows
+                if (selected := self._record_at(connection, owner, row, as_of)) is not None
+            ]
         facts = {}
         if any("evidence_fact" in json.loads(row["fields"]) for row in rows):
             inventory = MasterPortfolio(self).inventory_for_owner(connection, owner)
@@ -450,6 +459,25 @@ class CareerMemory:
             if include_sensitive is True
             or not (r["kind"] == "declaration" and r["name"] in SENSITIVE_FIELDS)
         ]
+
+    @staticmethod
+    def _record_at(connection, owner, latest, clock):
+        if known_at(latest["updated_at"], clock):
+            return latest
+        versions = connection.execute(
+            "SELECT id,version,fields,updated_at FROM qualification_records "
+            "WHERE user_id=? AND id=? ORDER BY version DESC",
+            (owner, latest["id"]),
+        )
+        for row in versions:
+            # Never cross a withdrawal, even if re-confirmed after the requested instant.
+            if json.loads(row["fields"])["status"] in {"withdrawn", "unknown"}:
+                return None
+            if not iso(row["updated_at"], None):
+                return None
+            if known_at(row["updated_at"], clock):
+                return row
+        return None
 
     def qualification_records(self, token, *, as_of=None):
         from .qualification_access import principal
@@ -530,7 +558,7 @@ class CareerMemory:
                 )
             return saved
 
-    def decision_profile(self, connection, token, *, include_sensitive=False):
+    def decision_profile(self, connection, token, *, include_sensitive=False, as_of=None):
         """Internal comparison only. Never put this dictionary in connector or export output."""
         owner = self._actor(connection, token)
         if isinstance(token, LinkedCareerAccount):
@@ -540,7 +568,7 @@ class CareerMemory:
         _, permission = self._local_principal(connection, token)
         if permission == "owner":
             return self._owner_decision_profile(
-                connection, owner, include_sensitive=include_sensitive
+                connection, owner, include_sensitive=include_sensitive, as_of=as_of
             )
         return _fields(self._current_profile(connection, owner))
 
@@ -567,9 +595,11 @@ class CareerMemory:
                 profile["qualification_as_of"] = reference_day(as_of)
         return profile
 
-    def decision_profile_for(self, token, *, include_sensitive=False):
+    def decision_profile_for(self, token, *, include_sensitive=False, as_of=None):
         with self.db.transaction() as connection:
-            return self.decision_profile(connection, token, include_sensitive=include_sensitive)
+            return self.decision_profile(
+                connection, token, include_sensitive=include_sensitive, as_of=as_of
+            )
 
     def put_financial_context(
         self,

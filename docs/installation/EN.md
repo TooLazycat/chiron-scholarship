@@ -1,5 +1,7 @@
 # PROJECT CHIRON Public Alpha installation
 
+[v0.4.2.dev0 개발판](../RELEASE-0.4.2.dev0.md)은 자격 기록의 판정 시각과 공고 본문 검토 경로를 시험하는 버전입니다. 기본 설치 대상은 공개판 v0.4.0입니다.
+
 [v0.4.1rc2 검증용 후보와 설치 조건](../RELEASE-0.4.1rc2.md)
 
 The v0.4.0 Public Alpha prepares four application documents as PDF and DOCX for local review. Install the optional document dependencies in a dedicated environment and connect a local AI client with the owner’s approval. Live recruitment-site form filling, applicant time savings and independent eligible-case recall remain unverified. [Installation and supported scope](../RELEASE-0.4.0.md), [local portfolio walkthrough (Korean)](../OWNER-APPLICATION-PILOT.md)
