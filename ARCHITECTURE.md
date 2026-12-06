@@ -4,6 +4,8 @@
 
 M04와 M05는 수집한 문서 전체를 로컬에서 읽고 제목, 본문 행, 상위 항목과 표 위치를 연결한다. 연구 실행기가 `chiron.document-review/1`을 요청할 때만 검토용 후보를 만든다. M07은 공고 식별자, 원문과 판본, 인용 위치, 개별 조건의 뜻을 다시 대조한다. 검토 결과는 항상 부분 상태이며 필수 조건식으로 저장되지 않는다. M08은 기존 판정 경로에서 M09의 자격 기록을 판정 시점에 맞춰 사용한다. M17은 검토할 수 있는 공고와 실제로 판정한 결과를 구분해 센다. [문서 구조](docs/modules/document-structure.md), [검증 계약](docs/modules/evidence-algorithm.md), [판정 시점](docs/modules/eligibility-algorithm.md)
 
+[오프라인 연구 실행기](scripts/research_semantic.py)는 고정한 평문으로 검토 요청을 재구성하고 저장 응답을 읽는다. M07은 문장에 적힌 사실과 발행자가 명시한 논리 관계를 따로 확인한다. M08은 판정 시점의 프로필과 개별 조건을 비교한다. 공고 DB, 기본 판정과 MCP에는 연구 결과를 쓰지 않는다. [세 경로의 비교](verification/semantic-042/README.md)
+
 ## 기본 판정과 연구용 거절 증명
 
 M08의 `eligibility`와 준비 상태의 `assess_readiness`는 `rejection_policy="off"`로 동작한다. 호출자가 `publisher_proof`를 선택하면 공고 전체 조건식이 성립할 수 없음을 검증한다. `scoped_necessity`는 이에 더해 모든 신청자에게 해당 조항이 개별적으로 필수이고 면제와 대체가 허용되지 않는다는 발행자 문구를 확인한다. 국소 증명은 미충족 조항의 공식 URL, 판본과 인용 위치를 현재 유효한 자격 기록에 연결한다. [판정 진입점](src/chiron/matching.py), [국소 증명 구현](src/chiron/scoped_necessity.py)

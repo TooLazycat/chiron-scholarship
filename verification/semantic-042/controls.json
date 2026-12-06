@@ -1,0 +1,50 @@
+{
+  "shared_any": {
+    "positive": true,
+    "previous_exact": false,
+    "new_exact": true,
+    "new_status": "CORROBORATED"
+  },
+  "shared_not": {
+    "positive": true,
+    "previous_exact": false,
+    "new_exact": true,
+    "new_status": "CORROBORATED"
+  },
+  "table": {
+    "positive": true,
+    "previous_exact": false,
+    "new_exact": true,
+    "new_status": "CORROBORATED"
+  },
+  "overlap": {
+    "positive": false,
+    "previous_exact": true,
+    "new_exact": true,
+    "new_status": "NEEDS_VERIFICATION"
+  },
+  "multiple": {
+    "positive": false,
+    "previous_exact": true,
+    "new_exact": true,
+    "new_status": "NEEDS_VERIFICATION"
+  },
+  "attached": {
+    "positive": true,
+    "previous_exact": false,
+    "new_exact": true,
+    "new_status": "CORROBORATED"
+  },
+  "wrong_item": {
+    "positive": false,
+    "previous_exact": true,
+    "new_exact": true,
+    "new_status": "NEEDS_VERIFICATION"
+  },
+  "absent_join": {
+    "positive": false,
+    "previous_exact": true,
+    "new_exact": true,
+    "new_status": "NEEDS_VERIFICATION"
+  }
+}

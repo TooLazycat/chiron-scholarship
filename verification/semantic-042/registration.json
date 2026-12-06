@@ -1,0 +1,37 @@
+{
+  "schema": "chiron.semantic-replay/1",
+  "policy": "off",
+  "partition": "tuning",
+  "product": {
+    "commit": "c54c8a0ef19556453880a1d5a3c3aab0e018037f",
+    "source_tree": "e2b210001675a8565591befead3f097833f3b944",
+    "source_dirty": false,
+    "driver_sha256": "5becae346ae227bd16a59ba9681f16fb7e94979bd02b98b860787575b54f4d08",
+    "protocol_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+    "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052"
+  },
+  "manifest_sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+  "family_receipt_sha256": "a516f58ba7d901ac3fc941705216002e6f8cbaa2114d558bbf482d3a8dfc9d8f",
+  "reference_sha256": "b37e69d736d03b97385a499a323ac88c61ff4be44ce2f1eac866e672640e4b2f",
+  "prompt_sha256": "3f8fe338dc1ea728512d9af9b553d2de1565727375508047150aa1c208376cf9",
+  "batches": [
+    {
+      "request_sha256": "91903549818786aebafd4fbc98bacc6acb19cc030ee58d9bc5fe8b46dae7ab7c",
+      "response_sha256": "a0b0375a93b3cf8089dd9eac804461ab3dafa24d3a753df95fab58fba2089733"
+    },
+    {
+      "request_sha256": "d18a5b145f7a6b9df08431353d8a1b7126ab5cabaa5e28dd3077743f9a4ddd34",
+      "response_sha256": "5ee502a5b1b5d3acb4015a88188c4af86c8f1a76271522ee8489f031681b236b"
+    }
+  ],
+  "modes": [
+    "rules",
+    "host",
+    "hybrid"
+  ],
+  "files": {
+    "research_semantic.py": "a407fccb7382396e81ab22a915f481871c9406f954c4e612be7953acbb65a56a",
+    "score_semantic_review.py": "7885fadd70449ab9aeec2387505460529aa83d8e2d0cb27c043129eff32f55c4",
+    "score_sections.py": "4cf457e081d9c95f51681652b63446fa1a1215f38954a75436377e45a33d51f8"
+  }
+}

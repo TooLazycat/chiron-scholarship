@@ -1,0 +1,478 @@
+{
+  "schema": "chiron.postfreeze-web-review/1",
+  "inputs_sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+  "view_saved_at": "2026-12-06T15:18:13+09:00",
+  "time_zone": "Asia/Seoul",
+  "retrieval": "indexed_web_view",
+  "source_observation_time": null,
+  "historical_revision_verified": false,
+  "frozen_packet_modified": false,
+  "summary": {
+    "pages": {
+      "unresolved": 5,
+      "original_url_html": 11,
+      "same_board_id_other_host": 3,
+      "parent_html": 1
+    },
+    "known_missing_items": 20,
+    "known_missing_distinct_urls": 16,
+    "missing_listings": 6,
+    "pdf_views": 7,
+    "pdf_from_known_url": 3,
+    "pdf_from_unrecorded_listing": 4,
+    "original_bytes_verified": 0,
+    "scored_new_material": 0
+  },
+  "review": [
+    {
+      "id": "tune-csu-campus-2027-1",
+      "input_url": "https://www.csu.ac.kr/main/plaza/notice-college-scholarship.do?mode=view&articleNo=57667",
+      "input_body_sha256": "83872386da29ec1d175fb5c3e035f02854d01a3eb608bd6dd77aeff28a4a110f",
+      "status": "unresolved",
+      "listing_unrecorded": true,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-dongjin-chem-2026",
+      "input_url": "https://graduate.korea.ac.kr/community/notice_view.html?no=1470&page=2",
+      "input_body_sha256": "36e9bf8fbc14439941c7f861aec880bbc52900e1bc97d317b537ded3a1526f4a",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://graduate.korea.ac.kr/community/notice_view.html?no=1470&page=2",
+        "view_sha256": "65bdb406cae70edcb76843f827729a19a9d4dfb7804d9acb97492cbbeaa0343f",
+        "lines_received": 308,
+        "lines_reported": 308,
+        "format": "text/html",
+        "displayed_date": "2026-10-16",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-ganghwa-tuition-2026-2",
+      "input_url": "https://inu.ac.kr/bbs/inu/249/432420/artclView.do?layout=unknown",
+      "input_body_sha256": "630242c826ffad472835641d121287836758db7929156f2adef1ddc678680476",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 1,
+      "distinct_missing_urls": 1,
+      "rendered_page": {
+        "url": "https://inu.ac.kr/bbs/inu/249/432420/artclView.do?layout=unknown ; rewritten summary of https://inu.ac.kr/inu/1519/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaW51JTJGMjQ5JTJGNDMyNDIwJTJGYXJ0Y2xWaWV3LmRvJTNG",
+        "view_sha256": "d11ac3b3f6d80f4843e05b117e3a8aaf8c39eebff8f5f5ae310a9e5511179ad8",
+        "lines_received": 513,
+        "lines_reported": 513,
+        "format": "text/html",
+        "displayed_date": "2026-10-28",
+        "revision_date": "2026-11-03"
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": [
+        "https://inu.ac.kr/bbs/inu/249/396427/download.do"
+      ]
+    },
+    {
+      "id": "tune-hallym-campus-2027-1",
+      "input_url": "https://bk21four.hallym.ac.kr/bbs/hallym/156/393457/artclView.do",
+      "input_body_sha256": "20438f01ab7a4ed289c45c33b399c213d82cd1361d4a822e9caa891c63a13f3f",
+      "status": "same_board_id_other_host",
+      "listing_unrecorded": true,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://www.hallym.ac.kr/bbs/hallym/156/393457/artclView.do",
+        "view_sha256": "7e2703a1058e55236c01b0a3af25721d22e3e71090f936a364f3370b9b8ed1cc",
+        "lines_received": 112,
+        "lines_reported": 112,
+        "format": "text/html",
+        "displayed_date": "2026-12-03",
+        "revision_date": null
+      },
+      "pdf_views": [
+        {
+          "url": "https://www.hallym.ac.kr/bbs/hallym/156/237134/download.do",
+          "view_sha256": "3b81d0b70f3bfa6c0154d69ccaa9dd9b67811e572976161e0a5e5b9f13300c7c",
+          "lines_received": 90,
+          "lines_reported": 90,
+          "format": "application/pdf",
+          "role": "announcement",
+          "pages": 2,
+          "listed_in_packet": false
+        },
+        {
+          "url": "https://www.hallym.ac.kr/bbs/hallym/156/237135/download.do",
+          "view_sha256": "1010ba3df7a86f797a022bedb10977ea6de81ba72580f88bbeae0d371ef81c17",
+          "lines_received": 6,
+          "lines_reported": 6,
+          "format": "application/pdf",
+          "role": "application_guide_numeric_text_only",
+          "pages": 9,
+          "listed_in_packet": false
+        }
+      ],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-hallym-rotary-2026",
+      "input_url": "https://www.hallym.ac.kr/bbs/hallym/156/391949/artclView.do",
+      "input_body_sha256": "7ab9eeffe85f8d2c9812fe72e670d2a33a516a6671a86c2aeac905f3aa3bc9cc",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 1,
+      "distinct_missing_urls": 1,
+      "rendered_page": {
+        "url": "https://www.hallym.ac.kr/bbs/hallym/156/391949/artclView.do",
+        "view_sha256": "1ef36cd9876e46cb3ead9bb3e8794b6edc8d98c5d004ed7fc862c1dde0d2c226",
+        "lines_received": 116,
+        "lines_reported": 116,
+        "format": "text/html",
+        "displayed_date": "2026-11-03",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": [
+        "https://www.hallym.ac.kr/bbs/hallym/156/235952/download.do"
+      ]
+    },
+    {
+      "id": "tune-hallym-work-2026-2",
+      "input_url": "https://bk21four.hallym.ac.kr/bbs/hallym/156/388084/artclView.do",
+      "input_body_sha256": "a3ae6033495d52c4482311f18eac7362b70efb86d3097f62a73f21ff6f7d2508",
+      "status": "same_board_id_other_host",
+      "listing_unrecorded": false,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://www.hallym.ac.kr/bbs/hallym/156/388084/artclView.do",
+        "view_sha256": "f16c197c3a673d1a15c53861dfc321ec2eb28a1a37ada7ff8e99d630d86e5d8b",
+        "lines_received": 88,
+        "lines_reported": 88,
+        "format": "text/html",
+        "displayed_date": "2026-07-21",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-hanshin-grad-2027-1",
+      "input_url": "https://www.hs.ac.kr/bbs/grad_gyeonggi/2537/338422/artclView.do?layout=unknown",
+      "input_body_sha256": "e982758d6c5fe52154f9a93b2fdb5ca7653e7a3f0d805a167be2bd410e4d8c1e",
+      "status": "original_url_html",
+      "listing_unrecorded": true,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://www.hs.ac.kr/bbs/grad_gyeonggi/2537/338422/artclView.do?layout=unknown ; rewritten summary of https://www.hs.ac.kr/grad_gyeonggi/13001/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZ3JhZF9neWVvbmdnaSUyRjI1MzclMkYzMzg0MjIlMkZhcnRjbFZpZXcuZG8lM0Y%3D",
+        "view_sha256": "083dbc6d91a58d30e7f6ad174e215044d3fe9e9d525400828d0073863a2f42b4",
+        "lines_received": 308,
+        "lines_reported": 308,
+        "format": "text/html",
+        "displayed_date": "2026-11-05",
+        "revision_date": null
+      },
+      "pdf_views": [
+        {
+          "url": "https://www.hs.ac.kr/bbs/grad_gyeonggi/2537/69293/download.do",
+          "view_sha256": "f23e2c803ad15f0570b3693f6e9ef948b6475f60cc7ed226551250601b1cd68c",
+          "lines_received": 7,
+          "lines_reported": 7,
+          "format": "application/pdf",
+          "role": "print_instructions",
+          "pages": 1,
+          "listed_in_packet": false
+        },
+        {
+          "url": "https://www.hs.ac.kr/bbs/grad_gyeonggi/2537/69294/download.do",
+          "view_sha256": "af2159236f0203a4133ff827c588ce428ac9d1d3342099d95b18136d2d9bf3e9",
+          "lines_received": 45,
+          "lines_reported": 45,
+          "format": "application/pdf",
+          "role": "welfare_track_guidance",
+          "pages": 1,
+          "listed_in_packet": false
+        }
+      ],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-hwaseong-kkumdream-2026",
+      "input_url": "https://global.hknu.ac.kr/bbs/hkdesignarch/292/95480/artclView.do",
+      "input_body_sha256": "ecaa8873a81e97d316f042359d9639b49ba14a0026d39258eff1d238867ae503",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 2,
+      "distinct_missing_urls": 2,
+      "rendered_page": {
+        "url": "https://global.hknu.ac.kr/bbs/hkdesignarch/292/95480/artclView.do",
+        "view_sha256": "c4f5b049f1420f14144fb4a1629e53d07d6a1515b7904b1bd49b664d4c8e1f87",
+        "lines_received": 43,
+        "lines_reported": 43,
+        "format": "text/html",
+        "displayed_date": "2026-05-07",
+        "revision_date": "2026-05-07"
+      },
+      "pdf_views": [
+        {
+          "url": "https://global.hknu.ac.kr/bbs/hkdesignarch/292/111129/download.do",
+          "view_sha256": "b4b686710df79a75a0d06903bdc3df875b5f87484e6c8870eac9940fc2aa4dcf",
+          "lines_received": 153,
+          "lines_reported": 153,
+          "format": "application/pdf",
+          "role": "announcement",
+          "pages": 6,
+          "listed_in_packet": true
+        }
+      ],
+      "distinct_missing_urls_not_read": [
+        "https://global.hknu.ac.kr/bbs/hkdesignarch/292/111128/download.do"
+      ]
+    },
+    {
+      "id": "tune-inha-ilju-2026",
+      "input_url": "https://www.inha.ac.kr/bbs/kr/8/43455/artclView.do",
+      "input_body_sha256": "381e7465836e3f0e38f5017fc36a3151aa656a608e1f26f467e8316307e4251f",
+      "status": "unresolved",
+      "listing_unrecorded": false,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-inje-lowincome-2026-2",
+      "input_url": "https://inje.go.kr/egf/bp/board/article/download?fileSeq=129745",
+      "input_body_sha256": "823b5f1a53e4badec00c08f94eb8bf680c65e0828869a60adec081fadff3d688",
+      "status": "unresolved",
+      "listing_unrecorded": true,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-konkuk-daelimsuam-2026",
+      "input_url": "https://www.konkuk.ac.kr/caku/9854/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGY2FrdSUyRjc0OCUyRjEyMDgwMDklMkZhcnRjbFZpZXcuZG8lM0Y%3D",
+      "input_body_sha256": "98d948bb027c01b8725af84e8818ad22a47fe0df7360aff5d6feb1e2a9f2c0fb",
+      "status": "unresolved",
+      "listing_unrecorded": false,
+      "known_missing_items": 2,
+      "distinct_missing_urls": 2,
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": [
+        "https://www.konkuk.ac.kr/bbs/caku/748/1226948/download.do",
+        "https://www.konkuk.ac.kr/bbs/caku/748/1226949/download.do"
+      ]
+    },
+    {
+      "id": "tune-korea-kubs-ta-2026-1",
+      "input_url": "https://biz.korea.ac.kr/news/notice_view.html?no=7077",
+      "input_body_sha256": "d124daefb5dd8063187debffd8793456616daa8ecf7a777320df229c6214d63e",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 3,
+      "distinct_missing_urls": 3,
+      "rendered_page": {
+        "url": "https://biz.korea.ac.kr/news/notice_view.html?no=7077",
+        "view_sha256": "f1b9e175428657340b9a97176f986833b63293b1747a29c2c4388c0b4a807550",
+        "lines_received": 499,
+        "lines_reported": 499,
+        "format": "text/html",
+        "displayed_date": "2025-12-30",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": [
+        "https://biz.korea.ac.kr/ft_board/download.html?fno=18390",
+        "https://biz.korea.ac.kr/ft_board/download.html?fno=18391",
+        "https://biz.korea.ac.kr/ft_board/download.html?fno=18392"
+      ]
+    },
+    {
+      "id": "tune-paju-happy-2026-2",
+      "input_url": "https://www.happypaju.or.kr/html/scholarship03.html?bmode=read&bid=$rs[bid]&id_no=527",
+      "input_body_sha256": "7b4fcbab7efd511b652c9ad838e43228beda6d6d3ec9f8c52e6db22da606bd10",
+      "status": "unresolved",
+      "listing_unrecorded": true,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-pknu-special-2026-2",
+      "input_url": "https://icms.pknu.ac.kr/dias/3996?action=view&no=9994258",
+      "input_body_sha256": "7c605c0e3265bdd9799187063305c39abdcd2caf3ed034e1f6ecb7899cd334ee",
+      "status": "original_url_html",
+      "listing_unrecorded": true,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://icms.pknu.ac.kr/dias/3996?action=view&no=9994258",
+        "view_sha256": "19cb6d69e1223f1cba99b39f963f667fcac40909ef5f79ce9a1186ee84cac928",
+        "lines_received": 232,
+        "lines_reported": 232,
+        "format": "text/html",
+        "displayed_date": "2026-09-10",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-ponychung-housing-2026",
+      "input_url": "https://ponychung.org/kor/community/notice-view.do?IDX=181",
+      "input_body_sha256": "1dcc519240c4f9f2625a59d9774edb560df166dc7083a85892209159115a2e58",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 3,
+      "distinct_missing_urls": 3,
+      "rendered_page": {
+        "url": "https://ponychung.org/kor/community/notice-view.do?IDX=181",
+        "view_sha256": "471b12fbd4ae975dd0eabef708b51ad6d046199f385e530b10240e31eba1a6f8",
+        "lines_received": 77,
+        "lines_reported": 77,
+        "format": "text/html",
+        "displayed_date": "2025-12-02",
+        "revision_date": null
+      },
+      "pdf_views": [
+        {
+          "url": "https://ponychung.org/upload/b4331d8895fb4a2d870d647a8af811fb.pdf",
+          "view_sha256": "adc156a2678e4c3bfa97316ed39550c44ddaba1c482e45e1f8c3aae02a9f5f4c",
+          "lines_received": 50,
+          "lines_reported": 50,
+          "format": "application/pdf",
+          "role": "announcement",
+          "pages": 1,
+          "listed_in_packet": true
+        },
+        {
+          "url": "https://ponychung.org/upload/4dd358a6645b4b558a7f1f50e11b253b.pdf",
+          "view_sha256": "62f969206bbd1f0a77fc826504b245bca16d03d379502e289342a6b3c122946c",
+          "lines_received": 38,
+          "lines_reported": 38,
+          "format": "application/pdf",
+          "role": "consent_form",
+          "pages": 1,
+          "listed_in_packet": true
+        }
+      ],
+      "distinct_missing_urls_not_read": [
+        "https://ponychung.org/upload/dc37a4f9712f419aa4ce815d606d0173.xls"
+      ]
+    },
+    {
+      "id": "tune-seoulfuture-chungchun-2026",
+      "input_url": "https://www.seoulfuture.or.kr/home/kor/M821806781/scholarship/business/view.do?idx=cb00d1a0008a85e71a41b8741facbffedd6f536674676f4d81e2d383fd14c32a",
+      "input_body_sha256": "8cf982c1f29142194cf0b6bcd62ba862dc4fdcee95ba47b98f50a41ce088b443",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://www.seoulfuture.or.kr/home/kor/M821806781/scholarship/business/view.do?idx=cb00d1a0008a85e71a41b8741facbffedd6f536674676f4d81e2d383fd14c32a",
+        "view_sha256": "900c09f4a5e95e864f53bf008aaf5c5fcd0af6b635bfc5ce476ad23ff8c3535f",
+        "lines_received": 274,
+        "lines_reported": 274,
+        "format": "text/html",
+        "displayed_date": "2026-03-24",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-snu-sungryun-2026-2",
+      "input_url": "https://sees.snu.ac.kr/community/notice?md=v&bbsidx=19030",
+      "input_body_sha256": "c6f36a6fa996afde39763422a8a60f36b1e516bd37c8578d79b85049994a2b7c",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 3,
+      "distinct_missing_urls": 3,
+      "rendered_page": {
+        "url": "https://sees.snu.ac.kr/community/notice?bbsidx=19030&md=v",
+        "view_sha256": "e8792a7e1f5bdd9dc76f4fc27a5d9048554f5199915cc0dbc42c9f60d28158c8",
+        "lines_received": 176,
+        "lines_reported": 176,
+        "format": "text/html",
+        "displayed_date": "2026-07-09",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": [
+        "https://sees.snu.ac.kr/community/notice?md=down&bbsidx=19030&fileidx=21105",
+        "https://sees.snu.ac.kr/community/notice?md=down&bbsidx=19030&fileidx=21106",
+        "https://sees.snu.ac.kr/community/notice?md=down&bbsidx=19030&fileidx=21107"
+      ]
+    },
+    {
+      "id": "tune-tu-gradschol-2025-2",
+      "input_url": "https://wigs.tu.ac.kr/gs/sub04_01.do?mode=view&articleNo=135163&title=2025%ED%95%99%EB%85%84%EB%8F%84+2%ED%95%99%EA%B8%B0+%EB%8C%80%ED%95%99%EC%9B%90+%EC%9E%AC%ED%95%99%EC%83%9D+%EC%9E%A5%ED%95%99%EC%8B%A0%EC%B2%AD+%EC%95%88%EB%82%B4",
+      "input_body_sha256": "781a697b2fea8da5cbad3a596fe02a9e6b2891aa88253aa98e859940f4640572",
+      "status": "same_board_id_other_host",
+      "listing_unrecorded": false,
+      "known_missing_items": 5,
+      "distinct_missing_urls": 1,
+      "rendered_page": {
+        "url": "https://kli.tu.ac.kr/gs/sub04_01.do?articleNo=135163&mode=view&title=2025%ED%95%99%EB%85%84%EB%8F%84+2%ED%95%99%EA%B8%B0+%EB%8C%80%ED%95%99%EC%9B%90+%EC%9E%AC%ED%95%99%EC%83%9D+%EC%9E%A5%ED%95%99%EC%8B%A0%EC%B2%AD+%EC%95%88%EB%82%B4",
+        "view_sha256": "a3e74e3acb9c5d8615123f9215b2a63701010dca7cfdfc45812a50eefaf2fb07",
+        "lines_received": 336,
+        "lines_reported": 340,
+        "format": "text/html",
+        "displayed_date": "2025-07-28",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": [
+        "https://wigs.tu.ac.kr/gs/sub04_01.do?mode=download"
+      ]
+    },
+    {
+      "id": "tune-uljin-univ-2026",
+      "input_url": "https://www.uljin.go.kr/board/download.uljin?boardId=BBS_0000053&menuCd=DOM_000000103002011000&paging=ok&startPage=1&dataSid=718381&command=update&fileSid=76248",
+      "input_body_sha256": "c02552fe53bf5c4d8990158db699dc35864c0b6673934292929421ed8e4f547b",
+      "status": "parent_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://www.uljin.go.kr/board/view.uljin?boardId=BBS_0000053&contentsSid=1&dataSid=718381&menuCd=DOM_000000103002011000&paging=ok&startPage=1",
+        "view_sha256": "03f0f944f38fa73ec0aa504eec8ef9a5e6c0b2c7c44ab059f68f7713ffb3a8f9",
+        "lines_received": 700,
+        "lines_reported": 700,
+        "format": "text/html",
+        "displayed_date": "2026-07-08",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    },
+    {
+      "id": "tune-yonsei-bkeng-2026-2",
+      "input_url": "https://www.ysbkeng21.org/notice-1/2026-2%ED%95%99%EA%B8%B0-bk%EC%9E%A5%ED%95%99%EC%83%9D-%EB%B0%8F-non-bk-%ED%95%99%EA%B3%BC%EC%9D%BC%EB%B0%98%EC%A1%B0%EA%B5%90-%EC%84%A0%EB%B0%9C-%EC%95%88%EB%82%B4-%2F-%5Beng-dept.%5D-application-for-2026-2-bk-project-scholarship-and-non-bk-department-ta-scholarship",
+      "input_body_sha256": "cf516b61af0cc576d2dd5fb90b903eaf9e1f45e6be8ef3a74e48c38fc49260e3",
+      "status": "original_url_html",
+      "listing_unrecorded": false,
+      "known_missing_items": 0,
+      "distinct_missing_urls": 0,
+      "rendered_page": {
+        "url": "https://www.ysbkeng21.org/notice-1/2026-2%ED%95%99%EA%B8%B0-bk%EC%9E%A5%ED%95%99%EC%83%9D-%EB%B0%8F-non-bk-%ED%95%99%EA%B3%BC%EC%9D%BC%EB%B0%98%EC%A1%B0%EA%B5%90-%EC%84%A0%EB%B0%9C-%EC%95%88%EB%82%B4-%2F-%5Beng-dept.%5D-application-for-2026-2-bk-project-scholarship-and-non-bk-department-ta-scholarship",
+        "view_sha256": "06c3c05a8d47c3234cf8db5b9af07881969d8e209a41f36ff4d4a752c251fb60",
+        "lines_received": 402,
+        "lines_reported": 402,
+        "format": "text/html",
+        "displayed_date": "2026-07-21",
+        "revision_date": null
+      },
+      "pdf_views": [],
+      "distinct_missing_urls_not_read": []
+    }
+  ]
+}

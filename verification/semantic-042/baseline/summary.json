@@ -1,0 +1,83 @@
+{
+  "schema": "chiron.tuning-semantic-baseline-result/1",
+  "score_completed_at_kst": "2026-12-06T15:16:28+09:00",
+  "freeze_sha256": "ffd90cdf6cb1c41918020181280781632d07a9d65e0515e07aaff40845dab482",
+  "off_scores_sha256": "f72a23b9b8af4e8100c1aa67ce578b8718d71490ed0a2793630505b46cce2670",
+  "section_score_sha256": "8ccec3b16261676fc4a472b27883e43c936768010934bd672c4046da6ac2f4dd",
+  "reference_commit": "cd41fb656b36c6058b94fc99c13a959a6ca04ac9",
+  "same_scored_metrics": true,
+  "same_section_scores": true,
+  "same_section_metrics": true,
+  "integrated_review_available": 19,
+  "registered_notices": 20,
+  "pairs": 260,
+  "failed_notices": 0,
+  "model_calls": 0,
+  "section_metrics": {
+    "anchor": {
+      "n": 17,
+      "d": 20,
+      "rate": 0.85
+    },
+    "found": {
+      "n": 19,
+      "d": 20,
+      "rate": 0.95
+    },
+    "anchor_ready": {
+      "n": 17,
+      "d": 20,
+      "rate": 0.85
+    },
+    "review": {
+      "n": 19,
+      "d": 20,
+      "rate": 0.95
+    },
+    "blocked_list": {
+      "n": 0,
+      "d": 20,
+      "rate": 0.0
+    },
+    "anchor_wilson95": [
+      0.6396,
+      0.9476
+    ],
+    "selected_notices": 19,
+    "notice_precision": {
+      "n": 19,
+      "d": 19,
+      "rate": 1.0
+    },
+    "body_line_precision": {
+      "n": 131,
+      "d": 142,
+      "rate": 0.9225
+    },
+    "macro_line_precision": 0.8967,
+    "extra_lines": 11,
+    "notices_with_extra": 7,
+    "context_lines": {
+      "n": 80,
+      "d": 131,
+      "rate": 0.6107
+    },
+    "anchor_with_context": {
+      "n": 8,
+      "d": 20,
+      "rate": 0.4
+    },
+    "list_anchor_with_context": {
+      "n": 5,
+      "d": 10,
+      "rate": 0.5
+    },
+    "missing_attachment_warnings": {
+      "n": 14,
+      "d": 14,
+      "rate": 1.0
+    },
+    "invalid_citations": 0,
+    "recovered_citations": 0
+  }
+}

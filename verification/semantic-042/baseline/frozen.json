@@ -1,0 +1,8 @@
+{
+  "registration_sha256": "5c216c3647ed66ce4da75081fab599f48ff0d8aa33b91fd4096b338c67c88033",
+  "predictions_sha256": "1c27960b9dd5807eb6c52cf047a6dbe7398da0092e21aaa4d35cafc4008e2b4a",
+  "sections_sha256": "3db3111368917c532cac1a16553a1e3ba31ea09b26113f85c4d445afd91f08d8",
+  "off_elapsed_seconds": 0.365,
+  "sections_elapsed_seconds": 0.3359,
+  "frozen_at_kst": "2026-12-06T15:16:18+09:00"
+}
