@@ -1,0 +1,93 @@
+{
+  "schema": "chiron.tuning-review-comparison/1",
+  "registration_sha256": "259d273c747c3f55633caf5e00b88e918997365d7cf8864afb13b81732782d8b",
+  "freeze_sha256": "284c8798d70e039076cb8ecd2b076c761e5e52a1f8080b25fc709390a260121b",
+  "policies": {
+    "off": {
+      "matches": 260,
+      "pairs": 260,
+      "same_proof_assignment": 20,
+      "same_all_preexisting_record_fields": 20,
+      "same_scored_metrics": true,
+      "candidate_score_sha256": "966e655a1f2bee39cf25503468994871b38a3eae0a9f6dfde1ef329db591fa48",
+      "baseline_prediction_sha256": "26dd79a4254c69ab5adf097c6283aa528a47ae42b99fea987725c37d2e767dce",
+      "candidate_prediction_sha256": "aee4bb5a84b5240738a0bd3cd74efeaa6a67df347576ce337364da43d0783a19",
+      "baseline_prediction_seconds": 0.653,
+      "candidate_prediction_seconds": 1.68,
+      "review_available": 19,
+      "notices": 20,
+      "review_unavailable": 1,
+      "available_and_blockers": 19,
+      "available_segments": 283,
+      "available_distinct_tasks": 19,
+      "available_with_blockers": {
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED": 14,
+        "EMPTY_LIST_ITEM": 2,
+        "FOOTNOTE_SCOPE_UNRESOLVED": 15,
+        "LIST_MARKER_SCOPE_UNCLEAR": 11,
+        "LIST_SEQUENCE_UNCONFIRMED": 12,
+        "LIST_STRUCTURE_UNRESOLVED": 13,
+        "MISSING_ATTACHMENT": 14,
+        "REVISION_SCOPE_UNCONFIRMED": 5,
+        "SEGMENT_LIMIT": 1,
+        "SEGMENT_OMITTED": 2,
+        "TABLE_SCOPE_UNRESOLVED": 6
+      },
+      "unavailable_with_blockers": {
+        "INVALID_EVIDENCE": 1
+      },
+      "structure_review": {
+        "NEEDS_VERIFICATION": 20
+      },
+      "structure_blockers": {
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED": 19,
+        "INVALID_EVIDENCE": 1
+      },
+      "scored_missing": 0
+    },
+    "scoped_necessity": {
+      "matches": 260,
+      "pairs": 260,
+      "same_proof_assignment": 20,
+      "same_all_preexisting_record_fields": 20,
+      "same_scored_metrics": true,
+      "candidate_score_sha256": "3176c0810003c592babaa38d0c86aa39d32d5e399e15418c9f532236e13aaf32",
+      "baseline_prediction_sha256": "73f3483b362b1309328514ed6f57c4ae5625b2389848746f31be952ab052a70c",
+      "candidate_prediction_sha256": "d773a47e199428d3aa04c4e3ae42fffb15f75bf4b0270aa46080e98a340b36db",
+      "baseline_prediction_seconds": 0.364,
+      "candidate_prediction_seconds": 1.044,
+      "review_available": 19,
+      "notices": 20,
+      "review_unavailable": 1,
+      "available_and_blockers": 19,
+      "available_segments": 283,
+      "available_distinct_tasks": 19,
+      "available_with_blockers": {
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED": 14,
+        "EMPTY_LIST_ITEM": 2,
+        "FOOTNOTE_SCOPE_UNRESOLVED": 15,
+        "LIST_MARKER_SCOPE_UNCLEAR": 11,
+        "LIST_SEQUENCE_UNCONFIRMED": 12,
+        "LIST_STRUCTURE_UNRESOLVED": 13,
+        "MISSING_ATTACHMENT": 14,
+        "REVISION_SCOPE_UNCONFIRMED": 5,
+        "SEGMENT_LIMIT": 1,
+        "SEGMENT_OMITTED": 2,
+        "TABLE_SCOPE_UNRESOLVED": 6
+      },
+      "unavailable_with_blockers": {
+        "INVALID_EVIDENCE": 1
+      },
+      "structure_review": {
+        "NEEDS_VERIFICATION": 20
+      },
+      "structure_blockers": {
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED": 19,
+        "INVALID_EVIDENCE": 1
+      },
+      "scored_missing": 0
+    }
+  },
+  "shared_review_by_notice": 20,
+  "scored_at_kst": "2026-12-06T14:27:00+09:00"
+}

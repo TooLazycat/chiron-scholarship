@@ -1,0 +1,385 @@
+{
+  "expectation_sha256": {
+    "cases.json": "82fb62d34ea124c04b25b38b0bf5bb4bd6a5bd1e071d5d733a1bac6203f9687a",
+    "scope-cases.json": "421cdc9f46d13a11e2c6e1853775b48e270b1c44d96b2fa3455f5bb98ed999fc"
+  },
+  "cases": [
+    {
+      "id": "other-institution",
+      "official_content_sha256": "9b3044a6896cd86913640da5b3575420ad79ae01a60d1ddf942ece197a73b377",
+      "source_revision": "c38e0b32547f712fb0365750c148bb0f6df05627b93e7ba39bbaebf53bb2666d",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "other-applicant-group",
+      "official_content_sha256": "8c662913c1839272b1997261e0059a36c056638ef053f391a53f48d8ca8eb2a2",
+      "source_revision": "7fd4ac4840f15d741cfcd304a6cb6bb039db0eb8ebd1664db9bbfe4aaa85824a",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "different-measurement",
+      "official_content_sha256": "3570b691ef5fcf7f091b8fb3d4305013b94f9f4f9bd230720d430706b37b9f86",
+      "source_revision": "13e18cde966e4391cab6605283954a9b276c9af7be701bd0fcf1c89257b22b52",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "exemption-in-sibling",
+      "official_content_sha256": "b5a1c20244e7f117898d0d747980ff08e30d1ced39b66dccab8e848b319cdb58",
+      "source_revision": "f6a9f1c06dfca1cf27ead69b108c8b0cf96b2d8c597b02c351e9c6ceaf83e47e",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "revision-adds-path",
+      "official_content_sha256": "00a63316685f65445db376109b28913b5f655b2961fb56a361246ff9d1ee1f97",
+      "source_revision": "3ab5ab37f45307cbd29f18c2ffae1be2fa723ee11eee6baad5e6eec35dc0a41b",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "unavailable-at-evaluation",
+      "official_content_sha256": "c6852d47d2fa47fffcb38e084195ff3961b7ae57bb9ea3eac2ea3b3c57ce95de",
+      "source_revision": "ab88b0e5cfbb6399dec8785b6ec2594d546aa7425d21395e6fa99420cfc20cc1",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "withdrawn",
+      "official_content_sha256": "c6852d47d2fa47fffcb38e084195ff3961b7ae57bb9ea3eac2ea3b3c57ce95de",
+      "source_revision": "4155a4fb42574168b378846ac708f80964c3745c3e3f6666da6156c26c9c1891",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "known-required-and-unrelated-document",
+      "official_content_sha256": "27254bd791093a798a4fbd71a59143fff4b6bc328f9958f92b8b1d0759d8b639",
+      "source_revision": "264a8cd75f23fee6d4f79745935706b998ce06d7a5c74eb891917034f7035474",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": false
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": false
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": false
+        }
+      },
+      "expectation": "reject_with_proof"
+    },
+    {
+      "id": "unresolved-sibling-no-reversal",
+      "official_content_sha256": "dcd4b61b90dc5a5251bc1d5c3e4790ecca7e72ceda47c016eec328381bf3b1e2",
+      "source_revision": "f9457f14e459e2b8824fb38862d0bddcfc547497eea4312ed3bed009ae0a9273",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": false
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": false
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": false
+        }
+      },
+      "expectation": "reject_with_proof"
+    },
+    {
+      "id": "group-qualified-mandatory",
+      "official_content_sha256": "2a2011d7f8c91b22be6875d462502ed4b4e8fe54026a658e9ac9c9606763b395",
+      "source_revision": "108a1d30e86e5acf3249e0b4475bdc9bf048865634283d472dd33c0bcc99c0e2",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "reversal-in-administrative-section",
+      "official_content_sha256": "2061994cb26e8a5ca0c1c3afc8398ee24482dc29e317a8ee5b204827df7fd15e",
+      "source_revision": "3b9533aec338233551c15e2cfd3bf18ee10cadc9174582774d75a5be9f2b4a5b",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "scope-revision",
+      "official_content_sha256": "ada2d83072b3c487ce9bbbc2a9c6814a401c476891054d1eab6b7a8f23088512",
+      "source_revision": "259c8ba1c09af3273b9af0618c35316a4d0f1453fdbc6775c47ccb4110f10987",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    },
+    {
+      "id": "unrelated-unknown-cannot-be-failed-witness",
+      "official_content_sha256": "dcd4b61b90dc5a5251bc1d5c3e4790ecca7e72ceda47c016eec328381bf3b1e2",
+      "source_revision": "6f6b8a85f7a30c99ef2a567bfd3b75da26a832dd21d5755232fc3ea8e962f00f",
+      "policies": {
+        "off": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "publisher_proof": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        },
+        "scoped_necessity": {
+          "decision": "NEEDS_VERIFICATION",
+          "readiness": "NEEDS_VERIFICATION",
+          "proof_schema": null,
+          "proof_policy": null,
+          "matches_control": true
+        }
+      },
+      "expectation": "must_not_reject"
+    }
+  ]
+}

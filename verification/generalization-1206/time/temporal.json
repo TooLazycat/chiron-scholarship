@@ -1,0 +1,116 @@
+{
+  "base_commit": "00b2822cbf606b69bf26512d8897e0136d76e9c3",
+  "base_tree": "0a1d00340c044a898eeaa12ea3ac99cf67f90694",
+  "python": "3.14.7",
+  "dataset": "synthetic",
+  "input_sha256": {
+    "verification/scoped-eligibility/controls/cases.json": "82fb62d34ea124c04b25b38b0bf5bb4bd6a5bd1e071d5d733a1bac6203f9687a",
+    "verification/scoped-eligibility/controls/scope-cases.json": "421cdc9f46d13a11e2c6e1853775b48e270b1c44d96b2fa3455f5bb98ed999fc",
+    "verification/scoped-eligibility/controls/run_controls.py": "5ea688a214cb11b3ba94c767ca4c5e7821486646009bf97c15ccb9511e08264d"
+  },
+  "changed_files_sha256": {
+    "src/chiron/career_memory.py": "fcd621dd3e33d3944bb08dfe4fb92b16f85a9257b945587a9ee3e89a84a65fc4",
+    "src/chiron/matching.py": "b944f1b018e7ba650aae7d24a7ced13232652dee832752cfd93850dd131ecc6c",
+    "src/chiron/qualification_service.py": "98848c0dcd4c611eadf370843a1b068b97c985889c20c51e0bddb8d413324cd0",
+    "src/chiron/qualifications.py": "1788956e20c3c59377ce12e06ea608604585ed43b7b49debe0d4caaaa41810da",
+    "src/chiron/readiness.py": "27f9262af2b4dbfd8b8437d67d1830d831b60bde6f5dc2932a0f62133e20a112",
+    "src/chiron/readiness_recommendations.py": "d6c5d972735a6d429999f6ce940465ddbd1d184a192823f2e74e641213160067",
+    "src/chiron/scholarship.py": "3264d7c5951ca7d1242b452a757dab49b2b7cddb48b8ce25a5b1867d9244d554",
+    "src/chiron/service.py": "145afb69936deb7e048ffcaeaf87f79fd799e08209c95aa2441512599a9b48a1",
+    "tests/test_qualification_records.py": "7f20a24008596366acd13b800bb61079bd72b1321db22f8ef5349862af7e4286",
+    "tests/test_qualification_snapshot.py": "12cc2872b116184256e9ea5a8b0047afdb80288042f1b66fb08f3f4cddc08198"
+  },
+  "observed_at": "2026-11-28T06:00:00+00:00",
+  "evaluated_at": "2026-11-28T07:00:00+00:00",
+  "counterexample_recorded_at": "2026-11-28T09:00:00+00:00",
+  "case": "unavailable-at-evaluation",
+  "before": {
+    "result_sha256": "0c597df43d78cc7e4f1b183beb9340168381997b32e486c584a3533bab6d98dd",
+    "metrics": {
+      "off": {
+        "must_not_reject": {
+          "n": 11,
+          "rejections": 1,
+          "proofs_by_scoped_necessity": 0
+        },
+        "reject_with_proof": {
+          "n": 2,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        }
+      },
+      "publisher_proof": {
+        "must_not_reject": {
+          "n": 11,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        },
+        "reject_with_proof": {
+          "n": 2,
+          "rejections": 1,
+          "proofs_by_scoped_necessity": 0
+        }
+      },
+      "scoped_necessity": {
+        "must_not_reject": {
+          "n": 11,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        },
+        "reject_with_proof": {
+          "n": 2,
+          "rejections": 1,
+          "proofs_by_scoped_necessity": 0
+        }
+      }
+    }
+  },
+  "after": {
+    "result_sha256": "b162ec5f00b68e2990f60d84a05af14533da63cdefca56d9239426f2dbc0b417",
+    "metrics": {
+      "off": {
+        "must_not_reject": {
+          "n": 11,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        },
+        "reject_with_proof": {
+          "n": 2,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        }
+      },
+      "publisher_proof": {
+        "must_not_reject": {
+          "n": 11,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        },
+        "reject_with_proof": {
+          "n": 2,
+          "rejections": 1,
+          "proofs_by_scoped_necessity": 0
+        }
+      },
+      "scoped_necessity": {
+        "must_not_reject": {
+          "n": 11,
+          "rejections": 0,
+          "proofs_by_scoped_necessity": 0
+        },
+        "reject_with_proof": {
+          "n": 2,
+          "rejections": 1,
+          "proofs_by_scoped_necessity": 0
+        }
+      }
+    }
+  },
+  "initial_test_failure": "tests.test_qualification_records.ScopedFundingHistory.test_receipt_holds_the_projected_total_and_selected_only_is_not_a_receipt",
+  "targeted_tests": {
+    "passed": 63,
+    "failed": 0
+  },
+  "model_calls": 0,
+  "independent_scoring": false
+}

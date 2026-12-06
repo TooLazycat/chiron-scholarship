@@ -1,0 +1,810 @@
+{
+  "schema": "chiron.tuning-section-predictions/1",
+  "inputs_sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+  "mode": "candidate",
+  "alignment": "contiguous",
+  "commit": "d06d859873cf4912199cb1de727e594f162d5616",
+  "tree": "81b2f74fef9766c4d1fea0af5a57caef77ef05bd",
+  "model_calls": 0,
+  "notices": [
+    {
+      "id": "tune-csu-campus-2027-1",
+      "body_sha256": "83872386da29ec1d175fb5c3e035f02854d01a3eb608bd6dd77aeff28a4a110f",
+      "selected": [
+        9,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "cited": [
+        9,
+        11,
+        16,
+        17,
+        19,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        38,
+        46,
+        48,
+        51,
+        52,
+        53,
+        56,
+        61,
+        62,
+        66,
+        73,
+        74
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "TABLE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-dongjin-chem-2026",
+      "body_sha256": "36e9bf8fbc14439941c7f861aec880bbc52900e1bc97d317b537ded3a1526f4a",
+      "selected": [
+        56
+      ],
+      "cited": [
+        16,
+        17,
+        18,
+        19,
+        45,
+        47,
+        48,
+        51,
+        52,
+        55,
+        56
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "EMPTY_LIST_ITEM",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-ganghwa-tuition-2026-2",
+      "body_sha256": "630242c826ffad472835641d121287836758db7929156f2adef1ddc678680476",
+      "selected": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "cited": [
+        5,
+        11,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        50
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "REVISION_SCOPE_UNCONFIRMED",
+        "SEGMENT_OMITTED",
+        "TABLE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-hallym-campus-2027-1",
+      "body_sha256": "20438f01ab7a4ed289c45c33b399c213d82cd1361d4a822e9caa891c63a13f3f",
+      "selected": [
+        10,
+        11,
+        12
+      ],
+      "cited": [
+        10,
+        11,
+        12,
+        16,
+        20,
+        21,
+        35,
+        36,
+        37,
+        39
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "EMPTY_LIST_ITEM",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "TABLE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-hallym-rotary-2026",
+      "body_sha256": "7ab9eeffe85f8d2c9812fe72e670d2a33a516a6671a86c2aeac905f3aa3bc9cc",
+      "selected": [
+        6
+      ],
+      "cited": [
+        6,
+        11,
+        14,
+        15,
+        16,
+        20
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-hallym-work-2026-2",
+      "body_sha256": "a3ae6033495d52c4482311f18eac7362b70efb86d3097f62a73f21ff6f7d2508",
+      "selected": [
+        17,
+        18
+      ],
+      "cited": [
+        7,
+        16,
+        17,
+        18
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-hanshin-grad-2027-1",
+      "body_sha256": "e982758d6c5fe52154f9a93b2fdb5ca7653e7a3f0d805a167be2bd410e4d8c1e",
+      "selected": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "cited": [
+        7,
+        11,
+        12,
+        13,
+        14,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "TABLE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-hwaseong-kkumdream-2026",
+      "body_sha256": "ecaa8873a81e97d316f042359d9639b49ba14a0026d39258eff1d238867ae503",
+      "selected": [
+        4,
+        5
+      ],
+      "cited": [
+        4,
+        5,
+        10
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 2,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-inha-ilju-2026",
+      "body_sha256": "381e7465836e3f0e38f5017fc36a3151aa656a608e1f26f467e8316307e4251f",
+      "selected": [
+        4,
+        5,
+        6
+      ],
+      "cited": [
+        4,
+        5,
+        6,
+        20,
+        23,
+        24
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-inje-lowincome-2026-2",
+      "body_sha256": "823b5f1a53e4badec00c08f94eb8bf680c65e0828869a60adec081fadff3d688",
+      "selected": [
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "cited": [
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        47,
+        50
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-konkuk-daelimsuam-2026",
+      "body_sha256": "98d948bb027c01b8725af84e8818ad22a47fe0df7360aff5d6feb1e2a9f2c0fb",
+      "selected": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "cited": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        20,
+        22,
+        30,
+        31,
+        33,
+        36
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 2,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-korea-kubs-ta-2026-1",
+      "body_sha256": "d124daefb5dd8063187debffd8793456616daa8ecf7a777320df229c6214d63e",
+      "selected": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "cited": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        26,
+        28,
+        38,
+        43
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 3,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "REVISION_SCOPE_UNCONFIRMED"
+      ]
+    },
+    {
+      "id": "tune-paju-happy-2026-2",
+      "body_sha256": "7b4fcbab7efd511b652c9ad838e43228beda6d6d3ec9f8c52e6db22da606bd10",
+      "selected": [
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "cited": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        14,
+        17,
+        19,
+        22
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-pknu-special-2026-2",
+      "body_sha256": "7c605c0e3265bdd9799187063305c39abdcd2caf3ed034e1f6ecb7899cd334ee",
+      "selected": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "cited": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 1,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "REVISION_SCOPE_UNCONFIRMED",
+        "SEGMENT_LIMIT",
+        "TABLE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-ponychung-housing-2026",
+      "body_sha256": "1dcc519240c4f9f2625a59d9774edb560df166dc7083a85892209159115a2e58",
+      "selected": [
+        7,
+        8,
+        9
+      ],
+      "cited": [
+        7,
+        8,
+        9,
+        16,
+        22,
+        23,
+        39,
+        53
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 3,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-seoulfuture-chungchun-2026",
+      "body_sha256": "8cf982c1f29142194cf0b6bcd62ba862dc4fdcee95ba47b98f50a41ce088b443",
+      "selected": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "cited": [
+        6,
+        7,
+        14,
+        15,
+        19,
+        23,
+        24
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "REVISION_SCOPE_UNCONFIRMED"
+      ]
+    },
+    {
+      "id": "tune-snu-sungryun-2026-2",
+      "body_sha256": "c6f36a6fa996afde39763422a8a60f36b1e516bd37c8578d79b85049994a2b7c",
+      "selected": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "cited": [
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 3,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    {
+      "id": "tune-tu-gradschol-2025-2",
+      "body_sha256": "781a697b2fea8da5cbad3a596fe02a9e6b2891aa88253aa98e859940f4640572",
+      "selected": [
+        3,
+        9
+      ],
+      "cited": [
+        3,
+        5,
+        7,
+        9,
+        12,
+        13,
+        17,
+        18,
+        22,
+        26
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 5,
+      "attachment_warning": true,
+      "blockers": [
+        "CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED",
+        "FOOTNOTE_SCOPE_UNRESOLVED",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED",
+        "MISSING_ATTACHMENT",
+        "REVISION_SCOPE_UNCONFIRMED",
+        "SEGMENT_OMITTED",
+        "TABLE_SCOPE_UNRESOLVED"
+      ]
+    },
+    {
+      "id": "tune-uljin-univ-2026",
+      "body_sha256": "c02552fe53bf5c4d8990158db699dc35864c0b6673934292929421ed8e4f547b",
+      "selected": [],
+      "cited": [],
+      "invalid": 0,
+      "recovered": 0,
+      "review": false,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "INVALID_EVIDENCE"
+      ]
+    },
+    {
+      "id": "tune-yonsei-bkeng-2026-2",
+      "body_sha256": "cf516b61af0cc576d2dd5fb90b903eaf9e1f45e6be8ef3a74e48c38fc49260e3",
+      "selected": [
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41
+      ],
+      "cited": [
+        11,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        59
+      ],
+      "invalid": 0,
+      "recovered": 0,
+      "review": true,
+      "blocked_list": false,
+      "missing": 0,
+      "attachment_warning": false,
+      "blockers": [
+        "LIST_MARKER_SCOPE_UNCLEAR",
+        "LIST_SEQUENCE_UNCONFIRMED",
+        "LIST_STRUCTURE_UNRESOLVED"
+      ]
+    }
+  ],
+  "runner_sha256": "4cf457e081d9c95f51681652b63446fa1a1215f38954a75436377e45a33d51f8",
+  "protocol_sha256": "0d9ce6bcf8e3b02a22ef2c7411be9974164ba0bb2e35c6638b5e8bd919c58def"
+}
