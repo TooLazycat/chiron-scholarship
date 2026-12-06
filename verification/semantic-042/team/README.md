@@ -22,9 +22,10 @@
 기존 `00b2822`의 별도 사본에서 팀원 커밋 `7f10ee62a5ddc52635d38d54d3d82a2caea0257d`의 `src/chiron/collectors/extraction.py`, `src/chiron/full_document_review.py`, `scripts/research_full_review.py`를 대조했다. 세 파일을 적용한 격리 사본의 `src`와 `scripts` 트리가 팀원 커밋과 같음을 확인했다. 아래 명령은 해당 사본의 루트에서 실행한다. `P`는 허용된 튜닝 v2의 `packet`, `F`는 같은 커밋의 `full-document-review`, `OUT`은 빈 출력 폴더로 지정한다. 독립 자료는 필요 없다.
 
 ```sh
+TEAM_ROOT="$(pwd)"
 M=93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba
 replay() {
-  python -I -B scripts/research_full_review.py --partition tuning \
+  python -I -B "$TEAM_ROOT/scripts/research_full_review.py" --partition tuning \
     --manifest "$P/manifest.json" --manifest-sha256 "$M" \
     --inputs "$P/inputs.json" --profiles "$P/profiles.json" \
     --responses "$F/responses-tuning-v2" "$@"
