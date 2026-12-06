@@ -114,3 +114,39 @@ class DocumentReviewTests(TestCase):
         a, b = t["segments"]
         self.assertNotEqual(a["heading"], b["heading"])
         self.assertIsNone(review_document_proposal(doc, claim(t))["observations"][0]["local_rule"])
+
+    def test_adverse_section_context_is_inherited_until_new_heading(self):
+        for label in (
+            "지원 자격 (제외 대상)",
+            "지원 자격 (면제 대상)",
+            "정정 전 지원 자격",
+            "지원 자격\n다음 학생은 지원 불가",
+        ):
+            doc = capture(label + "\n- 재학생\n제출서류", html=False)
+            task = document_review_task(doc)
+            result = review_document_proposal(doc, claim(task, -1))
+            self.assertIsNone(result["observations"][0]["local_rule"], label)
+
+    def test_use_only_cited_text_for_local_claim(self):
+        doc = capture("지원 자격\n- 휴학생\n제출서류", html=False)
+        blocks = tuple(
+            replace(b, value="재학생") if b.text == "- 휴학생" else b for b in doc.document.blocks
+        )
+        altered = replace(doc, document=replace(doc.document, blocks=blocks))
+        task = document_review_task(altered)
+        obs = review_document_proposal(altered, claim(task))["observations"][0]
+        self.assertIsNone(obs["local_rule"])
+        self.assertNotIn("재학생", str(task))
+
+    def test_attachment_revision_invalidates_a_pending_review(self):
+        doc = capture("지원 자격\n- 재학생\n제출서류", html=False)
+        ref = {
+            "url": "https://example.org/private?query=not-for-output",
+            "status": "captured",
+            "sha256": "a" * 64,
+        }
+        t = document_review_task(doc, attachment_manifest=[ref])
+        self.assertNotIn(ref["url"], str(t))
+        for change in ({"sha256": "b" * 64}, {"url": ref["url"] + "/new"}, {"status": "missing"}):
+            with self.assertRaisesRegex(ChironError, "changed"):
+                review_document_proposal(doc, claim(t), attachment_manifest=[ref | change])

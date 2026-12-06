@@ -284,6 +284,7 @@ def reference_day(as_of):
 def effective_status(row, day):
     if (
         row.get("evidence_current") is False
+        or ("evidence_fact" in row and row.get("evidence_current") is not True)
         or row["status"] in ("unknown", "withdrawn")
         or (_start(row) or "") > day
     ):

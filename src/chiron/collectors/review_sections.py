@@ -71,8 +71,9 @@ def review_sections(doc, *, public_excerpt, limit):
     if doc.issues:
         issues.add("LIST_STRUCTURE_UNRESOLVED")
     heading = table = None
+    adverse_scope = False
     for block in doc.blocks:
-        surface = _surface(block.value)
+        surface = _surface(block.text)
         cells = _columns(block)
         row = bool(cells)
         if table and (not row or block.table != table.table):
@@ -86,6 +87,7 @@ def review_sections(doc, *, public_excerpt, limit):
         label = None if row else _label(surface)
         inline = candidate(block.text) if not row else None
         if label is not None:
+            adverse_scope = bool(_CONTEXT.search(surface) or _WIDENING.search(surface))
             heading = block
             if not label:
                 continue
@@ -100,6 +102,12 @@ def review_sections(doc, *, public_excerpt, limit):
         ):
             heading = None
         scope = table or heading
+        if not scope:
+            adverse_scope = False
+        elif _CONTEXT.search(surface) or _WIDENING.search(surface):
+            adverse_scope = True
+        if adverse_scope:
+            issues.add("SECTION_SCOPE_UNCONFIRMED")
         if not scope and not (_CONTEXT.search(surface) or _WIDENING.search(surface)):
             continue
         if not public_excerpt(block.text, block.locator) or (
@@ -117,7 +125,10 @@ def review_sections(doc, *, public_excerpt, limit):
         item = {
             "role": "qualification" if scope else "context",
             "scope_unresolved": bool(
-                block.review or _CONTEXT.search(surface) or _WIDENING.search(surface)
+                adverse_scope
+                or block.review
+                or _CONTEXT.search(surface)
+                or _WIDENING.search(surface)
             ),
             "heading": _citation(scope) if scope else None,
             "citations": [_citation(block)],
@@ -127,7 +138,7 @@ def review_sections(doc, *, public_excerpt, limit):
             "block": block.id,
             "ordinal": block.ordinal,
             "depth": block.depth,
-            "text": block.value,
+            "text": block.text,
         }
         key = digest(json_text([doc.document_id, doc.content_sha256, item]))[:24]
         segments.append(item | {"segment_id": key})

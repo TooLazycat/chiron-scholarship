@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -158,7 +159,9 @@ def _document_summary(detail, attachments):
     if not detail.document or not detail.parsed or not detail.identity_confirmed:
         return {"review_available": False, "blockers": ["INVALID_EVIDENCE"]}
     try:
-        task = document_review_task(detail, missing_attachments=missing)
+        task = document_review_task(
+            detail, missing_attachments=missing, attachment_manifest=attachments
+        )
     except ChironError as error:
         return {"review_available": False, "blockers": [error.code]}
     return {
@@ -194,7 +197,6 @@ def execute(case, panel, mode, policy, *, document_review=False):
         capture_necessity=policy == "scoped_necessity",
     )
     research = research_relation_review(detail, applicant_group=case["applicant_group"])
-    review = _document_summary(detail, case["attachments"]) if document_review else None
     record = detail.record
     warnings = list(detail.warnings)
     for attachment in case["attachments"]:
@@ -221,6 +223,11 @@ def execute(case, panel, mode, policy, *, document_review=False):
         # 관계 검증기는 본문 범위만 확인한다. 첨부까지 합친 전역 식으로 승격하지 않는다.
         research = dict(research, status="NEEDS_VERIFICATION", expression=None, exceptions=[])
         warnings.append("CROSS_DOCUMENT_SCOPE_UNRESOLVED")
+    review = (
+        _document_summary(replace(detail, record=record), case["attachments"])
+        if document_review
+        else None
+    )
     opportunity = dict(record.storage(), id=record.key)
     receipt = data.get("scan")
     if receipt:

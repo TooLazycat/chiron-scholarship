@@ -251,7 +251,6 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None, rejecti
 
     private = qualification_snapshot(profile, clock) | {
         "_scoped_requirement_results": scoped,
-        "qualification_as_of": clock.astimezone(KST).date().isoformat(),
     }
     assessed = eligibility(opportunity, private, rejection_policy=rejection_policy, clock=clock)
     base = assessed["decision"]
@@ -316,7 +315,7 @@ def assess_readiness(opportunity, profile, tracking=None, *, clock=None, rejecti
                     record_kind,
                     node["test"] if kind == "language_score" else value,
                     term=node.get("term"),
-                    as_of=node.get("as_of") or private["qualification_as_of"],
+                    as_of=node.get("as_of") or clock.astimezone(KST).date().isoformat(),
                 )["status"]
                 if fact_status == "expired" and current == "unknown":
                     action = (

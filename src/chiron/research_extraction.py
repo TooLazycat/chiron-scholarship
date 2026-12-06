@@ -208,16 +208,32 @@ def review_scoped_proposal(capture, proposal):
     return _review_claims(scoped_extraction_task(capture), proposal)
 
 
-def document_review_task(capture, *, missing_attachments=0):
+def document_review_task(capture, *, missing_attachments=0, attachment_manifest=()):
     """Inspect the full local view, exposing only bounded public review candidates."""
     if type(missing_attachments) is not int or missing_attachments < 0:
         raise ChironError("INVALID_EVIDENCE", "Invalid missing attachment count")
     doc, title, linked, versions = _bound_capture(capture)
     segments, blockers = review_sections(doc, public_excerpt=_public_excerpt, limit=MAX_SEGMENTS)
-    if linked or doc.attachments or missing_attachments:
+    # The packet can include attachments which were not linked or parsed successfully.
+    # Bind their revisions without sending raw URLs, filenames or captured bytes.
+    identities = [
+        [row.get(k) for k in ("url", "status", "sha256", "observed_at", "filename", "reason")]
+        for row in attachment_manifest
+    ]
+    if linked or doc.attachments or missing_attachments or identities:
         blockers.add("CROSS_DOCUMENT_APPLICABILITY_UNCONFIRMED")
-    if missing_attachments or set(linked) - versions.keys():
+    if (
+        missing_attachments
+        or set(linked) - versions.keys()
+        or any(row.get("status") == "missing" for row in attachment_manifest)
+    ):
         blockers.add("MISSING_ATTACHMENT")
+    if any(
+        row.get("status") == "captured"
+        and (not row.get("sha256") or versions.get(row.get("url")) != row["sha256"])
+        for row in attachment_manifest
+    ):
+        blockers.add("ATTACHMENT_UNVERIFIED")
     if re.search(r"정정|변경|수정|연장", doc.title) or any(
         re.search(r"정정|변경|수정|연장", b.value) for b in doc.blocks
     ):
@@ -236,6 +252,7 @@ def document_review_task(capture, *, missing_attachments=0):
         "source_sha256": doc.content_sha256,
         "notice_sha256": title["content_sha256"],
         "missing_attachments": missing_attachments,
+        "attachment_manifest_sha256": digest(json_text(identities)),
         "segments": segments,
         "blockers": sorted(blockers),
         "status": "PARTIAL",
@@ -248,9 +265,11 @@ def document_review_task(capture, *, missing_attachments=0):
     return task | {"task_sha256": digest(json_text([task, sorted(versions.items())]))}
 
 
-def review_document_proposal(capture, proposal, *, missing_attachments=0):
+def review_document_proposal(capture, proposal, *, missing_attachments=0, attachment_manifest=()):
     """Verify local readings only. This contract never issues a global rule."""
-    task = document_review_task(capture, missing_attachments=missing_attachments)
+    task = document_review_task(
+        capture, missing_attachments=missing_attachments, attachment_manifest=attachment_manifest
+    )
     return _review_claims(task, proposal)
 
 

@@ -71,6 +71,10 @@ class QualificationSnapshotTest(WorkspaceTest):
             verdict = eligibility(self.item, person, clock=CLOCK, rejection_policy=policy)
             self.assertEqual(verdict["decision"], "NEEDS_VERIFICATION")
             self.assertNotIn("rejection_proof", verdict)
+            for fields in (person, person | {"qualification_as_of": "2026-11-27"}):
+                view = assess_readiness(self.item, fields, clock=CLOCK, rejection_policy=policy)
+                self.assertEqual(view["decision"], "NEEDS_VERIFICATION")
+                self.assertNotIn("rejection_proof", view)
 
     def test_historical_selection_permissions_and_withdrawal(self):
         self.put("enrolled", CLOCK.astimezone(KST), 0)
@@ -134,3 +138,12 @@ class QualificationSnapshotTest(WorkspaceTest):
         state = {key: {"state": "user_confirmed", "updated_at": FUTURE.isoformat()}}
         self.assertEqual(assess_readiness(item, person, state, clock=CLOCK), initial)
         self.assertEqual(assess_readiness(item, person, state, clock=FUTURE)["status"], "ELIGIBLE")
+
+    def test_unchecked_linked_evidence_cannot_confirm_or_reject(self):
+        for value in ("leave", "enrolled"):
+            person = profile(value)
+            person["qualification_records"][0]["evidence_fact"] = {"id": "unknown", "version": 77}
+            for call in (assess_readiness, eligibility):
+                self.assertEqual(
+                    call(self.item, person, clock=CLOCK)["decision"], "NEEDS_VERIFICATION"
+                )
