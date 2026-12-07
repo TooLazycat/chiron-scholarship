@@ -11,3 +11,9 @@ Profile-answerable items are no longer asked per notice (prompt v5 and stage-3 r
 Tuning-set results (no final set scored yet): eval-v4 dev 288/306, val 274/279, tuning-v2 879/1000; false ELIGIBLE 0
 and false INELIGIBLE 0 on all three. Only the empty-institution rule fired on dev/val (17 pairs NV -> INELIGIBLE);
 the other rules need a new final set to be measured.
+
+## Final set eval-v6 (scored once, 2026-12-07)
+16 raw notices from 10 universities x 46 synthetic students = 736 pairs: 677/736 (92.0%), false ELIGIBLE 0,
+false INELIGIBLE 1, eligible 3/9, conditional 16/17. The new v4.6 phrasings did not occur in this set; the one false
+INELIGIBLE came from a catalog keyword match inside a programme name ("다문화탈북학생멘토링 장학"). Gold, students and
+responses are not in this repository (hashes only).
